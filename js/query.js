@@ -1,7 +1,8 @@
 import { STATUS, fold, yearOf } from "./base.js";
 
 // The search: words, which an entry's name, title, authors, year, venue or institutions must all
-// hold, and fields, written field:value or field:"several words", each narrowing the entries.
+// hold, and fields, written field:value or field:"several words", each narrowing the entries;
+// is:starred keeps the starred entries.
 // With an author, an institution or a country is where the byline of the paper places that author.
 const ALIAS = {
   author: "author",
@@ -19,6 +20,7 @@ const ALIAS = {
   kind: "kind",
   status: "status",
   title: "title",
+  is: "is",
 };
 const split = (s) => fold(s).split(/\s+/).filter(Boolean);
 
@@ -81,6 +83,7 @@ export function compileQuery(text, people) {
   const K = by("kind");
   const S = by("status");
   const T = by("title");
+  const IS = by("is");
   const Y = q.fields
     .filter((x) => x.f === "year")
     .map((x) => yearSpan(x.raw))
@@ -94,6 +97,7 @@ export function compileQuery(text, people) {
     if (!q.words.every((w) => e.hay.includes(w))) return false;
     if (T.length && !T.every((v) => holds(fold(e.title), v))) return false;
     if (K.length && !K.every((v) => holds(e.kind, v))) return false;
+    if (IS.some((v) => holds("starred", v)) && !e.starred) return false;
     if (
       S.length &&
       !S.every((v) =>

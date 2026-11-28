@@ -261,7 +261,7 @@ export function renderPanel(ui) {
   const ready = ui.citations === true;
   p.innerHTML = `<div class="p-head hub-c" style="${hubStyle(e.hub)}">
       <span class="p-name ${e.named ? "named" : "cite"}">${esc(e.named && e.short ? e.short : e.name)}</span>
-      <span class="p-meta">${esc(e.kind)} · ${esc(STATUS[e.status])}</span>
+      <span class="p-meta">${e.starred ? "★ starred · " : ""}${esc(e.kind)} · ${esc(STATUS[e.status])}</span>
       <button type="button" class="p-close" aria-label="Clear the selection">${CROSS}</button>
     </div>
     <div class="p-title">${esc(e.title)}</div>

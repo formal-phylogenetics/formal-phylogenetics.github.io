@@ -1559,6 +1559,13 @@ a:hover {
 .tag.s-partial::before {
   border-style: dotted;
 }
+/* a starred entry, on the shorter route through the field: a small star after its name */
+.tag.starred::after {
+  content: "★";
+  margin-left: -3px;
+  color: var(--ink-3);
+  font-size: 0.72rem;
+}
 a.tag:hover {
   border-color: var(--c);
 }

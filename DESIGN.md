@@ -290,8 +290,9 @@ anywhere on the site.
 
 ### Chips (tags, chips and identifier pills)
 - **Entry tag:** Card Paper, hairline border, 6px corners, 26px high, the hub mark then the name.
-  Formalized: the border and a faint fill take the hub colour. Selected: a 1.5px ink ring; cited: a
-  1.5px ink ring at 70%; citing: a 1.5px amber ring.
+  Formalized: the border and a faint fill take the hub colour. Starred (on the shorter route through
+  the field): a small ★ in Ink Muted after the name. Selected: a 1.5px ink ring; cited: a 1.5px ink
+  ring at 70%; citing: a 1.5px amber ring.
 - **Chip:** the same tile for an author, venue or institution in a panel, with a count in a small
   tinted box at its end; overflow shows "+N more" as a dashed chip.
 - **Identifier pill:** a small full pill (2px 9px, 0.76rem) for ORCID, Google Scholar, dblp,

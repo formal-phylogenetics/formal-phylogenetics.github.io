@@ -33,7 +33,7 @@ export function cardHtml(e, work, waiting) {
   const cited = e.cited
     ? ` · cited by ${e.cited} in the catalogs${e.place ? `, ${nth(e.place)} by weight` : ""}`
     : "";
-  return `<div class="t-head"><span class="t-name k-${e.kind}">${esc(e.name)}</span><span class="t-kind">${e.kind}</span></div>
+  return `<div class="t-head"><span class="t-name k-${e.kind}">${esc(e.name)}</span><span class="t-kind">${e.starred ? "★ starred · " : ""}${e.kind}</span></div>
     <div class="t-title">${esc(e.title)}</div>
     <div class="t-by">${esc(who)}${e.year ? ` (${esc(e.year)})` : ""}${esc(venue)}</div>
     ${body}

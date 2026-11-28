@@ -107,6 +107,7 @@ export function model(data) {
         authors: p.authors || "",
         year: p.year ?? "",
         status,
+        starred: p.starred === true,
         url: repoUrl || p.url,
         repoUrl,
         paperUrl: p.url,

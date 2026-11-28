@@ -91,6 +91,7 @@ export function shell(app) {
         <label><span>Hub</span><select name="hub"><option value="">Any</option></select></label>
         <label><span>Kind</span><select name="kind"><option value="">Any</option><option value="method">Method</option><option value="theory">Theory</option></select></label>
         <label><span>Status</span><select name="status"><option value="">Any</option><option value="formalized">Formalized</option><option value="in-progress">In progress</option><option value="todo">To do</option></select></label>
+        <label><span>Starred</span><select name="is"><option value="">Any</option><option value="starred">Starred only</option></select></label>
         <label class="adv-words"><span>Words</span><input name="words" autocomplete="off" placeholder="in the name, title, authors or venue" /></label>
         <p class="adv-note">Each field narrows the entries. An author with an institution or a country finds the papers whose byline places that author there. The search box reads the same: <code>author:Warnow institution:Harvard year:1999-2004</code>.</p>
         <button type="reset" class="adv-clear">Clear</button>
@@ -899,6 +900,7 @@ export async function main() {
     "hub",
     "kind",
     "status",
+    "is",
   ];
   function fillForm() {
     const p = parseQuery(q.value);

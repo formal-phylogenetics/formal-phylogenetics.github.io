@@ -11,7 +11,7 @@ import {
 import { chipOf } from "./panel.js";
 
 export function tagHtml(e, extra = "", own = false) {
-  return `<a class="tag k-${e.kind} ${e.named ? "named" : "cite"} s-${e.status}${extra}${own ? " hub-c" : ""}"${own ? ` style="${hubStyle(e.hub)}"` : ""} data-key="${esc(e.key)}" href="${esc(e.url || "#")}" target="_blank" rel="noopener" aria-label="${esc(`${e.name}: ${e.title}`)}">${esc(e.name)}</a>`;
+  return `<a class="tag k-${e.kind} ${e.named ? "named" : "cite"} s-${e.status}${e.starred ? " starred" : ""}${extra}${own ? " hub-c" : ""}"${own ? ` style="${hubStyle(e.hub)}"` : ""} data-key="${esc(e.key)}" href="${esc(e.url || "#")}" target="_blank" rel="noopener" aria-label="${esc(`${e.name}${e.starred ? ", starred" : ""}: ${e.title}`)}">${esc(e.name)}</a>`;
 }
 
 export function hubRow(h) {
