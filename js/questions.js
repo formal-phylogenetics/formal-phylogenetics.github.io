@@ -78,7 +78,7 @@ function itemHtml(q) {
     q.note || links.length
       ? `<p class="q-note">${q.note ? `${esc(q.note)} ` : ""}${links.length ? `<span class="q-links">${links.join(" ")}</span>` : ""}</p>`
       : "";
-  return `<li class="q-item s-${esc(q.state)}" id="${esc(q.id)}"><a class="q-id" href="#${esc(q.id)}" title="A link to ${esc(q.id)}">${esc(q.id)}</a><div class="q-body"><p class="q-text">${esc(q.text)}</p><p class="q-meta">${meta.map((x) => `<span>${x}</span>`).join("")}</p>${note}</div></li>`;
+  return `<li class="q-item s-${esc(q.state)}" id="${esc(q.id)}"><a class="q-id" href="#${esc(q.id)}" title="A link to ${esc(q.id)}">${esc(q.id)}</a><p class="q-text">${esc(q.text)}</p><div class="q-side"><p class="q-meta">${meta.map((x) => `<span>${x}</span>`).join("")}</p>${note}</div></li>`;
 }
 
 function sourceHtml(s, byKey) {

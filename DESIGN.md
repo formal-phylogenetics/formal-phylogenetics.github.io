@@ -238,9 +238,12 @@ beside the cover; below it the stage (timeline or graphs) and the panel of the
 pinned item, then the search bar with its tabs, then the lists. Spacing follows a 4px base scale
 (s1–s7: 4, 8, 12, 16, 24, 32, 48px): tight inside a group, one step more between groups, more
 above a section label than below it. Text inside wide containers keeps a readable width (a byline
-at most 62rem, a list at most 44rem), so years and counts stay near the names they belong to.
-Breakpoints at 1100px (the panel beside or below the stage), 899px and 760px (the bar and lists
-wrap), and 560px (bylines stack, the location line drops under the buttons).
+at most 62rem, a question at most 33rem, its status and note beside it where the page is wide), so
+years and counts stay near the names they belong to; the rows of the lists run the width of the
+page, each lit across on hover so its count reads with its name.
+Breakpoints at 1180px (a question's status and note beside it or under it), 1100px (the panel
+beside or below the stage), 899px and 760px (the bar and lists wrap), and 560px (bylines stack,
+the location line drops under the buttons).
 
 ### Named Rules
 **The Readable Width Rule.** No line of related text spans the full stage; cap it so the eye can

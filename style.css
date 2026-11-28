@@ -1404,7 +1404,6 @@ a:hover {
   grid-template-areas: "name count chev";
   align-items: center;
   gap: 6px var(--s3);
-  max-width: 44rem;
   padding: var(--s3) var(--s2) 10px;
   border-radius: 6px;
   cursor: pointer;
@@ -1988,7 +1987,6 @@ svg[hidden] {
   align-items: flex-start;
   justify-content: space-between;
   gap: var(--s5);
-  max-width: 44rem;
   margin-top: var(--s4);
 }
 .q-fold {
@@ -2125,15 +2123,21 @@ a.q-title:hover {
 .q-src.draft .q-list {
   margin-left: -3.6rem;
 }
+/* a question hung on its number; its status, place and note under it, or beside it where the page
+   is wide */
 .q-item {
   display: grid;
   grid-template-columns: 3.6rem minmax(0, 33rem);
+  grid-template-areas:
+    "id text"
+    ". side";
   margin: -6px -8px;
   padding: 6px 8px;
   border-radius: 6px;
   scroll-margin-top: 30vh;
 }
 .q-id {
+  grid-area: id;
   align-self: start;
   justify-self: start;
   padding-top: 0.16rem;
@@ -2147,11 +2151,16 @@ a.q-title:hover {
   text-decoration: underline;
 }
 .q-text {
+  grid-area: text;
   margin: 0;
   font-size: 0.92rem;
   line-height: 1.5;
   color: var(--ink);
   text-wrap: pretty;
+}
+.q-side {
+  grid-area: side;
+  min-width: 0;
 }
 .q-meta {
   margin: 3px 0 0;
@@ -2203,6 +2212,18 @@ a.q-title:hover {
   }
 }
 
+@media (min-width: 1180px) {
+  .q-item {
+    grid-template-columns: 3.6rem minmax(0, 33rem) var(--s6) minmax(0, 30rem);
+    grid-template-areas: "id text . side";
+  }
+  .q-side {
+    padding-top: 0.12rem;
+  }
+  .q-side > .q-meta {
+    margin-top: 0;
+  }
+}
 @media (max-width: 760px) {
   .q-item {
     grid-template-columns: 3.1rem minmax(0, 1fr);
