@@ -595,6 +595,9 @@
    ]
   ]
  },
+ "lean4-phylo-algebraic/rius2005": {
+  "abstract": "An attempt to use phylogenetic invariants for tree reconstruction was made at the end of the 80s and the beginning of the 90s by several authors (the initial idea due to Lake [Lake, 1987] and Cavender and Felsenstein [Cavender and Felsenstein, 1987]). However, the efficiency of methods based on invariants is still in doubt ([Huelsenbeck, 1995], [Jin and Nei, 1990]), probably because these methods only used few generators of the set of phylogenetic invariants. The method studied in this paper was first introduced in [Casanellas et al., 2005] and it is the first method based on invariants that uses the whole set of generators for DNA data. The simulation studies performed in this paper prove that it is a very competitive and highly efficient phylogenetic reconstruction method, especially for non-homogeneous phylogenetic trees."
+ },
  "lean4-phylo-algebraic/rusinko2012": {
   "authors": ["Joseph P Rusinko", "Brian Hipp"],
   "venue": "Algorithms for Molecular Biology",
@@ -1520,7 +1523,8 @@
  "lean4-phylo-alignment/durand1999": {
   "authors": ["Dannie Durand"],
   "venue": "DIMACS Series in Discrete Mathematics and Theoretical Computer Science",
-  "where": "65–84"
+  "where": "65–84",
+  "abstract": "Evolutionar y tree s ar e frequentl y use d a s th e underlyin g mode l i n the desig n o f algorithms , optimizatio n criteri a an d softwar e package s fo r mul tiple sequenc e alignmen t (MSA) . I n thi s paper , w e reexamin e th e suitabilit y of tree s a s a universa l mode l fo r MS A i n ligh t o f th e broa d rang e o f biolog ical question s tha t MSA' s ar e use d t o address . A tre e mode l consist s o f a tree topolog y an d a mode l o f accepte d mutation s alon g th e branches . Afte r surveying th e majo r application s o f MSA , example s fro m th e molecula r biol ogy literatur e ar e use d t o illustrat e situation s i n whic h thi s tre e mode l fails . This occur s whe n th e relationshi p betwee n residue s i n a colum n canno t b e de scribed b y a tree ; fo r example , i n som e structura l an d functiona l application s of MSA . I t als o occur s i n situations , suc h a s latera l gen e transfer , wher e a n entire gen e canno t b e modele d b y a uniqu e tree . I n case s o f nonparsimonou s data o r convergen t evolution , i t ma y b e difficul t t o find a consisten t mutationa l model. W e hop e tha t thi s surve y wil l promot e dialogu e betwee n biologist s an d computer scientists , leadin g t o mor e biologicall y realisti c researc h o n MSA ."
  },
  "lean4-phylo-alignment/eddy1995": {
   "authors": ["S. Eddy"],
@@ -3173,6 +3177,9 @@
    ]
   ]
  },
+ "lean4-phylo-alignment/morgenstern1999": {
+  "abstract": "Recently, Morgenstern et al. have proposed a new mathemat- ical definition of sequence alignment (Morgenstern et al.,1996). In this paper, we discuss this definition in more detail. We demonstrate that it provides an appropriate conceptual frame- work in which problems arising in the context of sequence align- ment can be treated systematically."
+ },
  "lean4-phylo-alignment/morgenstern2000": {
   "authors": ["Burkhard Morgenstern"],
   "venue": "Bioinformatics",
@@ -4494,7 +4501,8 @@
   "abstract": "We have developed a fast heuristic algorithm for multiple sequence alignment which provides near-to-optimal results for sufficiently homologous sequences. The algorithm makes use of the standard dynamic programming procedure by applying it to all pairs of sequences. The resulting score matrices for pair-wise alignment give rise to secondary matrices containing the additional charges imposed by forcing the alignment path to run through a particular vertex. Such a constraint corresponds to slicing the sequences at the positions defining that vertex, and aligning the remaining pairs of prefix and suffix sequences separately. From these secondary matrices, one can compute - for any given family of sequences - suitable positions for cutting all of these sequences simultaneously, thus reducing the problem of aligning a family of n sequences of average length I in a Divide and Conquer fashion to aligning two families of n sequences of approximately half that length. In this paper, we explain the method for the case of 3 sequences in detail, and we demonstrate its potential and its limits by discussing its behaviour for several test families. A generalization for aligning more than 3 sequences is lined out, and some actual alignments constructed by our algorithm for various user-defined parameters are presented."
  },
  "lean4-phylo-alignment/tran2017": {
-  "where": "2017:1–9"
+  "where": "2017:1–9",
+  "abstract": "The Sequence Alignment Problem We review a novel computational method for Multiple Sequence Alignment (MSA), a fundamental problem in computational biology. In contrast to other known approaches, our method searches for an optimal alignment - structurally and evolutionarily by inserting or deleting gaps from a set of initial candidates in an efficient manner. Our method called a Universal Partitioning Search (UPS) approach for MSA uses graphical morphism to guarantee that the scores of the alignment candidates are always improved after each particle swarm optimization iteration. Sequence alignment is the process of arranging primary sequences of DNA, RNA, or protein to identify regions of similarity in order to discover functional, structural, or evolutionary relationships between the sequences [2]. These discoveries can result in the construction of phylogenetic trees, the discovery of new protein families, the prediction of secondary or tertiary structures of new sequences, and the demonstration of homology between existing families and the newly discovered sequences [3]."
  },
  "lean4-phylo-alignment/translatorx": {
   "authors": ["Federico Abascal", "Rafael Zardoya", "Maximilian J. Telford"],
@@ -5217,6 +5225,9 @@
   "venue": "Journal of Computer and System Sciences",
   "where": "114:84–104",
   "abstract": "Galled trees are studied as a recombination model in population genetics. This class of phylogenetic networks is generalized into tree-child and galled network classes by relaxing a structural condition imposed on galled trees. We provide a solution to an open problem that is how to count and enumerate tree-child networks with ﬁxed number of leaves and reticulations. Explicit counting formulas are also given for galled trees through their relationship to ordered trees and phylogenetic networks in which the child of each reticulation is a leaf."
+ },
+ "lean4-phylo-combinatorics/cecchetti2007": {
+  "abstract": "Traditionally, the genetic history of species has been modeled using phylogenetic trees. Recently, scientists have begun using phyolgenetic networks to model more complex occurrences, such as hybridization, which cannot be displayed by trees. Phylogenetic networks are represented by network graphs which are trivalent directed graphs without directed circuits. In this paper we discuss the mathematics of network graphs. Given an unoriented trivalent graph, we determine a necessary and sufficient condition for orienting the graph as a network graph."
  },
  "lean4-phylo-combinatorics/chang2010": {
   "authors": ["Maw-Shang Chang", "Chuang-Chieh Lin", "Peter Rossmanith"],
@@ -8869,7 +8880,8 @@
   "abstract": "Motivation: Previous studies have shown that accounting for sitespeciﬁc amino acid replacement patterns using mixtures of stationary probability proﬁles offers a promising approach for improving the robustness of phylogenetic reconstructions in the presence of saturation. However, such proﬁle mixture models were introduced only in a Bayesian context, and are not yet available in a maximum likelihood (ML) framework. In addition, these mixture models only perform well on large alignments, from which they can reliably learn the shapes of proﬁles, and their associated weights. Results: In this work, we introduce an expectation–maximization algorithm for estimating amino acid proﬁle mixtures from alignment databases. We apply it, learning on the HSSP database, and observe that a set of 20 proﬁles is enough to provide a better statistical ﬁt than currently available empirical matrices (WAG, JTT), in particular on saturated data. Availability: We have implemented these models into two currently available Bayesian and ML phylogenetic reconstruction programs. The two implementations, PhyloBayes, and PhyML, are freely available on our web site (http://atgc.lirmm.fr/cat). They run under Linux and MaxOSX operating systems. Contact: nicolas.lartillot@lirmm.fr Supplementary information: Supplementary data are available at Bioinformatics online."
  },
  "lean4-phylo-gene-tree/rahman2023": {
-  "authors": ["A.T.M Mizanur Rahman", "Siam Habib", "Md. Mohaiminul Islam", "Khandaker Mushfiqur Rahman", "Atif Rahman"]
+  "authors": ["A.T.M Mizanur Rahman", "Siam Habib", "Md. Mohaiminul Islam", "Khandaker Mushfiqur Rahman", "Atif Rahman"],
+  "abstract": "Estimating phylogenetic trees from molecular data often involves first performing a multiple sequence alignment of the sequences and then identifying the tree that maximizes likelihood computed under a model of nucleotide substitution. However, sequence alignment is computationally challenging for long sequences, especially in the presence of genomic rearrangements. To address this, methods for constructing phylogenetic trees without aligning the sequences i.e. alignment-free methods have been proposed. They are generally fast and can be used to construct phylogenetic trees of a large number of species but they primarily estimate phylogenies by computing pairwise distances and are not based on statistical models of molecular evolution. In this paper, we introduce a model for k-mer frequency change based on a birth-death-migration process which can be used to estimate maximum likelihood phylogenies from frequencies of k-mers in genomic sequences of species in an alignment-free approach. Experiments on real and simulated data demonstrate the efficacy of the model for likelihood based alignment-free phylogeny construction."
  },
  "lean4-phylo-gene-tree/rambaut2018": {
   "authors": ["Andrew Rambaut", "Alexei J Drummond", "Dong Xie", "Guy Baele", "Marc A Suchard"],
@@ -9550,6 +9562,9 @@
     [46]
    ]
   ]
+ },
+ "lean4-phylo-gene-tree/westesson2011": {
+  "abstract": "We present an extension of Felsenstein’s algorithm to indel models defined on entire sequences, without the need to condition on one multiple alignment. The algorithm makes use of a generalization from probabilistic substitution matrices to weighted finite-state transducers. Our approach may equivalently be viewed as a probabilistic formulation of progressive multiple sequence alignment, using partial-order graphs to represent ensemble profiles of ancestral sequences. We present a hierarchical stochastic approximation technique which makes this algorithm tractable for alignment analyses of reasonable size."
  },
  "lean4-phylo-gene-tree/westesson2012": {
   "authors": ["Oscar Westesson", "Gerton Lunter", "Benedict Paten", "Ian Holmes"],
@@ -12063,7 +12078,8 @@
   "where": "62(3):467–478"
  },
  "lean4-phylo-network/jones2017-bayesian": {
-  "authors": ["Graham Jones"]
+  "authors": ["Graham Jones"],
+  "abstract": "Allopolyploid species are formed by genome doubling after hybridization between otherwise intersterile parental species. Allopolyploidy is a common speciation mechanism in land plants. Here we describe and evaluate a Bayesian approach to the phylogenetic analysis of species relationships when both ordinary speciation and allopolyploidy are present. The approach takes incomplete lineage sorting into account using the multi-species coalescent model, and extends this to deal with the extra complications due to allopolyploidy. The number of hybridizations is not assumed, which means that the number of parameters varies and a reversible-jump MCMC algorithm is needed to sample from the posterior. The main restriction is that only diploids and allotetraploids are considered. The model is implemented in the BEAST framework and is an extension of Jones et al. (2013). Simulations show that the topology of the network can be reliably inferred along with estimates of other parameters."
  },
  "lean4-phylo-network/kannan2012": {
   "authors": ["Lavanya Kannan", "Ward C Wheeler"],
@@ -12521,6 +12537,9 @@
   "where": "15(9):e0227842",
   "abstract": "Abstract Phylogenetic networks construction is one the most important challenge in phylogenetics. These networks can present complex non-treelike events such as gene flow, horizontal gene transfers, recombination or hybridizations. Among phylogenetic networks, rooted structures are commonly used to represent the evolutionary history of a species set, explicitly. Triplets are well known input for constructing the rooted networks. Obtaining an optimal rooted network that contains all given triplets is main problem in network construction. The optimality criteria include minimizing the level or the number of reticulation nodes. The complexity of this problem is known to be NP-hard. In this research, a new algorithm called Netcombin is introduced to construct approximately an optimal network which is consistent with input triplets. The innovation of this algorithm is based on binarization and expanding processes. The binarization process innovatively uses a measure to construct a binary rooted tree T consistent with the approximately maximum number of input triplets. Then T is expanded using a heuristic function by adding minimum number of edges to obtain final network with the approximately minimum number of reticulation nodes. In order to evaluate the proposed algorithm, Netcombin is compared with four state of the art algorithms, RPNCH, NCHB, TripNet, and SIMPLISTIC. The experimental results on simulated data obtained from biologically generated sequences data indicate that by considering the trade-off between speed and precision, the Netcombin outperforms the others."
  },
+ "lean4-phylo-network/psa": {
+  "abstract": "Horizontal gene transfer (HGT) from one organism to another, according to some researchers, can be abundant in the evolution of species. A phylogenetic network is a network structure that describes the HGTs among species. Several studies have proposed methods to construct phylogenetic networks to predict HGTs based on parsimony values. Existing definitions of parsimony values for a phylogenetic network are based on the assumption that each gene site or segment evolves independently along different trees in the network. However, in the current study, we define a novel parsimony value, denoted the p definition, for phylogenetic networks, considering that a gene as a whole typically evolves along a tree. Using Simulated Annealing, a new method called the Phylogeny with Simulated Annealing (PSA) algorithm is proposed to search for an optimal network based on the p definition. The PSA method is tested on the simulated data. The results reveal that the parsimonious networks constructed using PSA can better represent the evolutionary relationships of species involving HGTs. Additionally, the HGTs predicted using PSA are more accurate than those predicted using other methods. The PSA algorithm is publicly accessible at http://github.com/imustu/sap."
+ },
  "lean4-phylo-network/qnet": {
   "authors": ["S. Grunewald", "K. Forslund", "A. Dress", "V. Moulton"],
   "venue": "Molecular Biology and Evolution",
@@ -12837,7 +12856,8 @@
   ]
  },
  "lean4-phylo-network/trimounet": {
-  "authors": ["Qiyun Mao", "Stefan Grünewald"]
+  "authors": ["Qiyun Mao", "Stefan Grünewald"],
+  "abstract": "With the availability of full genomes of an ever-increasing number of species, many recent phylogenetic analyses have focused on datasets with thousands of loci. In the presence of incomplete lineage sorting (ILS), many gene trees will be discordant with the species tree, which can then be estimated with a supertree method. In a separate stream of research, the reconstruction of phylogenetic networks, which aim to detect and visualize reticulations in addition to the dominant phylogenetic tree, has become common practice. Level-1 networks have the feature that every node can be interpreted as an ancestor of a subset of the taxa of interest and no two distinct cycles share a common node. TriLoNet is a method that constructs a level-1 network on all taxa from 3-taxa networks, so-called trinets. This approach is similar to modern supertree methods, but the trinets are assigned based on a single sequence alignment. Here we present TriMouNet (Trinet Multilocus Network), which uses the tree topology and branch length distribution in gene trees of a multilocus dataset to infer best-fitting trinets, together with scores quantifying their statistical support. These trinets are then puzzled together into a network on all taxa in a TriLoNet fashion. Experiments on simulated and real datasets show that TriMouNet can identify reticulations with low false positive rate, if the gene trees are accurate. On the other hand, TriLoNet applied to the concatenation of all loci, tends to predict wrong reticulations as the consequence of violations of model assumptions."
  },
  "lean4-phylo-network/tripnet": {
   "authors": ["Hadi Poormohammadi", "Changiz Eslahchi", "Ruzbeh Tusserkani"],
@@ -14167,7 +14187,8 @@
   ]
  },
  "lean4-phylo-placement/markin2026": {
-  "authors": ["Alexey Markin", "Tavis Anderson"]
+  "authors": ["Alexey Markin", "Tavis Anderson"],
+  "abstract": "Motivation: Phylogenetic placement is an established approach for rapidly classifying new genetic sequences and updating a phylogeny without fully recomputing it. Popular maximumlikelihood placement methods, such as pplacer and EPA-ng, tend to struggle computationally when the size of the reference tree increases to tens or hundreds of thousands of sequences. As a more scalable alternative, distance-based and parsimony-based placement methods were introduced such as UShER. These methods, in principle, scale linearly as the size of the reference tree grows. However, as the scale of genetic and genomic sequences continues to grow nearly exponentially, developing algorithms that can perform placement in sub-linear time while maintaining accuracy becomes more crucial. Results: Here, √ we develop Splicer, the first such algorithm that can perform placement in guaranteed O( n) time. To achieve this performance, Splicer first decomposes the original reference tree into ‘blobs’ and constructs a phylogenetic scaffold tree √ linking representatives from different blobs.√Every blob in such decomposition has at most c n taxa, and the scaffold tree has at most 4c n leaves, where c is any constant. Then, given the query sequences for placement, they are first placed onto a scaffold tree using pplacer or EPA-ng, and then placed more precisely within the respective blobs. We demonstrate the high accuracy of Splicer on an empirical influenza A virus dataset that has sparse coverage due to limited genomic surveillance. We also show that Splicer can, for the first time, apply maximum-likelihood placement to COVID-19 pandemic-scale data using a dataset with over 12 million SARS-CoV-2 reference genomes. Splicer scales the highly accurate maximum-likelihood approaches implemented in pplacer and EPA-ng to trees with millions of taxa and eliminates the necessity to curate and subsample genomic datasets for real-time classifications. Availability and implementation: Splicer tool and source code are freely available at https://github.com/flu-crew/splicer."
  },
  "lean4-phylo-placement/matoptimize": {
   "authors": ["Cheng Ye", "Bryan Thornlow", "Angie Hinrichs", "Alexander Kramer", "Cade Mirchandani", "Devika Torvi", "Robert Lanfear", "Russell Corbett-Detig", "Yatish Turakhia"],
@@ -15608,7 +15629,8 @@
   ]
  },
  "lean4-phylo-species-tree/astral-x": {
-  "authors": ["Anik Saha", "Md. Shamsuzzoha Bayzid"]
+  "authors": ["Anik Saha", "Md. Shamsuzzoha Bayzid"],
+  "abstract": "Advances in genome sequencing have enabled phylogenomic studies involving tens or even hundreds of thousands of species. However, scalability remains a major computational challenge for statistically consistent species tree inference at this scale. ASTRAL, the most widely used coalescentbased species tree estimator, remains limited by computational and memory bottlenecks that make ultra-large analyses impractical. Here we present ASTRAL-X, a complete algorithmic redesign of the ASTRAL framework that overcomes these computational limitations. By fundamentally redesigning the underlying data representations, algorithms, and computational framework, ASTRAL-X dramatically reduces running time while lowering memory requirements to nearly the size of the input–the asymptotically optimal bound–thereby enabling statistically consistent species tree inference directly from unrooted gene trees at an unprecedented scale. ASTRAL-X preserves ASTRAL’s statistical guarantees and achieves accuracy comparable to state-of-the-art methods across simulated and empirical datasets while reconstructing species trees containing 200,000 and 300,000 taxa in only 5 hours and 12 hours, respectively, using modest computational resources. Notably, ASTRAL-X reconstructed the evolutionary history of 9,524 angiosperm species in only 16 minutes. These results enable statistically consistent coalescent-based species tree inference at the scale demanded by emerging Tree of Life initiatives. ASTRAL-X is publicly available at https://github.com/aaniksahaa/ASTRAL-X."
  },
  "lean4-phylo-species-tree/astrid": {
   "authors": ["Pranjal Vachaspati", "Tandy Warnow"],
@@ -15700,7 +15722,8 @@
  "lean4-phylo-species-tree/binindaemonds2003": {
   "authors": ["Olaf Bininda-Emonds"],
   "venue": "DIMACS Series in Discrete Mathematics and Theoretical Computer Science",
-  "where": "231–242"
+  "where": "231–242",
+  "abstract": "MR P supertre e constructio n i s a n increasingl y popula r techniqu e in th e systemati c biolog y communit y fo r combinin g phylogeneti c informatio n into a singl e outpu t tree . I t doe s s o b y combinin g sourc e tree s tha t ar e ei ther full y o r partiall y overlappin g i n term s o f th e lea f set s (th e consensu s an d supertree settings , respectively) . Althoug h MR P supertre e constructio n ha s strong parallel s t o tru e consensu s techniques , it s behaviou r i n th e consensu s setting i s poorl y known . I therefor e us e simulatio n t o examin e th e behaviou r of MR P supertre e constructio n i n thi s settin g relativ e t o severa l consensu s techniques (strict , semi-strict , majorit y rule , an d Adams- 2 consensus ) wit h well-documented properties . I n reconstructin g a know n mode l tree , M R P su pertree constructio n mos t closel y resemble s majorit y rul e consensu s i n whic h other compatibl e group s ar e retaine d (full y resolve d majorit y rul e consensus) . Both method s produc e highl y resolve d outpu t tree s tha t wer e th e mos t simi lar t o th e mode l tree , bu t als o mor e likel y t o b e incompatibl e wit h o r contai n clades no t foun d o n th e mode l tree . Unlik e full y resolve d majorit y rul e consen sus, however , th e MR P supertre e ma y contai n clade s no t foun d o n an y sourc e tree. Finally , th e MR P supertre e alway s contain s (i.e. , i s a n equall y o r mor e resolved versio n of ) th e strict , semi-strict , and , i n thi s study , 50 % majorit y rule consensu s tree s o f a give n se t o f sourc e trees ."
  },
  "lean4-phylo-species-tree/bonizzoni2005": {
   "authors": ["Paola Bonizzoni", "Gianluca Della Vedova", "Riccardo Dondi"],
@@ -15932,7 +15955,8 @@
  "lean4-phylo-species-tree/chen2003": {
   "authors": ["D. Chen", "L. Diao", "O. Eulenstein", "D. Fernández-Baca", "M. Sanderson"],
   "venue": "DIMACS Series in Discrete Mathematics and Theoretical Computer Science",
-  "where": "135–160"
+  "where": "135–160",
+  "abstract": "Ther e ar e no w man y thousan d phylogeneti c trees , eac h o f whic h constitutes a smal l subtre e o f th e tre e o f life . W e presen t a n approac h tha t allows u s t o integrat e subtree s int o larg e tree s — supertree s — i n a n effor t t o assemble th e tre e o f life . The inpu t t o ou r approac h i s a collectio n o f roote d tree s tha t intersec t pairwise i n thei r lea f sets ; th e goa l i s t o construc t a roote d supertre e tha t retains a s muc h a s possibl e o f th e topologica l informatio n i n th e inpu t trees . This tas k i s complicate d b y inconsistencie s amon g thes e tree s du e t o error s i n their phylogeneti c estimation . We consider th e cas e wher e th e inpu t tree s ar e represente d b y th e cluster s they exhibit . Th e flip problem i s t o find th e minimu m numbe r o f flips neede d to resolv e al l incompatibilities , wher e eac h fli p move s a taxo n int o o r ou t o f a cluster. Th e resultin g cluster s for m a flip supertree. We surve y th e know n complexit y result s fo r th e fli p problem , includin g its NP-completeness . A s a n importan t resul t w e prov e tha t minimum-fli p su pertrees exhibi t eac h cluste r tha t i s present i n ever y inpu t trees . Furthermore , we presen t simulatio n studie s showin g tha t flip supertree s ar e relativel y ac curate whe n compare d t o othe r supertrees , suc h a s MR P supertrees , use d b y biologists."
  },
  "lean4-phylo-species-tree/chen2004": {
   "authors": ["D. Chen", "O. Eulenstein", "D. Fernández-Baca"],
@@ -15952,7 +15976,8 @@
   "abstract": "The input to a supertree problem is a collection of phylogenetic trees that intersect pairwise in their leaf sets; the goal is to construct a single tree that retains as much as possible of the information in the input. This task is complicated by inconsistencies due to errors. We consider the case where the input trees are rooted and are represented by the clusters they exhibit. The problem is to find the minimum number of flips needed to resolve all inconsistencies, where each flip moves a taxon into or out of a cluster. We prove that the minimum-flip problem is N P-complete, but show that it is fixed-parameter tractable and give approximation algorithms for special cases."
  },
  "lean4-phylo-species-tree/chen2025": {
-  "authors": ["Zixuan Chen", "Laura S. Kubatko"]
+  "authors": ["Zixuan Chen", "Laura S. Kubatko"],
+  "abstract": "Composite likelihood methods have long been used in biology to facilitate efficient computation for the high-dimensional, dependent structures commonly present in genetic data. In species-level phylogenetic inference under the multispecies coalescent model, the full likelihood is computationally intractable, while the composite likelihood can be efficiently computed. However, using the composite likelihood instead of the full likelihood in Bayesian inference involves repeated use of data, resulting in overly concentrated posteriors. We develop a method that incorporates an adjustment to the composite likelihood in a Bayesian framework to adjust the approximated posterior distributions so that credible intervals achieve the correct coverage. Both simulated and empirical data are used to show that our method compares favorably with existing methods with respect to both computation time and accuracy."
  },
  "lean4-phylo-species-tree/chifman2015": {
   "authors": ["Julia Chifman", "Laura Kubatko"],
@@ -16339,7 +16364,8 @@
   ]
  },
  "lean4-phylo-species-tree/fastspeciestree": {
-  "authors": ["Jonathan Holmes", "Steven Kelly"]
+  "authors": ["Jonathan Holmes", "Steven Kelly"],
+  "abstract": "The generation of species trees from genomic data is an important step in understanding evolutionary relationships across the tree of life. With the increasing availability of genomic data, species tree inference methods which can easily and rapidly produce accurate species trees from large datasets are required to enable downstream analyses of these resources. Here we present FastSpeciesTree, a fully automated species tree inference method designed to leverage advances in rapid pairwise sequence alignment and scalable phylogenetic inference methods. We show that FastSpeciesTree is able to produce species trees with accuracies equivalent to trees produced through manual-curation and best-practice approaches. We further demonstrate that FastSpeciesTree can produce these high accuracy phylogenies substantially faster than any competitor method. Finally, we show that FastSpeciesTree is capable of building a species tree comprising almost the entirety of the RefSeq databases available proteomes (n = 33285) in less than 12 hours using standard computing resources. FastSpeciesTree is executed as a single command and can be found at https://github.com/OrthoFinder/FastSpeciesTree."
  },
  "lean4-phylo-species-tree/fleischauer2017": {
   "authors": ["Markus Fleischauer", "Sebastian Böcker"],
@@ -16614,7 +16640,8 @@
   "where": "58(1):100–113"
  },
  "lean4-phylo-species-tree/jones2014": {
-  "authors": ["Graham Jones"]
+  "authors": ["Graham Jones"],
+  "abstract": "This article describes a Bayesian method for inferring both species delimitations and species trees under the multispecies coalescent model using DNA sequences from multiple loci. The focus here is on species delimitation with no a priori assignment of individuals to species, and no guide tree. The method uses a new model for the population sizes along the branches of the species tree, and three new operators for sampling from the posterior using the Markov chain Monte Carlo (MCMC) algorithm. The correctness of the moves is demonstrated both by proofs and by tests of the implementation. Current practice, using a pipeline approach to species delimitation under the multispecies coalescent, has been shown to have major problems on simulated data [10]. The same simulated data set is used to demonstrate the accuracy and efficiency of the present method. The method is implemented in a package called STACEY for BEAST2."
  },
  "lean4-phylo-species-tree/jones2017": {
   "authors": ["Graham Jones"],
@@ -16633,7 +16660,8 @@
   "venue": "Systematic Biology"
  },
  "lean4-phylo-species-tree/kamela2020": {
-  "authors": ["Esaie Kuitche Kamela", "Marie Degen", "Shengrui Wang", "Aïda Ouangraoua"]
+  "authors": ["Esaie Kuitche Kamela", "Marie Degen", "Shengrui Wang", "Aïda Ouangraoua"],
+  "abstract": "Constructing accurate gene trees is important, as gene trees play a key role in several biological studies, such as species tree reconstruction, gene functional analysis and gene family evolution studies. The accuracy of these studies is dependent on the accuracy of the input gene trees. Although several methods have been developed for improving the construction and the correction of gene trees by making use of the relationship with a species tree in addition to multiple sequence alignment, there is still a large room for improvement on the accuracy of gene trees and the computing time. In particular, accounting for alternative splicing that allows eukaryote genes to produce multiple transcripts/proteins per gene is a way to improve the quality of multiple sequence alignments used by gene tree reconstruction methods. Current methods for gene tree reconstruction usually make use of a set of transcripts composed of one representative transcript per gene, to generate multiple sequence alignments which are then used to estimate gene trees. Thus, the accuracy of the estimated gene tree depends on the choice of the representative transcripts. In this work, we present an alternative-splicing-aware method called Splicing Homology Transcript (SHT) method to estimate gene trees based on wisely selecting an accurate set of homologous transcripts to represent the genes of a gene family. We introduce a new similarity measure between transcripts for quantifying the level of homology between transcripts by combining a splicing structure-based similarity score with a sequence-based similarity score. We present a new method to cluster transcripts into a set of splicing homology groups based on the new similarity measure. The method is applied to reconstruct gene trees of the Ensembl database gene families, and a comparison with current EnsemblCompara gene trees is performed. The results show that the new approach improves gene tree accuracy thanks to the use of the new similarity measure between transcripts. An implementation of the method as well as the data used and generated in this work are available at https://github.com/UdeS-CoBIUS/SplicingHomologGeneTree/."
  },
  "lean4-phylo-species-tree/karcher2024": {
   "authors": ["Michael D. Karcher", "Cheng Zhang", "Frederic A. Matsen"],
@@ -16665,7 +16693,8 @@
   "abstract": "Duplication-Transfer-Loss (DTL) reconciliation is a powerful method for studying gene family evolution in the presence of horizontal gene transfer. DTL reconciliation seeks to reconcile gene trees with species trees by postulating speciation, duplication, transfer, and loss events. Efficient algorithms exist for finding optimal DTL reconciliations when the gene tree is binary. In practice, however, gene trees are often non-binary due to uncertainty in the gene tree topologies, and DTL reconciliation with non-binary gene trees is known to be NP-hard. In this paper, we present the first exact algorithms for DTL reconciliation with non-binary gene trees. Specifically, we (i) show that the DTL reconciliation problem for non-binary gene trees is fixed-parameter tractable in the maximum degree of the gene tree, (ii) present an exponential-time, but in-practice efficient, algorithm to track and enumerate all optimal binary resolutions of a non-binary input gene tree, and (iii) apply our algorithms to a large empirical data set of over 4,700 gene trees from 100 species to study the impact of gene tree uncertainty on DTL-reconciliation and to demonstrate the applicability and utility of our algorithms. The new techniques and algorithms introduced in this paper will help biologists avoid incorrect evolutionary inferences caused by gene tree uncertainty."
  },
  "lean4-phylo-species-tree/kordi2020": {
-  "authors": ["Misagh Kordi", "Soumya Kundu", "Mukul S. Bansal"]
+  "authors": ["Misagh Kordi", "Soumya Kundu", "Mukul S. Bansal"],
+  "abstract": "Horizontal gene transfer is one of the most important mechanisms for microbial evolution and adaptation. It is well known that horizontal gene transfer can be either additive or replacing depending on whether the transferred gene adds itself as a new gene in the recipient genome or replaces an existing homologous gene. Yet, all existing phylogenetic techniques for the inference of horizontal gene transfer assume either that all transfers are additive or that all transfers are replacing. This limitation not only affects the applicability and accuracy of these methods but also makes it difficult to distinguish between additive and replacing transfers. Here, we address this important problem by formalizing a phylogenetic reconciliation framework that simultaneously models both additive and replacing transfer events. Specifically, we (1) introduce the DTRL reconciliation framework that explicitly models both additive and replacing transfer events, along with gene duplications and losses, (2) prove that the underlying computational problem is NP-hard, (3) perform the first experimental study to assess the impact of replacing transfer events on the accuracy of the traditional DTL reconciliation model (which assumes that all transfers are additive) and demonstrate that traditional DTL reconciliation remains highly robust to the presence of replacing transfers, (4) propose a simple heuristic algorithm for DTRL reconciliation based on classifying transfer events inferred through DTL reconciliation as being replacing or additive, and (5) evaluate the classification accuracy of the heuristic under a range of evolutionary conditions. Thus, this work lays the methodological and algorithmic foundations for estimating DTRL reconciliations and distinguishing between additive and replacing transfers. An implementation of our heuristic for DTRL reconciliation is freely available open-source as part of the RANGER-DTL software package from https://compbio.engr.uconn.edu/software/ranger-dtl/."
  },
  "lean4-phylo-species-tree/kreidl2011-species": {
   "abstract": "In this article we propose a new method, which we name `quartet neighbor joining', or `quartet-NJ', to infer an unrooted species tree on a given set of taxa $T$ from empirical distributions of unrooted quartet gene trees on all four-taxon subsets of $T$. In particular, quartet-NJ can be used to estimate a species tree on $T$ from distributions of gene trees on $T$. The quartet-NJ algorithm is conceptually very similar to classical neighbor joining, and its statistical consistency under the multispecies coalescent model is proven by a variant of the classical `cherry picking'-theorem. In order to demonstrate the suitability of quartet-NJ, coalescent processes on two different species trees (on five resp. nine taxa) were simulated, and quartet-NJ was applied to the simulated gene tree distributions. Further, quartet-NJ was applied to quartet distributions obtained from multiple sequence alignments of 28 proteins of nine prokaryotes."
@@ -17080,7 +17109,8 @@
   ]
  },
  "lean4-phylo-species-tree/qraft": {
-  "authors": ["Ashrafur Rahman", "Anik Saha", "Md. Shamsuzzoha Bayzid"]
+  "authors": ["Ashrafur Rahman", "Anik Saha", "Md. Shamsuzzoha Bayzid"],
+  "abstract": "Species tree inference from multi-locus data under the multispecies coalescent has not kept pace with phylogenomic datasets that now span hundreds of thousands of species. We present QRAFT, a statistically consistent method for estimating species trees by maximizing quartet support on phylogenomic datasets at unprecedented scales. For n taxa and k gene trees, QRAFT achieves near-linear running time of O(kn log2 n) when its recursion is balanced, which is within a polylogarithmic factor of the O(kn) time required simply to read the input. It also achieves asymptotically optimal O(kn) memory, so its memory requirements grow only linearly with the input size. QRAFT infers a million-taxon species tree from 1,000 genes in just three hours using only 298 GB of RAM, 64 CPU threads, and no GPUs. We estimate that the same analysis with ASTRAL-MP, a scalable parallel implementation of the widely used method ASTRAL, would take about 36 years (> 100, 000 times longer) and require prohibitive amounts of memory, far beyond practical computational limits. QRAFT maintains accuracy comparable to, and in many cases better than, leading species tree estimation methods. Notably, QRAFT reconstructed a microbial tree of life comprising 199,330 genomes in just a few hours using modest CPU resources. Thus, QRAFT brings highly accurate statistically consistent coalescent-based species tree inference to the unprecedented million-taxon regime and enables phylogenomic analyses towards the scale of the tree of life. QRAFT is publicly available at https://github.com/risenfromashes/qraft."
  },
  "lean4-phylo-species-tree/qt-weaver": {
   "authors": ["Navid Bin Hasan", "Sohaib", "Md. Shamsuzzoha Bayzid"],
@@ -17088,7 +17118,8 @@
   "where": "150–156"
  },
  "lean4-phylo-species-tree/quanta": {
-  "authors": ["Niloy Kumar Mondal", "Md. Shamsuzzoha Bayzid"]
+  "authors": ["Niloy Kumar Mondal", "Md. Shamsuzzoha Bayzid"],
+  "abstract": "Reconstructing species trees from genome-scale data is challenging due to pervasive gene tree discordance. Maximizing quartet consistency is a widely used approach for species tree inference from multi-locus data. Quartet amalgamation approaches, such as Quartet Fiduccia–Mattheyse (QFM) and Quartet MaxCut (QMC) families, have emerged as highly accurate quartet-based species tree inference techniques, but their reliance on computationally expensive classical bipartitioning heuristics, such as Fiduccia–Mattheyses (FM) and MaxCut, limits their scalability. Here, we introduce QUANTA, a quantum annealing-based quartet amalgamation method that, to our knowledge, represents the first quantum formulation of quartet-based approaches and the first species tree estimation method for multi-locus data that runs on real quantum hardware. At the core of QUANTA is a novel, general formulation of weighted quartet bipartitioning as a quadratic unconstrained binary optimization (QUBO) problem that enables quantum annealing to replace the classical bipartitioning strategies underlying the QFM and QMC families of methods. We prove that our formulation uses the minimum possible number of qubits to represent bipartitions and that its energy function correctly orders satisfied, deferred, and violated quartets for any positive penalty weights. We implemented QUANTA on real D-Wave quantum annealing hardware, and evaluated it on a wide range of simulated and biological datasets. QUANTA achieves accuracy comparable to the state-of-the-art methods, including ASTRAL and wQFM, under challenging evolutionary conditions. We also reanalyzed several biological datasets, including the avian phylogenomic dataset comprising 14,446 genes across 48 genomes, on which QUANTA reconstructed a species tree with a higher quartet score than wQFM. Remarkably, despite running on current noisy intermediate-scale quantum (NISQ) hardware, QUANTA’s bipartition technique achieved 4100× speedup over the FM bipartitioning technique in wQFM on bipartition containing 90–200 taxa, while maintaining comparable tree accuracy. By establishing a theoretically grounded, hardware-independent quantum optimization framework for weighted quartet amalgamation, QUANTA opens a new direction for quantum-assisted phylogenomics and provides a foundation for increasingly scalable and accurate species tree estimation as quantum computing hardware advances. QUANTA is publicly available at https://github.com/QuitttCat/QUANTA-Phylogenomics."
  },
  "lean4-phylo-species-tree/quco": {
   "authors": ["Maryam Rabiee", "Siavash Mirarab"],
@@ -17698,7 +17729,8 @@
   ]
  },
  "lean4-phylo-species-tree/steq": {
-  "authors": ["Prottoy Saha", "Anik Saha", "Mrinmoy Saha Roddur", "Sagor Sikdar", "Nayeem Hasan Anik", "Rezwana Reaz", "Md. Shamsuzzoha Bayzid"]
+  "authors": ["Prottoy Saha", "Anik Saha", "Mrinmoy Saha Roddur", "Sagor Sikdar", "Nayeem Hasan Anik", "Rezwana Reaz", "Md. Shamsuzzoha Bayzid"],
+  "abstract": "Accurate estimation of large-scale species trees from multilocus data in the presence of gene tree discordance remains a major challenge in phylogenomics. Although maximum likelihood, Bayesian, and statistically consistent summary methods can infer species trees with high accuracy, most of these methods are slow and not scalable to large number of taxa and genes. One of the promising ways for enabling largescale phylogeny estimation is distance based estimation methods. Here, we present STEQ, a new statistically consistent, fast, and accurate distance based method to estimate species trees from a collection of gene trees. We used a quartet based distance metric which is statistically consistent under the multi-species coalescent (MSC) model. The running time of STEQ scales as O(kn2 log n), for n taxa and k genes, which is asymptotically faster than the leading summary based methods such as ASTRAL. We evaluated the performance of STEQ in comparison with ASTRAL and wQFM-TREE – two of the most popular and accurate coalescent-based methods. Experimental findings on a collection of simulated and empirical datasets suggest that STEQ enables significantly faster inference of species trees while maintaining competitive accuracy with the best current methods. STEQ is publicly available at https://github.com/prottoysaha99/STEQ."
  },
  "lean4-phylo-species-tree/stoltz2021": {
   "authors": ["Marnus Stoltz", "Boris Baeumer", "Remco Bouckaert", "Colin Fox", "Gordon Hiscott", "David Bryant"],
@@ -17786,7 +17818,8 @@
   ]
  },
  "lean4-phylo-species-tree/svdquintets": {
-  "authors": ["A. Richards"]
+  "authors": ["A. Richards"],
+  "abstract": "Species tree inference is complicated by the fact that different segments have the genome can have evolutionary histories that differ from each other and from the evolutionary history of the species as a whole. One source of this mismatch is incomplete lineage sorting (ILS), which is commonly modeled by the multispecies coalescent process. Here we derive site pattern probabilities under the multispecies coalescent model, the Jukes-Cantor substitution model, and a relaxed molecular clock for five species at a time. As a result, we can demonstrate that the rank results that form the theoretical basis for SVDQuartets also appear to hold for sets of five species. Based on this, we have developed a new species tree inference algorithm: SVDquintets. Comparison with SVDQuartets shows improved species tree inference under a variety of simulated data settings."
  },
  "lean4-phylo-species-tree/swenson2012-gene": {
   "authors": ["Krister M Swenson", "Andrea Doroftei", "Nadia El-Mabrouk"],
@@ -19153,6 +19186,9 @@
    ]
   ]
  },
+ "lean4-phylo-statistics/openai2026": {
+  "abstract": "We establish the exact Kesten–Stigum reconstruction threshold for the ferromagnetic fourstate Potts broadcast model on every regular d-ary tree with d ≥ 2 and every Poisson Galton– Watson tree of mean d > 0. Reconstruction occurs exactly when dλ2 > 1; we prove nonreconstruction at and below the threshold, including equality. In the Poisson model the whole tree is observed and the reconstruction advantage is averaged without conditioning on survival. The proof uses reproducible exact-arithmetic verification of polynomial inequalities."
+ },
  "lean4-phylo-statistics/pamilo1988": {
   "authors": ["P. Pamilo and M. Nei"],
   "venue": "Molecular Biology and Evolution",
@@ -19171,7 +19207,8 @@
  "lean4-phylo-statistics/richards2022-site": {
   "authors": ["A. Richards", "L. Kubatko"],
   "venue": "Journal of Theoretical Biology",
-  "where": "542:111078"
+  "where": "542:111078",
+  "abstract": "The first step in statistical inference of the evolutionary histories of species is developing a probability model that describes the mutation process as accurately and realistically as possible. A major complication of this inference is that different loci on the genome can have histories that diverge from the common species history and each other. The multispecies coalescent process is commonly used to model one source of this divergence, incomplete lineage sorting, or ILS. Chifman and Kubatko (2015) computed the site pattern probabilities for four taxa under a full probability model based on the Jukes-Cantor substitution model when the molecular clock holds. This paper generalizes that work to a relaxed clock model, allowing for mutation rates to differ among species. This will enable better phylogentic inference in cases where the molecular clock does not hold."
  },
  "lean4-phylo-statistics/roch2008": {
   "authors": ["Sébastien Roch"],
