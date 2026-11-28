@@ -18,7 +18,7 @@ author, venue, publisher, institution or country is marked in every view with wh
 the timeline its entries, in the graphs its authors and venues) and the links between two of those;
 a pinned entry is marked in the graphs by its authors and its venue.
 Then come the panel of the pinned entry, author, venue, publisher or link; the search; and the list, of the
-hubs, which open to their families, of the authors, of the publishers, which open to their
+hubs, which open to their families, of the authors, a page at a time, of the publishers, which open to their
 venues (a conference is a venue under Conference, a preprint server one under Preprint), or of the
 countries, which open to their institutions and these to their authors. Last come the open
 questions the papers pose, a row for each hub, which opens to its families: each question under
@@ -28,8 +28,9 @@ itself. Switches narrow the questions by status (open; partial; claimed, in a dr
 solved) and by kind
 (theoretical, experimental), and a question's number is its address.
 A method is named by its name and year, a theory paper by its authors and year. Colour is the hub, shape the kind of paper (round for a method, square for theory), fill the
-status, and size the entry's weight in the citations: its PageRank, in which a citation counts for
-as much as the paper that makes it weighs. Pointing at an entry, in the timeline or the list, marks it in both and shows its card,
+status, and size whether it is starred: a starred paper, on the shorter route through the field,
+is drawn larger, first in its year, and named over its row where the name has room, as a map names
+its cities; in the lists a star follows its name. Pointing at an entry, in the timeline or the list, marks it in both and shows its card,
 with its authors, venue and abstract. A click pins it: the panel shows its authors in the order the
 paper prints them, each with the institutions the paper gives them and their countries, under a
 citation line with its venue, volume, pages, year and publisher, each name a link to its own panel;
@@ -40,9 +41,10 @@ click on the pinned entry, on nothing, or Escape unpins it. The header switches 
 The search dims what does not match, in the views and in the lists. Its words match an entry's name,
 title, authors, year, venue and the institutions of its byline; fields narrow it, each written
 `field:word` or `field:"several words"`: `author`, `institution`, `country`, `venue`, `publisher`,
-`year` (a year, or a span such as `1999-2004`, `2010-` or `-1990`), `hub`, `kind`, `status` and
-`title`. Among the open questions, the words match a question, its status, its note and its
-paper, and the fields `author`, `venue`, `title` and `year` read the paper that poses it. An author with an institution or a country finds the papers whose byline places that author
+`year` (a year, or a span such as `1999-2004`, `2010-` or `-1990`), `hub`, `kind`, `status`,
+`title`, and `is:starred`, which keeps the starred entries and which the switch beside the search
+writes. Among the open questions, the words match a question, its status, its note and its
+paper, and the fields `author`, `venue`, `title`, `year` and `is:starred` read the paper that poses it. An author with an institution or a country finds the papers whose byline places that author
 there. The advanced form beside the search writes the same fields.
 
 The panel of an author gives the institutions their papers in the collection place them at, with

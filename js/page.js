@@ -1,4 +1,14 @@
-import { GROUP, HERE, MOON, ORG, SUN, esc, fold, short } from "./base.js";
+import {
+  GROUP,
+  HERE,
+  MOON,
+  ORG,
+  STAR,
+  SUN,
+  esc,
+  fold,
+  short,
+} from "./base.js";
 import { card, hideCard, placeBy, showCard } from "./card.js";
 import {
   loadLive,
@@ -8,7 +18,13 @@ import {
   readPeople,
   readWorks,
 } from "./data.js";
-import { countryRow, hubRow, personRow, publisherRow } from "./lists.js";
+import {
+  countryRow,
+  hubRow,
+  pagerHtml,
+  personRow,
+  publisherRow,
+} from "./lists.js";
 import { createNetwork } from "./network.js";
 import { paintStats, renderPanel } from "./panel.js";
 import { linkEntries, peopleModel, sameGroup } from "./people.js";
@@ -47,7 +63,7 @@ export function shell(app) {
             <span class="k-item"><i class="sw s-formalized"></i>formalized</span>
             <span class="k-item"><i class="ln out"></i>cites</span>
             <span class="k-item"><i class="ln in"></i>cited by</span>
-            <span class="k-item"><svg class="k-size" viewBox="0 0 20 12" aria-hidden="true"><circle cx="3.5" cy="7" r="2.2"/><circle cx="13.5" cy="6" r="5.2"/></svg>weight (PageRank)</span>
+            <span class="k-item"><svg class="k-size" viewBox="0 0 20 12" aria-hidden="true"><circle cx="3.5" cy="7" r="2.2"/><circle cx="13.5" cy="6" r="5.2"/></svg>starred</span>
           </span>
           <div class="slider">
             <button type="button" class="s-all" id="all-years" disabled>All years</button>
@@ -71,6 +87,7 @@ export function shell(app) {
       <div class="find">
         <div class="q-row">
           <input id="q" type="search" placeholder="Search a method, a title, an author or an institution" aria-label="Search the catalogue" autocomplete="off" />
+          <button type="button" class="q-star" id="q-star" aria-pressed="false" title="Keep only the starred entries">${STAR}Starred only</button>
           <button type="button" class="q-adv" id="q-adv" aria-expanded="false" aria-controls="adv">Advanced</button>
         </div>
         <div class="lists" role="tablist" aria-label="The list">
@@ -156,15 +173,22 @@ export function makeUi(m, els) {
     matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
   const wide = () => matchMedia("(min-width: 1100px)").matches;
   let marked = [];
+  // the classes of each entry marked, for the tags of a list drawn while it is marked
+  let markOf = new Map();
+  const add = (el, cls) => {
+    if (el) {
+      el.classList.add(cls);
+      marked.push([el, cls]);
+    }
+  };
+  const to = (x, cls) => {
+    markOf.set(x, [...(markOf.get(x) || []), cls]);
+    for (const el of [x.node, x.nameEl, ...(x.tags || [])]) add(el, cls);
+  };
   ui.mark = (e) => {
     for (const [el, cls] of marked) el.classList.remove(cls);
     marked = [];
-    const add = (el, cls) => {
-      if (el) {
-        el.classList.add(cls);
-        marked.push([el, cls]);
-      }
-    };
+    markOf = new Map();
     // a pinned author, venue, institution or other group: its entries, and the citations between two
     // of them
     const g = !e && ui.group;
@@ -173,20 +197,23 @@ export function makeUi(m, els) {
     els.graph.classList.toggle("focus", focus);
     if (g) {
       const set = new Set(g.kind === "link" ? linkEntries(g) : g.entries || []);
-      for (const x of set)
-        for (const el of [x.node, ...(x.tags || [])]) add(el, "grp");
+      for (const x of set) to(x, "grp");
       for (const l of ui.links)
         if (set.has(l.source) && set.has(l.target)) links.push([l, "grp"]);
     } else if (e) {
-      for (const el of [e.node, ...(e.tags || [])]) add(el, "sel");
-      for (const x of ui.cites.get(e) || [])
-        for (const el of [x.node, ...(x.tags || [])]) add(el, "out");
-      for (const x of ui.citedBy.get(e) || [])
-        for (const el of [x.node, ...(x.tags || [])]) add(el, "in");
+      to(e, "sel");
+      for (const x of ui.cites.get(e) || []) to(x, "out");
+      for (const x of ui.citedBy.get(e) || []) to(x, "in");
       for (const l of ui.edgesOf.get(e) || [])
         links.push([l, l.source === e ? "out" : "in"]);
     }
     if (ui.timeline) ui.timeline.mark(links, focus);
+  };
+  // the tags of a list just drawn take the marks of their entries
+  ui.markTags = (tags) => {
+    for (const t of tags)
+      for (const cls of markOf.get(ui.byKey.get(t.dataset.key)) || [])
+        add(t, cls);
   };
   ui.hover = (e, place) => {
     if (e === ui.hovered) {
@@ -259,32 +286,6 @@ export function makeUi(m, els) {
         ui.edgesOf.get(x).push(l);
       }
     }
-    // the weight of each entry in the citations: its PageRank, where a citation counts for as much
-    // as the paper that makes it weighs (damping 0.85; a paper citing none spreads its weight evenly)
-    const all = m.entries;
-    const n = all.length;
-    const at = new Map(all.map((e, i) => [e, i]));
-    const src = Int32Array.from(ui.links, (l) => at.get(l.source));
-    const dst = Int32Array.from(ui.links, (l) => at.get(l.target));
-    const out = new Int32Array(n);
-    for (const i of src) out[i] += 1;
-    let pr = new Float64Array(n).fill(1 / n);
-    for (let step = 0; step < 60; step++) {
-      let spread = 0;
-      for (let i = 0; i < n; i++) if (!out[i]) spread += pr[i];
-      const next = new Float64Array(n).fill((0.15 + 0.85 * spread) / n);
-      for (let k = 0; k < src.length; k++)
-        next[dst[k]] += (0.85 * pr[src[k]]) / out[src[k]];
-      pr = next;
-    }
-    const top = Math.max(...pr);
-    all
-      .map((e, i) => [e, pr[i]])
-      .sort((a, b) => b[1] - a[1])
-      .forEach(([e, v], i) => {
-        e.weight = v / top;
-        e.place = i + 1;
-      });
     const byYear = (a, b) => String(a.year).localeCompare(String(b.year));
     for (const list of [...ui.cites.values(), ...ui.citedBy.values()])
       list.sort(byYear);
@@ -350,6 +351,23 @@ async function drawCover(figure) {
   svg.id = "fan";
   svg.removeAttribute("width");
   svg.removeAttribute("height");
+  // the glow of the root, drawn under the tree by an element of the page in its place: the browser
+  // runs the pulse of such an element apart from the page's own work, which it cannot do for a part
+  // of a drawing. A box of the drawing's proportions, centred as the drawing is, holds it.
+  const dot = svg.querySelector(".glow");
+  const vb = svg.viewBox.baseVal;
+  if (dot && vb && vb.width && vb.height) {
+    const at = (name) => dot[name].baseVal.value;
+    const box = document.createElement("span");
+    box.className = "root-box";
+    box.style.aspectRatio = `${vb.width} / ${vb.height}`;
+    const glow = document.createElement("span");
+    glow.className = "root-glow";
+    glow.style.cssText = `--gx:${(at("cx") - vb.x) / vb.width};--gy:${(at("cy") - vb.y) / vb.height};--gd:${(2 * at("r")) / vb.width}`;
+    box.append(glow);
+    figure.prepend(box);
+    figure.classList.add("glows");
+  }
   // the glow of the root pulses while the cover is in sight, and rests once it is scrolled past
   if ("IntersectionObserver" in window)
     new IntersectionObserver(([seen]) =>
@@ -443,7 +461,10 @@ export async function main() {
   foldAll.addEventListener("click", () => {
     const rows = shownRows();
     const open = !rows.some((d) => d.open);
-    for (const d of rows) d.open = open;
+    for (const d of rows) {
+      d.open = open;
+      if (d.dataset.i) openedAuthors[open ? "add" : "delete"](+d.dataset.i);
+    }
     paintFold();
   });
   for (const h of m.hubs) h.el.addEventListener("toggle", paintFold);
@@ -595,7 +616,8 @@ export async function main() {
     if (nets[view]) nets[view].draw();
   }).observe(els.stage);
 
-  // the lists: by hub, by author, by venue
+  // the lists: by hub, by author, by venue, by institution. The authors come a page at a time,
+  // drawn when they are shown (drawAuthors); the venues and the institutions are drawn once.
   const sections = {
     hubs: els.hubs,
     authors: document.getElementById("authors"),
@@ -604,23 +626,130 @@ export async function main() {
   };
   let list = "hubs";
   const built = new Set(["hubs"]);
-  const build = (which) => {
-    if (built.has(which) || !people) return;
-    built.add(which);
-    sections[which].innerHTML =
-      which === "authors"
-        ? people.authors.map(personRow).join("")
-        : which === "venues"
-          ? people.publishers.map(publisherRow).join("")
-          : people.countries.map(countryRow).join("");
-    for (const t of sections[which].querySelectorAll("a.tag[data-key]")) {
+  // the tags of a list joined to their entries, so that pointing at an entry marks them too, and
+  // parted from them when the list is drawn again
+  const tagUp = (root) => {
+    const tags = root.querySelectorAll("a.tag[data-key]");
+    for (const t of tags) {
       const e = ui.byKey.get(t.dataset.key);
       if (e) (e.tags ||= []).push(t);
     }
-    for (const d of sections[which].querySelectorAll("details"))
+    ui.markTags(tags);
+  };
+  const untag = (root) => {
+    for (const t of root.querySelectorAll("a.tag[data-key]")) {
+      const e = ui.byKey.get(t.dataset.key);
+      if (e && e.tags) e.tags = e.tags.filter((x) => x !== t);
+    }
+  };
+  const build = (which) => {
+    if (built.has(which) || !people) return;
+    built.add(which);
+    if (which === "authors") return;
+    const sec = sections[which];
+    sec.innerHTML =
+      which === "venues"
+        ? people.publishers.map(publisherRow).join("")
+        : people.countries.map(countryRow).join("");
+    tagUp(sec);
+    for (const b of sec.querySelectorAll("[data-go]"))
+      b.setAttribute("aria-pressed", "false");
+    for (const d of sec.querySelectorAll("details"))
       d.addEventListener("toggle", paintFold);
     markLists(ui.group);
   };
+
+  // the authors, a page at a time: those the search finds, the most entries first. A row the search
+  // names, or one with few entries found, opens; a row the reader opened stays open from page to
+  // page and from search to search
+  const PAGE = 50;
+  const authorsAt = { page: 0, text: null, drawn: null };
+  const openedAuthors = new Set();
+  let hubHay = null;
+  const findAuthors = () => {
+    const { on, plain, words } = query;
+    if (!on) return people.authors.map((a) => ({ a, show: null, open: false }));
+    hubHay ||= new Map(m.hubs.map((h) => [h, fold(h.title || "")]));
+    // the words name a row when each is in its name, or, for the entries of a hub, in the hub's
+    const named = (...hays) =>
+      plain && words.every((w) => hays.some((h) => h.includes(w)));
+    const found = [];
+    for (const a of people.authors) {
+      const all = named(a.hay);
+      const mine = query.own(a);
+      const show = new Set();
+      for (const e of a.entries)
+        if (
+          all ||
+          named(a.hay, hubHay.get(e.hub)) ||
+          (mine && query.counts(a, e))
+        )
+          show.add(e);
+      if (show.size) found.push({ a, show, open: all || show.size <= 6 });
+    }
+    return found;
+  };
+  const drawAuthors = () => {
+    if (!people) return;
+    const found = findAuthors();
+    if (authorsAt.text !== q.value) authorsAt.page = 0;
+    authorsAt.text = q.value;
+    const pages = Math.max(1, Math.ceil(found.length / PAGE));
+    const page = Math.min(authorsAt.page, pages - 1);
+    authorsAt.page = page;
+    const rows = found.slice(page * PAGE, (page + 1) * PAGE);
+    // the same rows are left as they are, with what the reader opened or closed in them
+    const drawn = `${page}/${pages}:${rows.map(({ a, show }) => `${a.i}.${show ? show.size : "*"}`).join(",")}`;
+    const sec = sections.authors;
+    if (drawn === authorsAt.drawn) return;
+    authorsAt.drawn = drawn;
+    untag(sec);
+    const bar = (at) =>
+      pages > 1 ? pagerHtml("authors", page, pages, found.length, PAGE, at) : "";
+    sec.innerHTML = `${bar("above")}${rows
+      .map(({ a, show, open }) =>
+        personRow(a, show, open || openedAuthors.has(a.i)),
+      )
+      .join("")}${bar("below")}`;
+    tagUp(sec);
+    for (const d of sec.querySelectorAll(":scope > details"))
+      d.addEventListener("toggle", paintFold);
+    markLists(ui.group);
+    paintFold();
+  };
+  // a page chosen in either bar: the bar above the list keeps the focus, and the one below brings
+  // the top of the list into view; a row opened or closed by the reader is remembered
+  sections.authors.addEventListener("click", (ev) => {
+    const b = ev.target.closest("[data-page]");
+    if (b) {
+      const below = Boolean(b.closest(".pager.below"));
+      const step = b.classList.contains("pg-prev")
+        ? ".pg-prev"
+        : b.classList.contains("pg-next")
+          ? ".pg-next"
+          : null;
+      authorsAt.page = +b.dataset.page;
+      drawAuthors();
+      const above = sections.authors.querySelector(".pager.above");
+      if (!above) return;
+      const again =
+        !below && step && above.querySelector(`${step}:not(:disabled)`);
+      (again || above.querySelector("[aria-current]")).focus({
+        preventScroll: true,
+      });
+      if (below)
+        document.querySelector(".find").scrollIntoView({
+          block: "start",
+          behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+            ? "auto"
+            : "smooth",
+        });
+      return;
+    }
+    const row = ev.target.closest("summary")?.parentElement;
+    if (row && row.dataset.i)
+      openedAuthors[row.open ? "delete" : "add"](+row.dataset.i);
+  });
   const showList = (which) => {
     list = which;
     build(which);
@@ -651,12 +780,22 @@ export async function main() {
   };
   const selectGroup = ui.selectGroup;
   // a click pins without moving the page, wherever it is made: what is pinned shows in the panel,
-  // and is marked in the graphs and in the lists
+  // and is marked in the graphs and in the lists, where the buttons that open it are pressed
+  let pressed = [];
+  const GOES = new Set(["author", "venue", "publisher", "institution", "country"]);
   const markLists = (g) => {
-    for (const b of document.querySelectorAll(".hubs.people [data-go]")) {
-      const on = resolve(b.dataset.go) === g;
-      b.classList.toggle("on", on);
-      b.setAttribute("aria-pressed", String(on));
+    for (const b of pressed) {
+      b.classList.remove("on");
+      b.setAttribute("aria-pressed", "false");
+    }
+    pressed = [];
+    if (!g || !GOES.has(g.kind) || g.i == null) return;
+    for (const b of document.querySelectorAll(
+      `.hubs.people [data-go="${g.kind}:${g.i}"]`,
+    )) {
+      b.classList.add("on");
+      b.setAttribute("aria-pressed", "true");
+      pressed.push(b);
     }
   };
   ui.selectGroup = (g) => {
@@ -739,7 +878,7 @@ export async function main() {
     }
     ui.model = people;
     const idle = window.requestIdleCallback || ((f) => setTimeout(f, 300));
-    for (const which of ["authors", "venues", "institutions"])
+    for (const which of ["venues", "institutions"])
       idle(() => build(which), { timeout: 4000 });
     // the search also reads each entry's venue and the institutions of its byline
     for (const e of m.entries) {
@@ -749,7 +888,7 @@ export async function main() {
       );
       e.hay += ` ${v ? v.hay : ""} ${[...new Set(at)].join(" ")}`;
     }
-    offer();
+    if (!adv.hidden) offer();
     stats();
     // a pinned entry's panel names its authors and their institutions once the people are read
     if (ui.selected) renderPanel(ui);
@@ -782,9 +921,11 @@ export async function main() {
       let hits = 0;
       for (const e of h.entries) {
         const ok = test(e);
+        e.matched = ok;
         hits += ok;
         if (e.tag) e.tag.hidden = !ok;
-        for (const el of [e.node]) if (el) el.classList.toggle("off", !ok);
+        for (const el of [e.node, e.nameEl])
+          if (el) el.classList.toggle("off", !ok);
       }
       any = any || hits > 0;
       for (const f of h.el.querySelectorAll(":scope > .h-body .family"))
@@ -801,10 +942,14 @@ export async function main() {
       }
     }
     if (!on) opened.clear();
-    // a citation shows when both its ends match
-    for (const l of ui.links)
-      l.off = on && !(test(l.source) && test(l.target));
-    if (ui.timeline) ui.timeline.search();
+    // a citation shows when both its ends match; the citations are painted again when one changes
+    let moved = false;
+    for (const l of ui.links) {
+      const off = on && !(l.source.matched && l.target.matched);
+      moved ||= off !== Boolean(l.off);
+      l.off = off;
+    }
+    if (ui.timeline && moved) ui.timeline.search();
     if (nets[view]) nets[view].search(query);
     // a country shows with its institutions that match (the lists hidden follow the search when they
     // are shown)
@@ -831,16 +976,17 @@ export async function main() {
         }
         d.hidden = on && !hits;
       }
-    // an author or a publisher shows with the entries that match: its own, or its venues'
-    for (const which of ["authors", "venues"]) {
-      if (!built.has(which) || which !== list) continue;
-      for (const d of sections[which].querySelectorAll(":scope > details")) {
-        const row = goOf(d, which === "authors" ? "author" : "publisher");
+    // the authors, the page of them the search finds
+    if (list === "authors") drawAuthors();
+    // a publisher shows with the entries that match: its own, or its venues'
+    if (built.has("venues") && list === "venues")
+      for (const d of sections.venues.querySelectorAll(":scope > details")) {
+        const row = goOf(d, "publisher");
         const all = named(d.dataset.name);
         const mine = !on || !row || query.own(row);
         let hits = 0;
         for (const f of d.querySelectorAll(".family")) {
-          const venue = which === "venues" ? goOf(f, "venue") : null;
+          const venue = goOf(f, "venue");
           const fAll = all || named(f.dataset.name);
           const fMine = mine && (!venue || query.own(venue));
           let fHits = 0;
@@ -855,13 +1001,12 @@ export async function main() {
           hits += fHits;
         }
         d.hidden = on && !hits;
-        if (on && hits && which === list && !d.open && (all || hits <= 6)) {
+        if (on && hits && !d.open && (all || hits <= 6)) {
           d.open = true;
           opened.add(d);
         }
         if (!on && opened.has(d)) d.open = false;
       }
-    }
     if (on && !query.ready)
       els.note.textContent = peopleFailed
         ? "The authors could not be read."
@@ -870,6 +1015,7 @@ export async function main() {
     else if (els.note.textContent === "No entry matches the search.")
       els.note.textContent = calm;
     if (questions) questions.search(query);
+    paintStar();
     if (adv.hidden === false && document.activeElement === q) fillForm();
   };
   // the catalogs often shorten the authors to "et al.": the full lists in works.json join what
@@ -885,6 +1031,31 @@ export async function main() {
       if (q.value.trim()) filter();
     });
   };
+  // the switch that keeps only the starred entries: it writes is:starred into the search, or takes
+  // it out, and shows whether the search holds it
+  const starBtn = document.getElementById("q-star");
+  const STARRED = /(^|\s)is:("?)([^\s"]*)\2(?=\s|$)/gi;
+  const starOf = (v) => v.length > 0 && v.every((w) => "starred".includes(w));
+  const paintStar = () =>
+    starBtn.setAttribute(
+      "aria-pressed",
+      String(
+        parseQuery(q.value).fields.some((x) => x.f === "is" && starOf(x.v)),
+      ),
+    );
+  starBtn.addEventListener("click", () => {
+    q.value =
+      starBtn.getAttribute("aria-pressed") === "true"
+        ? q.value
+            .replace(STARRED, (all, before, quote, v) =>
+              starOf(fold(v).split(/\s+/)) ? before : all,
+            )
+            .replace(/\s+/g, " ")
+            .trim()
+        : `${q.value.trim()} is:starred`.trim();
+    widen();
+    filter();
+  });
   q.addEventListener("focus", widen);
   q.addEventListener("input", () => {
     widen();
@@ -952,6 +1123,7 @@ export async function main() {
     if (!adv.hidden) {
       fillForm();
       widen();
+      offer();
     }
   });
   for (const h of m.hubs) {
@@ -960,8 +1132,11 @@ export async function main() {
     o.textContent = `${h.depth ? "  " : ""}${h.title || short(h.name)}`;
     adv.elements.hub.append(o);
   }
-  // the names the form offers, once the authors are read
+  // the names the form offers, once the authors are read and the form is first opened
+  let offered = false;
   function offer() {
+    if (offered || !people) return;
+    offered = true;
     const fill = (id, names) => {
       document.getElementById(id).innerHTML = [...new Set(names)]
         .map((n) => `<option value="${esc(n)}"></option>`)

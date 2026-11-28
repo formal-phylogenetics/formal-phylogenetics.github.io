@@ -1,5 +1,6 @@
 import { fmt, glyph, hubStyle, short, svgEl, yearOf } from "./base.js";
 import { placeAt } from "./card.js";
+import { linkPainter } from "./links.js";
 
 export function wireTimeline(svg, ui) {
   svg.addEventListener("pointermove", (ev) => {
@@ -21,9 +22,11 @@ export function wireTimeline(svg, ui) {
 // The timeline: every entry of the catalogs, in the row of its hub, at its year; time runs from
 // left to right, and a citation is a curve from the citing entry back to the entry it cites. Above
 // it, a trim bar chooses the years shown; a year's width grows with its papers. A row per hub, so
-// that a new hub is a new row. The citations at rest are drawn on a canvas under the drawing, each
-// its own stroke, so that where they bundle the ink adds up; the marked ones (what an entry cites
-// and what cites it, or those within a pinned group) are paths over it, a few at a time.
+// that a new hub is a new row. A starred paper, on the shorter route through the field, is drawn
+// larger, first in its year, and named over its row where the name has room, as a map names its
+// cities. The citations at rest are drawn on a canvas under the drawing, each its own stroke, so
+// that where they bundle the ink adds up; the marked ones (what an entry cites and what cites it, or
+// those within a pinned group) are paths over it, a few at a time.
 export function moveGlyph(e) {
   if (e.kind === "method") {
     e.node.setAttribute("cx", fmt(e.px));
@@ -48,8 +51,8 @@ export function createTimeline(els, m, links) {
   const nodes = m.entries.filter((e) => yearOf(e) !== null);
   for (const e of nodes) {
     e.y4 = yearOf(e);
-    // the size says the weight in the citations (PageRank)
-    e.r = 2.6 + 4.4 * Math.sqrt(e.weight || 0);
+    // the size says whether the paper is starred
+    e.r = e.starred ? 5.2 : 3;
   }
   const Y0 = Math.min(...nodes.map((e) => e.y4));
   const Y1 = Math.max(...nodes.map((e) => e.y4)) + 1;
@@ -57,8 +60,12 @@ export function createTimeline(els, m, links) {
   for (const e of nodes) count.set(e.y4, (count.get(e.y4) || 0) + 1);
   const most = Math.max(...count.values());
   const STEP = 13;
+  // the width of the stage: read here, before the drawing is made, so that the page is laid out for
+  // it once, and then as the resize observer gives it (reading it from the page would make the
+  // browser lay the page out there and then)
+  let width = Math.round(els.stage.clientWidth);
   // a narrow screen opens on the recent years; the trim bar reaches the others
-  const narrow = els.stage.clientWidth < 600;
+  const narrow = width < 600;
   const st = { a: narrow ? Math.max(Y0, Y1 - 18) : Y0, b: Y1 };
   const lanes = [];
   m.groups.forEach((g) => {
@@ -73,7 +80,12 @@ export function createTimeline(els, m, links) {
       h,
       nodes
         .filter((e) => e.hub === h)
-        .sort((a, b) => a.y4 - b.y4 || (b.cited || 0) - (a.cited || 0)),
+        .sort(
+          (a, b) =>
+            a.y4 - b.y4 ||
+            b.starred - a.starred ||
+            (b.cited || 0) - (a.cited || 0),
+        ),
     ]),
   );
 
@@ -110,21 +122,42 @@ export function createTimeline(els, m, links) {
     e.node = glyph(e, 0, 0, e.r, hubGroups.get(e.hub));
     e.node.dataset.key = e.key;
   }
+  // the names of the starred papers, over their rows: a method by its name, a theory paper by its
+  // authors, the year being the column's. Their widths are measured on a canvas, which lays nothing
+  // out, and again once the faces are loaded.
+  const gNames = svgEl("g", { class: "keynames" }, svg);
+  for (const e of nodes)
+    if (e.starred) {
+      e.nameEl = svgEl("text", { class: "keyname" }, gNames);
+      e.nameEl.textContent = e.short || e.name.replace(/\s+\d{4}.*$/, "");
+      e.nameEl.dataset.key = e.key;
+    }
+  const ruler = document.createElement("canvas").getContext("2d");
+  const measure = () => {
+    ruler.font = '500 10.5px "Literata", Georgia, serif';
+    let changed = false;
+    for (const e of nodes)
+      if (e.nameEl) {
+        const w = ruler.measureText(e.nameEl.textContent).width;
+        changed ||= w !== e.nameW;
+        e.nameW = w;
+      }
+    return changed;
+  };
+  measure();
+  if (document.fonts) document.fonts.ready.then(() => measure() && schedule());
 
-  // the citations at rest, on the canvas: the ink and its opacity are read from the page once and
-  // again when the theme changes, never at a mark or a layout
+  // the citations at rest, on the canvas (links.js): the ink and its opacity are read from the page
+  // once and again when the theme changes, never at a mark or a layout; what changes while the
+  // timeline is hidden is painted when it shows again
+  const painter = linkPainter(canvas, links, nodes);
   let W = 0;
   let H = 0;
   let tone = null;
+  let unpainted = false;
   const paintLinks = () => {
-    if (!W || svg.hasAttribute("hidden")) return;
-    const r = Math.min(2, window.devicePixelRatio || 1);
-    const cw = Math.round(W * r);
-    const ch = Math.round(H * r);
-    if (canvas.width !== cw || canvas.height !== ch) {
-      canvas.width = cw;
-      canvas.height = ch;
-    }
+    unpainted = !W || svg.hasAttribute("hidden");
+    if (unpainted) return;
     canvas.style.width = `${W}px`;
     canvas.style.height = `${H}px`;
     if (!tone) {
@@ -134,24 +167,7 @@ export function createTimeline(els, m, links) {
         edge: parseFloat(css.getPropertyValue("--edge")) || 0.05,
       };
     }
-    const { ink, edge } = tone;
-    const ctx = canvas.getContext("2d");
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.clearRect(0, 0, cw, ch);
-    ctx.setTransform(r, 0, 0, r, 0, 0);
-    ctx.strokeStyle = ink;
-    ctx.lineWidth = 0.8;
-    for (const l of links) {
-      const p = l.source;
-      const q = l.target;
-      if (!p.vis || !q.vis) continue;
-      const mid = (p.px + q.px) / 2;
-      ctx.globalAlpha = l.off ? edge * 0.08 : edge;
-      ctx.beginPath();
-      ctx.moveTo(p.px, p.py);
-      ctx.bezierCurveTo(mid, p.py, mid, q.py, q.px, q.py);
-      ctx.stroke();
-    }
+    painter.paint(W, H, Math.min(2, window.devicePixelRatio || 1), tone);
   };
   const retone = () => {
     tone = null;
@@ -236,12 +252,12 @@ export function createTimeline(els, m, links) {
 
   const PADY = 6;
   const GAP = 3;
+  // the lines of names over a row, and their height
+  const LINES = 2;
+  const LH = 12;
   const OVH = 62;
-  // the width of the stage, as the resize observer last gave it (reading it from the page would make
-  // the browser lay the page out there and then)
-  let width = 0;
   const dims = () => {
-    const W = Math.max(300, width || Math.round(els.stage.clientWidth));
+    const W = Math.max(300, width);
     const L = W < 560 ? 92 : 122;
     return { W, L, PW: W - L - 14 };
   };
@@ -312,6 +328,7 @@ export function createTimeline(els, m, links) {
         cells.get(e.y4).push(e);
       }
       let rows = 1;
+      const keys = [];
       for (const [y, cell] of cells) {
         const x0 = X(y);
         const w = Math.max(0, X(y + 1) - x0);
@@ -320,12 +337,31 @@ export function createTimeline(els, m, links) {
         cell.forEach((e, i) => {
           e.px = x0 + w / 2 + ((i % cols) - (used - 1) / 2) * STEP;
           e.row = Math.floor(i / cols);
+          if (e.nameEl) keys.push(e);
         });
         rows = Math.max(rows, Math.ceil(cell.length / cols));
       }
-      const height = rows * STEP + 2 * PADY;
+      // the names, from the left: each from the left edge of its glyph, on the lowest line where it
+      // meets no other name; a name with no room is left to the card
+      const ends = [];
+      for (const e of keys.sort((a, b) => a.px - b.px)) {
+        const w = e.nameW || e.nameEl.textContent.length * 5.6;
+        const x = Math.min(e.px - e.r, d.W - 6 - w);
+        let line = 0;
+        while (line < LINES && (ends[line] ?? -Infinity) > x - 7) line++;
+        e.line = line < LINES ? line : -1;
+        if (line < LINES) {
+          ends[line] = x + w;
+          e.nx = x;
+        }
+      }
+      const band = ends.length * LH;
+      const height = band + rows * STEP + 2 * PADY;
       for (const cell of cells.values())
-        for (const e of cell) e.py = top + PADY + e.row * STEP + STEP / 2;
+        for (const e of cell) {
+          e.py = top + band + PADY + e.row * STEP + STEP / 2;
+          if (e.nameEl) e.ny = top + band + PADY - 3 - e.line * LH;
+        }
       const { bg, name } = laneEls.get(h);
       for (const [k, v] of Object.entries({
         x: 2,
@@ -345,6 +381,13 @@ export function createTimeline(els, m, links) {
     for (const e of nodes) {
       e.node.style.display = e.vis ? "" : "none";
       if (e.vis) moveGlyph(e);
+      if (!e.nameEl) continue;
+      const named = e.vis && e.line >= 0;
+      e.nameEl.style.display = named ? "" : "none";
+      if (named) {
+        e.nameEl.setAttribute("x", fmt(e.nx));
+        e.nameEl.setAttribute("y", fmt(e.ny));
+      }
     }
     paintLinks();
     placeMarked();
@@ -583,9 +626,10 @@ export function createTimeline(els, m, links) {
 
   return {
     layout,
-    // the timeline shown again: the rows follow what changed while it was hidden
+    // the timeline shown again: the rows and the citations follow what changed while it was hidden
     wake() {
       if (stale) layRows(dims());
+      else if (unpainted) paintLinks();
     },
     // the citations to mark, each with its class (out, in, grp), and whether the rest fall back
     mark: markLinks,

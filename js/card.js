@@ -28,11 +28,7 @@ export function cardHtml(e, work, waiting) {
       : work
         ? `<p class="t-wait">No abstract is available.</p>`
         : "";
-  const nth = (k) =>
-    `${k}${["th", "st", "nd", "rd"][(k % 100 > 10 && k % 100 < 14) || k % 10 > 3 ? 0 : k % 10]}`;
-  const cited = e.cited
-    ? ` · cited by ${e.cited} in the catalogs${e.place ? `, ${nth(e.place)} by weight` : ""}`
-    : "";
+  const cited = e.cited ? ` · cited by ${e.cited} in the catalogs` : "";
   return `<div class="t-head"><span class="t-name k-${e.kind}">${esc(e.name)}</span><span class="t-kind">${e.starred ? "★ starred · " : ""}${e.kind}</span></div>
     <div class="t-title">${esc(e.title)}</div>
     <div class="t-by">${esc(who)}${e.year ? ` (${esc(e.year)})` : ""}${esc(venue)}</div>

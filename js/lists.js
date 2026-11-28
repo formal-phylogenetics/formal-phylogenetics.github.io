@@ -10,8 +10,8 @@ import {
 } from "./base.js";
 import { chipOf } from "./panel.js";
 
-export function tagHtml(e, extra = "", own = false) {
-  return `<a class="tag k-${e.kind} ${e.named ? "named" : "cite"} s-${e.status}${e.starred ? " starred" : ""}${extra}${own ? " hub-c" : ""}"${own ? ` style="${hubStyle(e.hub)}"` : ""} data-key="${esc(e.key)}" href="${esc(e.url || "#")}" target="_blank" rel="noopener" aria-label="${esc(`${e.name}${e.starred ? ", starred" : ""}: ${e.title}`)}">${esc(e.name)}</a>`;
+export function tagHtml(e, extra = "", own = false, hidden = false) {
+  return `<a${hidden ? " hidden" : ""} class="tag k-${e.kind} ${e.named ? "named" : "cite"} s-${e.status}${e.starred ? " starred" : ""}${extra}${own ? " hub-c" : ""}"${own ? ` style="${hubStyle(e.hub)}"` : ""} data-key="${esc(e.key)}" href="${esc(e.url || "#")}" target="_blank" rel="noopener" aria-label="${esc(`${e.name}${e.starred ? ", starred" : ""}: ${e.title}`)}">${esc(e.name)}</a>`;
 }
 
 export function hubRow(h) {
@@ -48,24 +48,52 @@ export function hubRow(h) {
 // the site's other data from the library of papers.
 
 // the lists of the authors and of the publishers with their venues, each a row that opens to its
-// entries; a button opens the author's or the venue's panel
-export function personRow(a) {
+// entries; a button opens the author's or the venue's panel. An author's row shows the entries of
+// show (all of them without it), and is open when open is.
+export function personRow(a, show = null, open = false) {
   // the author's entries in the hubs that hold them, the hub of the most entries first
   const byHub = new Map();
   for (const e of [...a.entries].sort(yearSort)) {
     if (!byHub.has(e.hub)) byHub.set(e.hub, []);
     byHub.get(e.hub).push(e);
   }
+  const shown = (e) => !show || show.has(e);
   const hubs = [...byHub]
     .sort(
       (x, y) => y[1].length - x[1].length || x[0].name.localeCompare(y[0].name),
     )
     .map(
       ([h, list]) =>
-        `<div class="family" data-name="${esc(fold(`${a.name} ${h.title || ""}`))}"><h4>${esc(h.title || short(h.name))} <span class="f-n">${list.length}</span></h4><div class="tags">${list.map((e) => tagHtml(e, "", true)).join("")}</div></div>`,
+        `<div class="family"${list.some(shown) ? "" : " hidden"}><h4>${esc(h.title || short(h.name))} <span class="f-n">${list.length}</span></h4><div class="tags">${list.map((e) => tagHtml(e, "", true, !shown(e))).join("")}</div></div>`,
     )
     .join("");
-  return `<details class="hub grp" data-name="${esc(fold(`${a.name} ${a.short}`))}"><summary><span class="h-name" title="${esc(a.name)}">${esc(a.short)}</span><span class="h-count">${a.entries.length}</span>${CHEVRON}</summary><div class="h-body"><button type="button" class="p-open" data-go="author:${a.i}">Profile, co-authors and venues</button>${hubs}</div></details>`;
+  return `<details class="hub grp" data-i="${a.i}"${open ? " open" : ""}><summary><span class="h-name" title="${esc(a.name)}">${esc(a.short)}</span><span class="h-count">${a.entries.length}</span>${CHEVRON}</summary><div class="h-body"><button type="button" class="p-open" data-go="author:${a.i}" aria-pressed="false">Profile, co-authors and venues</button>${hubs}</div></details>`;
+}
+
+// The pages of a long list: where the reader is, and a button for the first page, the last, and
+// those around the one shown, always as many, so that the buttons stay where they are from page to
+// page. The page is counted from 0; at is "above" or "below" the list.
+export function pagerHtml(what, page, pages, total, size, at) {
+  const first = page * size + 1;
+  const last = Math.min(total, first + size - 1);
+  const n = (x) => x.toLocaleString("en");
+  const slots =
+    pages <= 7
+      ? [...Array(pages).keys()]
+      : page < 4
+        ? [0, 1, 2, 3, 4, null, pages - 1]
+        : page > pages - 5
+          ? [0, null, pages - 5, pages - 4, pages - 3, pages - 2, pages - 1]
+          : [0, null, page - 1, page, page + 1, null, pages - 1];
+  const step = (to, label, cls) =>
+    `<button type="button" class="pg-step ${cls}" data-page="${to}" aria-label="${label}"${to < 0 || to >= pages ? " disabled" : ""}>${CHEVRON}</button>`;
+  return `<nav class="pager ${at}" aria-label="Pages of the ${what}${at === "below" ? ", after the list" : ""}"><p class="pg-at">${n(first)}–${n(last)} of ${n(total)} ${what}</p><div class="pg-track">${step(page - 1, "Previous page", "pg-prev")}${slots
+    .map((p) =>
+      p === null
+        ? '<span class="pg-gap" aria-hidden="true">…</span>'
+        : `<button type="button" data-page="${p}" aria-label="Page ${p + 1}"${p === page ? ' aria-current="page"' : ""}>${p + 1}</button>`,
+    )
+    .join("")}${step(page + 1, "Next page", "pg-next")}</div></nav>`;
 }
 
 // a country, opening to its institutions, each with its authors and the years they were there

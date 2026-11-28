@@ -148,9 +148,11 @@ type, hairlines, and colour spent only where it carries information.
 
 One visual language runs through every view, list, chip and card. Colour is the hub. Shape is the
 kind of paper: round for a method, square for theory. Fill is the status: solid once formalized,
-half while in progress, dotted when partly covered, hollow to do. What an entry cites is drawn in
-ink, what cites it in amber. A reader who learns these four encodings once can read the timeline,
-the graphs and the lists without a legend.
+half while in progress, dotted when partly covered, hollow to do. Size is the star: a starred
+paper, on the shorter route through the field, is drawn larger in the timeline and named over its
+row, as a map names its cities; in the lists a star follows its name. What an entry cites is drawn
+in ink, what cites it in amber. A reader who learns these encodings once can read the timeline, the
+graphs and the lists without a legend.
 
 The density is that of a well-set reference work: compact, labelled, legible at a glance and in
 bulk. Nothing is raised, glowing or ornamental; the data carries the colour, and the chrome stays
@@ -221,6 +223,8 @@ labels, tags, lists, controls. Numbers are tabular throughout, lining in figures
 - **Body** (400, 1rem, 1.55): page text and the search field.
 - **Body Small** (400, 0.82–0.86rem, 1.35–1.4): panel content, bylines, citation lines, lists.
 - **Tag** (500, 0.8rem, 1): entry tags and chips; 0.76rem in a panel.
+- **Key name** (500, 10.5px, Literata, Ink Secondary): the name of a starred paper over its row of
+  the timeline; a method by its name, a theory paper by its authors, the year being the column's.
 - **Label** (600, 0.7rem, 0.1em, uppercase): section heads in panels ("Authors", "Cites"), the
   panel's meta line, and the stat and credit labels.
 
@@ -270,12 +274,13 @@ pointer casts a shadow.
 Small, consistent corners: 6px for tags, chips and tab segments; 8px for the floating card and the
 tab track; 10px for the panel; full pills for buttons and identifier links. Borders are 1px
 hairlines. The entry mark is an 8px shape with a 1.5px border in the hub colour: a circle for a
-method, a square with 1.5px corners for theory, filled to show the status.
+method, a square with 1.5px corners for theory, filled to show the status. In the timeline the mark
+has two sizes: a radius of 5.2px for a starred paper and 3px for every other.
 
 ### Named Rules
 **The Mark Grammar Rule.** Round is a method, square is theory; solid is formalized, half is in
-progress, dotted is partly covered, hollow is to do. These shapes and fills mean nothing else
-anywhere on the site.
+progress, dotted is partly covered, hollow is to do; large is starred. These shapes, fills and sizes
+mean nothing else anywhere on the site.
 
 ## Components
 
@@ -306,7 +311,9 @@ anywhere on the site.
 
 ### Inputs / Fields
 - **Search:** no box: an underline in Ink Faint that turns ink on focus, 8px 2px padding, a muted
-  placeholder.
+  placeholder. Beside it two text buttons in Ink Muted: "Starred only", a switch with an outlined
+  star that fills and turns ink while on, which writes `is:starred` into the search; and "Advanced".
+  On a phone the field takes its line and the buttons the line under it.
 - **Advanced search:** a grid of labelled fields, each an uppercase Label over an underlined input
   or select, between two hairline rules.
 
@@ -314,6 +321,11 @@ anywhere on the site.
 - **Segmented switches:** the view and list tabs sit in a track tinted 5% ink with 8px corners;
   segments are 28px high, muted text, and the selected one is Card Paper with ink text and the
   1px tab shadow.
+- **Pager:** the authors come a page at a time, with a bar above the list and one below it: the
+  range shown ("1–50 of … authors") in Ink Muted on the left, and on the right the pages in the
+  same track as the switches, the current one selected as a tab is: the first page, the last,
+  those around the current one and a "…" for each gap, always as many buttons, between chevrons for
+  the previous and the next page.
 - **Links:** inherit the text colour, underlined in Ink Faint at a 0.2em offset; the underline takes
   the text colour on hover.
 

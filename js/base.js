@@ -124,6 +124,10 @@ export const SUN =
 export const MOON =
   '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 10.1A5.6 5.6 0 0 1 5.9 2.8a5.6 5.6 0 1 0 7.3 7.3z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>';
 
+// a star: the icon of the switch that keeps only the starred entries
+export const STAR =
+  '<svg class="ico-star" viewBox="0 0 12 12" aria-hidden="true"><path d="M6.00 1.20L7.38 4.51L10.95 4.79L8.23 7.12L9.06 10.61L6.00 8.74L2.94 10.61L3.77 7.12L1.05 4.79L4.62 4.51Z" stroke-linejoin="round"/></svg>';
+
 export const CROSS =
   '<svg class="ico-x" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3L3 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
 

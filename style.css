@@ -295,9 +295,52 @@ a:hover {
   max-width: 520px;
 }
 .cover {
+  position: relative;
+  isolation: isolate;
   margin: 0;
 }
-.cover.away .glow {
+/* the glow of the root, under the tree: a box of the drawing's proportions, centred in the figure as
+   the drawing is, and in it the glow at the root, sized and placed as fractions of the drawing */
+.cover.glows .ft .glow {
+  display: none;
+}
+.root-box {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: -1;
+  height: 100%;
+  translate: -50% 0;
+  pointer-events: none;
+}
+.root-glow {
+  position: absolute;
+  left: calc(var(--gx) * 100%);
+  top: calc(var(--gy) * 100%);
+  width: calc(var(--gd) * 100%);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--glow-1) 95%, transparent) 0%,
+    color-mix(in srgb, var(--glow-2) 30%, transparent) 50%,
+    color-mix(in srgb, var(--glow-2) 0%, transparent) 100%
+  );
+}
+@media (prefers-reduced-motion: no-preference) {
+  .root-glow {
+    animation: root-pulse 3.6s ease-in-out 1.2s infinite;
+  }
+}
+@keyframes root-pulse {
+  50% {
+    transform: scale(1.18);
+    opacity: 0.75;
+  }
+}
+.cover.away .glow,
+.cover.away .root-glow {
   animation-play-state: paused;
 }
 .cover #fan {
@@ -410,11 +453,21 @@ a:hover {
   flex: 1;
   align-items: flex-end;
   gap: var(--s3);
-  max-width: 520px;
+  max-width: 660px;
 }
 .q-row #q {
   flex: 1;
   max-width: none;
+}
+/* on a phone the field takes the line, and its two switches the line under it */
+@media (max-width: 560px) {
+  .q-row {
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+  .q-row #q {
+    flex-basis: 100%;
+  }
 }
 .q-adv {
   flex: none;
@@ -430,6 +483,37 @@ a:hover {
 .q-adv:hover,
 .q-adv[aria-expanded="true"] {
   color: var(--ink);
+}
+/* the switch that keeps only the starred entries: a star, filled while it is on */
+.q-star {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 5px;
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-3);
+  font: inherit;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.q-star:hover,
+.q-star[aria-pressed="true"] {
+  color: var(--ink);
+}
+.ico-star {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+}
+.q-star[aria-pressed="true"] .ico-star {
+  fill: currentColor;
 }
 
 /* the advanced search: the fields in a grid, each a label over an underlined input */
@@ -1254,6 +1338,31 @@ a:hover {
 #graph .lanename.subname {
   font-size: 12px;
 }
+/* the names of the starred papers, over their rows, in the face that names things; marked as their
+   glyphs are, and dimmed with them */
+#graph .keyname {
+  font:
+    500 10.5px "Literata",
+    Georgia,
+    serif;
+  fill: var(--ink-2);
+  cursor: pointer;
+}
+#graph.focus .keyname {
+  fill-opacity: 0.22;
+}
+#graph .keyname:is(.sel, .out, .in, .grp) {
+  fill-opacity: 1;
+}
+#graph .keyname:is(.sel, .out, .grp) {
+  fill: var(--ink);
+}
+#graph .keyname.in {
+  fill: var(--amber);
+}
+#graph .keyname.off {
+  fill-opacity: 0.14 !important;
+}
 /* the citations at rest, drawn on a canvas under the timeline at the opacity --edge; when an entry or
    a group is marked they fall back to a fraction of it (--edge-dim) and the marked ones are drawn
    over them as paths */
@@ -1335,17 +1444,23 @@ a:hover {
       stroke-opacity 0.2s;
   }
   #graph.glide .edges,
+  #graph.glide .keynames,
   .tl-links.glide {
     opacity: 0;
   }
   #graph .edges,
+  #graph .keynames,
   .tl-links.glide {
     transition: opacity 0.3s ease;
   }
   #graph.pending .glyph,
   #graph.pending .edges,
+  #graph.pending .keynames,
   .tl-links.pending {
     opacity: 0;
+  }
+  #graph.enter .keynames {
+    animation: fade 0.6s ease 1.1s both;
   }
   #graph.enter .glyph {
     animation: pop 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) var(--d, 0ms) both;
@@ -1940,6 +2055,77 @@ svg[hidden] {
 .hubs.people > details {
   content-visibility: auto;
   contain-intrinsic-size: auto 46px;
+}
+
+/* the pages of the authors, above the list and below it: where the reader is, and the pages near
+   it in the track of the switches */
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2) var(--s4);
+  margin: var(--s4) 0 var(--s2);
+}
+.pager.below {
+  margin: var(--s4) 0 0;
+}
+.pg-at {
+  margin: 0;
+  padding-left: var(--s2);
+  font-size: 0.8rem;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+.pg-track {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 8px;
+  background: color-mix(in oklab, var(--ink) 5%, transparent);
+}
+.pg-track button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  min-height: 28px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--ink-3);
+  font: inherit;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.pg-track button:hover:not(:disabled) {
+  color: var(--ink);
+}
+.pg-track button[aria-current="page"] {
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 1px 2px color-mix(in oklab, var(--ink) 12%, transparent);
+  cursor: default;
+}
+.pg-track button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+.pg-track button:disabled {
+  cursor: default;
+  opacity: 0.35;
+}
+.pg-prev .chev {
+  transform: rotate(180deg);
+}
+.pg-gap {
+  min-width: 20px;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--ink-3);
 }
 
 @media (max-width: 760px) {

@@ -210,6 +210,11 @@ export function questionsView(section, data, m, onReveal) {
           return holds(fold(STATE[x.q.state]), v);
         case "kind":
           return holds(x.q.kind, v);
+        // is:starred keeps the questions of the starred papers
+        case "is": {
+          const e = x.s.entry && byKey.get(x.s.entry);
+          return !holds("starred", v) || Boolean(e && e.starred);
+        }
         case "year": {
           const span = yearSpan(raw);
           const y = parseInt(x.s.year, 10);
