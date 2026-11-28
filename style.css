@@ -1493,7 +1493,8 @@ a:hover {
   gap: 6px var(--s5);
   padding: var(--s2) 0;
 }
-.family h4 {
+.family h4,
+.q-fam > h3 {
   margin: 0;
   padding-top: 5px;
   font:
@@ -1751,7 +1752,8 @@ a.tag:hover {
   flex-basis: 100%;
 }
 .views,
-.lists {
+.lists,
+.q-seg {
   display: inline-flex;
   gap: 2px;
   padding: 2px;
@@ -1759,7 +1761,8 @@ a.tag:hover {
   background: color-mix(in oklab, var(--ink) 5%, transparent);
 }
 .views button,
-.lists button {
+.lists button,
+.q-seg button {
   white-space: nowrap;
   min-height: 28px;
   padding: 0 10px;
@@ -1772,17 +1775,20 @@ a.tag:hover {
   cursor: pointer;
 }
 .views button:hover,
-.lists button:hover {
+.lists button:hover,
+.q-seg button:hover {
   color: var(--ink);
 }
 .views button[aria-selected="true"],
-.lists button[aria-selected="true"] {
+.lists button[aria-selected="true"],
+.q-seg button[aria-pressed="true"] {
   background: var(--card);
   color: var(--ink);
   box-shadow: 0 1px 2px color-mix(in oklab, var(--ink) 12%, transparent);
 }
 .views button:focus-visible,
-.lists button:focus-visible {
+.lists button:focus-visible,
+.q-seg button:focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 1px;
 }
@@ -1946,5 +1952,276 @@ svg[hidden] {
   }
   .fold-all {
     margin-left: auto;
+  }
+}
+
+/* The open questions: a row for each hub, opening to its families; in each, the papers that pose
+   the questions, each question hung on its number, with its status, where the paper poses it, and
+   what has been reported since. A draft that takes questions up follows them, set in to their
+   text. */
+.qs {
+  margin-top: var(--s7);
+  padding-top: var(--s5);
+  border-top: 1px solid var(--rule);
+}
+.q-heading {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  margin: 0;
+  font:
+    600 0.7rem "IBM Plex Sans",
+    sans-serif;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.q-heading::before {
+  content: "";
+  width: 14px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--ink-4);
+}
+.q-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s5);
+  max-width: 44rem;
+  margin-top: var(--s4);
+}
+.q-fold {
+  margin-top: -6px;
+}
+.q-about {
+  max-width: 31rem;
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.q-about em {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--ink);
+}
+/* the switches, a label before each */
+.q-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2) var(--s5);
+  margin-top: var(--s4);
+}
+.q-filter {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+}
+.q-seg {
+  justify-self: start;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.q-filter > span {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.q-n {
+  margin-left: 6px;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+.q-n:empty {
+  display: none;
+}
+.q-seg button[aria-pressed="true"] .q-n {
+  color: var(--ink-2);
+}
+.q-main > .q-wait {
+  margin-top: var(--s4);
+}
+.q-main > .q-none {
+  margin-top: var(--s4);
+}
+.q-fam {
+  padding: var(--s3) 0;
+}
+.q-srcs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s5);
+  min-width: 0;
+}
+/* each line of text near 75 characters at its own size */
+.q-cite {
+  max-width: 36.6rem;
+}
+.q-cite > h4 {
+  margin: 0;
+  font: inherit;
+}
+.q-title {
+  font:
+    500 0.95rem/1.35 "Literata",
+    Georgia,
+    serif;
+  color: var(--ink);
+  text-decoration: none;
+}
+a.q-title:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--ink-3);
+}
+.q-by {
+  margin: 3px 0 0;
+  font-size: 0.76rem;
+  line-height: 1.4;
+  color: var(--ink-3);
+}
+/* the parts of a line, a faint dot between them, which ends the line where the line wraps */
+.q-by > span + span::before,
+.q-meta > span + span::before {
+  content: "· ";
+  margin-left: 0.4em;
+  word-spacing: 0.14em;
+  color: var(--ink-4);
+}
+.q-last {
+  white-space: nowrap;
+}
+.q-by > .tag {
+  margin: 3px 0 0 var(--s2);
+  vertical-align: middle;
+}
+.q-by a,
+.q-meta a,
+.q-note a {
+  color: var(--ink-2);
+  text-decoration-color: var(--ink-4);
+}
+.q-by a:hover,
+.q-meta a:hover,
+.q-note a:hover {
+  color: var(--ink);
+  text-decoration-color: currentColor;
+}
+/* a draft follows the questions it takes up, set in to their text */
+.q-src.draft {
+  margin-left: 3.6rem;
+}
+.q-src.draft .q-title {
+  font-size: 0.9rem;
+}
+.q-list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s4);
+  margin: var(--s3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.q-src.draft .q-list {
+  margin-left: -3.6rem;
+}
+.q-item {
+  display: grid;
+  grid-template-columns: 3.6rem minmax(0, 33rem);
+  margin: -6px -8px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  scroll-margin-top: 30vh;
+}
+.q-id {
+  align-self: start;
+  justify-self: start;
+  padding-top: 0.16rem;
+  font-size: 0.74rem;
+  line-height: 1.4;
+  color: var(--ink-3);
+  text-decoration: none;
+}
+.q-id:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+.q-text {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+.q-meta {
+  margin: 3px 0 0;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--ink-3);
+}
+.q-state {
+  font-weight: 600;
+  color: var(--ink);
+}
+.q-note {
+  max-width: 29rem;
+  margin: 5px 0 0;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+.q-links {
+  white-space: nowrap;
+}
+.q-links > a + a {
+  margin-left: 0.6em;
+}
+.q-raises {
+  white-space: normal;
+}
+/* the status: an open question in ink, a partly answered one a step lighter, an answered one
+   lighter again, its question with it */
+.q-item.s-partial .q-state {
+  color: var(--ink-2);
+}
+.q-item.s-answered .q-state {
+  color: var(--ink-3);
+}
+.q-item.s-answered .q-text {
+  color: var(--ink-2);
+}
+/* the question the address names: marked, the mark settling to a tint */
+.q-item.hit {
+  background: color-mix(in oklab, var(--ink) 5%, transparent);
+  animation: q-hit 2.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes q-hit {
+  from {
+    background: color-mix(in oklab, var(--ink) 13%, transparent);
+  }
+}
+
+@media (max-width: 760px) {
+  .q-item {
+    grid-template-columns: 3.1rem minmax(0, 1fr);
+  }
+  .q-src.draft {
+    margin-left: 3.1rem;
+  }
+  .q-src.draft .q-list {
+    margin-left: -3.1rem;
+  }
+}
+/* where the switches do not fit on one line, their segments wrap inside their track */
+@media (max-width: 560px) {
+  .q-seg {
+    flex-wrap: wrap;
+    overflow: visible;
   }
 }

@@ -40,10 +40,12 @@ others named in the footer) are references for that curation, credited, not mirr
   soon as it is pushed; it falls back on `data/catalogue.json` when GitHub cannot be reached.
 - Everything else it shows (citations, works and their bylines, people, institutions, profiles)
   comes from files in `data/`, exported from the collection's curated library of papers, which is
-  private. The page queries no service when it is visited.
+  private; the open questions come from the catalogue of research questions in the public
+  random-notes repository, whose drafts they link. The page queries no service when it is visited.
 - The views: a timeline of citations, a co-authorship graph and an
-  author-venue graph, lists by hub, author, venue and institution, a search with fields, and a
-  panel for each entry, author, venue, publisher, institution and country.
+  author-venue graph, lists by hub, author, venue and institution, the open questions the papers
+  pose, a search with fields, and a panel for each entry, author, venue, publisher, institution and
+  country.
 
 ## Capabilities and Constraints
 
@@ -72,7 +74,7 @@ others named in the footer) are references for that curation, credited, not mirr
 ## Evidence on Hand
 
 - The data in `data/` (`catalogue.json`, `citations.json`, `works.json`, `people.json`,
-  `profiles.json`) and the hubs' catalogs on GitHub.
+  `profiles.json`, `questions.json`) and the hubs' catalogs on GitHub.
 - `assets/share.png` (the image shown when the page is shared), `assets/icon.svg` and
   `assets/apple-touch-icon.png`.
 - No usage figures, testimonials or endorsements exist; none may be invented.

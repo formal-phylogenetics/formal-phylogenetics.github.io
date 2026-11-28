@@ -20,7 +20,12 @@ a pinned entry is marked in the graphs by its authors and its venue.
 Then come the panel of the pinned entry, author, venue, publisher or link; the search; and the list, of the
 hubs, which open to their families, of the authors, of the publishers, which open to their
 venues (a conference is a venue under Conference, a preprint server one under Preprint), or of the
-countries, which open to their institutions and these to their authors.
+countries, which open to their institutions and these to their authors. Last come the open
+questions the papers pose, a row for each hub, which opens to its families: each question under
+the paper that poses it, with its status, where the paper poses it and what has been reported
+since, and a draft of random-notes that takes questions up after them, with the questions it poses
+itself. Switches narrow the questions by status (open, partly answered, answered) and by kind
+(theoretical, experimental), and a question's number is its address.
 A method is named by its name and year, a theory paper by its authors and year. Colour is the hub, shape the kind of paper (round for a method, square for theory), fill the
 status, and size the entry's weight in the citations: its PageRank, in which a citation counts for
 as much as the paper that makes it weighs. Pointing at an entry, in the timeline or the list, marks it in both and shows its card,
@@ -35,7 +40,8 @@ The search dims what does not match, in the views and in the lists. Its words ma
 title, authors, year, venue and the institutions of its byline; fields narrow it, each written
 `field:word` or `field:"several words"`: `author`, `institution`, `country`, `venue`, `publisher`,
 `year` (a year, or a span such as `1999-2004`, `2010-` or `-1990`), `hub`, `kind`, `status` and
-`title`. An author with an institution or a country finds the papers whose byline places that author
+`title`. Among the open questions, the words match a question, its status, its note and its
+paper, and the fields `author`, `venue`, `title` and `year` read the paper that poses it. An author with an institution or a country finds the papers whose byline places that author
 there. The advanced form beside the search writes the same fields.
 
 The panel of an author gives the institutions their papers in the collection place them at, with
@@ -68,14 +74,15 @@ and [Europe PMC](https://europepmc.org), or, where none gives the abstract, from
 - `js/`: the modules of `app.js`: `base.js` (the constants and small helpers), `data.js` (reading
   the catalogs and the data), `timeline.js`, `card.js` (the card of an entry),
   `people.js` (the authors, venues, publishers and institutions), `network.js` (the graphs of the
-  people), `panel.js`, `lists.js` (the rows of the lists), `query.js` (the search) and `page.js` (the
-  page and its wiring);
+  people), `panel.js`, `lists.js` (the rows of the lists), `questions.js` (the open questions),
+  `query.js` (the search) and `page.js` (the page and its wiring);
 - `data/`: the data, written from the library: `catalogue.json`, the catalogs the page falls back on
   when GitHub cannot be reached; `citations.json`, the citations between the entries; `works.json`,
   the authors, venue and abstract of each entry; `people.json`, the authors, the venues with their
   publishers, the institutions with the authors and the papers their bylines place there, and the
   co-authorship with its layout; `profiles.json`, read when a panel shows one,
-  the profiles of the authors and the venues;
+  the profiles of the authors and the venues; `questions.json`, the open questions, written from the catalogue of research questions in
+  [random-notes](https://github.com/vltanh/random-notes/blob/main/formal-phylogenetics/catalogue.xlsx);
 - `assets/`: `tree.svg`, the drawing of the cover: a phylogeny as a fan, its tips spread evenly
   over two unequal sides in the warm and the cool hues of the palette, swept along each side, with its animation (the
   tree grows out from its root, each lineage at its own rate, the tips' buds open as they are
