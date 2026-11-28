@@ -24,7 +24,8 @@ countries, which open to their institutions and these to their authors. Last com
 questions the papers pose, a row for each hub, which opens to its families: each question under
 the paper that poses it, with its status, where the paper poses it and what has been reported
 since, and a draft of random-notes that takes questions up after them, with the questions it poses
-itself. Switches narrow the questions by status (open, partly answered, answered) and by kind
+itself. Switches narrow the questions by status (open; partial; claimed, in a draft or a preprint;
+solved) and by kind
 (theoretical, experimental), and a question's number is its address.
 A method is named by its name and year, a theory paper by its authors and year. Colour is the hub, shape the kind of paper (round for a method, square for theory), fill the
 status, and size the entry's weight in the citations: its PageRank, in which a citation counts for

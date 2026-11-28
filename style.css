@@ -2001,11 +2001,6 @@ svg[hidden] {
   line-height: 1.5;
   color: var(--ink-2);
 }
-.q-about em {
-  font-style: normal;
-  font-weight: 600;
-  color: var(--ink);
-}
 /* the switches, a label before each */
 .q-filters {
   display: flex;
@@ -2185,15 +2180,16 @@ a.q-title:hover {
 .q-raises {
   white-space: normal;
 }
-/* the status: an open question in ink, a partly answered one a step lighter, an answered one
+/* the status: an open question in ink; a partial or claimed one a step lighter; a solved one
    lighter again, its question with it */
-.q-item.s-partial .q-state {
+.q-item.s-partial .q-state,
+.q-item.s-claimed .q-state {
   color: var(--ink-2);
 }
-.q-item.s-answered .q-state {
+.q-item.s-solved .q-state {
   color: var(--ink-3);
 }
-.q-item.s-answered .q-text {
+.q-item.s-solved .q-text {
   color: var(--ink-2);
 }
 /* the question the address names: marked, the mark settling to a tint */

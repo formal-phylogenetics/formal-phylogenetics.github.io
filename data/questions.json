@@ -1,5 +1,4 @@
 {
- "from": "https://github.com/vltanh/random-notes/blob/main/formal-phylogenetics/catalogue.xlsx",
  "hubs": [
   {
    "hub": "lean4-phylo-alignment",
@@ -18,7 +17,6 @@
          "id": "Q113",
          "kind": "theoretical",
          "text": "What consistency and sequence-length guarantees are possible under long-indel models when the true alignment is supplied, and when the alignment must also be inferred?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§5.2.1",
          "url": "https://doi.org/10.1007/978-1-4471-5298-9_6"
@@ -27,7 +25,6 @@
          "id": "Q114",
          "kind": "theoretical",
          "text": "Can genome-scale rearrangements and duplications be analyzed jointly with sequence-level evolution for alignment and phylogeny estimation?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§5.2.3",
          "url": "https://doi.org/10.1007/978-1-4471-5298-9_6"
@@ -36,7 +33,6 @@
          "id": "Q115",
          "kind": "theoretical",
          "text": "Is maximum likelihood absolute fast converging in the full setting discussed in the chapter?",
-         "status": "Partial resolution",
          "state": "partial",
          "at": "§5.2.2",
          "url": "https://doi.org/10.1007/978-1-4471-5298-9_6",
@@ -47,7 +43,6 @@
          "id": "Q116",
          "kind": "theoretical",
          "text": "What sequence length suffices to recover a fixed fraction of the true splits, and how do sequence-length bounds change under more complex evolutionary models?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§5.2.2",
          "url": "https://doi.org/10.1007/978-1-4471-5298-9_6"
@@ -56,7 +51,6 @@
          "id": "Q117",
          "kind": "theoretical",
          "text": "Develop species-tree inference for gene trees or sequences affected by horizontal transfer without hybridization.",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§5.2.4",
          "url": "https://doi.org/10.1007/978-1-4471-5298-9_6",
@@ -66,7 +60,6 @@
          "id": "Q118",
          "kind": "theoretical",
          "text": "How can network inference from estimated gene trees distinguish reticulation from ILS, duplication and loss, and gene-tree estimation error?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§5.2.4",
          "url": "https://doi.org/10.1007/978-1-4471-5298-9_6"
@@ -75,7 +68,6 @@
          "id": "Q117-E",
          "kind": "experimental",
          "text": "How do species-tree methods compare under different amounts of horizontal transfer?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§5.2.4",
          "url": "https://doi.org/10.1007/978-1-4471-5298-9_6",
@@ -95,7 +87,6 @@
          "id": "Q123",
          "kind": "experimental",
          "text": "Can divide-and-conquer statistical alignment scale joint Bayesian posterior sampling over alignments and trees to large datasets?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Conclusions, Sec20",
          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5123300/",
@@ -105,7 +96,6 @@
          "id": "Q124",
          "kind": "experimental",
          "text": "Evaluate phylogeny-informed divide-and-conquer with StatAlign, PAGAN and other statistical alignment methods, especially on large heterogeneous datasets.",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Conclusions, Sec20",
          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5123300/"
@@ -114,7 +104,6 @@
          "id": "Q125",
          "kind": "experimental",
          "text": "Does statistical BAli-Phy alignment improve structural alignment estimation on biological amino-acid data?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Conclusions, Sec20",
          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5123300/"
@@ -137,7 +126,6 @@
          "id": "Q226",
          "kind": "experimental",
          "text": "Would evolutionary profile HMM training improve alignment enough to justify replacing Dirichlet priors and sequence and entropy weighting when scoring uses very long branches?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Conclusions",
          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4676179/#Sec12"
@@ -160,22 +148,21 @@
          "id": "Q169",
          "kind": "theoretical",
          "text": "For d score-summary coordinates with d>2, can the lattice upper bound exponent d(d−1)/(d+1) be attained by sequence alignments?",
-         "status": "Proof in repository draft",
-         "state": "answered",
+         "state": "claimed",
          "at": "Final paragraph",
          "url": "https://doi.org/10.1016/j.dam.2009.06.028",
-         "note": "The draft attains the lattice exponent for d independent letter weights and proves sharp bounds in stated affine-gap score windows, including fixed-row sum-of-pairs and specified reversible nucleotide models. These are worst-case bounds.",
-         "draft": "https://github.com/vltanh/random-notes/blob/ac6b9c4a5a41109ccebf2f9197caccfc4caaed23/parametric-alignment/README.md"
+         "note": "The claimed result attains the lattice exponent for d independent letter weights and proves sharp bounds in stated affine-gap score windows, including fixed-row sum-of-pairs and specified reversible nucleotide models. These are worst-case bounds.",
+         "draft": "https://github.com/vltanh/random-notes/blob/ac6b9c4a5a41109ccebf2f9197caccfc4caaed23/parametric-alignment/README.md",
+         "raises": ["Q171", "Q172", "Q173"]
         },
         {
          "id": "Q170",
          "kind": "theoretical",
          "text": "What is the expected number of optimality regions in a parametric alignment?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Final paragraph",
          "url": "https://doi.org/10.1016/j.dam.2009.06.028",
-         "note": "The draft studies worst-case counts and raises the problem under an explicit evolutionary process.",
+         "note": "The claimed result studies worst-case counts and raises the problem under an explicit evolutionary process.",
          "draft": "https://github.com/vltanh/random-notes/blob/a73a2fb931a0634acb83ce236fa458dcaf59d50f/parametric-alignment/paper.tex#L496"
         }
        ]
@@ -193,7 +180,6 @@
          "id": "Q171",
          "kind": "theoretical",
          "text": "What are the sharp local region bounds at scoring vectors outside the parameter regions covered by the draft?",
-         "status": "Open in draft",
          "state": "open",
          "at": "Verification and scope",
          "url": "https://github.com/vltanh/random-notes/blob/a73a2fb931a0634acb83ce236fa458dcaf59d50f/parametric-alignment/paper.tex#L496",
@@ -203,17 +189,15 @@
          "id": "Q172",
          "kind": "theoretical",
          "text": "What is the joint sharp dependence of the number of optimal scoring regions on sequence length and the number of rows in sum-of-pairs alignment?",
-         "status": "Open in draft",
          "state": "open",
          "at": "Verification and scope",
          "url": "https://github.com/vltanh/random-notes/blob/a73a2fb931a0634acb83ce236fa458dcaf59d50f/parametric-alignment/paper.tex#L496",
-         "note": "The draft gives exponents for fixed row count."
+         "note": "The claimed result gives exponents for fixed row count."
         },
         {
          "id": "Q173",
          "kind": "experimental",
          "text": "How do alignment-region changes affect the topology of a downstream inferred tree?",
-         "status": "Open in draft",
          "state": "open",
          "at": "Verification and scope",
          "url": "https://github.com/vltanh/random-notes/blob/a73a2fb931a0634acb83ce236fa458dcaf59d50f/parametric-alignment/paper.tex#L496",
@@ -232,7 +216,6 @@
          "id": "Q290",
          "kind": "theoretical",
          "text": "For two independent uniformly random binary strings of length n, does the limiting mean longest common subsequence length divided by n exceed 4/5?",
-         "status": "Open in source; lower bound available",
          "state": "open",
          "at": "p. 315, final paragraph before the note added in proof",
          "url": "https://albuquerque.bioinformatics.uottawa.ca/Papers/JournalPublication/1975_Chvatal_Sankoff.pdf",
@@ -243,7 +226,6 @@
          "id": "Q291",
          "kind": "theoretical",
          "text": "For two independent uniformly random binary strings of length n, is the variance of the longest common subsequence length o(n^(2/3)) as the string length n tends to infinity?",
-         "status": "Open in source; related case proved",
          "state": "open",
          "at": "p. 315, final paragraph before the note added in proof",
          "url": "https://albuquerque.bioinformatics.uottawa.ca/Papers/JournalPublication/1975_Chvatal_Sankoff.pdf",
@@ -268,7 +250,6 @@
          "id": "Q224",
          "kind": "theoretical",
          "text": "Develop generative models that sample candidate alignments from a posterior given unaligned sequences, so downstream tree inference can integrate alignment uncertainty.",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Discussion, final paragraph",
          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13428293/#msag173-s4"
@@ -277,7 +258,6 @@
          "id": "Q222",
          "kind": "experimental",
          "text": "At a fixed training budget, is it better to rank more candidate MSAs per sequence set or to train on more sequence sets?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Discussion, design of training batches",
          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13428293/#msag173-s4",
@@ -287,7 +267,6 @@
          "id": "Q223",
          "kind": "experimental",
          "text": "Should easy alignments with low indel rates be excluded from MSA ranker training and validation data, and should alternative aligners receive different weights in candidate batches?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Discussion, design of training batches",
          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13428293/#msag173-s4"
@@ -296,7 +275,6 @@
          "id": "Q225",
          "kind": "experimental",
          "text": "Train and test MSA rankers with realistic simulations that allow heterotachy, intersite dependence, low-complexity regions and site-varying indel rates.",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Discussion, evolutionary simulations",
          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13428293/#msag173-s4"
@@ -311,7 +289,6 @@
          "id": "Q227",
          "kind": "experimental",
          "text": "Which alignment approaches yield the most accurate inferred trees, when do gap characters add phylogenetic information, and how is tree accuracy affected by alignment uncertainty?",
-         "status": "Partial resolution",
          "state": "partial",
          "at": "Introduction, questions i–iii",
          "url": "https://link.springer.com/content/pdf/10.1186/gb-2010-11-4-r37.pdf#page=2",
@@ -332,7 +309,6 @@
          "id": "Q228",
          "kind": "theoretical",
          "text": "Can minimizers or alternatives such as strobemers and syncmers produce useful sparse seeds for general multiple genome alignment across divergent genomes?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Future directions, seeding",
          "url": "https://genomebiology.biomedcentral.com/counter/pdf/10.1186/s13059-022-02735-6#page=16"
@@ -341,7 +317,6 @@
          "id": "Q229",
          "kind": "experimental",
          "text": "How do guide-tree and progressive-alignment choices affect multiple genome alignment, and would reconstructing ancestral sequences at internal nodes improve it?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Future directions, progressive alignment",
          "url": "https://genomebiology.biomedcentral.com/counter/pdf/10.1186/s13059-022-02735-6#page=17"
@@ -360,7 +335,6 @@
          "id": "Q230",
          "kind": "experimental",
          "text": "Can more suitable profile alignment and guide-tree choices improve the progressive version of ARIES?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Comparing star-alignment ARIES with progressive-alignment ARIES",
          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13060855/#P115"
@@ -375,7 +349,6 @@
          "id": "Q276",
          "kind": "experimental",
          "text": "Develop more general deep-learning MSA algorithms and evaluate their accuracy and scalability across diverse sequence types and divergence levels.",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§9.2, Gaps and future directions",
          "url": "https://link.springer.com/content/pdf/10.1007/s10791-026-09911-3.pdf#page=16"
@@ -400,7 +373,6 @@
          "id": "Q244",
          "kind": "theoretical",
          "text": "What robust and efficient housekeeping operations can match analogous states when coupling phylogenetic MCMC chains?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Discussion of housekeeping and tree comparison",
          "url": "https://arxiv.org/pdf/2108.13328#page=15"
@@ -409,7 +381,6 @@
          "id": "Q245",
          "kind": "experimental",
          "text": "Can splitting coupled catastrophe proposals into coordinated addition and removal moves improve the ability of the chains to meet?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Coupling catastrophe moves",
          "url": "https://arxiv.org/pdf/2108.13328#page=18"
@@ -432,11 +403,10 @@
          "id": "Q181",
          "kind": "theoretical",
          "text": "What are the minimum tip support counts for a unique Fitch root state on complete binary trees, and when do the proposed scalar recurrences hold?",
-         "status": "Partial answer in repository draft",
          "state": "partial",
          "at": "Proposed minimum-support recurrences",
          "url": "https://doi.org/10.1007/BF02460622",
-         "note": "The draft settles odd alphabets and characterizes when eventual doubling holds. The Fitch support draft addresses eventual even stabilization.",
+         "note": "The claimed result settles odd alphabets and characterizes when eventual doubling holds. The claimed Fitch support result addresses eventual even stabilization.",
          "draft": "https://github.com/vltanh/random-notes/blob/a73a2fb931a0634acb83ce236fa458dcaf59d50f/fitch-extremal/paper.tex#L35",
          "raises": ["Q183", "Q184"]
         }
@@ -458,23 +428,23 @@
          "id": "Q166",
          "kind": "theoretical",
          "text": "For every alphabet size, is ordinary Fitch at least as accurate as the fair-coin estimator on every rooted binary tree under the symmetric model?",
-         "status": "Counterexample in repository draft",
-         "state": "answered",
+         "state": "claimed",
          "at": "Conjecture 1",
          "url": "https://www.math.canterbury.ac.nz/~m.steel/Non_UC/files/research/lina.pdf",
-         "note": "The manuscript proves dominance for two through five states and gives reversals starting at six states under unrestricted lengths.",
-         "draft": "https://github.com/vltanh/random-notes/blob/a73a2fb931a0634acb83ce236fa458dcaf59d50f/fitch-ancestral-reconstruction/paper.tex#L156"
+         "note": "The claimed result proves dominance for two through five states and gives reversals starting at six states under unrestricted lengths.",
+         "draft": "https://github.com/vltanh/random-notes/blob/a73a2fb931a0634acb83ce236fa458dcaf59d50f/fitch-ancestral-reconstruction/paper.tex#L156",
+         "raises": ["Q168"]
         },
         {
          "id": "Q167",
          "kind": "theoretical",
          "text": "What is the smallest geometric depth-discount base permitting a positive uniform budget that guarantees unique Fitch recovery?",
-         "status": "Proof in repository draft",
-         "state": "answered",
+         "state": "claimed",
          "at": "Following Theorem 6",
          "url": "https://www.math.canterbury.ac.nz/~m.steel/Non_UC/files/research/lina.pdf",
-         "note": "The draft attains (√5−1)/2 and computes sharp budgets above and at that threshold.",
-         "draft": "https://github.com/vltanh/random-notes/blob/a73a2fb931a0634acb83ce236fa458dcaf59d50f/fitch-ancestral-reconstruction/paper.tex#L59"
+         "note": "The claimed result attains (√5−1)/2 and computes sharp budgets above and at that threshold.",
+         "draft": "https://github.com/vltanh/random-notes/blob/a73a2fb931a0634acb83ce236fa458dcaf59d50f/fitch-ancestral-reconstruction/paper.tex#L59",
+         "raises": ["Q168"]
         }
        ]
       },
@@ -491,11 +461,10 @@
          "id": "Q168",
          "kind": "theoretical",
          "text": "Under a molecular clock with ordinary Fitch and six, seven or eight states, does fair-coin dominance hold on every finite binary tree?",
-         "status": "Open in draft",
          "state": "open",
          "at": "Discussion and reproducibility",
          "url": "https://github.com/vltanh/random-notes/blob/a73a2fb931a0634acb83ce236fa458dcaf59d50f/fitch-ancestral-reconstruction/paper.tex#L343",
-         "note": "The draft rules out reversals through eight leaves for these alphabets."
+         "note": "The claimed result rules out reversals through eight leaves for these alphabets."
         }
        ]
       },
@@ -510,23 +479,23 @@
          "id": "Q182",
          "kind": "theoretical",
          "text": "At what height does the even-alphabet scalar recurrence for the minimum root-support count stabilize, and is the proposed cutoff valid?",
-         "status": "Counterexample in repository draft",
-         "state": "answered",
+         "state": "claimed",
          "at": "Author preprint, recurrence and cutoff discussion",
          "url": "https://arxiv.org/abs/1702.01436",
-         "note": "The Fitch support draft proves eventual recurrence with a computable transient and a family of early exceptions to the proposed cutoff.",
-         "draft": "https://github.com/vltanh/random-notes/blob/a73a2fb931a0634acb83ce236fa458dcaf59d50f/fitch-minimum-support/paper.tex#L30"
+         "note": "The claimed Fitch support result proves eventual recurrence with a computable transient and a family of early exceptions to the proposed cutoff.",
+         "draft": "https://github.com/vltanh/random-notes/blob/a73a2fb931a0634acb83ce236fa458dcaf59d50f/fitch-minimum-support/paper.tex#L30",
+         "raises": ["Q183", "Q184"]
         },
         {
          "id": "Q217",
          "kind": "theoretical",
          "text": "For even alphabet size r=2p≥10, can the minimum root-support count be three at some height h with p+1<h≤r?",
-         "status": "Proof in repository draft",
-         "state": "answered",
+         "state": "claimed",
          "at": "After Lemma 2, author preprint",
          "url": "https://arxiv.org/pdf/1702.01436",
-         "note": "The Fitch support draft gives minimum count three at h=p+2 and h=p+3 for p≥5.",
-         "draft": "https://github.com/vltanh/random-notes/blob/a73a2fb931a0634acb83ce236fa458dcaf59d50f/fitch-minimum-support/paper.tex#L120"
+         "note": "The claimed Fitch support result gives minimum count three at h=p+2 and h=p+3 for p≥5.",
+         "draft": "https://github.com/vltanh/random-notes/blob/a73a2fb931a0634acb83ce236fa458dcaf59d50f/fitch-minimum-support/paper.tex#L120",
+         "raises": ["Q183", "Q184"]
         }
        ]
       },
@@ -543,21 +512,19 @@
          "id": "Q183",
          "kind": "theoretical",
          "text": "What is the exact maximum over all rooted binary topologies of the minimum number of tips needed to force one root state, at each leaf count and alphabet size?",
-         "status": "Open in draft",
          "state": "open",
          "at": "Arbitrary topology, final paragraph",
          "url": "https://github.com/vltanh/random-notes/blob/a73a2fb931a0634acb83ce236fa458dcaf59d50f/fitch-minimum-support/paper.tex#L196",
-         "note": "The draft gives a sharp exponent and examples where the complete tree is subextremal."
+         "note": "The claimed result gives a sharp exponent and examples where the complete tree is subextremal."
         },
         {
          "id": "Q184",
          "kind": "theoretical",
          "text": "Does the leading constant for the worst unit-weight rooted topology converge along dyadic subsequences?",
-         "status": "Open in draft",
          "state": "open",
          "at": "Verification and scope",
          "url": "https://github.com/vltanh/random-notes/blob/a73a2fb931a0634acb83ce236fa458dcaf59d50f/fitch-minimum-support/paper.tex#L201",
-         "note": "The exponent is determined in the draft."
+         "note": "The exponent is determined in the claimed result."
         }
        ]
       },
@@ -572,7 +539,6 @@
          "id": "Q058",
          "kind": "theoretical",
          "text": "Can the deletion-only parsimony algorithms be extended to affine or asymmetric indel costs?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§8, Discussion, sec011",
          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12331173/"
@@ -581,7 +547,6 @@
          "id": "Q059",
          "kind": "theoretical",
          "text": "What is the complexity of full indel parsimony on a fixed binary tree for a prespecified leaf alignment and unit indel costs?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§8, Open problems, sec011",
          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12331173/",
@@ -611,7 +576,6 @@
          "id": "Q095",
          "kind": "theoretical",
          "text": "Does NJst require O(f⁻²) gene trees as a function of the minimum internal branch length f in the regime studied for ASTRAL?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Discussion, PDF p. 11",
          "url": "https://arxiv.org/abs/1704.06831"
@@ -630,7 +594,6 @@
          "id": "Q127",
          "kind": "theoretical",
          "text": "Do DLCoal and the multilocus multispecies coalescent satisfy the positive-correlation property used in the lower-bound argument for quartet summary inference?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Discussion, Other models of gene tree evolution",
          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9385842/"
@@ -649,7 +612,6 @@
          "id": "Q129",
          "kind": "theoretical",
          "text": "Can TREE-QMC compute its normalized quartet graph efficiently straight from nonbinary gene trees without random refinement?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Discussion, final paragraph, first item",
          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10538498/"
@@ -658,7 +620,6 @@
          "id": "Q128",
          "kind": "experimental",
          "text": "Which quartet weights make TREE-QMC robust to gene-tree estimation error, and how do its weights compare with weighted ASTRAL?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Discussion, paragraph on gene-tree estimation error",
          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10538498/"
@@ -667,7 +628,6 @@
          "id": "Q130",
          "kind": "experimental",
          "text": "Does the TREE-QMC quartet-weight normalization help in the general quartet-based supertree setting?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Discussion, final paragraph, second item",
          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10538498/"
@@ -676,7 +636,6 @@
          "id": "Q131",
          "kind": "experimental",
          "text": "Evaluate TREE-QMC with multi-labelled gene trees from multiple samples per species, gene duplication and missing taxa caused by loss or other mechanisms.",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Discussion, final paragraph, last item",
          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10538498/"
@@ -699,11 +658,10 @@
          "id": "Q163",
          "kind": "theoretical",
          "text": "At fixed leaf count, does a larger number of cherries imply a no-larger maximum deep-coalescence cost over species trees?",
-         "status": "Counterexample in repository draft",
-         "state": "answered",
+         "state": "claimed",
          "at": "§5.2, p. 69",
          "url": "https://doi.org/10.1109/TCBB.2012.133",
-         "note": "The draft gives labeled ten-taxon witnesses with three cherries and diameter 33 versus two cherries and diameter 32.",
+         "note": "The claimed result gives labeled ten-taxon witnesses with three cherries and diameter 33 versus two cherries and diameter 32.",
          "draft": "https://github.com/vltanh/random-notes/blob/a73a2fb931a0634acb83ce236fa458dcaf59d50f/deep-coalescence/paper.tex#L28"
         }
        ]
@@ -719,7 +677,6 @@
          "id": "Q093",
          "kind": "theoretical",
          "text": "How does species-tree depth affect the gene-length versus number-of-genes tradeoff under MSC–JC when the taxon count grows?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§4, items 1 and 2, PDF p. 17",
          "url": "https://arxiv.org/abs/1707.04300"
@@ -728,7 +685,6 @@
          "id": "Q094",
          "kind": "theoretical",
          "text": "Extend the stochastic Farris-transform tradeoff to gene-specific mutation rates and exploit unequal gene lengths without truncation.",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§4, item 2, PDF p. 17",
          "url": "https://arxiv.org/abs/1707.04300"
@@ -747,7 +703,6 @@
          "id": "Q096",
          "kind": "theoretical",
          "text": "For larger species trees, is the parameter region in which greedy split consensus is misleading contained in the corresponding anomaly zone?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§5, PDF p. 8",
          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5766424/"
@@ -766,7 +721,6 @@
          "id": "Q119",
          "kind": "theoretical",
          "text": "Can true species-tree clades that have low gene-tree clade probabilities be identified directly from the collection of clade probabilities?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Discussion, PDF p. 14",
          "url": "https://arxiv.org/abs/1103.0375"
@@ -790,7 +744,6 @@
          "id": "Q097",
          "kind": "theoretical",
          "text": "Under the site-pattern MSC model with reversible substitutions, discrete Gamma rates and invariable sites, are the root, branch lengths, effective population sizes and substitution parameters identifiable?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Discussion, PDF p. 33",
          "url": "https://arxiv.org/abs/1406.4811",
@@ -810,7 +763,6 @@
          "id": "Q156",
          "kind": "theoretical",
          "text": "Improve CASTER by weighting columns by alignment quality and by designing more accurate site pairings under GTR.",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Discussion, 2023 preprint PDF p. 17",
          "url": "https://nielsen-lab.github.io/pdfs/papers/caster.pdf#page=17"
@@ -819,7 +771,6 @@
          "id": "Q157",
          "kind": "theoretical",
          "text": "Extend the site-based method to estimate species-tree branch lengths and handle other input types, including allele frequencies or binary characters.",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Discussion, 2023 preprint PDF p. 17",
          "url": "https://nielsen-lab.github.io/pdfs/papers/caster.pdf#page=17"
@@ -828,7 +779,6 @@
          "id": "Q158",
          "kind": "theoretical",
          "text": "Can position-specific CASTER scores formally distinguish introgression signals from alignment and assembly errors, and can the site-based method be extended to infer phylogenetic networks?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Discussion, 2023 preprint PDF p. 17",
          "url": "https://nielsen-lab.github.io/pdfs/papers/caster.pdf#page=17"
@@ -846,7 +796,6 @@
          "id": "Q238",
          "kind": "theoretical",
          "text": "Can an autocorrelated prior over fragment trees improve phylogenetic breakpoint detection and genome-wide species-tree reconstruction?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Spatial correlation among neighboring trees",
          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3070431/"
@@ -869,7 +818,6 @@
          "id": "Q232",
          "kind": "theoretical",
          "text": "How can Bayesian inference for the multispecies coalescent with migration move across models that differ in which populations exchange migrants and in migration directions?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Overview of MCMC algorithms",
          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10622872/#s3"
@@ -893,7 +841,6 @@
          "id": "Q092",
          "kind": "theoretical",
          "text": "What lower and matching upper bounds govern the gene-tree sample complexity of ASTRAL-one and ASTRAL-multi under DLCoal, especially the dependence on maximum expected lineage count α and minimum quartet survival probability σ?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§5, PDF pp. 28–29",
          "url": "https://arxiv.org/abs/2007.06697"
@@ -911,7 +858,6 @@
          "id": "Q100",
          "kind": "theoretical",
          "text": "Does the Fitch relation identify enough transfer information to distinguish necessary repairs of reciprocal best-match graphs?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Discussion, PDF p. 25",
          "url": "https://arxiv.org/abs/1904.12021"
@@ -920,7 +866,6 @@
          "id": "Q101",
          "kind": "theoretical",
          "text": "What is the computational complexity of editing a properly coloured graph into a nearest hc-cograph?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Discussion, PDF p. 25",
          "url": "https://arxiv.org/abs/1904.12021"
@@ -938,7 +883,6 @@
          "id": "Q102",
          "kind": "theoretical",
          "text": "Can optimal duplication–loss–conversion reconciliation be computed efficiently when event costs are unequal?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Conclusion, PDF p. 35",
          "url": "https://arxiv.org/abs/1703.08950"
@@ -947,7 +891,6 @@
          "id": "Q103",
          "kind": "theoretical",
          "text": "Sample optimal duplication–loss–conversion reconciliations uniformly, with provable convergence for an appropriate MCMC construction.",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Conclusion, PDF p. 35",
          "url": "https://arxiv.org/abs/1703.08950"
@@ -965,7 +908,6 @@
          "id": "Q104",
          "kind": "theoretical",
          "text": "Are all event-labelled gene trees biologically feasible in the paper’s sense, meaning that some full evolutionary history restricts to the given tree?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§7, item 1, PDF p. 16",
          "url": "https://arxiv.org/abs/1701.07689"
@@ -974,7 +916,6 @@
          "id": "Q105",
          "kind": "theoretical",
          "text": "How much information about a species tree and a non-restricted or relaxed reconciliation is determined by a nonbinary event-labelled gene tree?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§7, item 2, PDF p. 16",
          "url": "https://arxiv.org/abs/1701.07689"
@@ -983,7 +924,6 @@
          "id": "Q106",
          "kind": "theoretical",
          "text": "Develop a formal observability theory for event labels and a unified framework for the types of reconciliation maps.",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§7, items 3–4, PDF p. 16",
          "url": "https://arxiv.org/abs/1701.07689"
@@ -1001,7 +941,6 @@
          "id": "Q107",
          "kind": "theoretical",
          "text": "What is the complexity of finding a supergenetree that minimizes the gene-to-species reconciliation cost under the specified supertree constraints?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Discussion, PDF p. 11",
          "url": "https://arxiv.org/abs/1610.05068"
@@ -1021,7 +960,6 @@
          "id": "Q235",
          "kind": "theoretical",
          "text": "Can reliability-weighted averages of gene Laplacians improve spectral partitioning for divide-and-conquer species-tree inference?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§7, Discussion",
          "url": "https://arxiv.org/pdf/2603.10215#page=16",
@@ -1031,7 +969,6 @@
          "id": "Q236",
          "kind": "experimental",
          "text": "Can multiple outgroups improve the placement of subtree merges in SDSR compared with the reported single-outgroup strategy?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§7, Discussion",
          "url": "https://arxiv.org/pdf/2603.10215#page=16"
@@ -1060,7 +997,6 @@
          "id": "Q040",
          "kind": "theoretical",
          "text": "How can one fit quartet concordance factors in a reduced parameterization whose image contains exactly the stochastically attainable factors?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Implications for Data Analysis",
          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272829/"
@@ -1079,7 +1015,6 @@
          "id": "Q041",
          "kind": "theoretical",
          "text": "Does the A-3blob identifiability condition hold under the displayed-tree model using different invariants or another method?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Discussion, PDF p. 18, A-3blob",
          "url": "https://arxiv.org/pdf/2504.21116#page=18",
@@ -1099,7 +1034,6 @@
          "id": "Q042",
          "kind": "theoretical",
          "text": "Which 2-cycle features of level-1 networks are identifiable from quintet concordance factors?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§5, Discussion and Future Work",
          "url": "https://arxiv.org/pdf/2608.03544",
@@ -1109,7 +1043,6 @@
          "id": "Q043",
          "kind": "theoretical",
          "text": "Compute more of the quintet concordance-factor ideals and tie specific invariants or semialgebraic constraints to specific network features.",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§5, Discussion and Future Work",
          "url": "https://arxiv.org/pdf/2608.03544"
@@ -1128,7 +1061,6 @@
          "id": "Q140",
          "kind": "theoretical",
          "text": "Extend NANUQ+ to resolve higher-level blobs inside an inferred tree of blobs.",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Discussion, paragraph on higher-level resolution",
          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12297685/",
@@ -1138,7 +1070,6 @@
          "id": "Q141",
          "kind": "theoretical",
          "text": "Build formal, quantifiable models of gene-tree estimation error to distinguish its effects on quartet factors from reticulation and guide quartet test levels.",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Discussion, paragraph on test levels",
          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12297685/"
@@ -1157,7 +1088,6 @@
          "id": "Q155",
          "kind": "theoretical",
          "text": "Is BROOQS-Spectral statistically consistent for the level-1 cycle-resolution setting under the network multispecies coalescent?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Abstract, final paragraph",
          "url": "https://pubmed.ncbi.nlm.nih.gov/42818219/",
@@ -1177,7 +1107,6 @@
          "id": "Q219",
          "kind": "theoretical",
          "text": "Can direct level-1 network inference or other blob-resolution methods use the sparse quartet access or aggregation ideas behind NetCS?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§5, final paragraphs",
          "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol390-wabi2026/html/LIPIcs.WABI.2026.1/LIPIcs.WABI.2026.1.html",
@@ -1187,7 +1116,6 @@
          "id": "Q218",
          "kind": "experimental",
          "text": "Can the efficiency of NetCS with the true tree of blobs be retained end to end by combining it with a more accurate tree-of-blobs estimator?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§5, final paragraphs",
          "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol390-wabi2026/html/LIPIcs.WABI.2026.1/LIPIcs.WABI.2026.1.html",
@@ -1207,7 +1135,6 @@
          "id": "Q145",
          "kind": "experimental",
          "text": "How small can the random quartet subset fraction be before SNaQ.jl accuracy deteriorates, and how do different topological features affect that threshold?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§4, Conclusion",
          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13224965/"
@@ -1216,7 +1143,6 @@
          "id": "Q146",
          "kind": "experimental",
          "text": "Determine whether better-weighted or adaptive quartet subsampling can improve SNaQ.jl runtime while maintaining accuracy.",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§4, Conclusion",
          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13224965/"
@@ -1239,18 +1165,16 @@
          "id": "Q165",
          "kind": "theoretical",
          "text": "Can a tree-metrizable HGT network on n leaves have more than n−1 nontrivial reticulation arcs?",
-         "status": "Partial answer in repository draft",
          "state": "partial",
          "at": "§7, Discussion",
          "url": "https://arxiv.org/abs/1908.08647",
-         "note": "The draft gives universal repeated-event constructions with unbounded counts in its model, and a sharp distinct-contact count under stated backbone restrictions.",
+         "note": "The claimed result gives universal repeated-event constructions with unbounded counts in its model, and a sharp distinct-contact count under stated backbone restrictions.",
          "draft": "https://github.com/vltanh/random-notes/blob/a73a2fb931a0634acb83ce236fa458dcaf59d50f/hgt-distance-realization/paper.tex#L35"
         },
         {
          "id": "Q214",
          "kind": "theoretical",
          "text": "Which tree-metrizable HGT networks can be grafted onto a tree while preserving tree-metrizability?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§7, following the arc-count question",
          "url": "https://arxiv.org/pdf/1908.08647#page=22",
@@ -1261,7 +1185,6 @@
          "id": "Q215",
          "kind": "theoretical",
          "text": "Does the minimal support of a biconnected component in a level-k HGT network have at most k−1 cherries, barring the two exceptions stated in the conjecture?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Conjecture 7.1",
          "url": "https://arxiv.org/pdf/1908.08647#page=22",
@@ -1272,11 +1195,10 @@
          "id": "Q216",
          "kind": "theoretical",
          "text": "Does a tree-metrizable minimal support network of a biconnected component on n leaves require at least n−2 reticulation arcs?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Conjecture 7.2",
          "url": "https://arxiv.org/pdf/1908.08647#page=22",
-         "note": "The realization draft addresses how many contacts can be hidden, which differs from this lower bound on minimal support.",
+         "note": "The claimed realization result addresses how many contacts can be hidden, which differs from this lower bound on minimal support.",
          "draft": "https://github.com/vltanh/random-notes/blob/a73a2fb931a0634acb83ce236fa458dcaf59d50f/hgt-distance-realization/paper.tex#L35"
         }
        ]
@@ -1293,7 +1215,6 @@
          "id": "Q028",
          "kind": "theoretical",
          "text": "Can one decide in polynomial time whether an orchard network exhibits all members of an arbitrary, potentially nondense set of trinets?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§5, last paragraph",
          "url": "https://www.math.canterbury.ac.nz/~c.semple/papers/ST20.pdf",
@@ -1312,7 +1233,6 @@
          "id": "Q035",
          "kind": "theoretical",
          "text": "Can the near-stack exclusion in the rooted-triple reconstruction theorem for normal networks be relaxed as proposed in Conjecture 1.4?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Conjecture 1.4",
          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13744547/",
@@ -1331,7 +1251,6 @@
          "id": "Q036",
          "kind": "theoretical",
          "text": "Is there an algorithm for finding the most parsimonious or likely tree displayed by a network that is polynomial in alignment length and has a reticulation dependence better than 2ʳ?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Conclusions and open problems, final paragraph",
          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6437133/"
@@ -1340,7 +1259,6 @@
          "id": "Q037",
          "kind": "theoretical",
          "text": "Under restrictions (1)–(3) of the paper, is there a constant-factor approximation or PTAS for the indel-free displayed-tree parsimony problem?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Conclusions and open problems, final paragraph",
          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6437133/"
@@ -1358,7 +1276,6 @@
          "id": "Q038",
          "kind": "theoretical",
          "text": "Can rooted binary tree-child softwired parsimony be approximated within a factor strictly below two?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Final discussion, PDF p. 21",
          "url": "https://cris.maastrichtuniversity.nl/ws/files/239855656/Kelk-2025-A-2-approximation-algorithm-for-the-softwired.pdf#page=21"
@@ -1367,7 +1284,6 @@
          "id": "Q039",
          "kind": "theoretical",
          "text": "Is rooted binary tree-child softwired parsimony APX-hard, or does it have a PTAS?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Final discussion, PDF p. 21",
          "url": "https://cris.maastrichtuniversity.nl/ws/files/239855656/Kelk-2025-A-2-approximation-algorithm-for-the-softwired.pdf#page=21"
@@ -1386,7 +1302,6 @@
          "id": "Q075",
          "kind": "theoretical",
          "text": "Does the NANUQ circular-decomposability and split-support theorem extend from the level-2 subcase in Theorem 4.7 to all level-2 outer-labeled planar galled networks?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§6, Discussion",
          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12549781/"
@@ -1395,7 +1310,6 @@
          "id": "Q076",
          "kind": "theoretical",
          "text": "Is the NANUQ metric circular decomposable on outer-labeled planar galled level-3 bloblets?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§6, Discussion",
          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12549781/"
@@ -1404,7 +1318,6 @@
          "id": "Q077",
          "kind": "theoretical",
          "text": "Can the NANUQ metric results be generalized to the parametric family of quartet distances cited in the paper?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§6, Discussion",
          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12549781/"
@@ -1423,7 +1336,6 @@
          "id": "Q084",
          "kind": "theoretical",
          "text": "Can semi-directed level-2 networks be reconstructed in polynomial time from their quarnets, and semi-directed level-3 networks from their quinnets? What query bounds suffice?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Discussion, PDF p. 15",
          "url": "https://arxiv.org/abs/2610.07855"
@@ -1432,7 +1344,6 @@
          "id": "Q085",
          "kind": "theoretical",
          "text": "Do the subnetwork encoding results for semi-directed networks extend beyond level three?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Discussion, PDF p. 15",
          "url": "https://arxiv.org/abs/2610.07855"
@@ -1441,7 +1352,6 @@
          "id": "Q086",
          "kind": "theoretical",
          "text": "Can a reduction formalize the observed one-leaf difference between rooted and semi-directed subnetwork encodings?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Discussion, PDF p. 15",
          "url": "https://arxiv.org/abs/2610.07855"
@@ -1459,7 +1369,6 @@
          "id": "Q270",
          "kind": "theoretical",
          "text": "What approximation and fixed-parameter guarantees are possible for softwired parsimony on rooted binary tree-child networks?",
-         "status": "Partial resolution",
          "state": "partial",
          "at": "§7, first paragraph",
          "url": "https://arxiv.org/pdf/1302.2430#page=26",
@@ -1470,7 +1379,6 @@
          "id": "Q271",
          "kind": "theoretical",
          "text": "Can integer-programming approaches to computing the parsimony score of a given network be extended to optimizing the network topology itself?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§7, first paragraph",
          "url": "https://arxiv.org/pdf/1302.2430#page=26"
@@ -1488,7 +1396,6 @@
          "id": "Q292",
          "kind": "theoretical",
          "text": "Do the sets of distinct path lengths between leaf pairs determine an unrooted binary level-2 network? Multiplicities are discarded.",
-         "status": "Answered for binary level-2 networks",
          "state": "partial",
          "at": "Section 6, p. 28, paragraph on sets of distances",
          "url": "https://doi.org/10.1016/j.aam.2020.102075",
@@ -1499,7 +1406,6 @@
          "id": "Q293",
          "kind": "theoretical",
          "text": "Which unrooted binary level-2 networks are determined by their shortest inter-leaf distances?",
-         "status": "Characterized under a restriction",
          "state": "partial",
          "at": "Section 6, p. 28, paragraph on characterizing level-2 networks",
          "url": "https://doi.org/10.1016/j.aam.2020.102075",
@@ -1510,7 +1416,6 @@
          "id": "Q294",
          "kind": "theoretical",
          "text": "Which unrooted networks of level k ≥ 3 can be recovered from shortest path lengths or from all pairwise path-length multisets?",
-         "status": "Partial sufficient condition",
          "state": "partial",
          "at": "Section 6, p. 28, question about higher levels",
          "url": "https://doi.org/10.1016/j.aam.2020.102075",
@@ -1521,7 +1426,6 @@
          "id": "Q295",
          "kind": "theoretical",
          "text": "Can the recursive network reconstruction from shortest distances at level 1 and path-length multisets at level 2 run in polynomial time?",
-         "status": "Implementation and complexity follow-up",
          "state": "partial",
          "at": "Section 6, pp. 28–29, paragraph after the recursive construction",
          "url": "https://doi.org/10.1016/j.aam.2020.102075",
@@ -1541,7 +1445,6 @@
          "id": "Q296",
          "kind": "theoretical",
          "text": "Can an unrooted level-2 network be reconstructed from its shortest and longest leaf-to-leaf distances in time polynomial in its number of leaves?",
-         "status": "Open in source",
          "state": "open",
          "at": "Section 6, paragraph on the algorithm of Mol",
          "url": "https://doi.org/10.1016/j.dam.2021.09.026"
@@ -1550,7 +1453,6 @@
          "id": "Q298",
          "kind": "theoretical",
          "text": "If level-2 blobs incident to exactly two cut-edges are allowed, does shortest-distance reconstruction hold precisely when suppressing those blobs and degree-2 vertices leaves no alt-path structure?",
-         "status": "Conjecture in source",
          "state": "open",
          "at": "Section 6, Conjecture 1",
          "url": "https://doi.org/10.1016/j.dam.2021.09.026"
@@ -1559,7 +1461,6 @@
          "id": "Q299",
          "kind": "theoretical",
          "text": "Which conditions on weighted unrooted networks would permit reconstruction from inter-leaf path lengths?",
-         "status": "Research direction in source",
          "state": "open",
          "at": "Section 6, final paragraph",
          "url": "https://doi.org/10.1016/j.dam.2021.09.026"
@@ -1568,7 +1469,6 @@
          "id": "Q297",
          "kind": "experimental",
          "text": "How much practical speedup does using the shortest and longest distances give over updating complete distance multisets during level-2 reconstruction?",
-         "status": "Evaluation proposed in source",
          "state": "open",
          "at": "Section 6, paragraph on the algorithm of Mol",
          "url": "https://doi.org/10.1016/j.dam.2021.09.026"
@@ -1591,7 +1491,6 @@
          "id": "Q030",
          "kind": "theoretical",
          "text": "Extend hybrid-number methods to arbitrary collections of nonbinary trees or forests displayed by constrained unrooted classes such as tree-child or orchard networks.",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Discussion, PDF p. 23",
          "url": "https://arxiv.org/pdf/2212.08145#page=23"
@@ -1609,7 +1508,6 @@
          "id": "Q273",
          "kind": "theoretical",
          "text": "Can the conflict-resolution method detect the needed removed tree nodes in more general networks in polynomial time without enumerating all variants of displayed trees?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Beyond tree-child networks",
          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9119282/#Par127"
@@ -1632,7 +1530,6 @@
          "id": "Q250",
          "kind": "theoretical",
          "text": "How should priors be constructed for species networks with multiple hybridization events and higher ploidy levels?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Discussion, polyploid networks",
          "url": "https://arxiv.org/pdf/1208.3606#page=22"
@@ -1650,7 +1547,6 @@
          "id": "Q251",
          "kind": "theoretical",
          "text": "Can symmetry correction for phylogenetic-network sampling use faster automorphism counting, for example by exploiting node μ-vectors or tree-based structure?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§4.2, Algorithms for automorphism counts",
          "url": "https://arxiv.org/pdf/2608.12430#page=22"
@@ -1659,7 +1555,6 @@
          "id": "Q253",
          "kind": "theoretical",
          "text": "What uniform prior is appropriate for Bayesian network sampling when symmetric topologies have smaller spaces of distinct branch lengths?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§4.1, Prior definition",
          "url": "https://arxiv.org/pdf/2608.12430#page=22"
@@ -1683,7 +1578,6 @@
          "id": "Q133",
          "kind": "theoretical",
          "text": "When are metric lengths of edges joining blobs identifiable from quartet concordance factors on larger networks?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§5, closing paragraphs",
          "url": "https://arxiv.org/abs/2205.03466",
@@ -1693,8 +1587,7 @@
          "id": "Q134",
          "kind": "theoretical",
          "text": "Construct a quartet statistical test for the cut model when its singular point includes uniform concordance factors.",
-         "status": "Resolved by algorithm",
-         "state": "answered",
+         "state": "solved",
          "at": "§5, algorithm outline, step 2",
          "url": "https://arxiv.org/abs/2205.03466",
          "note": "TINNiK develops and uses cut-model and quartet-resolution testing. See its model and test-level assumptions.",
@@ -1704,7 +1597,6 @@
          "id": "Q135",
          "kind": "theoretical",
          "text": "How can one control the computational cost of inferring all needed blob quartets on large networks?",
-         "status": "Partial resolution",
          "state": "partial",
          "at": "§5, algorithm outline, step 3",
          "url": "https://arxiv.org/abs/2205.03466",
@@ -1725,7 +1617,6 @@
          "id": "Q137",
          "kind": "theoretical",
          "text": "Which structures inside higher-level blobs can be inferred theoretically from usable summary data, and which can be reliably estimated at finite sample sizes?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Conclusions, first two paragraphs",
          "url": "https://link.springer.com/article/10.1186/s13015-024-00266-2"
@@ -1734,7 +1625,6 @@
          "id": "Q136",
          "kind": "experimental",
          "text": "Do the reported gene-count and test-level sensitivities for statistically detecting reticulation generalize to other data types and inference frameworks?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Analysis I, test-level simulations",
          "url": "https://link.springer.com/article/10.1186/s13015-024-00266-2"
@@ -1743,7 +1633,6 @@
          "id": "Q138",
          "kind": "experimental",
          "text": "Evaluate how level-1 methods such as SNaQ, PhyNEST and NANUQ behave when the true network contains higher-level blobs.",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Conclusions, paragraph on level-1 methods",
          "url": "https://link.springer.com/article/10.1186/s13015-024-00266-2",
@@ -1762,7 +1651,6 @@
          "id": "Q139",
          "kind": "theoretical",
          "text": "Which internal topologies of blobs of unknown level can be uniquely recovered from given local data types?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Abstract and Discussion, PDF pp. 1, 28",
          "url": "https://arxiv.org/pdf/2402.11693#page=1",
@@ -1788,7 +1676,6 @@
          "id": "Q112",
          "kind": "theoretical",
          "text": "Determine how to align and infer phylogenies from data with very long insertions or tandem duplications, or high deletion rates producing short nonfragmentary sequences.",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Future work, ¶3",
          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7875441/"
@@ -1797,7 +1684,6 @@
          "id": "Q110",
          "kind": "experimental",
          "text": "Under which conditions is a fast approximate tree estimator suitable for the backbone in a phylogenetic placement pipeline with fragments?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Challenges in analyzing very large datasets",
          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7875441/"
@@ -1806,7 +1692,6 @@
          "id": "Q111",
          "kind": "experimental",
          "text": "Determine placement and tree-estimation accuracy and runtime on backbones beyond the sizes on which all the benchmarked methods could run.",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Future work, ¶2",
          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7875441/"
@@ -1825,7 +1710,6 @@
          "id": "Q147",
          "kind": "theoretical",
          "text": "Derive a tractable joint distribution for a query-to-reference distance vector with shared phylogenetic paths, for parametric placement support.",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§4, dependence among reference distances",
          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9404983/"
@@ -1834,7 +1718,6 @@
          "id": "Q149",
          "kind": "theoretical",
          "text": "Correct distance-based placement for the interaction of site-rate heterogeneity and the query’s missing-site pattern without re-estimating all backbone branch lengths per query.",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§4, fragmentary data",
          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9404983/"
@@ -1843,7 +1726,6 @@
          "id": "Q150",
          "kind": "theoretical",
          "text": "Incorporate support-weighted alternative placements into downstream phylogenetic distance and taxonomic profiling analyses.",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§4, final paragraph",
          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9404983/"
@@ -1852,7 +1734,6 @@
          "id": "Q148",
          "kind": "experimental",
          "text": "Can distance-based placement support be estimated reliably from least-squares residuals without resampling?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§4, least-squares error and support",
          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9404983/"
@@ -1871,7 +1752,6 @@
          "id": "Q152",
          "kind": "theoretical",
          "text": "How can one train on the discrete placement-edge objective using backpropagation or a suitable surrogate?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Discussion, loss functions",
          "url": "https://academic.oup.com/sysbio/article/72/1/17/6575921"
@@ -1880,7 +1760,6 @@
          "id": "Q154",
          "kind": "theoretical",
          "text": "How can discordance-aware placement generalize to unseen kinds of discordance, including novel horizontal transfer, using suitable training data, modelling or loss functions?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Discussion, unseen queries and long error tail",
          "url": "https://academic.oup.com/sysbio/article/72/1/17/6575921"
@@ -1889,7 +1768,6 @@
          "id": "Q153",
          "kind": "experimental",
          "text": "Can hyperbolic embeddings reduce the distortion and dimension required by Euclidean DEPP?",
-         "status": "Partial resolution",
          "state": "partial",
          "at": "Discussion, embedding dimension",
          "url": "https://academic.oup.com/sysbio/article/72/1/17/6575921",
@@ -1910,7 +1788,6 @@
          "id": "Q159",
          "kind": "theoretical",
          "text": "Can hierarchical multilevel placement be extended from rooted references to unrooted reference trees?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§5, multilevel placement",
          "url": "https://www.eleanorwedell.com/assets/PDFs/SCAMPP_Scaling_Alignment-Based_Phylogenetic_Placement_to_Large_Trees.pdf"
@@ -1919,7 +1796,6 @@
          "id": "Q160",
          "kind": "theoretical",
          "text": "Choose a placement-subtree size adaptively from the data and the placement method, and improve how the subtree is extracted.",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§5.4, Improving the SCAMPP Design",
          "url": "https://www.eleanorwedell.com/assets/PDFs/SCAMPP_Scaling_Alignment-Based_Phylogenetic_Placement_to_Large_Trees.pdf"
@@ -1928,8 +1804,7 @@
          "id": "Q161",
          "kind": "theoretical",
          "text": "Can divide-and-conquer likelihood placement share work across query batches to exploit tools optimized for batch placement?",
-         "status": "Resolved by algorithm",
-         "state": "answered",
+         "state": "solved",
          "at": "§5, batch processing discussion",
          "url": "https://www.eleanorwedell.com/assets/PDFs/SCAMPP_Scaling_Alignment-Based_Phylogenetic_Placement_to_Large_Trees.pdf",
          "note": "Wedell, Shen and Warnow develop BSCAMPP as a batch-scaled framework.",
@@ -1939,7 +1814,6 @@
          "id": "Q162",
          "kind": "experimental",
          "text": "Characterize the effects of query alignment error and absence of whole close clades on SCAMPP placement accuracy.",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§5, Additional Evaluation",
          "url": "https://www.eleanorwedell.com/assets/PDFs/SCAMPP_Scaling_Alignment-Based_Phylogenetic_Placement_to_Large_Trees.pdf"
@@ -1954,7 +1828,6 @@
          "id": "Q247",
          "kind": "theoretical",
          "text": "Can distances to a fixed-size taxon subset support an accurate constant-time embedding step for online placement of a new taxon?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§3.3.4, Adding taxa",
          "url": "https://arxiv.org/pdf/2206.08044#page=16"
@@ -1978,7 +1851,6 @@
          "id": "Q151",
          "kind": "theoretical",
          "text": "Combine spaced-word match counts and distance estimates in a single alignment-free placement heuristic and quantify placement uncertainty.",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§4, Discussion, final paragraph",
          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9710606/"
@@ -2001,7 +1873,6 @@
          "id": "Q109",
          "kind": "theoretical",
          "text": "Develop count and abundance-normalization models, including Gamma–Poisson and zero-inflated variants, for phylogenetic placement data.",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§3.6.2, final paragraph",
          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9580882/"
@@ -2010,7 +1881,6 @@
          "id": "Q108",
          "kind": "experimental",
          "text": "Determine how the different statistical properties of edge imbalances and edge balances affect downstream phylogenetic placement analyses.",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§3.6.2, Transformations of Compositional Data",
          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9580882/"
@@ -2019,7 +1889,6 @@
          "id": "Q109-E",
          "kind": "experimental",
          "text": "How well do Gamma–Poisson and zero-inflated count models normalize abundance in phylogenetic placement data?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§3.6.2, final paragraph",
          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9580882/"
@@ -2047,18 +1916,16 @@
          "id": "Q008",
          "kind": "theoretical",
          "text": "What is the minimum number of distinct covered quadruples required for an unrooted phylogenetically decisive collection on n taxa?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Discussion and outlook, ¶4",
          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12152082/",
-         "note": "The paper gives an interval of bounds in Theorem 3.20. Related draft studies independent random locus coverage. Exact deterministic minimum size remains a separate question.",
+         "note": "The paper gives an interval of bounds in Theorem 3.20. A related claimed result studies independent random locus coverage. Exact deterministic minimum size remains a separate question.",
          "draft": "https://github.com/vltanh/random-notes/blob/a73a2fb931a0634acb83ce236fa458dcaf59d50f/decisive-locus-threshold/paper.tex#L238"
         },
         {
          "id": "Q009",
          "kind": "theoretical",
          "text": "Is the bound supplied by the construction in Theorem 3.22 sharp for the maximum number of quadruples in a decisive collection that is not fixing taxon traceable?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Conjecture 1 and Discussion and outlook",
          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12152082/",
@@ -2069,11 +1936,10 @@
          "id": "Q010",
          "kind": "theoretical",
          "text": "Find more polynomial-time recognizable sufficient conditions for unrooted phylogenetic decisiveness and compare them with the full decisive class.",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Discussion and outlook, ¶2",
          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12152082/",
-         "note": "Related draft gives an intersection criterion for equality of support quotas and separation distance under stated hypotheses.",
+         "note": "A related claimed result gives an intersection criterion for equality of support quotas and separation distance under stated hypotheses.",
          "draft": "https://github.com/vltanh/random-notes/blob/a73a2fb931a0634acb83ce236fa458dcaf59d50f/decisive-locus-threshold/paper.tex#L238"
         }
        ]
@@ -2089,13 +1955,13 @@
          "id": "Q060",
          "kind": "theoretical",
          "text": "What is the complexity of deciding whether an unrooted taxon coverage pattern is phylogenetically decisive?",
-         "status": "Resolved by published hardness result",
-         "state": "answered",
+         "state": "solved",
          "at": "Four-way partition characterization and subsequent complexity question",
          "url": "https://doi.org/10.1016/j.aml.2009.08.009",
-         "note": "Parvini, Braught and Fernández-Baca establish coNP-completeness for arbitrary profiles. The linked draft complements it with a sharp hitting-time theorem for independently sampled coverage and exact restrictions.",
+         "note": "Parvini, Braught and Fernández-Baca establish coNP-completeness for arbitrary profiles. The linked claimed result complements it with a sharp hitting-time theorem for independently sampled coverage and exact restrictions.",
          "followup": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12152082/",
-         "draft": "https://github.com/vltanh/random-notes/blob/ac6b9c4a5a41109ccebf2f9197caccfc4caaed23/decisive-locus-threshold/README.md"
+         "draft": "https://github.com/vltanh/random-notes/blob/ac6b9c4a5a41109ccebf2f9197caccfc4caaed23/decisive-locus-threshold/README.md",
+         "raises": ["Q174", "Q175", "Q176"]
         }
        ]
       },
@@ -2112,17 +1978,15 @@
          "id": "Q174",
          "kind": "theoretical",
          "text": "When taxon losses are correlated across taxa or loci, what hypotheses yield a sharp sampling law for decisive coverage?",
-         "status": "Open in draft",
          "state": "open",
          "at": "Verification and remaining questions",
          "url": "https://github.com/vltanh/random-notes/blob/a73a2fb931a0634acb83ce236fa458dcaf59d50f/decisive-locus-threshold/paper.tex#L241",
-         "note": "The draft proves the main threshold under independent coverage."
+         "note": "The claimed result proves the main threshold under independent coverage."
         },
         {
          "id": "Q175",
          "kind": "theoretical",
          "text": "How do true gene-tree discordance and within-locus edge collapses change sharp decisiveness thresholds?",
-         "status": "Open in draft",
          "state": "open",
          "at": "Verification and remaining questions",
          "url": "https://github.com/vltanh/random-notes/blob/a73a2fb931a0634acb83ce236fa458dcaf59d50f/decisive-locus-threshold/paper.tex#L241",
@@ -2132,11 +1996,10 @@
          "id": "Q176",
          "kind": "theoretical",
          "text": "What is the exact critical-window probability of decisiveness for a particular tree shape under independent coverage?",
-         "status": "Open in draft",
          "state": "open",
          "at": "Verification and remaining questions",
          "url": "https://github.com/vltanh/random-notes/blob/a73a2fb931a0634acb83ce236fa458dcaf59d50f/decisive-locus-threshold/paper.tex#L241",
-         "note": "The draft separates a fixed-tree law from the threshold for all trees."
+         "note": "The claimed result separates a fixed-tree law from the threshold for all trees."
         }
        ]
       },
@@ -2151,11 +2014,10 @@
          "id": "Q072",
          "kind": "theoretical",
          "text": "Is the continuous GTR+Gamma+I model identifiable, and what happens when Gamma rates are discretized?",
-         "status": "Partial answer in repository draft",
          "state": "partial",
          "at": "SC4",
          "url": "https://www.math.canterbury.ac.nz/~m.steel/Non_UC/files/research/conjectures_updated.pdf",
-         "note": "The challenge compilation credits Chai and Housworth for continuous-model progress. The draft proves a generic quartet result with an unknown invariant fraction and unknown gamma category count, allowing continuous gamma, for a fixed reversible generator on at least three states and generic lengths on each resolved topology. Fixed conventions with known invariant fraction need only three distinct taxa under the stated stationary reversible model.",
+         "note": "The challenge compilation credits Chai and Housworth for continuous-model progress. The claimed result proves a generic quartet result with an unknown invariant fraction and unknown gamma category count, allowing continuous gamma, for a fixed reversible generator on at least three states and generic lengths on each resolved topology. Fixed conventions with known invariant fraction need only three distinct taxa under the stated stationary reversible model.",
          "draft": "https://github.com/vltanh/random-notes/blob/ac6b9c4a5a41109ccebf2f9197caccfc4caaed23/pairwise-rate-calibration/gamma-tripod.tex#L98",
          "raises": ["Q179", "Q180"]
         },
@@ -2163,8 +2025,7 @@
          "id": "Q061",
          "kind": "theoretical",
          "text": "Is there a uniform polynomial-time algorithm to decide whether a dense rooted-triplet set is consistent with a level-k network when k is part of the input?",
-         "status": "Resolved by hardness",
-         "state": "answered",
+         "state": "solved",
          "at": "NC1",
          "url": "https://www.math.canterbury.ac.nz/~m.steel/Non_UC/files/research/conjectures_updated.pdf",
          "note": "Fixed k admits a polynomial-time algorithm. The uniform problem is NP-hard. The FPT follow-up is recorded at Dagstuhl 2019, item 4.",
@@ -2174,8 +2035,7 @@
          "id": "Q062",
          "kind": "theoretical",
          "text": "Is the full closure of a possibly inconsistent set of rooted triples computable in polynomial time?",
-         "status": "Resolved by hardness",
-         "state": "answered",
+         "state": "solved",
          "at": "NC4",
          "url": "https://www.math.canterbury.ac.nz/~m.steel/Non_UC/files/research/conjectures_updated.pdf",
          "note": "Johnson proves NP-completeness of the membership decision problem.",
@@ -2185,8 +2045,7 @@
          "id": "Q063",
          "kind": "theoretical",
          "text": "Must two intersecting groves of taxon sets have a union that is itself a grove?",
-         "status": "Resolved by counterexample",
-         "state": "answered",
+         "state": "solved",
          "at": "NC5",
          "url": "https://www.math.canterbury.ac.nz/~m.steel/Non_UC/files/research/conjectures_updated.pdf",
          "note": "The July 2018 challenge compilation reports Fischer’s explicit counterexample.",
@@ -2196,8 +2055,7 @@
          "id": "Q064",
          "kind": "theoretical",
          "text": "Can every n-leaf fully resolved tree be specified as the unique maximum-parsimony tree by O(log n) binary characters?",
-         "status": "Resolved by proof",
-         "state": "answered",
+         "state": "solved",
          "at": "PC1",
          "url": "https://www.math.canterbury.ac.nz/~m.steel/Non_UC/files/research/conjectures_updated.pdf",
          "note": "Chai and Housworth give a constructive result.",
@@ -2207,7 +2065,6 @@
          "id": "Q065",
          "kind": "theoretical",
          "text": "Under sufficiently small positive substitution probabilities with a bounded ratio of edge lengths, does maximum parsimony reconstruct all binary trees with high probability from O(log n) sites, with the stated dependence on the minimum edge parameter?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "PC2",
          "url": "https://www.math.canterbury.ac.nz/~m.steel/Non_UC/files/research/conjectures_updated.pdf",
@@ -2217,7 +2074,6 @@
          "id": "Q066",
          "kind": "theoretical",
          "text": "For concatenated split characters of two binary trees, characterize the optimum parsimony score and optimal trees, including algorithmic complexity and uniqueness.",
-         "status": "Partial resolution",
          "state": "partial",
          "at": "PC3",
          "url": "https://www.math.canterbury.ac.nz/~m.steel/Non_UC/files/research/conjectures_updated.pdf",
@@ -2228,8 +2084,7 @@
          "id": "Q067",
          "kind": "theoretical",
          "text": "Can one refine a tree of fixed maximum vertex degree in polynomial time to attain optimal parsimony on additional characters?",
-         "status": "Resolved by algorithm",
-         "state": "answered",
+         "state": "solved",
          "at": "PC4",
          "url": "https://www.math.canterbury.ac.nz/~m.steel/Non_UC/files/research/conjectures_updated.pdf",
          "note": "Wu, Moulton and Steel give an algorithm. The challenge also asks about fixed-parameter dependence on maximum degree.",
@@ -2239,8 +2094,7 @@
          "id": "Q068",
          "kind": "theoretical",
          "text": "For each smaller size k ≥ 4, must a maximum-parsimony tree remain optimal on at least one k-taxon restriction of the same data?",
-         "status": "Resolved by counterexample",
-         "state": "answered",
+         "state": "solved",
          "at": "PC5",
          "url": "https://www.math.canterbury.ac.nz/~m.steel/Non_UC/files/research/conjectures_updated.pdf",
          "note": "The challenge compilation records a counterexample by Fischer.",
@@ -2250,7 +2104,6 @@
          "id": "Q069",
          "kind": "theoretical",
          "text": "Find the limiting joint or marginal density of the three Bayesian topology probabilities when data come from a three-taxon CFN star tree under the stated priors.",
-         "status": "Partial resolution",
          "state": "partial",
          "at": "SC1",
          "url": "https://www.math.canterbury.ac.nz/~m.steel/Non_UC/files/research/conjectures_updated.pdf",
@@ -2261,7 +2114,6 @@
          "id": "Q070",
          "kind": "theoretical",
          "text": "Is maximum parsimony inadmissible for exact tree recovery under the pointwise dominance criterion in the challenge?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "SC3, maximum parsimony",
          "url": "https://www.math.canterbury.ac.nz/~m.steel/Non_UC/files/research/conjectures_updated.pdf"
@@ -2270,7 +2122,6 @@
          "id": "Q071",
          "kind": "theoretical",
          "text": "Is maximum likelihood inadmissible for exact tree recovery with branch lengths unknown under the challenge’s dominance criterion?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "SC3, maximum likelihood",
          "url": "https://www.math.canterbury.ac.nz/~m.steel/Non_UC/files/research/conjectures_updated.pdf",
@@ -2280,7 +2131,6 @@
          "id": "Q073",
          "kind": "theoretical",
          "text": "What generates the full phylogenetic invariant ideal for the four-state general Markov model on a three-taxon tree?",
-         "status": "Partial resolution",
          "state": "partial",
          "at": "SC5",
          "url": "https://www.math.canterbury.ac.nz/~m.steel/Non_UC/files/research/conjectures_updated.pdf",
@@ -2300,8 +2150,7 @@
          "id": "Q004",
          "kind": "theoretical",
          "text": "Can a triplet cover of a binary phylogenetic tree fail to determine its topology and positive edge lengths?",
-         "status": "Resolved by proof",
-         "state": "answered",
+         "state": "solved",
          "at": "Concluding questions, Q1",
          "url": "https://arxiv.org/pdf/1102.0309",
          "note": "Grünewald, Huber, Moulton and Steel showed that every triplet cover is a strong lasso in 2018.",
@@ -2320,7 +2169,6 @@
          "id": "Q005",
          "kind": "theoretical",
          "text": "Can one count minimum triplet covers for a specified binary phylogenetic tree by an explicit formula?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§7, item (i)",
          "url": "https://arxiv.org/pdf/1610.07254"
@@ -2329,7 +2177,6 @@
          "id": "Q006",
          "kind": "theoretical",
          "text": "Is every triplet cover shellable?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§7, item (ii)",
          "url": "https://arxiv.org/pdf/1610.07254",
@@ -2340,7 +2187,6 @@
          "id": "Q007",
          "kind": "theoretical",
          "text": "Characterize the cover graphs of inclusion-minimal triplet covers beyond the minimum-cardinality case.",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§7, first paragraph",
          "url": "https://arxiv.org/pdf/1610.07254"
@@ -2358,7 +2204,6 @@
          "id": "Q017",
          "kind": "theoretical",
          "text": "For 3 ≤ k ≤ 11, are binary level-k phylogenetic networks uniquely determined by their trinets?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§5.1, item 1(a)",
          "url": "https://drops.dagstuhl.de/storage/04dagstuhl-reports/volume09/issue10/19443/DagRep.9.10.134/DagRep.9.10.134.pdf"
@@ -2367,7 +2212,6 @@
          "id": "Q018",
          "kind": "theoretical",
          "text": "For 3 ≤ k ≤ 11, can binary level-k phylogenetic networks be reconstructed from their complete trinets in polynomial time?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§5.1, item 1(b)",
          "url": "https://drops.dagstuhl.de/storage/04dagstuhl-reports/volume09/issue10/19443/DagRep.9.10.134/DagRep.9.10.134.pdf"
@@ -2376,8 +2220,7 @@
          "id": "Q019",
          "kind": "theoretical",
          "text": "Can binary tree-child networks be reconstructed from their trinets in polynomial time?",
-         "status": "Resolved by algorithm",
-         "state": "answered",
+         "state": "solved",
          "at": "§5.1, item 2",
          "url": "https://drops.dagstuhl.de/storage/04dagstuhl-reports/volume09/issue10/19443/DagRep.9.10.134/DagRep.9.10.134.pdf",
          "note": "Semple and Toft give a polynomial-time reconstruction for the larger orchard class.",
@@ -2387,7 +2230,6 @@
          "id": "Q020",
          "kind": "theoretical",
          "text": "Is there an FPT algorithm for reconstructing a level-1 network from a nondense set of trinets with a suitable parameter?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§5.1, item 3",
          "url": "https://drops.dagstuhl.de/storage/04dagstuhl-reports/volume09/issue10/19443/DagRep.9.10.134/DagRep.9.10.134.pdf"
@@ -2396,7 +2238,6 @@
          "id": "Q021",
          "kind": "theoretical",
          "text": "Is constructing a level-k network displaying dense rooted triplets FPT with parameter k?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§5.1, item 4",
          "url": "https://drops.dagstuhl.de/storage/04dagstuhl-reports/volume09/issue10/19443/DagRep.9.10.134/DagRep.9.10.134.pdf"
@@ -2405,7 +2246,6 @@
          "id": "Q022",
          "kind": "theoretical",
          "text": "Is constructing a temporal network displaying nonbinary input trees FPT in the reticulation count, with maximum input outdegree optionally included in the parameter?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§5.1, item 5",
          "url": "https://drops.dagstuhl.de/storage/04dagstuhl-reports/volume09/issue10/19443/DagRep.9.10.134/DagRep.9.10.134.pdf"
@@ -2414,7 +2254,6 @@
          "id": "Q023",
          "kind": "theoretical",
          "text": "Can one decide in polynomial time whether a binary tree-child network displays a prescribed set of at least three binary trees?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§5.1, item 6",
          "url": "https://drops.dagstuhl.de/storage/04dagstuhl-reports/volume09/issue10/19443/DagRep.9.10.134/DagRep.9.10.134.pdf"
@@ -2423,7 +2262,6 @@
          "id": "Q024",
          "kind": "theoretical",
          "text": "Is hybridization number for a set of nonbinary trees FPT in the reticulation bound k alone?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§5.1, item 8",
          "url": "https://drops.dagstuhl.de/storage/04dagstuhl-reports/volume09/issue10/19443/DagRep.9.10.134/DagRep.9.10.134.pdf"
@@ -2432,7 +2270,6 @@
          "id": "Q025",
          "kind": "theoretical",
          "text": "For four binary input trees, is there an algorithm with running time cᵏ·poly(n) to find a network with at most k reticulations that displays them?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§5.1, item 9",
          "url": "https://drops.dagstuhl.de/storage/04dagstuhl-reports/volume09/issue10/19443/DagRep.9.10.134/DagRep.9.10.134.pdf"
@@ -2441,7 +2278,6 @@
          "id": "Q026",
          "kind": "theoretical",
          "text": "Is hybridization for binary trees with unequal leaf sets FPT jointly in the reticulation bound and the number of taxa missing from at least one tree?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§5.1, item 10",
          "url": "https://drops.dagstuhl.de/storage/04dagstuhl-reports/volume09/issue10/19443/DagRep.9.10.134/DagRep.9.10.134.pdf"
@@ -2450,7 +2286,6 @@
          "id": "Q027",
          "kind": "theoretical",
          "text": "For each alphabet size r from four through seven, does compatibility of all constant-size subsets of r-state characters imply compatibility of the whole set?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§5.1, item 11",
          "url": "https://drops.dagstuhl.de/storage/04dagstuhl-reports/volume09/issue10/19443/DagRep.9.10.134/DagRep.9.10.134.pdf"
@@ -2473,7 +2308,6 @@
          "id": "Q014",
          "kind": "theoretical",
          "text": "Can near-perfect binary phylogeny be approximated by a tree with cost d + O(q) when the optimum is d + q and d is the number of coordinates?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§5, PDF p. 11",
          "url": "https://www.cs.cmu.edu/~avrim/Papers/phylogeny.pdf#page=11"
@@ -2482,7 +2316,6 @@
          "id": "Q015",
          "kind": "theoretical",
          "text": "Can exact near-perfect binary phylogeny be solved efficiently when the excess q grows faster than log d, for example at a squared-log scale?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§5, PDF p. 11",
          "url": "https://www.cs.cmu.edu/~avrim/Papers/phylogeny.pdf#page=11"
@@ -2491,7 +2324,6 @@
          "id": "Q016",
          "kind": "theoretical",
          "text": "Extend the near-perfect phylogeny guarantees to nonbinary alphabets.",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§5, PDF p. 11",
          "url": "https://www.cs.cmu.edu/~avrim/Papers/phylogeny.pdf#page=11"
@@ -2509,7 +2341,6 @@
          "id": "Q074",
          "kind": "theoretical",
          "text": "For each r = 4, 5, 6 or 7, do full r-state characters have a finite local-obstruction bound for compatibility?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Discussion, last paragraph",
          "url": "https://ir.cwi.nl/pub/29200/29200.pdf",
@@ -2528,7 +2359,6 @@
          "id": "Q089",
          "kind": "theoretical",
          "text": "What is the complexity of constrained persistent perfect phylogeny?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Conclusions",
          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4240218/",
@@ -2544,7 +2374,6 @@
          "id": "Q233",
          "kind": "theoretical",
          "text": "When sampling from larger cell lineage trees under the stated unbiased error model, are triplets less robust to error than quartets?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Corollary 2 and following paragraph",
          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10691101/#FPar15"
@@ -2553,7 +2382,6 @@
          "id": "Q234",
          "kind": "theoretical",
          "text": "How do taxon-specific or locus-specific error and missingness affect quartet-based inference from mutation presence and absence?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Discussion, missingness and error",
          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10691101/#Par85"
@@ -2576,11 +2404,10 @@
          "id": "Q190",
          "kind": "theoretical",
          "text": "For which fixed distances between the two reference leaves is compatibility of bi-rooted quartets decidable in polynomial time?",
-         "status": "Hardness proof in repository draft",
-         "state": "answered",
+         "state": "claimed",
          "at": "Introduction, p. 228",
          "url": "https://www.math.canterbury.ac.nz/~m.steel/Non_UC/files/research/two-root.pdf",
-         "note": "The quartet supertree draft gives NP-completeness for every fixed distance at least four, for exact and upper-bounded versions. Ng et al. Give polynomial algorithms at two and three.",
+         "note": "The claimed quartet supertree result gives NP-completeness for every fixed distance at least four, for exact and upper-bounded versions. Ng et al. Give polynomial algorithms at two and three.",
          "draft": "https://github.com/vltanh/random-notes/blob/a73a2fb931a0634acb83ce236fa458dcaf59d50f/birooted-quartets/paper/birooted_quartets.tex#L31"
         }
        ]
@@ -2596,12 +2423,12 @@
          "id": "Q195",
          "kind": "theoretical",
          "text": "Is finding an unrooted tree displaying at least m/3+k of m quartet votes fixed-parameter tractable in k?",
-         "status": "Algorithm in repository draft",
-         "state": "answered",
+         "state": "claimed",
          "at": "Dagstuhl report §26, Problem 3",
          "url": "https://doi.org/10.4230/DagSemRep.316",
-         "note": "The quartet consistency draft gives deterministic time 2^O(k) times a polynomial in input size, including arbitrary coverage and integer weights.",
-         "draft": "https://github.com/vltanh/random-notes/blob/a73a2fb931a0634acb83ce236fa458dcaf59d50f/quartet-above-average/paper.tex#L39"
+         "note": "The claimed quartet consistency result gives deterministic time 2^O(k) times a polynomial in input size, including arbitrary coverage and integer weights.",
+         "draft": "https://github.com/vltanh/random-notes/blob/a73a2fb931a0634acb83ce236fa458dcaf59d50f/quartet-above-average/paper.tex#L39",
+         "raises": ["Q197", "Q198", "Q199"]
         }
        ]
       },
@@ -2615,18 +2442,17 @@
          "id": "Q196",
          "kind": "theoretical",
          "text": "Is the above-average quartet consistency problem fixed-parameter tractable when exactly one vote is given on each four-taxon set?",
-         "status": "Algorithm in repository draft",
-         "state": "answered",
+         "state": "claimed",
          "at": "§6.7, Question 5",
          "url": "https://d-nb.info/973911271/34",
-         "note": "The quartet consistency draft obtains 2^O(√k) times a polynomial in input size.",
-         "draft": "https://github.com/vltanh/random-notes/blob/a73a2fb931a0634acb83ce236fa458dcaf59d50f/quartet-above-average/paper.tex#L40"
+         "note": "The claimed quartet consistency result obtains 2^O(√k) times a polynomial in input size.",
+         "draft": "https://github.com/vltanh/random-notes/blob/a73a2fb931a0634acb83ce236fa458dcaf59d50f/quartet-above-average/paper.tex#L40",
+         "raises": ["Q197", "Q198", "Q199"]
         },
         {
          "id": "Q207",
          "kind": "theoretical",
          "text": "Can better lower bounds on inconsistent quartet count or weight shrink the exact MQI search tree?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§6.7, Question 2",
          "url": "https://d-nb.info/973911271/34#page=120",
@@ -2637,29 +2463,26 @@
          "id": "Q208",
          "kind": "theoretical",
          "text": "Is there a practically relevant problem kernel for Minimum Quartet Inconsistency?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§6.7, Question 3",
          "url": "https://d-nb.info/973911271/34#page=120",
-         "note": "The quartet consistency draft supplies a kernel for its above-average parameter. The near-perfect error parameter is different.",
+         "note": "The claimed quartet consistency result supplies a kernel for its above-average parameter. The near-perfect error parameter is different.",
          "draft": "https://github.com/vltanh/random-notes/blob/a73a2fb931a0634acb83ce236fa458dcaf59d50f/quartet-above-average/paper.tex#L345"
         },
         {
          "id": "Q209",
          "kind": "theoretical",
          "text": "Which parameters other than the number of erroneous quartet topologies give fixed-parameter algorithms, especially for Sparse MQI?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§6.7, Question 4",
          "url": "https://d-nb.info/973911271/34#page=120",
-         "note": "The quartet consistency draft gives a positive result for the above-average parameter on sparse weighted input.",
+         "note": "The claimed quartet consistency result gives a positive result for the above-average parameter on sparse weighted input.",
          "draft": "https://github.com/vltanh/random-notes/blob/a73a2fb931a0634acb83ce236fa458dcaf59d50f/quartet-above-average/paper.tex#L345"
         },
         {
          "id": "Q210",
          "kind": "theoretical",
          "text": "For a complete quartet input on n taxa, is finding a tree with at most (n−3)/2+k violations fixed-parameter tractable in k?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§6.7, Question 6",
          "url": "https://d-nb.info/973911271/34#page=121",
@@ -2670,11 +2493,10 @@
          "id": "Q206",
          "kind": "experimental",
          "text": "How does the fixed-parameter Minimum Quartet Inconsistency algorithm perform when quartet topologies carry weights?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§6.7, Question 1",
          "url": "https://d-nb.info/973911271/34#page=120",
-         "note": "This concerns the near-perfect fit objective. The quartet consistency draft studies excess over random agreement.",
+         "note": "This concerns the near-perfect fit objective. The claimed quartet consistency result studies excess over random agreement.",
          "draft": "https://github.com/vltanh/random-notes/blob/a73a2fb931a0634acb83ce236fa458dcaf59d50f/quartet-above-average/paper.tex#L345"
         }
        ]
@@ -2691,7 +2513,6 @@
          "id": "Q211",
          "kind": "theoretical",
          "text": "Can one improve the worst-case factor 2 approximation guarantee of ASTRAL for weighted minimum quartet inconsistency?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "CPM version, after Corollary 6",
          "url": "https://doi.org/10.4230/LIPIcs.CPM.2017.28",
@@ -2702,7 +2523,6 @@
          "id": "Q212",
          "kind": "theoretical",
          "text": "What is the complexity of weighted quartet consensus allowing unresolved output quartets with an arbitrary prescribed penalty?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "CPM version §7, Conclusion",
          "url": "https://doi.org/10.4230/LIPIcs.CPM.2017.28",
@@ -2713,13 +2533,13 @@
          "id": "Q213",
          "kind": "theoretical",
          "text": "Does weighted quartet consensus admit a polynomial-time approximation scheme?",
-         "status": "Resolved by algorithm",
-         "state": "answered",
+         "state": "solved",
          "at": "CPM version §7, Conclusion",
          "url": "https://doi.org/10.4230/LIPIcs.CPM.2017.28",
          "note": "The extended 2019 journal version reports a PTAS based on Jiang, Kearney and Li, as well as an implementable half-approximation.",
          "followup": "https://doi.org/10.1016/j.tcs.2018.10.005",
-         "draft": "https://github.com/vltanh/random-notes/blob/a73a2fb931a0634acb83ce236fa458dcaf59d50f/quartet-above-average/paper.tex#L345"
+         "draft": "https://github.com/vltanh/random-notes/blob/a73a2fb931a0634acb83ce236fa458dcaf59d50f/quartet-above-average/paper.tex#L345",
+         "raises": ["Q197", "Q198", "Q199"]
         }
        ]
       },
@@ -2736,7 +2556,6 @@
          "id": "Q197",
          "kind": "theoretical",
          "text": "How large can the constant in the universal linear guarantee for excess quartet support be made?",
-         "status": "Open in draft",
          "state": "open",
          "at": "Scope and verification",
          "url": "https://github.com/vltanh/random-notes/blob/a73a2fb931a0634acb83ce236fa458dcaf59d50f/quartet-above-average/paper.tex#L346",
@@ -2746,7 +2565,6 @@
          "id": "Q198",
          "kind": "theoretical",
          "text": "Are the quadratic residual-vote bound and complete-input 2^O(√k) running time sharp?",
-         "status": "Open in draft",
          "state": "open",
          "at": "Scope and verification",
          "url": "https://github.com/vltanh/random-notes/blob/a73a2fb931a0634acb83ce236fa458dcaf59d50f/quartet-above-average/paper.tex#L349",
@@ -2756,7 +2574,6 @@
          "id": "Q199",
          "kind": "experimental",
          "text": "How does the deterministic above-average method scale on empirical quartet votes?",
-         "status": "Open in draft",
          "state": "open",
          "at": "Scope and verification",
          "url": "https://github.com/vltanh/random-notes/blob/a73a2fb931a0634acb83ce236fa458dcaf59d50f/quartet-above-average/paper.tex#L350",
@@ -2775,7 +2592,6 @@
          "id": "Q001",
          "kind": "theoretical",
          "text": "Can the 2n−8 lower bound for the largest size of an inclusion-minimal definitive quartet set be improved?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§3, PDF p. 6",
          "url": "https://arxiv.org/pdf/1101.5302#page=6"
@@ -2784,7 +2600,6 @@
          "id": "Q002",
          "kind": "theoretical",
          "text": "Do caterpillars always realize the extremal size of a minimal definitive quartet set?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§3, PDF pp. 6–7",
          "url": "https://arxiv.org/pdf/1101.5302#page=6"
@@ -2793,7 +2608,6 @@
          "id": "Q003",
          "kind": "theoretical",
          "text": "Can the trivial binom(n,4) upper bound for the maximum size of an inclusion-minimal definitive quartet set be improved?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§3, PDF p. 7",
          "url": "https://arxiv.org/pdf/1101.5302#page=7"
@@ -2811,7 +2625,6 @@
          "id": "Q011",
          "kind": "theoretical",
          "text": "Can exact maximum quartet consistency on m quartets and n taxa improve the O(m·3ⁿ) running time, for example to a 2ⁿ dependence on n?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Benny Chor, §26, item 1",
          "url": "https://ris.utwente.nl/ws/portalfiles/portal/22118491/Pages_from_01311.pdf"
@@ -2820,7 +2633,6 @@
          "id": "Q012",
          "kind": "theoretical",
          "text": "Can parameterization handle a fixed fraction of quartet disagreements in maximum quartet consistency?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Benny Chor, §26, item 2",
          "url": "https://ris.utwente.nl/ws/portalfiles/portal/22118491/Pages_from_01311.pdf"
@@ -2829,7 +2641,6 @@
          "id": "Q013",
          "kind": "theoretical",
          "text": "Is maximum quartet consistency fixed-parameter tractable in the number k of quartets satisfied above the baseline m/3?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Benny Chor, §26, item 3",
          "url": "https://ris.utwente.nl/ws/portalfiles/portal/22118491/Pages_from_01311.pdf"
@@ -2846,7 +2657,6 @@
          "id": "Q239",
          "kind": "theoretical",
          "text": "Can ordinary adaptive testing of complete quartet consistency remove the logarithmic factor in 1/ε from the query bound at constant confidence?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§7, Concluding remarks",
          "url": "https://arxiv.org/pdf/2608.00987#page=23"
@@ -2855,7 +2665,6 @@
          "id": "Q240",
          "kind": "theoretical",
          "text": "What is the optimal nonadaptive query complexity for ordinary testing of full quartet consistency, and does adaptivity yield a separation for this problem?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§7, Concluding remarks",
          "url": "https://arxiv.org/pdf/2608.00987#page=23"
@@ -2864,7 +2673,6 @@
          "id": "Q241",
          "kind": "theoretical",
          "text": "How does the fraction of five-taxon restrictions that fail tree consistency bound the quartet system’s distance from the closest tree?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§7, quintet density",
          "url": "https://arxiv.org/pdf/2608.00987#page=23"
@@ -2873,7 +2681,6 @@
          "id": "Q242",
          "kind": "theoretical",
          "text": "Design tolerant full-quartet consistency testers and testers that allow missing quartet entries.",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§7, final paragraph",
          "url": "https://arxiv.org/pdf/2608.00987#page=23"
@@ -2896,29 +2703,26 @@
          "id": "Q287",
          "kind": "theoretical",
          "text": "Find an explicit formula for the finite mean of the Colless index for a uniform rooted binary tree on fixed labelled taxa.",
-         "status": "Formula in repository draft",
-         "state": "answered",
+         "state": "claimed",
          "at": "Colless index companion, mean under the uniform model",
          "url": "https://treebalance.wordpress.com/colless-index/",
-         "note": "The draft gives a finite binomial sum for the mean and reports a Lean-checked finite formula under the PDA distribution. Its asymptotic expansion is a manuscript result.",
+         "note": "The claimed result gives a finite binomial sum for the mean and reports a Lean-checked finite formula under the PDA distribution. Its asymptotic expansion is a claimed result.",
          "draft": "https://github.com/vltanh/random-notes/blob/ac6b9c4a5a41109ccebf2f9197caccfc4caaed23/pda-colless/README.md"
         },
         {
          "id": "Q288",
          "kind": "theoretical",
          "text": "Find an explicit formula for the finite variance of the Colless index under the same uniform labelled model.",
-         "status": "Finite sum in repository draft",
-         "state": "answered",
+         "state": "claimed",
          "at": "Colless index companion, variance under the uniform model",
          "url": "https://treebalance.wordpress.com/colless-index/",
-         "note": "The draft gives a nonnegative finite sum over split sizes and reports a Lean proof of the corresponding PDA variance formula.",
+         "note": "The claimed result gives a nonnegative finite sum over split sizes and reports a Lean proof of the corresponding PDA variance formula.",
          "draft": "https://github.com/vltanh/random-notes/blob/ac6b9c4a5a41109ccebf2f9197caccfc4caaed23/pda-colless/README.md"
         },
         {
          "id": "Q289",
          "kind": "theoretical",
          "text": "Find a closed formula for the number of rooted binary tree shapes minimizing the Colless index at a given leaf count.",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Colless index companion, number of minimizers",
          "url": "https://treebalance.wordpress.com/colless-index/"
@@ -2936,7 +2740,6 @@
          "id": "Q283",
          "kind": "theoretical",
          "text": "How are the minimizers of the Sackin index related to the minimizers of other tree balance indices beyond the Colless and total cophenetic indices?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Discussion, final paragraphs",
          "url": "https://doi.org/10.1007/s00026-021-00539-2"
@@ -2945,7 +2748,6 @@
          "id": "Q284",
          "kind": "theoretical",
          "text": "How do counts of Sackin-extremal trees affect the distributions induced by evolutionary models on tree space?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Discussion, final paragraph",
          "url": "https://doi.org/10.1007/s00026-021-00539-2"
@@ -2968,18 +2770,17 @@
          "id": "Q185",
          "kind": "theoretical",
          "text": "What is the growth order of the maximum number of distinct leaf-induced shapes over all rooted binary trees with n leaves?",
-         "status": "Proof in repository draft",
-         "state": "answered",
+         "state": "claimed",
          "at": "Problem 5.2",
          "url": "https://doi.org/10.1016/j.ejc.2024.104076",
-         "note": "The leaf-induced tree growth draft gives Θ(65^(n/10)) and characterization of hosts attaining the exponential rate.",
-         "draft": "https://github.com/vltanh/random-notes/blob/a73a2fb931a0634acb83ce236fa458dcaf59d50f/leaf-induced-growth/paper/subtree_growth.tex#L25"
+         "note": "The claimed leaf-induced tree growth result gives Θ(65^(n/10)) and characterization of hosts attaining the exponential rate.",
+         "draft": "https://github.com/vltanh/random-notes/blob/a73a2fb931a0634acb83ce236fa458dcaf59d50f/leaf-induced-growth/paper/subtree_growth.tex#L25",
+         "raises": ["Q186", "Q187", "Q188", "Q189"]
         },
         {
          "id": "Q200",
          "kind": "theoretical",
          "text": "Improve the upper and lower bounds on the minimum deck reconstruction number and multideck reconstruction number for n-leaf rooted binary trees.",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Problem 5.1",
          "url": "https://arxiv.org/pdf/2311.02255#page=15",
@@ -2990,11 +2791,10 @@
          "id": "Q201",
          "kind": "theoretical",
          "text": "For j<n−1 and a host size n too small for j-universality, determine the maximum size of a j-leaf deck and characterize the attaining n-leaf trees.",
-         "status": "Partial answer in repository draft",
          "state": "partial",
          "at": "Problem 5.3",
          "url": "https://arxiv.org/pdf/2311.02255#page=15",
-         "note": "The leaf-induced tree growth draft gives sharp asymptotics in stated regimes. The exact finite-size optimization and all maximizers are outside those regimes.",
+         "note": "The claimed leaf-induced tree growth result gives sharp asymptotics in stated regimes. The exact finite-size optimization and all maximizers are outside those regimes.",
          "draft": "https://github.com/vltanh/random-notes/blob/a73a2fb931a0634acb83ce236fa458dcaf59d50f/leaf-induced-growth/paper/subtree_growth.tex#L911"
         }
        ]
@@ -3010,7 +2810,6 @@
          "id": "Q202",
          "kind": "theoretical",
          "text": "For every n, does an n-universal tree of minimum size exist with all leaves at distance at most n−1 from the root?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Problem 28",
          "url": "https://arxiv.org/pdf/2308.06580#page=13",
@@ -3021,7 +2820,6 @@
          "id": "Q203",
          "kind": "theoretical",
          "text": "Find a general construction for a minimum-size n-universal rooted tree for all n.",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Problem 29",
          "url": "https://arxiv.org/pdf/2308.06580#page=13",
@@ -3043,41 +2841,37 @@
          "id": "Q186",
          "kind": "theoretical",
          "text": "What is the fixed-sampling-fraction exponential growth curve for maximum single-deck sizes outside the fraction interval proved in the draft?",
-         "status": "Open in draft",
          "state": "open",
          "at": "Further questions",
          "url": "https://github.com/vltanh/random-notes/blob/a73a2fb931a0634acb83ce236fa458dcaf59d50f/leaf-induced-growth/paper/subtree_growth.tex#L912",
-         "note": "The draft gives local growth near 212/325 and a sparse-deletion regime."
+         "note": "The claimed result gives local growth near 212/325 and a sparse-deletion regime."
         },
         {
          "id": "Q187",
          "kind": "theoretical",
          "text": "What are the leading multiplicative constants for the largest single decks?",
-         "status": "Open in draft",
          "state": "open",
          "at": "Further questions",
          "url": "https://github.com/vltanh/random-notes/blob/a73a2fb931a0634acb83ce236fa458dcaf59d50f/leaf-induced-growth/paper/subtree_growth.tex#L914",
-         "note": "The draft gives the sharp order 65^(n/10)/√n."
+         "note": "The claimed result gives the sharp order 65^(n/10)/√n."
         },
         {
          "id": "Q188",
          "kind": "theoretical",
          "text": "What are the ten residue-class constants for the total maximum count of distinct leaf-induced shapes?",
-         "status": "Open in draft",
          "state": "open",
          "at": "Further questions",
          "url": "https://github.com/vltanh/random-notes/blob/a73a2fb931a0634acb83ce236fa458dcaf59d50f/leaf-induced-growth/paper/subtree_growth.tex#L915",
-         "note": "The draft proves that positive limits exist along residue classes."
+         "note": "The claimed result proves that positive limits exist along residue classes."
         },
         {
          "id": "Q189",
          "kind": "theoretical",
          "text": "Which bounded cores occur in exact maximizers, and where can optimal periods be placed on each core?",
-         "status": "Open in draft",
          "state": "open",
          "at": "Further questions",
          "url": "https://github.com/vltanh/random-notes/blob/a73a2fb931a0634acb83ce236fa458dcaf59d50f/leaf-induced-growth/paper/subtree_growth.tex#L916",
-         "note": "The draft gives the bounded-core reduction."
+         "note": "The claimed result gives the bounded-core reduction."
         }
        ]
       },
@@ -3092,7 +2886,6 @@
          "id": "Q285",
          "kind": "theoretical",
          "text": "What is the exact inducibility of the five-leaf binary tree formed from a leaf and a fully balanced four-leaf subtree?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Abstract and text on the five-leaf binary tree",
          "url": "https://doi.org/10.23638/DMTCS-21-4-13"
@@ -3101,7 +2894,6 @@
          "id": "Q286",
          "kind": "theoretical",
          "text": "What is the exact inducibility of the four-leaf topological tree Q₄?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Abstract and text on the four-leaf topological tree",
          "url": "https://doi.org/10.23638/DMTCS-21-4-13"
@@ -3124,7 +2916,6 @@
          "id": "Q029",
          "kind": "theoretical",
          "text": "Can nonbinary orchard networks be characterized directly by a time labelling on the original network?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Discussion, PDF p. 12",
          "url": "https://arxiv.org/pdf/2110.11065#page=12",
@@ -3143,7 +2934,6 @@
          "id": "Q031",
          "kind": "theoretical",
          "text": "Can overlap information alone identify the nontrivial blocks from cluster data in the network class studied?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Proof discussion, nontrivial blocks",
          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10564800/"
@@ -3152,7 +2942,6 @@
          "id": "Q032",
          "kind": "theoretical",
          "text": "Which general level-k phylogenetic networks are characterized by their clustering systems?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Summary, final paragraph",
          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10564800/"
@@ -3161,7 +2950,6 @@
          "id": "Q033",
          "kind": "theoretical",
          "text": "When is a clustering system compatible with specified networks, and what is the computational complexity of deciding compatibility?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Summary, final paragraph",
          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10564800/"
@@ -3170,7 +2958,6 @@
          "id": "Q034",
          "kind": "theoretical",
          "text": "Characterize realizable or encoding cluster multisets and develop algorithms reconstructing networks from them.",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Summary, final paragraph",
          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10564800/"
@@ -3188,7 +2975,6 @@
          "id": "Q087",
          "kind": "theoretical",
          "text": "Determine the covering number of general nonbinary trees by cherry-picking sequences. In particular, does an n-leaf star have covering number n−2 for n ≥ 8?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§7, PDF p. 18",
          "url": "https://arxiv.org/abs/2608.19916"
@@ -3197,7 +2983,6 @@
          "id": "Q088",
          "kind": "theoretical",
          "text": "Extend the cherry-picking covering-number problem to phylogenetic network classes or other chosen subnetwork families.",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§7, PDF p. 18",
          "url": "https://arxiv.org/abs/2608.19916"
@@ -3215,7 +3000,6 @@
          "id": "Q252",
          "kind": "theoretical",
          "text": "How common are nontrivial automorphisms as the number of labeled leaves grows across network classes and reticulation regimes?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§4.1, Branch lengths and symmetries",
          "url": "https://arxiv.org/pdf/2608.12430#page=22",
@@ -3225,11 +3009,10 @@
          "id": "Q254",
          "kind": "theoretical",
          "text": "Is graph isomorphism GI-hard for semidirected phylogenetic networks in general?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§4.2, Network isomorphism",
          "url": "https://arxiv.org/pdf/2608.12430#page=23",
-         "note": "The draft distinguishes this from bounded-degree binary-network isomorphism."
+         "note": "The claimed result distinguishes this from bounded-degree binary-network isomorphism."
         }
        ]
       },
@@ -3244,7 +3027,6 @@
          "id": "Q263",
          "kind": "theoretical",
          "text": "Is forest-based recognition fixed-parameter tractable with respect to the network level?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§7, numbered directions",
          "url": "https://arxiv.org/pdf/2408.06489#page=23"
@@ -3253,7 +3035,6 @@
          "id": "Q264",
          "kind": "theoretical",
          "text": "Is leaf-induced path partition NP-complete for nonbinary networks with two leaves and maximum total degree four?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§7, final questions",
          "url": "https://arxiv.org/pdf/2408.06489#page=23"
@@ -3262,7 +3043,6 @@
          "id": "Q265",
          "kind": "theoretical",
          "text": "Is forest-based recognition polynomial on tree-sibling, reticulation-visible or nearly stable networks?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§7, questions about network classes",
          "url": "https://arxiv.org/pdf/2408.06489#page=23"
@@ -3271,7 +3051,6 @@
          "id": "Q266",
          "kind": "theoretical",
          "text": "Is recognizing binary unrooted forest-based phylogenetic networks NP-complete?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§7, unrooted case",
          "url": "https://arxiv.org/pdf/2408.06489#page=23"
@@ -3280,7 +3059,6 @@
          "id": "Q267",
          "kind": "theoretical",
          "text": "Develop meaningful proximity measures for forest-based networks and investigate how induced path partitions interact with stable sets in digraphs.",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§7, final directions",
          "url": "https://arxiv.org/pdf/2408.06489#page=23"
@@ -3298,7 +3076,6 @@
          "id": "Q268",
          "kind": "theoretical",
          "text": "Is level minimization fixed-parameter tractable in the input network’s treewidth or scanwidth?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Conclusion, parameterized complexity",
          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13770991/#Par103"
@@ -3307,7 +3084,6 @@
          "id": "Q269",
          "kind": "theoretical",
          "text": "Find structural necessary conditions or characterizations for level-k-based networks that can improve exact algorithms.",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Conclusion, characterizations",
          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13770991/#Par104"
@@ -3325,7 +3101,6 @@
          "id": "Q272",
          "kind": "theoretical",
          "text": "Is there a natural bijection between fixed-size tree-child network subclasses and the authors’ classes of constrained words for each leaf and reticulation count?",
-         "status": "Partial resolution",
          "state": "partial",
          "at": "§2.3, word bijection",
          "url": "https://www.researchsquare.com/article/rs-605996/latest.pdf#page=8",
@@ -3345,7 +3120,6 @@
          "id": "Q274",
          "kind": "theoretical",
          "text": "How many admissible rankings does a given unranked tree-child network have, and can the count be computed efficiently?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Ranked and unranked tree-child networks",
          "url": "https://arxiv.org/pdf/2007.09701#page=5"
@@ -3354,7 +3128,6 @@
          "id": "Q275",
          "kind": "theoretical",
          "text": "Does the normalized early-phase lineage-count variable at time floor(M√ℓ) in the authors’ stochastic model converge in distribution to a positive random variable?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Conjecture 6.6",
          "url": "https://arxiv.org/pdf/2007.09701#page=35"
@@ -3382,7 +3155,6 @@
          "id": "Q256",
          "kind": "theoretical",
          "text": "Is the CFN n-sunlet network ideal generated by its quadratic invariants for every n≥4?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Conjecture 6.1",
          "url": "https://arxiv.org/pdf/2102.03431#page=26",
@@ -3392,7 +3164,6 @@
          "id": "Q257",
          "kind": "theoretical",
          "text": "For n≥5, is the ideal generated by CFN sunlet quadrics prime and of dimension 2n, equal to the network-ideal dimension?",
-         "status": "Partial resolution",
          "state": "partial",
          "at": "Conjecture 6.2",
          "url": "https://arxiv.org/pdf/2102.03431#page=26",
@@ -3403,7 +3174,6 @@
          "id": "Q258",
          "kind": "theoretical",
          "text": "For n≥6, is the CFN sunlet variety normal, Cohen–Macaulay, and Gorenstein?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Question 6.6",
          "url": "https://arxiv.org/pdf/2102.03431#page=27"
@@ -3412,7 +3182,6 @@
          "id": "Q259",
          "kind": "theoretical",
          "text": "For n≥5, does the CFN sunlet ideal have a prime binomial initial ideal, and can a suitable weight and Gröbner basis be found combinatorially?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Question 6.8",
          "url": "https://arxiv.org/pdf/2102.03431#page=28"
@@ -3430,7 +3199,6 @@
          "id": "Q260",
          "kind": "theoretical",
          "text": "For a group-based model on a 3-sunlet with group order greater than four, does the variety attain the proposed upper dimension bound lm+1?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Conjecture 7.1",
          "url": "https://arxiv.org/pdf/2307.15166#page=24"
@@ -3454,11 +3222,10 @@
          "id": "Q048",
          "kind": "theoretical",
          "text": "Is tree topology generically identifiable in the two-observable-state Tuffley–Steel covarion model?",
-         "status": "Partial answer in repository draft",
          "state": "partial",
          "at": "Discussion preceding Corollary 8",
          "url": "https://arxiv.org/pdf/q-bio/0511009",
-         "note": "The draft obtains generic binary covarion tree identification under explicit sufficient taxon bounds. It gives seven-taxon known-tree and thirteen-taxon unknown-tree specializations for two distinct substitution processes. The original seven-leaf unknown-tree formulation remains outside these sufficient bounds.",
+         "note": "The claimed result obtains generic binary covarion tree identification under explicit sufficient taxon bounds. It gives seven-taxon known-tree and thirteen-taxon unknown-tree specializations for two distinct substitution processes. The original seven-leaf unknown-tree formulation remains outside these sufficient bounds.",
          "draft": "https://github.com/vltanh/random-notes/blob/ac6b9c4a5a41109ccebf2f9197caccfc4caaed23/covarion-identifiability/README.md"
         }
        ]
@@ -3476,21 +3243,19 @@
          "id": "Q177",
          "kind": "theoretical",
          "text": "What is the optimal leading constant or minimum sufficient number of taxa for generic identifiability as the hidden-class count grows?",
-         "status": "Open in draft",
          "state": "open",
          "at": "Sharpness, specializations and limits",
          "url": "https://github.com/vltanh/random-notes/blob/a73a2fb931a0634acb83ce236fa458dcaf59d50f/covarion-identifiability/paper.tex#L242",
-         "note": "The draft obtains logarithmic order for fixed alphabet and leaves a gap between constants."
+         "note": "The claimed result obtains logarithmic order for fixed alphabet and leaves a gap between constants."
         },
         {
          "id": "Q178",
          "kind": "theoretical",
          "text": "Can the population-level rank identifiability proof yield practical estimators with finite-alignment error guarantees?",
-         "status": "Open in draft",
          "state": "open",
          "at": "Sharpness, specializations and limits",
          "url": "https://github.com/vltanh/random-notes/blob/a73a2fb931a0634acb83ce236fa458dcaf59d50f/covarion-identifiability/paper.tex#L246",
-         "note": "The draft records the estimation and accuracy gap."
+         "note": "The claimed result records the estimation and accuracy gap."
         }
        ]
       },
@@ -3506,7 +3271,6 @@
          "id": "Q049",
          "kind": "theoretical",
          "text": "Is the homogeneous binary GM+I invariant ideal generated by stochastic normalization and edge-flattening 3×3 minors avoiding the two constant-pattern variables?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Conjecture 10, PDF p. 11",
          "url": "https://jarhodesuaf.github.io/papers/GMI.pdf#page=11",
@@ -3525,7 +3289,6 @@
          "id": "Q078",
          "kind": "theoretical",
          "text": "Does generic topology identifiability from leaf patterns for level-1 phylogenetic networks extend to higher levels under the group-based or general Markov settings?",
-         "status": "Partial resolution",
          "state": "partial",
          "at": "Discussion, final paragraph",
          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8418599/",
@@ -3545,7 +3308,6 @@
          "id": "Q079",
          "kind": "theoretical",
          "text": "Does the high-level trinet distinguishability inequality extend from JC to K2P and K3P?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Discussion, PDF p. 25",
          "url": "https://arxiv.org/abs/2607.12919"
@@ -3554,7 +3316,6 @@
          "id": "Q080",
          "kind": "theoretical",
          "text": "Does quartet distinguishability extend to K3P, and can the specified level-2 identifiability results be lifted to K2P and K3P?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Discussion, PDF p. 25",
          "url": "https://arxiv.org/abs/2607.12919"
@@ -3563,7 +3324,6 @@
          "id": "Q081",
          "kind": "theoretical",
          "text": "Do the tree–network distinguishability results extend to strand-symmetric, general Markov or more general equivariant substitution models?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Discussion, PDF p. 25",
          "url": "https://arxiv.org/abs/2607.12919"
@@ -3572,7 +3332,6 @@
          "id": "Q082",
          "kind": "theoretical",
          "text": "Characterize model intersections when zero-length branches are admitted and extend the distinguishability results to nonbinary trees and networks.",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Discussion, PDF p. 25",
          "url": "https://arxiv.org/abs/2607.12919"
@@ -3581,7 +3340,6 @@
          "id": "Q083",
          "kind": "theoretical",
          "text": "Does suppressing a 2-subblob that traps the root preserve equality of the stochastic model sets, beyond equality of their closures?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Lemma 5.1 discussion, PDF p. 20",
          "url": "https://arxiv.org/abs/2607.12919"
@@ -3599,8 +3357,7 @@
          "id": "Q261",
          "kind": "theoretical",
          "text": "At fixed leaf count, do all Jukes–Cantor large-cycle network models have equal dimension?",
-         "status": "Resolved by proof",
-         "state": "answered",
+         "state": "solved",
          "at": "§5, large-cycle network dimension",
          "url": "https://arxiv.org/pdf/1706.03060#page=17",
          "note": "Dimensions of Level-1 Group-Based Phylogenetic Networks proves the triangle-free group-based formula and confirms this case.",
@@ -3610,7 +3367,6 @@
          "id": "Q262",
          "kind": "theoretical",
          "text": "Which transition-matrix parameters are identifiable for cycle networks once the semidirected topology is known?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§5, numerical parameters",
          "url": "https://arxiv.org/pdf/1706.03060#page=18"
@@ -3630,21 +3386,19 @@
          "id": "Q179",
          "kind": "theoretical",
          "text": "What is the smallest number of taxa for generic pairwise identification of Gamma rates with an unknown invariant fraction?",
-         "status": "Open in draft · sufficient constructions",
          "state": "open",
          "at": "Reproducible checks and limitations",
          "url": "https://github.com/vltanh/random-notes/blob/a73a2fb931a0634acb83ce236fa458dcaf59d50f/pairwise-rate-calibration/paper.tex#L346",
-         "note": "The draft supplies generic bounds for sparse pairwise designs. Its stronger generic quartet result uses triplet marginals. The optimal threshold when restricted to pairwise data remains a separate question."
+         "note": "The claimed result supplies generic bounds for sparse pairwise designs. Its stronger generic quartet result uses triplet marginals. The optimal threshold when restricted to pairwise data remains a separate question."
         },
         {
          "id": "Q180",
          "kind": "theoretical",
          "text": "What are the optimal taxon and comparison bounds for pairwise identification of freely positioned finite rate mixtures?",
-         "status": "Open in draft",
          "state": "open",
          "at": "Reproducible checks and limitations",
          "url": "https://github.com/vltanh/random-notes/blob/a73a2fb931a0634acb83ce236fa458dcaf59d50f/pairwise-rate-calibration/paper.tex#L346",
-         "note": "Related companion proves sufficient generic bounds."
+         "note": "A related claimed result proves sufficient generic bounds."
         }
        ]
       }
@@ -3665,7 +3419,6 @@
          "id": "Q044",
          "kind": "theoretical",
          "text": "Are the two different quartet topologies in a two-component general Markov mixture generically identifiable?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§5, Discussion, PDF p. 14",
          "url": "https://arxiv.org/pdf/1011.4134#page=14"
@@ -3674,7 +3427,6 @@
          "id": "Q045",
          "kind": "theoretical",
          "text": "For a two-component general Markov mixture on two specified quartet trees, are the numerical parameters generically identifiable?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§5, Discussion, PDF p. 14",
          "url": "https://arxiv.org/pdf/1011.4134#page=14"
@@ -3683,7 +3435,6 @@
          "id": "Q046",
          "kind": "theoretical",
          "text": "When can topology and numerical parameters be identified in mixtures of trees without the common combinatorial structure assumed in the positive results?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§5, Discussion, PDF p. 14",
          "url": "https://arxiv.org/pdf/1011.4134#page=14"
@@ -3702,7 +3453,6 @@
          "id": "Q047",
          "kind": "theoretical",
          "text": "Can a five-leaf two-class K3P mixture parameter point have exactly 6, 10 or 12 biologically relevant preimages under the parameterization studied?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Proposition 27 discussion, PDF p. 11",
          "url": "https://arxiv.org/pdf/0909.1854#page=11"
@@ -3725,7 +3475,6 @@
          "id": "Q142",
          "kind": "theoretical",
          "text": "Derive useful algebraic invariants for hybridization cycles of five or more vertices.",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Discussion, future work",
          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10879748/",
@@ -3735,7 +3484,6 @@
          "id": "Q143",
          "kind": "theoretical",
          "text": "Design a statistically justified merging method to combine local eight-taxon network estimates into a fully resolved network.",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Discussion, future work",
          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10879748/"
@@ -3744,7 +3492,6 @@
          "id": "Q144",
          "kind": "theoretical",
          "text": "Estimate inheritance probabilities and branch lengths from concordance factor formulae after identifying the local hybridization cycle.",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Discussion, second future-work paragraph",
          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10879748/"
@@ -3761,7 +3508,6 @@
          "id": "Q249",
          "kind": "experimental",
          "text": "Which phylogenetic invariants make the most effective features for statistically distinguishing candidate network topologies?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§2.2, Permutation invariance",
          "url": "https://arxiv.org/pdf/2211.11919#page=13",
@@ -3791,8 +3537,7 @@
          "id": "Q050",
          "kind": "theoretical",
          "text": "Can the edge-length discretization assumption be removed from logarithmic-sequence-length reconstruction in the short-edge CFN regime?",
-         "status": "Resolved by algorithm",
-         "state": "answered",
+         "state": "solved",
          "at": "§8, first future-work item",
          "url": "https://arxiv.org/pdf/math/0509575",
          "note": "Roch’s 2010 distance-based reconstruction gives logarithmic sequence length for bounded continuous edge lengths in its stated short-edge regime.",
@@ -3802,7 +3547,6 @@
          "id": "Q051",
          "kind": "theoretical",
          "text": "Under rates-across-sites heterogeneity, when do the short-edge logarithmic sample-complexity guarantees extend?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§8, extension to other mutation models",
          "url": "https://arxiv.org/pdf/math/0509575"
@@ -3811,7 +3555,6 @@
          "id": "Q052",
          "kind": "theoretical",
          "text": "What is the optimal maximum edge length for logarithmic phylogeny reconstruction under Jukes–Cantor, and does it equal the four-state Potts ancestral reconstruction threshold?",
-         "status": "Partial resolution",
          "state": "partial",
          "at": "§8, last future-work item",
          "url": "https://arxiv.org/pdf/math/0509575",
@@ -3831,8 +3574,7 @@
          "id": "Q053",
          "kind": "theoretical",
          "text": "What is the exact reconstruction threshold of the four-state symmetric Potts broadcast on the binary tree?",
-         "status": "Proof preprint",
-         "state": "answered",
+         "state": "claimed",
          "at": "Concluding questions, PDF p. 10",
          "url": "https://faculty.wharton.upenn.edu/wp-content/uploads/2014/07/Optimal_Phylogenetic_Reconstruction_1.pdf#page=10",
          "note": "An October 2026 OpenAI preprint claims the exact ferromagnetic threshold dλ² = 1 for every regular d-ary tree, including d = 2. This inventory did not independently audit the computer-assisted proof.",
@@ -3851,7 +3593,6 @@
          "id": "Q055",
          "kind": "theoretical",
          "text": "What is the least growth rate of k with sequence length m that permits statistically consistent reconstruction from whole-sequence k-mer counts without block information?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Discussion, PDF p. 27",
          "url": "https://arxiv.org/pdf/2010.14460#page=27"
@@ -3860,7 +3601,6 @@
          "id": "Q056",
          "kind": "theoretical",
          "text": "Does the inconsistency result for fixed k-mer counts extend from the two-state model to richer substitution models such as four-state Jukes–Cantor?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Discussion, PDF p. 28",
          "url": "https://arxiv.org/pdf/2010.14460#page=28"
@@ -3869,7 +3609,6 @@
          "id": "Q057",
          "kind": "theoretical",
          "text": "Does the fixed-k k-mer inconsistency result extend to models with insertion and deletion, such as TKF91?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Discussion, PDF p. 28",
          "url": "https://arxiv.org/pdf/2010.14460#page=28"
@@ -3888,7 +3627,6 @@
          "id": "Q126",
          "kind": "theoretical",
          "text": "Can the sequence-length upper bounds for standard distance-based reconstruction methods and other methods be improved?",
-         "status": "Partial resolution",
          "state": "partial",
          "at": "§1, PDF p. 4",
          "url": "https://www.cs.utexas.edu/~tandy/fewlogs-2.pdf#page=4",
@@ -3908,7 +3646,6 @@
          "id": "Q243",
          "kind": "theoretical",
          "text": "At the critical branching number B with B times the square of the subleading eigenvalue magnitude equal to one, when is robust reconstruction possible?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Concluding open problems",
          "url": "https://arxiv.org/pdf/math/0406447#page=7"
@@ -3931,29 +3668,26 @@
          "id": "Q191",
          "kind": "theoretical",
          "text": "What is the maximum number of differently labeled species-tree topologies in a wicked forest on n>5 taxa?",
-         "status": "Partial answer in repository draft",
          "state": "partial",
          "at": "Definition 5 and following paragraph",
          "url": "https://jarhodesuaf.github.io/papers/NoCats.pdf",
-         "note": "The wicked forest draft gives the leading asymptotic term, exact rooted maxima at six and seven taxa and bounds at eight.",
+         "note": "The claimed wicked forest result gives the leading asymptotic term, exact rooted maxima at six and seven taxa and bounds at eight.",
          "draft": "https://github.com/vltanh/random-notes/blob/a73a2fb931a0634acb83ce236fa458dcaf59d50f/wicked-forests/paper.tex#L296"
         },
         {
          "id": "Q204",
          "kind": "theoretical",
          "text": "For a fixed species-tree topology, which gene-tree topologies can be anomalous for some branch lengths?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§5, Future work on AGTs",
          "url": "https://jarhodesuaf.github.io/papers/NoCats.pdf#page=7",
-         "note": "The source excludes rooted caterpillars as anomalous gene trees. The wicked forest draft constructs families of mutually anomalous trees.",
+         "note": "The source excludes rooted caterpillars as anomalous gene trees. The claimed wicked forest result constructs families of mutually anomalous trees.",
          "draft": "https://github.com/vltanh/random-notes/blob/a73a2fb931a0634acb83ce236fa458dcaf59d50f/wicked-forests/paper.tex#L296"
         },
         {
          "id": "Q205",
          "kind": "theoretical",
          "text": "For a given gene-tree topology, can one efficiently determine all species-tree topologies under which it can be most probable?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§5, final paragraph",
          "url": "https://jarhodesuaf.github.io/papers/NoCats.pdf#page=7",
@@ -3975,31 +3709,28 @@
          "id": "Q192",
          "kind": "theoretical",
          "text": "What is the exact unrestricted rooted wicked-forest maximum on eight taxa?",
-         "status": "Open in draft",
          "state": "open",
          "at": "Verification and remaining questions",
          "url": "https://github.com/vltanh/random-notes/blob/a73a2fb931a0634acb83ce236fa458dcaf59d50f/wicked-forests/paper.tex#L299",
-         "note": "The draft gives 15≤M(8)≤432 and a sharp result for its fully paired subclass."
+         "note": "The claimed result gives 15≤M(8)≤432 and a sharp result for its fully paired subclass."
         },
         {
          "id": "Q193",
          "kind": "theoretical",
          "text": "What is the next term in the asymptotic expansion of log M(n) for maximum wicked-forest size?",
-         "status": "Open in draft",
          "state": "open",
          "at": "Verification and remaining questions",
          "url": "https://github.com/vltanh/random-notes/blob/a73a2fb931a0634acb83ce236fa458dcaf59d50f/wicked-forests/paper.tex#L299",
-         "note": "The draft establishes the coefficient of n log n. The gap in counts is at most 2^(n+o(n))."
+         "note": "The claimed result establishes the coefficient of n log n. The gap in counts is at most 2^(n+o(n))."
         },
         {
          "id": "Q194",
          "kind": "theoretical",
          "text": "Which more general branch orders allow low-order clade frequencies to recover the species tree within wicked forests?",
-         "status": "Open in draft",
          "state": "open",
          "at": "Verification and remaining questions",
          "url": "https://github.com/vltanh/random-notes/blob/a73a2fb931a0634acb83ce236fa458dcaf59d50f/wicked-forests/paper.tex#L299",
-         "note": "The draft supplies a positive result and sample complexity for a specific ordered family."
+         "note": "The claimed result supplies a positive result and sample complexity for a specific ordered family."
         }
        ]
       },
@@ -4015,7 +3746,6 @@
          "id": "Q090",
          "kind": "theoretical",
          "text": "Is ASTRID or NJst statistically consistent when missing taxon coverage follows the paper’s Mfsc model or another model weaker than independent taxon deletion?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "After Theorem 11",
          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5998899/"
@@ -4024,7 +3754,6 @@
          "id": "Q091",
          "kind": "theoretical",
          "text": "Is STAR statistically consistent under the paper’s Miid model of independent taxon deletion?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "After Theorem 11",
          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5998899/"
@@ -4033,7 +3762,6 @@
          "id": "Q132",
          "kind": "theoretical",
          "text": "Is SVDquartets statistically consistent under the MSC, including when taxon coverage is incomplete?",
-         "status": "Partial resolution",
          "state": "partial",
          "at": "Corollary 5 discussion",
          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5998899/",
@@ -4053,7 +3781,6 @@
          "id": "Q098",
          "kind": "theoretical",
          "text": "Which integers occur as the number of coalescent histories for a caterpillar gene tree paired with a caterpillar species tree?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Discussion, PDF p. 22",
          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7450691/"
@@ -4071,7 +3798,6 @@
          "id": "Q099",
          "kind": "theoretical",
          "text": "What tight upper bounds hold for internode-distance methods’ gene-tree sample complexity under the MSC?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Conclusion, PDF p. 12",
          "url": "https://arxiv.org/abs/1812.08357"
@@ -4089,7 +3815,6 @@
          "id": "Q220",
          "kind": "theoretical",
          "text": "Can a four-taxon rooted network with one root-trapping 2-blob and two taxa outside the blob at each boundary vertex be anomalous under the network coalescent?",
-         "status": "Partial resolution",
          "state": "partial",
          "at": "Conjecture 6",
          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10473666/#P72",
@@ -4099,7 +3824,6 @@
          "id": "Q221",
          "kind": "theoretical",
          "text": "Must an anomalous four-taxon binary semidirected metric network contain a 3₂-cycle?",
-         "status": "Partial resolution",
          "state": "partial",
          "at": "Conjecture 7",
          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10473666/#P75",
@@ -4115,7 +3839,6 @@
          "id": "Q231",
          "kind": "theoretical",
          "text": "Does the equal-branch-length threshold for consistency of concatenated parsimony agree between the rooted n-taxon and unrooted (n+1)-taxon cases for every n≥5?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§4, comparison after Figure 11",
          "url": "https://arxiv.org/pdf/2407.02634#page=26",
@@ -4132,7 +3855,6 @@
          "id": "Q237",
          "kind": "experimental",
          "text": "How strongly does missing data affect NJst and ASTRID in practice across more realistic missingness regimes?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Discussion",
          "url": "https://arxiv.org/pdf/2001.07844#page=4",
@@ -4156,7 +3878,6 @@
          "id": "Q054",
          "kind": "theoretical",
          "text": "Can the alignment-free reconstruction guarantees with indels extend from the bounded-rates setting to all trees with bounded branch lengths, whose diameter can grow linearly?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Conclusion, PDF p. 28",
          "url": "https://arxiv.org/pdf/1109.5002#page=28"
@@ -4175,7 +3896,6 @@
          "id": "Q120",
          "kind": "theoretical",
          "text": "Is ordinary maximum likelihood consistent when gaps are treated as missing data and substitutions occur as well as indels?",
-         "status": "Partial resolution",
          "state": "partial",
          "at": "Discussion, PDF p. 6",
          "url": "https://www.cs.utexas.edu/~tandy/ml-plos.pdf#page=6",
@@ -4195,7 +3915,6 @@
          "id": "Q121",
          "kind": "theoretical",
          "text": "Extend the consistency proof for maximum likelihood on gapped true alignments to flexible models such as GTR with the substitution matrix jointly estimated with the tree.",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Discussion, penultimate paragraph",
          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4748752/"
@@ -4204,7 +3923,6 @@
          "id": "Q122",
          "kind": "theoretical",
          "text": "Can errors in an estimated MSA cause persistent systematic biases in the long-sequence limit?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "Discussion, final paragraph",
          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4748752/",
@@ -4230,7 +3948,6 @@
          "id": "Q246",
          "kind": "theoretical",
          "text": "What are the equivalence classes of hyperbolic embeddings that decode to the same phylogenetic tree once ambient and tree symmetries are taken into account?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§3.3.2, Embedding isometries",
          "url": "https://arxiv.org/pdf/2206.08044#page=15"
@@ -4239,7 +3956,6 @@
          "id": "Q248",
          "kind": "theoretical",
          "text": "Can one differentiate through hyperbolic tree decoding to enable gradient-based Bayesian tree inference and tree search?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§3.3.5, Differentiable embeddings",
          "url": "https://arxiv.org/pdf/2206.08044#page=16"
@@ -4263,7 +3979,6 @@
          "id": "Q277",
          "kind": "theoretical",
          "text": "Do all intermediate points on a wald-space geodesic between two phylogenetic trees remain trees?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§6, conjecture 1",
          "url": "https://doi.org/10.1112/jlms.12893"
@@ -4272,7 +3987,6 @@
          "id": "Q278",
          "kind": "theoretical",
          "text": "Does every geodesic between trees in the same grove stay in the closure of that grove?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§6, conjecture 2",
          "url": "https://doi.org/10.1112/jlms.12893"
@@ -4281,7 +3995,6 @@
          "id": "Q279",
          "kind": "theoretical",
          "text": "Can a wald-space geodesic meet the fully disconnected forest in its interior?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§6, conjecture 3",
          "url": "https://doi.org/10.1112/jlms.12893"
@@ -4290,7 +4003,6 @@
          "id": "Q280",
          "kind": "theoretical",
          "text": "Can the topology of wald space be characterized as a truncated cone?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§6, problem 4",
          "url": "https://doi.org/10.1112/jlms.12893"
@@ -4299,7 +4011,6 @@
          "id": "Q281",
          "kind": "theoretical",
          "text": "Do the grove boundaries of wald space satisfy Whitney’s condition (B)?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§6, problem 5",
          "url": "https://doi.org/10.1112/jlms.12893"
@@ -4308,7 +4019,6 @@
          "id": "Q282",
          "kind": "theoretical",
          "text": "Is wald space uniquely geodesic? If geodesics can be nonunique, characterize cut loci.",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§6, problem 6",
          "url": "https://doi.org/10.1112/jlms.12893"
@@ -4331,7 +4041,6 @@
          "id": "Q255",
          "kind": "theoretical",
          "text": "Which moves connect spaces of semidirected networks, what are their diameters, and can mixing-time guarantees be obtained for the corresponding sampling chains?",
-         "status": "Open in source · later status unverified",
          "state": "open",
          "at": "§4.2, Moves and mixing",
          "url": "https://arxiv.org/pdf/2608.12430#page=23"
@@ -4355,11 +4064,10 @@
          "id": "Q164",
          "kind": "theoretical",
          "text": "Can the time-consistent minimum number of interaction gains and losses for fixed gene duplication trees be found in polynomial time?",
-         "status": "Hardness proof in repository draft",
-         "state": "answered",
+         "state": "claimed",
          "at": "Problem 1 and discussion",
          "url": "https://www.cs.cmu.edu/~ckingsf/software/parana/docs/PARANA_WABI11.pdf",
-         "note": "The draft derives NP-completeness for the decision version and an exact cherry-forest reduction.",
+         "note": "The claimed result derives NP-completeness for the decision version and an exact cherry-forest reduction.",
          "draft": "https://github.com/vltanh/random-notes/blob/a73a2fb931a0634acb83ce236fa458dcaf59d50f/minimum-flips/paper.tex#L17"
         }
        ]

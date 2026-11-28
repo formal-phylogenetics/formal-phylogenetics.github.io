@@ -20,14 +20,12 @@ import { yearSpan } from "./query.js";
 
 export const STATE = {
   open: "Open",
-  partial: "Partly answered",
-  answered: "Answered",
+  partial: "Partial",
+  claimed: "Claimed",
+  solved: "Solved",
 };
 
 const KINDS = { theoretical: "Theoretical", experimental: "Experimental" };
-
-// the status the catalogue gives most questions; the note above the list says what it means
-const USUAL = "Open in source · later status unverified";
 
 let file = null;
 
@@ -65,16 +63,15 @@ const andList = (items) =>
     : `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
 
 function itemHtml(q) {
-  const status = q.status === USUAL ? "Open in source" : q.status;
   const meta = [
-    `<span class="q-state">${esc(status)}</span>`,
+    `<span class="q-state">${esc(STATE[q.state])}</span>`,
     q.url ? ext(q.url, q.at || "Source") : q.at ? esc(q.at) : "",
     q.kind === "experimental" ? `<span>experimental</span>` : "",
   ].filter(Boolean);
   const links = [
     q.followup ? ext(q.followup, "Follow-up") : "",
     q.draft
-      ? `${ext(q.draft, "Draft")}${q.raises ? `<span class="q-raises">, which raises ${andList(q.raises.map(idLink))}</span>` : ""}`
+      ? `${ext(q.draft, "Claimed result")}${q.raises ? `<span class="q-raises">, which raises ${andList(q.raises.map(idLink))}</span>` : ""}`
       : "",
   ].filter(Boolean);
   const note =
@@ -87,10 +84,7 @@ function itemHtml(q) {
 function sourceHtml(s, byKey) {
   const e = s.entry && byKey.get(s.entry);
   const by = s.draft
-    ? [
-        `Draft in ${ext("https://github.com/vltanh/random-notes", "random-notes")}`,
-        `takes up ${andList(s.takes.map(idLink))}`,
-      ]
+    ? ["Claimed", `takes up ${andList(s.takes.map(idLink))}`]
     : [byline(s.authors), s.venue, s.year].filter(Boolean).map(esc);
   const title = s.url
     ? ext(s.url, s.title, "q-title")
@@ -140,7 +134,6 @@ export function questionsView(section, data, m, onReveal) {
               [
                 q.id,
                 q.text,
-                q.status,
                 STATE[q.state],
                 q.at,
                 q.note,
@@ -149,7 +142,7 @@ export function questionsView(section, data, m, onReveal) {
                 s.authors,
                 s.venue,
                 s.year,
-                s.draft ? "draft random-notes" : "",
+                s.draft ? "claimed" : "",
                 f.title,
                 r.title,
                 r.h ? r.h.name.replace(/-/g, " ") : "",
@@ -164,7 +157,7 @@ export function questionsView(section, data, m, onReveal) {
       )
       .join("")}</div></div>`;
   section.innerHTML = `<div class="q-head">
-      <p class="q-about">The questions the papers of the catalogs pose, each where its authors posed it, with what has been reported since. <em>Open in source</em> is what the authors reported at publication; a draft is a manuscript in random-notes, not peer reviewed. From the ${ext(data.from, "catalogue of research questions")}.</p>
+      <p class="q-about">The questions the papers of the catalogs pose, each where its authors posed it, with what has been reported since.</p>
       <button type="button" class="fold-all q-fold"></button>
     </div>
     <div class="q-filters">${seg("state", "Status", [["", "All"], ...Object.entries(STATE)])}${seg("kind", "Kind", [["", "All"], ...Object.entries(KINDS)])}</div>
@@ -214,7 +207,7 @@ export function questionsView(section, data, m, onReveal) {
             v,
           );
         case "status":
-          return holds(fold(`${x.q.status} ${STATE[x.q.state]}`), v);
+          return holds(fold(STATE[x.q.state]), v);
         case "kind":
           return holds(x.q.kind, v);
         case "year": {
@@ -230,7 +223,8 @@ export function questionsView(section, data, m, onReveal) {
 
   const apply = () => {
     const found = all.filter(searched);
-    const byState = { "": 0, open: 0, partial: 0, answered: 0 };
+    const byState = { "": 0 };
+    for (const k of Object.keys(STATE)) byState[k] = 0;
     const byKind = { "": 0, theoretical: 0, experimental: 0 };
     for (const x of found) {
       if (!pick.kind || x.q.kind === pick.kind) {
