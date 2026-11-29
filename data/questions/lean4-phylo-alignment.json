@@ -633,7 +633,18 @@
    "text": "Is concatenated maximum likelihood (CA-ML) statistically consistent under the multi-species coalescent when the analysis is partitioned, with one topology but per-gene branch lengths and model parameters?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 2.3.3.1 (Concatenation), p. 43"
+   "state": "solved",
+   "at": "Section 2.3.3.1 (Concatenation), p. 43",
+   "answer": "Partitioned concatenated ML is not statistically consistent under the multi-species coalescent: for any bounded locus length there are species trees on which it converges to a wrong topology as the number of loci grows.",
+   "by": [
+    {
+     "title": "Long-branch attraction in species tree estimation: inconsistency of partitioned likelihood and topology-based summary methods",
+     "url": "https://doi.org/10.1093/sysbio/syy061",
+     "authors": "Sebastien Roch, Michael Nute, Tandy Warnow",
+     "year": "2019",
+     "shows": "Theorem 1: under the MSC+CFN model, fully partitioned maximum likelihood (one topology, separate branch lengths per locus) on loci of bounded length is not statistically consistent and is even positively misleading as the number of loci grows."
+    }
+   ]
   },
   {
    "id": "arabbaygi2015.2",
@@ -668,7 +679,18 @@
    "text": "What is the computational complexity of the Weighted Quartet Consensus (WQC) problem when all gene trees are complete? The author suspects it is NP-hard.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5.2.2.1 (Optimization problem), pp. 195–196"
+   "state": "solved",
+   "at": "Section 5.2.2.1 (Optimization problem), pp. 195–196",
+   "answer": "WQC with complete input trees is NP-hard, as the thesis suspected; it nevertheless admits a PTAS and a practical 1/2-factor approximation.",
+   "by": [
+    {
+     "title": "On the Weighted Quartet Consensus problem",
+     "url": "https://doi.org/10.1016/j.tcs.2018.10.005",
+     "authors": "Manuel Lafond, Celine Scornavacca",
+     "year": "2019",
+     "shows": "Proves Weighted Quartet Consensus NP-hard in the consensus setting where all input trees are on the same leaf set (complete gene trees), explicitly answering the question of Mirarab's thesis, and gives a PTAS and a 1/2-approximation."
+    }
+   ]
   },
   {
    "id": "arabbaygi2015.7",
@@ -759,14 +781,43 @@
    "text": "Are horses (Perissodactyla) closer to dogs (Carnivora) or to cows (Cetartiodactyla)?",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Section 4.5.4 (Vertebrates), p. 180"
+   "state": "partial",
+   "at": "Section 4.5.4 (Vertebrates), p. 180",
+   "answer": "The largest genome-scale analysis supports horses (Perissodactyla) as closer to carnivorans (Zooamata), but other genomic markers conflict, so the relationship is not settled.",
+   "by": [
+    {
+     "title": "A genomic timescale for placental mammal evolution",
+     "url": "https://doi.org/10.1126/science.abl8189",
+     "authors": "Nicole M. Foley, Victor C. Mason, Andrew J. Harris, et al. (Zoonomia Consortium), William J. Murphy",
+     "year": "2023",
+     "shows": "With 241 placental genomes, recovers Zooamata (Perissodactyla sister to Ferae, i.e. carnivorans and pangolins) with full support in all analyses and rejects a polytomy at this node, placing horses closer to dogs than to cows."
+    },
+    {
+     "title": "Contradictory Phylogenetic Signals in the Laurasiatheria Anomaly Zone",
+     "url": "https://doi.org/10.3390/genes13050766",
+     "authors": "Liliya Doronina, Graham M. Hughes, et al., Jürgen Schmitz, Mark S. Springer, David A. Ray",
+     "year": "2022",
+     "shows": "Retrotransposon insertions and exon datasets give contradictory signals for the interordinal relationships of Perissodactyla, Cetartiodactyla and Carnivora, attributed to an anomaly zone with extensive ancestral incomplete lineage sorting."
+    }
+   ]
   },
   {
    "id": "arabbaygi2015.20",
    "text": "Which of Zygnematales, Coleochaetales, or Zygnematales + Coleochaetales is the sister group to land plants? The 1KP ASTRAL analysis rejects Charales but cannot decide among these.",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Section 5.5.2.1 (1KP dataset), p. 266"
+   "state": "partial",
+   "at": "Section 5.5.2.1 (1KP dataset), p. 266",
+   "answer": "All analyses of the 1KP data place Zygnematophyceae as sister to land plants, and none supports Coleochaetales with land plants. Quartet support for a Coleochaetales + Zygnematophyceae clade as sister is similar, though, and a near-simultaneous radiation of the three lineages cannot be rejected.",
+   "by": [
+    {
+     "title": "One thousand plant transcriptomes and the phylogenomics of green plants",
+     "url": "https://doi.org/10.1038/s41586-019-1693-2",
+     "authors": "One Thousand Plant Transcriptomes Initiative",
+     "year": "2019",
+     "shows": "With 1,342 transcriptomes, all analyses place Zygnematophyceae as sister to land plants and reject a Coleochaetales + land plants clade, but quartet support for Coleochaetales + Zygnematophyceae as sister is similar and a radiation of the three lineages cannot be rejected."
+    }
+   ]
   }
  ],
  "lean4-phylo-alignment/pasta": [
@@ -851,7 +902,18 @@
    "text": "Whether the PASTA/UPP+BAli-Phy approach improves alignments on biological datasets, and whether BAli-Phy's statistical approach gives advantages for structural alignment estimation on amino-acid benchmarks.",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Conclusions, p. 143 (PDF p. 9)"
+   "state": "partial",
+   "at": "Conclusions, p. 143 (PDF p. 9)",
+   "answer": "On amino-acid structural benchmarks, BAli-Phy has the highest precision but among the lowest recall of the methods tested (it underaligns), so its statistical approach gives no clear advantage for structural alignment. Whether PASTA/UPP+BAli-Phy improves alignments of large biological datasets remains open.",
+   "by": [
+    {
+     "title": "Evaluating Statistical Multiple Sequence Alignment in Comparison to Other Alignment Methods on Protein Data Sets",
+     "url": "https://doi.org/10.1093/sysbio/syy068",
+     "authors": "Michael Nute, Ehsan Saleh, Tandy Warnow",
+     "year": "2019",
+     "shows": "On 1192 protein datasets from structural benchmarks (BAliBASE, MattBench, Homstrad, Sisyphus; 5-25 sequences) BAli-Phy is among the least accurate methods and systematically under-aligns, although it is the most accurate on simulated data."
+    }
+   ]
   },
   {
    "id": "nute2016.4",
@@ -1279,7 +1341,25 @@
    "text": "Prove Theorem 2 (in a sufficiently high-scoring segment of a random sequence, letter frequencies approach p_i exp(λ* s_i)) for multiple-sequence comparisons, where it is conjectured to hold but proved only for single sequences and for the special case of positive identity scores and -∞ for all other pairs.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 'Sequence Comparisons', p. 2266"
+   "state": "solved",
+   "at": "Section 'Sequence Comparisons', p. 2266",
+   "answer": "The composition law for high-scoring segments was proved for sequence comparisons: the letter-pair composition of the optimal segment pair converges to a limit given by a variational formula, which agrees with the Karlin-Altschul form when the two letter distributions are close.",
+   "by": [
+    {
+     "title": "Critical Phenomena for Sequence Matching with Scoring",
+     "url": "https://doi.org/10.1214/aop/1176988492",
+     "authors": "Amir Dembo, Samuel Karlin, Ofer Zeitouni",
+     "year": "1994",
+     "shows": "For two independent i.i.d. sequences with a pair score, proves that the pair empirical measure of letters in the segment pair achieving the maximal non-aligned score converges almost surely to a limit measure given by a variational formula, with extensions to more than two sequences."
+    },
+    {
+     "title": "Limit Distribution of Maximal Non-Aligned Two-Sequence Segmental Score",
+     "url": "https://doi.org/10.1214/aop/1176988493",
+     "authors": "Amir Dembo, Samuel Karlin, Ofer Zeitouni",
+     "year": "1994",
+     "shows": "Derives the limit distribution of the maximal two-sequence segment score when the two letter distributions are not too far apart, the regime in which the Karlin-Altschul formulas hold."
+    }
+   ]
   },
   {
    "id": "karlin1990.2",
@@ -1309,7 +1389,25 @@
    "text": "How reliable is the history (alignment and phylogeny) reconstructed by the parsimony method, given that bootstrapping cannot be used in a combined phylogeny-alignment method?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Discussion, p. 644"
+   "state": "partial",
+   "at": "Discussion, p. 644",
+   "answer": "Statistical co-estimation of alignment and tree gives posterior support for a jointly estimated history, which parsimony co-estimation does not provide. Simulations show that parsimony (treelength) co-estimation recovers trees less accurately than maximum likelihood on standard alignments.",
+   "by": [
+    {
+     "title": "Joint Bayesian Estimation of Alignment and Phylogeny",
+     "url": "https://doi.org/10.1080/10635150590947041",
+     "authors": "Benjamin D. Redelings, Marc A. Suchard",
+     "year": "2005",
+     "shows": "A statistical co-estimation method that samples the joint posterior of alignment and tree, giving support values for a jointly estimated history, which bootstrapping cannot provide."
+    },
+    {
+     "title": "Treelength Optimization for Phylogeny Estimation",
+     "url": "https://doi.org/10.1371/journal.pone.0033104",
+     "authors": "Kevin J. Liu, Tandy Warnow",
+     "year": "2012",
+     "shows": "On simulated and biological data, trees from treelength (generalized parsimony) co-estimation, by POY or the better heuristic BeeTLe, are less topologically accurate than ML trees on standard alignments."
+    }
+   ]
   }
  ],
  "lean4-phylo-alignment/thorne1991": [
@@ -1469,7 +1567,25 @@
    "text": "Find a reliable way to prevent EM from getting stuck and returning a suboptimal model (EM is known not to reach the globally optimal globin model).",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 4 (Discussion), p. 1529"
+   "state": "partial",
+   "at": "Section 4 (Discussion), p. 1529",
+   "answer": "Stochastic and population-based training heuristics escape local optima of Baum-Welch more often, but no training method is known that reliably finds the globally optimal profile HMM.",
+   "by": [
+    {
+     "title": "Multiple alignment using hidden Markov models",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/7584426",
+     "authors": "Sean R. Eddy",
+     "year": "1995",
+     "shows": "A simulated annealing training method that samples suboptimal alignments finds near-global optima of the profile HMM likelihood landscape better than the other HMM training methods tested."
+    },
+    {
+     "title": "Improved Hidden Markov Model training for multiple sequence alignment by a particle swarm optimization-evolutionary algorithm hybrid",
+     "url": "https://doi.org/10.1016/s0303-2647(03)00131-x",
+     "authors": "Thomas Kiel Rasmussen, Thiemo Krink",
+     "year": "2003",
+     "shows": "A hybrid of particle swarm optimization and evolutionary algorithms trains profile HMMs that give better alignments on benchmark proteins than Baum-Welch and simulated annealing, while noting that no method guarantees optimal training."
+    }
+   ]
   },
   {
    "id": "krogh1994.8",
@@ -1499,7 +1615,18 @@
    "text": "Solve mathematically the statistical significance of local alignment scores with gaps: an analytic description of the Poisson parameters γ and p (known only for the no-gap case) and a proof that the Poisson clumping model holds throughout the logarithmic region, which the paper supports only numerically.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Abstract, p. 4625; p. 4626 (estimation of γ and p)"
+   "state": "partial",
+   "at": "Abstract, p. 4625; p. 4626 (estimation of γ and p)",
+   "answer": "Analytic p-value approximations exist for gapped local alignment in restricted regimes (few gaps or large gap-opening costs), but no analytic formula for the Gumbel/Poisson parameters or general proof of Poisson clumping throughout the logarithmic region is known.",
+   "by": [
+    {
+     "title": "Approximate p-values for local sequence alignments",
+     "url": "https://doi.org/10.1214/aos/1015951993",
+     "authors": "David Siegmund, Benjamin Yakir",
+     "year": "2000",
+     "shows": "For i.i.d. sequences and general scoring with gaps, derives approximate p-values for the optimal local alignment score when the number of gaps is bounded or the gap initiation cost is large, in the same form as the ungapped case."
+    }
+   ]
   }
  ],
  "lean4-phylo-alignment/allison1994": [
