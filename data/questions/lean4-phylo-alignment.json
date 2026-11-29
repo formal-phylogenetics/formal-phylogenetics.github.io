@@ -1901,7 +1901,32 @@
    "text": "Whether the long runs of gap signs in alignments of real sequences are due to indels longer than one or to an indel rate unevenly distributed along the sequence.",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Goodness of fit-testing the TKF process, p. 275"
+   "state": "partial",
+   "at": "Goodness of fit-testing the TKF process, p. 275",
+   "answer": "Models with multi-residue indels fit real alignments much better than TKF91, and simulation-based model selection finds a Zipf indel-length distribution best for most empirical alignments. No study has separated the long-indel explanation from that of an indel rate varying along the sequence, and rate-category models can absorb long-indel signal.",
+   "by": [
+    {
+     "title": "A \"Long Indel\" Model for Evolutionary Sequence Alignment",
+     "url": "https://doi.org/10.1093/molbev/msh043",
+     "authors": "Miklós I, Lunter GA, Holmes I",
+     "year": "2004",
+     "shows": "On the HOMSTRAD structural set, a model with indels of arbitrary length fits much better than TKF91: TKF91 divergence-time estimates often blow up to infinity from bad fit, which is almost absent for the long indel model. This is evidence that multi-residue indels explain long gap runs."
+    },
+    {
+     "title": "Statistical framework to determine indel-length distribution",
+     "url": "https://doi.org/10.1093/bioinformatics/btae043",
+     "authors": "Wygoda E, Loewenthal G, Moshe A, Alburquerque M, Mayrose I, Pupko T",
+     "year": "2024",
+     "shows": "Using simulation-based (ABC) model selection that does not equate gap blocks with single indels, it finds that a Zipf indel-length distribution, not single-residue indels, fits the large majority of empirical alignments."
+    },
+    {
+     "title": "Statistical Alignment with a Sequence Evolution Model Allowing Rate Heterogeneity along the Sequence",
+     "url": "https://doi.org/10.1109/TCBB.2007.70246",
+     "authors": "Arribas-Gil A, Metzler D, Plouhinec JL",
+     "year": "2009",
+     "shows": "Builds a pair-HMM model where indels are confined to fast-evolving regions, combining heterogeneous indel rates along the sequence with fragment indels, so both effects can be modelled and estimated jointly."
+    }
+   ]
   },
   {
    "id": "hein2000.4",
@@ -1915,7 +1940,18 @@
    "text": "How seriously real data violate the assumption that the insertion process is the time-reversed image of the deletion process.",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Discussion, p. 276"
+   "state": "partial",
+   "at": "Discussion, p. 276",
+   "answer": "ABC model selection on large collections of empirical alignments rejects equal insertion and deletion rates and length distributions for about a third of protein datasets and most yeast intron datasets, usually because deletions are more frequent. How much this violation matters for alignment and inference is not settled.",
+   "by": [
+    {
+     "title": "A Probabilistic Model for Indel Evolution: Differentiating Insertions from Deletions",
+     "url": "https://doi.org/10.1093/molbev/msab266",
+     "authors": "Loewenthal G, Rapoport D, Avram O, Moshe A, Wygoda E, Itzkovitch A, Israeli O, Azouri D, Cartwright RA, Mayrose I, Pupko T",
+     "year": "2021",
+     "shows": "It compares a symmetric indel model (same rates and length distributions for insertions and deletions) with a richer model that separates them, using ABC model selection on many empirical datasets. The richer model is selected for about a third of the datasets, mostly with a deletion rate above the insertion rate."
+    }
+   ]
   },
   {
    "id": "hein2000.6",
@@ -1982,7 +2018,25 @@
    "text": "Whether the probability of r sequences on a star-shaped tree under the TKF model can be computed by an O(l^r) algorithm (l the longest sequence length), improving on the O(l^6) recursion for three sequences, presumably by the trick that reduces the pairwise O(l^4) recursion to O(l^2).",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 2.4 (Summary), p. 684"
+   "state": "solved",
+   "at": "Section 2.4 (Summary), p. 684",
+   "answer": "The TKF91 likelihood of r sequences on a star tree can be computed in time O(4^r l^r), so O(l^r) for fixed r, and on arbitrary trees in O(2^r l^r).",
+   "by": [
+    {
+     "title": "An Improved Algorithm for Statistical Alignment of Sequences Related by a Star Tree",
+     "url": "https://doi.org/10.1006/bulm.2002.0300",
+     "authors": "Miklós I",
+     "year": "2002",
+     "shows": "Computes the TKF91 probability of k sequences on a star tree in O(2^{2k} l^k) time (l the geometric mean length), which is O(l^k) for fixed k, improving the O(l^{2k}) Steel-Hein recursion."
+    },
+    {
+     "title": "An Efficient Algorithm for Statistical Multiple Alignment on Arbitrary Phylogenetic Trees",
+     "url": "https://doi.org/10.1089/106652703322756122",
+     "authors": "Lunter GA, Miklós I, Song YS, Hein J",
+     "year": "2003",
+     "shows": "Extends the result to arbitrary k-leaved trees with an O(2^k L^k) one-state recursion that sums away the HMM states."
+    }
+   ]
   },
   {
    "id": "steel2001.2",
@@ -1998,7 +2052,25 @@
    "text": "Find a way to sum out the indel histories at internal nodes of the tree, whose intractability forces a maximum likelihood treatment of these artefacts and restricts the Bayesian expressiveness of the method.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 2.4 (Eliminating internal nodes), p. 811"
+   "state": "solved",
+   "at": "Section 2.4 (Eliminating internal nodes), p. 811",
+   "answer": "Under TKF91, the indel peeling recursion computes the likelihood of the leaf sequences and their homology structure, summing over all indel histories at internal nodes. It runs in time linear in practice for biological alignments, and it allows fully Bayesian MCMC over alignments and trees without data augmentation at internal nodes.",
+   "by": [
+    {
+     "title": "Bayesian Phylogenetic Inference under a Statistical Insertion-Deletion Model",
+     "url": "https://doi.org/10.1007/978-3-540-39763-2_18",
+     "authors": "Lunter G, Miklós I, Drummond A, Jensen JL, Hein J",
+     "year": "2003",
+     "shows": "An extension of Felsenstein's peeling algorithm that, given a homology structure of the leaf sequences, analytically integrates out the substitution and indel events at internal nodes under TKF91, so no missing data are stored at internal nodes."
+    },
+    {
+     "title": "Bayesian coestimation of phylogeny and sequence alignment",
+     "url": "https://doi.org/10.1186/1471-2105-6-83",
+     "authors": "Lunter G, Miklós I, Drummond A, Jensen JL, Hein J",
+     "year": "2005",
+     "shows": "Gives a linear-time indel peeling algorithm that sums out all missing data (internal indel histories) without data augmentation, and uses it in full Bayesian MCMC co-estimation of alignment and tree."
+    }
+   ]
   },
   {
    "id": "holmes2001.2",
@@ -2070,7 +2142,18 @@
    "text": "Determine how much of the dynamic programming table (the alignment space) must be explored by a sampler to get a good prediction of the total likelihood, which likely depends on the sampling strategy.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 3 (Summary and Conclusions), p. 778"
+   "state": "partial",
+   "at": "Section 3 (Summary and Conclusions), p. 778",
+   "answer": "For one four-sequence example, a tiny fraction of the alignment space (about 0.2% of the table) carries almost all the total likelihood. No general answer exists, and none for sampling strategies in particular.",
+   "by": [
+    {
+     "title": "An Efficient Algorithm for Statistical Multiple Alignment on Arbitrary Phylogenetic Trees",
+     "url": "https://doi.org/10.1089/106652703322756122",
+     "authors": "Lunter GA, Miklós I, Song YS, Hein J",
+     "year": "2003",
+     "shows": "For a four-globin example, corner cutting that visits only about 0.2% of the dynamic programming table loses almost no contribution to the total TKF91 likelihood, because the probability mass is concentrated around the alignment region."
+    }
+   ]
   },
   {
    "id": "miklos2002.3",
@@ -2137,7 +2220,18 @@
    "text": "Find a criterion that identifies the most correct alignment among alternatives produced by random tie-breaking or sampling of sub-optimal paths when the true alignment is unknown; neither the Viterbi probability scores nor the average posterior probabilities correlate well enough with correctness.",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Results, pp. 1510–1511"
+   "state": "partial",
+   "at": "Results, pp. 1510–1511",
+   "answer": "A learned ranking score can identify the most accurate of several alternative alignments more often than classical scores, without knowing the true alignment, but it remains an imperfect predictor rather than a reliable criterion.",
+   "by": [
+    {
+     "title": "A deep learning–based score to evaluate multiple sequence alignments",
+     "url": "https://doi.org/10.1093/molbev/msag173",
+     "authors": "Serok N, Polonsky K, Ashkenazy H, Mayrose I, Thorne JL, Pupko T",
+     "year": "2026",
+     "shows": "Shows that the alignment with the best sum-of-pairs score is often not the most accurate. It trains a ranking model that, without the true alignment, picks the most accurate MSA from a set of alternatives better than sum-of-pairs and several alignment programs."
+    }
+   ]
   },
   {
    "id": "loytynoja2003.3",
@@ -2153,7 +2247,32 @@
    "text": "Find an insertion–deletion model, with an associated efficient algorithm for the joint probability of sequences, that maintains a peaked sequence length distribution over time instead of converging to the geometric one.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5 (Summary), p. 84"
+   "state": "solved",
+   "at": "Section 5 (Summary), p. 84",
+   "answer": "The Poisson Indel Process keeps a Poisson (peaked) sequence-length distribution at stationarity, and the marginal likelihood of aligned sequences under it takes linear time. Dynamic programming alignment under it runs in polynomial time.",
+   "by": [
+    {
+     "title": "Evolutionary inference via the Poisson Indel Process",
+     "url": "https://doi.org/10.1073/pnas.1220450110",
+     "authors": "Bouchard-Côté A, Jordan MI",
+     "year": "2013",
+     "shows": "Introduces the Poisson Indel Process, a reversible TKF91 variant whose stationary sequence-length distribution is Poisson with mean λ/μ, citing Miklós 2003 for the Poisson suggestion. The marginal likelihood of the sequences and their alignment is computed in linear time."
+    },
+    {
+     "title": "Progressive multiple sequence alignment with indel evolution",
+     "url": "https://doi.org/10.1186/s12859-018-2357-1",
+     "authors": "Maiolo M, Zhang X, Gil M, Anisimova M",
+     "year": "2018",
+     "shows": "Gives a polynomial-time dynamic programming algorithm to align sequences (and alignments) by full likelihood under the Poisson Indel Process."
+    },
+    {
+     "title": "A Poissonian Model of Indel Rate Variation for Phylogenetic Tree Inference",
+     "url": "https://doi.org/10.1093/sysbio/syx033",
+     "authors": "Zhai Y, Bouchard-Côté A",
+     "year": "2017",
+     "shows": "Notes that the PIP's Poisson length distribution is more adequate than TKF's geometric one (citing Miklós 2003). Its GeoPIP extension keeps a non-geometric, overdispersed stationary length distribution with efficient inference."
+    }
+   ]
   }
  ],
  "lean4-phylo-alignment/lunter2003": [
@@ -2275,7 +2394,39 @@
    "text": "Compute efficiently the probability of each number pair of the homology structure (and hence likelihoods and posterior distributions) under the general insertion–deletion (GID) model, which has no fixed fragmentation and lacks the pair-HMM structure of the FID model.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 4.1, p. 496; Section 6 (Discussion), p. 498"
+   "state": "partial",
+   "at": "Section 4.1, p. 496; Section 6 (Discussion), p. 498",
+   "answer": "For models without fixed fragmentation, homology-structure probabilities factorize and can be approximated accurately by pair HMMs (cumulative indel model, finite-state machine ODEs), or computed by truncated trajectory sums. No exact efficient algorithm is known.",
+   "by": [
+    {
+     "title": "A \"Long Indel\" Model for Evolutionary Sequence Alignment",
+     "url": "https://doi.org/10.1093/molbev/msh043",
+     "authors": "Miklós I, Lunter GA, Holmes I",
+     "year": "2004",
+     "shows": "For a model of indels of arbitrary length without fixed fragments (the setting of the GID model), it gives alignment algorithms based on a trajectory-likelihood computation over a bounded number of events. The exact solution is an infinite-state pair HMM."
+    },
+    {
+     "title": "General continuous-time Markov model of sequence evolution via insertions/deletions: are alignment probabilities factorable?",
+     "url": "https://doi.org/10.1186/s12859-016-1105-7",
+     "authors": "Ezawa K",
+     "year": "2016",
+     "shows": "Proves that under the long indel model the alignment probability factorizes into contributions of regions separated by gapless columns, expressing each as a sum over local indel histories."
+    },
+    {
+     "title": "The Cumulative Indel Model: Fast and Accurate Statistical Evolutionary Alignment",
+     "url": "https://doi.org/10.1093/sysbio/syaa050",
+     "authors": "De Maio N",
+     "year": "2021",
+     "shows": "Derives a pair-HMM that closely approximates the gap structure of the general (overlapping, multi-residue) indel process, giving fast and accurate approximate alignment probabilities."
+    },
+    {
+     "title": "A Model of Indel Evolution by Finite-State, Continuous-Time Machines",
+     "url": "https://doi.org/10.1534/genetics.120.303630",
+     "authors": "Holmes I",
+     "year": "2020",
+     "shows": "Gives ODEs for the transition probabilities of an approximating pair HMM for multi-residue indel models, more accurate than previous approximations, with TKF91 as an exact special case."
+    }
+   ]
   },
   {
    "id": "metzler2003.2",
@@ -2328,7 +2479,18 @@
    "text": "Is there an efficient algorithm for the likelihood of a particular alignment (rather than of a homology structure) under the TKF91 model on a tree, which would make the sampler conceptually and computationally simpler?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Results (Correctness of the sampler), p. 5"
+   "state": "partial",
+   "at": "Results (Correctness of the sampler), p. 5",
+   "answer": "Efficient likelihoods of a specific alignment on a tree exist for the closely related Poisson Indel Process. Under TKF91 itself, only homology-structure likelihoods are known to be efficient.",
+   "by": [
+    {
+     "title": "Evolutionary inference via the Poisson Indel Process",
+     "url": "https://doi.org/10.1073/pnas.1220450110",
+     "authors": "Bouchard-Côté A, Jordan MI",
+     "year": "2013",
+     "shows": "For the Poisson Indel Process, a TKF91 variant that differs only in how insertions are treated, the probability of a particular multiple alignment on a tree is computed in time linear in the number of taxa and alignment length."
+    }
+   ]
   }
  ],
  "lean4-phylo-alignment/redelings2005": [
@@ -2351,7 +2513,18 @@
    "text": "Make the pair-HMM alignment distribution used in the joint model depend on branch length while keeping the induced sequence length distribution constant across branches.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Remarks, p. 415"
+   "state": "solved",
+   "at": "Remarks, p. 415",
+   "answer": "The RS07 fragment-based pair HMM makes the indel probability on each branch depend on its length, while the induced sequence-length distribution (improper and uniform except at length 0) stays the same on all nodes. It is the indel model of BAli-Phy.",
+   "by": [
+    {
+     "title": "Incorporating indel information into phylogeny estimation for rapidly emerging pathogens",
+     "url": "https://doi.org/10.1186/1471-2148-7-40",
+     "authors": "Redelings BD, Suchard MA",
+     "year": "2007",
+     "shows": "Builds a symmetric fragment-based pair-HMM whose indel probability δ(t) depends on branch length ('fragments+T'). It proves that the induced sequence-length distribution does not depend on δ(t), so it stays the same on every branch."
+    }
+   ]
   },
   {
    "id": "redelings2005.4",
@@ -2434,7 +2607,32 @@
    "text": "Exact algebraic expressions for the sequence likelihood are still lacking for models that depart substantially from TKF91 (long-indel models and context-sensitive substitution models), so rate estimation for them may require approaches other than the TKF91 EM theory.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5 (Discussion), pp. 2299–2300"
+   "state": "partial",
+   "at": "Section 5 (Discussion), pp. 2299–2300",
+   "answer": "Long-indel models have accurate approximate pair-HMM likelihoods, proposed EM schemes for rate estimation, and exact expressions as sums over local indel histories that factorize between gapless columns. Exact closed-form likelihoods are still lacking, and context-dependent substitution models are not covered.",
+   "by": [
+    {
+     "title": "A Model of Indel Evolution by Finite-State, Continuous-Time Machines",
+     "url": "https://doi.org/10.1534/genetics.120.303630",
+     "authors": "Holmes I",
+     "year": "2020",
+     "shows": "Approximates finite-time transition probabilities of multi-residue indel models by pair HMMs obtained from ODEs, and proposes ODEs for sufficient statistics to estimate instantaneous indel rates by EM. It notes that the exact solution of the long indel model is an infinite-state pair HMM."
+    },
+    {
+     "title": "The Cumulative Indel Model: Fast and Accurate Statistical Evolutionary Alignment",
+     "url": "https://doi.org/10.1093/sysbio/syaa050",
+     "authors": "De Maio N",
+     "year": "2021",
+     "shows": "Gives a pair-HMM approximation of the general long-indel process, derived through ODEs for mean indel lengths, which closely tracks simulated gap patterns."
+    },
+    {
+     "title": "General continuous-time Markov model of sequence evolution via insertions/deletions: are alignment probabilities factorable?",
+     "url": "https://doi.org/10.1186/s12859-016-1105-7",
+     "authors": "Ezawa K",
+     "year": "2016",
+     "shows": "Gives an exact perturbative expression of alignment probabilities under general indel models and conditions under which they factorize. The long indel model satisfies them."
+    }
+   ]
   },
   {
    "id": "holmes2005.2",
@@ -2462,7 +2660,25 @@
    "text": "The authors predict, from the relative mutation rates, that the GS1 domain of the coronavirus Spike protein has more contact interactions with the host immune system than the GS2 domain.",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Section 4.2 (Biological data), p. 2299"
+   "state": "partial",
+   "at": "Section 4.2 (Biological data), p. 2299",
+   "answer": "Neutralizing antibody responses to SARS-CoV and SARS-CoV-2 are directed mainly at S1 (the GS1 domain), consistent with the prediction. S2 is also targeted by antibodies, and no study compares the two domains' overall contacts with the immune system.",
+   "by": [
+    {
+     "title": "Quantitative comparison of the efficiency of antibodies against S1 and S2 subunit of SARS coronavirus spike protein in virus neutralization and blocking of receptor binding: implications for the functional roles of S2 subunit",
+     "url": "https://doi.org/10.1016/j.febslet.2006.08.085",
+     "authors": "Zeng F, Hon CC, Yip CW, Law KM, Yeung YS, Chan KH, Malik Peiris JS, Leung FC",
+     "year": "2006",
+     "shows": "For SARS-CoV, anti-S1 IgG neutralizes the virus and binds membrane-associated spike more efficiently than anti-S2 IgG, though S2 also carries neutralizing epitopes."
+    },
+    {
+     "title": "SARS-CoV-2 spike conformation determines plasma neutralizing activity elicited by a wide panel of human vaccines",
+     "url": "https://doi.org/10.1126/sciimmunol.adf1421",
+     "authors": "Bowen JE, Park YJ, Stewart C, et al.",
+     "year": "2022",
+     "shows": "For the related SARS-CoV-2, plasma neutralizing activity is almost entirely directed to the S1 subunit, and depleting S1-directed antibodies abolishes it."
+    }
+   ]
   }
  ],
  "lean4-phylo-alignment/mcalign2": [
@@ -2485,7 +2701,18 @@
    "text": "What is the best way to estimate a pairwise alignment when the divergence time is a nuisance parameter, beyond the common practice of taking the most probable alignment conditional on the maximum-likelihood divergence time.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Discussion, p. 14"
+   "state": "partial",
+   "at": "Discussion, p. 14",
+   "answer": "Empirical benchmarks compare fixing the divergence time with optimizing it when estimating pairwise alignments. Which way of eliminating the divergence time is best (conditioning on its estimate, marginalizing it, or fixing it) has not been settled.",
+   "by": [
+    {
+     "title": "Parameterizing sequence alignment with an explicit evolutionary model",
+     "url": "https://doi.org/10.1186/s12859-015-0832-5",
+     "authors": "Rivas E, Eddy SR",
+     "year": "2015",
+     "shows": "Compares pairwise alignment accuracy under fixed short-branch, fixed long-branch and time-optimized ('optimal-branch') parameterizations of evolutionary pair-HMMs. A fixed long-branch parameterization suffices for global homologies, and optimizing the divergence time mainly reduces homologous overextension."
+    }
+   ]
   }
  ],
  "lean4-phylo-alignment/chindelevitch2006": [
@@ -4204,7 +4431,39 @@
    "text": "How should the parameters on which residue-correspondence probabilities depend (gap penalties and the scoring matrix) be set appropriately? The probability alignment method does not overcome this difficult problem.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Discussion, p. 1007"
+   "state": "partial",
+   "at": "Discussion, p. 1007",
+   "answer": "There is no universal rule for setting the gap penalties and scoring matrix. Two routes reduce the dependence: Bayesian alignment integrates over the parameters, and pair-HMM training fits them to the data. Neither settles the question in general.",
+   "by": [
+    {
+     "title": "Bayesian adaptive sequence alignment algorithms",
+     "url": "https://doi.org/10.1093/bioinformatics/14.1.25",
+     "authors": "Zhu, Liu, Lawrence",
+     "year": "1998",
+     "shows": "The Bayes block aligner avoids fixing a scoring matrix and gap parameters: it returns posterior probabilities over the number of gaps and over a series of scoring matrices, and the posterior over alignments integrated over them."
+    },
+    {
+     "title": "Parameters for accurate genome alignment",
+     "url": "https://doi.org/10.1186/1471-2105-11-80",
+     "authors": "Frith, Hamada, Horton",
+     "year": "2010",
+     "shows": "Tests 495 score-parameter combinations against protein- and RNA-derived gold standards. It finds the standard HOXD schemes far from optimal and suggests better ones, and shows that gamma-centroid (probabilistic) alignment finds highly reliable aligned bases."
+    },
+    {
+     "title": "Training alignment parameters for arbitrary sequencers with LAST-TRAIN",
+     "url": "https://doi.org/10.1093/bioinformatics/btw742",
+     "authors": "Hamada, Ono, Asai, Frith",
+     "year": "2017",
+     "shows": "Gives a procedure that estimates substitution and gap parameters from the sequences themselves by maximum likelihood, instead of setting them by hand."
+    },
+    {
+     "title": "How sequence alignment scores correspond to probability models",
+     "url": "https://doi.org/10.1093/bioinformatics/btz576",
+     "authors": "Frith",
+     "year": "2020",
+     "shows": "Shows that scores turned into probabilities by a partition function at any temperature correspond to pair-HMMs, so the parameters behind Miyazawa-style correspondence probabilities can be fitted to each kind of data."
+    }
+   ]
   }
  ],
  "lean4-phylo-alignment/tonges1996": [
@@ -4250,7 +4509,25 @@
    "text": "How to devise a gap-penalty-free, information-based multiple alignment with gaps: it is not yet clear which, if any, of the candidate ways of handling gaps (an extra gap/non-gap uncertainty per position, a binomial penalty in bits per sequence, or gaps treated as equiprobable bases) is correct.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5 (Discussion), pp. 266–267"
+   "state": "partial",
+   "at": "Section 5 (Discussion), pp. 266–267",
+   "answer": "Schneider's group later built gap-penalty-free information models for the special case of one variable spacer between two rigid parts, with the gap cost measured in bits from the spacing distribution. A gap-penalty-free information-based multiple alignment with arbitrary gaps, and the choice among the three candidate treatments, remain open.",
+   "by": [
+    {
+     "title": "Anatomy of Escherichia coli ribosome binding sites",
+     "url": "https://doi.org/10.1006/jmbi.2001.5040",
+     "authors": "Shultzaberger, Bucheimer, Rudd, Schneider",
+     "year": "2001",
+     "shows": "Introduces flexible information-theory models for a site with two parts separated by a variable spacing: the spacing is modelled from its observed statistics rather than with an arbitrary gap penalty."
+    },
+    {
+     "title": "Anatomy of Escherichia coli sigma70 promoters",
+     "url": "https://doi.org/10.1093/nar/gkl956",
+     "authors": "Shultzaberger, Chen, Lewis, Schneider",
+     "year": "2007",
+     "shows": "Puts the -10, the -35 and the uncertainty of the gap between them on a common scale in bits (a gap surprisal subtracted from the two parts' information). It also handles several equiprobable gap lengths, which the authors say the Hertz-Stormo penalty formula does not."
+    }
+   ]
   },
   {
    "id": "schneider1996.2",
@@ -4443,7 +4720,32 @@
    "text": "Even when heuristics find the optimal alignment, it remains a problem whether the optimal alignment under a scoring system corresponds to the biologically correct one; no existing scoring system correctly handles global alignments for all types of problems.",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Introduction, p. 3059"
+   "state": "partial",
+   "at": "Introduction, p. 3059",
+   "answer": "Later studies answer the question negatively for the scores in common use: the score-optimal (Viterbi or best sum-of-pairs) alignment is often not the most accurate one. No scoring system is known whose optimum is the correct alignment for all types of problems.",
+   "by": [
+    {
+     "title": "ProbCons: Probabilistic consistency-based multiple sequence alignment",
+     "url": "https://doi.org/10.1101/gr.2821705",
+     "authors": "Do, Mahabhashyam, Brudno, Batzoglou",
+     "year": "2005",
+     "shows": "On SABmark, alignments that maximize expected accuracy are significantly more accurate than the Viterbi (highest-probability, i.e. optimal-score) alignments under the same model."
+    },
+    {
+     "title": "Uncertainty in homology inferences: Assessing and improving genomic sequence alignment",
+     "url": "https://doi.org/10.1101/gr.6725608",
+     "authors": "Lunter, Rocco, Mimouni, Heger, Caldeira, Hein",
+     "year": "2008",
+     "shows": "Estimates that more than 15% of aligned bases in existing whole-genome alignments are wrong and identifies three types of error that bias all the algorithms considered."
+    },
+    {
+     "title": "A deep learning-based score to evaluate multiple sequence alignments",
+     "url": "https://doi.org/10.1093/molbev/msag173",
+     "authors": "Serok, Polonsky, Ashkenazy, Mayrose, Thorne, Pupko",
+     "year": "2026",
+     "shows": "On simulated and empirical benchmarks, the alignment with the best sum-of-pairs score among alternatives often is not the most accurate. A learned score picks more accurate alignments than the SP score does."
+    }
+   ]
   },
   {
    "id": "mafft.2",
@@ -4899,14 +5201,64 @@
    "text": "How should sensitivity and specificity measures of alignment accuracy be properly defined (given the alignability of particular positions) so that aligners can be compared by ROC analysis?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Results, footnote 6, p. 334"
+   "state": "partial",
+   "at": "Results, footnote 6, p. 334",
+   "answer": "Accuracy measures that count gapped (unalignable) positions (AMA) have been proposed. Aligners have been compared by recall and precision, including recall/precision curves traced by AMAP's gap factor, against which other programs give single points. No definition of alignment sensitivity and specificity that settles the alignability of positions has become standard, and ROC-style comparison is not standard practice.",
+   "by": [
+    {
+     "title": "Alignment Metric Accuracy",
+     "url": "https://arxiv.org/abs/q-bio/0510052",
+     "authors": "Schwartz, Myers, Pachter",
+     "year": "2005",
+     "shows": "Proposes the AMA metric, which scores both matches and gaps fairly against a reference, so that unalignable positions count toward accuracy."
+    },
+    {
+     "title": "Fast Statistical Alignment",
+     "url": "https://doi.org/10.1371/journal.pcbi.1000392",
+     "authors": "Bradley, Roberts, Smoot, Juvekar, Do, Dewey, Holmes, Pachter",
+     "year": "2009",
+     "shows": "Defines and reports accuracy over all positions (including gaps), sensitivity and positive predictive value for each aligner on BAliBASE and SABmark, along with model-based estimates of each for every character."
+    }
+   ]
   },
   {
    "id": "probcons.4",
    "text": "How should the program parameters be adjusted to trace the sensitivity/specificity trade-off of the maximum expected accuracy alignment algorithm?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Results, footnote 6, p. 334"
+   "state": "solved",
+   "at": "Results, footnote 6, p. 334",
+   "answer": "Expected-accuracy alignment gets a single parameter that weights expected gap correctness against expected match correctness: AMAP's gap factor. A gap factor of 0 gives the MEA alignment of ProbCons, and raising it trades recall for precision, which traces the trade-off. The gamma-centroid estimators of Hamada et al. give the same kind of one-parameter control in their own parametrization, where the ProbCons estimator is the large-gamma limit.",
+   "by": [
+    {
+     "title": "Multiple alignment by sequence annealing",
+     "url": "https://doi.org/10.1093/bioinformatics/btl311",
+     "authors": "Schwartz, Pachter",
+     "year": "2007",
+     "shows": "AMAP maximizes expected alignment accuracy with a gap-factor parameter (zero gives the MEA alignment of ProbCons) that adjusts the sensitivity/specificity trade-off."
+    },
+    {
+     "title": "Alignment Metric Accuracy",
+     "url": "https://arxiv.org/abs/q-bio/0510052",
+     "authors": "Schwartz, Myers, Pachter",
+     "year": "2005",
+     "shows": "Introduces the expected-AMA alignment, in which a single parameter controls the sensitivity/specificity trade-off, and shows this in simulations and benchmarks."
+    },
+    {
+     "title": "Fast Statistical Alignment",
+     "url": "https://doi.org/10.1371/journal.pcbi.1000392",
+     "authors": "Bradley, Roberts, Smoot, Juvekar, Do, Dewey, Holmes, Pachter",
+     "year": "2009",
+     "shows": "FSA uses the same expected-accuracy objective; its default and maximum-sensitivity settings show the trade-off between sensitivity and PPV on BAliBASE and SABmark."
+    },
+    {
+     "title": "Generalized Centroid Estimators in Bioinformatics",
+     "url": "https://doi.org/10.1371/journal.pone.0016450",
+     "authors": "Hamada, Kiryu, Iwasaki, Asai",
+     "year": "2011",
+     "shows": "Gives the general theory of gamma-centroid (maximum expected accuracy) estimators, whose parameter fits accuracy measures such as sensitivity, PPV, MCC and F-score, alignment included."
+    }
+   ]
   },
   {
    "id": "probcons.5",
@@ -5922,7 +6274,18 @@
    "text": "How should the parameters of the alignment scoring function (gap opening and extension costs and sequence weights) be chosen?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section II.A (Weighted Sum of Pairs), p. 719"
+   "state": "partial",
+   "at": "Section II.A (Weighted Sum of Pairs), p. 719",
+   "answer": "Parameter advising picks gap costs and other parameters for each input and gives clear accuracy gains over fixed defaults (building on Kececioglu and DeBlasio 2013). It does not give a principled general rule for setting gap opening, gap extension and sequence weights.",
+   "by": [
+    {
+     "title": "Parameter Advising for Multiple Sequence Alignment",
+     "url": "https://doi.org/10.1007/978-3-319-64918-4",
+     "authors": "DeBlasio, Kececioglu",
+     "year": "2017",
+     "shows": "Chooses scoring-function parameters (gap costs, substitution matrix) for each input from a learned advisor set using an accuracy estimator, and finds that this beats any single default setting, by nearly 20% on the hardest benchmarks."
+    }
+   ]
   }
  ],
  "lean4-phylo-alignment/rani2016": [
@@ -6229,7 +6592,18 @@
    "text": "What is the computational complexity class of the minor-embedding problem when the hardware qubit graph H is fixed (as for native QPU annealing)? The authors restate this as unclear, citing [91].",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Results, 'Solving TSPs by native QPU annealing', p. 11"
+   "state": "partial",
+   "at": "Results, 'Solving TSPs by native QPU annealing', p. 11",
+   "answer": "Minor embedding is NP-complete when the hardware graph may be any Chimera, Pegasus or Zephyr graph with broken qubits. The hard instances have mostly broken qubits. Whether embedding stays hard for nearly intact hardware, as on real machines, or for the ideal hardware graphs is open. The result was published in 2024 (preprint 2021), before the source paper, which cites only an earlier 2021 paper on embedding complete graphs.",
+   "by": [
+    {
+     "title": "Minor embedding in broken chimera and derived graphs is NP-complete",
+     "url": "https://doi.org/10.1016/j.tcs.2023.114369",
+     "authors": "Lobe, Lutz",
+     "year": "2024",
+     "shows": "Minor embedding into a broken Chimera graph (hardware with unavailable qubits), and into the derived Pegasus and Zephyr graphs, is NP-complete. The proof reduces Hamiltonian cycle in broken Chimera graphs."
+    }
+   ]
   },
   {
    "id": "park2026.2",

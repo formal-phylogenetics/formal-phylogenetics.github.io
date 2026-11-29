@@ -2259,7 +2259,32 @@
    "text": "For which numbers of classes r, of features p and state-space sizes (κi) are generic parameters of the latent-class model M(r; κ1, ..., κp) identifiable up to label swapping, and what is the exceptional set of parameters on which identifiability fails?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 3 (Finite mixtures of finite measure products), last paragraph, p. 3107"
+   "state": "partial",
+   "at": "Section 3 (Finite mixtures of finite measure products), last paragraph, p. 3107",
+   "answer": "Generic identifiability of latent-class (Segre tensor) models is known for every format of moderate size and for ranks close to the generic rank in families such as binary tensors, but a complete classification of (r, p, k_i) and a description of the exceptional parameter set are still lacking.",
+   "by": [
+    {
+     "title": "An Algorithm For Generic and Low-Rank Specific Identifiability of Complex Tensors",
+     "url": "https://doi.org/10.1137/140961389",
+     "authors": "Chiantini, Ottaviani, Vannieuwenhoven",
+     "year": "2014",
+     "shows": "Certifies generic identifiability, for every tensor format of dimension below 15000 apart from a listed set of exceptions, at every rank up to one less than the generic rank, which covers the latent-class tensors M(r; k1,...,kp) of those sizes."
+    },
+    {
+     "title": "From non-defectivity to identifiability",
+     "url": "https://doi.org/10.4171/jems/1198",
+     "authors": "Casarotti, Mella",
+     "year": "2023",
+     "shows": "Shows that a non-defective Segre variety is generically identifiable well below the generic rank, giving for instance identifiability of all subgeneric binary tensors with at least five factors, so a large range of (r, p, k_i) is settled."
+    },
+    {
+     "title": "Refined methods for the identifiability of tensors",
+     "url": "https://doi.org/10.1007/s10231-013-0352-8",
+     "authors": "Bocci, Chiantini, Ottaviani",
+     "year": "2014",
+     "shows": "Proves generic uniqueness of the decomposition of 2^n and 3^n tensors up to ranks asymptotically equal to the generic rank, well beyond the Kruskal-based bounds of the source paper."
+    }
+   ]
   },
   {
    "id": "allman2009-identifiability.2",
@@ -2337,16 +2362,49 @@
    "text": "Find a constructive version of Kruskal's theorem, that is, an algorithm decomposing three-dimensional tensors into minimal sums of rank-1 tensors.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 3 (Statement of theorems and overview), last paragraph, p. 80"
+   "state": "solved",
+   "at": "Section 3 (Statement of theorems and overview), last paragraph, p. 80",
+   "answer": "Domanov and De Lathauwer gave an algebraic algorithm that computes the decomposition whenever Kruskal's condition holds; a 2026 preprint claims a polynomial-time algorithm under that condition and a weaker one.",
+   "by": [
+    {
+     "title": "Canonical Polyadic Decomposition of Third-Order Tensors: Reduction to Generalized Eigenvalue Decomposition",
+     "url": "https://doi.org/10.1137/130916084",
+     "authors": "Domanov, De Lathauwer",
+     "year": "2014",
+     "shows": "Gives an algebraic algorithm (linear systems and matrix factorizations only) that computes the canonical polyadic decomposition whenever Kruskal's condition holds, a constructive form of Kruskal's theorem."
+    },
+    {
+     "title": "Polynomial-time Tensor Decomposition under the Kruskal Condition and the Lovitz--Petrov Generalization",
+     "url": "https://arxiv.org/abs/2609.13693",
+     "authors": "Sivan",
+     "year": "2026",
+     "shows": "Claims a randomized polynomial-time decomposition algorithm under the Lovitz-Petrov condition, hence under Kruskal's condition."
+    }
+   ]
   },
   {
    "id": "allman2009-covarion.4",
    "text": "Establish rigorously the identifiability of the GTR + Γ + I model, which is in widespread use but whose published proof has gaps.",
    "kind": "theoretical",
    "tag": "problem",
-   "state": "claimed",
+   "state": "solved",
    "at": "Section 1 (Introduction), p. 76",
+   "answer": "Chai and Housworth completed Rogers' proof, establishing generic identifiability of GTR + Γ + I (continuous gamma) from pairwise distributions for every rate matrix outside the F81 family on trees with at least three distinct interspecies distances; the F81 + Γ + I submodel remains open.",
    "by": [
+    {
+     "title": "On Rogers' Proof of Identifiability for the GTR + Γ + I Model",
+     "url": "https://doi.org/10.1093/sysbio/syr023",
+     "authors": "Chai, Housworth",
+     "year": "2011",
+     "shows": "Completes Rogers' argument and proves that GTR + Γ + I (continuous gamma) is identifiable from pairwise distributions for all rate matrices outside the F81 family on trees with at least three distinct interspecies distances, that is, generically identifiable."
+    },
+    {
+     "title": "When Do Phylogenetic Mixture Models Mimic Other Phylogenetic Models?",
+     "url": "https://doi.org/10.1093/sysbio/sys064",
+     "authors": "Allman, Rhodes, Sullivant",
+     "year": "2012",
+     "shows": "Records that Chai and Housworth completed a rigorous identifiability proof for GTR + Γ + I in most cases, while the F81 + Γ + I submodel remains open."
+    },
     {
      "title": "Identifying gamma rate variation from three taxa without a molecular clock",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/allman2008-gamma.3-pairwise-rate-calibration",
@@ -2657,28 +2715,86 @@
    "text": "Conjecture 5.1: any two n-leaf large-cycle networks have Jukes–Cantor network varieties of the same dimension.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5, Conjecture 5.1, p. 90"
+   "state": "solved",
+   "at": "Section 5, Conjecture 5.1, p. 90",
+   "answer": "Gross, Krone and Martin proved that all n-leaf large-cycle networks (indeed all triangle-free level-1 networks with the same number of cycles) have Jukes-Cantor varieties of the same dimension.",
+   "by": [
+    {
+     "title": "Dimensions of Level-1 Group-Based Phylogenetic Networks",
+     "url": "https://doi.org/10.1007/s11538-024-01314-z",
+     "authors": "Gross, Krone, Martin",
+     "year": "2024",
+     "shows": "Proves that every triangle-free level-1 network variety under a group-based model with |G| >= 3 (including Jukes-Cantor) has dimension l(m - c) + 1, so it depends only on the numbers of leaves and cycles, and states that this confirms Conjecture 5.1 of Gross and Long."
+    }
+   ]
   },
   {
    "id": "gross2017.3",
    "text": "Determine whether the growth of the network variety's dimension with cycle size, seen for 4-leaf Jukes–Cantor cycle networks (trees 6, 3-cycle networks 7, 4-cycle networks 8), is a phenomenon isolated to networks with small cycles.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5, after Conjecture 5.1, pp. 90–91"
+   "state": "solved",
+   "at": "Section 5, after Conjecture 5.1, pp. 90–91",
+   "answer": "Gross, Krone and Martin proved that the dimension of a triangle-free level-1 group-based network variety, Jukes-Cantor included, depends only on the numbers of leaves and cycles, so the dimension of a single-cycle network grows with the cycle length only up to length four.",
+   "by": [
+    {
+     "title": "Dimensions of Level-1 Group-Based Phylogenetic Networks",
+     "url": "https://doi.org/10.1007/s11538-024-01314-z",
+     "authors": "Gross, Krone, Martin",
+     "year": "2024",
+     "shows": "Proves that every triangle-free level-1 network variety under a group-based model with |G| >= 3 (including Jukes-Cantor) has dimension l(m - c) + 1, so it depends only on the numbers of leaves and cycles, and states that this confirms Conjecture 5.1 of Gross and Long."
+    }
+   ]
   },
   {
    "id": "gross2017.4",
    "text": "Question 5.2: is the semidirected network topology parameter generically identifiable for large-cycle Kimura 2-parameter (Kimura 3-parameter) network models?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5, Question 5.2, p. 91"
+   "state": "solved",
+   "at": "Section 5, Question 5.2, p. 91",
+   "answer": "Hollering and Sullivant proved generic identifiability of the large-cycle network parameter under K2P and K3P, and Gross et al. extended it to triangle-free level-1 networks with any fixed number of reticulations.",
+   "by": [
+    {
+     "title": "Identifiability in phylogenetics using algebraic matroids",
+     "url": "https://doi.org/10.1016/j.jsc.2020.04.012",
+     "authors": "Hollering, Sullivant",
+     "year": "2021",
+     "shows": "Proves the three lemmas of Gross and Long for the K2P and K3P models with an algebraic matroid algorithm, so the large-cycle network parameter is generically identifiable under K2P and K3P."
+    },
+    {
+     "title": "Distinguishing level-1 phylogenetic networks on the basis of data generated by Markov processes",
+     "url": "https://doi.org/10.1007/s00285-021-01653-8",
+     "authors": "Gross, van Iersel, Janssen, Jones, Long, Murakami",
+     "year": "2021",
+     "shows": "Extends generic identifiability of the semidirected network parameter under JC, K2P and K3P to all triangle-free level-1 networks with any number of reticulations."
+    }
+   ]
   },
   {
    "id": "gross2017.5",
    "text": "Determine the identifiability of the transition matrix parameters of the network models, beyond the semidirected network topology.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5, after Question 5.2, p. 91"
+   "state": "partial",
+   "at": "Section 5, after Question 5.2, p. 91",
+   "answer": "Dimension counts and conditional-distribution relations show that some numerical parameters at reticulations are not identifiable, but no full answer on which transition-matrix parameters are identifiable has been found.",
+   "by": [
+    {
+     "title": "Phylogenetic Network Models as Graphical Models",
+     "url": "https://doi.org/10.1007/s11538-026-01695-3",
+     "authors": "Sullivant",
+     "year": "2026",
+     "shows": "Shows that in the displayed-tree network model the conditional distribution at a reticulation vertex satisfies linear relations and has lower dimension than its parameter count, so the transition matrices and reticulation probabilities entering a reticulation are not all identifiable."
+    },
+    {
+     "title": "Dimensions of Level-1 Group-Based Phylogenetic Networks",
+     "url": "https://doi.org/10.1007/s11538-024-01314-z",
+     "authors": "Gross, Krone, Martin",
+     "year": "2024",
+     "shows": "Proves that every triangle-free level-1 network variety under a group-based model with |G| >= 3 (including Jukes-Cantor) has dimension l(m - c) + 1, so it depends only on the numbers of leaves and cycles, and states that this confirms Conjecture 5.1 of Gross and Long."
+    }
+   ]
   },
   {
    "id": "gross2017.6",
