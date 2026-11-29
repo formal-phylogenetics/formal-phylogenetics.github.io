@@ -1,5 +1,5 @@
 import { esc, fmt, fold, hubStyle, svgEl, yearSort } from "./base.js";
-import { card, placeAt } from "./card.js";
+import { card, measureCard, placeAt } from "./card.js";
 import { linkEntries, sameGroup } from "./people.js";
 
 // The graphs of the people, for the years the trim bar shows. The co-authorship of the authors
@@ -678,6 +678,7 @@ export function createNetwork(svg, canvas, upper, ui, people, kind) {
       <p class="t-abstract">${names}${list.length > 14 ? ` · +${list.length - 14} more` : ""}</p>
       <div class="t-hint">${sameGroup(ui.group, pick(t)) ? "Click to let go" : "Click to pin"}</div>`;
     card.el.hidden = false;
+    measureCard();
   };
   // what a click pins: the author, venue or publisher itself, or the link between two of them
   const pick = (t) =>

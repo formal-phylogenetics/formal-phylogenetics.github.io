@@ -185,7 +185,8 @@ export function makeUi(m, els) {
     markOf.set(x, [...(markOf.get(x) || []), cls]);
     for (const el of [x.node, x.nameEl, ...(x.tags || [])]) add(el, cls);
   };
-  ui.mark = (e) => {
+  // an entry pinned draws its citations out (draw); one pointed at shows them at once
+  ui.mark = (e, draw = false) => {
     for (const [el, cls] of marked) el.classList.remove(cls);
     marked = [];
     markOf = new Map();
@@ -207,7 +208,7 @@ export function makeUi(m, els) {
       for (const l of ui.edgesOf.get(e) || [])
         links.push([l, l.source === e ? "out" : "in"]);
     }
-    if (ui.timeline) ui.timeline.mark(links, focus);
+    if (ui.timeline) ui.timeline.mark(links, focus, draw, markOf.keys());
   };
   // the tags of a list just drawn take the marks of their entries
   ui.markTags = (tags) => {
@@ -244,7 +245,7 @@ export function makeUi(m, els) {
     card.pinned = e;
     ui.hovered = null;
     hideCard();
-    ui.mark(e);
+    ui.mark(e, true);
     renderPanel(ui);
     history.replaceState(
       null,

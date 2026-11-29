@@ -6,7 +6,6 @@ export function wireTimeline(svg, ui) {
   svg.addEventListener("pointermove", (ev) => {
     const k = ev.target.dataset && ev.target.dataset.key;
     const e = k ? ui.byKey.get(k) : null;
-    svg.style.cursor = e ? "pointer" : "";
     ui.hover(e, () => placeAt(ev.clientX, ev.clientY));
   });
   svg.addEventListener("pointerleave", () => ui.hover(null));
@@ -122,6 +121,25 @@ export function createTimeline(els, m, links) {
     e.node = glyph(e, 0, 0, e.r, hubGroups.get(e.hub));
     e.node.dataset.key = e.key;
   }
+  // while something is marked the papers dim as one group, and the marked ones are lifted out of it
+  // into a group of their own above, in their hubs' colours
+  const gLift = svgEl("g", { class: "lift" }, svg);
+  const liftGroups = new Map(
+    lanes.map((h) => [
+      h,
+      svgEl("g", { class: "hub-c", style: hubStyle(h) }, gLift),
+    ]),
+  );
+  let lifted = new Set();
+  const lift = (entries) => {
+    const next = new Set();
+    for (const e of entries) if (e.node && hubGroups.has(e.hub)) next.add(e);
+    for (const e of lifted)
+      if (!next.has(e)) hubGroups.get(e.hub).appendChild(e.node);
+    for (const e of next)
+      if (!lifted.has(e)) liftGroups.get(e.hub).appendChild(e.node);
+    lifted = next;
+  };
   // the names of the starred papers, over their rows: a method by its name, a theory paper by its
   // authors, the year being the column's. Their widths are measured on a canvas, which lays nothing
   // out, and again once the faces are loaded.
@@ -182,9 +200,10 @@ export function createTimeline(els, m, links) {
     retone,
   );
 
-  // the marked citations, as paths over the canvas: made when they are marked, so that each draws
-  // out from its entry, and moved by the layout
+  // the marked citations, as paths over the canvas: made when they are marked, drawn out from their
+  // entry when it is pinned and at once when it is pointed at, and moved by the layout
   let marked = new Map();
+  let marking = [];
   const placeMarked = () => {
     for (const [l, path] of marked) {
       const shown = l.source.vis && l.target.vis;
@@ -193,8 +212,18 @@ export function createTimeline(els, m, links) {
       path.classList.toggle("off", Boolean(l.off));
     }
   };
-  const markLinks = (list, focus) => {
+  // the same citations marked again, unless to draw out, keep their paths, so that a drawing out
+  // goes on
+  const markLinks = (list, focus, draw, entries) => {
+    lift(entries);
+    canvas.classList.toggle("focus", focus);
+    const same =
+      list.length === marking.length &&
+      list.every(([l, cls], i) => marking[i][0] === l && marking[i][1] === cls);
+    if (same && !draw) return;
+    marking = list;
     gEdges.replaceChildren();
+    gEdges.classList.toggle("draw", draw);
     marked = new Map();
     for (const [l, cls] of list) {
       const path = svgEl("path", { class: `edge ${cls}`, pathLength: 1 });
@@ -202,7 +231,6 @@ export function createTimeline(els, m, links) {
       gEdges.appendChild(path);
     }
     placeMarked();
-    canvas.classList.toggle("focus", focus);
   };
   // the classes of the motion, on the drawing and on the canvas of its citations
   const flag = (cls, on) => {
@@ -631,7 +659,8 @@ export function createTimeline(els, m, links) {
       if (stale) layRows(dims());
       else if (unpainted) paintLinks();
     },
-    // the citations to mark, each with its class (out, in, grp), and whether the rest fall back
+    // the citations to mark, each with its class (out, in, grp); whether the rest fall back; whether
+    // they draw out; and the entries marked, to lift above the rest
     mark: markLinks,
     // the search changed which citations are dimmed (l.off)
     search() {

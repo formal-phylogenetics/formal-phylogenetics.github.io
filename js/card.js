@@ -7,6 +7,20 @@ export const card = {
   pinned: null,
   timer: 0,
   place: () => {},
+  // its size, read when it is shown or its text changes, so that following the pointer lays nothing
+  // out
+  w: 0,
+  h: 0,
+};
+
+export const measureCard = () => {
+  card.w = card.el.offsetWidth;
+  card.h = card.el.offsetHeight;
+};
+
+// it moves by a transform, which the compositor applies
+const moveTo = (left, top) => {
+  card.el.style.transform = `translate(${Math.round(left)}px, ${Math.round(top)}px)`;
 };
 
 export function cardHtml(e, work, waiting) {
@@ -50,12 +64,14 @@ export function showCard(e, place) {
         e.work = await readWork(e);
         if (card.entry === e) {
           tip.innerHTML = cardHtml(e, e.work, false);
+          measureCard();
           card.place();
         }
       }, 160);
     }
   }
   tip.hidden = false;
+  measureCard();
   place();
 }
 
@@ -66,23 +82,19 @@ export function hideCard() {
 }
 
 export function placeAt(x, y) {
-  const tip = card.el;
+  const { w, h } = card;
   let left = x + 18;
   let top = y + 18;
-  if (left + tip.offsetWidth > innerWidth - 12) left = x - tip.offsetWidth - 18;
-  if (top + tip.offsetHeight > innerHeight - 12)
-    top = y - tip.offsetHeight - 18;
-  tip.style.left = `${Math.max(8, left)}px`;
-  tip.style.top = `${Math.max(8, top)}px`;
+  if (left + w > innerWidth - 12) left = x - w - 18;
+  if (top + h > innerHeight - 12) top = y - h - 18;
+  moveTo(Math.max(8, left), Math.max(8, top));
 }
 
 export function placeBy(rect) {
-  const tip = card.el;
+  const { w, h } = card;
   let top = rect.bottom + 8;
-  if (top + tip.offsetHeight > innerHeight - 12)
-    top = rect.top - tip.offsetHeight - 8;
-  tip.style.left = `${Math.min(Math.max(8, rect.left), innerWidth - tip.offsetWidth - 12)}px`;
-  tip.style.top = `${Math.max(8, top)}px`;
+  if (top + h > innerHeight - 12) top = rect.top - h - 8;
+  moveTo(Math.min(Math.max(8, rect.left), innerWidth - w - 12), Math.max(8, top));
 }
 
 // ---------------------------------------------------------------------------------------------

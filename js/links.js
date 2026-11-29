@@ -1,8 +1,8 @@
 // The citations of the timeline at rest, painted on the canvas under its drawing: each its own
 // stroke, so that where they bundle the ink adds up. Thousands of curves take a while to paint, so
-// a worker (links-worker.js) paints them where the browser lets a worker draw on a canvas of the
-// page, and the page stays free to answer the pointer meanwhile; elsewhere the page paints them
-// itself. The curves are the same either way.
+// where the browser lets a worker draw, a worker (links-worker.js) paints them on a canvas of its
+// own and hands the picture to the page, which shows it on its canvas; the page stays free to answer
+// the pointer meanwhile. Elsewhere the page paints them itself. The curves are the same either way.
 
 // what a painting needs: the size of the canvas and its pixel ratio, the ink and its opacity, the
 // places of the entries (x, y) and whether each is shown (vis), and whether each citation is dimmed
@@ -48,38 +48,47 @@ export function linkPainter(canvas, links, nodes) {
   // "wait" until the worker answers or fails, then "worker" or "here"
   let mode = "wait";
   let worker = null;
+  let shown = null;
   let held = null;
   const send = (s) => {
     if (mode === "worker") worker.postMessage(s);
     else if (mode === "here") drawLinks(canvas, s, src, dst);
     else held = s;
   };
+  // the worker's picture, at the size it was painted at
+  const show = (bitmap) => {
+    if (canvas.width !== bitmap.width || canvas.height !== bitmap.height) {
+      canvas.width = bitmap.width;
+      canvas.height = bitmap.height;
+    }
+    shown.transferFromImageBitmap(bitmap);
+  };
   const settle = (ok) => {
     if (mode !== "wait") return;
-    mode = "here";
-    if (ok)
-      try {
-        const off = canvas.transferControlToOffscreen();
-        worker.postMessage({ canvas: off, src, dst }, [off]);
-        mode = "worker";
-      } catch {
-        // the canvas stays the page's
-      }
-    if (mode === "here" && worker) worker.terminate();
+    shown = ok && canvas.getContext("bitmaprenderer");
+    if (shown) {
+      worker.postMessage({ src, dst });
+      mode = "worker";
+    } else {
+      mode = "here";
+      if (worker) worker.terminate();
+    }
     if (held) send(held);
     held = null;
   };
-  if (canvas.transferControlToOffscreen && window.Worker)
+  if (window.Worker && window.ImageBitmapRenderingContext)
     try {
-      // a browser that cannot run a module in a worker fails it, and the page paints
+      // a browser that cannot run a module in a worker, or draw there, fails it, and the page paints
       worker = new Worker(new URL("./links-worker.js", import.meta.url), {
         type: "module",
       });
       const late = setTimeout(() => settle(false), 4000);
-      worker.onmessage = (ev) => {
-        if (ev.data !== "ready") return;
-        clearTimeout(late);
-        settle(true);
+      worker.onmessage = ({ data }) => {
+        if (data && data.bitmap) show(data.bitmap);
+        else if (data === "ready" || data === "unable") {
+          clearTimeout(late);
+          settle(data === "ready");
+        }
       };
       worker.onerror = () => {
         clearTimeout(late);

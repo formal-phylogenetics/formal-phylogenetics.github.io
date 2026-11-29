@@ -357,7 +357,8 @@ The papers along time, a row for each hub, a column for each year as wide as its
 paper is its mark, 3px in radius, or 5.2px when starred; a starred paper stands first in its year,
 and its name (Key name) is set over its row from the left edge of its mark, on the lower of two
 lines where it meets no other name, and is left to the card where it has no room. A name is marked
-and dimmed with its paper. On arrival the papers and their names come in from the left under one
+and dimmed with its paper. A paper pointed at shows its citations at once; a paper pinned draws
+them out from itself (0.5s). On arrival the papers and their names come in from the left under one
 edge that crosses every row (1.4s), and the citations fade in behind them; a change of the years
 lets the papers glide (0.38s) while the citations and the names step aside.
 
