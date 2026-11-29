@@ -363,19 +363,22 @@ edge that crosses every row (1.4s), and the citations fade in behind them; a cha
 lets the papers glide (0.38s) while the citations and the names step aside.
 
 ### Open questions
-The open problems of the papers, about twenty to a page and never a paper split between pages,
-under their hubs (the hub's name in Literata after its dot, as a hub's row has it) and their
-families (a muted label in a column of their own, as in the list of the hubs). Each paper is its
-citation, its title in Literata with a link to it, its authors as a reference shortens them, venue
-and year, and its entry tag; under it its questions, each at most 33rem and hung on its number in
-the paper, in Ink Muted, which links to it and names its id on hover; and where the paper poses
-it, linked, with "experimental", beside the question where the page is wide and under it
-elsewhere, the parts separated by a faint "·" that ends the line where it wraps. The
-switches above narrow them by hub, each hub's segment led by its dot, and by kind, each with its
-count. A pinned paper takes their place: a switch names it beside "All papers", and its questions
-come under two Labels, "Open problems" and "Further work", each with its count; the panel's
-"Questions" button, its count beside its name, goes to them. The question an address names is
-marked with a tint that settles.
+The questions of the papers, about twenty to a page and never a paper split between pages, under
+their hubs (the hub's name in Literata after its dot, as a hub's row has it) and their families (a
+muted label in a column of their own, as in the list of the hubs). Each paper is its citation, its
+title in Literata with a link to it, its authors as a reference shortens them, venue and year, and
+its entry tag; under it its questions in two parts, each under its Label and count, "Open
+problems" and then "Further work". Each question is at most 33rem and hung on its number in the
+paper, in Ink Muted, which links to it and names its id on hover; where the paper poses it,
+linked, with "experimental", stands beside the question where the page is wide and under it
+elsewhere, the parts separated by a faint "·" that ends the line where it wraps; a status other
+than open leads that line in semibold. Under a question settled or advanced since, what is known
+now in Body Small, Ink Secondary, and the works that settle or advance it, each a link with its
+authors and year (or "draft") and what it shows, in Ink Muted. The switches above narrow them by
+hub, each hub's segment led by its dot, by part, by kind and, once some question is not open, by
+status, each segment with its count. A pinned paper takes their place, with a switch that names it beside "All papers"; the
+panel's "Questions" button, its count beside its name, goes to them. The question an address
+names is marked with a tint that settles.
 
 ### Byline (signature)
 An entry's authors as a reference prints them: names in a semibold column, beside each the

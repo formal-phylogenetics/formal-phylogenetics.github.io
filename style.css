@@ -2352,13 +2352,14 @@ a.q-title:hover {
   margin-top: var(--s2);
 }
 /* a question hung on its number in its paper, and under it where the paper poses it, or beside
-   it where the page is wide */
+   it where the page is wide; then what has happened to it since */
 .q-item {
   display: grid;
   grid-template-columns: 2.2rem minmax(0, 33rem);
   grid-template-areas:
     "id text"
-    ". meta";
+    ". meta"
+    ". since";
   margin: -6px -8px;
   padding: 6px 8px;
   border-radius: 6px;
@@ -2398,6 +2399,47 @@ a.q-title:hover {
   font-weight: 600;
   color: var(--ink);
 }
+/* what is known now, and the works that settle or advance it, each with what it shows */
+.q-since {
+  grid-area: since;
+  margin-top: var(--s2);
+}
+.q-answer {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+.q-works {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--ink-3);
+}
+.q-works a {
+  color: var(--ink-2);
+  text-decoration-color: var(--ink-4);
+}
+.q-works a:hover {
+  color: var(--ink);
+  text-decoration-color: currentColor;
+}
+.q-who::before {
+  content: "\00a0· ";
+  word-spacing: 0.14em;
+  color: var(--ink-4);
+}
+.q-shows {
+  display: block;
+  color: var(--ink-3);
+  text-wrap: pretty;
+}
 /* a status other than open: partial or claimed a step lighter; solved lighter again, its question
    with it */
 .q-item.s-partial .q-state,
@@ -2424,7 +2466,9 @@ a.q-title:hover {
 @media (min-width: 1180px) {
   .q-item {
     grid-template-columns: 2.2rem minmax(0, 33rem) var(--s6) minmax(0, 26rem);
-    grid-template-areas: "id text . meta";
+    grid-template-areas:
+      "id text . meta"
+      ". since . .";
   }
   .q-meta {
     margin-top: 0;

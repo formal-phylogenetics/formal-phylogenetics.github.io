@@ -42,9 +42,9 @@ others named in the footer) are references for that curation, credited, not mirr
   the questions the papers pose) comes from files in `data/`, exported from the collection's
   curated library of papers, which is private. The page queries no service when it is visited.
 - The views: a timeline of citations, a co-authorship graph and an
-  author-venue graph, lists by hub, author, venue and institution, the open questions the papers
-  pose, a page at a time, with all the questions of a pinned paper, a search with fields, and a
-  panel for each entry, author, venue, publisher, institution and country.
+  author-venue graph, lists by hub, author, venue and institution, the questions the papers pose
+  (open problems and further work) a page at a time, a search with fields, and a panel for each
+  entry, author, venue, publisher, institution and country.
 
 ## Capabilities and Constraints
 
@@ -73,7 +73,7 @@ others named in the footer) are references for that curation, credited, not mirr
 ## Evidence on Hand
 
 - The data in `data/` (`catalogue.json`, `citations.json`, `works.json`, `abstracts/`,
-  `people.json`, `profiles.json`, `questions.json`, `questions/`) and the hubs' catalogs on GitHub.
+  `people.json`, `profiles.json`, `questions/`) and the hubs' catalogs on GitHub.
 - `assets/share.png` (the image shown when the page is shared), `assets/icon.svg` and
   `assets/apple-touch-icon.png`.
 - No usage figures, testimonials or endorsements exist; none may be invented.

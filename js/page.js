@@ -29,7 +29,7 @@ import { createNetwork } from "./network.js";
 import { paintStats, renderPanel } from "./panel.js";
 import { linkEntries, peopleModel, sameGroup } from "./people.js";
 import { compileQuery, fieldText, parseQuery, yearSpan } from "./query.js";
-import { questionsView, readQuestions } from "./questions.js";
+import { questionsView } from "./questions.js";
 import { createTimeline, wireTimeline } from "./timeline.js";
 
 export function shell(app) {
@@ -381,7 +381,6 @@ export async function main() {
   const citationsRead = readCitations();
   citationsRead.catch(() => {});
   readPeople();
-  const questionsRead = readQuestions();
   const app = document.getElementById("app");
   shell(app);
   drawCover(document.getElementById("cover")).catch(() => {});
@@ -520,35 +519,20 @@ export async function main() {
   const netLinks = document.getElementById("net-links");
   const netOver = document.getElementById("net-over");
   const keyNet = document.getElementById("key-net");
-  // the open questions, in their section after the lists, once their file is read; a question in
-  // the address waits for them
+  // the open questions, in their section after the lists, read when they come near
   const qsEl = document.querySelector("#questions > .q-main");
-  let questions = null;
-  let askedFor = null;
-  questionsRead.then((data) => {
-    if (!data || !Array.isArray(data.hubs)) {
-      qsEl.innerHTML =
-        '<p class="empty q-wait">The questions could not be read.</p>';
-      return;
-    }
-    questions = questionsView(qsEl, data, m, {
-      onReveal() {
-        q.value = "";
-        filter();
-      },
-      // the tags of a page of questions joined to their entries, those of the page before parted
-      onDraw(root) {
-        untag(root, true);
-        tagUp(root);
-      },
-      onPin: (e) => ui.select(e),
-    });
-    ui.questions = questions;
-    questions.search(query);
-    questions.pin(ui.selected);
-    if (askedFor) questions.reveal(askedFor, false);
-    askedFor = null;
+  const questions = questionsView(qsEl, m, {
+    onReveal() {
+      q.value = "";
+      filter();
+    },
+    // the tags of a page of questions joined to their entries, those of the page before parted
+    onDraw(root) {
+      untag(root, true);
+      tagUp(root);
+    },
   });
+  ui.questions = questions;
   const KEYS = {
     coauthors:
       '<span class="k-item"><svg class="k-size" viewBox="0 0 20 12" aria-hidden="true"><circle cx="3.5" cy="7" r="2.2"/><circle cx="13.5" cy="6" r="5.2"/></svg>author, by entries</span><span class="k-item"><i class="ln co"></i>co-authors, as wide as their shared entries</span><span class="k-item">colour: the hub of most of their entries</span>',
@@ -1038,7 +1022,7 @@ export async function main() {
     else if (on && !any) els.note.textContent = "No entry matches the search.";
     else if (els.note.textContent === "No entry matches the search.")
       els.note.textContent = calm;
-    if (questions) questions.search(query);
+    questions.search(query);
     paintStar();
     if (adv.hidden === false && document.activeElement === q) fillForm();
   };
@@ -1186,14 +1170,12 @@ export async function main() {
     );
   }
 
-  // a selection in the address is restored: an entry, or a question
+  // a selection in the address is restored: an entry, or a question, named by its paper's id and
+  // its number
   const fromAddress = () => {
     const key = decodeURIComponent(location.hash.slice(1));
     if (ui.byKey.has(key)) ui.select(ui.byKey.get(key), "hash");
-    else if (key && key !== "questions") {
-      if (questions) questions.reveal(key);
-      else askedFor = key;
-    }
+    else if (/^[\w-]+\.\d+$/.test(key)) questions.reveal(key);
   };
   fromAddress();
   addEventListener("hashchange", fromAddress);
