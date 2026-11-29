@@ -19,7 +19,32 @@
    "text": "Obtain better upper bounds on the sequence length needed for accurate tree reconstruction, by a tighter analysis of the dyadic closure method or by analyzing other methods.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 7 (Summary), p. 181"
+   "state": "solved",
+   "at": "Section 7 (Summary), p. 181",
+   "answer": "Better upper bounds were obtained by analyzing other methods. When mutation probabilities are below the Kesten-Stigum threshold and discretized, O(log n) sequence length suffices for every tree, which is optimal. Above the threshold, polynomial length is both necessary and sufficient.",
+   "by": [
+    {
+     "title": "Phase transitions in phylogeny",
+     "url": "https://doi.org/10.1090/S0002-9947-03-03382-8",
+     "authors": "Mossel",
+     "year": "2004",
+     "shows": "Proves that O(log n) sequence length suffices to reconstruct balanced trees under the CFN model when mutation probabilities lie below the Kesten-Stigum threshold, and that polynomial length is needed above it."
+    },
+    {
+     "title": "Evolutionary trees and the Ising model on the Bethe lattice: a proof of Steel's conjecture",
+     "url": "https://doi.org/10.1007/s00440-009-0246-2",
+     "authors": "Daskalakis, Mossel, Roch",
+     "year": "2011",
+     "shows": "Proves that every tree under the CFN model with (discretized) mutation probabilities below p* = (sqrt 2 - 1)/2^{3/2} is recovered from sequences of length O(log n), matching the Omega(log n) lower bound of Erdos et al."
+    },
+    {
+     "title": "Toward Extracting All Phylogenetic Information from Matrices of Evolutionary Distances",
+     "url": "https://doi.org/10.1126/science.1182300",
+     "authors": "Roch",
+     "year": "2010",
+     "shows": "Gives a distance-based method that reconstructs the tree from O(log n)-length sequences in the same regime."
+    }
+   ]
   }
  ],
  "lean4-phylo-statistics/erdos1999-part2": [
@@ -28,14 +53,43 @@
    "text": "Obtain better bounds on the convergence rates (the sequence lengths that suffice for exact topological accuracy) of neighbor joining, the Agarwala et al. Algorithms, the naive quartet method and other methods, whose known upper bounds may be loose.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 1 (Introduction), p. 80 (PDF p. 4); restated in Section 8, p. 115"
+   "state": "partial",
+   "at": "Section 1 (Introduction), p. 80 (PDF p. 4); restated in Section 8, p. 115",
+   "answer": "For neighbor joining the question is largely answered: its exponential sequence-length requirement on general trees cannot be lowered to polynomial. No comparable sharpening was found for the Agarwala et al. algorithms or the naive quartet method.",
+   "by": [
+    {
+     "title": "A signal-to-noise analysis of phylogeny estimation by neighbor-joining: Insufficiency of polynomial length sequences",
+     "url": "https://doi.org/10.1016/j.mbs.2005.11.003",
+     "authors": "Lacey, Chang",
+     "year": "2006",
+     "shows": "On caterpillar trees neighbor joining fails already at its first step with sequences of any polynomial length, so the exponential upper bound for neighbor joining on general trees cannot be improved to a polynomial one."
+    }
+   ]
   },
   {
    "id": "erdos1999-part2.2",
    "text": "What is the computational complexity of finding a maximum number of quartet splits that are simultaneously realizable by a tree?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 2 (Definitions), discussion of the naive method, p. 84"
+   "state": "solved",
+   "at": "Section 2 (Definitions), discussion of the naive method, p. 84",
+   "answer": "Finding a tree that realizes the most quartet splits is NP-hard, even when every four taxa carry a quartet; on such complete inputs it has a polynomial-time approximation scheme.",
+   "by": [
+    {
+     "title": "Quartet Cleaning: Improved Algorithms and Simulations",
+     "url": "https://doi.org/10.1007/3-540-48481-7_28",
+     "authors": "Berry, Jiang, Kearney, Li, Wareham",
+     "year": "1999",
+     "shows": "Cited by later work (Wu et al. 2006; Chang et al. 2010) as proving maximum quartet consistency and minimum quartet inconsistency NP-hard when one quartet topology is given for every four taxa."
+    },
+    {
+     "title": "A Polynomial Time Approximation Scheme for Inferring Evolutionary Trees from Quartet Topologies and Its Application",
+     "url": "https://doi.org/10.1137/S0097539799361683",
+     "authors": "Jiang, Kearney, Li",
+     "year": "2001",
+     "shows": "Gives a PTAS for maximum quartet consistency on complete quartet sets and shows the problem MAX SNP-hard on incomplete sets."
+    }
+   ]
   },
   {
    "id": "erdos1999-part2.3",
@@ -51,35 +105,132 @@
    "text": "Conjecture: on a randomly bicolored regular b-tree, every recursive reconstruction algorithm A that stores only a bounded number of bits at each node fails asymptotically above a noise threshold ε_c(A) strictly lower than ε_c = (1 − b^{−1/2})/2.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 9 (Concluding remarks and unsolved problems), 'Thresholds for recursive reconstruction algorithms', p. 430"
+   "state": "solved",
+   "at": "Section 9 (Concluding remarks and unsolved problems), 'Thresholds for recursive reconstruction algorithms', p. 430",
+   "answer": "Bounded-memory recursive reconstruction on the regular tree has a threshold strictly below the Kesten-Stigum bound. The proof assumes the same reconstruction function at all nodes of a level, which the authors describe as a convenience.",
+   "by": [
+    {
+     "title": "Accuracy-Memory Tradeoffs and Phase Transitions in Belief Propagation",
+     "url": "https://arxiv.org/abs/1905.10031",
+     "authors": "Jain, Koehler, Liu, Mossel",
+     "year": "2019",
+     "shows": "Proves the Evans-Kenyon-Peres-Schulman conjecture on the d-ary tree: every recursive reconstruction algorithm with alphabet size L (reconstruction functions fixed per level) fails above a noise level eps(L) with L^{-C_d} <= eps_c - eps(L) <= L^{-c_d}, strictly below the Kesten-Stigum threshold."
+    }
+   ]
   },
   {
    "id": "evans2000.2",
    "text": "How does roundoff error in a recursive implementation of Bayesian reconstruction (which needs real arithmetic) affect the reconstruction threshold?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 9, 'Thresholds for recursive reconstruction algorithms', p. 430"
+   "state": "partial",
+   "at": "Section 9, 'Thresholds for recursive reconstruction algorithms', p. 430",
+   "answer": "Rounding the recursive Bayesian computation to log L bits per node strictly lowers the threshold, by an amount polynomial in 1/L; the exact exponent is not known.",
+   "by": [
+    {
+     "title": "Accuracy-Memory Tradeoffs and Phase Transitions in Belief Propagation",
+     "url": "https://arxiv.org/abs/1905.10031",
+     "authors": "Jain, Koehler, Liu, Mossel",
+     "year": "2019",
+     "shows": "A quantized version of belief propagation with L levels achieves reconstruction up to eps_c - L^{-c_d}, and no algorithm with L states per node does better than eps_c - L^{-C_d}."
+    }
+   ]
   },
   {
    "id": "evans2000.3",
    "text": "For multicolored trees (general finite-state tree-indexed Markov chains), find a sharp criterion for nontrivial tail: the second-eigenvalue lower bound br(T) > λ_2^{−2} is not sharp in general, and no reasonable upper bound on the mutual information between root and boundary variables is known.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 9, 'Multicolored trees and the Potts model', p. 430"
+   "state": "partial",
+   "at": "Section 9, 'Multicolored trees and the Potts model', p. 430",
+   "answer": "Upper bounds on root-boundary information exist for several channel families and the second-eigenvalue criterion is known to be sharp for robust reconstruction, but no sharp criterion for nontrivial tail of a general finite-state tree-indexed chain is known.",
+   "by": [
+    {
+     "title": "Information flow on trees",
+     "url": "https://doi.org/10.1214/aoap/1060202828",
+     "authors": "Mossel, Peres",
+     "year": "2003",
+     "shows": "Improves the upper bounds on information flow from root to boundary for symmetric q-ary channels and asymmetric binary channels, and proves that below the second-eigenvalue bound the census carries no information on the root."
+    },
+    {
+     "title": "Reconstruction on Trees: Beating the Second Eigenvalue",
+     "url": "https://doi.org/10.1214/aoap/998926994",
+     "authors": "Mossel",
+     "year": "2001",
+     "shows": "Constructs channels for which reconstruction is possible below the second-eigenvalue bound, confirming that this bound is not sharp in general."
+    },
+    {
+     "title": "Robust reconstruction on trees is determined by the second eigenvalue",
+     "url": "https://doi.org/10.1214/009117904000000153",
+     "authors": "Janson, Mossel",
+     "year": "2004",
+     "shows": "Shows that the second-eigenvalue criterion is sharp for the robust version of reconstruction for every finite-state channel."
+    }
+   ]
   },
   {
    "id": "evans2000.4",
    "text": "Determine the critical parameter for tail triviality of the q-state Potts model on a regular tree.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 9, 'Multicolored trees and the Potts model', p. 430"
+   "state": "partial",
+   "at": "Section 9, 'Multicolored trees and the Potts model', p. 430",
+   "answer": "The Potts threshold equals the Kesten-Stigum bound for q = 3 and q = 4 at large degree (and, by a preprint, for the ferromagnetic q = 4 model at every degree), while for q >= 5 it lies strictly below that bound and its exact value is unknown.",
+   "by": [
+    {
+     "title": "Reconstruction for the Potts model",
+     "url": "https://doi.org/10.1214/10-AOP584",
+     "authors": "Sly",
+     "year": "2011",
+     "shows": "Proves that the Kesten-Stigum bound is the reconstruction threshold for the 3-state Potts model on regular trees of large degree, that it is not tight for q >= 5, and gives asymptotics of the thresholds."
+    },
+    {
+     "title": "Exact Phase Transitions for Stochastic Block Models and Reconstruction on Trees",
+     "url": "https://doi.org/10.1145/3564246.3585155",
+     "authors": "Mossel, Sly, Sohn",
+     "year": "2023",
+     "shows": "Proves non-reconstruction below the Kesten-Stigum bound for q = 3 and q = 4 on Galton-Watson trees of large average degree, and that the bound is not sharp for q >= 5."
+    },
+    {
+     "title": "The Reconstruction Threshold for the Ferromagnetic Four-State Potts Model",
+     "url": "https://github.com/openai/math/tree/main/preprints/The-Reconstruction-Threshold-for-the-Ferromagnetic-Four-State-Potts-Model-October-5-2026",
+     "authors": "OpenAI",
+     "year": "2026",
+     "shows": "Claims, with computer-assisted exact-arithmetic verification, that d lambda^2 = 1 is the exact reconstruction threshold for the ferromagnetic 4-state Potts model on every d-ary tree and Poisson Galton-Watson tree."
+    }
+   ]
   },
   {
    "id": "evans2000.5",
    "text": "Determine the critical parameters for tail triviality of the tree-indexed Markov chains arising from Hardcore restrictions.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 9, 'Multicolored trees and the Potts model', p. 430"
+   "state": "partial",
+   "at": "Section 9, 'Multicolored trees and the Potts model', p. 430",
+   "answer": "The tail-triviality (reconstruction) threshold of the hardcore model on regular trees is known asymptotically for large degree but not exactly.",
+   "by": [
+    {
+     "title": "Reconstruction Threshold for the Hardcore Model",
+     "url": "https://doi.org/10.1007/978-3-642-15369-3_33",
+     "authors": "Bhatnagar, Sly, Tetali",
+     "year": "2010",
+     "shows": "Proves non-reconstruction for the hardcore model on the k-regular tree up to an activity of order ln^2 k / ln ln k, close to the known reconstruction bound."
+    },
+    {
+     "title": "Decay of correlations for the hardcore model on the d-regular random graph",
+     "url": "https://doi.org/10.1214/16-EJP3552",
+     "authors": "Bhatnagar, Sly, Tetali",
+     "year": "2016",
+     "shows": "Determines precise large-degree asymptotics of the reconstruction threshold of the hardcore model on the d-regular tree."
+    },
+    {
+     "title": "A second threshold for the hard-core model on a Bethe lattice",
+     "url": "https://doi.org/10.1002/rsa.20006",
+     "authors": "Brightwell, Winkler",
+     "year": "2004",
+     "shows": "Studies the activity at which the simple invariant hardcore Gibbs measure on the Bethe lattice stops being extremal, a threshold distinct from the uniqueness threshold."
+    }
+   ]
   },
   {
    "id": "evans2000.6",
@@ -319,7 +470,39 @@
    "text": "For Potts channels with q > 2: is there any pair (k, q) for which the reconstruction threshold εr(k, q) equals the Kesten–Stigum threshold εKS(k, q), how can one distinguish systematically between the two, and how can εr(k, q) be determined accurately when they differ?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 1 (Introduction), p. 1319"
+   "state": "partial",
+   "at": "Section 1 (Introduction), p. 1319",
+   "answer": "The first question has a yes answer: for three states the reconstruction threshold equals the Kesten-Stigum threshold on regular trees of large degree (Sly), and preprints claim the same at every degree for three states and for the ferromagnetic four-state channel. There is still no general way to tell the two thresholds apart or to compute the reconstruction threshold where they differ, beyond large-degree asymptotics and the four-state degree criterion.",
+   "by": [
+    {
+     "title": "Reconstruction for the Potts model",
+     "url": "https://doi.org/10.1214/10-AOP584",
+     "authors": "Sly",
+     "year": "2011",
+     "shows": "Proves that the reconstruction and Kesten-Stigum thresholds coincide for the 3-state Potts channel on regular trees of large degree (so such pairs (k, 3) exist), that they differ for q >= 5 at large degree, and gives large-degree asymptotics of the reconstruction threshold."
+    },
+    {
+     "title": "Exact phase transitions for stochastic block models and reconstruction on trees",
+     "url": "https://doi.org/10.1214/24-AOP1723",
+     "authors": "Mossel, Sly, Sohn",
+     "year": "2025",
+     "shows": "Proves Kesten-Stigum sharpness for q = 3 and q = 4 on Galton-Watson trees of large mean degree, and an explicit degree criterion (d* about 24.4 for regular trees) below which the antiferromagnetic 4-state threshold lies strictly below Kesten-Stigum."
+    },
+    {
+     "title": "The exact reconstruction threshold for the three-state symmetric channel",
+     "url": "https://github.com/openai/math/blob/main/preprints/The-exact-reconstruction-threshold-for-the-three-state-symmetric-channel-September-25-2026/paper.pdf",
+     "authors": "OpenAI",
+     "year": "2026",
+     "shows": "Claims that the two thresholds coincide for the 3-state symmetric channel of either sign on every regular b-ary tree, b >= 2."
+    },
+    {
+     "title": "The Reconstruction Threshold for the Ferromagnetic Four-State Potts Model",
+     "url": "https://github.com/openai/math/tree/main/preprints/The-Reconstruction-Threshold-for-the-Ferromagnetic-Four-State-Potts-Model-October-5-2026",
+     "authors": "OpenAI",
+     "year": "2026",
+     "shows": "Claims that the two thresholds coincide for the ferromagnetic 4-state Potts channel on every regular d-ary tree, d >= 2."
+    }
+   ]
   },
   {
    "id": "mezard2005.2",
@@ -354,28 +537,142 @@
    "text": "Is extremality of the associated (free-boundary) Gibbs measure on a tree the precise criterion for the correctness of the replica-symmetric cavity method and of belief propagation on locally tree-like graphs?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 8 (Conclusion and Open Problems), p. 1345"
+   "state": "partial",
+   "at": "Section 8 (Conclusion and Open Problems), p. 1345",
+   "answer": "Tree extremality turns out to mark the onset of point-to-set correlations (clustering) on the graph, while the replica-symmetric free energy remains correct beyond it, up to condensation; so extremality is not the criterion for the free energy, and no single precise criterion covering every use of the cavity method and belief propagation has been established.",
+   "by": [
+    {
+     "title": "Gibbs states and the set of solutions of random constraint satisfaction problems",
+     "url": "https://doi.org/10.1073/pnas.0703685104",
+     "authors": "Krzakala, Montanari, Ricci-Tersenghi, Semerjian, Zdeborová",
+     "year": "2007",
+     "shows": "Cavity analysis of random colorings and k-SAT showing that the Gibbs measure splits into clusters at the reconstruction (extremality) threshold while the replica-symmetric free energy and belief propagation stay correct up to the later condensation threshold."
+    },
+    {
+     "title": "Charting the Replica Symmetric Phase",
+     "url": "https://doi.org/10.1007/s00220-018-3096-x",
+     "authors": "Coja-Oghlan, Efthymiou, Jaafari, Kang, Kapetanopoulos",
+     "year": "2018",
+     "shows": "Proves for a broad class of diluted models (Potts antiferromagnet, k-spin, block model) that the replica-symmetric phase, with the Bethe free energy, extends up to the condensation threshold, and that tree reconstruction coincides with the onset of point-to-set correlations on the random graph below it."
+    },
+    {
+     "title": "Reconstruction for Models on Random Graphs",
+     "url": "https://doi.org/10.1109/FOCS.2007.58",
+     "authors": "Gerschenfeld, Montanari",
+     "year": "2007",
+     "shows": "Gives a sufficient condition for tree and graph reconstruction to coincide on locally tree-like random graphs and applies it to colorings and Ising models."
+    }
+   ]
   },
   {
    "id": "mezard2005.7",
    "text": "Conjecture 2: for the k-ary tree with the ferromagnetic Potts channel with q ⩽ 4, or the antiferromagnetic Potts channel with q ⩽ 3, there is a kmax ⩾ 30 such that for k < kmax the reconstruction threshold coincides with the Kesten–Stigum threshold.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 8 (Conclusion and Open Problems), p. 1346; also Section 1, p. 1321, and Section 4, p. 1333"
+   "state": "claimed",
+   "at": "Section 8 (Conclusion and Open Problems), p. 1346; also Section 1, p. 1321, and Section 4, p. 1333",
+   "answer": "With the binary case classical, the remaining cases (ferromagnetic q = 3 and 4, antiferromagnetic q = 3) are claimed for every k by two 2026 preprints; published proofs cover only large degree.",
+   "by": [
+    {
+     "title": "Reconstruction for the Potts model",
+     "url": "https://doi.org/10.1214/10-AOP584",
+     "authors": "Sly",
+     "year": "2011",
+     "shows": "Proves the reconstruction threshold equals the Kesten-Stigum threshold for the 3-state Potts channel on regular trees of large degree (published, large k only)."
+    },
+    {
+     "title": "Exact phase transitions for stochastic block models and reconstruction on trees",
+     "url": "https://doi.org/10.1214/24-AOP1723",
+     "authors": "Mossel, Sly, Sohn",
+     "year": "2025",
+     "shows": "Proves Kesten-Stigum sharpness, including the critical point, for q = 3 (both signs) and q = 4 on Galton-Watson trees of large mean degree, and lists q = 3 at small degree and q = 4 with positive parameter at small degree as open."
+    },
+    {
+     "title": "A Computational Method for Bounding the Probability of Reconstruction on Trees",
+     "url": "https://doi.org/10.1137/090751244",
+     "authors": "Bhatnagar, Maneva",
+     "year": "2011",
+     "shows": "Proves nonreconstruction for the 3-state ferromagnetic Potts channel on 2-ary and 3-ary trees for parameters close to, but below, Kesten-Stigum, and for 3-colorings on the 3-ary tree."
+    },
+    {
+     "title": "The exact reconstruction threshold for the three-state symmetric channel",
+     "url": "https://github.com/openai/math/blob/main/preprints/The-exact-reconstruction-threshold-for-the-three-state-symmetric-channel-September-25-2026/paper.pdf",
+     "authors": "OpenAI",
+     "year": "2026",
+     "shows": "Claims Kesten-Stigum sharpness, including equality, for the 3-state symmetric channel of either sign on every regular b-ary tree, b >= 2, citing Conjecture 2 as the prediction it resolves."
+    },
+    {
+     "title": "The Reconstruction Threshold for the Ferromagnetic Four-State Potts Model",
+     "url": "https://github.com/openai/math/tree/main/preprints/The-Reconstruction-Threshold-for-the-Ferromagnetic-Four-State-Potts-Model-October-5-2026",
+     "authors": "OpenAI",
+     "year": "2026",
+     "shows": "Claims Kesten-Stigum sharpness, including equality, for the ferromagnetic 4-state Potts channel on every regular d-ary tree, d >= 2."
+    }
+   ]
   },
   {
    "id": "mezard2005.8",
    "text": "Stronger form of Conjecture 2: the reconstruction and Kesten–Stigum thresholds coincide for these Potts channels for all k (kmax = ∞); no counterexample was found, possibly only because of the numerically accessible range of k.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 8 (Conclusion and Open Problems), p. 1346"
+   "state": "claimed",
+   "at": "Section 8 (Conclusion and Open Problems), p. 1346",
+   "answer": "The all-k form is claimed in 2026 preprints for ferromagnetic q = 3, 4 and antiferromagnetic q = 3; peer-reviewed proofs reach only large degrees.",
+   "by": [
+    {
+     "title": "The exact reconstruction threshold for the three-state symmetric channel",
+     "url": "https://github.com/openai/math/blob/main/preprints/The-exact-reconstruction-threshold-for-the-three-state-symmetric-channel-September-25-2026/paper.pdf",
+     "authors": "OpenAI",
+     "year": "2026",
+     "shows": "Claims Kesten-Stigum sharpness for the 3-state symmetric channel of either sign on every regular b-ary tree, b >= 2, explicitly as the all-degree form of the prediction."
+    },
+    {
+     "title": "The Reconstruction Threshold for the Ferromagnetic Four-State Potts Model",
+     "url": "https://github.com/openai/math/tree/main/preprints/The-Reconstruction-Threshold-for-the-Ferromagnetic-Four-State-Potts-Model-October-5-2026",
+     "authors": "OpenAI",
+     "year": "2026",
+     "shows": "Claims Kesten-Stigum sharpness for the ferromagnetic 4-state Potts channel on every regular d-ary tree, d >= 2."
+    },
+    {
+     "title": "Reconstruction for the Potts model",
+     "url": "https://doi.org/10.1214/10-AOP584",
+     "authors": "Sly",
+     "year": "2011",
+     "shows": "Proves the 3-state case for all sufficiently large regular degrees (published)."
+    },
+    {
+     "title": "Exact phase transitions for stochastic block models and reconstruction on trees",
+     "url": "https://doi.org/10.1214/24-AOP1723",
+     "authors": "Mossel, Sly, Sohn",
+     "year": "2025",
+     "shows": "Proves the q = 3 (both signs) and ferromagnetic q = 4 cases for large mean degree on Galton-Watson trees, including regular trees (published)."
+    }
+   ]
   },
   {
    "id": "mezard2005.9",
    "text": "Conjecture 3: if k∗(q) is the largest k for which the free-boundary Gibbs measure of uniformly random proper q-colorings of the infinite k-ary tree is extremal, then k∗(3) = 5, k∗(4) = 8, k∗(5) = 13 and k∗(6) = 17.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 8 (Conclusion and Open Problems), p. 1346"
+   "state": "partial",
+   "at": "Section 8 (Conclusion and Open Problems), p. 1346",
+   "answer": "For q = 3 the conjectured value is proved up to k = 3 and claimed in full by a preprint; the values for q = 4, 5, 6 remain unproved beyond the paper's own upper bounds.",
+   "by": [
+    {
+     "title": "A Computational Method for Bounding the Probability of Reconstruction on Trees",
+     "url": "https://doi.org/10.1137/090751244",
+     "authors": "Bhatnagar, Maneva",
+     "year": "2011",
+     "shows": "Proves by a certified computation that the free-boundary 3-coloring measure on the 3-ary tree is extremal (nonreconstruction)."
+    },
+    {
+     "title": "The exact reconstruction threshold for the three-state symmetric channel",
+     "url": "https://github.com/openai/math/blob/main/preprints/The-exact-reconstruction-threshold-for-the-three-state-symmetric-channel-September-25-2026/paper.pdf",
+     "authors": "OpenAI",
+     "year": "2026",
+     "shows": "Claims nonreconstruction for the 3-coloring channel on the 4-ary tree (the Kesten-Stigum critical point); with Kesten-Stigum reconstruction at k = 5 this gives the conjectured value for q = 3, read as 'extremal exactly for k < 5' as in the paper's Section 5."
+    }
+   ]
   }
  ],
  "lean4-phylo-statistics/lacey2006": [
@@ -384,7 +681,32 @@
    "text": "Characterize the performance of phylogeny reconstruction algorithms, including neighbor-joining, under an asymptotic formulation in which the time since the root stays bounded, so that the minimum branch length tends to 0 as the number of taxa grows, instead of the fast-convergence setting with a fixed positive lower bound on edge lengths.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 4 (Discussion), third paragraph, p. 198"
+   "state": "partial",
+   "at": "Section 4 (Discussion), third paragraph, p. 198",
+   "answer": "Distance-based methods with no assumption on branch lengths recover the tree up to edges too short or too deep to resolve, and Neighbor-Joining on corrected distances recovers ultrametric trees of known height from O(log n / l_min^2) characters, l_min the shortest branch; a characterization of Neighbor-Joining and other algorithms in the bounded-height regime, with matching lower bounds, is lacking.",
+   "by": [
+    {
+     "title": "Phylogenies without Branch Bounds: Contracting the Short, Pruning the Deep",
+     "url": "https://doi.org/10.1137/09075576X",
+     "authors": "Daskalakis, Mossel, Roch",
+     "year": "2011",
+     "shows": "Gives a polynomial-time distance-based algorithm with no assumption on branch lengths or depth that returns a forest containing every edge that is long enough and close enough to the leaves."
+    },
+    {
+     "title": "Fast and reliable reconstruction of phylogenetic trees with indistinguishable edges",
+     "url": "https://doi.org/10.1002/rsa.20372",
+     "authors": "Gronau, Moran, Snir",
+     "year": "2012",
+     "shows": "Gives a fast distance-based algorithm that reconstructs the tree up to contraction of edges too short to be resolved from the available sequence length."
+    },
+    {
+     "title": "Tree reconstruction guarantees from CRISPR-Cas9 lineage tracing data using Neighbor-Joining",
+     "url": "https://doi.org/10.1101/gr.280564.125",
+     "authors": "Prillo, An, et al.",
+     "year": "2026",
+     "shows": "Proves that Neighbor-Joining on corrected distances recovers ultrametric trees of fixed height 1 from O(log n / l_min^2) characters, l_min the shortest branch, in the CRISPR lineage-tracing model and in general models on ultrametric trees of known height."
+    }
+   ]
   }
  ],
  "lean4-phylo-statistics/daskalakis2006": [
@@ -393,28 +715,114 @@
    "text": "Can the O(log n) reconstruction results be extended to other mutation models?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Conclusion), p. 168"
+   "state": "solved",
+   "at": "Section 6 (Conclusion), p. 168",
+   "answer": "The logarithmic sequence-length results extend to general time-reversible and r-state symmetric models in the Kesten-Stigum regime; for general models the exact location of the phase transition between the linear and the full reconstruction thresholds is not settled.",
+   "by": [
+    {
+     "title": "Toward Extracting All Phylogenetic Information from Matrices of Evolutionary Distances",
+     "url": "https://doi.org/10.1126/science.1182300",
+     "authors": "Roch",
+     "year": "2010",
+     "shows": "Shows that distance-matrix methods reconstruct the tree from O(log n) sites below the Kesten-Stigum critical branch length, under Jukes-Cantor and general time-reversible models (with discretized branch lengths in the non-clock case)."
+    },
+    {
+     "title": "Phase transition in the sample complexity of likelihood-based phylogeny inference",
+     "url": "https://doi.org/10.1007/s00440-017-0793-x",
+     "authors": "Roch, Sly",
+     "year": "2017",
+     "shows": "Proves maximum likelihood needs only O(log n) sites below the Kesten-Stigum threshold for the r-state symmetric model, poly(n) above."
+    },
+    {
+     "title": "On the Inference of Large Phylogenies with Long Branches: How Long Is Too Long?",
+     "url": "https://doi.org/10.1007/s11538-010-9584-6",
+     "authors": "Mossel, Roch, Sly",
+     "year": "2011",
+     "shows": "Extends O(log n) reconstruction beyond the Kesten-Stigum bound for a family of symmetric models, and proves a polynomial lower bound above the ancestral-reconstruction threshold for GTR models."
+    }
+   ]
   },
   {
    "id": "daskalakis2006.2",
    "text": "Can the results be extended to deal with rates across sites?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Conclusion), p. 168"
+   "state": "partial",
+   "at": "Section 6 (Conclusion), p. 168",
+   "answer": "Rates-across-sites models are handled for large trees, but only with polynomial sequence length; the O(log n) results have not been extended to them.",
+   "by": [
+    {
+     "title": "Identifiability and inference of non-parametric rates-across-sites models on large-scale phylogenies",
+     "url": "https://doi.org/10.1007/s00285-012-0571-4",
+     "authors": "Mossel, Roch",
+     "year": "2013",
+     "shows": "Proves that large phylogenies are typically identifiable under general rates-across-sites models and reconstructs them in polynomial time from n^gamma sites by clustering sites by rate."
+    }
+   ]
   },
   {
    "id": "daskalakis2006.3",
    "text": "What is the optimal edge-length threshold g for (non-robust) phylogenetic reconstruction from O(log n) characters under the Jukes–Cantor model, and is it the same as the critical value g_{q=4} of the reconstruction problem for the q = 4 Potts model on the binary tree?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Conclusion), p. 168"
+   "state": "claimed",
+   "at": "Section 6 (Conclusion), p. 168",
+   "answer": "Published work places the optimal threshold between the Kesten-Stigum value g*_JC and g_{q=4}; a 2026 preprint claims these coincide on the binary tree, which would settle both parts.",
+   "by": [
+    {
+     "title": "Toward Extracting All Phylogenetic Information from Matrices of Evolutionary Distances",
+     "url": "https://doi.org/10.1126/science.1182300",
+     "authors": "Roch",
+     "year": "2010",
+     "shows": "Shows O(log n) sites suffice under Jukes-Cantor below the Kesten-Stigum critical branch length g*_JC."
+    },
+    {
+     "title": "Phase transition in the sample complexity of likelihood-based phylogeny inference",
+     "url": "https://doi.org/10.1007/s00440-017-0793-x",
+     "authors": "Roch, Sly",
+     "year": "2017",
+     "shows": "Proves maximum likelihood needs O(log n) sites below Kesten-Stigum for the r-state symmetric model (Jukes-Cantor when r = 4)."
+    },
+    {
+     "title": "On the Inference of Large Phylogenies with Long Branches: How Long Is Too Long?",
+     "url": "https://doi.org/10.1007/s11538-010-9584-6",
+     "authors": "Mossel, Roch, Sly",
+     "year": "2011",
+     "shows": "Proves that polynomial sequence length is required for branch lengths above the ancestral-reconstruction threshold g_ML, which for Jukes-Cantor is the 4-state Potts reconstruction threshold."
+    },
+    {
+     "title": "The Reconstruction Threshold for the Ferromagnetic Four-State Potts Model",
+     "url": "https://github.com/openai/math/tree/main/preprints/The-Reconstruction-Threshold-for-the-Ferromagnetic-Four-State-Potts-Model-October-5-2026",
+     "authors": "OpenAI",
+     "year": "2026",
+     "shows": "Claims the 4-state ferromagnetic Potts reconstruction threshold on the binary tree equals the Kesten-Stigum threshold, which would make g*_JC = g_{q=4} the optimal value."
+    }
+   ]
   },
   {
    "id": "daskalakis2006.4",
    "text": "Find the critical value g_{q=4} of the reconstruction problem for the four-state Potts model on the binary tree, a long-standing open problem restated by the authors.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Conclusion), p. 168"
+   "state": "claimed",
+   "at": "Section 6 (Conclusion), p. 168",
+   "answer": "A 2026 preprint claims that the critical value is the Kesten-Stigum value on the binary tree; published results reach only large degrees.",
+   "by": [
+    {
+     "title": "The Reconstruction Threshold for the Ferromagnetic Four-State Potts Model",
+     "url": "https://github.com/openai/math/tree/main/preprints/The-Reconstruction-Threshold-for-the-Ferromagnetic-Four-State-Potts-Model-October-5-2026",
+     "authors": "OpenAI",
+     "year": "2026",
+     "shows": "Claims nonreconstruction at and below the Kesten-Stigum threshold, dλ^2 <= 1, for the ferromagnetic 4-state Potts channel on every d-ary tree with d >= 2, so g_{q=4} on the binary tree is the Kesten-Stigum value."
+    },
+    {
+     "title": "Exact phase transitions for stochastic block models and reconstruction on trees",
+     "url": "https://doi.org/10.1214/24-AOP1723",
+     "authors": "Mossel, Sly, Sohn",
+     "year": "2025",
+     "shows": "Proves the same sharpness for q = 4 at large mean degree only (published), leaving small degree open."
+    }
+   ]
   }
  ],
  "lean4-phylo-statistics/roch2008": [
@@ -423,7 +831,25 @@
    "text": "Can distance-based methods achieve a sequence length requirement k = O(log n) in the reconstruction phase (Kesten-Stigum zone)? The paper reaches e^{O(√log n)} in general and poly(log n) under a molecular clock, but not O(log n).",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 1 (Introduction), paragraph 'Beyond the oracle view of the distance matrix', p. 730 (with footnote 1)"
+   "state": "solved",
+   "at": "Section 1 (Introduction), paragraph 'Beyond the oracle view of the distance matrix', p. 730 (with footnote 1)",
+   "answer": "Distance-based methods do achieve logarithmic sequence length in the reconstruction (Kesten-Stigum) phase.",
+   "by": [
+    {
+     "title": "Toward Extracting All Phylogenetic Information from Matrices of Evolutionary Distances",
+     "url": "https://doi.org/10.1126/science.1182300",
+     "authors": "Roch",
+     "year": "2010",
+     "shows": "Shows that distance-matrix methods achieve sequence length C0 (1/f^2) log n below the Kesten-Stigum critical branch length (g*_JC = 3 ln 2 / 8 under Jukes-Cantor), extending to general time-reversible models (non-clock case under discretized branch lengths)."
+    },
+    {
+     "title": "Phase Transition in Distance-Based Phylogeny Reconstruction",
+     "url": "https://arxiv.org/abs/1108.5781",
+     "authors": "Roch",
+     "year": "2011",
+     "shows": "Full version: a distance-based technique that implicitly reconstructs ancestral sequences by averaging, achieving O(log n) in the Kesten-Stigum zone."
+    }
+   ]
   },
   {
    "id": "roch2008.2",
@@ -439,7 +865,18 @@
    "text": "Conjecture: the sample complexity of maximum likelihood estimation, currently unknown, is given by the same expression (Eq. 3) that the distance-matrix methods of the paper achieve.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Main text, discussion of Eq. (3) and Table 1 ('Conjecture for ML (best possible)'), p. 1377"
+   "state": "partial",
+   "at": "Main text, discussion of Eq. (3) and Table 1 ('Conjecture for ML (best possible)'), p. 1377",
+   "answer": "Maximum likelihood has the same logarithmic-versus-polynomial dependence on n as Eq. 3, but its dependence on the shortest branch f and on the depth has not been shown to match Eq. 3.",
+   "by": [
+    {
+     "title": "Phase transition in the sample complexity of likelihood-based phylogeny inference",
+     "url": "https://doi.org/10.1007/s00440-017-0793-x",
+     "authors": "Roch, Sly",
+     "year": "2017",
+     "shows": "Proves that maximum likelihood needs O(log n) sites below the Kesten-Stigum threshold and poly(n) above, for discretized branch lengths in [f, g], matching the information-theoretic lower bound up to constants."
+    }
+   ]
   },
   {
    "id": "roch2010.2",
@@ -518,7 +955,25 @@
    "text": "Determine the reconstruction threshold of the 3-state Potts model on small-degree trees, where a gap remains between the Kesten–Stigum bound and the known nonreconstruction bounds.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 4, p. 867"
+   "state": "claimed",
+   "at": "Section 4, p. 867",
+   "answer": "A 2026 preprint claims the threshold is the Kesten-Stigum one at every degree; published proofs cover only large degrees.",
+   "by": [
+    {
+     "title": "The exact reconstruction threshold for the three-state symmetric channel",
+     "url": "https://github.com/openai/math/blob/main/preprints/The-exact-reconstruction-threshold-for-the-three-state-symmetric-channel-September-25-2026/paper.pdf",
+     "authors": "OpenAI",
+     "year": "2026",
+     "shows": "Claims that the 3-state Potts reconstruction threshold is exactly the Kesten-Stigum threshold, for either sign and including equality, on every regular b-ary tree with b >= 2 and on Poisson Galton-Watson trees."
+    },
+    {
+     "title": "Exact phase transitions for stochastic block models and reconstruction on trees",
+     "url": "https://doi.org/10.1214/24-AOP1723",
+     "authors": "Mossel, Sly, Sohn",
+     "year": "2025",
+     "shows": "Proves Kesten-Stigum sharpness for q = 3 only at large mean degree and states the small-degree case as open (published)."
+    }
+   ]
   },
   {
    "id": "bhatnagar2011.8",
@@ -541,14 +996,50 @@
    "text": "Can the discretization assumption be removed from logarithmic-length reconstruction below p∗? The authors conjecture that it can.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 8 (Conclusion), p. 187"
+   "state": "partial",
+   "at": "Section 8 (Conclusion), p. 187",
+   "answer": "On general trees the discretization assumption has not been removed; Roch and Sly (2017) and Roch (2019) describe this as open. Without it, short-sequence reconstruction is proved only on balanced trees: O(log n) for the two-state model (Mossel 2004) and O(log^2 n) for GTR and Gaussian models (Mossel, Roch and Sly 2013).",
+   "by": [
+    {
+     "title": "Robust Estimation of Latent Tree Graphical Models: Inferring Hidden States With Inexact Parameters",
+     "url": "https://doi.org/10.1109/TIT.2013.2251927",
+     "authors": "Elchanan Mossel, Sebastien Roch, Allan Sly",
+     "year": "2013",
+     "shows": "Proves that O(log^2 n) sequence length suffices to reconstruct balanced trees in the Kesten-Stigum regime under GTR and Gaussian models without discretized edge lengths, using an ancestral estimator robust to inexact edge-length estimates; general trees are left open."
+    }
+   ]
   },
   {
    "id": "daskalakis2011.3",
    "text": "Can the results be extended to mutation models other than CFN, JC and the GTR models below the Kesten–Stigum bound treated in Roch's subsequent work?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 8 (Conclusion), pp. 187–188"
+   "state": "partial",
+   "at": "Section 8 (Conclusion), pp. 187–188",
+   "answer": "Short-sequence reconstruction extends to symmetric models with many states beyond the Kesten-Stigum bound (O(log n), Mossel, Roch and Sly 2011), to a two-state model with insertions and deletions (polylogarithmic length, discretized branch lengths, Ganesh and Zhang 2019), and to Gaussian tree models on balanced trees (O(log^2 n), Mossel, Roch and Sly 2013). No result covers mutation models in general.",
+   "by": [
+    {
+     "title": "On the Inference of Large Phylogenies with Long Branches: How Long Is Too Long?",
+     "url": "https://doi.org/10.1007/s11538-010-9584-6",
+     "authors": "Elchanan Mossel, Sebastien Roch, Allan Sly",
+     "year": "2011",
+     "shows": "Shows that for symmetric models with many states, trees can be reconstructed from O(log n)-length sequences for some branch lengths above the Kesten-Stigum bound."
+    },
+    {
+     "title": "Optimal Sequence Length Requirements for Phylogenetic Tree Reconstruction with Indels",
+     "url": "https://doi.org/10.1145/3313276.3316345",
+     "authors": "Arun Ganesh, Qiuyi (Richard) Zhang",
+     "year": "2019",
+     "shows": "Extends polylogarithmic sequence-length reconstruction below the Kesten-Stigum threshold to models with insertions and deletions (discretized branch lengths)."
+    },
+    {
+     "title": "Robust Estimation of Latent Tree Graphical Models: Inferring Hidden States With Inexact Parameters",
+     "url": "https://doi.org/10.1109/TIT.2013.2251927",
+     "authors": "Elchanan Mossel, Sebastien Roch, Allan Sly",
+     "year": "2013",
+     "shows": "Gives O(log^2 n) reconstruction in the Kesten-Stigum regime for GTR and Gaussian latent tree models on balanced trees without discretization."
+    }
+   ]
   },
   {
    "id": "daskalakis2011.4",
@@ -562,14 +1053,36 @@
    "text": "What is the optimal g-value (maximum edge length allowing O(log n) reconstruction) for the Jukes–Cantor model, and is it identical to the critical value g_{q=4} of the reconstruction problem for the q = 4 Potts model?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 8 (Conclusion), p. 188"
+   "state": "partial",
+   "at": "Section 8 (Conclusion), p. 188",
+   "answer": "For Jukes-Cantor, the optimal branch-length bound lies between the Kesten-Stigum bound and the 4-state Potts reconstruction threshold. Whether it equals the Potts threshold is open, and so is the value of that threshold on the binary tree.",
+   "by": [
+    {
+     "title": "On the Inference of Large Phylogenies with Long Branches: How Long Is Too Long?",
+     "url": "https://doi.org/10.1007/s11538-010-9584-6",
+     "authors": "Elchanan Mossel, Sebastien Roch, Allan Sly",
+     "year": "2011",
+     "shows": "Proves that for any rate matrix, once the branch length exceeds the ancestral-reconstruction threshold (and the Kesten-Stigum bound), tree reconstruction needs polynomial-length sequences; for Jukes-Cantor this puts the optimal value at or below the q = 4 Potts threshold."
+    }
+   ]
   },
   {
    "id": "daskalakis2011.6",
    "text": "Find the critical value g_{q=4} of the reconstruction problem for the four-state Potts model, a long-standing open problem restated by the authors.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 8 (Conclusion), p. 188"
+   "state": "partial",
+   "at": "Section 8 (Conclusion), p. 188",
+   "answer": "The 4-state Potts reconstruction threshold equals the Kesten-Stigum bound on trees of large degree (Mossel, Sly and Sohn). On the binary tree it is still unknown; statistical-physics work predicts the Kesten-Stigum value in the ferromagnetic case, without proof.",
+   "by": [
+    {
+     "title": "Exact phase transitions for stochastic block models and reconstruction on trees",
+     "url": "https://doi.org/10.1214/24-aop1723",
+     "authors": "Elchanan Mossel, Allan Sly, Youngtak Sohn",
+     "year": "2025",
+     "shows": "Proves that for q = 3 and q = 4 the Kesten-Stigum bound is the reconstruction threshold on regular and Galton-Watson trees of large enough degree, and that for q = 4 in the antiferromagnetic case it is not sharp at small degree."
+    }
+   ]
   }
  ],
  "lean4-phylo-statistics/mossel2011": [
@@ -585,7 +1098,18 @@
    "text": "For general reversible rate matrices Q, is there a unique reconstruction threshold g_ML(Q) for ancestral sequence reconstruction, and what is its value? It is known only for very few channels (and coincides with g_Lin(Q) for symmetric models with q = 2, 3).",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 1 (Introduction), p. 1630; Section 2.2, after Remark 1, p. 1635"
+   "state": "partial",
+   "at": "Section 1 (Introduction), p. 1630; Section 2.2, after Remark 1, p. 1635",
+   "answer": "The threshold is known for the 3- and 4-state symmetric channels on trees of large degree, where it equals the Kesten-Stigum bound. For general reversible rate matrices, neither a unique threshold nor its value is known.",
+   "by": [
+    {
+     "title": "Exact phase transitions for stochastic block models and reconstruction on trees",
+     "url": "https://doi.org/10.1214/24-aop1723",
+     "authors": "Elchanan Mossel, Allan Sly, Youngtak Sohn",
+     "year": "2025",
+     "shows": "Determines the reconstruction threshold of the 3- and 4-state symmetric (Potts) channels on trees of large degree, where it equals the Kesten-Stigum bound, and shows it is not the Kesten-Stigum bound for q >= 5."
+    }
+   ]
   },
   {
    "id": "mossel2011.3",
@@ -599,7 +1123,25 @@
    "text": "Remove the assumption of discretized edge lengths, which requires understanding how likelihood-based ancestral estimators are affected by uncertainty in the edge lengths.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5 (Concluding Remarks), p. 1643"
+   "state": "partial",
+   "at": "Section 5 (Concluding Remarks), p. 1643",
+   "answer": "On general trees the discretization assumption has not been removed. A root-state estimator robust to errors in the edge parameters gives O(log^2 n) reconstruction without discretization for GTR models in the Kesten-Stigum regime, but only on balanced trees (Mossel, Roch and Sly 2013). How likelihood-based root-state estimation tolerates edge-length errors is known only for the two-state model, deep inside the reconstruction regime and with estimates within a constant factor (Clancy, Lyu, Roch and Sly).",
+   "by": [
+    {
+     "title": "Robust Estimation of Latent Tree Graphical Models: Inferring Hidden States With Inexact Parameters",
+     "url": "https://doi.org/10.1109/TIT.2013.2251927",
+     "authors": "Elchanan Mossel, Sebastien Roch, Allan Sly",
+     "year": "2013",
+     "shows": "Builds an ancestral-state estimator robust to errors in estimated edge parameters and proves O(log^2 n) reconstruction without discretization on balanced trees in the Kesten-Stigum regime."
+    },
+    {
+     "title": "Likelihood-based root state reconstruction on a tree: Sensitivity to parameters and applications",
+     "url": "https://doi.org/10.1214/26-ejp1508",
+     "authors": "David Clancy Jr., Hanbaek Lyu, Sebastien Roch, Allan Sly",
+     "year": "2026",
+     "shows": "Proves that under the two-state model, deep inside the reconstruction regime, maximum likelihood root estimation with edge parameters known only up to a constant factor still recovers the root state with high probability."
+    }
+   ]
   }
  ],
  "lean4-phylo-statistics/gronau2012": [
@@ -631,14 +1173,50 @@
    "text": "What is the precise tradeoff between the number of genes m and the sequence length k for reliable recovery of the species tree under the multispecies coalescent?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section III (Discussion), p. 2040"
+   "state": "partial",
+   "at": "Section III (Discussion), p. 2040",
+   "answer": "For distance-based methods the tradeoff is settled: about max(1/f, 1/(f^2 sqrt(k))) genes, and 1/f^2 for constant-length genes. Whether methods using the full sequences can need fewer genes in the intermediate regime is open.",
+   "by": [
+    {
+     "title": "Distance-based species tree estimation under the coalescent: Information-theoretic trade-off between number of loci and sequence length",
+     "url": "https://doi.org/10.1214/16-AAP1273",
+     "authors": "Elchanan Mossel, Sebastien Roch",
+     "year": "2017",
+     "shows": "Proves matching upper and lower bounds for distance-based methods: detecting a branch of length f needs about 1/(f^2 sqrt(k)) genes between the constant-length and long-sequence regimes."
+    },
+    {
+     "title": "A stochastic Farris transform for genetic data under the multispecies coalescent with applications to data requirements",
+     "url": "https://doi.org/10.1007/s00285-022-01731-5",
+     "authors": "Gautam Dasarathy, Elchanan Mossel, Robert Nowak, Sebastien Roch",
+     "year": "2022",
+     "shows": "Shows that the same tradeoff (up to log factors) is achievable without a molecular clock."
+    }
+   ]
   },
   {
    "id": "dasarathy2014.2",
    "text": "Is there a single procedure that attains all points (values of m and k) of this tradeoff, rather than GLASS meeting the lower bounds for large k and METAL for small k?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section III (Discussion), p. 2040"
+   "state": "partial",
+   "at": "Section III (Discussion), p. 2040",
+   "answer": "The quantile test of Mossel and Roch (2017), extended without a molecular clock by Dasarathy, Mossel, Nowak and Roch (2022), attains the distance-based tradeoff whenever gene length grows at least polynomially in 1/f. For constant-length genes, METAL is the method that attains it. No single procedure is proved to attain every point.",
+   "by": [
+    {
+     "title": "Distance-based species tree estimation under the coalescent: Information-theoretic trade-off between number of loci and sequence length",
+     "url": "https://doi.org/10.1214/16-AAP1273",
+     "authors": "Elchanan Mossel, Sebastien Roch",
+     "year": "2017",
+     "shows": "Gives an efficient quantile test that attains the distance-based tradeoff in the intermediate regime under a molecular clock."
+    },
+    {
+     "title": "A stochastic Farris transform for genetic data under the multispecies coalescent with applications to data requirements",
+     "url": "https://doi.org/10.1007/s00285-022-01731-5",
+     "authors": "Gautam Dasarathy, Elchanan Mossel, Robert Nowak, Sebastien Roch",
+     "year": "2022",
+     "shows": "Gives one reconstruction algorithm that attains the tradeoff up to log factors for both long and short sequences without a molecular clock, but not for constant-length genes, where METAL is still used."
+    }
+   ]
   },
   {
    "id": "dasarathy2014.3",
@@ -695,7 +1273,25 @@
    "text": "When λ2(M) ≠ 0, is the Kesten-Stigum threshold d|λ2|² = 1 sharp for low-degree polynomial reconstruction of the root, as it is for robust reconstruction, i.e. Do polynomials of degree O(log N) have asymptotically zero correlation with the root below the threshold?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 1.3 (Further Discussion), 'Open Problem', p. 18950; stated formally as Question 13 in Section 1.3, p. 11 of the full version (arxiv.pdf), to which the paper's 'Appendix B' points"
+   "state": "solved",
+   "at": "Section 1.3 (Further Discussion), 'Open Problem', p. 18950; stated formally as Question 13 in Section 1.3, p. 11 of the full version (arxiv.pdf), to which the paper's 'Appendix B' points",
+   "answer": "Yes. Below the Kesten-Stigum bound, low-degree polynomials of the leaves, up to degree N^c, have vanishing correlation with the root for every ergodic chain. Above the bound, degree-1 count statistics succeed, so the threshold is sharp.",
+   "by": [
+    {
+     "title": "Low Degree Hardness for Broadcasting on Trees",
+     "url": "https://arxiv.org/abs/2402.13359",
+     "authors": "Han Huang, Elchanan Mossel",
+     "year": "2024",
+     "shows": "Proves that for any ergodic broadcast chain below the Kesten-Stigum bound, functions of Efron-Stein degree up to c log N have vanishing correlation with the root."
+    },
+    {
+     "title": "Optimal Low Degree Hardness for Broadcasting on Trees (extended abstract: Polynomial Low Degree Hardness for Broadcasting on Trees)",
+     "url": "https://arxiv.org/abs/2502.04861",
+     "authors": "Han Huang, Elchanan Mossel",
+     "year": "2025",
+     "shows": "Extends the lower bound to degree N^c for every broadcast chain in the whole regime below the Kesten-Stigum bound, which covers every O(log N) degree."
+    }
+   ]
   },
   {
    "id": "koehler2021.2",
@@ -1210,7 +1806,25 @@
    "text": "How large is the set of nonidentifiable mixture distributions in the CFN and Kimura 3-parameter models; in particular, for mixtures of size larger than 3, are nonidentifiable mixtures a significant portion of all mixtures?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 'Implications of the Duality Theorem', pp. 118–119"
+   "state": "partial",
+   "at": "Section 'Implications of the Duality Theorem', pp. 118–119",
+   "answer": "For the CFN model on four taxa the question is answered: non-identifiable mixtures fill a full-dimensional region, about 57% of the mixtures on a given tree under the uniform measure. For the Kimura 3-parameter model only the dimension count is known, which points the same way, and the share has not been quantified.",
+   "by": [
+    {
+     "title": "Mixed-up Trees: the Structure of Phylogenetic Mixtures",
+     "url": "https://doi.org/10.1007/s11538-007-9293-y",
+     "authors": "Frederick A. Matsen, Elchanan Mossel, Mike Steel",
+     "year": "2008",
+     "shows": "For the CFN (two-state) model on quartets, the mixtures on a tree form a convex polytope, the non-identifiable mixtures form a full-dimensional polytope, and volume computations show that a uniformly random mixture on a given tree is non-identifiable with probability about 0.57 (mixtures using up to eight branch-length sets)."
+    },
+    {
+     "title": "The space of phylogenetic mixtures for equivariant models",
+     "url": "https://doi.org/10.1186/1748-7188-7-33",
+     "authors": "Marta Casanellas, Jesús Fernández-Sánchez, Anna M. Kedzierska",
+     "year": "2012",
+     "shows": "For the Kimura 3-parameter model the linear space of mixtures on the star tree coincides with the space of all phylogenetic mixtures (Remark 19), the dimension fact that underlies positive-volume non-identifiability in the CFN case, and 4-taxon K81 mixtures with four or more components are not identifiable (Example 33); no volumes are computed."
+    }
+   ]
   },
   {
    "id": "stefankovic2007-pitfalls.4",
@@ -1238,14 +1852,43 @@
    "text": "Find proof techniques for analysing maximum likelihood that do not require some or all edge probabilities to go to zero (avoiding the asymptotics used in the paper and in earlier proofs).",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Concluding Remarks, p. 120"
+   "state": "partial",
+   "at": "Concluding Remarks, p. 120",
+   "answer": "Exact algebraic mimicry gives a way to settle what maximum likelihood does on some mixture data with fixed, non-vanishing branch lengths. A general technique for analysing the likelihood on mixture data without small-edge expansions has not been found.",
+   "by": [
+    {
+     "title": "Phylogenetic Mixtures on a Single Tree Can Mimic a Tree of Another Topology",
+     "url": "https://doi.org/10.1080/10635150701627304",
+     "authors": "Frederick A. Matsen, Mike Steel",
+     "year": "2007",
+     "shows": "Exhibits a codimension-two region of two-class CFN mixtures on 12|34, with fixed positive internal branch lengths, whose site-pattern frequencies equal exactly those of a single 13|24 tree, so homogeneous-model maximum likelihood converges to the wrong topology there without any edge length tending to zero."
+    }
+   ]
   },
   {
    "id": "stefankovic2007-pitfalls.8",
    "text": "Do the maximum-likelihood inconsistency and ambiguity results hold for a much larger class of mixture examples, with larger internal branch lengths, as the simulations of Kolaczkowski and Thornton (2004) suggest?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Concluding Remarks, p. 120"
+   "state": "partial",
+   "at": "Concluding Remarks, p. 120",
+   "answer": "For the two-state CFN model, maximum likelihood is inconsistent on two-class mixtures on one quartet tree whose internal branches are not short (about 0.2 to 0.4 substitutions per site in the published examples), on a full-dimensional set of such mixtures. By continuity, the likelihood ties two topologies between such a mixture and the unmixed tree. These mixtures vary one pendant branch against the other three, unlike the alternating long and short branches of the simulated examples, and for those with large internal branches no proof is known. For Jukes-Cantor and other 4-state models there is no comparable extension, and there two- or three-class mixtures on one tree cannot exactly mimic a tree of another topology.",
+   "by": [
+    {
+     "title": "Phylogenetic Mixtures on a Single Tree Can Mimic a Tree of Another Topology",
+     "url": "https://doi.org/10.1080/10635150701627304",
+     "authors": "Frederick A. Matsen, Mike Steel",
+     "year": "2007",
+     "shows": "Two-class CFN mixtures of branch-length sets on one quartet topology, with nonzero internal branches, exactly mimic a tree of another topology on a characterized region, and by continuity ML picks the wrong topology on a full-dimensional set of mixtures."
+    },
+    {
+     "title": "Mixed-up Trees: the Structure of Phylogenetic Mixtures",
+     "url": "https://doi.org/10.1007/s11538-007-9293-y",
+     "authors": "Frederick A. Matsen, Elchanan Mossel, Mike Steel",
+     "year": "2008",
+     "shows": "Under CFN, every resolved quartet tree whose internal branch is shorter than the sum of the lengths of any pair of non-adjacent pendant branches has site-pattern frequencies obtainable as a mixture on the star tree (Proposition 22), so ambiguity extends to resolved trees with substantial internal branches."
+    }
+   ]
   },
   {
    "id": "stefankovic2007-pitfalls.9",
@@ -1261,7 +1904,18 @@
    "text": "Give a formal proof that Bayesian inference with a Bayes decision rule (maximum a posteriori topology) is statistically inconsistent in the Felsenstein zone, for which the paper offers only strong but circumstantial numerical, mathematical and simulation evidence.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Discussion, p. 7"
+   "state": "solved",
+   "at": "Discussion, p. 7",
+   "answer": "The suspected inconsistency is false: the maximum a posteriori topology is consistent wherever the model is identifiable, Felsenstein zone included. Kolaczkowski and Thornton withdrew the suggestion in a correction, and the finite-sample long-branch bias they observed is a different matter.",
+   "by": [
+    {
+     "title": "Consistency of Bayesian inference of resolved phylogenetic trees",
+     "url": "https://doi.org/10.1016/j.jtbi.2013.08.012",
+     "authors": "Mike Steel",
+     "year": "2013",
+     "shows": "Proves that the maximum-posterior tree topology is a statistically consistent estimator of a fully resolved tree across the entire range of branch lengths, for any identifiable model (Jukes-Cantor up to GTR) and the usual priors, so Bayesian inference is not inconsistent in the Felsenstein zone."
+    }
+   ]
   },
   {
    "id": "kolaczkowski2009.2",
@@ -1321,7 +1975,18 @@
    "text": "Rigorous bounds on the sequence length that maximum likelihood needs to reconstruct a large tree accurately under common-mechanism models, and on how that length depends on the number of species.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "'Measuring SIN and Taking Precautions Against It', p. 103"
+   "state": "partial",
+   "at": "'Measuring SIN and Taking Precautions Against It', p. 103",
+   "answer": "For the symmetric r-state model with branch lengths bounded and on a discrete grid, with maximum likelihood searched over that class of trees, the sequence length needed grows at most logarithmically in the number of species when every branch is below the Kesten-Stigum threshold, which no method can beat, and at most polynomially in general. GTR and other common-mechanism models, branch lengths off a grid in the logarithmic regime, and the exact polynomial degree beyond the threshold remain open.",
+   "by": [
+    {
+     "title": "Phase transition in the sample complexity of likelihood-based phylogeny inference",
+     "url": "https://doi.org/10.1007/s00440-017-0793-x",
+     "authors": "Sebastien Roch, Allan Sly",
+     "year": "2017",
+     "shows": "For the r-state symmetric model on binary trees with discretized branch lengths bounded in [f,g], the sequence length maximum likelihood needs is O(log n) below the Kesten-Stigum threshold (matching the lower bound up to constants) and polynomial in n in general, replacing the earlier exp(Kn) bound."
+    }
+   ]
   },
   {
    "id": "steel2011.4",

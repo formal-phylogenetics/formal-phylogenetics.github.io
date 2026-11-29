@@ -4579,7 +4579,25 @@
    "text": "Does the cluster reduction, which Baroni et al. Showed preserves the hybridization number for two trees, extend to more than two trees?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Sect. 2.1 (Reductions), remark (iii) on the cluster reduction, p. 90"
+   "state": "claimed",
+   "at": "Sect. 2.1 (Reductions), remark (iii) on the cluster reduction, p. 90",
+   "answer": "The question has no published answer. A peer-reviewed 2026 paper reports that cluster reduction fails for four or more trees, but the counterexample is in an unpublished manuscript, and an earlier preprint claims the opposite. The three-tree case is not addressed.",
+   "by": [
+    {
+     "title": "When Many Trees Go to War: On Sets of Phylogenetic Trees With Almost No Common Structure",
+     "url": "https://doi.org/10.46298/dmtcs.16446",
+     "authors": "Weller, Zeh",
+     "year": "2026",
+     "shows": "Proves that for any constant t there are t trees needing (t-1)n - o(n) reticulations, and states that by a reduction built on this, in a manuscript in preparation (van Iersel, Jones, Landry, Linz, Weller, Zeh, Zhang, 'Cluster Reduction on Multiple Binary Trees'), cluster reduction is not safe for the hybridization number of four or more trees. The counterexample is not published."
+    },
+    {
+     "title": "Computing Hybridization Networks for Multiple Rooted Binary Phylogenetic Trees by Maximum Acyclic Agreement Forests",
+     "url": "https://arxiv.org/abs/1408.3044",
+     "authors": "Albrecht",
+     "year": "2014",
+     "shows": "Claims, in an unrefereed preprint, a proof that the hybridization number of any number of rooted binary trees is the sum over their common clusters; the later claim of failure for four or more trees contradicts it."
+    }
+   ]
   },
   {
    "id": "bordewich2007-reduction.3",
@@ -4602,7 +4620,32 @@
    "text": "Find a polynomial-time approximation algorithm for Hybridization Number: unlike for rSPR distance, the kernelization does not yield one, because the size of the reduced leaf set does not bound the hybridization number when chains carry weights, and local agreement-forest approaches seem unlikely to handle the acyclicity condition.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Sect. 4 (Some Remarks on rSPR Distance and Hybridization Number), p. 465; announced in Sect. 1, p. 459"
+   "state": "partial",
+   "at": "Sect. 4 (Some Remarks on rSPR Distance and Hybridization Number), p. 465; announced in Sect. 1, p. 459",
+   "answer": "There are polynomial-time approximations with ratio O(log r log log r). The constant-factor approximation the paper has in mind, by analogy with rSPR distance, exists if and only if one exists for DFVS. That is unknown, and assuming the Unique Games Conjecture it does not exist.",
+   "by": [
+    {
+     "title": "Cycle Killer...Qu'est-ce que c'est? On the Comparative Approximability of Hybridization Number and Directed Feedback Vertex Set",
+     "url": "https://doi.org/10.1137/120864350",
+     "authors": "Kelk, van Iersel, Lekić, Linz, Scornavacca, Stougie",
+     "year": "2012",
+     "shows": "Gives a polynomial-time O(log r log log r)-approximation for the hybridization number of two binary trees, and shows that a constant-factor approximation exists if and only if one exists for Directed Feedback Vertex Set."
+    },
+    {
+     "title": "A practical approximation algorithm for solving massive instances of hybridization number for binary and nonbinary trees",
+     "url": "https://doi.org/10.1186/1471-2105-15-127",
+     "authors": "van Iersel, Kelk, Lekić, Scornavacca",
+     "year": "2014",
+     "shows": "Combines a c-approximation for maximum agreement forest with a d-approximation for DFVS to approximate hybridization number within d(c+1) for binary trees and d(c+3) for nonbinary trees (CycleKiller)."
+    },
+    {
+     "title": "Simple Proof of Hardness of Feedback Vertex Set",
+     "url": "https://doi.org/10.4086/toc.2016.v012a006",
+     "authors": "Guruswami, Lee",
+     "year": "2016",
+     "shows": "Proves that, assuming the Unique Games Conjecture, DFVS cannot be approximated within any constant factor; with Kelk et al.'s equivalence this rules out a constant-factor approximation for hybridization number under that conjecture."
+    }
+   ]
   }
  ],
  "lean4-phylo-network/libeskindhadas2009": [
@@ -4611,7 +4654,18 @@
    "text": "Is the cophylogeny reconstruction problem NP-complete when both the host and the parasite phylogenies are trees (widely conjectured, but open)?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Conclusion), p. 116"
+   "state": "solved",
+   "at": "Section 6 (Conclusion), p. 116",
+   "answer": "Cophylogeny reconstruction for a host tree and a parasite tree, with cospeciation, duplication, host switch and loss events and time zones, is NP-complete.",
+   "by": [
+    {
+     "title": "The Cophylogeny Reconstruction Problem Is NP-Complete",
+     "url": "https://doi.org/10.1089/cmb.2009.0240",
+     "authors": "Ovadia, Fielder, Conow, Libeskind-Hadas",
+     "year": "2011",
+     "shows": "Proves, by a reduction from 3SAT, that the cophylogeny reconstruction decision problem is NP-complete when both the host and parasite phylogenies are trees."
+    }
+   ]
   },
   {
    "id": "libeskindhadas2009.2",
@@ -4666,7 +4720,18 @@
    "text": "How should common chains be defined and used for multiple nonbinary trees, generalising the two-tree definition of Linz and Semple, so that an FPT running time is obtained even when the number of input trees is unbounded?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5 (Conclusions and future directions), p. 14"
+   "state": "partial",
+   "at": "Section 5 (Conclusions and future directions), p. 14",
+   "answer": "Common chains for many nonbinary trees have a definition (common q-star chains), and chain reduction gives polynomial kernels when the number of trees or the maximum degree is bounded. A chain reduction giving FPT in k alone for unboundedly many trees of unbounded degree is not known.",
+   "by": [
+    {
+     "title": "Kernelizations for the hybridization number problem on multiple nonbinary trees",
+     "url": "https://doi.org/10.1016/j.jcss.2016.03.006",
+     "authors": "van Iersel, Kelk, Scornavacca",
+     "year": "2016",
+     "shows": "Defines common q-star chains for sets of nonbinary trees and proves chain reductions that give kernels with 4k(5k)^t and 20k^2(Δ+−1) leaves; the second is independent of the number of trees but depends on the maximum outdegree."
+    }
+   ]
   },
   {
    "id": "kelk2012-fixed.3",
@@ -4682,7 +4747,32 @@
    "text": "Find efficient (FPT) algorithms for the hybridization number of three or more trees, where guessing a taxon whose removal lowers the hybridization number no longer seems sufficient and the topology of the optimal network becomes far more important.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 7 (Future Work), p. 24"
+   "state": "partial",
+   "at": "Section 7 (Future Work), p. 24",
+   "answer": "Three binary trees admit a single-exponential algorithm, and the tree-child restriction is FPT for any number of binary trees. For four or more trees in general, no algorithm avoids guessing the network topology.",
+   "by": [
+    {
+     "title": "Hybridization Number on Three Rooted Binary Trees is EPT",
+     "url": "https://doi.org/10.1137/15M1036579",
+     "authors": "van Iersel, Kelk, Lekić, Whidden, Zeh",
+     "year": "2016",
+     "shows": "Gives an O(c^k poly(n)) algorithm for the hybridization number of three binary trees by reconstructing the network without guessing its topology; extending the key lemma to more than three trees is left open."
+    },
+    {
+     "title": "A Practical Fixed-Parameter Algorithm for Constructing Tree-Child Networks from Multiple Binary Trees",
+     "url": "https://doi.org/10.1007/s00453-021-00914-8",
+     "authors": "van Iersel, Janssen, Jones, Murakami, Zeh",
+     "year": "2022",
+     "shows": "Gives an O((8k)^k poly(n,t)) algorithm for the tree-child version of the problem for any number of binary trees, via cherry-picking sequences."
+    },
+    {
+     "title": "Kernelizations for the hybridization number problem on multiple nonbinary trees",
+     "url": "https://doi.org/10.1016/j.jcss.2016.03.006",
+     "authors": "van Iersel, Kelk, Scornavacca",
+     "year": "2016",
+     "shows": "Gives kernels for any number of nonbinary trees with sizes 4k(5k)^t and 20k^2(Δ+−1), so FPT in k together with t or Δ."
+    }
+   ]
   },
   {
    "id": "piovesan2013.2",
@@ -4721,14 +4811,43 @@
    "text": "Establish a fixed-parameter algorithm for Minimum–Temporal Hybridization for an arbitrarily large set of trees (m unbounded), for instance by using cherry-picking sequences.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 4 (Fixed-Parameter Tractability of 2-Minimum–Temporal Hybridization) and Section 5 (Conclusion), p. 1889"
+   "state": "solved",
+   "at": "Section 4 (Fixed-Parameter Tractability of 2-Minimum–Temporal Hybridization) and Section 5 (Conclusion), p. 1889",
+   "answer": "Minimum temporal hybridization is FPT in the temporal hybridization number for any number of binary trees, by an algorithm built on cherry-picking sequences.",
+   "by": [
+    {
+     "title": "New FPT Algorithms for Finding the Temporal Hybridization Number for Sets of Phylogenetic Trees",
+     "url": "https://doi.org/10.1007/s00453-022-00946-8",
+     "authors": "Borst, van Iersel, Jones, Kelk",
+     "year": "2022",
+     "shows": "Gives an O(5^k · n · m) cherry-picking-based FPT algorithm for the temporal hybridization number of an arbitrary set of m binary trees."
+    }
+   ]
   },
   {
    "id": "humphries2013-cherry.2",
    "text": "Is it computationally hard to decide whether two trees have a cherry-picking sequence and hence admit a temporal network?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5 (Conclusion), p. 1889"
+   "state": "solved",
+   "at": "Section 5 (Conclusion), p. 1889",
+   "answer": "Deciding whether two binary trees have a cherry-picking sequence, equivalently a temporal network displaying both, is NP-complete.",
+   "by": [
+    {
+     "title": "Deciding the existence of a cherry-picking sequence is hard on two trees",
+     "url": "https://doi.org/10.1016/j.dam.2019.01.031",
+     "authors": "Döcker, van Iersel, Kelk, Linz",
+     "year": "2019",
+     "shows": "Proves that deciding whether two rooted binary trees on the same taxa have a cherry-picking sequence, and hence admit a temporal network displaying both, is NP-complete."
+    },
+    {
+     "title": "On the existence of a cherry-picking sequence",
+     "url": "https://doi.org/10.1016/j.tcs.2017.12.005",
+     "authors": "Döcker, Linz",
+     "year": "2018",
+     "shows": "Proves the decision problem NP-complete for eight or more trees, a step before the two-tree result."
+    }
+   ]
   }
  ],
  "lean4-phylo-network/humphries2013-complexity": [
@@ -4790,7 +4909,32 @@
    "text": "Is the hybridization number of two rooted trees in APX, that is, does it admit a polynomial-time constant-ratio approximation? By the authors' earlier work this holds if and only if Directed Feedback Vertex Set admits one, which is also unknown.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Background, p. 2"
+   "state": "partial",
+   "at": "Background, p. 2",
+   "answer": "Unconditionally the question is still open. Assuming the Unique Games Conjecture, the hybridization number of two trees is not in APX, because DFVS has no constant-factor approximation and Kelk et al.'s reduction carries any constant-factor approximation for hybridization number over to DFVS.",
+   "by": [
+    {
+     "title": "Cycle Killer...Qu'est-ce que c'est? On the Comparative Approximability of Hybridization Number and Directed Feedback Vertex Set",
+     "url": "https://doi.org/10.1137/120864350",
+     "authors": "Kelk, van Iersel, Lekić, Linz, Scornavacca, Stougie",
+     "year": "2012",
+     "shows": "Shows that a c-approximation for the hybridization number of two binary trees yields a (c+ε)-approximation for DFVS, and conversely up to constants, so the problem is in APX if and only if DFVS is."
+    },
+    {
+     "title": "Hardness of Vertex Deletion and Project Scheduling",
+     "url": "https://doi.org/10.4086/toc.2013.v009a024",
+     "authors": "Svensson",
+     "year": "2013",
+     "shows": "Proves that, assuming the Unique Games Conjecture, DFVS cannot be approximated within k − ε for any integer k ≥ 2."
+    },
+    {
+     "title": "Simple Proof of Hardness of Feedback Vertex Set",
+     "url": "https://doi.org/10.4086/toc.2016.v012a006",
+     "authors": "Guruswami, Lee",
+     "year": "2016",
+     "shows": "Gives a simpler proof that DFVS is UG-hard to approximate within any constant factor."
+    }
+   ]
   }
  ],
  "lean4-phylo-network/li2014": [
@@ -4834,7 +4978,25 @@
    "text": "Does directed feedback vertex set have a polynomial-time constant-factor approximation (equivalently, by Kelk et al., does hybridization number of two binary trees)? Restated from the literature as a long-standing open problem.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Chapter 1, Section 1.2.1 (Approximation Algorithms), p. 9"
+   "state": "partial",
+   "at": "Chapter 1, Section 1.2.1 (Approximation Algorithms), p. 9",
+   "answer": "Assuming the Unique Games Conjecture, DFVS has no polynomial-time constant-factor approximation. Unconditionally the question is open, and the best ratio is O(min(log τ* log log τ*, log n log log n)).",
+   "by": [
+    {
+     "title": "Hardness of Vertex Deletion and Project Scheduling",
+     "url": "https://doi.org/10.4086/toc.2013.v009a024",
+     "authors": "Svensson",
+     "year": "2013",
+     "shows": "Proves that, assuming the Unique Games Conjecture, DFVS cannot be approximated within k − ε for any integer k ≥ 2, so it has no constant-factor approximation under that conjecture."
+    },
+    {
+     "title": "Simple Proof of Hardness of Feedback Vertex Set",
+     "url": "https://doi.org/10.4086/toc.2016.v012a006",
+     "authors": "Guruswami, Lee",
+     "year": "2016",
+     "shows": "Gives a simpler proof that DFVS is UG-hard to approximate within any constant factor."
+    }
+   ]
   }
  ],
  "lean4-phylo-network/albrecht2015": [
@@ -6496,7 +6658,18 @@
    "text": "Systematically examine the identifiability of MSci models, in particular with multiple bidirectional introgression events or many species on the species tree.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Discussion, 'Identifiability of MSci Models', pp. 1216-1217; restated in Discussion, p. 1218"
+   "state": "partial",
+   "at": "Discussion, 'Identifiability of MSci Models', pp. 1216-1217; restated in Discussion, p. 1218",
+   "answer": "Yang and Flouri (2022) show by a symmetry argument that each bidirectional introgression event on any species tree creates indistinguishable parameter sets (sister species) or indistinguishable models (nonsister species), giving 2^k posterior towers for k events. They do not prove that these are the only failures of identifiability, and they equate identifiability from sequences with identifiability from gene trees with coalescent times, which is this paper's unproved conjecture. A general identifiability theory of MSci models is still missing.",
+   "by": [
+    {
+     "title": "Estimation of Cross-Species Introgression Rates Using Genomic Data Despite Model Unidentifiability",
+     "url": "https://doi.org/10.1093/molbev/msac083",
+     "authors": "Ziheng Yang, Tomáš Flouri",
+     "year": "2022",
+     "shows": "Characterizes the label-switching unidentifiability of MSci models with any number of bidirectional introgression (BDI) events on an arbitrary species tree (2^k posterior towers for k BDI events, within-model for sister species and cross-model for non-sister species) and discusses unidirectional models, taking as an assumption that identifiability from sequences equals identifiability from gene trees with coalescent times."
+    }
+   ]
   },
   {
    "id": "flouri2020.3",
@@ -6556,21 +6729,96 @@
    "text": "Characterize the identifiable phylogenetic networks of classes broader than level-1 (such as level-k or tree-child networks) under the pseudolikelihood model, where hybridization events interact and the level-1 argument (Lemma 3) no longer applies.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 4 (Discussion, Limitations and Future work), pp. 5–6"
+   "state": "partial",
+   "at": "Section 4 (Discussion, Limitations and Future work), pp. 5–6",
+   "answer": "Quartet concordance factors identify more than level-1 structure: the reduced tree of blobs of any binary network for generic parameters, the circular order of outer-labeled planar blobs, subclasses of galled tree-child networks of any level, and a canonical form of outer-labeled planar galled level-2 networks. No characterization of the identifiable networks in a broad class such as level-k or tree-child networks exists.",
+   "by": [
+    {
+     "title": "The tree of blobs of a species network: identifiability under the coalescent",
+     "url": "https://doi.org/10.1007/s00285-022-01838-9",
+     "authors": "Elizabeth S. Allman, Hector Baños, Jonathan D. Mitchell, John A. Rhodes",
+     "year": "2023",
+     "shows": "Proves that the tree of blobs of an arbitrary (any level) species network is identifiable from quartet concordance factors under the network multispecies coalescent."
+    },
+    {
+     "title": "Identifying circular orders for blobs in phylogenetic networks",
+     "url": "https://doi.org/10.1016/j.aam.2024.102804",
+     "authors": "John A. Rhodes, Hector Baños, Jingcheng Xu, Cécile Ané",
+     "year": "2025",
+     "shows": "Proves that the circular order in which subnetworks attach to an outer-labeled planar blob of any level is identifiable from 4-taxon information, including quartet concordance factors."
+    },
+    {
+     "title": "Beyond Level-1: Identifiability of a Class of Galled Tree-Child Networks",
+     "url": "https://doi.org/10.1007/s11538-025-01545-8",
+     "authors": "Elizabeth S. Allman, Cécile Ané, Hector Baños, John A. Rhodes",
+     "year": "2025",
+     "shows": "Proves identifiability from quartet concordance factors, under several gene tree models, of large subclasses of galled tree-child semidirected networks of any level, including non-planar ones."
+    },
+    {
+     "title": "Distinguishing Phylogenetic Level-2 Networks with Quartets and Inter-Taxon Quartet Distances",
+     "url": "https://doi.org/10.1007/s11538-025-01549-4",
+     "authors": "Niels Holtgrefe, Elizabeth S. Allman, Hector Baños, Leo van Iersel, Vincent Moulton, John A. Rhodes, Kristina Wicke",
+     "year": "2025",
+     "shows": "Characterizes which features of outer-labeled planar galled semidirected level-2 networks are distinguishable from their displayed quartets, with consequences for concordance-factor data under the network coalescent."
+    }
+   ]
   },
   {
    "id": "solislemus2020.2",
    "text": "Provide theoretical guarantees for the identifiability of the whole network topology under the pseudolikelihood model, beyond the detectability of individual hybridization events, by comparing whether different networks can produce similar signal in the data.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 4 (Discussion, Limitations and Future work), p. 6"
+   "state": "solved",
+   "at": "Section 4 (Discussion, Limitations and Future work), p. 6",
+   "answer": "For binary level-1 networks with generic parameters, quartet concordance factors (the data the pseudolikelihood uses) identify the whole semidirected topology, including hybrid edge directions, apart from stated exceptions. 2-cycles are never identifiable. A 3-cycle with a (1,1,n-2) partition whose hybrid has a single descendant taxon cannot be detected. The hybrid node of other 3-cycles is identifiable only on some parameter regions. The hybrid node of a 4-cycle whose four blocks are single taxa cannot be located. With several samples per taxon, only the 2-cycles and some 3-cycle hybrid nodes stay unidentifiable.",
+   "by": [
+    {
+     "title": "Identifiability of Level-1 Species Networks from Gene Tree Quartets",
+     "url": "https://doi.org/10.1007/s11538-024-01339-4",
+     "authors": "Elizabeth S. Allman, Hector Baños, Marina Garrote-Lopez, John A. Rhodes",
+     "year": "2024",
+     "shows": "Theorem 19 proves that the whole semidirected topology of a binary level-1 network (2-cycles removed), including hybrid edge directions, is generically identifiable from quartet concordance factors under the network multispecies coalescent, with exceptions confined to 3-cycles, and Theorem 30 does the same for numerical parameters; its appendix frames this as completing the detectability results of Solís-Lemus and Ané and points out that Lemma 3 of this paper is incorrect."
+    },
+    {
+     "title": "Extracting diamonds: identifiability of 4-node cycles in level-1 phylogenetic networks",
+     "url": "https://doi.org/10.1093/evolinnean/kzaf019",
+     "authors": "George P. Tiley, Nan Liu, Claudia Solís-Lemus",
+     "year": "2025",
+     "shows": "Proves that the placement of the hybrid node in 4-node cycles of level-1 networks is generically identifiable from quartet concordance factors."
+    }
+   ]
   },
   {
    "id": "solislemus2020.3",
    "text": "Study the identifiability of the full likelihood model for phylogenetic networks, which the authors suspect may detect smaller hybridization cycles (3-cycles) that the pseudolikelihood cannot.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 4 (Discussion, Limitations and Future work), p. 6"
+   "state": "partial",
+   "at": "Section 4 (Discussion, Limitations and Future work), p. 6",
+   "answer": "Under the network coalescent combined with GTR substitution on unlinked sites, logDet distances, and so site-pattern frequencies, identify the topology of an ultrametric level-1 network up to 2- and 3-cycles and the directions of 4-cycle edges. Quartet concordance factors, and so gene tree distributions, generally detect 3-cycles, but locate their hybrid node only on some parameter regions. Under Jukes-Cantor without coalescence, triangle orientations on 3-leaf networks are not generically identifiable. Whether sequence data under coalescence and substitution identify 3-cycles remains open, and Currie et al. (2026) list it as an open question.",
+   "by": [
+    {
+     "title": "Identifiability of species network topologies from genomic sequences using the logDet distance",
+     "url": "https://doi.org/10.1007/s00285-022-01734-2",
+     "authors": "Elizabeth S. Allman, Hector Baños, John A. Rhodes",
+     "year": "2022",
+     "shows": "Proves that most of the topology of an ultrametric level-1 network is identifiable from logDet distances of genomic sequences under the network multispecies coalescent with GTR substitution, while leaving open whether 3_2-cycles are detectable."
+    },
+    {
+     "title": "Identifiability of Level-1 Species Networks from Gene Tree Quartets",
+     "url": "https://doi.org/10.1007/s11538-024-01339-4",
+     "authors": "Elizabeth S. Allman, Hector Baños, Marina Garrote-Lopez, John A. Rhodes",
+     "year": "2024",
+     "shows": "Shows that 3-cycles can generally be detected from quartet concordance factors, hence from full gene tree distributions, while the hybrid node of a 3-cycle is identifiable only on some positive-measure parameter sets."
+    },
+    {
+     "title": "Semialgebraic Conditions for Identifying Triangles in Phylogenetic Networks",
+     "url": "https://arxiv.org/abs/2606.26673",
+     "authors": "Bryan Currie, Aviva K. Englander, Jose A. Esparza-Lozano, Elizabeth Gross, Max Hill, Colby Long, Devon Olds, Kawika O'Connor, Udani Ranasinghe, Christin Sum",
+     "year": "2026",
+     "shows": "For Jukes-Cantor sequence models on networks without coalescence, gives a semialgebraic description of 3-leaf triangle networks and proves their triangle orientations are neither identifiable nor generically identifiable, though the models differ on full-dimensional regions."
+    }
+   ]
   },
   {
    "id": "solislemus2020.4",
@@ -6628,7 +6876,18 @@
    "text": "Study the identifiability of the model underlying SnappNet (for example, of population sizes and reticulation heights depending on how many lineages are sampled).",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Discussion, p. 31"
+   "state": "partial",
+   "at": "Discussion, p. 31",
+   "answer": "Under the network coalescent with a reversible substitution model on unlinked sites, which includes SnappNet's biallelic model when constant sites are kept, logDet distances identify the topology of an ultrametric level-1 network up to 2- and 3-cycles and the directions of 4-cycle edges. Identifiability is not established for networks beyond level-1, for data restricted to polymorphic sites, or for the numerical parameters (population sizes, reticulation heights) as a function of how many lineages are sampled.",
+   "by": [
+    {
+     "title": "Identifiability of species network topologies from genomic sequences using the logDet distance",
+     "url": "https://doi.org/10.1007/s00285-022-01734-2",
+     "authors": "Elizabeth S. Allman, Hector Baños, John A. Rhodes",
+     "year": "2022",
+     "shows": "Under the network multispecies coalescent with k-state GTR substitution on unlinked sites (which covers SnappNet's biallelic-marker model), proves that most topological features of an ultrametric level-1 network are identifiable from logDet distances."
+    }
+   ]
   }
  ],
  "lean4-phylo-network/allman2022": [
@@ -6734,7 +6993,18 @@
    "text": "How do sampling only extant taxa and incomplete sampling change the expectations of the birth–death-hybridization process, as they are known to do for the birth–death process and bifurcating trees?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 3 (Discussion), p. 1695"
+   "state": "partial",
+   "at": "Section 3 (Discussion), p. 1695",
+   "answer": "Simulations show how incomplete sampling changes the reticulation content and class membership of birth-death-hybridization networks, but no analytical account of how sampling extant taxa or incomplete sampling changes the process's expectations exists, unlike for birth-death trees.",
+   "by": [
+    {
+     "title": "Exploring the Distribution of Phylogenetic Networks Generated Under a Birth-Death-Hybridization Process",
+     "url": "https://doi.org/10.18061/bssb.v2i3.9285",
+     "authors": "Joshua A. Justison, Tracy A. Heath",
+     "year": "2024",
+     "shows": "Simulates the birth-death-hybridization process and finds that incomplete sampling increases the proportion of networks in common classes (tree-child, tree-based, level-1), mainly by leaving fewer reticulations."
+    }
+   ]
   },
   {
    "id": "siphynetwork.3",

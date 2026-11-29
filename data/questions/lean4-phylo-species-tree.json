@@ -871,14 +871,57 @@
    "text": "Determine whether concatenation of multilocus data yields an accurate species-tree estimate when gene-tree concordance is not expected or gene trees and species tree need not share a topology.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Discussion, 'Implications for Estimating Species Phylogeny', p. 409"
+   "state": "solved",
+   "at": "Discussion, 'Implications for Estimating Species Phylogeny', p. 409",
+   "answer": "Concatenation does not in general give an accurate species tree when gene trees are discordant. Unpartitioned concatenated maximum likelihood is provably statistically inconsistent under the multispecies coalescent for some species trees, and fully partitioned concatenated maximum likelihood is inconsistent, even positively misleading, when every locus has a bounded number of sites.",
+   "by": [
+    {
+     "title": "Likelihood-based tree reconstruction on a concatenation of aligned sequence data sets can be statistically inconsistent",
+     "url": "https://doi.org/10.1016/j.tpb.2014.12.005",
+     "authors": "Sebastien Roch, Mike Steel",
+     "year": "2015",
+     "shows": "Proves that maximum likelihood on concatenated multilocus data, assuming one tree for all sites, is a statistically inconsistent estimator of the species tree topology under the multispecies coalescent."
+    },
+    {
+     "title": "Long-branch attraction in species tree estimation: inconsistency of partitioned likelihood and topology-based summary methods",
+     "url": "https://doi.org/10.1093/sysbio/syy061",
+     "authors": "Sebastien Roch, Michael Nute, Tandy Warnow",
+     "year": "2019",
+     "shows": "Proves that fully partitioned concatenated maximum likelihood is also statistically inconsistent under the multispecies coalescent when every locus has a bounded number of sites."
+    },
+    {
+     "title": "Why Concatenation Fails Near the Anomaly Zone",
+     "url": "https://doi.org/10.1093/sysbio/syx063",
+     "authors": "Fábio K. Mendes, Matthew W. Hahn",
+     "year": "2018",
+     "shows": "Shows that maximum likelihood on concatenated data fails to recover rooted four-taxon species trees in a region inside and around the anomaly zone, and that this failure is not predicted by the most common gene tree."
+    }
+   ]
   },
   {
    "id": "carstens2007.3",
    "text": "Explain why concatenation returned positively misleading species trees in simulations of recent divergence even when species were monophyletic, through a systematic investigation of whether the distribution of informative sites across loci biases concatenated estimates.",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Discussion, 'Implications for Estimating Species Phylogeny', p. 409"
+   "state": "partial",
+   "at": "Discussion, 'Implications for Estimating Species Phylogeny', p. 409",
+   "answer": "For rooted four-taxon species trees with short internal branches, simulations show that concatenated maximum likelihood fails inside and around the anomaly zone. The likely cause proposed is that substitutions on discordant gene-tree branches absent from the species tree are relatively cheap to explain on a wrong tree. Empirical work shows that one or a few loci can drive concatenated results. No systematic study was found of how the spread of informative sites across loci biases concatenation in recent radiations, which is what the authors asked for.",
+   "by": [
+    {
+     "title": "Why Concatenation Fails Near the Anomaly Zone",
+     "url": "https://doi.org/10.1093/sysbio/syx063",
+     "authors": "Fábio K. Mendes, Matthew W. Hahn",
+     "year": "2018",
+     "shows": "Explains why concatenated maximum likelihood is positively misleading for short internal branches, inside and outside the anomaly zone: substitutions on branches of discordant gene trees that are absent from the species tree are relatively cheap to explain on the wrong tree, while most informative sites still favour the species tree, so parsimony succeeds."
+    },
+    {
+     "title": "Contentious relationships in phylogenomic studies can be driven by a handful of genes",
+     "url": "https://doi.org/10.1038/s41559-017-0126",
+     "authors": "Xing-Xing Shen, Chris Todd Hittinger, Antonis Rokas",
+     "year": "2017",
+     "shows": "Shows on empirical phylogenomic data sets that the resolution a concatenation analysis gives to contentious relationships can be driven by a handful of genes, so an uneven spread of signal across loci can bias concatenated trees."
+    }
+   ]
   },
   {
    "id": "carstens2007.4",
@@ -906,7 +949,18 @@
    "text": "Determine whether the traditional sampling of phylogenetic studies (single individuals per species and relatively few loci) contains enough information to estimate the parameters needed for probabilistic species-tree estimation.",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Discussion, 'Considerations for Modeling Species Trees Probabilistically from Gene Trees', p. 410"
+   "state": "partial",
+   "at": "Discussion, 'Considerations for Modeling Species Trees Probabilistically from Gene Trees', p. 410",
+   "answer": "Simulation studies show that single-individual, few-locus designs often lack the information to recover recent species trees accurately, and that the best allocation between individuals and loci depends on the divergence history. These studies measure topology accuracy rather than the estimation of the model parameters as such.",
+   "by": [
+    {
+     "title": "Maximum Likelihood Estimates of Species Trees: How Accuracy of Phylogenetic Inference Depends upon the Divergence History and Sampling Design",
+     "url": "https://doi.org/10.1093/sysbio/syp045",
+     "authors": "John E. McCormack, Huateng Huang, L. Lacey Knowles",
+     "year": "2009",
+     "shows": "In simulations of 8-species trees analysed with the coalescent maximum-likelihood method STEM, accuracy rose steeply with the number of individuals and loci up to about 9 of each and then levelled off, stayed low for recent divergence, and depended on the ratio of individuals to loci, so a single individual and a few loci give poor estimates of recent radiations."
+    }
+   ]
   },
   {
    "id": "carstens2007.8",
@@ -998,7 +1052,25 @@
    "text": "Compare the relative effects of sampling more alleles per population versus more loci on the accuracy of GLASS reconstruction for small numbers of genes and alleles, where useful analytic expressions are hard to obtain (only the asymptotic saturation in alleles, Proposition 4, is settled).",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5 (Statistical consistency), paragraph 'Multiple alleles versus multiple loci', p. 169"
+   "state": "partial",
+   "at": "Section 5 (Statistical consistency), paragraph 'Multiple alleles versus multiple loci', p. 169",
+   "answer": "Simulation studies have compared sampling more alleles with sampling more loci for the GLASS (STEM, maximum) tree, finding that the better choice depends on divergence depth and on gene tree estimation error. No analytic comparison for small numbers of genes and alleles was found.",
+   "by": [
+    {
+     "title": "Robustness to Divergence Time Underestimation When Inferring Species Trees from Estimated Gene Trees",
+     "url": "https://doi.org/10.1093/sysbio/syt059",
+     "authors": "Michael DeGiorgio, James H. Degnan",
+     "year": "2014",
+     "shows": "In simulations of the STEM/GLASS tree on estimated gene trees, sampling three alleles instead of one lowered error for small numbers of loci, but with short alignments more alleles made the tree less resolved as loci increased, because estimated coalescence times tend to be younger than speciation times."
+    },
+    {
+     "title": "Maximum Likelihood Estimates of Species Trees: How Accuracy of Phylogenetic Inference Depends upon the Divergence History and Sampling Design",
+     "url": "https://doi.org/10.1093/sysbio/syp045",
+     "authors": "John E. McCormack, Huateng Huang, L. Lacey Knowles",
+     "year": "2009",
+     "shows": "Simulates the STEM maximum-likelihood species tree, which coincides with the GLASS tree, for individuals:loci ratios from 1:50 to 50:1 and finds that more individuals help more for recent divergence and more loci help more for older divergence."
+    }
+   ]
   }
  ],
  "lean4-phylo-species-tree/yu2011": [
@@ -1007,14 +1079,36 @@
    "text": "Is the Minimize Deep Coalescence (MDC) problem on rooted binary gene trees NP-hard (it is conjectured to be, and no polynomial-time exact algorithm is known)?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 2.1 (MDC on rooted binary gene trees: the single-allele case), p. 1547"
+   "state": "partial",
+   "at": "Section 2.1 (MDC on rooted binary gene trees: the single-allele case), p. 1547",
+   "answer": "MDC species tree inference is NP-hard when gene trees may cover only subsets of the taxa (Zhang 2011), and later papers cite MDC as NP-hard on this basis. For gene trees that each contain every taxon, as in this paper's formulation, the reduction does not apply directly and no proof was found.",
+   "by": [
+    {
+     "title": "From Gene Trees to Species Trees II: Species Tree Inference by Minimizing Deep Coalescence Events",
+     "url": "https://doi.org/10.1109/TCBB.2011.83",
+     "authors": "Louxin Zhang",
+     "year": "2011",
+     "shows": "Proves by a reduction from Maximum Cut that inferring a species tree minimizing the total deep coalescence cost is NP-hard; the reduction uses rooted binary, singly-labelled gene trees that each miss some of the taxa, with the cost taken on the restricted species tree."
+    }
+   ]
   },
   {
    "id": "yu2011.2",
    "text": "What is the computational complexity of MDC when the input gene trees are non-binary, rooted or unrooted, so that the species tree and the rootings and binary refinements of the gene trees are sought together (conjectured NP-hard)?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Sections 3.2 and 3.3, pp. 1550 and 1553"
+   "state": "partial",
+   "at": "Sections 3.2 and 3.3, pp. 1550 and 1553",
+   "answer": "For rooted non-binary gene trees, NP-hardness follows from Zhang's result only when gene trees may miss taxa; for complete rooted non-binary gene trees and for unrooted gene trees, the complexity was not found settled.",
+   "by": [
+    {
+     "title": "From Gene Trees to Species Trees II: Species Tree Inference by Minimizing Deep Coalescence Events",
+     "url": "https://doi.org/10.1109/TCBB.2011.83",
+     "authors": "Louxin Zhang",
+     "year": "2011",
+     "shows": "Proves NP-hardness of MDC for rooted binary gene trees that may miss taxa; since such trees are a special case of rooted non-binary input, the version with rooted non-binary gene trees missing taxa is NP-hard too."
+    }
+   ]
   }
  ],
  "lean4-phylo-species-tree/than2011": [
@@ -1090,7 +1184,18 @@
    "text": "Is NJst still statistically consistent when the species tree is estimated from sequences (estimated gene trees) rather than from gene trees known without error, as the simulations suggest?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Results, Simulation, p. 664; restated in the Discussion, p. 664"
+   "state": "solved",
+   "at": "Results, Simulation, p. 664; restated in the Discussion, p. 664",
+   "answer": "The suggestion is false in general. When gene trees are maximum-likelihood trees from loci of bounded length, NJst, like ASTRAL, can converge to a wrong species tree as the number of loci grows, as proved for four-taxon species trees under the multispecies coalescent with the CFN substitution model. NJst falls under this result because on four taxa it returns the most frequent quartet. Consistency from sequences is known when the number of sites per locus also grows without bound.",
+   "by": [
+    {
+     "title": "Long-branch attraction in species tree estimation: inconsistency of partitioned likelihood and topology-based summary methods",
+     "url": "https://doi.org/10.1093/sysbio/syy061",
+     "authors": "Sebastien Roch, Michael Nute, Tandy Warnow",
+     "year": "2019",
+     "shows": "Proves that every topology-based summary method that returns the dominant quartet on four taxa is statistically inconsistent under the MSC+CFN model when the input gene trees are maximum-likelihood trees from loci of bounded length; NJst has this property, since on four taxa its average internode distances make neighbor joining choose the most frequent quartet."
+    }
+   ]
   },
   {
    "id": "njst.2",
@@ -2588,7 +2693,18 @@
    "text": "What is the effect of increased taxon sampling on species tree estimation (as opposed to gene tree estimation by concatenation)?",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Discussion, p. 5939"
+   "state": "partial",
+   "at": "Discussion, p. 5939",
+   "answer": "An empirical study of iguanian lizards found that a species-tree method gave its highest support with the fewest taxa and the most loci, while concatenation did best with the most taxa. In that study, adding taxa also added missing data, and there is no general answer.",
+   "by": [
+    {
+     "title": "How Should Genes and Taxa be Sampled for Phylogenomic Analyses with Missing Data? An Empirical Study in Iguanian Lizards",
+     "url": "https://doi.org/10.1093/sysbio/syv058",
+     "authors": "Streicher, Schulte, Wiens",
+     "year": "2016",
+     "shows": "In an empirical UCE study with 16, 29 or 44 taxa, species-tree (NJst) support was highest with minimal taxon sampling and many loci, whereas concatenation benefited from more taxa, so taxon sampling affects species-tree and concatenated estimates differently."
+    }
+   ]
   },
   {
    "id": "edwards2007.2",
@@ -2602,14 +2718,43 @@
    "text": "Are Bayesian posterior probabilities on species trees subject to error (overcredibility) to the same extent as posterior probabilities on gene trees?",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Discussion, p. 5940"
+   "state": "partial",
+   "at": "Discussion, p. 5940",
+   "answer": "In simulations, Bayesian species-tree posterior probabilities track accuracy closely but are overestimated when the population-size prior is misspecified; no study was found that compares their error with that of gene-tree posterior probabilities.",
+   "by": [
+    {
+     "title": "The Accuracy of Species Tree Estimation under Simulation: A Comparison of Methods",
+     "url": "https://doi.org/10.1093/sysbio/syq073",
+     "authors": "Leaché, Rannala",
+     "year": "2011",
+     "shows": "In simulations, BEST posterior probabilities on species trees correlate highly with accuracy, but they are overestimated when the prior on population size is misspecified."
+    }
+   ]
   },
   {
    "id": "edwards2007.4",
    "text": "How should effort be allocated between the number of loci and the number and length of sequences sampled per species when estimating species trees?",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Discussion, p. 5940"
+   "state": "partial",
+   "at": "Discussion, p. 5940",
+   "answer": "Simulation and empirical studies show that more loci help most, and that one individual per species or very short loci hurt, but the best allocation depends on the speciation history and has no general rule.",
+   "by": [
+    {
+     "title": "Maximum Likelihood Estimates of Species Trees: How Accuracy of Phylogenetic Inference Depends upon the Divergence History and Sampling Design",
+     "url": "https://doi.org/10.1093/sysbio/syp045",
+     "authors": "McCormack, Huang, Knowles",
+     "year": "2009",
+     "shows": "Simulations show that both sampling effort (individuals and loci) and the ratio of individuals to loci affect species-tree accuracy, with the effect depending on the divergence history."
+    },
+    {
+     "title": "Accuracy and Precision of Species Trees: Effects of Locus, Individual, and Base Pair Sampling on Inference of Species Trees in Lizards of the Liolaemus darwinii Group (Squamata, Liolaemidae)",
+     "url": "https://doi.org/10.1093/sysbio/syr105",
+     "authors": "Camargo, Avila, Morando, Sites",
+     "year": "2012",
+     "shows": "In empirical *BEAST analyses, accuracy and precision rise with the number of loci and drop sharply only with one individual per species or very short sequences, suggesting an optimal range of sampling effort."
+    }
+   ]
   },
   {
    "id": "edwards2007.5",
@@ -2701,21 +2846,96 @@
    "text": "Assess the impact of within-locus recombination, which the model does not represent, on species tree estimation under the multispecies coalescent.",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Discussion, p. 578"
+   "state": "solved",
+   "at": "Discussion, p. 578",
+   "answer": "Simulation studies have measured the effect of within-locus recombination on MSC species tree estimation: at realistic rates it is small, and it starts to bias some parameter estimates only at much higher rates.",
+   "by": [
+    {
+     "title": "Is Recombination a Problem for Species-Tree Analyses?",
+     "url": "https://doi.org/10.1093/sysbio/syr128",
+     "authors": "Lanier, Knowles",
+     "year": "2012",
+     "shows": "Simulations with intralocus recombination show that species-tree methods are relatively robust to it, as long as there is free recombination between loci."
+    },
+    {
+     "title": "A simulation study to examine the impact of recombination on phylogenomic inferences under the multispecies coalescent model",
+     "url": "https://doi.org/10.1111/mec.16433",
+     "authors": "Zhu, Flouri, Yang",
+     "year": "2022",
+     "shows": "Recombination at human-like rates has little impact on Bayesian MSC species tree estimation, delimitation and parameter estimation; at ten times that rate it biases introgression times and ancestral population sizes."
+    },
+    {
+     "title": "A performance study of the impact of recombination on species tree analysis",
+     "url": "https://doi.org/10.1186/s12864-016-3104-5",
+     "authors": "Wang, Liu",
+     "year": "2016",
+     "shows": "Simulations under the coalescent with recombination show that pipelines delimiting loci with inferred recombination breakpoints tolerate intralocus recombination."
+    }
+   ]
   },
   {
    "id": "starbeast.2",
    "text": "Develop multispecies isolation-with-migration models, in which speciation is a period of limited gene flow, and determine how much power there is to infer under them without very strong priors on the transition period and migration rates.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Discussion, pp. 578–579"
+   "state": "partial",
+   "at": "Discussion, pp. 578–579",
+   "answer": "Multispecies isolation-with-migration models have been implemented (IMa3, DENIM, AIM, MSC-M in BPP), and genome-scale studies with thousands of loci show good power to detect gene flow and estimate its rate. Early divergence with gene flow can still be hard to tell apart from recent isolation, and power with smaller datasets or weak priors has not been settled.",
+   "by": [
+    {
+     "title": "Phylogeny Estimation by Integration over Isolation with Migration Models",
+     "url": "https://doi.org/10.1093/molbev/msy162",
+     "authors": "Hey, Chung, Sethuraman, Lachance, Tishkoff, Sousa, Wang",
+     "year": "2018",
+     "shows": "Gives a Bayesian MCMC method that estimates the species phylogeny under a full multispecies isolation-with-migration model (IMa3)."
+    },
+    {
+     "title": "Divergence Estimation in the Presence of Incomplete Lineage Sorting and Migration",
+     "url": "https://doi.org/10.1093/sysbio/syy041",
+     "authors": "Jones",
+     "year": "2019",
+     "shows": "Implements DENIM, an approximate multispecies coalescent with migration in BEAST, for joint estimation of the species tree and divergence times."
+    },
+    {
+     "title": "Efficient Bayesian inference under the multispecies coalescent with migration",
+     "url": "https://doi.org/10.1073/pnas.2310708120",
+     "authors": "Flouri, Jiao, Huang, Rannala, Yang",
+     "year": "2023",
+     "shows": "Implements the MSC-with-migration model in BPP for genome-scale data and shows that typical genomic datasets carry rich information about the mode and rate of gene flow."
+    },
+    {
+     "title": "Inference of Gene Flow between Species from Genomic Data When the Mode, Direction, and Lineages are Misspecified",
+     "url": "https://doi.org/10.1093/molbev/msaf121",
+     "authors": "Thawornwattana, Flouri, Mallet, Yang",
+     "year": "2025",
+     "shows": "Under MSC-M the Bayesian test has high power to detect recent and ancient gene flow, while misassigned or misdirected gene flow biases rate estimates."
+    }
+   ]
   },
   {
    "id": "starbeast.3",
    "text": "Establish the optimal sequencing strategy (numbers of loci versus individuals per species) for phylogenetic questions under the multispecies coalescent.",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Conclusions, p. 579"
+   "state": "partial",
+   "at": "Conclusions, p. 579",
+   "answer": "Studies agree that adding loci helps most and that a few individuals per species suffice, but no general optimal design has been established.",
+   "by": [
+    {
+     "title": "Maximum Likelihood Estimates of Species Trees: How Accuracy of Phylogenetic Inference Depends upon the Divergence History and Sampling Design",
+     "url": "https://doi.org/10.1093/sysbio/syp045",
+     "authors": "McCormack, Huang, Knowles",
+     "year": "2009",
+     "shows": "Simulations show that the number of individuals and loci and their ratio both affect species-tree accuracy, depending on the divergence history."
+    },
+    {
+     "title": "Accuracy and Precision of Species Trees: Effects of Locus, Individual, and Base Pair Sampling on Inference of Species Trees in Lizards of the Liolaemus darwinii Group (Squamata, Liolaemidae)",
+     "url": "https://doi.org/10.1093/sysbio/syr105",
+     "authors": "Camargo, Avila, Morando, Sites",
+     "year": "2012",
+     "shows": "In empirical *BEAST analyses, accuracy rises with the number of loci and drops sharply only with one individual per species or very short loci."
+    }
+   ]
   },
   {
    "id": "starbeast.4",
@@ -2731,7 +2951,25 @@
    "text": "Where should species Cp be placed in the Apicomplexan species tree? The maximum likelihood tree agrees with concatenation but not with the MDC optimal tree, and the author judges that the issue needs more evidence to resolve.",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Results, Biological Data, p. 772"
+   "state": "partial",
+   "at": "Results, Biological Data, p. 772",
+   "answer": "Later phylogenomic analyses with many more apicomplexans place Cryptosporidium outside the clade of coccidians and haematozoans (Eimeria, Toxoplasma, Plasmodium, Babesia, Theileria), as sister to gregarines or as the earliest-branching apicomplexan. This supports the maximum likelihood and concatenation tree over the MDC tree, but its exact position is still described as not fully resolved.",
+   "by": [
+    {
+     "title": "Gregarine single-cell transcriptomics reveals differential mitochondrial remodeling and adaptation in apicomplexans",
+     "url": "https://doi.org/10.1186/s12915-021-01007-2",
+     "authors": "Salomaki, Terpis, Rueckert, Kotyk, Kotyková Varadínová, Čepička, Lane, Kolísko",
+     "year": "2021",
+     "shows": "Phylogenomic analyses with gregarines added support Cryptosporidium as the earliest-diverging apicomplexan lineage, i.e. sister to the coccidian and haematozoan clade, as in the ML and concatenation tree rather than the MDC tree."
+    },
+    {
+     "title": "Apicomplexan-like parasites are polyphyletic and widely but selectively dependent on cryptic plastid organelles",
+     "url": "https://doi.org/10.7554/eLife.49662",
+     "authors": "Janouškovec, Paskerova, Miroliubova, Mikhailov, Birley, Aleoshin, Simdyanov",
+     "year": "2019",
+     "shows": "A broad phylogenomic analysis consistently recovers cryptosporidians next to gregarines, outside the coccidiomorphs, but topology tests could not reject other placements of cryptosporidians."
+    }
+   ]
   },
   {
    "id": "stells.2",
@@ -2833,7 +3071,25 @@
    "text": "To what full extent can migration parameters be identified in practice from observed sequence data under the multispecies coalescent with migration?",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Conclusions, p. 9"
+   "state": "partial",
+   "at": "Conclusions, p. 9",
+   "answer": "With genome-scale data, Bayesian MSC-with-migration analyses can detect gene flow and estimate its rate well, while some parameters stay hard to separate when the model is misspecified; the full extent of identifiability is not settled.",
+   "by": [
+    {
+     "title": "Efficient Bayesian inference under the multispecies coalescent with migration",
+     "url": "https://doi.org/10.1073/pnas.2310708120",
+     "authors": "Flouri, Jiao, Huang, Rannala, Yang",
+     "year": "2023",
+     "shows": "With BPP's MSC-M implementation, genomic datasets of thousands of loci are shown to carry rich information on the mode and rate of gene flow."
+    },
+    {
+     "title": "Inference of Gene Flow between Species from Genomic Data When the Mode, Direction, and Lineages are Misspecified",
+     "url": "https://doi.org/10.1093/molbev/msaf121",
+     "authors": "Thawornwattana, Flouri, Mallet, Yang",
+     "year": "2025",
+     "shows": "Migration is detected with high power under MSC-M, but assigning it to the wrong lineages biases rate estimates heavily, and a misspecified direction can make early divergence with gene flow hard to tell apart from recent isolation."
+    }
+   ]
   }
  ],
  "lean4-phylo-species-tree/jones2014": [
@@ -2996,14 +3252,36 @@
    "text": "Understand the behaviour of the unrooted minimize-deep-coalescence (MDC) criterion that returns rooted species trees from unrooted gene trees, which in a brief simulation showed a strong bias toward the pseudocaterpillar shape.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5 (Discussion), p. 31 (PDF p. 32)"
+   "state": "partial",
+   "at": "Section 5 (Discussion), p. 31 (PDF p. 32)",
+   "answer": "The pseudocaterpillar bias of unrooted MDC is explained and proved for five taxa, where the criterion is inconsistent for any non-pseudocaterpillar species tree; trees with more taxa are only argued informally.",
+   "by": [
+    {
+     "title": "Statistical inconsistency of the unrooted minimize deep coalescence criterion",
+     "url": "https://doi.org/10.1371/journal.pone.0251107",
+     "authors": "Alanzi, Degnan",
+     "year": "2021",
+     "shows": "Proves unrooted MDC inconsistent for four and five taxa: for five taxa, whatever the branch lengths and even for finite samples, some pseudocaterpillar scores at least as well as the true caterpillar or balanced species tree, which explains the bias; larger trees are only sketched."
+    }
+   ]
   },
   {
    "id": "alanzi2017.2",
    "text": "Prove that split counts of unrooted gene trees identify the rooted species tree under the multispecies coalescent, as they are known to identify the unrooted species tree.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5.1 (ABC and sufficient statistics), p. 31 (PDF p. 32)"
+   "state": "partial",
+   "at": "Section 5.1 (ABC and sufficient statistics), p. 31 (PDF p. 32)",
+   "answer": "Split probabilities are proved to identify the rooted species tree for all trees on five or more taxa with generic edge lengths, except possibly one 6-taxon shape with three cherries.",
+   "by": [
+    {
+     "title": "Split Probabilities and Species Tree Inference Under the Multispecies Coalescent Model",
+     "url": "https://doi.org/10.1007/s11538-017-0363-5",
+     "authors": "Allman, Degnan, Rhodes",
+     "year": "2018",
+     "shows": "Theorem 3: for any species tree on 5 or more taxa with generic edge lengths, split probabilities of unrooted gene trees identify the rooted species tree topology, except possibly for 6-taxon rooted trees with three 2-clades."
+    }
+   ]
   },
   {
    "id": "alanzi2017.3",
@@ -6855,7 +7133,25 @@
    "text": "Given that the MRF (minimum-flip) problem is NP-complete, does there exist a polynomial time approximation scheme (PTAS) for the minimal number of flips needed to make the given characters compatible?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Sect. 7 Concluding remarks, pp. 157–158"
+   "state": "claimed",
+   "at": "Sect. 7 Concluding remarks, pp. 157–158",
+   "answer": "A 2011 preprint shows that minimum-flip supertree (MRF with missing entries) has no constant-factor approximation unless P = NP, hence no PTAS; the result appears only as an arXiv technical report, cited as such by later peer-reviewed work.",
+   "by": [
+    {
+     "title": "Intractability of the Minimum-Flip Supertree problem and its variants",
+     "url": "https://arxiv.org/abs/1112.4536",
+     "authors": "Sebastian Böcker, Quang Bao Anh Bui, François Nicolas, Anke Truss",
+     "year": "2011",
+     "shows": "Proves (Theorem 1) that Min Edit-{-1,0,+1}, i.e. Minimum-Flip Supertree on 0/1/? matrices (the MRF problem with flips only of 0/1 entries), cannot be approximated within any constant factor in polynomial time unless P = NP, so it has no PTAS unless P = NP; the proof reduces from Min Rooted Triplets Inconsistency (Byrka, Guillemot, Jansson 2010)."
+    },
+    {
+     "title": "A Cubic-Vertex Kernel for Flip Consensus Tree",
+     "url": "https://doi.org/10.1007/s00453-012-9663-1",
+     "authors": "Christian Komusiewicz, Johannes Uhlmann",
+     "year": "2014",
+     "shows": "Peer-reviewed paper that restates the hardness of Flip Supertree, citing the Böcker et al. technical report as its only source."
+    }
+   ]
   },
   {
    "id": "chen2003.2",
@@ -6878,7 +7174,32 @@
    "text": "How do the clades on an MRP supertree relate to properties of those clades in the set of source trees? No such relationship is known, unlike for the consensus methods, so the properties of MRP supertree construction remain obscure.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Sect. 4 Discussion, p. 240"
+   "state": "partial",
+   "at": "Sect. 4 Discussion, p. 240",
+   "answer": "The consensus-setting behaviour of MRP is now partly charted: clades present in all source trees always appear, but MRP clades can be minority clades, clades absent from every source tree, or even clades incompatible with every source tree; no positive characterization of MRP clades by a property in the source trees is known.",
+   "by": [
+    {
+     "title": "Properties of Supertree Methods in the Consensus Setting",
+     "url": "https://doi.org/10.1080/10635150701245370",
+     "authors": "Mark Wilkinson, James A. Cotton, François-Joseph Lapointe, Davide Pisani",
+     "year": "2007",
+     "shows": "In the consensus setting, standard (and irreversible, Purvis) MRP is Pareto on components, so every clade present in all source trees is on every MRP tree (proof credited to Bryant 2003), but MRP is neither co-Pareto on components nor sub-Pareto on triplets: it can return clades in no source tree and resolutions that conflict with triplets shared by all source trees."
+    },
+    {
+     "title": "Minority rule supertrees? MRP, Compatibility, and Minimum Flip may display the least frequent groups",
+     "url": "https://doi.org/10.1111/j.1096-0031.2005.00064.x",
+     "authors": "Pablo A. Goloboff",
+     "year": "2005",
+     "shows": "Gives examples where MRP supertrees display groups present in a minority of the input trees and contradicted by the majority, so MRP clades carry no majority-frequency guarantee."
+    },
+    {
+     "title": "A survey of the monotonicity and non-contradiction of consensus methods and supertree methods",
+     "url": "https://doi.org/10.1016/j.dam.2025.02.007",
+     "authors": "Mareike Fischer, Michael Hendriksen",
+     "year": "2025",
+     "shows": "Proves MRP used as a consensus method is not non-contradictory (its unique MRP tree can contain a split incompatible with every input tree) and not monotonic."
+    }
+   ]
   },
   {
    "id": "binindaemonds2003.2",
@@ -6935,14 +7256,50 @@
    "text": "Does the minimum-flip problem admit a polynomial-time approximation scheme (PTAS)?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Concluding Remarks), p. 172"
+   "state": "claimed",
+   "at": "Section 6 (Concluding Remarks), p. 172",
+   "answer": "For the general minimum-flip (supertree) problem, a 2011 arXiv report shows no constant-factor approximation, hence no PTAS, unless P = NP; this is not peer-reviewed, and whether the complete-data version (minimum-flip consensus tree) has a PTAS was not found settled.",
+   "by": [
+    {
+     "title": "Intractability of the Minimum-Flip Supertree problem and its variants",
+     "url": "https://arxiv.org/abs/1112.4536",
+     "authors": "Sebastian Böcker, Quang Bao Anh Bui, François Nicolas, Anke Truss",
+     "year": "2011",
+     "shows": "Proves that the minimum-flip problem on incomplete (0/1/?) characters, the general minimum-flip supertree problem of Chen et al., admits no constant-factor polynomial-time approximation unless P = NP, hence no PTAS unless P = NP."
+    },
+    {
+     "title": "A Cubic-Vertex Kernel for Flip Consensus Tree",
+     "url": "https://doi.org/10.1007/s00453-012-9663-1",
+     "authors": "Christian Komusiewicz, Johannes Uhlmann",
+     "year": "2014",
+     "shows": "Peer-reviewed paper that restates the intractability of Flip Supertree from the Böcker et al. technical report; for the complete-matrix special case (Minimum-Flip Consensus Tree) it gives only an O(k^3)-vertex kernel and a faster search tree, with no approximation scheme."
+    }
+   ]
   },
   {
    "id": "chen2006-minimumflip.2",
    "text": "Can any positive results (approximation or fixed-parameter algorithms) be obtained for the minimum-flip problem when the input characters are incomplete (missing data), i.e. Can the known part of a partly known bipartite graph be edited by k operations so that some completion is M-free?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Concluding Remarks), p. 172"
+   "state": "claimed",
+   "at": "Section 6 (Concluding Remarks), p. 172",
+   "answer": "With missing data the minimum-flip problem is claimed, in an unrefereed technical report, to be W[2]-hard in the number of flips and not approximable within any constant factor unless P = NP. Its reduction from rooted triplet inconsistency preserves the ratio, so ratios up to a constant times the logarithm of the number of taxa are excluded as well. Other parameters and larger ratios are not ruled out.",
+   "by": [
+    {
+     "title": "Intractability of the Minimum-Flip Supertree problem and its variants",
+     "url": "https://arxiv.org/abs/1112.4536",
+     "authors": "Sebastian Böcker, Quang Bao Anh Bui, François Nicolas, Anke Truss",
+     "year": "2011",
+     "shows": "Proves that M-free edition of a partly known bipartite graph (Edit-{-alpha,0,beta}, including Minimum-Flip Supertree with missing entries) is W[2]-hard when parameterized by the number k of edits and is not approximable within any constant factor unless P = NP, a negative answer for the natural FPT parameter and for constant-ratio approximation."
+    },
+    {
+     "title": "A Cubic-Vertex Kernel for Flip Consensus Tree",
+     "url": "https://doi.org/10.1007/s00453-012-9663-1",
+     "authors": "Christian Komusiewicz, Johannes Uhlmann",
+     "year": "2014",
+     "shows": "Peer-reviewed paper that states 'Flip Supertree is W[2]-hard with respect to the parameter number of flips of certain entries', citing the Böcker et al. technical report."
+    }
+   ]
   }
  ],
  "lean4-phylo-species-tree/sdm": [
@@ -6974,14 +7331,36 @@
    "text": "Settle the consensus properties (Pareto, co-Pareto and sub-Pareto on components, triplets and nestings) that Table 2 marks as unknown for the supertree methods studied, such as Purvis MRP*, quartet fit, the average consensus and dendrogram, MSS, MinCut and duplication-only GTP.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Results, p. 333 (Table 2, p. 334)"
+   "state": "partial",
+   "at": "Results, p. 333 (Table 2, p. 334)",
+   "answer": "The row for duplication-only gene tree parsimony is settled. In a published counterexample, an optimal species tree lacks the cluster {1,2} common to both input trees and groups 1 with 5, so the method is neither Pareto nor sub-Pareto, and hence not co-Pareto, on components, triplets or nestings. Some optimal tree always contains the common clusters. The unknown entries for Purvis MRP*, quartet fit, the average consensus and dendrogram, MSS and MinCut were not found settled.",
+   "by": [
+    {
+     "title": "Consensus properties and their large-scale applications for the gene duplication problem",
+     "url": "https://doi.org/10.1142/S0219720016420051",
+     "authors": "Jucheol Moon, Harris T. Lin, Oliver Eulenstein",
+     "year": "2016",
+     "shows": "Disproves the conjecture that the gene duplication problem (duplication-only GTP) is Pareto on clusters, showing only the weak form holds (the strict consensus is in at least one optimal tree); since Pareto on triplets implies Pareto on components, this also settles the '?' entry for duplication-only GTP on Pareto triplets as negative."
+    }
+   ]
   },
   {
    "id": "wilkinson2007.2",
    "text": "Are duplication-only gene tree parsimony and the most similar supertree (MSS) method Pareto or sub-Pareto on triplets in general, beyond the example where they return all Pareto triplets?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Results, p. 333; restated for duplication-only GTP in the Discussion, p. 334"
+   "state": "partial",
+   "at": "Results, p. 333; restated for duplication-only GTP in the Discussion, p. 334",
+   "answer": "Duplication-only gene tree parsimony is neither Pareto nor sub-Pareto on triplets. In a published counterexample whose input trees share the cluster {1,2}, an optimal species tree groups 1 with 5, contradicting the triplet 12|5 displayed by both inputs. Whether the most similar supertree method is Pareto or sub-Pareto on triplets was not found settled.",
+   "by": [
+    {
+     "title": "Consensus properties and their large-scale applications for the gene duplication problem",
+     "url": "https://doi.org/10.1142/S0219720016420051",
+     "authors": "Jucheol Moon, Harris T. Lin, Oliver Eulenstein",
+     "year": "2016",
+     "shows": "Shows by counterexample that the gene duplication (duplication-only GTP) problem is not Pareto on clusters; since Pareto on triplets implies Pareto on components (Wilkinson et al., Fig. 3), duplication-only GTP is not Pareto on triplets."
+    }
+   ]
   },
   {
    "id": "wilkinson2007.3",
@@ -7002,7 +7381,18 @@
    "text": "Conjecture: all the supertree methods considered (and their strict consensus versions), except perhaps the average dendrogram and average consensus, are Pareto on components; the independence of partitioned conflicts that would prove it is open for irreversible MRP, gene tree parsimony and MSS.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Appendix, Pareto on components, p. 336"
+   "state": "solved",
+   "at": "Appendix, Pareto on components, p. 336",
+   "answer": "The conjecture is false. Duplication-only gene tree parsimony is not Pareto on components, since an optimal species tree can lack a cluster common to all input trees, although some optimal tree always contains the common clusters. Whether irreversible MRP, duplication-and-loss gene tree parsimony and MSS are Pareto on components was not found settled.",
+   "by": [
+    {
+     "title": "Consensus properties and their large-scale applications for the gene duplication problem",
+     "url": "https://doi.org/10.1142/S0219720016420051",
+     "authors": "Jucheol Moon, Harris T. Lin, Oliver Eulenstein",
+     "year": "2016",
+     "shows": "States that Wilkinson et al. conjectured the gene duplication problem is Pareto on clusters and proves this conjecture does not hold in general (a common cluster of all input gene trees can be missing from some optimal species tree), while a weak Pareto property holds."
+    }
+   ]
   },
   {
    "id": "wilkinson2007.6",
@@ -7099,7 +7489,32 @@
    "text": "Under realistic conditions for large supertree studies (many taxa, sparse scaffold densities), SuperFine+MRP will have an advantage over other supertree methods.",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Discussion, p. 224"
+   "state": "partial",
+   "at": "Discussion, p. 224",
+   "answer": "Later comparisons are mixed. SuperFine+MRP is more accurate than MRP on simulated data with sparse scaffolds. Bad Clade Deletion supertrees weighted by bootstrap support are more accurate still on large simulated data. On biological datasets, whose strict consensus merger trees are often poorly resolved, SuperFine+MRP gives about the same trees as MRP.",
+   "by": [
+    {
+     "title": "Bad Clade Deletion Supertrees: A Fast and Accurate Supertree Algorithm",
+     "url": "https://doi.org/10.1093/molbev/msx191",
+     "authors": "Markus Fleischauer, Sebastian Böcker",
+     "year": "2017",
+     "shows": "On the 1,000-taxon SMIDGen outgroup data with scaffold factors 20-100%, BCD has higher F1 accuracy than SuperFine+MRP (up to 3%) and is up to 7 times faster, so SuperFine+MRP does not beat every supertree method under large, sparse-scaffold conditions."
+    },
+    {
+     "title": "BCD Beam Search: considering suboptimal partial solutions in Bad Clade Deletion supertrees",
+     "url": "https://doi.org/10.7717/peerj.4987",
+     "authors": "Markus Fleischauer, Sebastian Böcker",
+     "year": "2018",
+     "shows": "Reports that BCD is usually on par with SuperFine on simulated data but falls short of SuperFine supertrees on biological data."
+    },
+    {
+     "title": "Supertree Construction: Opportunities and Challenges",
+     "url": "https://arxiv.org/abs/1805.03530",
+     "authors": "Tandy Warnow",
+     "year": "2018",
+     "shows": "Argues that SuperFine improves on its base method only when the strict consensus merger tree is well resolved, and that on several biological supertree datasets that tree is nearly unresolved, so SuperFine gives no advantage there."
+    }
+   ]
   },
   {
    "id": "superfine.2",
