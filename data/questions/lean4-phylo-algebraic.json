@@ -768,7 +768,18 @@
    "text": "Is the toric ideal of a path with n nodes generated in degree 3, with 2n − 4 generators of degree 3 needed?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 2 (Toric ideals), Conjecture 3, p. 150"
+   "state": "partial",
+   "at": "Section 2 (Toric ideals), Conjecture 3, p. 150",
+   "answer": "The path ideal is known to be generated in degree at most 3 for every path length; the claim that exactly 2n-4 cubic generators are needed has not been proved.",
+   "by": [
+    {
+     "title": "A Markov basis for two-state toric homogeneous Markov chain model without initial parameters",
+     "url": "https://doi.org/10.14490/jjss.41.033",
+     "authors": "Hisayuki Hara, Akimichi Takemura",
+     "year": "2011",
+     "shows": "Gives a Markov basis of moves of degree at most three for the two-state toric homogeneous Markov chain without initial parameters (the path model of the conjecture) for every length, with a degree-3 move indispensable for length 3; it does not count the cubic generators."
+    }
+   ]
   },
   {
    "id": "eriksson2004.4",
@@ -805,7 +816,39 @@
    "text": "Conjecture 29: for any finite Abelian group G and any positive integer n, the largest degree φ(G, n) of a minimal generator of the toric ideal I_{G,n} of the claw tree is at most |G|.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5 (The toric algebra of group multiplication), Conjecture 29, p. 219"
+   "state": "partial",
+   "at": "Section 5 (The toric algebra of group multiplication), Conjecture 29, p. 219",
+   "answer": "The bound phi(G) <= |G| is proved for Z2, Z3 and Z2 x Z2, and phi(G) is known to be finite for every finite abelian group; the general bound is open.",
+   "by": [
+    {
+     "title": "Finite phylogenetic complexity and combinatorics of tables",
+     "url": "https://doi.org/10.2140/ant.2017.11.235",
+     "authors": "Mateusz Michałek, Emanuele Ventura",
+     "year": "2017",
+     "shows": "Proves that the phylogenetic complexity of every finite abelian group is finite, without the bound |G|."
+    },
+    {
+     "title": "Finite phylogenetic complexity of Zp and invariants for Z3",
+     "url": "https://doi.org/10.1016/j.ejc.2016.08.007",
+     "authors": "Mateusz Michałek",
+     "year": "2017",
+     "shows": "Proves phi(Z3) = 3, the case G = Z3 of the conjectured bound."
+    },
+    {
+     "title": "Phylogenetic complexity of the Kimura 3-parameter model",
+     "url": "https://doi.org/10.1016/j.aim.2018.11.021",
+     "authors": "Mateusz Michałek, Emanuele Ventura",
+     "year": "2019",
+     "shows": "Proves phi(Z2 x Z2) = 4, the case G = Z2 x Z2 of the conjectured bound."
+    },
+    {
+     "title": "Low degree equations for phylogenetic group-based models",
+     "url": "https://doi.org/10.1007/s13348-014-0120-0",
+     "authors": "Marta Casanellas, Jesús Fernández-Sánchez, Mateusz Michałek",
+     "year": "2015",
+     "shows": "Constructs codim X invariants of degree at most |G| defining the variety on a Zariski open set, the bound only locally."
+    }
+   ]
   },
   {
    "id": "sturmfels2005.2",
@@ -819,7 +862,25 @@
    "text": "Conjecture 30: the phylogenetic complexity φ(G) of the group G = Z2 × Z2 (the Kimura 3-parameter group) is four.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5, Conjecture 30, p. 220"
+   "state": "solved",
+   "at": "Section 5, Conjecture 30, p. 220",
+   "answer": "The ideals of the Kimura 3-parameter model on every tree are generated in degree at most four, and degree four is needed.",
+   "by": [
+    {
+     "title": "Phylogenetic complexity of the Kimura 3-parameter model",
+     "url": "https://doi.org/10.1016/j.aim.2018.11.021",
+     "authors": "Mateusz Michałek, Emanuele Ventura",
+     "year": "2019",
+     "shows": "Proves that the phylogenetic complexity of the Kimura 3-parameter group Z2 x Z2 equals four, confirming Conjecture 30."
+    },
+    {
+     "title": "Constructive degree bounds for group-based models",
+     "url": "https://doi.org/10.1016/j.jcta.2013.06.003",
+     "authors": "Mateusz Michałek",
+     "year": "2013",
+     "shows": "Earlier proved the scheme-theoretic version: degree-4 invariants define the projective scheme for every tree."
+    }
+   ]
   },
   {
    "id": "sturmfels2005.4",
@@ -833,7 +894,32 @@
    "text": "Develop statistical tests for deciding whether data fit a given model based solely on evaluating the polynomials that vanish on the model, that is, decide what statistical significance to attach to the values of phylogenetic invariants at sample data.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 8 (Conclusion), p. 227"
+   "state": "partial",
+   "at": "Section 8 (Conclusion), p. 227",
+   "answer": "Tests based only on vanishing polynomials now exist for rank (flattening) invariants of quartets and, in general statistical form, for polynomial constraints on U-estimable parameters, but no general test based on the full set of phylogenetic invariants of a tree model is established.",
+   "by": [
+    {
+     "title": "Hypothesis tests for phylogenetic quartets, with applications to coalescent-based species tree inference",
+     "url": "https://doi.org/10.1016/j.jtbi.2016.08.013",
+     "authors": "Jeff Gaither, Laura Kubatko",
+     "year": "2016",
+     "shows": "Builds formal hypothesis tests for quartet trees from flattening matrices, whose rank conditions are phylogenetic invariants, with derived null distributions."
+    },
+    {
+     "title": "Hypothesis testing with rank conditions in phylogenetics",
+     "url": "https://doi.org/10.3389/fgene.2021.664357",
+     "authors": "Colby Long, Laura Kubatko",
+     "year": "2021",
+     "shows": "Studies the SVD score of the flattening (a measure of how far the rank-invariants are from vanishing) as a test statistic for whether data come from a given quartet tree."
+    },
+    {
+     "title": "Testing many constraints in possibly irregular models using incomplete U-statistics",
+     "url": "https://doi.org/10.1093/jrsssb/qkae022",
+     "authors": "Nils Sturma, Mathias Drton, Dennis Leung",
+     "year": "2024",
+     "shows": "Gives a general test of hypotheses defined by many polynomial constraints, estimated by incomplete U-statistics with bootstrap critical values, valid at singularities, applied to latent tree models."
+    }
+   ]
   },
   {
    "id": "sturmfels2005.6",
@@ -856,28 +942,86 @@
    "text": "Conjecture 5: for any number of states κ and any number of taxa n, the phylogenetic ideal of the general Markov model on a binary n-taxon tree is the sum of the ideals associated to the flattenings of the joint distribution at the vertices of the tree.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 4 (Flattenings and phylogenetic invariants), Conjecture 5, p. 136; announced in Section 1, p. 129"
+   "state": "solved",
+   "at": "Section 4 (Flattenings and phylogenetic invariants), Conjecture 5, p. 136; announced in Section 1, p. 129",
+   "answer": "For every number of states and every tree, the general Markov phylogenetic ideal is generated by the ideals of the vertex flattenings.",
+   "by": [
+    {
+     "title": "On the ideals of equivariant tree models",
+     "url": "https://doi.org/10.1007/s00208-008-0320-6",
+     "authors": "Jan Draisma, Jochen Kuttler",
+     "year": "2009",
+     "shows": "Theorem 1.7 proves that for any (equivariant, including general Markov) tree model the ideal of the tree is the sum of the ideals of its flattenings at vertices; the authors note this is Conjecture 5 of Allman and Rhodes."
+    }
+   ]
   },
   {
    "id": "allman2008-ideals.2",
    "text": "Does the extension of Conjecture 5 to non-binary trees (flattenings at vertices of valence greater than 3) hold? It is open even for κ = 2.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 4, after Conjecture 5, p. 136"
+   "state": "solved",
+   "at": "Section 4, after Conjecture 5, p. 136",
+   "answer": "The vertex-flattening description of the ideal holds for non-binary trees as well, for every number of states.",
+   "by": [
+    {
+     "title": "On the ideals of equivariant tree models",
+     "url": "https://doi.org/10.1007/s00208-008-0320-6",
+     "authors": "Jan Draisma, Jochen Kuttler",
+     "year": "2009",
+     "shows": "Theorem 1.7 holds for arbitrary trees, with flattenings at vertices of any valency, so it covers the non-binary extension of Conjecture 5 for every number of states."
+    }
+   ]
   },
   {
    "id": "allman2008-ideals.3",
    "text": "For κ ≥ 4 states, find an explicit set of polynomials that defines, even set-theoretically, the 3-taxon general Markov variety V(T3) (the κ-state hidden naive Bayes variety V(κ; κ, κ, κ)); by Theorem 17 this is the only remaining barrier to defining polynomials for every binary tree.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Models on star trees), p. 139; Section 1, p. 129; Section 7, p. 145"
+   "state": "partial",
+   "at": "Section 6 (Models on star trees), p. 139; Section 1, p. 129; Section 7, p. 145",
+   "answer": "For 4 states the 3-taxon variety is cut out set-theoretically by known polynomials of degrees 5, 6 and 9; for 5 states defining equations are known only for its concise tensors, for 6 states only for its concise 1*-generic tensors, and for more states no defining set is known.",
+   "by": [
+    {
+     "title": "A proof of the set-theoretic version of the salmon conjecture",
+     "url": "https://doi.org/10.1016/j.jalgebra.2012.01.017",
+     "authors": "Shmuel Friedland, Elizabeth Gross",
+     "year": "2012",
+     "shows": "Proves that the 4x4x4 tensors of border rank at most 4 (the 4-state 3-taxon variety) are cut out set-theoretically by explicit polynomials of degrees 5, 6 and 9."
+    },
+    {
+     "title": "Toward a salmon conjecture",
+     "url": "https://doi.org/10.1080/10586458.2011.576539",
+     "authors": "Daniel J. Bates, Luke Oeding",
+     "year": "2011",
+     "shows": "Shows numerically, together with Landsberg-Manivel, that degree 5, 6 and 9 polynomials define the 4-state 3-taxon variety set-theoretically."
+    },
+    {
+     "title": "Concise tensors of minimal border rank",
+     "url": "https://doi.org/10.1007/s00208-023-02569-y",
+     "authors": "Joachim Jelisiejew, J. M. Landsberg, Arpan Pal",
+     "year": "2023",
+     "shows": "Determines defining equations for the concise tensors of minimal border rank in C^5 x C^5 x C^5, the concise part of the 5-state 3-taxon variety."
+    }
+   ]
   },
   {
    "id": "allman2008-ideals.4",
    "text": "Conjecture 16 (Garcia–Stillman–Sturmfels): the ideal of the hidden naive Bayes model with a 2-state hidden variable and n 2-state observed variables is generated by the 3 × 3 minors of all 2-dimensional flattenings from bipartitions of the observed variables; by Corollary 14 this would prove the full Conjecture 21 of Garcia–Stillman–Sturmfels.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Models on star trees), Conjecture 16, p. 144"
+   "state": "solved",
+   "at": "Section 6 (Models on star trees), Conjecture 16, p. 144",
+   "answer": "The ideal of the hidden naive Bayes model with a binary hidden variable and binary observed variables is generated by the 3x3 minors of flattenings, for any number of observed variables.",
+   "by": [
+    {
+     "title": "Secant varieties of Segre-Veronese varieties",
+     "url": "https://doi.org/10.2140/ant.2012.6.1817",
+     "authors": "Claudiu Raicu",
+     "year": "2012",
+     "shows": "Proves that the ideal of the secant line variety of a Segre(-Veronese) variety is generated in degree three by minors of flattenings, the conjecture of Garcia, Stillman and Sturmfels."
+    }
+   ]
   },
   {
    "id": "allman2008-ideals.5",
@@ -900,14 +1044,57 @@
    "text": "Can the open set U_T be defined by a complete intersection, which would reduce the number of edge-invariant generators needed for phylogenetic reconstruction?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 4, Remark 4.11, p. 222"
+   "state": "partial",
+   "at": "Section 4, Remark 4.11, p. 222",
+   "answer": "Complete intersections describing the phylogenetic variety on open neighbourhoods of the points of no evolution are known, but not one shown to define the open set U_T of the source.",
+   "by": [
+    {
+     "title": "Local equations for equivariant evolutionary models",
+     "url": "https://doi.org/10.1016/j.aim.2017.05.003",
+     "authors": "Marta Casanellas, Jesús Fernández-Sánchez, Mateusz Michałek",
+     "year": "2017",
+     "shows": "For any equivariant model and any tree, proves the variety smooth at general points of no evolution and gives an algorithm producing a complete intersection, containing a regular sequence of edge invariants, that defines the variety near these points."
+    },
+    {
+     "title": "Low degree equations for phylogenetic group-based models",
+     "url": "https://doi.org/10.1007/s13348-014-0120-0",
+     "authors": "Marta Casanellas, Jesús Fernández-Sánchez, Mateusz Michałek",
+     "year": "2015",
+     "shows": "For group-based models, gives codim X invariants of degree at most |G| defining the variety on a Zariski open set containing the biologically meaningful points (for the Kimura 3-parameter model)."
+    }
+   ]
   },
   {
    "id": "casanellas2011.3",
    "text": "Find a set of generators of the ideal of 3-leaf trees under the general Markov model (the Salmon Conjecture) and the strand symmetric model, and hence a complete generating set, with its degrees, for trees on n leaves under these models.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 1 (Introduction), pp. 208–209; restated before Corollary 4.12, p. 222"
+   "state": "partial",
+   "at": "Section 1 (Introduction), pp. 208–209; restated before Corollary 4.12, p. 222",
+   "answer": "The strand symmetric 3-leaf ideal is known, so all its trivalent-tree ideals are; for the general Markov model only a set-theoretic description of the tripod is known, and its ideal (the salmon conjecture) is still open.",
+   "by": [
+    {
+     "title": "Tying up loose strands: defining equations of the strand symmetric model",
+     "url": "https://doi.org/10.18409/jas.v6i1.34",
+     "authors": "Colby Long, Seth Sullivant",
+     "year": "2015",
+     "shows": "Proves that the known invariants generate the ideal of the strand symmetric model on the 3-leaf tree, which gives the ideal for every trivalent tree."
+    },
+    {
+     "title": "A proof of the set-theoretic version of the salmon conjecture",
+     "url": "https://doi.org/10.1016/j.jalgebra.2012.01.017",
+     "authors": "Shmuel Friedland, Elizabeth Gross",
+     "year": "2012",
+     "shows": "Proves the set-theoretic salmon conjecture: explicit degree 5, 6 and 9 polynomials cut out the 4-state general Markov tripod variety."
+    },
+    {
+     "title": "On the ideals of equivariant tree models",
+     "url": "https://doi.org/10.1007/s00208-008-0320-6",
+     "authors": "Jan Draisma, Jochen Kuttler",
+     "year": "2009",
+     "shows": "Shows that ideals of any tree follow from the ideals of stars, so generators for 3-leaf trees give generators for all trivalent trees."
+    }
+   ]
   }
  ],
  "lean4-phylo-algebraic/rusinko2012": [
@@ -946,42 +1133,171 @@
    "text": "Is the variety of the claw tree K_{n,1} of a group-based model the scheme-theoretic intersection of the varieties of its prolongations with two inner vertices of valency at least three, so that all invariants of any tree follow from those of the tripod (proved here only for the binary Jukes-Cantor model)?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 3.2, Conjecture 3.6, p. 7 (announced in the abstract and Section 1, p. 2)"
+   "state": "partial",
+   "at": "Section 3.2, Conjecture 3.6, p. 7 (announced in the abstract and Section 1, p. 2)",
+   "answer": "The prolongation description of the claw-tree variety holds for all large claw trees for every abelian group, and for the 3-Kimura model beyond 8 leaves; the full conjecture for all n and all groups is open.",
+   "by": [
+    {
+     "title": "Finite phylogenetic complexity and combinatorics of tables",
+     "url": "https://doi.org/10.2140/ant.2017.11.235",
+     "authors": "Mateusz Michałek, Emanuele Ventura",
+     "year": "2017",
+     "shows": "Proves phi(G) finite for every finite abelian group; by Proposition 3.9 of the source, Conjecture 3.6 then holds for claw trees with enough leaves."
+    },
+    {
+     "title": "Phylogenetic complexity of the Kimura 3-parameter model",
+     "url": "https://doi.org/10.1016/j.aim.2018.11.021",
+     "authors": "Mateusz Michałek, Emanuele Ventura",
+     "year": "2019",
+     "shows": "Proves phi(Z2 x Z2) = 4; by Proposition 3.14 of the source, Conjecture 3.6 then holds for the 3-Kimura model for claw trees with more than 8 leaves."
+    }
+   ]
   },
   {
    "id": "dontenbury2012.2",
    "text": "Does the phylogenetic complexity of every finite abelian group satisfy φ(G) ≤ |G| (Sturmfels and Sullivant's conjecture, restated as still open)?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 3.1, Conjecture 3.1, p. 6"
+   "state": "partial",
+   "at": "Section 3.1, Conjecture 3.1, p. 6",
+   "answer": "The bound phi(G) <= |G| is proved for Z2, Z3 and Z2 x Z2 and finiteness for all finite abelian groups; the general bound is open.",
+   "by": [
+    {
+     "title": "Finite phylogenetic complexity and combinatorics of tables",
+     "url": "https://doi.org/10.2140/ant.2017.11.235",
+     "authors": "Mateusz Michałek, Emanuele Ventura",
+     "year": "2017",
+     "shows": "Proves phylogenetic complexity finite for every finite abelian group."
+    },
+    {
+     "title": "Finite phylogenetic complexity of Zp and invariants for Z3",
+     "url": "https://doi.org/10.1016/j.ejc.2016.08.007",
+     "authors": "Mateusz Michałek",
+     "year": "2017",
+     "shows": "Proves phi(Z3) = 3."
+    },
+    {
+     "title": "Phylogenetic complexity of the Kimura 3-parameter model",
+     "url": "https://doi.org/10.1016/j.aim.2018.11.021",
+     "authors": "Mateusz Michałek, Emanuele Ventura",
+     "year": "2019",
+     "shows": "Proves phi(Z2 x Z2) = 4."
+    }
+   ]
   },
   {
    "id": "dontenbury2012.3",
    "text": "For the 3-Kimura model, is the function φ (the degree in which the ideals of claw trees are generated) bounded as the number of leaves grows, equivalently (Proposition 3.9) does Conjecture 3.6 hold for n large enough?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 3.1, p. 6; Proposition 3.9, Section 3.2, p. 8"
+   "state": "solved",
+   "at": "Section 3.1, p. 6; Proposition 3.9, Section 3.2, p. 8",
+   "answer": "For the 3-Kimura model the claw-tree ideals are generated in degree at most four for every number of leaves.",
+   "by": [
+    {
+     "title": "Phylogenetic complexity of the Kimura 3-parameter model",
+     "url": "https://doi.org/10.1016/j.aim.2018.11.021",
+     "authors": "Mateusz Michałek, Emanuele Ventura",
+     "year": "2019",
+     "shows": "Proves that the phylogenetic complexity of Z2 x Z2 equals four, so phi is bounded for the 3-Kimura model."
+    },
+    {
+     "title": "Finite phylogenetic complexity and combinatorics of tables",
+     "url": "https://doi.org/10.2140/ant.2017.11.235",
+     "authors": "Mateusz Michałek, Emanuele Ventura",
+     "year": "2017",
+     "shows": "Proves that phi(G) is finite for every finite abelian group."
+    }
+   ]
   },
   {
    "id": "dontenbury2012.4",
    "text": "Is the toric variety of a claw tree the toric intersection of the toric varieties of its prolongations (a weaker form of Conjecture 3.6, shown for the 3-Kimura model only under Sturmfels and Sullivant's conjecture)?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 3.2, Conjecture 3.10, p. 9"
+   "state": "partial",
+   "at": "Section 3.2, Conjecture 3.10, p. 9",
+   "answer": "The toric-intersection description holds for the 3-Kimura model and binary Jukes-Cantor, and for every abelian group on large claw trees; small claw trees for other groups are open.",
+   "by": [
+    {
+     "title": "Phylogenetic complexity of the Kimura 3-parameter model",
+     "url": "https://doi.org/10.1016/j.aim.2018.11.021",
+     "authors": "Mateusz Michałek, Emanuele Ventura",
+     "year": "2019",
+     "shows": "Proves phi(Z2 x Z2) = 4, the hypothesis under which the source proves Conjecture 3.10 for the 3-Kimura model."
+    },
+    {
+     "title": "Finite phylogenetic complexity and combinatorics of tables",
+     "url": "https://doi.org/10.2140/ant.2017.11.235",
+     "authors": "Mateusz Michałek, Emanuele Ventura",
+     "year": "2017",
+     "shows": "Proves phi(G) finite for every finite abelian group, which by the source's Proposition 3.9 gives Conjecture 3.6, hence 3.10, for large claw trees."
+    }
+   ]
   },
   {
    "id": "dontenbury2012.5",
    "text": "For a finite abelian group G, if the variety of the tripod for the general group-based model is projectively normal, is the variety of every tree projectively normal?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 3.3, Conjecture 3.13, p. 10"
+   "state": "partial",
+   "at": "Section 3.3, Conjecture 3.13, p. 10",
+   "answer": "The implication holds for Z2, Z3 and Z2 x Z2; since only six groups have a normal tripod, what remains is normality for all trees for Z4, Z5 and Z7.",
+   "by": [
+    {
+     "title": "Classification of normal phylogenetic varieties for tripods",
+     "url": "https://doi.org/10.4171/JCA/102",
+     "authors": "Rodica Andreea Dinu, Martin Vodička",
+     "year": "2024",
+     "shows": "Shows the tripod variety is projectively normal exactly for G in {Z2, Z3, Z2 x Z2, Z4, Z5, Z7}, with normality then holding for all trivalent trees, and conjectures normality for all trees for these groups."
+    },
+    {
+     "title": "Normality of the Kimura 3-parameter model",
+     "url": "https://doi.org/10.1137/19M1250819",
+     "authors": "Martin Vodička",
+     "year": "2021",
+     "shows": "Proves the 3-Kimura (Z2 x Z2) varieties projectively normal for every tree."
+    },
+    {
+     "title": "Gorenstein property for phylogenetic trivalent trees",
+     "url": "https://doi.org/10.1016/j.jalgebra.2021.02.012",
+     "authors": "Rodica Andreea Dinu, Martin Vodička",
+     "year": "2021",
+     "shows": "Proves the Z3 claw-tree polytopes normal for every number of leaves, so Z3 varieties are normal for every tree."
+    }
+   ]
   },
   {
    "id": "dontenbury2012.6",
    "text": "Characterize the abelian groups whose general group-based models give normal varieties, or at least find a large (infinite) class of normal toric general group-based models.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 4.1, after Computation 4.1, p. 12"
+   "state": "partial",
+   "at": "Section 4.1, after Computation 4.1, p. 12",
+   "answer": "For trivalent trees the normal groups are exactly Z2, Z3, Z2 x Z2, Z4, Z5 and Z7, so there is no infinite class; for arbitrary trees normality is open for Z4, Z5 and Z7.",
+   "by": [
+    {
+     "title": "Classification of normal phylogenetic varieties for tripods",
+     "url": "https://doi.org/10.4171/JCA/102",
+     "authors": "Rodica Andreea Dinu, Martin Vodička",
+     "year": "2024",
+     "shows": "Classifies the abelian groups with projectively normal tripod (and trivalent-tree) varieties: exactly Z2, Z3, Z2 x Z2, Z4, Z5, Z7."
+    },
+    {
+     "title": "Gorenstein property for phylogenetic trivalent trees",
+     "url": "https://doi.org/10.1016/j.jalgebra.2021.02.012",
+     "authors": "Rodica Andreea Dinu, Martin Vodička",
+     "year": "2021",
+     "shows": "Proves non-normality of the tripod for every abelian group of even order at least 6, and normality for Z3 on every tree."
+    },
+    {
+     "title": "Normality of the Kimura 3-parameter model",
+     "url": "https://doi.org/10.1137/19M1250819",
+     "authors": "Martin Vodička",
+     "year": "2021",
+     "shows": "Proves the Z2 x Z2 model normal for every tree."
+    }
+   ]
   },
   {
    "id": "dontenbury2012.7",
@@ -1004,7 +1320,18 @@
    "text": "Prove that the 5 × 5 minors of the flattening along a reticulation-free clade do not vanish on networks without that clade, so that they can be used to distinguish networks.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 2 (Invariants for the General Markov Model), after Corollary 3, p. 68"
+   "state": "partial",
+   "at": "Section 2 (Invariants for the General Markov Model), after Corollary 3, p. 68",
+   "answer": "The 5x5 minors are known not to vanish on any network that displays a tree lacking the split A|B, and to vanish on every network in which one edge cuts off A, whether or not that part is free of reticulations; no paper gives the full characterisation for networks in between, and the authors' announced follow-up on networks under equivariant models has not appeared.",
+   "by": [
+    {
+     "title": "Phylogenetic Network Models as Graphical Models",
+     "url": "https://doi.org/10.1007/s11538-026-01695-3",
+     "authors": "Seth Sullivant",
+     "year": "2026",
+     "shows": "Theorem 7.11 proves that if some displayed tree of a network does not contain the split A|B, a generic distribution of the network has flattening rank at least min(k^|A|, k^|B|, k^2), so the (k+1)x(k+1) minors (5x5 for DNA) do not vanish on it; Theorem 7.8 shows they do vanish whenever a single edge separates A from B, even if that side contains reticulations."
+    }
+   ]
   },
   {
    "id": "casanellas2021.3",
@@ -1020,7 +1347,18 @@
    "text": "Conjecture 25: if N is the 3-sunlet network and |G| > 4, then the variety of N under the general group-based model has dimension lm + 1 (the upper bound of Proposition 12).",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 7 (Discussion), Conjecture 25, p. 31; anticipated in Section 4.1 after Proposition 13, p. 23"
+   "state": "partial",
+   "at": "Section 7 (Discussion), Conjecture 25, p. 31; anticipated in Section 4.1 after Proposition 13, p. 23",
+   "answer": "The conjecture is proved for groups of odd order at least 5; for groups of even order it is supported only by computer experiments.",
+   "by": [
+    {
+     "title": "Group-based phylogenetic models on 3-sunlet networks",
+     "url": "https://doi.org/10.1007/s11538-025-01506-1",
+     "authors": "Shelby Cox, Elizabeth Gross, Samuel Martin",
+     "year": "2025",
+     "shows": "Theorem 1.1 proves Conjecture 25 for every finite abelian group of odd order at least 5 (dimension 5l+1); groups of even order remain open, supported only by computations."
+    }
+   ]
   },
   {
    "id": "gross2023.2",
@@ -1034,14 +1372,43 @@
    "text": "Prove a full identifiability result for level-1 networks under group-based models, generalising Theorem 2 of Gross et al. (2021); for general G this needs an approach other than the dimension drop of the 3-sunlet.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 7 (Discussion), p. 31"
+   "state": "partial",
+   "at": "Section 7 (Discussion), p. 31",
+   "answer": "Identifiability of every level-1 network, up to where the reticulation sits in each triangle, is claimed in a preprint for the JC, K2P and K3P models; for groups of odd order at least 5 only partial distinguishability criteria are proved, and a full result for general group-based models is still missing.",
+   "by": [
+    {
+     "title": "Group-based phylogenetic models on 3-sunlet networks",
+     "url": "https://doi.org/10.1007/s11538-025-01506-1",
+     "authors": "Shelby Cox, Elizabeth Gross, Samuel Martin",
+     "year": "2025",
+     "shows": "Proposition 3.9 lifts the triangle-free restriction from the distinguishability criteria of Gross-Krone-Martin for general group-based models of odd order at least 5, but still only for pairs of networks with a suitable restricting leaf subset."
+    },
+    {
+     "title": "On Tree-Network Distinguishability and Full Identifiability of Phylogenetic Networks",
+     "url": "https://arxiv.org/abs/2607.12919",
+     "authors": "Jari Brits, Niels Holtgrefe, Leo van Iersel, Samuel Martin",
+     "year": "2026",
+     "shows": "Claims that level-1 semi-directed networks, triangles included (up to redirecting them), are identifiable at every point of a biologically reasonable parameter space under JC, K2P and K3P, which strengthens Theorem 2 of Gross et al. (2021) for the DNA models but not for general groups."
+    }
+   ]
   },
   {
    "id": "gross2023.4",
    "text": "For large enough G, is the dimension of the variety of every level-1 phylogenetic network (not only triangle-free ones) determined by its number of leaves and number of cycles?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 7 (Discussion), last paragraph, p. 31"
+   "state": "partial",
+   "at": "Section 7 (Discussion), last paragraph, p. 31",
+   "answer": "For groups of odd order at least 5 the dimension of every level-1 network is known and depends only on leaves and cycles; groups of even order, and group-based models with nontrivial symmetry, remain open.",
+   "by": [
+    {
+     "title": "Group-based phylogenetic models on 3-sunlet networks",
+     "url": "https://doi.org/10.1007/s11538-025-01506-1",
+     "authors": "Shelby Cox, Elizabeth Gross, Samuel Martin",
+     "year": "2025",
+     "shows": "Theorem 3.8 proves that every level-1 network, triangles included, has dimension (m - c)l + 1 under the general group-based model for any abelian group of odd order at least 5, so the dimension depends only on the numbers of leaves and cycles."
+    }
+   ]
   }
  ],
  "lean4-phylo-algebraic/cox2024": [
@@ -1094,14 +1461,43 @@
    "text": "Conjecture: the ideal J_n generated by all quadratic invariants of the CFN n-sunlet network ideal I_n equals I_n for all n ≥ 4 (verified for 4 ≤ n ≤ 7, open for n ≥ 8).",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5 (Open problems), Conjecture 5.1, p. 25; also Section 1, p. 3"
+   "state": "partial",
+   "at": "Section 5 (Open problems), Conjecture 5.1, p. 25; also Section 1, p. 3",
+   "answer": "Quadratic generation is proved on the statistically relevant affine patch for every n, so the conjecture holds up to saturation by q0; equality of the homogeneous ideals for n at least 8 is still open.",
+   "by": [
+    {
+     "title": "The Pfaffian Structure of CFN Phylogenetic Networks",
+     "url": "https://doi.org/10.1007/s00285-025-02330-w",
+     "authors": "Joseph Cummings, Elizabeth Gross, Benjamin Hollering, Samuel Martin, Ikenna Nometa",
+     "year": "2026",
+     "shows": "Proposition 3.16 proves that on the affine patch where the sum of coordinates is 1 the sunlet ideal is generated by quadratics for every n, so the conjecture holds up to saturation by q0; the authors call this a partial answer."
+    }
+   ]
   },
   {
    "id": "cummings2024.2",
    "text": "Conjecture: for n ≥ 5, dim I_n = 2n = dim J_n and the quadratic ideal J_n is prime (which would prove Conjecture 5.1).",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5 (Open problems), Conjecture 5.2, p. 25; evidence on p. 26"
+   "state": "partial",
+   "at": "Section 5 (Open problems), Conjecture 5.2, p. 25; evidence on p. 26",
+   "answer": "dim I_n = 2n is proved for n at least 5, and the quadratic ideal agrees with I_n once q0 is inverted, but whether J_n itself is prime of dimension 2n is still open.",
+   "by": [
+    {
+     "title": "Dimensions of Level-1 Group-Based Phylogenetic Networks",
+     "url": "https://doi.org/10.1007/s11538-024-01314-z",
+     "authors": "Elizabeth Gross, Robert Krone, Samuel Martin",
+     "year": "2024",
+     "shows": "Proposition 14 proves that the CFN n-sunlet variety has the expected affine dimension 2n for every n at least 5, the first part of the conjecture."
+    },
+    {
+     "title": "The Pfaffian Structure of CFN Phylogenetic Networks",
+     "url": "https://doi.org/10.1007/s00285-025-02330-w",
+     "authors": "Joseph Cummings, Elizabeth Gross, Benjamin Hollering, Samuel Martin, Ikenna Nometa",
+     "year": "2026",
+     "shows": "Propositions 3.11-3.12 and 3.16 show that, after inverting q0, the ideal of the affine patch is prime of dimension 2n - 1 and generated by quadrics, which is the conjecture away from the hyperplane q0 = 0."
+    }
+   ]
   },
   {
    "id": "cummings2024.3",
@@ -1261,7 +1657,18 @@
    "text": "Give a generating set for the ideal of the general Markov model variety of the tripod tree (the Salmon conjecture of [34]), which the authors restate as unknown.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 3.2.1, after Lemma 3.4, p. 774"
+   "state": "partial",
+   "at": "Section 3.2.1, after Lemma 3.4, p. 774",
+   "answer": "Equations cutting out the tripod variety as a set have been known since 2012; a generating set of its ideal is still unknown, though a 2026 preprint proves new structural results on the variety and proposes a route to its ideal.",
+   "by": [
+    {
+     "title": "A proof of the set-theoretic version of the salmon conjecture",
+     "url": "https://doi.org/10.1016/j.jalgebra.2012.01.017",
+     "authors": "Shmuel Friedland, Elizabeth Gross",
+     "year": "2012",
+     "shows": "Proves that polynomials of degrees 5, 6 and 9 cut out the variety of 4x4x4 tensors of border rank at most 4 (the general Markov tripod variety) set-theoretically, without showing that they generate its ideal."
+    }
+   ]
   }
  ],
  "lean4-phylo-algebraic/cummings2025": [
@@ -1358,7 +1765,53 @@
    "text": "Gain a full mathematical understanding of the essential uniqueness of canonical (trilinear) decomposition, the property behind INDSCAL's fixed orientation, of which the paper's sufficient conditions are only a part.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section I (Introduction), 'Application to Statistics', p. 101"
+   "state": "partial",
+   "at": "Section I (Introduction), 'Application to Statistics', p. 101",
+   "answer": "Uniqueness of the canonical decomposition is understood in many cases (necessary and sufficient conditions for few components or a full-column-rank factor, the sharpness of Kruskal's inequality, wide generic ranges), but there is still no complete characterization of when it is essentially unique.",
+   "by": [
+    {
+     "title": "On uniqueness in CANDECOMP/PARAFAC",
+     "url": "https://doi.org/10.1007/BF02294992",
+     "authors": "Jos M. F. ten Berge, Nicholas D. Sidiropoulos",
+     "year": "2002",
+     "shows": "Kruskal's sufficient condition is also necessary for essential uniqueness when the decomposition has two or three components, but not beyond."
+    },
+    {
+     "title": "Kruskal's Permutation Lemma and the Identification of CANDECOMP/PARAFAC and Bilinear Models with Constant Modulus Constraints",
+     "url": "https://doi.org/10.1109/TSP.2004.832022",
+     "authors": "Tao Jiang, Nicholas D. Sidiropoulos",
+     "year": "2004",
+     "shows": "Gives necessary and sufficient conditions for uniqueness when one factor matrix has full column rank."
+    },
+    {
+     "title": "On Generic Identifiability of 3-Tensors of Small Rank",
+     "url": "https://doi.org/10.1137/110829180",
+     "authors": "Luca Chiantini, Giorgio Ottaviani",
+     "year": "2012",
+     "shows": "Proves generic uniqueness for a x b x c tensors of rank up to (a+1)(b+1)/16, far beyond Kruskal's range, and lists the small formats where it fails."
+    },
+    {
+     "title": "Kruskal's uniqueness inequality is sharp",
+     "url": "https://doi.org/10.1016/j.laa.2011.05.041",
+     "authors": "Harm Derksen",
+     "year": "2013",
+     "shows": "Shows Kruskal's k-rank inequality cannot be weakened: there are non-unique decompositions with k-rank sum one less than Kruskal's bound."
+    },
+    {
+     "title": "On the Uniqueness of the Canonical Polyadic Decomposition of Third-Order Tensors, Part II: Uniqueness of the Overall Decomposition",
+     "url": "https://doi.org/10.1137/120877258",
+     "authors": "Ignat Domanov, Lieven De Lathauwer",
+     "year": "2013",
+     "shows": "Gives uniqueness conditions weaker than Kruskal's (via compound matrices) when no factor matrix has full column rank, including for INDSCAL."
+    },
+    {
+     "title": "Generic Uniqueness Conditions for the Canonical Polyadic Decomposition and INDSCAL",
+     "url": "https://doi.org/10.1137/140970276",
+     "authors": "Ignat Domanov, Lieven De Lathauwer",
+     "year": "2015",
+     "shows": "Gives conditions guaranteeing uniqueness of generic CP and INDSCAL decompositions, relaxing earlier INDSCAL bounds."
+    }
+   ]
   },
   {
    "id": "kruskal1977.2",
@@ -1397,14 +1850,57 @@
    "text": "Describe fully the image of the stochastic parameter space under the general Markov parameterization map, or, as a more tractable but still difficult problem, the image of the complex parameter space.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 8 (Geometric viewpoint), p. 127"
+   "state": "partial",
+   "at": "Section 8 (Geometric viewpoint), p. 127",
+   "answer": "Explicit equalities and inequalities describe the image of nonsingular parameters (complex, real, positive or stochastic) for any number of states on any tree, and the whole stochastic image for 2 states; the image of singular parameters for 3 or more states is not described.",
+   "by": [
+    {
+     "title": "Implicit inequality constraints in a binary tree model",
+     "url": "https://doi.org/10.1214/11-EJS640",
+     "authors": "Piotr Zwiernik, Jim Q. Smith",
+     "year": "2011",
+     "shows": "Gives the full description, by equations and inequalities, of the model space of the 2-state latent tree (general Markov) model."
+    },
+    {
+     "title": "A Semialgebraic Description of the General Markov Model on Phylogenetic Trees",
+     "url": "https://doi.org/10.1137/120901568",
+     "authors": "Elizabeth S. Allman, John A. Rhodes, Amelia Taylor",
+     "year": "2014",
+     "shows": "Gives complete semialgebraic descriptions of the images of nonsingular complex, real, positive and stochastic parameters of the k-state general Markov model on any tree, and of all parameters for k = 2."
+    }
+   ]
   },
   {
    "id": "allman2004.2",
    "text": "Find an explicit set of polynomials proven to generate the phylogenetic ideal of the general Markov model; already for three taxa this asks for the generators of the ideal of the κ-secant variety of the Segre product of three copies of P^(κ−1).",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 8 (Geometric viewpoint), pp. 127–128"
+   "state": "partial",
+   "at": "Section 8 (Geometric viewpoint), pp. 127–128",
+   "answer": "The ideal for any tree is generated by the ideals of the flattenings at its vertices, so everything reduces to the 3-leaf tree, and explicit generators follow for 2 and 3 states. For 4 states (DNA), explicit polynomials define the 3-leaf variety only as a set; a generating set of its ideal (the salmon conjecture) is unknown, and so is one for more states.",
+   "by": [
+    {
+     "title": "Phylogenetic ideals and varieties for the general Markov model",
+     "url": "https://doi.org/10.1016/j.aam.2006.10.002",
+     "authors": "Elizabeth S. Allman, John A. Rhodes",
+     "year": "2008",
+     "shows": "Determines the full ideal of the 2-state model on any trivalent tree (3 x 3 edge-flattening minors) and reduces the k-state problem to the 3-leaf tree, whose ideal is known for k = 3."
+    },
+    {
+     "title": "On the ideals of equivariant tree models",
+     "url": "https://doi.org/10.1007/s00208-008-0320-6",
+     "authors": "Jan Draisma, Jochen Kuttler",
+     "year": "2009",
+     "shows": "Proves that the ideal of the general Markov model on any tree is generated by the ideals of its flattenings at vertices, so generators reduce to the star trees ideal-theoretically."
+    },
+    {
+     "title": "A proof of the set-theoretic version of the salmon conjecture",
+     "url": "https://doi.org/10.1016/j.jalgebra.2012.01.017",
+     "authors": "Shmuel Friedland, Elizabeth Gross",
+     "year": "2012",
+     "shows": "Gives explicit polynomials of degrees 5, 6 and 9 that cut out the 4-state 3-leaf variety (4 x 4 x 4 tensors of border rank at most 4) as a set."
+    }
+   ]
   }
  ],
  "lean4-phylo-algebraic/evans2004": [
@@ -1486,9 +1982,17 @@
    "text": "Is the GTR + Γ + I model identifiable (tree topology and numerical parameters)? The authors conjecture identifiability for generic parameters and make no guess for all parameters.",
    "kind": "theoretical",
    "tag": "problem",
-   "state": "claimed",
+   "state": "solved",
    "at": "Section 7 (Open problems), first paragraph, p. 244",
+   "answer": "The 4-state GTR+Γ+I model is identifiable, tree and all numerical parameters, for generic parameters, as the authors conjectured: pairwise distributions already suffice when the rate matrix has two or more distinct nonzero eigenvalues and the tree has three or more distinct pairwise distances. The remaining cases, such as F81-type rate matrices or trees with too few distinct distances, are unsettled.",
    "by": [
+    {
+     "title": "On Rogers' Proof of Identifiability for the GTR + Γ + I Model",
+     "url": "https://doi.org/10.1093/sysbio/syr023",
+     "authors": "Juanjuan Chai, Elizabeth A. Housworth",
+     "year": "2011",
+     "shows": "Proves that the tree, branch lengths, GTR rate matrix, gamma shape and proportion of invariable sites are identifiable for generic parameters (rate matrix with two or more distinct nonzero eigenvalues, tree with three or more distinct pairwise distances)."
+    },
     {
      "title": "Four taxa identify reversible DNA evolution with gamma rates and invariant sites",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/allman2008-gamma.1-f81-gamma-invariant",
@@ -1517,9 +2021,17 @@
    "text": "Is Rogers' claim true that the four-state GTR + Γ + I model, with unknown mixing and Γ shape parameters, is identifiable from the joint distributions of pairs of taxa, at least for generic parameters? The authors suspect so but could not establish it by his methods.",
    "kind": "theoretical",
    "tag": "problem",
-   "state": "claimed",
+   "state": "solved",
    "at": "Section 1 (Introduction), p. 230; Appendix A.1, p. 246",
+   "answer": "Rogers' claim holds for generic parameters: pairwise comparisons identify all GTR+Γ+I parameters except for F81-type rate matrices or trees with too few distinct pairwise distances.",
    "by": [
+    {
+     "title": "On Rogers' Proof of Identifiability for the GTR + Γ + I Model",
+     "url": "https://doi.org/10.1093/sysbio/syr023",
+     "authors": "Juanjuan Chai, Elizabeth A. Housworth",
+     "year": "2011",
+     "shows": "Completes Rogers' argument: the 4-state GTR+Γ+I model with unknown invariable-site proportion and gamma shape is identifiable from pairwise joint distributions for generic parameters."
+    },
     {
      "title": "Identifying gamma rate variation from three taxa without a molecular clock",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/allman2008-gamma.3-pairwise-rate-calibration",
@@ -1574,7 +2086,43 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 7 (Open problems), last paragraph, p. 244",
+   "answer": "Identifiability is established for covarion models with fewer classes than observable states and for several kinds of mixtures (many classes on large trees, two-tree and three-class group-based mixtures), but not for general mixtures or for covarion models with many classes.",
    "by": [
+    {
+     "title": "The Identifiability of Covarion Models in Phylogenetics",
+     "url": "https://doi.org/10.1109/TCBB.2008.52",
+     "authors": "Elizabeth S. Allman, John A. Rhodes",
+     "year": "2009",
+     "shows": "Proves generic identifiability of the tree and all numerical parameters of general covarion models when the number of classes is smaller than the number of observable states."
+    },
+    {
+     "title": "Identifiability of Large Phylogenetic Mixture Models",
+     "url": "https://doi.org/10.1007/s11538-011-9672-2",
+     "authors": "John A. Rhodes, Seth Sullivant",
+     "year": "2012",
+     "shows": "Proves generic identifiability of tree and numerical parameters for general Markov mixtures on large trees with many classes."
+    },
+    {
+     "title": "Identifiability of Two-Tree Mixtures for Group-Based Models",
+     "url": "https://doi.org/10.1109/TCBB.2010.79",
+     "authors": "Elizabeth S. Allman, Sonja Petrović, John A. Rhodes, Seth Sullivant",
+     "year": "2011",
+     "shows": "Proves generic identifiability of the tree topologies in 2-tree mixtures of the 4-state group-based models (Jukes-Cantor, Kimura)."
+    },
+    {
+     "title": "Identifiability of 3-class Jukes-Cantor mixtures",
+     "url": "https://doi.org/10.1016/j.aam.2014.12.003",
+     "authors": "Colby Long, Seth Sullivant",
+     "year": "2015",
+     "shows": "Proves generic identifiability of the tree parameters in 3-class Jukes-Cantor mixtures."
+    },
+    {
+     "title": "Identifiability of Large Phylogenetic Mixtures for Many Phylogenetic Model Structures",
+     "url": "https://doi.org/10.1007/s11538-026-01782-5",
+     "authors": "Bryson Kagy, Seth Sullivant",
+     "year": "2026",
+     "shows": "Extends the large-mixture identifiability theorem to Jukes-Cantor, Kimura 2- and 3-parameter and strand symmetric mixtures."
+    },
     {
      "title": "Identifying covarion trees with arbitrarily many hidden classes",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/allman2006.1-covarion-identifiability",
@@ -1621,7 +2169,29 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 1 (Introduction), p. 19",
+   "answer": "The continuous-gamma models GTR+Γ and GTR+Γ+I are identifiable, rate-distribution parameters included, for generic parameters; the discretized-gamma versions used in software are not covered.",
    "by": [
+    {
+     "title": "Identifiability of a Markovian Model of Molecular Evolution with Gamma-Distributed Rates",
+     "url": "https://doi.org/10.1239/aap/1208358894",
+     "authors": "Elizabeth S. Allman, Cécile Ané, John A. Rhodes",
+     "year": "2008",
+     "shows": "Proves GTR+Γ identifiable (tree, rate matrix, branch lengths and gamma shape) for generic parameters, and for all parameters with 4 states."
+    },
+    {
+     "title": "Rate-variation need not defeat phylogenetic inference through pairwise sequence comparisons",
+     "url": "https://doi.org/10.1016/j.jtbi.2009.12.022",
+     "authors": "Jihua Wu, Edward Susko",
+     "year": "2010",
+     "shows": "Shows GTR+Γ parameters are identifiable from pairwise distributions, and that an arbitrary rate distribution is identifiable from pairwise distributions at all distances when the rate matrix has two or more distinct nonzero eigenvalues."
+    },
+    {
+     "title": "On Rogers' Proof of Identifiability for the GTR + Γ + I Model",
+     "url": "https://doi.org/10.1093/sysbio/syr023",
+     "authors": "Juanjuan Chai, Elizabeth A. Housworth",
+     "year": "2011",
+     "shows": "Proves GTR+Γ+I identifiable, including the gamma shape and invariable-site proportion, for generic parameters."
+    },
     {
      "title": "Four taxa identify reversible DNA evolution with gamma rates and invariant sites",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/allman2008-gamma.1-f81-gamma-invariant",
@@ -1638,9 +2208,17 @@
    "text": "Does Theorem 3.1 (pairwise sequence comparisons cannot distinguish trees when the gamma shape parameter is unknown) remain true when the equal input model is replaced by the GTR model with any fixed, given rate matrix R? The author thinks this quite likely.",
    "kind": "theoretical",
    "tag": "problem",
-   "state": "claimed",
+   "state": "solved",
    "at": "Section 4 (Concluding comments), p. 472",
+   "answer": "Theorem 3.1 does not extend to GTR in general: it holds only for rate matrices with a single distinct nonzero eigenvalue (F81, Jukes-Cantor), while matrices such as HKY85, TN93, JTT or WAG make the gamma shape identifiable from pairwise data.",
    "by": [
+    {
+     "title": "Rate-variation need not defeat phylogenetic inference through pairwise sequence comparisons",
+     "url": "https://doi.org/10.1016/j.jtbi.2009.12.022",
+     "authors": "Jihua Wu, Edward Susko",
+     "year": "2010",
+     "shows": "Answers Steel's question negatively: for a fixed GTR rate matrix with two or more distinct nonzero eigenvalues, one pairwise distribution determines the distance and the gamma shape, so pairwise comparisons do distinguish trees; the non-identifiability needs a single nonzero eigenvalue, as in the equal-input model."
+    },
     {
      "title": "Identifying gamma rate variation from three taxa without a molecular clock",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/allman2008-gamma.3-pairwise-rate-calibration",
