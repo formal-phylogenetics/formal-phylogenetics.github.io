@@ -267,14 +267,43 @@
    "text": "Are there other absolute fast-converging methods for True Tree Selection besides SQS?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5 (Conclusions), p. 193"
+   "state": "partial",
+   "at": "Section 5 (Conclusions), p. 193",
+   "answer": "Nakhleh et al. (2001) proposed threshold support as a selection criterion and state without proof that DCM-NJ with it is absolute fast converging. Maximum likelihood picks the true tree from polynomial-length sequences under the CFN model, and by a stated extension under r-state symmetric models, when its search is restricted to discretized branch lengths in a known range [f, g] (Roch and Sly 2017). Because that search uses f and g, the guarantee is relative, not absolute. No criterion other than SQS has been proved absolute fast converging for True Tree Selection under the General Markov model.",
+   "by": [
+    {
+     "title": "Designing fast converging phylogenetic methods",
+     "url": "https://doi.org/10.1093/bioinformatics/17.suppl_1.s190",
+     "authors": "Luay Nakhleh, Usman Roshan, Katherine St. John, Jerry Sun, Tandy Warnow",
+     "year": "2001",
+     "shows": "Defines a second criterion for choosing among the candidate trees, threshold support (the number of thresholds w at which every quartet of diameter w agrees with the tree), and states that DCM-NJ with it is provably absolute fast converging, alongside DCM-NJ with SQS."
+    },
+    {
+     "title": "Phase transition in the sample complexity of likelihood-based phylogeny inference",
+     "url": "https://doi.org/10.1007/s00440-017-0793-x",
+     "authors": "Sebastien Roch, Allan Sly",
+     "year": "2017",
+     "shows": "Proves that maximum likelihood over trees with bounded, discretized branch lengths returns the true tree from sequences of length polynomial in n under r-state symmetric models, so choosing the likelihood optimum from any candidate set that contains the true tree has the guarantee under those models."
+    }
+   ]
   },
   {
    "id": "warnow2001.2",
    "text": "Is maximum likelihood an absolute fast-converging method for True Tree Selection?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5 (Conclusions), p. 193"
+   "state": "partial",
+   "at": "Section 5 (Conclusions), p. 193",
+   "answer": "Maximum likelihood returns the true tree from sequences of polynomial length under the CFN model when the likelihood is maximized over discretized branch lengths in a known range [f, g] (Roch and Sly 2017). The authors state that the extension to r-state symmetric models such as Jukes-Cantor is straightforward. Because that search uses f and g, this is a relative, not an absolute, fast-convergence guarantee. Whether ML with unrestricted branch lengths is absolute fast converging for True Tree Selection is open, under these models and under the General Markov model.",
+   "by": [
+    {
+     "title": "Phase transition in the sample complexity of likelihood-based phylogeny inference",
+     "url": "https://doi.org/10.1007/s00440-017-0793-x",
+     "authors": "Sebastien Roch, Allan Sly",
+     "year": "2017",
+     "shows": "Proves that the maximum-likelihood tree, searched over bounded and discretized branch lengths, equals the true tree with high probability from sequences of length polynomial in n (logarithmic below the Kesten-Stigum threshold) under the r-state symmetric model, which includes Jukes-Cantor; hence ML picks the true tree out of any set containing it under that model."
+    }
+   ]
   },
   {
    "id": "warnow2001.3",
@@ -290,21 +319,54 @@
    "text": "Is neighbor joining (NJ) absolute fast converging under the Jukes-Cantor and K2P+Gamma models, given that the only proven upper bound on its convergence rate is exponential?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 'Comparing AFC methods to NJ', 'Comparison to NJ', p. S194"
+   "state": "claimed",
+   "at": "Section 'Comparing AFC methods to NJ', 'Comparison to NJ', p. S194",
+   "answer": "Lacey and Chang (2006) argue that neighbor joining is not absolute fast converging. They work on caterpillar trees under the two-state Cavender-Farris model. For sequences of any polynomial length, they show that the standard deviation of the NJ criterion's margin between a cherry and a non-neighboring pair grows faster than its mean. Their conclusion that NJ then fails with probability near one half rests on an unproved assumption that this margin's distribution is well behaved. The Jukes-Cantor and K2P+Gamma models are not treated. Later papers cite the result as showing that NJ needs exponentially long sequences.",
+   "by": [
+    {
+     "title": "A signal-to-noise analysis of phylogeny estimation by neighbor-joining: Insufficiency of polynomial length sequences",
+     "url": "https://doi.org/10.1016/j.mbs.2005.11.003",
+     "authors": "Michelle R. Lacey, Joseph T. Chang",
+     "year": "2006",
+     "shows": "Shows that on caterpillar trees with fixed branch lengths, for sequences of any polynomial length in n, the NJ criterion is likely to be minimized by a non-neighboring pair at the first step, so NJ is not fast converging and Atteson's exponential bound cannot be improved in general."
+    }
+   ]
   },
   {
    "id": "nakhleh2001.2",
    "text": "Conjecture: NJ's convergence rate is polynomial in n rather than exponential, in which case DCM*-NJ, DCM-NJ+TS and perhaps DCM-NJ+ML would have convergence rates bounded by a polynomial in O(log log n) on random trees, explaining their flat error curves as the number of taxa grows.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 'Very large datasets', end of 'Discussion', p. S197"
+   "state": "partial",
+   "at": "Section 'Very large datasets', end of 'Discussion', p. S197",
+   "answer": "The conjecture rests on NJ converging from polynomial-length sequences. Lacey and Chang (2006) argue that it does not on caterpillar trees. Their argument uses the two-state Cavender-Farris model, and its last step rests on an unproved assumption about the distribution of the NJ criterion. So the proposed explanation of the flat error curves fails in the worst case. The convergence rates of DCM*-NJ, DCM-NJ+TS and DCM-NJ+ML on random trees were not determined.",
+   "by": [
+    {
+     "title": "A signal-to-noise analysis of phylogeny estimation by neighbor-joining: Insufficiency of polynomial length sequences",
+     "url": "https://doi.org/10.1016/j.mbs.2005.11.003",
+     "authors": "Michelle R. Lacey, Joseph T. Chang",
+     "year": "2006",
+     "shows": "Proves that NJ's sequence-length requirement is not polynomial in n in the worst case (caterpillar trees), so the premise of the conjecture, that NJ's convergence rate is polynomial, is false."
+    }
+   ]
   },
   {
    "id": "nakhleh2001.3",
    "text": "Is DCM-NJ+ML, which is statistically consistent but has no known bound on its convergence rate, absolute fast converging?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 'New methods', p. S195; restated p. S196"
+   "state": "partial",
+   "at": "Section 'New methods', p. S195; restated p. S196",
+   "answer": "No paper states that DCM-NJ+ML is absolute fast converging. Roch and Sly (2017) bound by a polynomial the sequence length that maximum likelihood needs under the CFN model, and by a stated extension under r-state symmetric models including Jukes-Cantor. The bound holds only for a likelihood maximized over discretized branch lengths in a known range [f, g]. Selecting among DCM-NJ's candidate trees with that restricted ML would give a relative, not an absolute, guarantee. The free-branch-length ML and the K2P+Gamma model used in the paper are not covered.",
+   "by": [
+    {
+     "title": "Phase transition in the sample complexity of likelihood-based phylogeny inference",
+     "url": "https://doi.org/10.1007/s00440-017-0793-x",
+     "authors": "Sebastien Roch, Allan Sly",
+     "year": "2017",
+     "shows": "Proves that maximum likelihood over bounded, discretized branch lengths returns the true tree from polynomial-length sequences under r-state symmetric models; since DCM-NJ's first phase yields a set containing the true tree from polynomial-length sequences, ML selection from that set then returns the true tree."
+    }
+   ]
   },
   {
    "id": "nakhleh2001.4",
@@ -334,7 +396,32 @@
    "text": "For many (maybe most) tree-indexed Markov chains, does the location of the data on the boundary play a crucial role in reconstruction, that is, is the reconstruction threshold strictly below the count-reconstruction (Kesten–Stigum) threshold dλ₂²(M) = 1?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Abstract, p. 285"
+   "state": "partial",
+   "at": "Abstract, p. 285",
+   "answer": "Reconstruction strictly below the Kesten-Stigum bound is proved for sufficiently asymmetric binary channels (Mossel 2001) and for Potts models with at least five states (Sly 2011; Mossel, Sly and Sohn 2023). The bound is the exact threshold for roughly symmetric binary channels (Borgs, Chayes, Mossel and Roch 2006) and for the 3- and 4-state Potts models on trees of large degree (Sly 2011; Mossel, Sly and Sohn 2023). The informal claim about most chains has no precise answer.",
+   "by": [
+    {
+     "title": "Reconstruction for the Potts model",
+     "url": "https://doi.org/10.1214/10-AOP584",
+     "authors": "Allan Sly",
+     "year": "2011",
+     "shows": "Proves the Kesten-Stigum bound is not the reconstruction threshold for the q-state Potts model when q is at least 5, but is the exact threshold for q = 3 on regular trees of large degree."
+    },
+    {
+     "title": "The Kesten-Stigum Reconstruction Bound Is Tight for Roughly Symmetric Binary Channels",
+     "url": "https://doi.org/10.1109/FOCS.2006.76",
+     "authors": "Christian Borgs, Jennifer Chayes, Elchanan Mossel, Sebastien Roch",
+     "year": "2006",
+     "shows": "Proves the Kesten-Stigum bound is the exact reconstruction threshold for binary asymmetric channels with small enough asymmetry on the b-ary tree."
+    },
+    {
+     "title": "Exact Phase Transitions for Stochastic Block Models and Reconstruction on Trees",
+     "url": "https://doi.org/10.1145/3564246.3585155",
+     "authors": "Elchanan Mossel, Allan Sly, Youngtak Sohn",
+     "year": "2023",
+     "shows": "Proves that on Galton-Watson trees the Kesten-Stigum bound is sharp for q = 3 and q = 4 at large mean degree and not sharp for q at least 5, and that in the antiferromagnetic 4-state case tightness depends on the degree."
+    }
+   ]
   }
  ],
  "lean4-phylo-statistics/moret2002": [
@@ -357,7 +444,25 @@
    "text": "Compare maximum-likelihood methods with the maximum-parsimony methods and determine their sequence-length requirements, about which next to nothing is known.",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Section 6.2 (Future Work), p. 355"
+   "state": "partial",
+   "at": "Section 6.2 (Future Work), p. 355",
+   "answer": "Theory bounds the sequence length maximum likelihood needs. The bound is polynomial in the number of taxa in general and logarithmic below the Kesten-Stigum threshold, under symmetric substitution models with branch lengths discretized in a known range (Roch and Sly 2017). Williams and Moret (2003) measured four likelihood methods on simulated K2P+Gamma birth-death trees of 20 to 60 taxa with 100 to 1600 sites. They compared them with neighbor joining but not with maximum-parsimony methods. No direct experimental comparison of the sequence-length requirements of ML and MP methods was found.",
+   "by": [
+    {
+     "title": "Phase transition in the sample complexity of likelihood-based phylogeny inference",
+     "url": "https://doi.org/10.1007/s00440-017-0793-x",
+     "authors": "Sebastien Roch, Allan Sly",
+     "year": "2017",
+     "shows": "Proves that maximum likelihood needs sequences of length polynomial in the number of taxa in general and logarithmic below the Kesten-Stigum threshold, under r-state symmetric models with discretized branch lengths."
+    },
+    {
+     "title": "An investigation of phylogenetic likelihood methods",
+     "url": "https://doi.org/10.1109/BIBE.2003.1188932",
+     "authors": "Tiffani L. Williams, Bernard M. E. Moret",
+     "year": "2003",
+     "shows": "Simulates likelihood-based methods (fastDNAml, MrBayes, PAUP*-ML, TREE-PUZZLE) on random birth-death trees deviated from ultrametricity under K2P+Gamma, varying sequence length and number of taxa, with NJ as the baseline."
+    }
+   ]
   },
   {
    "id": "moret2002.4",
@@ -387,28 +492,100 @@
    "text": "Find the critical value δc for reconstruction for the three-state Potts model on the b-ary tree.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 8.1 (Critical values), Problem 1, p. 842"
+   "state": "partial",
+   "at": "Section 8.1 (Critical values), Problem 1, p. 842",
+   "answer": "For large b the critical value is known: reconstruction holds exactly when b(1-3*delta)^2 > 1 (Sly 2011). For small b, such as the binary tree, the critical value of the 3-state Potts model is still unknown.",
+   "by": [
+    {
+     "title": "Reconstruction for the Potts model",
+     "url": "https://doi.org/10.1214/10-AOP584",
+     "authors": "Allan Sly",
+     "year": "2011",
+     "shows": "Proves that for the 3-state Potts model on the b-ary tree with b large enough, the reconstruction threshold is the Kesten-Stigum bound, in both the ferromagnetic and antiferromagnetic cases, with non-reconstruction at the bound."
+    },
+    {
+     "title": "Exact Phase Transitions for Stochastic Block Models and Reconstruction on Trees",
+     "url": "https://doi.org/10.1145/3564246.3585155",
+     "authors": "Elchanan Mossel, Allan Sly, Youngtak Sohn",
+     "year": "2023",
+     "shows": "Extends this to Galton-Watson trees of large mean degree: for q = 3 there is non-reconstruction whenever d*lambda^2 <= 1."
+    }
+   ]
   },
   {
    "id": "mossel2003.3",
    "text": "Find the critical value for reconstruction for asymmetric binary channels (the Ising model with an external field) on the b-ary tree.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 8.1 (Critical values), after Problem 1, p. 842"
+   "state": "partial",
+   "at": "Section 8.1 (Critical values), after Problem 1, p. 842",
+   "answer": "The critical value is known for roughly symmetric binary channels (it is the Kesten-Stigum bound) and asymptotically for large degree; for general asymmetric binary channels on a fixed b-ary tree it is still unknown.",
+   "by": [
+    {
+     "title": "The Kesten-Stigum Reconstruction Bound Is Tight for Roughly Symmetric Binary Channels",
+     "url": "https://doi.org/10.1109/FOCS.2006.76",
+     "authors": "Christian Borgs, Jennifer Chayes, Elchanan Mossel, Sebastien Roch",
+     "year": "2006",
+     "shows": "Proves that the Kesten-Stigum bound is the exact reconstruction threshold for binary asymmetric channels on the b-ary tree when the asymmetry is small enough."
+    },
+    {
+     "title": "Large Degree Asymptotics and the Reconstruction Threshold of the Asymmetric Binary Channels",
+     "url": "https://doi.org/10.1007/s10955-019-02228-0",
+     "authors": "Wenjian Liu, Ning Ning",
+     "year": "2019",
+     "shows": "Determines, on trees of large degree, how small the asymmetry must be for the Kesten-Stigum bound to be the threshold, and gives the large-degree asymptotics of the threshold."
+    }
+   ]
   },
   {
    "id": "mossel2003.4",
    "text": "For proper colorings with q colours (the channel (78)), for which b is the reconstruction problem on the b-ary tree solvable? It is unsolvable for b ≤ q − 1 and solvable for b ≥ (1 + ε)q log q when q is large.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 8.1 (Critical values), Problem 2, p. 842"
+   "state": "partial",
+   "at": "Section 8.1 (Critical values), Problem 2, p. 842",
+   "answer": "For large q the threshold is pinned down up to an additive constant times q: reconstruction for b >= q[log q + log log q + 1 + o(1)] and non-reconstruction for b <= q[log q + log log q + 1 - log 2 - o(1)]. For fixed q the exact set of b for which reconstruction holds is still unknown.",
+   "by": [
+    {
+     "title": "Reconstruction of Random Colourings",
+     "url": "https://doi.org/10.1007/s00220-009-0783-7",
+     "authors": "Allan Sly",
+     "year": "2009",
+     "shows": "Proves non-reconstruction for proper q-colourings of the b-ary tree when b <= q[log q + log log q + 1 - log 2 - o(1)], close to the reconstruction bound b >= q[log q + log log q + 1 + o(1)]."
+    },
+    {
+     "title": "Reconstruction for Colorings on Trees",
+     "url": "https://doi.org/10.1137/090755783",
+     "authors": "Nayantara Bhatnagar, Juan Vera, Eric Vigoda, Dror Weitz",
+     "year": "2011",
+     "shows": "Proves non-reconstruction for colourings when q = C b / ln b with C > 1, establishing that the threshold is b ~ q ln q to first order."
+    },
+    {
+     "title": "Non-linear Log-Sobolev Inequalities for the Potts Semigroup and Applications to Reconstruction Problems",
+     "url": "https://doi.org/10.1007/s00220-023-04851-1",
+     "authors": "Yuzhou Gu, Yury Polyanskiy",
+     "year": "2023",
+     "shows": "Proves that reconstruction of a q-colouring needs branching number at least (1-o(1)) q log q, on general trees, by an information-theoretic argument."
+    }
+   ]
   },
   {
    "id": "mossel2003.5",
    "text": "Robust phase transition: for all M and b with bλ₂²(M) < 1, is there an m such that, when each boundary symbol is further passed through M^m, the root becomes asymptotically unreconstructible (sup over i, j of lim DV(P^i_{n,m}, P^j_{n,m}) = 0)?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 8.2 (Soft inputs: robust phase transitions), Conjecture 1, pp. 842–843"
+   "state": "solved",
+   "at": "Section 8.2 (Soft inputs: robust phase transitions), Conjecture 1, pp. 842–843",
+   "answer": "Janson and Mossel (2004) proved the conjecture: below the Kesten-Stigum bound, sufficiently strong fixed noise at the leaves makes the root unreconstructible, so the robust reconstruction threshold is B|lambda2|^2 = 1.",
+   "by": [
+    {
+     "title": "Robust reconstruction on trees is determined by the second eigenvalue",
+     "url": "https://doi.org/10.1214/009117904000000153",
+     "authors": "Svante Janson, Elchanan Mossel",
+     "year": "2004",
+     "shows": "Proves (Theorem 1.2(i)) that for an ergodic chain on the B-ary tree with B|lambda2(M)|^2 < 1 there is k* such that for all k > k*, applying M^k to each leaf symbol makes max_{i,j} lim_n D_V = 0, which is this conjecture; it also proves the analogue for other noise models and for general trees with the branching number."
+    }
+   ]
   },
   {
    "id": "mossel2003.6",
@@ -424,14 +601,64 @@
    "text": "For Markov random fields with a single order parameter θ and critical value θc on the (b + 1)-regular tree, is the minimal number of samples needed to reconstruct phylogenies on n leaves (internal degrees at least b + 1) equal to (c(θ) + o(1)) log n when all edges have θ(e) ≥ θ > θc, and n^(c(θ)+o(1)) when all edges have θ(e) ≤ θ < θc? A formal version must also specify how order is measured (extremality of the free measure, or θ(M) = |λ2(M)| with bθc² = 1).",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 1.2 (A conjecture), Conjecture 1.2, pp. 2381–2382"
+   "state": "partial",
+   "at": "Section 1.2 (A conjecture), Conjecture 1.2, pp. 2381–2382",
+   "answer": "For the CFN model on binary trees the two regimes hold in order of magnitude. When every mutation probability is below the critical value, O(log n) samples suffice if branch lengths are discretized (Daskalakis, Mossel and Roch 2011), and above it polynomially many are needed (Mossel 2004). For GTR models, O(log n) suffices below the Kesten-Stigum bound, again with discretized branch lengths (Roch 2010). For some models it also suffices somewhat above that bound, and polynomial length is needed above the ancestral-reconstruction threshold (Mossel, Roch and Sly 2011). Three questions are open: the sharp constants c(theta), non-balanced trees of higher degree, and where the transition lies for models whose reconstruction threshold differs from the Kesten-Stigum bound.",
+   "by": [
+    {
+     "title": "Evolutionary trees and the Ising model on the Bethe lattice: a proof of Steel's conjecture",
+     "url": "https://doi.org/10.1007/s00440-009-0246-2",
+     "authors": "Constantinos Daskalakis, Elchanan Mossel, Sebastien Roch",
+     "year": "2011",
+     "shows": "Proves for the CFN model on general binary trees with discretized branch lengths that O(log n) samples suffice when all mutation probabilities are below the critical value, matching the conjecture's first regime."
+    },
+    {
+     "title": "Toward Extracting All Phylogenetic Information from Matrices of Evolutionary Distances",
+     "url": "https://doi.org/10.1126/science.1182300",
+     "authors": "Sebastien Roch",
+     "year": "2010",
+     "shows": "Proves that a distance-based method reconstructs the tree from O(log n)-length sequences below the Kesten-Stigum bound, for Jukes-Cantor and GTR models."
+    },
+    {
+     "title": "On the Inference of Large Phylogenies with Long Branches: How Long Is Too Long?",
+     "url": "https://doi.org/10.1007/s11538-010-9584-6",
+     "authors": "Elchanan Mossel, Sebastien Roch, Allan Sly",
+     "year": "2011",
+     "shows": "Shows for GTR models that O(log n) length can suffice for some branch lengths beyond the Kesten-Stigum bound and that polynomial length is necessary above the ancestral-reconstruction threshold."
+    },
+    {
+     "title": "Phase transition in the sample complexity of likelihood-based phylogeny inference",
+     "url": "https://doi.org/10.1007/s00440-017-0793-x",
+     "authors": "Sebastien Roch, Allan Sly",
+     "year": "2017",
+     "shows": "Proves for r-state symmetric models that maximum likelihood needs O(log n) samples below the Kesten-Stigum threshold and polynomially many in general."
+    }
+   ]
   },
   {
    "id": "mossel2004.2",
    "text": "Prove the analogue of Theorem 1.5 (logarithmic sample complexity for the CFN model when bθmin² > 1) for general, non-balanced trees, completing Steel's conjecture beyond balanced trees.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 1.4 (Phase transition for the CFN model), after Theorem 1.5, p. 2383"
+   "state": "partial",
+   "at": "Section 1.4 (Phase transition for the CFN model), after Theorem 1.5, p. 2383",
+   "answer": "The analogue of Theorem 1.5 for general binary trees is proved under the extra assumption that branch lengths are discretized (Daskalakis, Mossel and Roch 2011). Removing the discretization, which Theorem 1.5 does not need on balanced trees, is still open (Roch and Sly 2017; Roch 2019).",
+   "by": [
+    {
+     "title": "Evolutionary trees and the Ising model on the Bethe lattice: a proof of Steel's conjecture",
+     "url": "https://doi.org/10.1007/s00440-009-0246-2",
+     "authors": "Constantinos Daskalakis, Elchanan Mossel, Sebastien Roch",
+     "year": "2011",
+     "shows": "Proves Steel's conjecture for general (non-balanced) binary trees: when all mutation probabilities are below the critical value p*, the tree is recovered from O(log n)-length sequences, under the added assumption that branch lengths are discretized."
+    },
+    {
+     "title": "Phase transition in the sample complexity of likelihood-based phylogeny inference",
+     "url": "https://doi.org/10.1007/s00440-017-0793-x",
+     "authors": "Sebastien Roch, Allan Sly",
+     "year": "2017",
+     "shows": "Proves the same logarithmic sample complexity for maximum likelihood under r-state symmetric models below the Kesten-Stigum threshold, again with discretized branch lengths."
+    }
+   ]
   }
  ],
  "lean4-phylo-statistics/janson2004": [
@@ -3176,14 +3403,50 @@
    "text": "Are coalescent-based species tree methods statistically consistent under realistic models in which taxon presence depends on the gene tree, such as a birth/death-type model where a gene is present only for a clade of the species tree?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 3.1 (Results under an adversary model of taxon deletion), after Theorem 3, p. 284"
+   "state": "partial",
+   "at": "Section 3.1 (Results under an adversary model of taxon deletion), after Theorem 3, p. 284",
+   "answer": "Quartet methods such as ASTRAL are proved consistent under gene duplication and loss (the GDL birth/death model) and under the DLCoal model, which adds coalescence; in both, which species carry a gene comes from the gene's own history. These results cover quartet-based methods under these models only; they do not settle the question for other summary methods or for other models in which taxon presence depends on the gene tree.",
+   "by": [
+    {
+     "title": "Polynomial-Time Statistical Estimation of Species Trees Under Gene Duplication and Loss",
+     "url": "https://doi.org/10.1089/cmb.2020.0424",
+     "authors": "Brandon Legried, Erin K. Molloy, Tandy Warnow, Sébastien Roch",
+     "year": "2021",
+     "shows": "Under a birth/death model of gene duplication and loss, in which the species carrying a gene are set by the gene's own history, the species tree is identifiable and ASTRAL-multi is statistically consistent."
+    },
+    {
+     "title": "Quartet-based inference is statistically consistent under the unified duplication-loss-coalescence model",
+     "url": "https://doi.org/10.1093/bioinformatics/btab414",
+     "authors": "Alexey Markin, Oliver Eulenstein",
+     "year": "2021",
+     "shows": "Extends this to the DLCoal model, which combines gene birth/death with coalescence: quartet-based inference, ASTRAL included, is statistically consistent."
+    }
+   ]
   },
   {
    "id": "nute2017.2",
    "text": "Are ASTRID and NJst statistically consistent under a model of taxon deletion more general than the i.i.d. Model Miid (e.g., the full subset coverage model Mfsc), and which conditions weaker than independent taxon deletion suffice?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 3.4 (Statistical Consistency of ASTRID and NJst Under Miid), p. 289 and after the proof of Theorem 10, p. 294"
+   "state": "solved",
+   "at": "Section 3.4 (Statistical Consistency of ASTRID and NJst Under Miid), p. 289 and after the proof of Theorem 10, p. 294",
+   "answer": "The answer is no: ASTRID and NJst are inconsistent, even positively misleading, already under the i.i.d. model Miid. So no model class containing Miid, such as Mfsc, makes them consistent. The paper's Theorem 10 (consistency under Miid) is false; the same theorem in the journal version (Theorem 11) was withdrawn in a published correction.",
+   "by": [
+    {
+     "title": "Correction to: The performance of coalescent-based species tree estimation methods under models of missing data",
+     "url": "https://doi.org/10.1186/s12864-020-6540-1",
+     "authors": "Michael Nute, Jed Chou, Erin K. Molloy, Tandy Warnow",
+     "year": "2020",
+     "shows": "Withdraws the theorem that NJst and ASTRID are consistent under the i.i.d. deletion model Miid. A six-taxon species tree is given on which, under MSC + Miid, the expected internode distances fit a wrong quartet, so both methods converge to a wrong tree."
+    },
+    {
+     "title": "NJst and ASTRID are not statistically consistent under a random model of missing data",
+     "url": "https://arxiv.org/abs/2001.07844",
+     "authors": "John A. Rhodes, Michael G. Nute, Tandy Warnow",
+     "year": "2020",
+     "shows": "Gives the full counterexample (balanced six-taxon ultrametric species tree, any presence probability p in (0,1)): the expected internode distances satisfy the strict four-point condition for ac|bd while the species tree displays ab|cd, so NJst and ASTRID are positively misleading under MSC + Miid."
+    }
+   ]
   },
   {
    "id": "nute2017.3",
@@ -3297,7 +3560,18 @@
    "text": "Conjecture 0.7: if an outgroup is known, SVDQuartets is a statistically consistent method for inferring the rooted topology of the three-taxon species tree under the IM model with gene flow; it remains to show that the flattening matrices of the two incorrect triples generically have rank greater than ten (the rank bound for the correct triple is Proposition 0.8).",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 'Species Tree Estimation in the Presence of Gene Flow', Conjecture 0.7 and the paragraph after it, p. 777; Appendix, Proposition 0.8, p. 784"
+   "state": "solved",
+   "at": "Section 'Species Tree Estimation in the Presence of Gene Flow', Conjecture 0.7 and the paragraph after it, p. 777; Appendix, Proposition 0.8, p. 784",
+   "answer": "The missing step, generic full rank of the flattenings for the wrong quartets, holds for every analytically parameterized model with the cherry symmetries of the species tree that has the Jukes-Cantor model as a limit, the gene-flow model among them. So SVDQuartets with a known outgroup consistently recovers the rooted three-taxon species tree for generic parameters.",
+   "by": [
+    {
+     "title": "Phylogenomic Models from Tree Symmetries",
+     "url": "https://doi.org/10.1137/23m1558872",
+     "authors": "Elizabeth S. Allman, Colby Long, John A. Rhodes",
+     "year": "2024",
+     "shows": "Defines the ultrametric exchangeable (UE) model by the cherry symmetries of the species tree, and notes that the 3-taxon gene-flow model of Long and Kubatko (their Proposition 0.8) has these symmetries. Theorem 3.4 proves that for any analytic submodel with the JC model as a limit, the wrong quartet flattenings generically have full rank 16, while the correct one has rank at most 10. Theorem 3.5 concludes that SVDquartets is statistically consistent for generic parameters."
+    }
+   ]
   },
   {
    "id": "long2018.2",
@@ -3348,7 +3622,25 @@
    "text": "Are ASTRID and NJst statistically consistent under any model of taxon deletion more general than the i.i.d. Model Miid (e.g., the full subset coverage model Mfsc), and which conditions weaker than independent taxon deletion suffice?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Methods, 'Statistical consistency of ASTRID and NJst under Miid', p. 10 and after the proof of Theorem 11, p. 13"
+   "state": "solved",
+   "at": "Methods, 'Statistical consistency of ASTRID and NJst under Miid', p. 10 and after the proof of Theorem 11, p. 13",
+   "answer": "The answer is no: ASTRID and NJst are inconsistent, even positively misleading, already under the i.i.d. model Miid. So no more general model containing it, such as Mfsc, makes them consistent, and the paper's own Theorem 11 for Miid was withdrawn in a published correction.",
+   "by": [
+    {
+     "title": "Correction to: The performance of coalescent-based species tree estimation methods under models of missing data",
+     "url": "https://doi.org/10.1186/s12864-020-6540-1",
+     "authors": "Michael Nute, Jed Chou, Erin K. Molloy, Tandy Warnow",
+     "year": "2020",
+     "shows": "Withdraws the theorem that NJst and ASTRID are consistent under the i.i.d. deletion model Miid. A six-taxon species tree is given on which, under MSC + Miid, the expected internode distances fit a wrong quartet, so both methods converge to a wrong tree."
+    },
+    {
+     "title": "NJst and ASTRID are not statistically consistent under a random model of missing data",
+     "url": "https://arxiv.org/abs/2001.07844",
+     "authors": "John A. Rhodes, Michael G. Nute, Tandy Warnow",
+     "year": "2020",
+     "shows": "Gives the full counterexample (balanced six-taxon ultrametric species tree, any presence probability p in (0,1)): the expected internode distances satisfy the strict four-point condition for ac|bd while the species tree displays ab|cd, so NJst and ASTRID are positively misleading under MSC + Miid."
+    }
+   ]
   },
   {
    "id": "nute2018.2",
@@ -3362,7 +3654,25 @@
    "text": "Is SVDquartets statistically consistent under the MSC, given that its quartet tree estimation step has not been proved consistent even with no missing data, so that nothing follows yet for incomplete taxon coverage?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Methods, 'Results for Type 1 methods under Mfsc', after Corollary 5, pp. 7–8"
+   "state": "solved",
+   "at": "Methods, 'Results for Type 1 methods under Mfsc', after Corollary 5, pp. 7–8",
+   "answer": "The quartet step of SVDquartets is consistent under the MSC, and SVDquartets with an exact quartet amalgamation method is consistent for any number of taxa, for generic parameters. With the paper's Theorem 4 this carries over to taxon deletion under Mfsc.",
+   "by": [
+    {
+     "title": "Consistency of SVDQuartets and Maximum Likelihood for Coalescent-based Species Tree Estimation",
+     "url": "https://doi.org/10.1093/sysbio/syaa039",
+     "authors": "Matthew Wascher, Laura Kubatko",
+     "year": "2021",
+     "shows": "Proves that the SVDQuartets quartet estimator is statistically consistent under the multispecies coalescent for four taxa, for both coalescent independent sites and multilocus data, with error probability O(exp(-CN)) in the number of loci N."
+    },
+    {
+     "title": "Phylogenomic Models from Tree Symmetries",
+     "url": "https://doi.org/10.1137/23m1558872",
+     "authors": "Elizabeth S. Allman, Colby Long, John A. Rhodes",
+     "year": "2024",
+     "shows": "Theorem 3.5: SVDquartets combined with an exact quartet amalgamation method is a statistically consistent estimator of the unrooted species tree topology for generic parameters, under the UE model and its analytic submodels, the Chifman-Kubatko MSC model among them."
+    }
+   ]
   },
   {
    "id": "nute2018.4",
@@ -3376,14 +3686,57 @@
    "text": "What are the data requirements (numbers of genes) of coalescent-based species tree estimation, even when all genes are complete?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Conclusions, p. 20"
+   "state": "partial",
+   "at": "Conclusions, p. 20",
+   "answer": "Upper and lower bounds on the number of genes are known for particular methods and models (quartet methods, distance methods, rate variation), but there is no general theory of data requirements.",
+   "by": [
+    {
+     "title": "A stochastic Farris transform for genetic data under the multispecies coalescent with applications to data requirements",
+     "url": "https://doi.org/10.1007/s00285-022-01731-5",
+     "authors": "Gautam Dasarathy, Elchanan Mossel, Robert Nowak, Sebastien Roch",
+     "year": "2022",
+     "shows": "Shows that reconstructing an internal branch of length f needs on the order of 1/(f^2 sqrt(k)) loci of length k, without a molecular clock or constant population sizes."
+    },
+    {
+     "title": "The large-sample asymptotic behaviour of quartet-based summary methods for species tree inference",
+     "url": "https://doi.org/10.1007/s00285-022-01786-4",
+     "authors": "Yao-ban Chan, Qiuyi Li, Celine Scornavacca",
+     "year": "2022",
+     "shows": "Shows that the error probability of maximum-quartet-support methods decays exponentially, and derives sample complexity bounds on the number of gene trees that improve earlier ones."
+    },
+    {
+     "title": "Species Tree Estimation Under Joint Modeling of Coalescence and Duplication: Sample Complexity of Quartet Methods",
+     "url": "https://doi.org/10.1214/22-aap1799",
+     "authors": "Max Hill, Brandon Legried, Sebastien Roch",
+     "year": "2022",
+     "shows": "Derives sample complexity bounds for quartet-based methods under coalescence combined with gene duplication and loss."
+    },
+    {
+     "title": "Lower Bounds on the Sample Complexity of Species Tree Estimation when Substitution Rates Vary Across Loci",
+     "url": "https://doi.org/10.1007/s11538-025-01533-y",
+     "authors": "Max Hill, Sebastien Roch",
+     "year": "2025",
+     "shows": "Proves lower bounds of order f^-2 on the number of loci needed when substitution rates vary across loci."
+    }
+   ]
   },
   {
    "id": "nute2018.6",
    "text": "Is statistically consistent species tree estimation by summary methods possible when gene trees are both incomplete and estimated with error (and, already open, when there is gene tree estimation error but no missing data)?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Conclusions, p. 20; see also Methods, 'Theoretical framework', p. 4"
+   "state": "partial",
+   "at": "Conclusions, p. 20; see also Methods, 'Theoretical framework', p. 4",
+   "answer": "With gene tree estimation error from bounded-length loci, the common topology-based summary methods are provably inconsistent even without missing data. Whether some other summary method can be consistent under both error and missing data is open.",
+   "by": [
+    {
+     "title": "Long-branch attraction in species tree estimation: inconsistency of partitioned likelihood and topology-based summary methods",
+     "url": "https://doi.org/10.1093/sysbio/syy061",
+     "authors": "Sebastien Roch, Michael Nute, Tandy Warnow",
+     "year": "2019",
+     "shows": "Theorem 2: under MSC+CFN with loci of bounded length, any 'reasonable' topology-based summary method fed maximum likelihood gene trees is statistically inconsistent, even with no missing data. A reasonable method is one that returns the dominant quartet on four taxa, as ASTRAL and BUCKy do."
+    }
+   ]
   }
  ],
  "lean4-phylo-statistics/disanto2019-enumeration": [
@@ -4095,7 +4448,18 @@
    "text": "Do similar failures under model misspecification affect other quartet-based methods, including network inference methods that assume a fixed network level, particularly pseudolikelihood methods such as SNaQ?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Discussion, p. 5"
+   "state": "partial",
+   "at": "Discussion, p. 5",
+   "answer": "A simulation preprint tests SNaQ when its level-1 assumption is violated and finds it misses the exact network but keeps circular orders and often a compatible tree of blobs; no theoretical result on misspecified pseudolikelihood or other quartet methods was found. NetCS (Dai and Molloy 2026) remarks that CAMUS inherits the inconsistency because it builds on an ASTRAL base tree.",
+   "by": [
+    {
+     "title": "Assessing the robustness of SNaQ to violations induced by high-level phylogenetic networks",
+     "url": "https://doi.org/10.64898/2026.09.01.748505",
+     "authors": "Joshua A. Justison, G. Ballen, Carlos Acosta-Cortés, Roberto Ceja, Hector Baños, Claudia R. Solís-Lemus",
+     "year": "2026",
+     "shows": "In simulations on non-level-1 networks, SNaQ does not recover the exact topology but reliably infers the circular order of taxa and often a tree of blobs compatible with the true network."
+    }
+   ]
   },
   {
    "id": "dinh2025.4",
@@ -4180,7 +4544,25 @@
    "text": "Find, for TKF-type processes, a bound on the sequence length sufficient to reconstruct the tree correctly with high probability, analogous to the polylogarithmic bound of Erdős et al. For substitution models.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5 (Discussion), pp. 69-70"
+   "state": "solved",
+   "at": "Section 5 (Discussion), pp. 69-70",
+   "answer": "Sequence-length bounds exist for TKF-type indel models. Daskalakis and Roch give a bound polynomial in the number of taxa, for ultrametric trees with indel rates equal across edges. Ganesh and Zhang give a polylogarithmic bound in the binary CFN-Indel model, below the Kesten-Stigum threshold, with discretized branch lengths and polylogarithmic depth, matching the substitution-only bounds.",
+   "by": [
+    {
+     "title": "Alignment-Free Phylogenetic Reconstruction: Sample Complexity via a Branching Process Analysis",
+     "url": "https://doi.org/10.1214/12-AAP852",
+     "authors": "Constantinos Daskalakis, Sebastien Roch",
+     "year": "2013",
+     "shows": "Gives the first sequence-length bound for tree reconstruction under a TKF91-like indel model: an alignment-free distance method succeeds with sequences of length polynomial in the number of taxa."
+    },
+    {
+     "title": "Optimal Sequence Length Requirements for Phylogenetic Tree Reconstruction with Indels",
+     "url": "https://doi.org/10.1145/3313276.3316345",
+     "authors": "Arun Ganesh, Qiuyi (Richard) Zhang",
+     "year": "2019",
+     "shows": "Under the CFN-Indel model with constant insertion and deletion probabilities, below the Kesten-Stigum threshold and with discretized branch lengths, the tree is reconstructed with high probability from O(poly log n) sequence length, matching the substitution-only bounds."
+    }
+   ]
   },
   {
    "id": "thatte2006.4",
@@ -4261,7 +4643,18 @@
    "text": "Is maximum likelihood, treating gaps as missing data, provably statistically consistent for model conditions with substitutions as well as indels, rather than indels only?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Discussion, final paragraph, PDF p. 6; restated in Conclusions, p. 6"
+   "state": "solved",
+   "at": "Discussion, final paragraph, PDF p. 6; restated in Conclusions, p. 6",
+   "answer": "Yes. Truszkowski and Goldman prove that ML with gaps treated as missing data is statistically consistent on the true alignment under Jukes-Cantor substitutions with a positive rate on every edge, when indels are independent of substitutions and two mild conditions on the alignment hold (they hold for TKF-type indel models). Warnow's inconsistency needs the substitution-free case.",
+   "by": [
+    {
+     "title": "Maximum Likelihood Phylogenetic Inference is Consistent on Multiple Sequence Alignments, with or without Gaps",
+     "url": "https://doi.org/10.1093/sysbio/syv089",
+     "authors": "Jakub Truszkowski, Nick Goldman",
+     "year": "2016",
+     "shows": "Proves that ML treating gaps as missing data is consistent on correct gapped alignments whenever substitution rates on every edge are positive, with indels independent of substitutions and two mild assumptions on the alignment structure."
+    }
+   ]
   },
   {
    "id": "warnow2012.2",
