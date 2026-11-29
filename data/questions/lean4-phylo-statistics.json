@@ -1571,14 +1571,36 @@
    "text": "Can Theorem 1.5 be proved for q = 4 communities in the ferromagnetic case λ ≥ 0 without the assumption that the average degree is large?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 1.2, 'Open Problems', first item, p. 99"
+   "state": "claimed",
+   "at": "Section 1.2, 'Open Problems', first item, p. 99",
+   "answer": "A 2026 preprint removes the large-degree restriction on the tree side for q = 4 with lambda >= 0; the block-model statement follows from the paper's own reduction (Theorem 2.1), though the preprint does not state it and has not been refereed.",
+   "by": [
+    {
+     "title": "The Reconstruction Threshold for the Ferromagnetic Four-State Potts Model",
+     "url": "https://github.com/openai/math/tree/main/preprints/The-Reconstruction-Threshold-for-the-Ferromagnetic-Four-State-Potts-Model-October-5-2026",
+     "authors": "OpenAI",
+     "year": "2026",
+     "shows": "Claims a computer-assisted proof of nonreconstruction for the ferromagnetic four-state Potts broadcast on every Poisson(d) Galton-Watson tree (and every d-ary tree) whenever d*lambda^2 <= 1, for all d, which through Theorem 2.1 of Mossel-Sly-Sohn gives impossibility of detection in the block model for q = 4, lambda >= 0 without the large-degree assumption."
+    }
+   ]
   },
   {
    "id": "mossel2023.3",
    "text": "Improve on the results of Abbe–Sandon [2, 3] by charting more accurately the regimes below the Kesten-Stigum bound where detection in the block model is information-theoretically possible.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 1.2, 'Open Problems', second item, p. 99"
+   "state": "partial",
+   "at": "Section 1.2, 'Open Problems', second item, p. 99",
+   "answer": "When the number of communities grows with the number of vertices, the information-theoretic threshold for weak recovery is known up to a constant factor, at d*lambda of order one, far below the Kesten-Stigum bound. For a fixed number of communities q >= 5 the earlier bounds have not been sharpened into an exact chart.",
+   "by": [
+    {
+     "title": "Stochastic block models with many communities and the Kesten-Stigum bound",
+     "url": "https://arxiv.org/abs/2503.03047",
+     "authors": "Byron Chin, Elchanan Mossel, Youngtak Sohn, Alexander S. Wein",
+     "year": "2025",
+     "shows": "For a growing number of communities q = omega(1), weak recovery is information-theoretically possible when d*lambda > 14 and impossible when d*lambda < 1, which locates the information-theoretic threshold up to a constant far below the Kesten-Stigum bound; fixed q is not covered."
+    }
+   ]
   },
   {
    "id": "mossel2023.4",
@@ -1592,7 +1614,18 @@
    "text": "Show the analogue of Corollary 1.7 (contiguity of the block model with the Erdős–Rényi graph below the Kesten-Stigum bound, for q ∈ {3, 4} and large d) in the ferromagnetic case a > b.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 1.1, after Corollary 1.7, p. 98"
+   "state": "solved",
+   "at": "Section 1.1, after Corollary 1.7, p. 98",
+   "answer": "Below the Kesten-Stigum bound, for q in {3, 4}, large degree and a > b, the block model is contiguous to the Erdos-Renyi graph and admits no consistent estimator of a and b. This follows from the same authors' theorem that contiguity holds whenever weak recovery is impossible.",
+   "by": [
+    {
+     "title": "Weak Recovery, Hypothesis Testing, and Mutual Information in Stochastic Block Models and Planted Factor Graphs",
+     "url": "https://doi.org/10.1145/3717823.3718292",
+     "authors": "Elchanan Mossel, Allan Sly, Youngtak Sohn",
+     "year": "2025",
+     "shows": "Theorem 1.1 proves that below the weak-recovery threshold the block model is mutually contiguous with the Erdos-Renyi graph and admits no consistent estimator of a and b, for all a, b including the assortative case a > b; Corollary 1.4 combines this with the large-degree result for q in {3, 4}, giving the ferromagnetic analogue of Corollary 1.7."
+    }
+   ]
   },
   {
    "id": "mossel2023.6",
@@ -1608,7 +1641,18 @@
    "text": "Is the maximum quartet distance between two phylogenetic trees on n leaves always at most 2/3 + o(1), as conjectured by Bandelt and Dress (the best known bound being 0.69 + o(1), by Alon, Naves and Sudakov)?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 1.1 (Learning Trees from Noisy Samples), p. 1778"
+   "state": "claimed",
+   "at": "Section 1.1 (Learning Trees from Noisy Samples), p. 1778",
+   "answer": "A 2026 preprint claims to prove the Bandelt-Dress conjecture that the maximum quartet distance is (2/3 + o(1)) C(n,4); it has not yet appeared in a refereed venue.",
+   "by": [
+    {
+     "title": "The maximum quartet distance between phylogenetic trees",
+     "url": "https://arxiv.org/abs/2608.03542",
+     "authors": "Lior Pachter",
+     "year": "2026",
+     "shows": "Claims a proof, with a Lean formalization, that the maximum quartet distance between two binary trees on n leaves is (2/3 + o(1)) C(n,4), by reducing arbitrary pairs of trees to caterpillars, for which Alon, Naves and Sudakov had proved the bound."
+    }
+   ]
   }
  ],
  "lean4-phylo-statistics/felsenstein1978": [
@@ -1624,7 +1668,32 @@
    "text": "Establish or disprove that parsimony and compatibility methods are robust, that is, statistically consistent over a wide variety of evolutionary models (they are consistent when parallelism is rare).",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Perspective, p. 409"
+   "state": "partial",
+   "at": "Perspective, p. 409",
+   "answer": "Parsimony is not robust: it can be inconsistent even with a molecular clock or very low rates, and often is on random trees. For compatibility no comparably general answer was found, only special models in which it does better than parsimony.",
+   "by": [
+    {
+     "title": "A Framework for the Quantitative Study of Evolutionary Trees",
+     "url": "https://doi.org/10.2307/2992396",
+     "authors": "Michael D. Hendy, David Penny",
+     "year": "1989",
+     "shows": "Gives five-taxon trees with equal rates (a molecular clock) and six-taxon trees with arbitrarily small rates of change on which parsimony converges to a wrong tree, refuting the conjectures that parsimony is consistent when rates are equal or low."
+    },
+    {
+     "title": "Frequent inconsistency of parsimony under a simple model of cladogenesis",
+     "url": "https://doi.org/10.1080/10635150390235467",
+     "authors": "John P. Huelsenbeck, Katherine M. Lander",
+     "year": "2003",
+     "shows": "Under a birth-death model of tree shape with a molecular clock, parsimony is inconsistent for a high proportion of trees, more often with poor taxon sampling or high rates."
+    },
+    {
+     "title": "Circumstances in Which Parsimony but not Compatibility will be Provably Misleading",
+     "url": "https://doi.org/10.1093/sysbio/syv008",
+     "authors": "Robert W. Scotland, Mike Steel",
+     "year": "2015",
+     "shows": "Under a model mixing homoplasy-free and entirely random characters, maximum compatibility recovers homoplasy-free splits while maximum parsimony can provably return trees supported by none of them; this is one model, not a general robustness result for compatibility."
+    }
+   ]
   }
  ],
  "lean4-phylo-statistics/cavender1981": [
@@ -1647,7 +1716,25 @@
    "text": "What inferences can be made about the equilibrium probability π and the ancestral state probability φ when the Markov equilibrium assumption is dropped and rooted graphs are treated?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section on the third model (Markov equilibrium), p. 227"
+   "state": "partial",
+   "at": "Section on the third model (Markov equilibrium), p. 227",
+   "answer": "Without the equilibrium assumption, the transition probabilities of every edge and the state probabilities at every branching ancestor are determined by the full distribution of leaf patterns, as long as those probabilities are positive and the transition matrices invertible; the position of the root is not determined, and a zero ancestral probability, as in Cavender's example, is where identification fails. When only parsimony-informative characters are observed, the parameters cannot be identified on four taxa.",
+   "by": [
+    {
+     "title": "Full Reconstruction of Markov Models on Evolutionary Trees: Identifiability and Consistency",
+     "url": "https://doi.org/10.1016/s0025-5564(96)00075-2",
+     "authors": "Joseph T. Chang",
+     "year": "1996",
+     "shows": "Without any stationarity or equilibrium assumption, the general Markov model, including the state distribution at internal nodes and every edge transition matrix, is identifiable from the leaf distribution when marginals are positive and the matrices are invertible and not permutations, and maximum likelihood estimates it consistently; a zero ancestral marginal, as in Cavender's case phi = 0, is exactly where identifiability fails."
+    },
+    {
+     "title": "Estimating trees from filtered data: Identifiability of models for morphological phylogenetics",
+     "url": "https://doi.org/10.1016/j.jtbi.2009.12.001",
+     "authors": "Elizabeth S. Allman, Mark T. Holder, John A. Rhodes",
+     "year": "2010",
+     "shows": "When only parsimony-informative characters are observed, the parameters of the general Markov model are identifiable on a known tree with at least seven leaves (up to the choice of root and state labels at internal nodes), while for four-taxon trees even the topology is not identifiable."
+    }
+   ]
   },
   {
    "id": "cavender1981.4",
@@ -1677,7 +1764,18 @@
    "text": "Is the Closest Tree method on distances (CT_dis) in general more accurate than Neighbor-Joining for more than five taxa, as the authors expect from their five-taxon simulations?",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Conclusions, p. 12"
+   "state": "partial",
+   "at": "Conclusions, p. 12",
+   "answer": "A follow-up simulation study by the same authors up to ten taxa reports similar performance for the consistent methods, including Closest Tree and Neighbor-Joining, rather than a general advantage for Closest Tree.",
+   "by": [
+    {
+     "title": "The Effects of Sequence Length, Tree Topology, and Number of Taxa on the Performance of Phylogenetic Methods",
+     "url": "https://doi.org/10.1089/cmb.1994.1.133",
+     "authors": "Michael A. Charleston, Michael D. Hendy, David Penny",
+     "year": "1994",
+     "shows": "Simulations on all binary topologies with 4 to 10 taxa, comparing Closest Tree, Neighbor-Joining and other methods, found that the methods consistent with the model perform similarly (from the abstract; whether the distance version CT_dis was the one compared was not checked)."
+    }
+   ]
   },
   {
    "id": "charleston1993.2",
@@ -1693,14 +1791,43 @@
    "text": "Whether a rigorous proof can be given, independent of the true tree topology and the substitution model, that a wrong tree cannot reach the unconstrained maximum likelihood (the strict inequalities ℓ2 < ℓmax and ℓ3 < ℓmax), which the consistency proof of ML tree estimation needs.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Justification of the ML Method of Phylogenetic Estimation, Consistency, pp. 332-333"
+   "state": "solved",
+   "at": "Justification of the ML Method of Phylogenetic Estimation, Consistency, pp. 332-333",
+   "answer": "The strict inequality that Yang's consistency argument needed has been proved for every topology, for reversible models and, via identifiability, for the general Markov model, so maximum likelihood tree estimation is consistent in these models.",
+   "by": [
+    {
+     "title": "Full Reconstruction of Markov Models on Evolutionary Trees: Identifiability and Consistency",
+     "url": "https://doi.org/10.1016/s0025-5564(96)00075-2",
+     "authors": "Joseph T. Chang",
+     "year": "1996",
+     "shows": "Proves under mild conditions that the topology and all transition matrices of a general Markov model are determined by the leaf distribution and that maximum likelihood is consistent, so a wrong topology cannot reproduce the true pattern distribution and attain the unconstrained maximum."
+    },
+    {
+     "title": "On the Consistency of Maximum Likelihood Estimation of Phylogenetic Trees from Nucleotide Sequences",
+     "url": "https://doi.org/10.2307/2413629",
+     "authors": "Jeffrey S. Rogers",
+     "year": "1997",
+     "shows": "Answers Yang's question directly with a rigorous proof, for all tree topologies and any reversible, stationary, constant-rate substitution model, that the likelihood of a wrong topology converges to a value strictly below the unconstrained maximum."
+    }
+   ]
   },
   {
    "id": "yang1994-statistical.2",
    "text": "Whether a parametric test of the estimated tree topology can be constructed and, if so, whether it can have higher power than nonparametric methods such as bootstrapping.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Justification of the ML Method, Comparison of Likelihood Values Across Tree Topologies, pp. 333-334"
+   "state": "partial",
+   "at": "Justification of the ML Method, Comparison of Likelihood Values Across Tree Topologies, pp. 333-334",
+   "answer": "Parametric tests of the estimated tree's branches exist and in simulations have more power than the nonparametric bootstrap. No general result was found showing that a parametric test of the whole topology beats bootstrapping.",
+   "by": [
+    {
+     "title": "Approximate Likelihood-Ratio Test for Branches: A Fast, Accurate, and Powerful Alternative",
+     "url": "https://doi.org/10.1080/10635150600755453",
+     "authors": "Maria Anisimova, Olivier Gascuel",
+     "year": "2006",
+     "shows": "Constructs a parametric likelihood-ratio test for each interior branch of the maximum likelihood tree, with a derived asymptotic null distribution, and finds in simulations with 4, 12 and 100 taxa that it is more accurate and more powerful than the nonparametric ML bootstrap; it tests branches rather than the whole topology."
+    }
+   ]
   },
   {
    "id": "yang1994-statistical.3",
@@ -2763,21 +2890,82 @@
    "text": "Why do maximum-likelihood (STEM) species-tree estimates fail to gain accuracy when the sampling effort shifts from 9 to 27 gene copies with multiple individuals sampled, and can studies that model the stochasticity of mutation as well as of the coalescent resolve these effects of sampling design?",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Results and Discussion, 'Methodological influence on species-tree estimates', p. 506, and 'Intractable Histories versus Methodological Shortcomings', p. 507"
+   "state": "partial",
+   "at": "Results and Discussion, 'Methodological influence on species-tree estimates', p. 506, and 'Intractable Histories versus Methodological Shortcomings', p. 507",
+   "answer": "Later work traces STEM's failure to gain accuracy with more sampled gene copies to mutational noise: ML gene trees underestimate coalescence times and STEM takes minima over copies, so extra alleles or loci add bias. The specific 9-to-27-copy pattern was not re-analysed, so the question is not settled as stated.",
+   "by": [
+    {
+     "title": "Sources of Error Inherent in Species-Tree Estimation: Impact of Mutational and Coalescent Effects on Accuracy and Implications for Choosing among Different Methods",
+     "url": "https://doi.org/10.1093/sysbio/syq047",
+     "authors": "Huang, He, Kubatko, Knowles",
+     "year": "2010",
+     "shows": "Following the call in McCormack et al., it partitions the mutational and coalescent contributions to species-tree error under the same simulation design and shows that their relative impact depends systematically on divergence timing, sampling design and method, explaining why more gene-tree information need not raise accuracy."
+    },
+    {
+     "title": "Robustness to Divergence Time Underestimation When Inferring Species Trees from Estimated Gene Trees",
+     "url": "https://doi.org/10.1093/sysbio/syt059",
+     "authors": "DeGiorgio, Degnan",
+     "year": "2014",
+     "shows": "Shows that GLASS/STEM is statistically inconsistent on gene trees estimated by maximum likelihood because estimated coalescence times are biased below speciation times, so that sampling more alleles or loci increases bias and loss of resolution; it reproduces the non-monotonic accuracy of McCormack et al. with ML but not Bayesian gene trees."
+    }
+   ]
   },
   {
    "id": "mccormack2009.2",
    "text": "Where is the boundary between species histories that are intractable and the methodological shortcomings of species-tree methods that ignore uncertainty in gene-tree estimation, i.e. Would accounting for that uncertainty improve accuracy across a broad range of histories and sampling strategies?",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Results and Discussion, 'Intractable Histories versus Methodological Shortcomings', p. 507"
+   "state": "partial",
+   "at": "Results and Discussion, 'Intractable Histories versus Methodological Shortcomings', p. 507",
+   "answer": "Simulation studies over broad ranges of histories show that accounting for gene-tree uncertainty helps in some conditions but that history and sampling design dominate, and recent radiations stay hard even with full modelling. No sharp boundary between intractable histories and methodological shortcomings has been drawn.",
+   "by": [
+    {
+     "title": "Full modeling versus summarizing gene-tree uncertainty: method choice and species-tree accuracy",
+     "url": "https://doi.org/10.1016/j.ympev.2012.07.004",
+     "authors": "Knowles, Lanier, Klimov, He",
+     "year": "2012",
+     "shows": "Across a diversity of species trees and sampling designs, it compares methods that fully model gene-tree uncertainty with summary methods and finds that divergence history and sampling design affect accuracy more than method choice; full Bayesian modelling does not make recent histories accurate."
+    },
+    {
+     "title": "The Accuracy of Species Tree Estimation under Simulation: A Comparison of Methods",
+     "url": "https://doi.org/10.1093/sysbio/syq073",
+     "authors": "Leaché, Rannala",
+     "year": "2011",
+     "shows": "Shows by simulation that Bayesian co-estimation (BEST), which accounts for gene-tree uncertainty, outperforms STEM and other summary methods when gene-tree discordance is high."
+    },
+    {
+     "title": "Sources of Error Inherent in Species-Tree Estimation: Impact of Mutational and Coalescent Effects on Accuracy and Implications for Choosing among Different Methods",
+     "url": "https://doi.org/10.1093/sysbio/syq047",
+     "authors": "Huang, He, Kubatko, Knowles",
+     "year": "2010",
+     "shows": "Shows that the gain from methods using more gene-tree information depends on divergence timing and sampling design, and that more computationally intensive methods do not always give better species trees."
+    }
+   ]
   },
   {
    "id": "mccormack2009.3",
    "text": "How much do anomalous gene trees contribute to inaccurate species-tree estimates for 8-taxon species trees, given that there is no analytical solution for the maximum branch lengths that generate anomalous gene trees with 8 taxa?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Results and Discussion, 'Intractable Histories versus Methodological Shortcomings', p. 506"
+   "state": "partial",
+   "at": "Results and Discussion, 'Intractable Histories versus Methodological Shortcomings', p. 506",
+   "answer": "The gene-tree distributions of eight-taxon Yule species trees simulated with the same design have been computed numerically, without an analytic anomaly-zone boundary: AGTs occur in 31 of 50 such trees of depth 1N, while at 10N only 5 of 50 have both anomalous rooted and unrooted gene trees. How much AGTs contribute to the errors of STEM's species-tree estimates has not been measured.",
+   "by": [
+    {
+     "title": "Anomalous Unrooted Gene Trees",
+     "url": "https://doi.org/10.1093/sysbio/syt023",
+     "authors": "Degnan",
+     "year": "2013",
+     "shows": "Computes the gene-tree distributions of the 50 eight-taxon Yule species trees of Huang et al. (2010), built with the McCormack et al. design: at depth 1N, 31 of 50 have anomalous rooted gene trees and 27 have anomalous unrooted gene trees; at 10N only 5 of 50 do."
+    },
+    {
+     "title": "Probabilities of Unranked and Ranked Anomaly Zones under Birth-Death Models",
+     "url": "https://doi.org/10.1093/molbev/msz305",
+     "authors": "Kim, Rosenberg, Degnan",
+     "year": "2020",
+     "shows": "Computes the ranked and unranked anomaly zones numerically for species trees with five to eight taxa and estimates how often birth-death species trees of these sizes lie in them."
+    }
+   ]
   },
   {
    "id": "mccormack2009.4",
@@ -2793,28 +2981,121 @@
    "text": "Explain the features of the distributions of the number of coalescent histories over gene tree topologies for small species trees, for which only partial explanations are given.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5 (Discussion), p. 151"
+   "state": "partial",
+   "at": "Section 5 (Discussion), p. 151",
+   "answer": "Some features of these distributions have been explained: the pairs with a single coalescent history are characterized, and for caterpillar pairs the counts follow from a lattice-path bijection, with a band of values just below the matching count that cannot occur. Which values occur, even for caterpillar pairs, and the shape of the distributions over all gene trees remain unexplained.",
+   "by": [
+    {
+     "title": "Enumeration of lonely pairs of gene trees and species trees by means of antipodal cherries",
+     "url": "https://doi.org/10.1016/j.aam.2018.09.001",
+     "authors": "Rosenberg",
+     "year": "2019",
+     "shows": "Characterizes all gene tree/species tree pairs with exactly one coalescent history (the many small-count pairs seen in the distributions), and the unlabeled shape pairs having such a labeling, with counting formulas."
+    },
+    {
+     "title": "Roadblocked monotonic paths and the enumeration of coalescent histories for non-matching caterpillar gene trees and species trees",
+     "url": "https://doi.org/10.1016/j.aam.2019.101939",
+     "authors": "Himwich, Rosenberg",
+     "year": "2020",
+     "shows": "For caterpillar species trees and caterpillar gene trees, gives a bijection with roadblocked monotonic paths that yields the counts under NNI, SPR and incrementation moves and shows which values near the Catalan maximum cannot occur."
+    }
+   ]
   },
   {
    "id": "rosenberg2010.2",
    "text": "Find an upper bound for the maximal number of coalescent histories when the gene tree topology and species tree topology differ.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5 (Discussion), p. 151"
+   "state": "partial",
+   "at": "Section 5 (Discussion), p. 151",
+   "answer": "Upper bounds and exact maxima are known for some discordant classes: caterpillar gene trees, and caterpillar species trees with caterpillar or p-pseudocaterpillar gene trees. No upper bound on the maximal number of coalescent histories over all discordant pairs of a given size is known.",
+   "by": [
+    {
+     "title": "There are no caterpillars in a wicked forest",
+     "url": "https://doi.org/10.1016/j.tpb.2015.08.007",
+     "authors": "Degnan, Rhodes",
+     "year": "2015",
+     "shows": "Remark 15 shows that for any species tree, every non-matching caterpillar gene tree has strictly fewer coalescent histories than the matching gene tree."
+    },
+    {
+     "title": "Roadblocked monotonic paths and the enumeration of coalescent histories for non-matching caterpillar gene trees and species trees",
+     "url": "https://doi.org/10.1016/j.aam.2019.101939",
+     "authors": "Himwich, Rosenberg",
+     "year": "2020",
+     "shows": "For a caterpillar species tree, identifies exactly the non-matching caterpillar gene tree with the most coalescent histories (an NNI move near the middle), whose count is asymptotically the Catalan number C(n-1)."
+    },
+    {
+     "title": "Enumeration of coalescent histories for caterpillar species trees and p-pseudocaterpillar gene trees",
+     "url": "https://doi.org/10.1016/j.aam.2021.102265",
+     "authors": "Alimpiev, Rosenberg",
+     "year": "2021",
+     "shows": "For a caterpillar species tree, finds the p-pseudocaterpillar gene tree with the most coalescent histories and proves lower and upper bounds on this maximum and its asymptotic growth."
+    }
+   ]
   },
   {
    "id": "rosenberg2010.3",
    "text": "Characterize the species tree topologies for which some nonmatching gene tree topology has more coalescent histories than the matching gene tree topology, and characterize those nonmatching gene tree topologies.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5 (Discussion), p. 151"
+   "state": "partial",
+   "at": "Section 5 (Discussion), p. 151",
+   "answer": "Partial descriptions exist: such gene trees are never caterpillars, and for caterpillar species trees certain p-pseudocaterpillar gene trees exceed the matching tree. Neither the species trees with this property nor the excess gene trees are characterized in general.",
+   "by": [
+    {
+     "title": "There are no caterpillars in a wicked forest",
+     "url": "https://doi.org/10.1016/j.tpb.2015.08.007",
+     "authors": "Degnan, Rhodes",
+     "year": "2015",
+     "shows": "Shows that a gene tree with more coalescent histories than the matching gene tree is never a caterpillar, for any species tree."
+    },
+    {
+     "title": "Enumeration of coalescent histories for caterpillar species trees and p-pseudocaterpillar gene trees",
+     "url": "https://doi.org/10.1016/j.aam.2021.102265",
+     "authors": "Alimpiev, Rosenberg",
+     "year": "2021",
+     "shows": "For caterpillar species trees, shows that the identically labeled p-pseudocaterpillar gene trees with 4 <= p <= n-1 have more coalescent histories than the matching caterpillar once n >= 9, and that the maximizing one exceeds it from n = 7."
+    },
+    {
+     "title": "Roadblocked monotonic paths and the enumeration of coalescent histories for non-matching caterpillar gene trees and species trees",
+     "url": "https://doi.org/10.1016/j.aam.2019.101939",
+     "authors": "Himwich, Rosenberg",
+     "year": "2020",
+     "shows": "Reproves that, for caterpillar species trees, no non-matching caterpillar gene tree exceeds the matching one."
+    }
+   ]
   },
   {
    "id": "rosenberg2010.4",
    "text": "Characterize the determinants of the number of coalescent histories for a pair of gene tree and species tree topologies, or find strongly predictive summary statistics for it (SPR distance and event diameter are not monotonic predictors).",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5 (Discussion), p. 151"
+   "state": "partial",
+   "at": "Section 5 (Discussion), p. 151",
+   "answer": "For caterpillar-based families, the count is now explained by the position of the rearrangement or of the second cherry, and the pairs with a single history are characterized. No general set of determinants or strongly predictive summary statistic for arbitrary pairs is known.",
+   "by": [
+    {
+     "title": "Roadblocked monotonic paths and the enumeration of coalescent histories for non-matching caterpillar gene trees and species trees",
+     "url": "https://doi.org/10.1016/j.aam.2019.101939",
+     "authors": "Himwich, Rosenberg",
+     "year": "2020",
+     "shows": "Gives closed-form counts of coalescent histories for caterpillar gene trees obtained from the caterpillar species tree by NNI, SPR and incrementation moves, showing how the position of the move determines the count."
+    },
+    {
+     "title": "Enumeration of coalescent histories for caterpillar species trees and p-pseudocaterpillar gene trees",
+     "url": "https://doi.org/10.1016/j.aam.2021.102265",
+     "authors": "Alimpiev, Rosenberg",
+     "year": "2021",
+     "shows": "Shows that, for caterpillar species trees, the count for p-pseudocaterpillar gene trees peaks when the second cherry lies midway between the first cherry and the root, and is symmetric around that value."
+    },
+    {
+     "title": "Enumeration of lonely pairs of gene trees and species trees by means of antipodal cherries",
+     "url": "https://doi.org/10.1016/j.aam.2018.09.001",
+     "authors": "Rosenberg",
+     "year": "2019",
+     "shows": "Characterizes, through antipodal cherries, exactly when a pair has a single coalescent history."
+    }
+   ]
   }
  ],
  "lean4-phylo-statistics/allman2011": [
@@ -2823,14 +3104,43 @@
    "text": "Understand the non-linear invariants of the distribution of unrooted gene tree topologies under the multispecies coalescent, which further constrain that distribution beyond the linear invariants determined in the paper.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Discussion), p. 853"
+   "state": "partial",
+   "at": "Section 6 (Discussion), p. 853",
+   "answer": "Non-linear invariants have been computed for five taxa: Groebner bases of the split-probability invariants, with degrees up to 8, and, in a preprint, the vanishing ideals of the full unrooted five-taxon gene-tree distribution. Only a few, such as a quadratic invariant from cherry swapping, are explained; the others have no theoretical description even for five taxa, and for six taxa they lie beyond the degrees computed.",
+   "by": [
+    {
+     "title": "Split Probabilities and Species Tree Inference Under the Multispecies Coalescent Model",
+     "url": "https://doi.org/10.1007/s11538-017-0363-5",
+     "authors": "Allman, Degnan, Rhodes",
+     "year": "2018",
+     "shows": "Computes Groebner bases of the invariants of gene-tree split probabilities for 5-taxon species trees, finding quadratic and higher-degree (up to 8) invariants, and states that the form of these higher-degree invariants is not theoretically understood."
+    },
+    {
+     "title": "Identifiability of Phylogenetic Networks and Quintet Concordance Factors",
+     "url": "https://arxiv.org/abs/2608.03544",
+     "authors": "Cummings, Curiel, Currie, Kagy, Ranasinghe, Rhodes",
+     "year": "2026",
+     "shows": "Computes the vanishing ideals of the full unrooted 5-taxon gene-tree distribution (quintet concordance factors) for each rooted 5-taxon species tree, and of quartet concordance factors, whose generators include a quadratic invariant."
+    }
+   ]
   },
   {
    "id": "allman2011.2",
    "text": "Determine precisely how extreme (very long or very short) species tree branch lengths affect the number of gene trees needed to infer the rooted species tree reliably from unrooted gene trees.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Discussion), p. 853"
+   "state": "partial",
+   "at": "Section 6 (Discussion), p. 853",
+   "answer": "For one rooting method (QR-STAR, given the unrooted species tree), O(f^-4 e^(6g) log(n/delta)) unrooted gene trees suffice, where f is the shortest internal branch and g the longest internal path; with short quintets the e^(6g) factor becomes polynomial in n when the longest internal edge is bounded. These are upper bounds for one method, and no lower bounds show how extreme branch lengths must affect the number of gene trees needed.",
+   "by": [
+    {
+     "title": "QR-STAR: A Polynomial-Time Statistically Consistent Method for Rooting Species Trees Under the Coalescent",
+     "url": "https://doi.org/10.1089/cmb.2023.0185",
+     "authors": "Tabatabaee, Roch, Warnow",
+     "year": "2023",
+     "shows": "Proves that k = O(f^-4 e^(6g) (ln n - ln delta)) unrooted gene trees suffice to root the species tree, where f is the shortest internal branch and g the longest internal path, and that a short-quintet variant needs only polynomially many when f and the longest internal edge are fixed."
+    }
+   ]
   },
   {
    "id": "allman2011.3",
@@ -2860,14 +3170,57 @@
    "text": "Extend the large-deviations analysis of multilocus methods to incorporate gene tree estimation error, instead of assuming gene trees and their branch lengths are reconstructed without error.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 4 (Discussion), p. 303"
+   "state": "partial",
+   "at": "Section 4 (Discussion), p. 303",
+   "answer": "Sample-complexity analyses that include sequence-level estimation error now exist, with upper and lower bounds on loci and sequence length. The exact large-deviation decay rates of the seven methods on three taxa have not been extended to estimated gene trees.",
+   "by": [
+    {
+     "title": "Data Requirement for Phylogenetic Inference from Multiple Loci: A New Distance Method",
+     "url": "https://doi.org/10.1109/TCBB.2014.2361685",
+     "authors": "Dasarathy, Nowak, Roch",
+     "year": "2015",
+     "shows": "Gives the first full data-requirement analysis of a species tree method that accounts for gene-tree estimation error from finite sequences, showing that a modified STEAC needs m = O(f^-2) loci with constant sequence length, while GLASS needs sequence length of order f^-2."
+    },
+    {
+     "title": "Distance-based species tree estimation under the coalescent: Information-theoretic trade-off between number of loci and sequence length",
+     "url": "https://doi.org/10.1214/16-AAP1273",
+     "authors": "Mossel, Roch",
+     "year": "2017",
+     "shows": "Proves an information-theoretic lower bound on the number of loci m needed to detect a branch of length f from sequences of length k, m = Omega(1/(f^2 sqrt(k))), incorporating sequence-level noise."
+    },
+    {
+     "title": "A stochastic Farris transform for genetic data under the multispecies coalescent with applications to data requirements",
+     "url": "https://doi.org/10.1007/s00285-022-01731-5",
+     "authors": "Dasarathy, Mossel, Nowak, Roch",
+     "year": "2022",
+     "shows": "Gives data requirements for species-tree reconstruction directly from sequence data under the multispecies coalescent, without assuming perfectly reconstructed gene trees."
+    }
+   ]
   },
   {
    "id": "roch2012.2",
    "text": "Under appropriate modeling of sequence data, where ML is not equivalent to GLASS/MT, compare the sensitivity of these methods to gene tree estimation error.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 4 (Discussion), p. 303"
+   "state": "partial",
+   "at": "Section 4 (Discussion), p. 303",
+   "answer": "GLASS/MT is known to be fragile to gene-tree estimation error, and it has been compared with averaging and topology-based methods. A comparison of its sensitivity with that of maximum likelihood under a sequence model has not been made.",
+   "by": [
+    {
+     "title": "Robustness to Divergence Time Underestimation When Inferring Species Trees from Estimated Gene Trees",
+     "url": "https://doi.org/10.1093/sysbio/syt059",
+     "authors": "DeGiorgio, Degnan",
+     "year": "2014",
+     "shows": "Proves that GLASS/Maximum Tree is statistically inconsistent on gene trees estimated by maximum likelihood under standard substitution models and shows by simulation that it is less accurate than MP-EST, STAR, STEAC and STELLS on estimated gene trees."
+    },
+    {
+     "title": "Data Requirement for Phylogenetic Inference from Multiple Loci: A New Distance Method",
+     "url": "https://doi.org/10.1109/TCBB.2014.2361685",
+     "authors": "Dasarathy, Nowak, Roch",
+     "year": "2015",
+     "shows": "Argues and quantifies that the minimum used by GLASS is more sensitive to sequence noise than averaging, giving a method whose total data requirement improves on GLASS in a regime of interest."
+    }
+   ]
   },
   {
    "id": "roch2012.3",
@@ -2934,7 +3287,32 @@
    "text": "How likely are anomalous (rooted and unrooted) gene trees on naturally occurring species trees, that is, how likely are different levels of speciation, extinction and taxon sampling to produce AGTs and AUGTs (for example, for random species trees under a Yule model, where unbalanced trees offer more places for the SSL pattern)?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Discussion, pp. 584–585"
+   "state": "partial",
+   "at": "Discussion, pp. 584–585",
+   "answer": "Simulation studies under birth-death models now estimate how often random species trees have anomalous rooted, ranked and unrooted gene trees, and empirical cases have been identified. There is no general answer for naturally occurring trees, and the effect of taxon sampling has not been worked out.",
+   "by": [
+    {
+     "title": "Probabilities of Unranked and Ranked Anomaly Zones under Birth-Death Models",
+     "url": "https://doi.org/10.1093/molbev/msz305",
+     "authors": "Kim, Rosenberg, Degnan",
+     "year": "2020",
+     "shows": "Simulates species trees under constant-rate birth-death processes with five to eight taxa and computes the probability that they lie in rooted unranked and ranked anomaly zones, finding that it increases with the number of taxa and with the speciation rate."
+    },
+    {
+     "title": "Heuristics for unrooted, unranked, and ranked anomaly zones under birth-death models",
+     "url": "https://doi.org/10.1016/j.ympev.2021.107162",
+     "authors": "Kim, Degnan",
+     "year": "2021",
+     "shows": "Estimates the probability that birth-death species trees lie in unrooted, unranked and ranked anomaly zones, finding that it increases with the speciation rate and rapidly with the number of taxa, and can be high at moderately high speciation rates."
+    },
+    {
+     "title": "Detecting the Anomaly Zone in Species Trees and Evidence for a Misleading Signal in Higher-Level Skink Phylogeny (Squamata: Scincidae)",
+     "url": "https://doi.org/10.1093/sysbio/syw001",
+     "authors": "Linkem, Minin, Leaché",
+     "year": "2016",
+     "shows": "Gives a framework for testing whether an empirical species tree lies in the anomaly zone and finds at least three regions of the skink phylogeny consistent with it."
+    }
+   ]
   },
   {
    "id": "degnan2013.3",
@@ -2948,7 +3326,25 @@
    "text": "Use the caterpillarization Lemmas 3, 5 and 6 to prove (in)consistency results for other methods; for instance, determine whether the unrooted (split-based) version of greedy consensus is inconsistent on five taxa, which would give inconsistency for nine or more taxa, with the cases of fewer than nine taxa still to be checked.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Discussion, Proofs for AUGTs and AGTs, p. 587"
+   "state": "partial",
+   "at": "Discussion, Proofs for AUGTs and AGTs, p. 587",
+   "answer": "The lemmas have been used as proposed: unrooted greedy consensus is inconsistent on five taxa, hence on nine or more, and unrooted MDC is inconsistent on larger trees. Trees with six to eight taxa have not been checked in general.",
+   "by": [
+    {
+     "title": "Split Probabilities and Species Tree Inference Under the Multispecies Coalescent Model",
+     "url": "https://doi.org/10.1007/s11538-017-0363-5",
+     "authors": "Allman, Degnan, Rhodes",
+     "year": "2018",
+     "shows": "Proves that greedy consensus on gene-tree splits is statistically inconsistent on the 5-taxon caterpillar species tree (its 'too-greedy zone'), the five-taxon case that, by Degnan's Lemmas 3 and 6, gives inconsistency for nine or more taxa."
+    },
+    {
+     "title": "Statistical inconsistency of the unrooted minimize deep coalescence criterion",
+     "url": "https://doi.org/10.1371/journal.pone.0251107",
+     "authors": "Alanzi, Degnan",
+     "year": "2021",
+     "shows": "Proves that unrooted MDC is inconsistent on four and five taxa and uses the caterpillarization lemmas of Degnan (2013) to carry the inconsistency to larger trees, including any tree with nine or more taxa."
+    }
+   ]
   }
  ],
  "lean4-phylo-statistics/rosenberg2013": [
@@ -3028,7 +3424,18 @@
    "text": "Do species tree families exist whose number of matching coalescent histories grows even faster than for the lodgepole family?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 4 (Discussion), p. 928"
+   "state": "partial",
+   "at": "Section 4 (Discussion), p. 928",
+   "answer": "A family growing faster than the lodgepole follows from the pitchfork encoding of Disanto and Munarini (2019). An up step of height y carries (y+1)(y+4)/2 > y^2/2 labels, so the pitchfork tree on 3n+1 taxa has more than E_n/2^n matching coalescent histories, where E_n is the nth secant number, of order (2n)! times an exponential factor. In the number m of taxa this grows like m^{2m/3}, against m!!, about m^{m/2}, for the lodgepole. No paper states or proves this comparison.",
+   "by": [
+    {
+     "title": "Local height in weighted Dyck models of random walks and the variability of the number of coalescent histories for caterpillar-shaped gene trees and species trees",
+     "url": "https://doi.org/10.1007/s42452-019-0564-7",
+     "authors": "Filippo Disanto, Emanuele Munarini",
+     "year": "2019",
+     "shows": "Puts the matching coalescent histories of the pitchfork family in bijection with Dyck paths whose up steps carry labels quadratic in their height (lodgepole: linear) and counts the quadratically weighted paths by the secant numbers, which bounds the pitchfork counts below by a sequence growing faster in the number of taxa than the lodgepole's double factorial; the paper does not itself draw this comparison."
+    }
+   ]
   },
   {
    "id": "disanto2015-coalescent.3",
@@ -3053,7 +3460,25 @@
    "text": "Establish whether existing coalescent-based summary methods that combine gene trees estimated on the full taxon set (MP-EST, ASTRAL, the BUCKy population tree) are statistically consistent, or otherwise robust or vulnerable, in the presence of gene tree estimation error.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Opening section (unheaded), p. 666"
+   "state": "partial",
+   "at": "Opening section (unheaded), p. 666",
+   "answer": "Standard quartet-based summary methods such as ASTRAL and BUCKy are proved inconsistent when gene trees are estimated by maximum likelihood from loci of bounded length, and robust only under idealized unbiased error models. MP-EST is not covered by these theorems, and no general account of robustness to gene tree estimation error exists.",
+   "by": [
+    {
+     "title": "Long-branch attraction in species tree estimation: inconsistency of partitioned likelihood and topology-based summary methods",
+     "url": "https://doi.org/10.1093/sysbio/syy061",
+     "authors": "Sebastien Roch, Michael Nute, Tandy Warnow",
+     "year": "2019",
+     "shows": "Proves (Theorem 2) that under the MSC+CFN model any 'reasonable' summary method, including ASTRAL and BUCKy, applied to maximum likelihood gene trees on loci of bounded length is statistically inconsistent, because long-branch attraction biases the estimated gene trees."
+    },
+    {
+     "title": "Species Tree Estimation Using ASTRAL: How Many Genes Are Enough?",
+     "url": "https://doi.org/10.1109/tcbb.2017.2757930",
+     "authors": "Shubhanshu Shekhar, Sebastien Roch, Siavash Mirarab",
+     "year": "2018",
+     "shows": "Shows that ASTRAL's sample-complexity guarantee survives a simplified model of independent, unbiased quartet errors with error probability below 2/3."
+    }
+   ]
   },
   {
    "id": "roch2015-robustness.2",
@@ -3067,7 +3492,18 @@
    "text": "Is quartet-faithfulness of maximum likelihood gene tree estimation violated at every sequence length, that is, can substitution probabilities be set so that ML returns an incorrect quartet topology more often than the true one for any sequence length?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 'Species Tree Estimation Without the Strict Molecular Clock', subsection 'Lack of Consistency in the Unrooted Case', p. 674"
+   "state": "solved",
+   "at": "Section 'Species Tree Estimation Without the Strict Molecular Clock', subsection 'Lack of Consistency in the Unrooted Case', p. 674",
+   "answer": "Yes: for any fixed sequence length, branch substitution probabilities can be chosen (a Felsenstein-zone quartet with small mutation rate) so that maximum likelihood outputs an incorrect quartet topology more often than the true one, under the CFN model.",
+   "by": [
+    {
+     "title": "Long-branch attraction in species tree estimation: inconsistency of partitioned likelihood and topology-based summary methods",
+     "url": "https://doi.org/10.1093/sysbio/syy061",
+     "authors": "Sebastien Roch, Michael Nute, Tandy Warnow",
+     "year": "2019",
+     "shows": "Proves (Claim 2 with Lemma 1) that for every sequence length L > 1 there is a Felsenstein-zone CFN quartet tree on which maximum likelihood returns a wrong quartet topology with higher probability than the true one, so quartet-faithfulness of ML fails at every sequence length."
+    }
+   ]
   },
   {
    "id": "roch2015-robustness.4",
@@ -3240,7 +3676,39 @@
    "text": "Determine in general what is and what is not distinguishable or identifiable for phylogenetic networks under the network multispecies coalescent.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Discussion, Summary, p. 294"
+   "state": "partial",
+   "at": "Discussion, Summary, p. 294",
+   "answer": "Under the network coalescent, quartet concordance factors identify the topology of level-1 networks, except for 2-cycles, some 3-cycles and the hybrid node of 4-cycles that split the taxa into four singletons, and partly identify their numerical parameters. They also identify the tree of blobs of any network, the circular order of outer-labeled planar blobs, and the topology of large classes of galled tree-child networks of any level. LogDet distances from sequences identify ultrametric level-1 topologies. The root and small cycles are among the features known not to be identifiable. Which features of general networks are identifiable is still unknown.",
+   "by": [
+    {
+     "title": "Identifying Species Network Features from Gene Tree Quartets Under the Coalescent Model",
+     "url": "https://doi.org/10.1007/s11538-018-0485-4",
+     "authors": "Hector Baños",
+     "year": "2019",
+     "shows": "Proves that under the network multispecies coalescent every cycle of size at least 4, and every hybrid node in a cycle of size at least 5, of a level-1 network is identifiable from quartet gene tree frequencies."
+    },
+    {
+     "title": "Identifiability of species network topologies from genomic sequences using the logDet distance",
+     "url": "https://doi.org/10.1007/s00285-022-01734-2",
+     "authors": "Elizabeth S. Allman, Hector Baños, John A. Rhodes",
+     "year": "2022",
+     "shows": "Proves that logDet distances from genomic sequences under the network multispecies coalescent identify the topology of ultrametric level-1 networks, apart from 2- and 3-cycles and the hybrid directions in 4-cycles."
+    },
+    {
+     "title": "Identifiability of local and global features of phylogenetic networks from average distances",
+     "url": "https://doi.org/10.1007/s00285-022-01847-8",
+     "authors": "Jingcheng Xu, Cécile Ané",
+     "year": "2023",
+     "shows": "Characterizes which features of general networks (root, edges adjacent to reticulations, 3-cycles) are not identifiable from average pairwise distances and which features of zipped-up semidirected networks are."
+    },
+    {
+     "title": "Identifying circular orders for blobs in phylogenetic networks",
+     "url": "https://doi.org/10.1016/j.aam.2024.102804",
+     "authors": "John A. Rhodes, Hector Baños, Jingcheng Xu, Cécile Ané",
+     "year": "2025",
+     "shows": "Proves that the circular order in which subnetworks attach to an outer-labeled planar blob of any level is identifiable from four-taxon information such as quartet concordance factors."
+    }
+   ]
   }
  ],
  "lean4-phylo-statistics/tian2016": [
@@ -3293,14 +3761,43 @@
    "text": "Enumerate ancestral configurations for nonmatching gene trees and species trees, where a nonmatching gene tree can have more root and total configurations than the matching one.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Conclusions), p. 846"
+   "state": "partial",
+   "at": "Section 6 (Conclusions), p. 846",
+   "answer": "For non-matching pairs the configurations are known to form a sublattice of the matching ones for the same gene tree, and the species trees maximizing the count for a fixed gene tree are characterized. General enumeration for non-matching pairs, and the gene tree maximizing the count for a fixed species tree, remain open.",
+   "by": [
+    {
+     "title": "A lattice structure for ancestral configurations arising from the relationship between gene trees and species trees",
+     "url": "https://doi.org/10.1016/j.dam.2023.09.033",
+     "authors": "Egor Lappo, Noah A. Rosenberg",
+     "year": "2024",
+     "shows": "Extends the lattice of ancestral configurations to non-matching pairs, proves that for a fixed gene tree G the root configurations on any species tree S form a sublattice of those for S = G, and characterizes the species trees attaining the maximum; the gene tree maximizing the count for a fixed species tree is left unknown."
+    },
+    {
+     "title": "On the number of non-equivalent ancestral configurations for matching gene trees and species trees",
+     "url": "https://doi.org/10.1007/s11538-017-0342-x",
+     "authors": "Filippo Disanto, Noah A. Rosenberg",
+     "year": "2019",
+     "shows": "Gives an explicit non-matching family (a caterpillar species tree with a caterpillar-family gene tree) whose non-equivalent root and total configurations exceed those of the matching caterpillar."
+    }
+   ]
   },
   {
    "id": "disanto2016.3",
    "text": "Count the nonequivalent ancestral configurations, the equivalence classes of ancestral configurations under the relation of Wu (2012) that accounts for symmetries in gene trees.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Conclusions), p. 846"
+   "state": "partial",
+   "at": "Section 6 (Conclusions), p. 846",
+   "answer": "The number of non-equivalent ancestral configurations for matching trees has been studied: it grows polynomially for caterpillars, exponentially on average, and at most like k^n with k between the cube root of 3 and 1.503. There is no general counting formula, and the exact maximal growth constant and mean growth constant are only bounded.",
+   "by": [
+    {
+     "title": "On the number of non-equivalent ancestral configurations for matching gene trees and species trees",
+     "url": "https://doi.org/10.1007/s11538-017-0342-x",
+     "authors": "Filippo Disanto, Noah A. Rosenberg",
+     "year": "2019",
+     "shows": "Gives a recursion for non-equivalent root configurations under topological constraints, finds exponential order about 1.2460 for completely balanced trees and the cube root of 3 for another family, proves that the largest number grows like k^n with cube root of 3 <= k < 1.503 and that the mean under the uniform model grows exponentially, while the smallest grows polynomially."
+    }
+   ]
   }
  ],
  "lean4-phylo-statistics/solislemus2016": [
@@ -3309,14 +3806,57 @@
    "text": "Fully characterizing the anomaly zone of rooted 3-taxon gene trees created by gene flow, and how it depends on the topology of the gene flow network.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "'Anomalous rooted gene trees on 3 taxa' (section 'Gene flow can cause anomalous gene trees'), manuscript p. 5"
+   "state": "partial",
+   "at": "'Anomalous rooted gene trees on 3 taxa' (section 'Gene flow can cause anomalous gene trees'), manuscript p. 5",
+   "answer": "The anomaly zone for rooted three-taxon gene trees has been mapped for continuous gene flow between sister taxa and for pulse introgression from ingroup, outgroup and ghost lineages. A complete characterization across gene-flow network topologies has not been given.",
+   "by": [
+    {
+     "title": "The Effect of Gene Flow on Coalescent-based Species-Tree Inference",
+     "url": "https://doi.org/10.1093/sysbio/syy020",
+     "authors": "Colby Long, Laura Kubatko",
+     "year": "2018",
+     "shows": "Derives the rooted three-taxon gene tree probabilities under an isolation-with-migration model with gene flow between sister taxa and varying population sizes, and characterizes the parameter region producing anomalous gene trees."
+    },
+    {
+     "title": "Impact of Ghost Introgression on Coalescent-Based Species Tree Inference and Estimation of Divergence Time",
+     "url": "https://doi.org/10.1093/sysbio/syac047",
+     "authors": "Xiao-Xu Pang, Da-Yong Zhang",
+     "year": "2023",
+     "shows": "Analyzes anomalous rooted three-taxon gene trees under introgression from extant or ghost lineages, showing how the anomaly region depends on the donor lineage and the amount of incomplete lineage sorting."
+    }
+   ]
   },
   {
    "id": "solislemus2016.2",
    "text": "Fully characterizing the region in which species-tree methods are inconsistent under gene flow, in particular how much gene flow is necessary to cause inconsistency.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Discussion, 'Networks are needed to account for gene flow', manuscript p. 9"
+   "state": "partial",
+   "at": "Discussion, 'Networks are needed to account for gene flow', manuscript p. 9",
+   "answer": "How much gene flow misleads species-tree methods is quantified for three-species models of introgression and migration, and ASTRAL is shown to fail even on networks that are not anomalous. The region of inconsistency for general networks and methods has not been characterized.",
+   "by": [
+    {
+     "title": "The Impact of Cross-Species Gene Flow on Species Tree Estimation",
+     "url": "https://doi.org/10.1093/sysbio/syaa001",
+     "authors": "Xiyun Jiao, Tomáš Flouri, Bruce Rannala, Ziheng Yang",
+     "year": "2020",
+     "shows": "Determines for three species the levels of episodic introgression or continuous migration needed to mislead majority-vote, UPGMA and MSC likelihood species tree estimation, showing that little gene flow suffices when speciation events are close in time."
+    },
+    {
+     "title": "The Effect of Gene Flow on Coalescent-based Species-Tree Inference",
+     "url": "https://doi.org/10.1093/sysbio/syy020",
+     "authors": "Colby Long, Laura Kubatko",
+     "year": "2018",
+     "shows": "Characterizes the anomalous region of a three-taxon isolation-with-migration model, in which gene-tree-majority methods are inconsistent, and finds by simulation that ASTRAL, MP-EST and concatenation can be inconsistent under gene flow."
+    },
+    {
+     "title": "Misspecification Strikes: ASTRAL can Mislead in the Presence of Hybridization, even for Nonanomalous Scenarios",
+     "url": "https://doi.org/10.1093/molbev/msaf049",
+     "authors": "Vu Dinh, Hector Baños",
+     "year": "2025",
+     "shows": "Proves that under the network multispecies coalescent ASTRAL can converge to a tree not displayed by the true network, even when the network is not anomalous."
+    }
+   ]
   },
   {
    "id": "solislemus2016.3",

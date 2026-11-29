@@ -3851,14 +3851,43 @@
    "text": "How computationally expensive is it to enumerate all the losses (with regard to their corresponding duplications) between a gene tree and a species tree, given that the annotating duplication construction requires cubic time?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5 (Conclusion), p. 147"
+   "state": "partial",
+   "at": "Section 5 (Conclusion), p. 147",
+   "answer": "Losses of the LCA reconciliation can be listed edge by edge by walking up the species tree between the images of each gene node and its parent (Vernot et al. 2008), in time linear in the tree sizes plus the number of losses, so at most quadratic and below the paper's cubic annotating-duplication construction. This listing attaches each loss to a gene-tree edge; no paper lists the losses attributed to duplications as the paper's annotating duplications do.",
+   "by": [
+    {
+     "title": "Reconciliation with Non-Binary Species Trees",
+     "url": "https://doi.org/10.1089/cmb.2008.0092",
+     "authors": "Vernot, Stolzer, Goldman, Durand",
+     "year": "2008",
+     "shows": "Places every loss of an LCA reconciliation explicitly: for each gene-tree edge it walks up the species tree from M(g) to M(p(g)) and assigns a loss to the sibling lineage off the path (plus one more below a duplication), so all losses and the gene edges they belong to are listed in time proportional to their number."
+    },
+    {
+     "title": "A Hybrid Micro-Macroevolutionary Approach to Gene Tree Reconstruction",
+     "url": "https://doi.org/10.1089/cmb.2006.13.320",
+     "authors": "Durand, Halldorsson, Vernot",
+     "year": "2006",
+     "shows": "Gives the number of losses on each gene-tree edge (p(v), v) as (depth(v) - depth(p(v)) - 1) + IsDup(p(v)), computed from the LCA mapping in one pass."
+    }
+   ]
   },
   {
    "id": "eulenstein1998.2",
    "text": "What are the relations between the duplication-based measures (duplications, losses, mapping intermediates, cost function, crossings) and more conventional tree comparison measures, such as the number of non-coinciding node clusters?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5 (Conclusion), p. 147"
+   "state": "partial",
+   "at": "Section 5 (Conclusion), p. 147",
+   "answer": "Zheng and Zhang (2014) show that the duplication cost is not equivalent to the Robinson-Foulds (non-shared cluster) distance, the gap being unbounded, while the symmetric duplication cost, the gene loss cost (the paper's number of losses and cost function) and the deep coalescence cost are each within logarithmic factors of it. No paper relates the mapping intermediates or the crossings to cluster measures directly.",
+   "by": [
+    {
+     "title": "Are the Duplication Cost and Robinson-Foulds Distance Equivalent?",
+     "url": "https://doi.org/10.1089/cmb.2014.0021",
+     "authors": "Zheng, Zhang",
+     "year": "2014",
+     "shows": "Proves that the gap between the duplication cost and the Robinson-Foulds (non-shared cluster) distance is unbounded, that the symmetric duplication cost is logarithmically equivalent to the RF distance, and studies how the other reconciliation costs relate to RF."
+    }
+   ]
   },
   {
    "id": "eulenstein1998.3",
@@ -3957,14 +3986,50 @@
    "text": "What is the complexity of Species tree decoration: given a gene tree G and a species tree T, find a species graph (T with transfer edges) of minimum optimal reconciliation cost with G?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Future work), Problem 3, pp. 323–324; see also Section 1, p. 316"
+   "state": "partial",
+   "at": "Section 6 (Future work), Problem 3, pp. 323–324; see also Section 1, p. 316",
+   "answer": "Decorating a species tree amounts to choosing time-consistent transfers and a reconciliation that uses them. Tofigh, Hallett and Lagergren prove NP-hard the search for a most parsimonious acyclic scenario on an undated species tree, with costs on duplications and transfers only and transfers placed at gene-tree nodes; Ovadia et al. prove a cophylogeny version NP-complete when time zones for the nodes are part of the input. Neither is the paper's problem, where a gene lineage may also pass through a transfer and the cost is a*dup + b*loss + c*hgt, and no paper states its complexity.",
+   "by": [
+    {
+     "title": "Simultaneous Identification of Duplications and Lateral Gene Transfers",
+     "url": "https://doi.org/10.1109/TCBB.2010.14",
+     "authors": "Tofigh, Hallett, Lagergren",
+     "year": "2011",
+     "shows": "Proves NP-hard the search for a most parsimonious acyclic (time-consistent) DTL scenario for a gene tree and a species tree, that is, choosing time-consistent transfers on a given species tree to minimize the reconciliation cost."
+    },
+    {
+     "title": "The Cophylogeny Reconstruction Problem Is NP-Complete",
+     "url": "https://doi.org/10.1089/cmb.2009.0240",
+     "authors": "Ovadia, Fielder, Conow, Libeskind-Hadas",
+     "year": "2011",
+     "shows": "Proves NP-complete the reconciliation of a parasite (gene) tree with a host (species) tree by cospeciations, duplications, host switches and losses under consistent timings, with bounds on each event count."
+    }
+   ]
   },
   {
    "id": "gorecki2004.2",
    "text": "What is the complexity of General species tree decoration: given n gene trees and a species tree T, find a species graph on T minimizing the summed optimal reconciliation cost?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Future work), Problem 4, p. 324"
+   "state": "partial",
+   "at": "Section 6 (Future work), Problem 4, p. 324",
+   "answer": "General decoration with one gene tree is Problem 3, so the hardness results for time-consistent reconciliation with transfers (Tofigh et al. 2011, with duplication and transfer costs; Ovadia et al. 2011, with time zones given in the input) bear on it without settling it. No paper treats the version in which several gene trees share one species graph in the paper's model.",
+   "by": [
+    {
+     "title": "Simultaneous Identification of Duplications and Lateral Gene Transfers",
+     "url": "https://doi.org/10.1109/TCBB.2010.14",
+     "authors": "Tofigh, Hallett, Lagergren",
+     "year": "2011",
+     "shows": "Proves NP-hard the time-consistent DTL reconciliation of one gene tree with a given species tree, the one-gene-tree case of general decoration."
+    },
+    {
+     "title": "The Cophylogeny Reconstruction Problem Is NP-Complete",
+     "url": "https://doi.org/10.1089/cmb.2009.0240",
+     "authors": "Ovadia, Fielder, Conow, Libeskind-Hadas",
+     "year": "2011",
+     "shows": "Proves NP-complete time-consistent reconciliation of a single parasite (gene) tree with a host (species) tree with host switches and losses."
+    }
+   ]
   },
   {
    "id": "gorecki2004.3",
@@ -4001,7 +4066,25 @@
    "text": "Is MDT polynomial-time solvable when the gene tree G is uniquely labeled or the number of occurrences of each label is bounded? The NP-completeness of ET-2 (Theorem 5.5) is only a preliminary step in settling its complexity.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Sect. 7 Open problems, p. 53"
+   "state": "partial",
+   "at": "Sect. 7 Open problems, p. 53",
+   "answer": "Read as the minimum duplication problem over uniquely labelled gene trees, the answer is negative: NP-hard, and APX-hard already with five trees, so with at most five occurrences per label. The paper's 'MDT' is not defined, and the single-gene-tree, bounded-multiplicity reading and the case of fewer than five trees are not settled.",
+   "by": [
+    {
+     "title": "Complexity insights of the Minimum Duplication problem",
+     "url": "https://doi.org/10.1016/j.tcs.2014.02.025",
+     "authors": "Blin, Bonizzoni, Dondi, Rizzi, Sikora",
+     "year": "2014",
+     "shows": "Proves the Minimum Duplication problem (species tree minimizing duplications over given gene trees) APX-hard even for five uniquely leaf-labelled gene trees, so each label occurs at most five times; the case of fewer than five such trees is left open."
+    },
+    {
+     "title": "A Note on the Fixed Parameter Tractability of the Gene-Duplication Problem",
+     "url": "https://doi.org/10.1109/TCBB.2010.74",
+     "authors": "Bansal, Shamir",
+     "year": "2011",
+     "shows": "Reduces minimum triplet consistency to the gene duplication problem, which (as Blin et al. summarize) makes it NP-hard and W[2]-hard even for uniquely leaf-labelled three-leaf gene trees."
+    }
+   ]
   }
  ],
  "lean4-phylo-species-tree/berglundsonnhammer2006": [
@@ -4019,14 +4102,36 @@
    "text": "What is the computational complexity of computing the SPR distance between unrooted multifurcating trees (the problem EEEP solves, comparing a reference tree treated as unrooted and multifurcating with an unrooted, possibly multifurcating test tree)? The authors state it is open but very likely NP-hard.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Background, p. 3"
+   "state": "solved",
+   "at": "Background, p. 3",
+   "answer": "The SPR distance between unrooted trees is NP-hard to compute already for binary trees, hence also for multifurcating ones.",
+   "by": [
+    {
+     "title": "SPR Distance Computation for Unrooted Trees",
+     "url": "https://doi.org/10.4137/EBO.S419",
+     "authors": "Hickey, Dehne, Rau-Chaplin, Blouin",
+     "year": "2008",
+     "shows": "Proves that computing the SPR distance between unrooted binary trees is NP-hard (reduction from X3C); binary trees are a special case of multifurcating ones, so the multifurcating problem is NP-hard as well."
+    }
+   ]
   },
   {
    "id": "beiko2006.2",
    "text": "What is the computational complexity of computing the SPR distance between unrooted binary trees? The NP-hardness proof of Hein et al. Was found incorrect by Allen and Steel, so the authors restate the question as unknown.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Background, p. 3"
+   "state": "solved",
+   "at": "Background, p. 3",
+   "answer": "Computing the unrooted SPR distance between binary trees is NP-hard; it is also fixed-parameter tractable (proof corrected by Bonet and St. John 2010).",
+   "by": [
+    {
+     "title": "SPR Distance Computation for Unrooted Trees",
+     "url": "https://doi.org/10.4137/EBO.S419",
+     "authors": "Hickey, Dehne, Rau-Chaplin, Blouin",
+     "year": "2008",
+     "shows": "Proves that computing the SPR distance between unrooted binary phylogenetic trees is NP-hard, using agreement forests only on the special trees of a reduction from X3C, which avoids the gap Allen and Steel found in the earlier argument."
+    }
+   ]
   },
   {
    "id": "beiko2006.3",
@@ -4116,7 +4221,18 @@
    "text": "Is reconciling non-binary gene trees with non-binary species trees NP-complete (as its similarity to species tree reconstruction from many gene trees suggests), and what exact or approximation algorithms solve it?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Related Work), p. 1001; Section 8 (Discussion), p. 1003"
+   "state": "claimed",
+   "at": "Section 6 (Related Work), p. 1001; Section 8 (Discussion), p. 1003",
+   "answer": "A preprint (Zheng, Wu and Zhang 2012) claims the problem NP-hard, even for a binary gene tree and the duplication cost, and gives a heuristic for non-binary gene and species trees. Its model resolves both trees into binary refinements, reading species polytomies as unresolved, while the paper treats them as true multifurcations that allow incomplete lineage sorting; the full proof is in a supplement not included in the arXiv version, and no peer-reviewed version was found.",
+   "by": [
+    {
+     "title": "Reconciliation of Gene and Species Trees With Polytomies",
+     "url": "https://arxiv.org/abs/1201.3995",
+     "authors": "Zheng, Wu, Zhang",
+     "year": "2012",
+     "shows": "Claims that reconciling gene trees with non-binary species trees through binary refinements is NP-hard even for a binary gene tree and the duplication cost, and gives a heuristic for non-binary gene and species trees."
+    }
+   ]
   },
   {
    "id": "vernot2008.2",
@@ -4275,7 +4391,18 @@
    "text": "Prove the authors' conjecture that a minimal common cluster of two rooted binary phylogenetic X-trees whose parents in both trees have the same taxon set (a solvable common cluster) can be solved separately without changing the rSPR distance.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Background, p. 2"
+   "state": "solved",
+   "at": "Background, p. 2",
+   "answer": "The conjecture is false: solving 'solvable common clusters' separately can overestimate the rSPR distance, while a more restricted cluster reduction preserves it.",
+   "by": [
+    {
+     "title": "On Hill et al's conjecture for calculating the subtree prune and regraft distance between phylogenies",
+     "url": "https://doi.org/10.1186/1471-2148-10-334",
+     "authors": "Linz",
+     "year": "2010",
+     "shows": "Gives a counterexample to the conjecture, showing that solving such clusters separately can overestimate the rSPR distance, and proves that a more restricted version of the reduction preserves the distance."
+    }
+   ]
   }
  ],
  "lean4-phylo-species-tree/gorecki2011": [
@@ -4664,7 +4791,25 @@
    "text": "Is the species tree identifiable from the probability distribution on gene trees under random LGT, regardless of the LGT rate?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 7.1 Questions for future work, p. 91"
+   "state": "partial",
+   "at": "Section 7.1 Questions for future work, p. 91",
+   "answer": "Steel et al. identify the tree for three taxa at every rate, and for any number of taxa when the expected number of transfers into the lineages of every three-taxon set is below about one. Daskalakis and Roch (2016) recover the species tree from unrooted gene tree topologies when each edge carries a transfer with at most a constant probability, with a matching negative bound on sample size above a larger constant, and state that identifiability at high rates remains open. Kubatko, Linz and Wicke (2026) cite a 2023 Wisconsin PhD thesis (S. Yu, Cor. 3.2.1) for extending the three-taxon identifiability to species trees of arbitrary size; its text could not be read.",
+   "by": [
+    {
+     "title": "Species Trees from Gene Trees Despite a High Rate of Lateral Genetic Transfer: A Tight Bound (Extended Abstract)",
+     "url": "https://doi.org/10.1137/1.9781611974331.ch110",
+     "authors": "Daskalakis, Roch",
+     "year": "2016",
+     "shows": "Shows that the species tree can be recovered from unrooted gene tree topologies when each edge has a constant probability of carrying an LGT event, with a matching negative bound on sample size above a larger constant; identifiability at high rates is stated to remain open."
+    },
+    {
+     "title": "Recovering the Treelike Trend of Evolution Despite Extensive Lateral Genetic Transfer: A Probabilistic Analysis",
+     "url": "https://doi.org/10.1089/cmb.2012.0234",
+     "authors": "Roch, Snir",
+     "year": "2013",
+     "shows": "Shows that the species tree is recoverable from logarithmically many gene trees when the LGT rate is O(1/log n) per unit time."
+    }
+   ]
   },
   {
    "id": "steel2013-identifying.5",
@@ -4678,7 +4823,32 @@
    "text": "What can be said about the statistical issues that arise when LGT, incomplete lineage sorting and phylogenetic sampling error are combined?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 7.1 Questions for future work, p. 91"
+   "state": "partial",
+   "at": "Section 7.1 Questions for future work, p. 91",
+   "answer": "Simulations show quartet-based methods stay accurate under combined ILS and LGT, the two processes can produce identical three-taxon gene tree distributions, and LGT reconstruction results tolerate some gene tree error; no theory treats LGT, ILS and sampling error together.",
+   "by": [
+    {
+     "title": "Phylogenomic species tree estimation in the presence of incomplete lineage sorting and horizontal gene transfer",
+     "url": "https://doi.org/10.1186/1471-2164-16-S10-S1",
+     "authors": "Davidson, Vachaspati, Mirarab, Warnow",
+     "year": "2015",
+     "shows": "Simulates data with both ILS and HGT and finds quartet-based methods (ASTRAL-2, weighted Quartets MaxCut) accurate even at high HGT rates, while NJst and concatenation degrade, suggesting quartet methods may be consistent under the combined model."
+    },
+    {
+     "title": "Revisiting a random model of lateral gene transfer in phylogenetics",
+     "url": "https://arxiv.org/abs/2607.14653",
+     "authors": "Kubatko, Linz, Wicke",
+     "year": "2026",
+     "shows": "For three taxa, derives gene tree and site pattern probabilities under random LGT and shows that for some parameters the gene tree distributions under LGT and under the multispecies coalescent are indistinguishable."
+    },
+    {
+     "title": "Species Trees from Gene Trees Despite a High Rate of Lateral Genetic Transfer: A Tight Bound (Extended Abstract)",
+     "url": "https://doi.org/10.1137/1.9781611974331.ch110",
+     "authors": "Daskalakis, Roch",
+     "year": "2016",
+     "shows": "Extends its reconstruction guarantee under LGT to some cases where gene trees are estimated with error."
+    }
+   ]
   },
   {
    "id": "steel2013-identifying.7",
