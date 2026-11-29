@@ -5411,7 +5411,18 @@
    "text": "Enumerate the numbers of trees and of clusters induced by a phylogenetic network.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 7 (Conclusion and Future work), p. 98"
+   "state": "partial",
+   "at": "Section 7 (Conclusion and Future work), p. 98",
+   "answer": "Counting the trees a binary network displays is #P-complete, so no efficient counting formula is expected. A network with r reticulations displays at most 2^r trees: normal networks reach this bound, and some networks display only Fibonacci-many. No comparable result counts the clusters a network induces.",
+   "by": [
+    {
+     "title": "Counting Trees in a Phylogenetic Network Is #P-Complete",
+     "url": "https://doi.org/10.1137/12089394x",
+     "authors": "Simone Linz, Katherine St. John, Charles Semple",
+     "year": "2013",
+     "shows": "Proves that counting the phylogenetic trees displayed by a binary phylogenetic network is #P-complete, so no polynomial-time counting formula is expected, and that counting the trees common to two networks is #P-complete as well."
+    }
+   ]
   },
   {
    "id": "nakhleh2005-networks.2",
@@ -5441,7 +5452,18 @@
    "text": "Do networks generated under models of lateral gene transfer and/or hybridization show the same pattern as the coalescent with recombination, with the standard network classes failing given sufficient reticulation (stated as the authors' belief, not tested)?",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Discussion paragraph following the Results, p. 2519"
+   "state": "partial",
+   "at": "Discussion paragraph following the Results, p. 2519",
+   "answer": "Simulations of birth-death-hybridization networks, with hybrid speciation, introgression-like and merging events, and of a lateral-gene-transfer generator show what Arenas et al. expected: tree-child and related classes cover fewer networks as reticulations accumulate. The pattern depends on the type of event, and some event types keep every network in a class: transfer events always give orchard, hence tree-based, networks, and hybrid-speciation events in a pure branching process always give tree-child networks.",
+   "by": [
+    {
+     "title": "Exploring the Distribution of Phylogenetic Networks Generated Under a Birth-Death-Hybridization Process",
+     "url": "https://doi.org/10.18061/bssb.v2i3.9285",
+     "authors": "Joshua A. Justison, Tracy A. Heath",
+     "year": "2024",
+     "shows": "Simulates birth-death-hybridization networks with lineage-generative, -neutral and -degenerative gene flow and finds that the proportion of tree-child, tree-based and level-1 networks falls with the density of reticulate events, with class membership depending strongly on the type of gene flow."
+    }
+   ]
   }
  ],
  "lean4-phylo-combinatorics/cardona2008-tripartitions": [
@@ -5480,7 +5502,18 @@
    "text": "Do efficient polynomial-time algorithms, and perhaps fixed-parameter tractable algorithms, exist for constructing level-k phylogenetic networks from (softwired) clusters, beyond the purely theoretical polynomial-time scheme for fixed k given here?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Abstract, p. 1"
+   "state": "partial",
+   "at": "Abstract, p. 1",
+   "answer": "Constructing level-k networks from softwired clusters is fixed-parameter tractable in k, but the dependence on k is massively exponential, and no practically efficient algorithm for general cluster sets is known.",
+   "by": [
+    {
+     "title": "Constructing Minimal Phylogenetic Networks from Softwired Clusters is Fixed Parameter Tractable",
+     "url": "https://doi.org/10.1007/s00453-012-9708-5",
+     "authors": "Steven Kelk, Celine Scornavacca",
+     "year": "2014",
+     "shows": "Proves that deciding whether a cluster set is represented in the softwired sense by a level-k network, and constructing one, takes f(k) poly(n) time, and extends this to the reticulation number."
+    }
+   ]
   }
  ],
  "lean4-phylo-combinatorics/gambette2009": [
@@ -5496,7 +5529,25 @@
    "text": "Use the canonical tree decomposition of level-k networks into generators to count, or efficiently generate exhaustively, level-k phylogenetic networks, extending the known counts of unicyclic networks and galled trees.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 3, p. 297"
+   "state": "partial",
+   "at": "Section 3, p. 297",
+   "answer": "Level-1 and level-2 networks are counted exactly and asymptotically, and for every fixed k the count of level-k networks grows as a_k n^(-3/2) rho_k^(-n) n! for constants that depend on k. Exact counts for k >= 3 have not been worked out.",
+   "by": [
+    {
+     "title": "Counting phylogenetic networks of level 1 and 2",
+     "url": "https://doi.org/10.1007/s00285-020-01543-5",
+     "authors": "Mathilde Bouvel, Philippe Gambette, Marefatollah Mansouri",
+     "year": "2020",
+     "shows": "Uses the decomposition of level-k networks into generators to give exact and asymptotic counts of rooted and unrooted level-1 and level-2 networks."
+    },
+    {
+     "title": "A branching process approach to level-k phylogenetic networks",
+     "url": "https://doi.org/10.1002/rsa.21065",
+     "authors": "Benedikt Stufler",
+     "year": "2022",
+     "shows": "Shows through the generator decomposition that the number of level-k networks on n leaves is asymptotically a_k n^(-3/2) rho_k^(-n) n! for every fixed k."
+    }
+   ]
   },
   {
    "id": "gambette2009.3",
@@ -5510,7 +5561,18 @@
    "text": "Assess whether networks of bounded level are more appropriate for other models of reticulate evolution, such as a model of horizontal gene transfer inserting transfer events by a Poisson process under time constraints.",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Section 4, p. 298"
+   "state": "partial",
+   "at": "Section 4, p. 298",
+   "answer": "Simulations of a stochastic lateral-gene-transfer model and of birth-hybridization models show the level growing with the number of reticulations until it nearly equals it, unless transfers are kept inside existing blobs. Birth-death-hybridization networks are often not level-1. The time-constrained Poisson transfer model the authors had in mind has not been studied this way.",
+   "by": [
+    {
+     "title": "Generation of Level-k LGT Networks",
+     "url": "https://doi.org/10.1109/TCBB.2019.2895344",
+     "authors": "Joan Carles Pons, Celine Scornavacca, Gabriel Cardona",
+     "year": "2020",
+     "shows": "Adapts level-k generators to LGT networks, introduces a two-parameter stochastic model generating LGT networks, and simulates it to study the complexity (level) of the networks produced as a function of the parameters."
+    }
+   ]
   }
  ],
  "lean4-phylo-combinatorics/vaniersel2010": [
@@ -5519,7 +5581,32 @@
    "text": "Is Tree Containment polynomial-time solvable for reticulation-visible networks, the class for which Cluster Containment is known to be polynomial-time solvable?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Open problem), pp. 1042–1043"
+   "state": "solved",
+   "at": "Section 6 (Open problem), pp. 1042–1043",
+   "answer": "Tree Containment is polynomial-time solvable on reticulation-visible networks: cubic and then quadratic time, including non-binary networks, and linear time for binary ones.",
+   "by": [
+    {
+     "title": "Reticulation-visible networks",
+     "url": "https://doi.org/10.1016/j.aam.2016.04.004",
+     "authors": "Magnus Bordewich, Charles Semple",
+     "year": "2016",
+     "shows": "Gives a cubic-time algorithm deciding whether a binary reticulation-visible network displays a given phylogenetic tree."
+    },
+    {
+     "title": "A decomposition theorem and two algorithms for reticulation-visible networks",
+     "url": "https://doi.org/10.1016/j.ic.2016.11.001",
+     "authors": "Andreas D. M. Gunawan, Bhaskar DasGupta, Louxin Zhang",
+     "year": "2017",
+     "shows": "Answers the open problem of van Iersel et al. by solving Tree Containment in quadratic time for arbitrary (also non-binary) reticulation-visible networks."
+    },
+    {
+     "title": "Linear-Time Tree Containment in Phylogenetic Networks",
+     "url": "https://doi.org/10.1007/978-3-030-00834-5_18",
+     "authors": "Mathias Weller",
+     "year": "2018",
+     "shows": "Solves Tree Containment in polynomial time on networks in which every tree vertex with a reticulation parent is stable, a class containing both nearly stable and reticulation-visible networks, and in linear time on reticulation-visible and on nearly stable networks (arXiv:1702.06364)."
+    }
+   ]
   }
  ],
  "lean4-phylo-combinatorics/fakcharoenphol2015": [
@@ -5528,14 +5615,43 @@
    "text": "Can the tree containment problem for binary nearly stable phylogenetic networks and a phylogenetic tree on n taxa be solved in linear time, improving on the O(n log n) algorithm?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section V (Conclusion), p. 342"
+   "state": "solved",
+   "at": "Section V (Conclusion), p. 342",
+   "answer": "Tree Containment on binary nearly stable networks is solvable in linear time.",
+   "by": [
+    {
+     "title": "Solving the tree containment problem in linear time for nearly stable phylogenetic networks",
+     "url": "https://doi.org/10.1016/j.dam.2017.07.015",
+     "authors": "Philippe Gambette, Andreas D. M. Gunawan, Anthony Labarre, Stephane Vialette, Louxin Zhang",
+     "year": "2018",
+     "shows": "Gives a linear-time algorithm for Tree Containment on binary nearly stable networks, improving the O(n log n) algorithm of Fakcharoenphol et al."
+    },
+    {
+     "title": "Linear-Time Tree Containment in Phylogenetic Networks",
+     "url": "https://doi.org/10.1007/978-3-030-00834-5_18",
+     "authors": "Mathias Weller",
+     "year": "2018",
+     "shows": "Solves Tree Containment in polynomial time on networks in which every tree vertex with a reticulation parent is stable, a class containing both nearly stable and reticulation-visible networks, and in linear time on reticulation-visible and on nearly stable networks (arXiv:1702.06364)."
+    }
+   ]
   },
   {
    "id": "fakcharoenphol2015.2",
    "text": "Can the tree containment problem be solved efficiently for classes of phylogenetic networks more general than binary nearly stable networks?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section V (Conclusion), p. 342"
+   "state": "solved",
+   "at": "Section V (Conclusion), p. 342",
+   "answer": "Tree Containment is polynomial-time solvable on binary networks in which every tree vertex with a reticulation parent is stable. This class strictly contains both binary nearly stable and binary reticulation-visible networks, and the algorithm runs in linear time when paths made only of reticulations have bounded length.",
+   "by": [
+    {
+     "title": "Linear-Time Tree Containment in Phylogenetic Networks",
+     "url": "https://doi.org/10.1007/978-3-030-00834-5_18",
+     "authors": "Mathias Weller",
+     "year": "2018",
+     "shows": "Solves Tree Containment in polynomial time on networks in which every tree vertex with a reticulation parent is stable, a class containing both nearly stable and reticulation-visible networks, and in linear time on reticulation-visible and on nearly stable networks (arXiv:1702.06364)."
+    }
+   ]
   }
  ],
  "lean4-phylo-combinatorics/mcdiarmid2015": [
@@ -6052,7 +6168,25 @@
    "text": "Is it possible to calculate how many base-trees a given (binary or nonbinary) tree-based network has? The authors restate this open problem of Francis and Steel and expect their omnian-based approach to help; an upper bound derived with this method is cited from Jetten's BSc thesis [22].",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5 (Discussion), p. 216"
+   "state": "partial",
+   "at": "Section 5 (Discussion), p. 216",
+   "answer": "For binary tree-based networks the number of support (subdivision) trees has an explicit formula and can be computed in linear time; it equals the upper bound on the number of base trees from Jetten's thesis. Counting the distinct base trees, binary or nonbinary, is still open and is conjectured #P-complete.",
+   "by": [
+    {
+     "title": "Tree-based networks: characterisations, metrics, and support trees",
+     "url": "https://doi.org/10.1007/s00285-018-1296-9",
+     "authors": "Pons, Semple, Steel",
+     "year": "2019",
+     "shows": "Gives an explicit formula, computable in polynomial time, for the number of support trees of a binary tree-based network; it equals Jetten's upper bound on the number of base trees."
+    },
+    {
+     "title": "A Structure Theorem for Rooted Binary Phylogenetic Networks and Its Implications for Tree-Based Networks",
+     "url": "https://doi.org/10.1137/19m1297403",
+     "authors": "Hayamizu",
+     "year": "2021",
+     "shows": "Counts the subdivision (support) trees of any rooted binary network in linear time, but states that counting the distinct base trees (its Problem 7.2) is still open and conjectures it #P-complete."
+    }
+   ]
   }
  ],
  "lean4-phylo-combinatorics/gambette2018": [
@@ -6061,21 +6195,68 @@
    "text": "Is there a linear-time algorithm for the tree containment problem on reticulation-visible networks?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Conclusion), p. 78"
+   "state": "solved",
+   "at": "Section 6 (Conclusion), p. 78",
+   "answer": "Yes: tree containment on binary reticulation-visible networks is solvable in linear time (Weller 2018), a result also recorded as Theorem 12 of Zhang's 2019 survey chapter.",
+   "by": [
+    {
+     "title": "Linear-Time Tree Containment in Phylogenetic Networks",
+     "url": "https://doi.org/10.1007/978-3-030-00834-5_18",
+     "authors": "Weller",
+     "year": "2018",
+     "shows": "Corollary 1: tree containment can be decided in O(|N|) time when N is reticulation-visible or nearly stable (binary networks)."
+    },
+    {
+     "title": "Solving Tree Containment Problem for Reticulation-visible Networks with Optimal Running Time",
+     "url": "https://arxiv.org/abs/1702.04088",
+     "authors": "Gunawan",
+     "year": "2017",
+     "shows": "Claims a linear-time tree containment algorithm for general (not necessarily binary) reticulation-visible networks."
+    }
+   ]
   },
   {
    "id": "gambette2018.2",
    "text": "If not, is there a linear-time tree containment algorithm for genetically stable networks?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Conclusion), p. 78"
+   "state": "solved",
+   "at": "Section 6 (Conclusion), p. 78",
+   "answer": "The conditional question is moot because the answer to the first one is positive; linear-time tree containment also holds for genetically stable networks, which form a subclass of reticulation-visible networks.",
+   "by": [
+    {
+     "title": "Linear-Time Tree Containment in Phylogenetic Networks",
+     "url": "https://doi.org/10.1007/978-3-030-00834-5_18",
+     "authors": "Weller",
+     "year": "2018",
+     "shows": "Gives a linear-time tree containment algorithm for reticulation-visible networks; genetically stable networks (every reticulation stable with a stable parent) are reticulation-visible, so they are covered."
+    }
+   ]
   },
   {
    "id": "gambette2018.3",
    "text": "Is there a superclass of networks containing both reticulation-visible and nearly stable networks on which the tree containment and cluster containment problems remain polynomial-time solvable?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Conclusion), p. 78"
+   "state": "partial",
+   "at": "Section 6 (Conclusion), p. 78",
+   "answer": "Weller's class of networks in which every tree vertex with a reticulation parent is stable contains both reticulation-visible and nearly stable networks and has polynomial-time tree containment; polynomial cluster containment has not been shown on it or on any other class containing both.",
+   "by": [
+    {
+     "title": "Linear-Time Tree Containment in Phylogenetic Networks",
+     "url": "https://doi.org/10.1007/978-3-030-00834-5_18",
+     "authors": "Weller",
+     "year": "2018",
+     "shows": "Theorem 2: tree containment is solvable in O(|N| min(|N|, 2^k)) time on networks in which every tree vertex with a reticulation parent is stable, a class containing both reticulation-visible and nearly stable networks; cluster containment is not treated."
+    },
+    {
+     "title": "Compression of Phylogenetic Networks and Algorithm for the Tree Containment Problem",
+     "url": "https://doi.org/10.1089/cmb.2018.0220",
+     "authors": "Gunawan, Yan, Zhang",
+     "year": "2019",
+     "shows": "Defines quasi-reticulation-visible networks (those whose compression is tree-child), a strict superclass of reticulation-visible networks, and gives a linear-time cluster containment algorithm for them; it is not shown to contain the nearly stable networks."
+    }
+   ]
   },
   {
    "id": "gambette2018.4",
@@ -6114,14 +6295,36 @@
    "text": "Given a collection C of phylogenetic trees on X, how can one find a rooted phylogenetic network on X whose set of displayed trees is exactly C, if one exists?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 12.4.1 (Trees in Rooted Phylogenetic Networks), p. 291"
+   "state": "partial",
+   "at": "Section 12.4.1 (Trees in Rooted Phylogenetic Networks), p. 291",
+   "answer": "The question is answered within the class of binary normal networks; for arbitrary networks no method to find a network displaying exactly a given set of trees is known.",
+   "by": [
+    {
+     "title": "When is a set of phylogenetic trees displayed by a normal network?",
+     "url": "https://doi.org/10.1016/j.jcss.2026.103811",
+     "authors": "Bordewich, Linz, Semple",
+     "year": "2026",
+     "shows": "Gives a polynomial-time algorithm that reconstructs the unique binary normal network whose set of displayed binary trees is exactly a given set P, if such a network exists."
+    }
+   ]
   },
   {
    "id": "zhang2019-clusters.4",
    "text": "Given a collection C of phylogenetic trees on X, how can one determine whether a temporal phylogenetic network displaying all of them exists (posed in [37]; NP-complete even for two trees by Döcker et al.)?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 12.4.1 (Trees in Rooted Phylogenetic Networks), p. 291"
+   "state": "partial",
+   "at": "Section 12.4.1 (Trees in Rooted Phylogenetic Networks), p. 291",
+   "answer": "Deciding whether a temporal network displays a given set of trees is NP-complete even for two trees; algorithms that are fixed-parameter tractable in the temporal hybridization number decide it for any number of binary trees and for two nonbinary trees.",
+   "by": [
+    {
+     "title": "New FPT algorithms for finding the temporal hybridization number for sets of phylogenetic trees",
+     "url": "https://doi.org/10.1007/s00453-022-00946-8",
+     "authors": "Borst, van Iersel, Jones, Kelk",
+     "year": "2022",
+     "shows": "Decides whether a temporal network with at most k reticulations displays an arbitrary set of m binary trees in O(5^k n m) time, and handles two nonbinary trees in O(6^k k! k n^2) time."
+    }
+   ]
   },
   {
    "id": "zhang2019-clusters.5",
@@ -6135,7 +6338,25 @@
    "text": "Define a superclass of networks strictly containing the reticulation-visible networks and/or the nearly stable networks on which the cluster (resp. Tree) containment problem remains solvable in polynomial time.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 12.6 (Relationships Among Network Classes), p. 311"
+   "state": "partial",
+   "at": "Section 12.6 (Relationships Among Network Classes), p. 311",
+   "answer": "Weller's class of networks in which every tree vertex with a reticulation parent is stable strictly contains both reticulation-visible and nearly stable networks and has polynomial-time tree containment; quasi-reticulation-visible networks, whose compression is tree-child, strictly contain the reticulation-visible ones and have linear-time small cluster containment. No class strictly containing the nearly stable networks has been shown to have polynomial cluster containment.",
+   "by": [
+    {
+     "title": "Linear-Time Tree Containment in Phylogenetic Networks",
+     "url": "https://doi.org/10.1007/978-3-030-00834-5_18",
+     "authors": "Weller",
+     "year": "2018",
+     "shows": "Tree containment is polynomial on networks in which every tree vertex with a reticulation parent is stable, a strict superclass of both reticulation-visible and nearly stable networks."
+    },
+    {
+     "title": "Compression of Phylogenetic Networks and Algorithm for the Tree Containment Problem",
+     "url": "https://doi.org/10.1089/cmb.2018.0220",
+     "authors": "Gunawan, Yan, Zhang",
+     "year": "2019",
+     "shows": "Cluster containment is linear-time on quasi-reticulation-visible networks, a strict superclass of reticulation-visible networks."
+    }
+   ]
   },
   {
    "id": "zhang2019-clusters.7",
@@ -6181,7 +6402,18 @@
    "text": "For two networks from a class in which Tree-Containment is polynomial-time solvable (such as tree-child or reticulation-visible networks), is Display-Set-Equivalence co-NP-complete?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5 (Conclusion), p. 145"
+   "state": "partial",
+   "at": "Section 5 (Conclusion), p. 145",
+   "answer": "Display-Set-Equivalence is polynomial for a normal and a tree-child network; whether it is co-NP-complete for two tree-child or two reticulation-visible networks remains open.",
+   "by": [
+    {
+     "title": "Display Sets of Normal and Tree-Child Networks",
+     "url": "https://doi.org/10.37236/9128",
+     "authors": "Döcker, Linz, Semple",
+     "year": "2021",
+     "shows": "Display-Set-Equivalence is decidable in time quadratic in |X| when one network is normal and the other tree-child, so it is not co-NP-complete there unless P = NP; the case of two tree-child networks is left open."
+    }
+   ]
   }
  ],
  "lean4-phylo-combinatorics/cardona2020": [
@@ -6190,14 +6422,50 @@
    "text": "How can the normal networks with two reticulations on n taxa be counted?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5.2 (Counting RPNs with two reticulations), p. 102"
+   "state": "solved",
+   "at": "Section 5.2 (Counting RPNs with two reticulations), p. 102",
+   "answer": "Normal networks with two reticulations on n leaves have an explicit closed counting formula.",
+   "by": [
+    {
+     "title": "Counting phylogenetic networks with few reticulation vertices: exact enumeration and corrections",
+     "url": "https://arxiv.org/abs/2006.15784",
+     "authors": "Fuchs, Gittenberger, Mansouri",
+     "year": "2022",
+     "shows": "Derives explicit formulas for the numbers of tree-child and normal networks with 1, 2 and 3 reticulations, answering Cardona and Zhang's question for normal networks with two reticulations."
+    },
+    {
+     "title": "Counting Phylogenetic Networks with Few Reticulation Vertices: Galled and Reticulation-Visible Networks",
+     "url": "https://doi.org/10.1007/s11538-024-01309-w",
+     "authors": "Chang, Fuchs",
+     "year": "2024",
+     "shows": "Restates the closed formula N_{l,2} = (3l-4)(l^2+11l+6)(2l-1)!!/3 - 2^l (l+2)(3l-4) l! for normal networks with two reticulations as solving the open problem of Cardona and Zhang."
+    }
+   ]
   },
   {
    "id": "cardona2020.2",
    "text": "How can arbitrary rooted phylogenetic networks (RPNs) with two reticulations on n taxa be counted?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5.2 (Counting RPNs with two reticulations), p. 102"
+   "state": "solved",
+   "at": "Section 5.2 (Counting RPNs with two reticulations), p. 102",
+   "answer": "Arbitrary rooted binary networks with two reticulations on n taxa have a closed-form count, and the count is also known for three reticulations.",
+   "by": [
+    {
+     "title": "Counting general phylogenetic networks",
+     "url": "https://arxiv.org/abs/2005.14547",
+     "authors": "Mansouri",
+     "year": "2022",
+     "shows": "Gives an explicit formula for the number of leaf-labeled general (binary, no multiple edges) phylogenetic networks with two reticulation vertices."
+    },
+    {
+     "title": "Exact and Asymptotic Counts of Binary Phylogenetic Networks with a Few Reticulation Events",
+     "url": "https://doi.org/10.1177/15578666251400786",
+     "authors": "Yu, Fuchs, Yu, Zhang",
+     "year": "2026",
+     "shows": "Rederives the closed-form count of rooted binary phylogenetic networks with two reticulations by the component graph method, matching Mansouri, and adds the three-reticulation case."
+    }
+   ]
   },
   {
    "id": "cardona2020.3",
@@ -6211,14 +6479,64 @@
    "text": "Is there a simple closed or recurrence formula for the number of tree-child networks (TCNs)?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Conclusion), p. 103"
+   "state": "claimed",
+   "at": "Section 6 (Conclusion), p. 103",
+   "answer": "A simple two-term recurrence for the number of tree-child networks with k reticulations on n taxa (the Pons-Batle identity) is proved in preprints; the peer-reviewed work of Chang et al. gives a proven but more involved recursive formula through an encoding by words.",
+   "by": [
+    {
+     "title": "Combinatorial characterization of a certain class of words and a conjectured connection with general subclasses of phylogenetic tree-child networks",
+     "url": "https://doi.org/10.1038/s41598-021-01166-w",
+     "authors": "Pons, Batle",
+     "year": "2021",
+     "shows": "Conjectures the simple recurrence a_{n,k} = (n-k+1) a_{n,k-1} + n(2n+k-3)/(n-k) a_{n-1,k} for the number of tree-child networks via an encoding by words."
+    },
+    {
+     "title": "Enumerative and distributional results for d-combining tree-child networks",
+     "url": "https://doi.org/10.1016/j.aam.2024.102704",
+     "authors": "Chang, Fuchs, Liu, Wallner, Yu",
+     "year": "2024",
+     "shows": "Proves a word encoding of tree-child networks that yields a recursive way to compute their numbers, though not a closed form, and reduces the Pons-Batle conjecture to an identity on words."
+    },
+    {
+     "title": "Proof of a Conjecture on Young Tableaux with Walls",
+     "url": "https://arxiv.org/abs/2601.09551",
+     "authors": "Lin, Liu, Liu, Liu, Xin",
+     "year": "2026",
+     "shows": "Proves the Fuchs-Yu conjecture on three-row Young tableaux with walls, which together with Chang et al. verifies the Pons-Batle recurrence for tree-child networks."
+    },
+    {
+     "title": "A Short Combinatorial Proof of the Pons-Batle Identity for Counting Tree-Child Networks",
+     "url": "https://arxiv.org/abs/2609.04979",
+     "authors": "Yu, Zhang",
+     "year": "2026",
+     "shows": "Gives a short combinatorial proof of the Pons-Batle recurrence for tree-child networks with k reticulations on n taxa."
+    }
+   ]
   },
   {
    "id": "cardona2020.5",
    "text": "Is there a simple closed or recurrence formula for the number of normal networks?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Conclusion), p. 103"
+   "state": "partial",
+   "at": "Section 6 (Conclusion), p. 103",
+   "answer": "Normal networks can be counted exactly for up to three reticulations and asymptotically for few reticulations, but no general closed or recurrence formula is known.",
+   "by": [
+    {
+     "title": "Counting phylogenetic networks with few reticulation vertices: exact enumeration and corrections",
+     "url": "https://arxiv.org/abs/2006.15784",
+     "authors": "Fuchs, Gittenberger, Mansouri",
+     "year": "2022",
+     "shows": "Gives explicit counting formulas for normal networks with one, two and three reticulations."
+    },
+    {
+     "title": "Asymptotic Counting of Binary Phylogenetic Networks",
+     "url": "https://arxiv.org/abs/2605.23126",
+     "authors": "Yu, Zhang",
+     "year": "2026",
+     "shows": "Shows that for k = o(sqrt(n)) normal networks with k reticulations on n taxa have the same asymptotic count as tree-child networks."
+    }
+   ]
   },
   {
    "id": "cardona2020.6",
@@ -6796,7 +7114,18 @@
    "text": "Given an unrooted binary phylogenetic network U, can it be decided in polynomial time whether U has a tree-child orientation (question Q1 of Huber et al., restated as still open; the paper settles only the funneled tree-child case for maximum degree 5)?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 1 (Introduction), pp. 2–3"
+   "state": "solved",
+   "at": "Section 1 (Introduction), pp. 2–3",
+   "answer": "Deciding whether an unrooted binary phylogenetic network has a tree-child orientation is NP-complete, so it has no polynomial-time algorithm unless P = NP. The nonbinary case was already known to be NP-hard (Döcker and Linz, TCS 2025).",
+   "by": [
+    {
+     "title": "A class of unrooted phylogenetic networks inspired by the properties of rooted tree-child networks",
+     "url": "https://doi.org/10.1016/j.dam.2026.10.022",
+     "authors": "Leo van Iersel, Mark Jones, Simone Linz, Norbert Zeh",
+     "year": "2026",
+     "shows": "Theorem 4 proves that Tree-Child Orientation is NP-complete for unrooted binary phylogenetic networks (reduction from 2-Balanced 3-SAT), so no polynomial-time algorithm exists unless P = NP."
+    }
+   ]
   }
  ],
  "lean4-phylo-combinatorics/lafond2024": [
@@ -6882,7 +7211,18 @@
    "text": "Can an upper bound of 2n − Ω(log n), or even 2n − Ω(n^d) (d ≤ 1), be proved on the reticulation number of any three trees on n taxa (Theorem 4.3 being only asymptotic and useless for small n)?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Concluding discussions), p. 11"
+   "state": "partial",
+   "at": "Section 6 (Concluding discussions), p. 11",
+   "answer": "The worst case for three trees is known to lie between 2n - O(n/log n) and Wu-Zhang's 2n - 2 - Theta(log log n); this rules out the d = 1 form of the question, but whether 2n - Omega(log n) or 2n - Omega(n^d) with d < 1 holds is open.",
+   "by": [
+    {
+     "title": "When Many Trees Go to War: On Sets of Phylogenetic Trees With Almost No Common Structure",
+     "url": "https://doi.org/10.46298/dmtcs.16446",
+     "authors": "Mathias Weller, Norbert Zeh",
+     "year": "2026",
+     "shows": "Theorem 9 with t = 3 shows there are three trees on n leaves that every displaying network needs more than 2n - O(n/log n) reticulations for, so an upper bound 2n - Omega(n) (the case d = 1) is impossible, while 2n - Omega(log n) and 2n - Omega(n^d) for d < 1 remain undecided."
+    }
+   ]
   },
   {
    "id": "wu2025.3",
@@ -6896,7 +7236,18 @@
    "text": "Can the upper bound of Theorem 5.1 on the reticulation number of m trees be improved significantly, for example by a constructive proof building a specially structured network with fewer edges?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Concluding discussions), p. 11"
+   "state": "partial",
+   "at": "Section 6 (Concluding discussions), p. 11",
+   "answer": "For few trees the trivial (t - 1)n bound is asymptotically tight: some t trees need (t - 1)n - o(tn) reticulations, so Theorem 5.1 can be improved there only by lower-order terms. For many trees, a single network with O(n log n) reticulations displays every tree on n leaves, and some c log n trees already need order n log n. Whether Theorem 5.1 can be improved significantly in between is open.",
+   "by": [
+    {
+     "title": "When Many Trees Go to War: On Sets of Phylogenetic Trees With Almost No Common Structure",
+     "url": "https://doi.org/10.46298/dmtcs.16446",
+     "authors": "Mathias Weller, Norbert Zeh",
+     "year": "2026",
+     "shows": "Shows that for t in o(sqrt(log n)) some t trees need (t - 1)n - o(n) reticulations (more precisely (t - 1)n - O(nt^2/(log n + t))) and that for t = c log n some need Omega(n log n), so the trivial bound, and Wu-Zhang's Theorem 5.1, can be improved by at most lower-order terms in these ranges."
+    }
+   ]
   },
   {
    "id": "wu2025.5",
@@ -6956,7 +7307,25 @@
    "text": "Count tree-child networks with n leaves and k reticulations in general (no closed formula is known), using the counted spinal tree-child networks as a base case from which to identify a recursion.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 1 (Introduction), pp. 2–3"
+   "state": "claimed",
+   "at": "Section 1 (Introduction), pp. 2–3",
+   "answer": "A 2026 preprint, not yet published in a journal, claims a proof of the Pons-Batle conjecture. The conjecture gives an exact formula and a simple recursion for the number of binary tree-child networks with n leaves and k reticulations. The proof works through Young tableaux with walls, not through spinal networks.",
+   "by": [
+    {
+     "title": "Proof of a Conjecture on Young Tableaux with Walls",
+     "url": "https://arxiv.org/abs/2601.09551",
+     "authors": "Zhicong Lin, Feihu Liu, Jiahang Liu, Jing Liu, Guoce Xin",
+     "year": "2026",
+     "shows": "Proves a Fuchs-Yu conjecture on three-row Young tableaux with walls which, with Chang-Fuchs-Liu-Wallner-Yu, confirms the Pons-Batle conjecture |TC_{n,k}| = n!/(n-k)! a_{n-1,k}; it gives a semi-closed form for a_{n,k} and the recursion (n-k)|TC_{n,k}| = (n+1-k)(n-k)|TC_{n,k-1}| + n(2n+k-3)|TC_{n-1,k}| for all tree-child networks."
+    },
+    {
+     "title": "Counting Spinal Tree-Child Networks via Word Encodings and Generating Functions",
+     "url": "https://arxiv.org/abs/2605.10926",
+     "authors": "Pau Vives, Anna de Mier, Gabriel Cardona, Joan Carles Pons",
+     "year": "2026",
+     "shows": "Re-derives the count of spinal tree-child networks through a word model and generating functions, and reports that the Pons-Batle conjecture on all tree-child networks is claimed proved in arXiv:2601.09551."
+    }
+   ]
   },
   {
    "id": "francis2025.2",
@@ -7032,14 +7401,36 @@
    "text": "The authors conjecture that results similar to Corollary 6.3 (for DAGs with (CL) whose clustering system is a hierarchy, both ϕLCA(G) and ϕlca(G) are the phylogenetic tree with that clustering system) hold for other classes of phylogenetic networks characterized by properties of their clustering systems.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (The ⊖-Operator as Transformation to Simplify Networks), after the proof of Corollary 6.3, p. 34"
+   "state": "partial",
+   "at": "Section 6 (The ⊖-Operator as Transformation to Simplify Networks), after the proof of Corollary 6.3, p. 34",
+   "answer": "Take a DAG in which leaf sets of the chosen sizes have unique least common ancestors and whose clustering system is that of a galled tree. The simplification turns it into the galled tree with that clustering system, the analogue of Corollary 6.3 for galled trees. The conjecture for other classes of networks characterized by their clustering systems is open.",
+   "by": [
+    {
+     "title": "Characterizing and transforming DAGs within the I-lca framework",
+     "url": "https://doi.org/10.1016/j.dam.2025.08.037",
+     "authors": "Marc Hellmuth, Anna Lindeberg",
+     "year": "2026",
+     "shows": "Theorem 4.5: for a DAG G with the I-lca-property (I containing some k with 1 < k <= kappa_G) whose clustering system is galled-tree-like, (G ⊖ W)^- is the phylogenetic galled tree with clustering system C_G, an analogue of Corollary 6.3 for galled trees."
+    }
+   ]
   },
   {
    "id": "lindeberg2025.2",
    "text": "Which classes N∗(X) of DAGs or networks are closed under the simplifications ϕLCA and ϕlca, that is, ensure that ϕLCA(G) or ϕlca(G) remains in N∗(X) whenever G does?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6, after the proof of Corollary 6.3, p. 34"
+   "state": "partial",
+   "at": "Section 6, after the proof of Corollary 6.3, p. 34",
+   "answer": "Trees and normal networks are closed under both simplifications; on these networks the two coincide with full regularization. No general description of the classes closed under them exists.",
+   "by": [
+    {
+     "title": "Regularizing and Normalizing DAGs and Phylogenetic Networks",
+     "url": "https://doi.org/10.1007/s11538-026-01783-4",
+     "authors": "Marc Hellmuth, Anna Lindeberg, Vincent Moulton",
+     "year": "2026",
+     "shows": "Notes that phi_lca(G) equals the regularization REG(G) and proves (Theorem 3.14) that the regularization of a normal network is a normal phylogenetic network, and (Observation 3.6) that trees map to trees, so these classes are closed under phi_lca."
+    }
+   ]
   },
   {
    "id": "lindeberg2025.3",
@@ -7053,14 +7444,43 @@
    "text": "Characterize the DAGs and networks in which every inner vertex is a k-lca vertex for a specific k, and, if such a k exists, determine the minimal one.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 8 (Summary and Outlook), p. 44"
+   "state": "partial",
+   "at": "Section 8 (Summary and Outlook), p. 44",
+   "answer": "Within normal networks it is known exactly when every inner vertex is the LCA of two leaves (the strongly normal ones, with minimal k = 2); no characterization for general DAGs or networks is known.",
+   "by": [
+    {
+     "title": "Regularizing and Normalizing DAGs and Phylogenetic Networks",
+     "url": "https://doi.org/10.1007/s11538-026-01783-4",
+     "authors": "Marc Hellmuth, Anna Lindeberg, Vincent Moulton",
+     "year": "2026",
+     "shows": "Lemma 3.10 and Proposition 3.11: every strongly normal DAG is k-lca-relevant for all k >= 2, and a normal network is lca-relevant if and only if it is 2-lca-relevant, if and only if it is strongly normal."
+    },
+    {
+     "title": "Characterizing and transforming DAGs within the I-lca framework",
+     "url": "https://doi.org/10.1016/j.dam.2025.08.037",
+     "authors": "Marc Hellmuth, Anna Lindeberg",
+     "year": "2026",
+     "shows": "Corollary 4.3 and Lemma 4.4: for an (N3O) clustering system there is a DAG realizing it in which every non-leaf vertex v is the unique LCA of leaf sets of every size from 2 to |C(v)|."
+    }
+   ]
   },
   {
    "id": "lindeberg2025.5",
    "text": "For an lca-Rel or LCA-Rel DAG G, what is the smallest integer k in a subset I1 ⊆ {1, 2, . . . , |L(G)|} such that G is I1-lca-Rel or I1-LCA-Rel (easy only for I1 = {1, 2}, by Observation 7.6)?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 8 (Summary and Outlook), pp. 44–45"
+   "state": "partial",
+   "at": "Section 8 (Summary and Outlook), pp. 44–45",
+   "answer": "The smallest k is known only for special classes: it is 2 for lca-relevant normal networks and for lca-relevant DAGs without three pairwise overlapping clusters. In general, deciding whether a DAG is I-lca-relevant for a given set I is NP-complete, and nothing more is known about the smallest k.",
+   "by": [
+    {
+     "title": "Regularizing and Normalizing DAGs and Phylogenetic Networks",
+     "url": "https://doi.org/10.1007/s11538-026-01783-4",
+     "authors": "Marc Hellmuth, Anna Lindeberg, Vincent Moulton",
+     "year": "2026",
+     "shows": "Proposition 3.11: a normal network that is lca-relevant is already 2-lca-relevant, so for lca-relevant normal networks the smallest such k is 2."
+    }
+   ]
   },
   {
    "id": "lindeberg2025.6",
@@ -7074,7 +7494,25 @@
    "text": "When W is the set of all non-lca vertices of G, how is the clustering system of G ⊖ W related to that of G, and which clusters of G, if any, are lost?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 8 (Summary and Outlook), p. 45"
+   "state": "solved",
+   "at": "Section 8 (Summary and Outlook), p. 45",
+   "answer": "Removing all non-lca vertices keeps exactly the clusters of G that have a unique least common ancestor and loses the others; this is published in Bulletin of Mathematical Biology (2026).",
+   "by": [
+    {
+     "title": "Regularizing and Normalizing DAGs and Phylogenetic Networks",
+     "url": "https://doi.org/10.1007/s11538-026-01783-4",
+     "authors": "Marc Hellmuth, Anna Lindeberg, Vincent Moulton",
+     "year": "2026",
+     "shows": "Theorems 3.5 and 3.8: the clusters of REG(G) = (G ⊖ W)^- for W the non-lca vertices are exactly the lca-clusters C_lca(G) = {C in C_G : lca_G(C) is well-defined}, so the clusters lost are precisely those without a unique LCA, and none is lost if and only if G has property (CL)."
+    },
+    {
+     "title": "Characterizing and transforming DAGs within the I-lca framework",
+     "url": "https://doi.org/10.1016/j.dam.2025.08.037",
+     "authors": "Marc Hellmuth, Anna Lindeberg",
+     "year": "2026",
+     "shows": "Theorem 3.9: for DAGs with the I1-lca-property, C_{G⊖W} = C_G(I1), the clusters that are the unique inclusion-minimal cluster containing some leaf set of size in I1."
+    }
+   ]
   },
   {
    "id": "lindeberg2025.8",
