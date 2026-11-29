@@ -1,0 +1,2532 @@
+{
+ "lean4-phylo-algebraic/lake1987": [
+  {
+   "id": "lake1987.1",
+   "text": "Extend evolutionary parsimony to other choices of substitution operators, to find other invariants for the cases in which the null hypothesis fails for two or more of the equations under the transition/transversion operators.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, p. 186"
+  }
+ ],
+ "lean4-phylo-algebraic/cavender1987": [
+  {
+   "id": "cavender1987.1",
+   "text": "Find a statistical test of whether the parameters of the multinomial distribution of pattern frequencies satisfy the quadratic equations and inequalities (6)-(8), which would amount to a test of the tree topology.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 8 (Some Questions), p. 70; also Section 5, p. 65, and Section 1, p. 60"
+  },
+  {
+   "id": "cavender1987.2",
+   "text": "Can the quadratic inequalities that discriminate among the topologies be generalized to larger numbers of species?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 8 (Some Questions), p. 70"
+  },
+  {
+   "id": "cavender1987.3",
+   "text": "Can counterparts of the quadratic invariants and inequalities be found for models with larger numbers of states, or with unequal probabilities of change in different characters?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 8 (Some Questions), p. 70"
+  },
+  {
+   "id": "cavender1987.4",
+   "text": "Give a general form, analogous to the relations of Table 1, for the further functions of the expected pattern frequencies that are constrained by the tree topology (the invariants L1, L2, L3 are found case by case).",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 6 (Invariants), p. 66"
+  }
+ ],
+ "lean4-phylo-algebraic/hendy1989": [
+  {
+   "id": "hendy1989.1",
+   "text": "Quantify, for all cases, the 'long edges attract' problem by which juxtaposed long and short edges make parsimony converge to an incorrect tree.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 'Additional Taxa Joining Long Edges', last paragraph, p. 307"
+  },
+  {
+   "id": "hendy1989.2",
+   "text": "Extend the two-state framework analytically to four-state (nucleotide) characters with unequal transition probabilities, beyond recoding the four states as two.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, first and second paragraphs, p. 307"
+  },
+  {
+   "id": "hendy1989.3",
+   "text": "Extend the model, which assumes an equal probability of change at every site, to rate variation across sites (the covarion hypothesis), in particular when the relative site rates vary through the tree.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, third paragraph, p. 307"
+  },
+  {
+   "id": "hendy1989.4",
+   "text": "Determine how well tree reconstruction methods, tested here on expected partition frequencies without sampling error, handle sampling error.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, fourth paragraph, p. 307"
+  }
+ ],
+ "lean4-phylo-algebraic/fu1992-construction": [
+  {
+   "id": "fu1992-construction.1",
+   "text": "Determine the number of independent linear invariants of a given tree without deriving them all; for sequentially branching trees the paper finds n_k = 4(n_{k−1} + 2) for k ≥ 5, but for nonsequentially branching trees no simple relationship is found, though n_k seems larger than for the sequentially branching tree.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 'The Number of Independent Invariants of Large Trees', p. 223"
+  },
+  {
+   "id": "fu1992-construction.2",
+   "text": "Develop more powerful tests of phylogenies based on linear invariants than Lake's test (the authors doubt one exists for unrooted four-species trees, and note that whether Cavender's rooted-tree test failed because it was badly constructed cannot be known until such a test is developed).",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 'Discussion and Prospects', p. 225"
+  },
+  {
+   "id": "fu1992-construction.3",
+   "text": "Build statistical tests of the substitution model's assumptions from the linear invariants shared by all trees, so that rejection of the model can be separated from rejection of the tree.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 'Discussion and Prospects', p. 225 (item 2 of the list)"
+  },
+  {
+   "id": "fu1992-construction.4",
+   "text": "Develop statistical tests of phylogeny for trees of more than four species, using the analytically generated invariants.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 'Discussion and Prospects', pp. 225–226 (item 3 of the list)"
+  }
+ ],
+ "lean4-phylo-algebraic/szekely1993-fourier": [
+  {
+   "id": "szekely1993-fourier.1",
+   "text": "Apply the identities, which recover the four probabilities on each edge under the Kimura 3-parameter model, to the reconstruction of trees from genetic sequences by generalizing Hendy and Penny's closest-tree approach and spectral analysis.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Last page, closing paragraphs, p. 16"
+  }
+ ],
+ "lean4-phylo-algebraic/szekely1993": [
+  {
+   "id": "szekely1993.1",
+   "text": "Conjecture: for G = Z_2^m, the polynomial invariants δ'_ρ, together with the polynomial R_0 − 1 = Σ_σ x_σ − 1, are algebraically independent.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5 (Invariants), p. 211"
+  },
+  {
+   "id": "szekely1993.2",
+   "text": "The conjecture of Evans and Speed, restated as open: the number of algebraically independent invariants and the number of free parameters from an informal parameter count add up to the number of variables x_σ; the authors propose their invariants as the candidates and expect a positive result to need algebraic geometry.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5 (Invariants), pp. 211–212"
+  },
+  {
+   "id": "szekely1993.3",
+   "text": "Test on real data whether the second-order series approximation of H^{-1} log Hf', computable in O(t^2) time, is superior to computing H^{-1} log Hf' by the fast Fourier transform.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 6 (Kimura's models of molecular evolution), p. 214"
+  }
+ ],
+ "lean4-phylo-algebraic/evans1993": [
+  {
+   "id": "evans1993.1",
+   "text": "Does the number of algebraically independent invariants of these group-based models always equal the number of degrees of freedom given by an informal parameter count (as in all the two-, three- and four-taxon examples)?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 1 (Introduction), p. 356; the counts are checked in Section 7, pp. 370–376"
+  }
+ ],
+ "lean4-phylo-algebraic/navidi1993": [
+  {
+   "id": "navidi1993.1",
+   "text": "Extend the general model to sites whose evolutionary processes depend on each other, for example by assigning 16 Markov matrices to each branch, one for each pair of adjacent bases (an idea the authors do not pursue).",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 2 (The General Model), p. 545"
+  },
+  {
+   "id": "navidi1993.2",
+   "text": "How well do the asymptotic distributions underlying the comparison of the likelihood ratio test and the method of linear invariants hold for small or moderate sample sizes, where significance levels should rather be estimated by simulation?",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 5 (Summary and Conclusions), p. 550"
+  }
+ ],
+ "lean4-phylo-algebraic/hendy1993": [
+  {
+   "id": "hendy1993.1",
+   "text": "Find a mechanism relating the partitions of four-state character data (up to four subsets per site) directly to the edge bipartitions of trees, so that spectral analysis applies to four-state characters without recoding them as two-state ones.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 7 (Sequence Data (four-state character sequences)), first paragraph, p. 19"
+  },
+  {
+   "id": "hendy1993.2",
+   "text": "Investigate different ways of combining the four conjugate spectra of the X/~X recodings of nucleotide data (the paper uses the average of the normalized spectra).",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 7, second paragraph, p. 19"
+  },
+  {
+   "id": "hendy1993.3",
+   "text": "Does the closest-tree least squares fit to the distance spectrum, in which every edge contributes equally, avoid the imbalance reported for De Soete's least squares algorithm?",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 6 (Distance Data), p. 16"
+  }
+ ],
+ "lean4-phylo-algebraic/ferretti1995": [
+  {
+   "id": "ferretti1995.1",
+   "text": "For a given tree and evolutionary model, how many invariants are there, are invariants necessarily polynomial, and can a full set of algebraically independent invariants be built from polynomials alone?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 3 (The Nature and Number of Invariants), p. 149"
+  },
+  {
+   "id": "ferretti1995.2",
+   "text": "For the Kimura two-parameter model on four-leaf unrooted trees, find the remaining algebraic relations (quadratic in the frequencies times L1, L2, or of higher order) that would reduce the 33 invariants found to the 25 expected; the computation was beyond reach.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5.1.2 (Results), p. 153"
+  },
+  {
+   "id": "ferretti1995.3",
+   "text": "For the asymmetric (A + T versus G + C) model on rooted four-leaf trees, find the two further dependencies that must exist among the quadratic invariants Q1, ..., Q4.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5.3, p. 156"
+  },
+  {
+   "id": "ferretti1995.4",
+   "text": "Apply the empirical method to the 12-parameter model, which requires matrices of size about 32 000 × 32 000 and is expected to become computationally feasible.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 8 (Conclusion), p. 159"
+  },
+  {
+   "id": "ferretti1995.5",
+   "text": "Does it suffice to consider only polynomial invariants that are globally valid in parameter space (so that rank(D) is constant and the method provably finds all invariants)?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 8 (Conclusion), p. 159"
+  },
+  {
+   "id": "ferretti1995.6",
+   "text": "Extend invariant methods beyond the i.i.d. Assumption so that they allow dependence among sequence positions, of which the paper's model of Section 5.2 is a first step.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 8 (Conclusion), p. 159"
+  },
+  {
+   "id": "ferretti1995.7",
+   "text": "Find a complete set of invariants for the most general model S_PD, in which S consists of all stochastic 4 × 4 matrices with positive determinant (the 'ultimate' model).",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 8 (Conclusion), p. 160; also Section 1, p. 148, and Section 6, p. 156"
+  },
+  {
+   "id": "ferretti1995.8",
+   "text": "Develop feasible ways of incorporating phylogenetic invariants into practical algorithms for constructing trees on large numbers of terminal vertices.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 8 (Conclusion), p. 160"
+  }
+ ],
+ "lean4-phylo-algebraic/waddell1997-hadamard": [
+  {
+   "id": "waddell1997-hadamard.1",
+   "text": "When and why do i.i.d. Models allowing a continuous distribution of site rates (e.g., Γ or inverse Gaussian) approximate covarion evolution, and why do they often fit data better than other models so far considered?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Abstract, p. 33; Discussion, The Role of Covarion Evolution, p. 47"
+  },
+  {
+   "id": "waddell1997-hadamard.2",
+   "text": "Decide whether an invariant-sites model, a unimodal or a multimodal distribution of rates across sites better describes the overall pattern of stabilizing selection in a stretch of DNA (Fitch and Markowitz's question, which the authors expect their methods to help answer).",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Discussion, p. 47"
+  },
+  {
+   "id": "waddell1997-hadamard.3",
+   "text": "Investigate the causes of unequal site rates: the actual selective coefficients, how constant they are through time, and whether they interact with processes at particular sites or are constrained by selection on the whole molecule.",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Discussion, The Role of Covarion Evolution, p. 47"
+  },
+  {
+   "id": "waddell1997-hadamard.4",
+   "text": "Under a benevolent covarion model, can one show that the expected sequence pattern frequencies still converge to a fixed set of probabilities, so that the i.i.d. Models remain reliable estimators for some covarion mechanisms?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Discussion, The Role of Covarion Evolution, pp. 47–48"
+  },
+  {
+   "id": "waddell1997-hadamard.5",
+   "text": "Continue to develop visual methods such as Hadamard conjugations, the distance Hadamard and split decomposition, and extend them to more complex models.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, last paragraph before Appendix 1, p. 48"
+  }
+ ],
+ "lean4-phylo-algebraic/sankoff1999": [
+  {
+   "id": "sankoff1999.1",
+   "text": "Can the probabilistic theory of breakpoint (gene adjacency) invariants be developed for semigroups other than the extended Jukes–Cantor one, such as Kimura-type models, giving significantly better approximations of rearrangement models like random signed inversions?",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion and further work, p. 307"
+  },
+  {
+   "id": "sankoff1999.2",
+   "text": "Apply the method of breakpoint invariants to larger genomes (plastids, prokaryotes and, once sequenced, eukaryotic nuclear and multichromosomal genomes).",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion and further work, p. 307"
+  },
+  {
+   "id": "sankoff1999.3",
+   "text": "Extend the method to six or more species, whose hundreds of invariants make the bookkeeping heavy, and systematize a way of decomposing the problem into smaller ones.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion and further work, p. 307"
+  },
+  {
+   "id": "sankoff1999.4",
+   "text": "Is computing the transposition distance between two permutations NP-complete (a problem of Bafna and Pevzner that the authors report as unconfirmed)?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 1.1 (Genomic distances: hard, medium and easy), p. 303"
+  }
+ ],
+ "lean4-phylo-algebraic/allman2003": [
+  {
+   "id": "allman2003.1",
+   "text": "For each tree topology, give explicitly the ideal of phylogenetic invariants of the general Markov model, that is, an explicit finite list of its generators (the authors cannot prove that their invariants are all of them).",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 2 (Phylogenetic models and invariants), p. 120; see also Section 1, p. 116"
+  },
+  {
+   "id": "allman2003.2",
+   "text": "Understand the statistical behaviour of phylogenetic invariants on noisy data, including choosing finite generating sets with good statistical properties and robustness to violations of model assumptions.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 1 (Introduction), p. 114; restated at the start of Section 7, p. 131"
+  },
+  {
+   "id": "allman2003.3",
+   "text": "Can Corollary 6 (the 3-taxon strong set of commutation invariants off the common singular locus, proved for κ ≤ 4) be extended by a different proof to more than four states?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Remark 4, end of Section 6, p. 131"
+  },
+  {
+   "id": "allman2003.4",
+   "text": "Prove an n-taxon analogue of the 3-taxon strong-set results of Section 6 for the commutation invariants.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 8, opening paragraph, p. 136"
+  },
+  {
+   "id": "allman2003.5",
+   "text": "Which additional inequality conditions, beyond the vanishing of invariants and non-negativity, distinguish the pattern-frequency arrays that arise from stochastic parameters of the general Markov model?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 9 (Some cautionary examples), last paragraph, p. 142"
+  }
+ ],
+ "lean4-phylo-algebraic/bashford2003": [
+  {
+   "id": "bashford2003.1",
+   "text": "Use the continuous symmetries of the rate matrix and of the branching operator (Lie symmetries and representation theory) to analyse the tree structure of general phylogenetic branching processes beyond the Kimura model, including its generalizations.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "p. L84 (after equation (13)); concluding remarks, p. L88"
+  },
+  {
+   "id": "bashford2003.2",
+   "text": "Study the implications of the branching operator δ for phylogenetic branching trees and for network models.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Concluding remarks, item (iii), p. L88"
+  },
+  {
+   "id": "bashford2003.3",
+   "text": "Characterize the entanglement properties, in the multi-taxon tensor space, of objects built from the branching operator (such as δ^(L−1) p(0)), and develop entanglement measures as tools for phylogenetic analysis.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Concluding remarks, item (iv) and last paragraph, p. L88"
+  }
+ ],
+ "lean4-phylo-algebraic/eriksson2004": [
+  {
+   "id": "eriksson2004.1",
+   "text": "Is the toric ideal of the homogeneous binary model on a binary tree generated in degree 2, and more generally whenever every non-leaf node has the same number d ≥ 2 of children?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 2 (Toric ideals), Conjecture 1, p. 150"
+  },
+  {
+   "id": "eriksson2004.2",
+   "text": "Does the toric ideal of a binary tree have a quadratic Gröbner basis (true for the 5-node binary tree; none found among over 1000 Gröbner bases for 7-node binary trees)?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 2 (Toric ideals), Conjecture 2, p. 150; stated in the abstract"
+  },
+  {
+   "id": "eriksson2004.3",
+   "text": "Is the toric ideal of a path with n nodes generated in degree 3, with 2n − 4 generators of degree 3 needed?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 2 (Toric ideals), Conjecture 3, p. 150"
+  },
+  {
+   "id": "eriksson2004.4",
+   "text": "Do the toric ideals of some trees with n nodes require generators of degree n for every n (observed for n ≤ 9 on the trees whose root has a single child carrying n − 2 leaves)?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Abstract; Section 1, p. 149; end of Section 2, p. 151"
+  },
+  {
+   "id": "eriksson2004.5",
+   "text": "Is there a uniform bound on the number of vertices of the Viterbi polytope P_T over all binary trees T, while for arbitrary trees the number of vertices is unbounded?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 3 (Polytopes), Conjecture 4, p. 153; stated in the abstract"
+  },
+  {
+   "id": "eriksson2004.6",
+   "text": "Use the homogeneous model to approximate the general Markov model, perhaps by subdividing edges of the tree.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 1 (Introduction), p. 150"
+  },
+  {
+   "id": "eriksson2004.7",
+   "text": "Find the invariants of the homogeneous Markov model with hidden (unobserved) nodes, which would be the ones useful for phylogenetics.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 1 (Introduction), p. 150"
+  }
+ ],
+ "lean4-phylo-algebraic/sturmfels2005": [
+  {
+   "id": "sturmfels2005.1",
+   "text": "Conjecture 29: for any finite Abelian group G and any positive integer n, the largest degree φ(G, n) of a minimal generator of the toric ideal I_{G,n} of the claw tree is at most |G|.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5 (The toric algebra of group multiplication), Conjecture 29, p. 219"
+  },
+  {
+   "id": "sturmfels2005.2",
+   "text": "Study the group-theoretic meaning of the phylogenetic complexity φ(G) = max_{n≥2} φ(G, n) of a group, which also makes sense for non-Abelian groups (where φ(S3, 2) ≥ 8 exceeds the group order).",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5, after Conjecture 29, p. 220"
+  },
+  {
+   "id": "sturmfels2005.3",
+   "text": "Conjecture 30: the phylogenetic complexity φ(G) of the group G = Z2 × Z2 (the Kimura 3-parameter group) is four.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5, Conjecture 30, p. 220"
+  },
+  {
+   "id": "sturmfels2005.4",
+   "text": "Determine the set im(L_T) of consistent labelings of a binary tree T under the Kimura 2-parameter labeling function, the combinatorial problem left unaddressed in setting up the Kimura 2-parameter invariants.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 6.5 (Kimura 2-parameter model), p. 224"
+  },
+  {
+   "id": "sturmfels2005.5",
+   "text": "Develop statistical tests for deciding whether data fit a given model based solely on evaluating the polynomials that vanish on the model, that is, decide what statistical significance to attach to the values of phylogenetic invariants at sample data.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 8 (Conclusion), p. 227"
+  },
+  {
+   "id": "sturmfels2005.6",
+   "text": "How can exponentially many polynomials in exponentially many indeterminates be evaluated for exponentially many trees, so that a phylogeny recovery method based on invariants becomes practical?",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 8 (Conclusion), p. 227"
+  },
+  {
+   "id": "sturmfels2005.7",
+   "text": "Determine, by implementation and testing, how good invariant-based methods are at recovering phylogenies in problems of interest to biologists.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 8 (Conclusion), last paragraph, p. 227"
+  }
+ ],
+ "lean4-phylo-algebraic/allman2008-ideals": [
+  {
+   "id": "allman2008-ideals.1",
+   "text": "Conjecture 5: for any number of states κ and any number of taxa n, the phylogenetic ideal of the general Markov model on a binary n-taxon tree is the sum of the ideals associated to the flattenings of the joint distribution at the vertices of the tree.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 4 (Flattenings and phylogenetic invariants), Conjecture 5, p. 136; announced in Section 1, p. 129"
+  },
+  {
+   "id": "allman2008-ideals.2",
+   "text": "Does the extension of Conjecture 5 to non-binary trees (flattenings at vertices of valence greater than 3) hold? It is open even for κ = 2.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 4, after Conjecture 5, p. 136"
+  },
+  {
+   "id": "allman2008-ideals.3",
+   "text": "For κ ≥ 4 states, find an explicit set of polynomials that defines, even set-theoretically, the 3-taxon general Markov variety V(T3) (the κ-state hidden naive Bayes variety V(κ; κ, κ, κ)); by Theorem 17 this is the only remaining barrier to defining polynomials for every binary tree.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 6 (Models on star trees), p. 139; Section 1, p. 129; Section 7, p. 145"
+  },
+  {
+   "id": "allman2008-ideals.4",
+   "text": "Conjecture 16 (Garcia–Stillman–Sturmfels): the ideal of the hidden naive Bayes model with a 2-state hidden variable and n 2-state observed variables is generated by the 3 × 3 minors of all 2-dimensional flattenings from bipartitions of the observed variables; by Corollary 14 this would prove the full Conjecture 21 of Garcia–Stillman–Sturmfels.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 6 (Models on star trees), Conjecture 16, p. 144"
+  },
+  {
+   "id": "allman2008-ideals.5",
+   "text": "Exploit the local structure of phylogenetic varieties and ideals to characterize the statistical support a data set gives to specific local tree features, such as particular splits or tripartitions of the taxa, through invariants.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 1 (Introduction), p. 129; see also p. 128"
+  }
+ ],
+ "lean4-phylo-algebraic/casanellas2011": [
+  {
+   "id": "casanellas2011.1",
+   "text": "Given a set S of compatible splits, is the sum of the edge ideals I_β over β ∈ S a radical ideal (so that rad could be removed from Corollary 4.8)?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 4, Question 4.9, p. 222"
+  },
+  {
+   "id": "casanellas2011.2",
+   "text": "Can the open set U_T be defined by a complete intersection, which would reduce the number of edge-invariant generators needed for phylogenetic reconstruction?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 4, Remark 4.11, p. 222"
+  },
+  {
+   "id": "casanellas2011.3",
+   "text": "Find a set of generators of the ideal of 3-leaf trees under the general Markov model (the Salmon Conjecture) and the strand symmetric model, and hence a complete generating set, with its degrees, for trees on n leaves under these models.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 1 (Introduction), pp. 208–209; restated before Corollary 4.12, p. 222"
+  }
+ ],
+ "lean4-phylo-algebraic/rusinko2012": [
+  {
+   "id": "rusinko2012.1",
+   "text": "Should invariant-based quartet puzzling use the full list of invariants or only the relevant invariants? The relevant invariants did better on clock-like trees with low rates and the full list did better otherwise, and the authors call for further study.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Conclusion, p. 8"
+  },
+  {
+   "id": "rusinko2012.2",
+   "text": "Design a more nuanced scoring of the invariants that corrects the bias of individual invariants against the correct quartet, so that the Jukes–Cantor (BSI-JC) and, especially, the Kimura 2-parameter invariants are used to better effect.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion (Simulation study of BSI Jukes Cantor and Kimura 2 parameter quartet puzzling; Model selection analysis), pp. 7–8"
+  },
+  {
+   "id": "rusinko2012.3",
+   "text": "Determine the number of random taxon orderings in the puzzling step that best trades off speed against accuracy, since 50 orderings gave nearly the accuracy of 1000.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion (Variations of invariant based quartet puzzling), pp. 7–8"
+  },
+  {
+   "id": "rusinko2012.4",
+   "text": "Carry out a more nuanced, large-scale investigation of invariant-based algorithms to see whether they can solve traditional problems of phylogenetic reconstruction such as long branch attraction.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Conclusion, pp. 8–9"
+  }
+ ],
+ "lean4-phylo-algebraic/dontenbury2012": [
+  {
+   "id": "dontenbury2012.1",
+   "text": "Is the variety of the claw tree K_{n,1} of a group-based model the scheme-theoretic intersection of the varieties of its prolongations with two inner vertices of valency at least three, so that all invariants of any tree follow from those of the tripod (proved here only for the binary Jukes-Cantor model)?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 3.2, Conjecture 3.6, p. 7 (announced in the abstract and Section 1, p. 2)"
+  },
+  {
+   "id": "dontenbury2012.2",
+   "text": "Does the phylogenetic complexity of every finite abelian group satisfy φ(G) ≤ |G| (Sturmfels and Sullivant's conjecture, restated as still open)?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 3.1, Conjecture 3.1, p. 6"
+  },
+  {
+   "id": "dontenbury2012.3",
+   "text": "For the 3-Kimura model, is the function φ (the degree in which the ideals of claw trees are generated) bounded as the number of leaves grows, equivalently (Proposition 3.9) does Conjecture 3.6 hold for n large enough?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 3.1, p. 6; Proposition 3.9, Section 3.2, p. 8"
+  },
+  {
+   "id": "dontenbury2012.4",
+   "text": "Is the toric variety of a claw tree the toric intersection of the toric varieties of its prolongations (a weaker form of Conjecture 3.6, shown for the 3-Kimura model only under Sturmfels and Sullivant's conjecture)?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 3.2, Conjecture 3.10, p. 9"
+  },
+  {
+   "id": "dontenbury2012.5",
+   "text": "For a finite abelian group G, if the variety of the tripod for the general group-based model is projectively normal, is the variety of every tree projectively normal?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 3.3, Conjecture 3.13, p. 10"
+  },
+  {
+   "id": "dontenbury2012.6",
+   "text": "Characterize the abelian groups whose general group-based models give normal varieties, or at least find a large (infinite) class of normal toric general group-based models.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 4.1, after Computation 4.1, p. 12"
+  },
+  {
+   "id": "dontenbury2012.7",
+   "text": "For the groups Z8, Z2 × Z2 × Z2 and Z9, are the varieties of the snowflake and the 3-caterpillar deformation equivalent (their Hilbert functions differ, but the models are non-normal or of unknown normality)?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 4.2.1, p. 13; Appendix, p. 15"
+  }
+ ],
+ "lean4-phylo-algebraic/casanellas2021": [
+  {
+   "id": "casanellas2021.1",
+   "text": "Study the consequences of the rank (edge) invariants for phylogenetic networks for distinguishing phylogenetic networks from phylogenetic trees.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 1 (Introduction and Preliminaries), p. 67"
+  },
+  {
+   "id": "casanellas2021.2",
+   "text": "Prove that the 5 × 5 minors of the flattening along a reticulation-free clade do not vanish on networks without that clade, so that they can be used to distinguish networks.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 2 (Invariants for the General Markov Model), after Corollary 3, p. 68"
+  },
+  {
+   "id": "casanellas2021.3",
+   "text": "Do the rank-condition invariants for equivariant models on networks coincide with some of the invariants found by Gross and Long for the Jukes–Cantor model?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 3 (Invariants for Equivariant Models), p. 69"
+  }
+ ],
+ "lean4-phylo-algebraic/gross2023": [
+  {
+   "id": "gross2023.1",
+   "text": "Conjecture 25: if N is the 3-sunlet network and |G| > 4, then the variety of N under the general group-based model has dimension lm + 1 (the upper bound of Proposition 12).",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 7 (Discussion), Conjecture 25, p. 31; anticipated in Section 4.1 after Proposition 13, p. 23"
+  },
+  {
+   "id": "gross2023.2",
+   "text": "Explain why the dimension of the sunlet variety falls below the expected dimension when G = Z/2Z and n = 4, and when G = Z/2Z × Z/2Z (the Kimura 3-parameter model) and n = 3, the latter case needing to be understood for models of hybridisation.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 7 (Discussion), discussion of Table 1, p. 31"
+  },
+  {
+   "id": "gross2023.3",
+   "text": "Prove a full identifiability result for level-1 networks under group-based models, generalising Theorem 2 of Gross et al. (2021); for general G this needs an approach other than the dimension drop of the 3-sunlet.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 7 (Discussion), p. 31"
+  },
+  {
+   "id": "gross2023.4",
+   "text": "For large enough G, is the dimension of the variety of every level-1 phylogenetic network (not only triangle-free ones) determined by its number of leaves and number of cycles?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 7 (Discussion), last paragraph, p. 31"
+  }
+ ],
+ "lean4-phylo-algebraic/cox2024": [
+  {
+   "id": "cox2024.1",
+   "text": "Does the 3-sunlet variety of the general group-based model have the expected dimension 5ℓ + 1 (|G| = ℓ + 1) for finite abelian groups of even order at least 5, as conjectured by Gross et al. (2024) and supported by the authors' experiments, given that their proof for odd order does not extend?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 1 (Introduction), p. 3; Section 4.4, p. 27; Section 5 (Discussion), p. 27"
+  },
+  {
+   "id": "cox2024.2",
+   "text": "Determine the dimension of 3-sunlet group-based models for which the subgroup B ⊂ Aut G is non-trivial, which the experiments suggest may need a case-by-case analysis.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5 (Discussion), p. 27"
+  },
+  {
+   "id": "cox2024.3",
+   "text": "For a given group G, how many chambers does the hyperplane arrangement of weight vectors for the 3-sunlet have (only an upper bound is known)?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 2.3 (Defining Hyperplanes), p. 10"
+  },
+  {
+   "id": "cox2024.4",
+   "text": "Does the proportion of chambers of maximal rank keep growing as the group gets larger?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5 (Discussion), p. 27"
+  },
+  {
+   "id": "cox2024.5",
+   "text": "Adapt the weight vector λ, or devise an algorithm that searches the hyperplane arrangement for a weight vector whose tropical Jacobian has maximal rank, to obtain the dimension result for all finite abelian groups, despite locally maximal chambers defeating a greedy search.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5 (Discussion), p. 28"
+  },
+  {
+   "id": "cox2024.6",
+   "text": "Describe generating sets of the ideals (phylogenetic invariants) of 3-sunlet networks under group-based models, which could not be computed even for G = Z/5Z.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5 (Discussion), p. 28"
+  }
+ ],
+ "lean4-phylo-algebraic/cummings2024": [
+  {
+   "id": "cummings2024.1",
+   "text": "Conjecture: the ideal J_n generated by all quadratic invariants of the CFN n-sunlet network ideal I_n equals I_n for all n ≥ 4 (verified for 4 ≤ n ≤ 7, open for n ≥ 8).",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5 (Open problems), Conjecture 5.1, p. 25; also Section 1, p. 3"
+  },
+  {
+   "id": "cummings2024.2",
+   "text": "Conjecture: for n ≥ 5, dim I_n = 2n = dim J_n and the quadratic ideal J_n is prime (which would prove Conjecture 5.1).",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5 (Open problems), Conjecture 5.2, p. 25; evidence on p. 26"
+  },
+  {
+   "id": "cummings2024.3",
+   "text": "Is the CFN n-sunlet variety S_n normal, Cohen-Macaulay and Gorenstein for n ≥ 6 (for S6 the Hilbert series suggests Gorenstein, and Cohen-Macaulayness would suffice)?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5 (Open problems), Question 5.6, p. 27"
+  },
+  {
+   "id": "cummings2024.4",
+   "text": "For n ≥ 5, is there a weight vector w for which the initial ideal in_w(I_n) is a prime binomial ideal, and is there a combinatorial rule for finding such a w from which a Gröbner basis of I_n can be deduced combinatorially?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5 (Open problems), Question 5.8, p. 27"
+  },
+  {
+   "id": "cummings2024.5",
+   "text": "Are the level-1 networks built from 4- and 5-sunlets in which something is glued to the reticulation edge of a 5-sunlet (excluded from Proposition 5.7) also Gorenstein?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5 (Open problems), after Proposition 5.7, p. 27"
+  }
+ ],
+ "lean4-phylo-algebraic/frohn2024": [
+  {
+   "id": "frohn2024.1",
+   "text": "Extend the determination of quadratic invariants from level-1 to level-2 (or more broadly level-k) phylogenetic networks, using the connection between clique sums and toric fiber products to handle graph substructures more complex than sunlet networks.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 4.1 (Future research), p. 18"
+  },
+  {
+   "id": "frohn2024.2",
+   "text": "Characterize higher-degree phylogenetic invariants of the random walk 4-state model for some tree-child networks, for example via Pfaffians, building on the paper's quadratic results.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 4.1 (Future research), p. 18"
+  },
+  {
+   "id": "frohn2024.3",
+   "text": "Generalize the analysis to random walk κ-state Markov models with κ = 2^k for k ≥ 3.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 4.1 (Future research), p. 18"
+  }
+ ],
+ "lean4-phylo-algebraic/homs2025": [
+  {
+   "id": "homs2025.1",
+   "text": "For TN93, is the space of model invariants E_n cut out only by model zeros (E_n = Z_n, with no symmetry equations beyond those derived from model zeros) for every number of leaves n, as proved for n = 3, 4 and conjectured in [13] (Casanellas, Homs, Torres)?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 2 (Preliminaries), after Definition 2.11, p. 12"
+  },
+  {
+   "id": "homs2025.2",
+   "text": "Do the symmetry equations of the submodel (F81 or F84) suffice to obtain all its equations from those of TN93 for trees with more than four leaves, as proved here for tripods and quartets?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 8 (Discussion), first paragraph, p. 35"
+  },
+  {
+   "id": "homs2025.3",
+   "text": "For quartets, is the intersection of the TN93 phylogenetic variety CV_4^{TN93} with the linear space F_4^M of symmetry equations irreducible for M = F81 or F84 (it is known only that CV_4^M is an irreducible component of it)?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 8 (Discussion), second paragraph, p. 35"
+  },
+  {
+   "id": "homs2025.4",
+   "text": "Is the intersection of the TN93 variety CV_T^{TN93} with the symmetry space F_n^M irreducible only for star trees, generalizing the tripod result, as conjectured for equivariant models in [23, Section 6]?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 8 (Discussion), second paragraph, p. 36"
+  },
+  {
+   "id": "homs2025.5",
+   "text": "Apply the algebraic time-reversible (ATR) framework to compute phylogenetic invariants for other time-reversible models, especially models of amino acid sequence data.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 8 (Discussion), fourth paragraph, p. 36"
+  },
+  {
+   "id": "homs2025.6",
+   "text": "Develop model selection and phylogenetic reconstruction methods based on phylogenetic invariants that are competitive with currently available software.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 8 (Discussion), fourth paragraph, p. 36"
+  },
+  {
+   "id": "homs2025.7",
+   "text": "Use other π-orthogonal bases of the submodels, which may give linear equations easier to generalize to trees with more leaves or to models with more states (announced for the Equal-Input model).",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 8 (Discussion), last paragraph, p. 36"
+  }
+ ],
+ "lean4-phylo-algebraic/casanellas2025": [
+  {
+   "id": "casanellas2025.1",
+   "text": "For which trees and G-equivariant models does the intersection of the general Markov variety V_T with the linear space L_G coincide with the equivariant variety V_T^G, that is, in which cases is this intersection irreducible?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 6 (Discussion and open questions), question 1, p. 790"
+  },
+  {
+   "id": "casanellas2025.2",
+   "text": "In which cases is the sum of ideals I(V_T) + I(L_G) equal to the ideal I(V_T^G) of the equivariant model?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 6 (Discussion and open questions), question 2, p. 790"
+  },
+  {
+   "id": "casanellas2025.3",
+   "text": "Conjecture: V_T ∩ L_G coincides with the equivariant variety only when T is a star tree, and for star trees one expects I(V_T) + I(L_G) = I(V_T^G).",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 6 (Discussion and open questions), p. 790"
+  },
+  {
+   "id": "casanellas2025.4",
+   "text": "Can Theorem 4.7 (V_T^G is an irreducible component of V_T ∩ L_G) be generalized to nontrivalent trees, for instance by proving that generic points of no evolution are smooth points of V_T?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 6 (Discussion and open questions), p. 790"
+  },
+  {
+   "id": "casanellas2025.5",
+   "text": "Can the complete intersections that define V_T^G inside L_G on open sets containing the biologically relevant points be obtained by intersecting the complete intersection for the general Markov model with L_G?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 6 (Discussion and open questions), p. 790"
+  },
+  {
+   "id": "casanellas2025.6",
+   "text": "Generalize Theorem 5.9 (block-rank bounds on flattenings for splits given by reticulation-free clades of a network) to other types of splits in phylogenetic networks.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5, after Theorem 5.9, p. 789"
+  },
+  {
+   "id": "casanellas2025.7",
+   "text": "Explore the consequences of Theorem 5.3 and Theorem 5.9 for the identifiability of phylogenetic networks evolving under equivariant models.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 6 (Discussion and open questions), last paragraph, p. 790; also Section 1, p. 767"
+  },
+  {
+   "id": "casanellas2025.8",
+   "text": "Use the results, which hold for any number of states, to obtain phylogenetic invariants for amino acid (and codon) G-equivariant models, an approach not yet explored.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 1 (Introduction), p. 767"
+  },
+  {
+   "id": "casanellas2025.9",
+   "text": "Give a generating set for the ideal of the general Markov model variety of the tripod tree (the Salmon conjecture of [34]), which the authors restate as unknown.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 3.2.1, after Lemma 3.4, p. 774"
+  }
+ ],
+ "lean4-phylo-algebraic/cummings2025": [
+  {
+   "id": "cummings2025.1",
+   "text": "Are higher-level CFN phylogenetic networks also determined, on the statistically relevant affine open patch, by rank constraints on submatrices of the covariance matrix, as the level-2 network of Example 5.2 suggests?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5 (Discussion), before Example 5.2, p. 36"
+  },
+  {
+   "id": "cummings2025.2",
+   "text": "Do the rank constraints found for the level-2 network of Fig. 4 generate its entire vanishing ideal? A certificate needs a Gröbner basis implicitization that was infeasible; the evidence is a prime ideal of the right dimension.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5 (Discussion), Example 5.2, p. 37"
+  },
+  {
+   "id": "cummings2025.3",
+   "text": "Is the full vanishing ideal of the CFN n-sunlet variety in Fourier coordinates generated by quadratics (Conjecture 6.1 of Cummings et al. 2024), beyond the affine open patch q0 ≠ 0 shown here to be quadratically generated?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 3.2 (Quadratic Generation in Fourier Coordinates), p. 28; Section 5, p. 37"
+  }
+ ],
+ "lean4-phylo-algebraic/martin2026": [
+  {
+   "id": "martin2026.1",
+   "text": "Conjecture: the leaf-pattern distribution varieties of 4-leaf 4-cycle networks with the same circular ordering lie close together geometrically, which would explain why locating the reticulation vertex needs much longer alignments.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Discussion, p. 668"
+  },
+  {
+   "id": "martin2026.2",
+   "text": "Understand the geometry of the network varieties and how it corresponds to the parameter space, which may give faster convergence of the invariant-based inference.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, p. 669"
+  },
+  {
+   "id": "martin2026.3",
+   "text": "Can quarnets containing 3-cycles (one or two) be identified from the 4-cycle invariant scores, as treelike quarnets are?",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, pp. 669–670"
+  },
+  {
+   "id": "martin2026.4",
+   "text": "Speed up the tool by parallelizing the computation of the empirical leaf-pattern distribution, its linear transformation and the evaluation of the invariants (and fix memory use by reading alignments piecewise).",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Results (timings), p. 668; Discussion, p. 670"
+  },
+  {
+   "id": "martin2026.5",
+   "text": "Develop better methods for computing phylogenetic invariants of 4-leaf 4-cycle networks under the K3P model, for which only degree-2 invariants could be computed by Gröbner-basis elimination.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, p. 670"
+  },
+  {
+   "id": "martin2026.6",
+   "text": "Extend the method to networks with more than four taxa, which requires computing invariants for larger networks, currently intractable.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, p. 670"
+  },
+  {
+   "id": "martin2026.7",
+   "text": "Let Squirrel take alternative well-supported quarnet topologies into account, instead of only the single most supported topology per 4-subset, for more accurate network reconstruction.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, p. 670"
+  },
+  {
+   "id": "martin2026.8",
+   "text": "Compute network invariants for more complex substitution models, such as GTR or models with a molecular clock.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, pp. 670–671"
+  },
+  {
+   "id": "martin2026.9",
+   "text": "Interpret the invariants in terms of network topology, or find invariants corresponding to specific topological features (circular order, reticulation vertex), enabling faster convergence or a multistage inference that may use invariants of different degrees.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, last paragraph, p. 671"
+  }
+ ],
+ "lean4-phylo-algebraic/kruskal1977": [
+  {
+   "id": "kruskal1977.1",
+   "text": "Gain a full mathematical understanding of the essential uniqueness of canonical (trilinear) decomposition, the property behind INDSCAL's fixed orientation, of which the paper's sufficient conditions are only a part.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section I (Introduction), 'Application to Statistics', p. 101"
+  },
+  {
+   "id": "kruskal1977.2",
+   "text": "Find faster numerical methods for computing the least-squares canonical decomposition of a three-way data array.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section I (Introduction), 'Application to Statistics', p. 101"
+  },
+  {
+   "id": "kruskal1977.3",
+   "text": "Can the Fiduccia–Zalcstein bound length(X) ≥ min_T dim₁(TX) + dim₁(X) − M be strengthened by substituting length(TX) for dim₁(TX)?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section II (Some lower bounds on rank: Theorems 1 and 2), after Corollary 2*, p. 109"
+  },
+  {
+   "id": "kruskal1977.4",
+   "text": "Conjecture (stated as the author's belief, unproved): if 0 ≤ M ≤ I, then length(X) ≥ min over full-row-rank M-by-I matrices T of length(TX) + I − M, the analogue of Corollary 2 with length for rank and without nondegeneracy, obtainable by modifying van Leeuwen and van Emde Boas's proof.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section II, after Lemma 3.1 of van Leeuwen and van Emde Boas, p. 110"
+  }
+ ],
+ "lean4-phylo-algebraic/cryan1998": [
+  {
+   "id": "cryan1998.1",
+   "text": "Generalize the polynomial-time PAC-learning algorithm from two states to the j-state General Markov Model (a j-ary alphabet), which would show how to learn any linear mixture of j pure distributions.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 1.3 (Markov Evolutionary Trees and Mixtures of Hamming Balls), p. 4 of the PDF; see also Section 1, p. 1 (\"we work with a binary alphabet\")"
+  }
+ ],
+ "lean4-phylo-algebraic/allman2004": [
+  {
+   "id": "allman2004.1",
+   "text": "Describe fully the image of the stochastic parameter space under the general Markov parameterization map, or, as a more tractable but still difficult problem, the image of the complex parameter space.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 8 (Geometric viewpoint), p. 127"
+  },
+  {
+   "id": "allman2004.2",
+   "text": "Find an explicit set of polynomials proven to generate the phylogenetic ideal of the general Markov model; already for three taxa this asks for the generators of the ideal of the κ-secant variety of the Segre product of three copies of P^(κ−1).",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 8 (Geometric viewpoint), pp. 127–128"
+  }
+ ],
+ "lean4-phylo-algebraic/evans2004": [
+  {
+   "id": "evans2004.1",
+   "text": "Test in simulation the consequences of the unidentifiability of edge lengths under rates-across-sites models, using rate distributions other than the gamma (or invariable sites plus gamma).",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 4 (Conclusions and Future Research), p. 133"
+  },
+  {
+   "id": "evans2004.2",
+   "text": "How well can the features of the scale-factor distribution that determine the unknown edge length be identified from data, given that the functional recovering the edge length depends on the inverse Laplace transform of the whole distribution?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 1 (Introduction), p. 131"
+  }
+ ],
+ "lean4-phylo-algebraic/allman2006": [
+  {
+   "id": "allman2006.1",
+   "text": "Is the tree topology identifiable for the Tuffley–Steel covarion model with κ = 2 observable states (the method proves generic identifiability only for κ ≥ 3)?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5, discussion after Corollary 7 and preceding Corollary 8, p. 1111"
+  },
+  {
+   "id": "allman2006.2",
+   "text": "Prove generic identifiability of tree topology for Galtier's 4-base SSRV covarion model with m = 4 rate classes (the case used in its software) and with more classes, beyond the m < 4 covered here.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5, after Corollary 8, p. 1112"
+  },
+  {
+   "id": "allman2006.3",
+   "text": "Can the explicit topology-identifying polynomials (phylogenetic invariants) be exploited for practical tree inference, heuristically or on a sound statistical basis, for models with no known distance formula?",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 1 (Introduction), p. 1103"
+  }
+ ],
+ "lean4-phylo-algebraic/allman2008-gamma": [
+  {
+   "id": "allman2008-gamma.1",
+   "text": "Is the GTR + Γ + I model identifiable (tree topology and numerical parameters)? The authors conjecture identifiability for generic parameters and make no guess for all parameters.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 7 (Open problems), first paragraph, p. 244"
+  },
+  {
+   "id": "allman2008-gamma.2",
+   "text": "Is Rogers' claim true that the four-state GTR + Γ + I model, with unknown mixing and Γ shape parameters, is identifiable from the joint distributions of pairs of taxa, at least for generic parameters? The authors suspect so but could not establish it by his methods.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 1 (Introduction), p. 230; Appendix A.1, p. 246"
+  },
+  {
+   "id": "allman2008-gamma.3",
+   "text": "Prove identifiability of the discretized-Γ variants of GTR + Γ and GTR + Γ + I used in software, for generic or for all parameters, possibly depending on the number of rate classes and other details of the discretization.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 7 (Open problems), second paragraph, p. 244"
+  },
+  {
+   "id": "allman2008-gamma.4",
+   "text": "Establish identifiability for models with other kinds of heterogeneity, such as covarion-like models and general mixtures, about which almost nothing is known.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 7 (Open problems), last paragraph, p. 244"
+  }
+ ],
+ "lean4-phylo-algebraic/allman2008": [
+  {
+   "id": "allman2008.1",
+   "text": "Conjecture 10: on an n-taxon binary tree, the ideal of homogeneous invariants of the 2-state GM + I model is generated by the 3 × 3 minors of edge flattenings not involving the constant-pattern variables p11...1 and p22...2, together with the stochastic invariant.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 4 (Generic identifiability for the GM + I model), Conjecture 10, p. 27"
+  },
+  {
+   "id": "allman2008.2",
+   "text": "Determine all GM + I phylogenetic invariants for the 4-taxon tree with a general number κ of states.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 4, after Conjecture 10, p. 27"
+  },
+  {
+   "id": "allman2008.3",
+   "text": "Turn the rational determinantal formulas for the invariable-site parameters (Proposition 12) into a useful fast heuristic, or into estimators with good statistical properties, for estimating invariable-site parameters from data under GM + I.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 1 (Introduction), p. 20; Section 5 (Estimating invariable sites parameters), last paragraph, p. 30"
+  },
+  {
+   "id": "allman2008.4",
+   "text": "Establish identifiability for the rate-variation models in common use (such as GTR with across-site rate variation, GTR + I + Γ), including identifiability of the rate distribution itself.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 1 (Introduction), p. 19"
+  }
+ ],
+ "lean4-phylo-algebraic/steel2009": [
+  {
+   "id": "steel2009.1",
+   "text": "Does Theorem 3.1 (pairwise sequence comparisons cannot distinguish trees when the gamma shape parameter is unknown) remain true when the equal input model is replaced by the GTR model with any fixed, given rate matrix R? The author thinks this quite likely.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 4 (Concluding comments), p. 472"
+  },
+  {
+   "id": "steel2009.2",
+   "text": "In Theorem 3.1, can the second tree T′ have an arbitrary topology different from T, not just one a nearest-neighbor interchange away?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 4 (Concluding comments), p. 472"
+  },
+  {
+   "id": "steel2009.3",
+   "text": "Develop statistically consistent but fast modifications of distance-based tree reconstruction methods such as neighbor joining that use triple-wise (3-way) sequence comparisons, which suffice to identify the gamma shape parameter.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 4 (Concluding comments), p. 472"
+  }
+ ],
+ "lean4-phylo-algebraic/allman2009-identifiability": [
+  {
+   "id": "allman2009-identifiability.1",
+   "text": "For which numbers of classes r, of features p and state-space sizes (κi) are generic parameters of the latent-class model M(r; κ1, ..., κp) identifiable up to label swapping, and what is the exceptional set of parameters on which identifiability fails?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 3 (Finite mixtures of finite measure products), last paragraph, p. 3107"
+  },
+  {
+   "id": "allman2009-identifiability.2",
+   "text": "Extend the Kruskal-based identifiability approach for hidden Markov models to more complex frameworks such as Markov chains with Markov regime, for which no identifiability results are known.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 6.1 (Hidden Markov models), first paragraph, p. 3111"
+  },
+  {
+   "id": "allman2009-identifiability.3",
+   "text": "Study the identifiability of the random graph mixture model more thoroughly, including the affiliation (α–β) model, which Theorem 7 (r = 2 node classes with distinct connection parameters) does not cover.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 6.2 (A random graph mixture model), end, p. 3115"
+  },
+  {
+   "id": "allman2009-identifiability.4",
+   "text": "Generalize the random graph identifiability argument to graph models whose edges take any of s > 2 states (s-colourings of edges).",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 8 (Proofs), Remark 1 in the proof of Theorem 7, p. 3125"
+  },
+  {
+   "id": "allman2009-identifiability.5",
+   "text": "Test on data, before inference, the identifiability condition of Corollary 11 (that the bivariate marginals of the nonparametric mixture have rank r).",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 7 (Finite mixtures of nonparametric measure products), after Corollary 11, p. 3117"
+  }
+ ],
+ "lean4-phylo-algebraic/allman2009-covarion": [
+  {
+   "id": "allman2009-covarion.1",
+   "text": "Establish the identifiability of models that combine covarion features with across-site rate variation (such as a discrete Γ distribution), which practitioners use but which has not been established rigorously.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 1 (Introduction), p. 77"
+  },
+  {
+   "id": "allman2009-covarion.2",
+   "text": "Are the numerical parameters of the general covarion model Cov generically identifiable when the number of classes equals the number of observable states (c = κ), for instance using joint distributions at several leaves or extra generic conditions?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 7 (Identifying the covarion rate matrix R), Remark 2 and following paragraph, pp. 86–87"
+  },
+  {
+   "id": "allman2009-covarion.3",
+   "text": "Find a constructive version of Kruskal's theorem, that is, an algorithm decomposing three-dimensional tensors into minimal sums of rank-1 tensors.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 3 (Statement of theorems and overview), last paragraph, p. 80"
+  },
+  {
+   "id": "allman2009-covarion.4",
+   "text": "Establish rigorously the identifiability of the GTR + Γ + I model, which is in widespread use but whose published proof has gaps.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 1 (Introduction), p. 76"
+  }
+ ],
+ "lean4-phylo-algebraic/allman2010": [
+  {
+   "id": "allman2010.1",
+   "text": "Is the tree topology identifiable under the GMkpars-inf and Mkpars-inf models for trees with five, six or seven taxa, that is, is eight the minimal number of taxa ensuring identifiability (for all k or any fixed k)?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 3 (Results), after Theorem 4, p. 111; also Section 1 (Introduction), p. 109"
+  },
+  {
+   "id": "allman2010.2",
+   "text": "Are the numerical parameters (branch lengths) of the filtered models identifiable on known trees with fewer than seven taxa, the need for seven taxa possibly being an artifact of the method of proof?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 1 (Introduction), p. 109"
+  },
+  {
+   "id": "allman2010.3",
+   "text": "Does identifiability of the numerical parameters actually fail for the M2pars-inf model on a five-taxon tree in the exceptional cases M1 = M2 or M4 = M5, which arise under a molecular clock?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Appendix D (Identifiability of numerical parameters: the five-taxon, GM2pars-inf case), after Corollary 17, p. 118"
+  },
+  {
+   "id": "allman2010.4",
+   "text": "How efficient (in the number of characters needed) and how robust to model violation is inference, such as maximum likelihood, under the filtered models Mkv and Mkpars-inf?",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 1 (Introduction), last paragraph, p. 110"
+  }
+ ],
+ "lean4-phylo-algebraic/chai2011": [
+  {
+   "id": "chai2011.1",
+   "text": "Is the GTR + Γ + I model with a discretized gamma rate distribution (k equally probable intervals, as used in phylogenetic software) generically identifiable?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Appendix, Discretized Gamma Distribution, p. 718; also main text, p. 714"
+  },
+  {
+   "id": "chai2011.2",
+   "text": "For an F81 rate matrix with gamma rates and invariable sites, can the four three-taxon equations of a four-taxon tree have multiple solutions for the shape parameter and proportion of invariable sites, or are these parameters identifiable at least for generic branch lengths (the authors hypothesize they are, and prove it only on one side of the line α = a)?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Appendix, The F81 Exceptional Case, pp. 717–718"
+  },
+  {
+   "id": "chai2011.3",
+   "text": "Are the exceptional (non-generic) cases of the pairwise result, F81 rate matrices or trees with too few distinct interspecies distances for the number of distinct nonzero eigenvalues, identifiable from the joint distributions of three or more taxa?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Introduction, pp. 713–714"
+  },
+  {
+   "id": "chai2011.4",
+   "text": "Develop a least squares approach, derived from the identifiability equations, for estimating the gamma shape parameter and the proportion of invariable sites from finite pairwise data, for use in distance-based methods.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "The Ideas Behind Our Proof, p. 715"
+  }
+ ],
+ "lean4-phylo-algebraic/ponciano2012": [
+  {
+   "id": "ponciano2012.1",
+   "text": "Can the faster change in slope of the data-cloning standard deviation as a function of the number of clones be used as an early diagnostic to tell nonidentifiability from weak estimability in phylogenetic examples?",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, p. 967"
+  },
+  {
+   "id": "ponciano2012.2",
+   "text": "Use data cloning to check the estimability of parameters in complex hierarchical models where priors are very hard to elicit, such as species tree/gene tree models.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, p. 967"
+  },
+  {
+   "id": "ponciano2012.3",
+   "text": "Evaluate how, and whether, current Bayesian software for fitting hierarchical phylogenetic models can yield samples from the appropriate cloned posterior, which requires replicating both the data and the latent structure.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, p. 967"
+  },
+  {
+   "id": "ponciano2012.4",
+   "text": "Determine the extent and applicability of data cloning as an inferential tool for complex model structures.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, p. 967"
+  },
+  {
+   "id": "ponciano2012.5",
+   "text": "Can true nonidentifiability be distinguished from inestimability in a given data set by adding small random perturbations to the data (akin to the infinitesimal jackknife), for instance to tell a hard polytomy from one that more data would resolve?",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, pp. 967–968"
+  },
+  {
+   "id": "ponciano2012.6",
+   "text": "Would tree inference carried out in BHV distance space with profile likelihoods and transferred back to tree space be transformation invariant?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Discussion, p. 968"
+  },
+  {
+   "id": "ponciano2012.7",
+   "text": "Combine data cloning with efficient sampling methods for computationally expensive posterior densities to improve posterior sampling efficiency.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, p. 968; also Abstract, p. 955"
+  }
+ ],
+ "lean4-phylo-algebraic/mossel2013": [
+  {
+   "id": "mossel2013.1",
+   "text": "Extend the tree identifiability result for rates-across-sites models (Theorem 2) to cases where the shortest and longest branch lengths f and g depend on the number of leaves n.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 2.2.3 (Tree identifiability), p. 775"
+  },
+  {
+   "id": "mossel2013.2",
+   "text": "Estimate the minimum tree size n0 needed for the identifiability and reconstruction results, which is hard to compute from the proofs, by running the reconstruction algorithm on simulated data for various sizes and parameters.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 2.2.3, Remark 6, p. 776"
+  }
+ ],
+ "lean4-phylo-algebraic/mcgahan2016": [
+  {
+   "id": "mcgahan2016.1",
+   "text": "Is the GTR+Γ model with a discrete gamma distribution of two rate classes (mean 1) and no invariant sites identifiable?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Abstract, p. 109; introduction, p. 110; left unfinished in Part 3, p. 118"
+  },
+  {
+   "id": "mcgahan2016.2",
+   "text": "Extend the two-rate-class analysis to discrete gamma distributions with more rate classes, such as the four used by software packages.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Introduction, p. 110"
+  },
+  {
+   "id": "mcgahan2016.3",
+   "text": "Do the functions LHS and RHS (the two parts of the numerator of the derivative of the eigenvalue ratio) tend to an asymptote, conjecturally 0, as x goes to infinity?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Part 2: Goes to asymptote, p. 117"
+  },
+  {
+   "id": "mcgahan2016.4",
+   "text": "Hypothesis: the function LHS (and by symmetry RHS) crosses the axis only finitely many times, in fact only once each, for all 0 < r < s < 1 and B > 1, which would bound the crossings of the ratio with the line C.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Part 3: Crosses a small finite amount of times, p. 118"
+  }
+ ],
+ "lean4-phylo-algebraic/gross2017": [
+  {
+   "id": "gross2017.1",
+   "text": "Explore how to use Jukes–Cantor models on networks with small cycles effectively, given that their semidirected topology is not generically identifiable but they may be of biological interest.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5 (Discussion and open problems), p. 90"
+  },
+  {
+   "id": "gross2017.2",
+   "text": "Conjecture 5.1: any two n-leaf large-cycle networks have Jukes–Cantor network varieties of the same dimension.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5, Conjecture 5.1, p. 90"
+  },
+  {
+   "id": "gross2017.3",
+   "text": "Determine whether the growth of the network variety's dimension with cycle size, seen for 4-leaf Jukes–Cantor cycle networks (trees 6, 3-cycle networks 7, 4-cycle networks 8), is a phenomenon isolated to networks with small cycles.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5, after Conjecture 5.1, pp. 90–91"
+  },
+  {
+   "id": "gross2017.4",
+   "text": "Question 5.2: is the semidirected network topology parameter generically identifiable for large-cycle Kimura 2-parameter (Kimura 3-parameter) network models?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5, Question 5.2, p. 91"
+  },
+  {
+   "id": "gross2017.5",
+   "text": "Determine the identifiability of the transition matrix parameters of the network models, beyond the semidirected network topology.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5, after Question 5.2, p. 91"
+  },
+  {
+   "id": "gross2017.6",
+   "text": "Apply a similar approach to networks with more reticulation vertices, for instance tree-child networks (identifiable from their trinets) by restricting to n-leaf subnetworks for some fixed n.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5, final paragraph, p. 91"
+  },
+  {
+   "id": "gross2017.7",
+   "text": "As a first step beyond single-reticulation networks, examine slightly more general classes such as level-1 networks with only two reticulation vertices.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5, final paragraph, p. 91"
+  }
+ ],
+ "lean4-phylo-algebraic/kaehler2017": [
+  {
+   "id": "kaehler2017.1",
+   "text": "Use assumption (A) of Corollary 3.1 (root probabilities strand-asymmetric enough for the process to be non-stationary) as a tool for probing the limits of inference of the strand-symmetric model.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5 (Discussion), first paragraph, p. 148"
+  },
+  {
+   "id": "kaehler2017.2",
+   "text": "Adapt the spectral algorithm of Mossel and Roch (2006) to the proof of Theorem 3.1 to learn the full parameters of the non-stationary strand-symmetric model.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5 (Discussion), second paragraph, p. 148"
+  },
+  {
+   "id": "kaehler2017.3",
+   "text": "Implement phylogenetic methods for the rooted non-stationary strand-symmetric model, by adapting methods that fit models heterogeneous across lineages (Jayaswal et al.) or by fitting a homogeneous strand-symmetric process to the whole tree as in Yap and Speed (2005).",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 5 (Discussion), second paragraph, p. 148"
+  },
+  {
+   "id": "kaehler2017.4",
+   "text": "Extend the full-recovery results from the strand-symmetric model to any non-stationary model that can be fully recovered for a two-taxon rooted topology.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5 (Discussion), third paragraph, p. 148"
+  },
+  {
+   "id": "kaehler2017.5",
+   "text": "Develop the theory for a non-stationary model that is rate-heterogeneous amongst alignment columns.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5 (Discussion), third paragraph, p. 148"
+  },
+  {
+   "id": "kaehler2017.6",
+   "text": "Refine and broaden the sufficient conditions of Theorem 3.1 for identifiability of the rooted model, whose class is narrower than all non-stationary strand-symmetric processes.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5 (Discussion), last paragraph, pp. 148–149"
+  }
+ ],
+ "lean4-phylo-algebraic/francis2018-identifiability": [
+  {
+   "id": "francis2018-identifiability.1",
+   "text": "Can the identifiability result under model RM(μ, p), proved for tree-child networks with a fixed number of reticulations and no reticulation adjacent to the root, be extended to the class of all tree-child networks, or to other classes of networks?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 7 (Discussion), p. 167"
+  },
+  {
+   "id": "francis2018-identifiability.2",
+   "text": "Adapt the model to networks whose embedded spanning trees are not all X-trees, presumably with the techniques Thatte developed for pedigrees.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 7 (Discussion), p. 167"
+  },
+  {
+   "id": "francis2018-identifiability.3",
+   "text": "What happens when model RM(μ, p) is extended to allow independent switching probabilities at each recombination vertex instead of a single common p?",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 7 (Discussion), p. 167"
+  },
+  {
+   "id": "francis2018-identifiability.4",
+   "text": "Is there a converse to Corollary 6.2, which shows that networks inducing the same distributions under RM(μ, p) have the same set of embedded spanning trees?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 7 (Discussion), p. 167"
+  },
+  {
+   "id": "francis2018-identifiability.5",
+   "text": "Are there more tractable combinatorial conditions than equality of embedded spanning tree sets for checking when two networks can be distinguished under model RM(μ, p)?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 7 (Discussion), p. 167"
+  },
+  {
+   "id": "francis2018-identifiability.6",
+   "text": "Does model RM(μ, p) give information beyond purely combinatorial invariants, for example can the pairs of networks of Huber et al. (2014) that display the same subtrees and subnetworks be distinguished under RM(μ, p)?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 7 (Discussion), p. 167 (with the Huber et al. (2014) example that closes the section)"
+  },
+  {
+   "id": "francis2018-identifiability.7",
+   "text": "Use the recombination-mutation model as the basis of new approaches for reliably constructing phylogenetic networks.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Abstract, p. 160"
+  }
+ ],
+ "lean4-phylo-algebraic/hollering2019": [
+  {
+   "id": "hollering2019.1",
+   "text": "Conjecture 4.8: for the one pair of six-leaf 2-tree CFN mixtures (Equation (4)) that the matroid algorithm could not separate, the algebraic matroids of the two join varieties are equal, although their ideals differ.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 4.3, Conjecture 4.8, p. 12"
+  },
+  {
+   "id": "hollering2019.2",
+   "text": "Extend the generic identifiability of the network parameter for K2P and K3P cycle networks from large-cycle networks (cycle size at least 4) to cycle networks with cycle size at least 3.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5.2, Remark after Corollary 5.10, p. 16"
+  },
+  {
+   "id": "hollering2019.3",
+   "text": "Adapt the matroid-based definitions and techniques for certifying identifiability to Gaussian and other continuous models with finite-dimensional natural parameter spaces.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 2.1, p. 2"
+  }
+ ],
+ "lean4-phylo-algebraic/durden2019": [
+  {
+   "id": "durden2019.1",
+   "text": "Extend the expected k-mer distance and identifiability results beyond the Jukes–Cantor model and a single global effective population size, to more general substitution models and population sizes varying over the branches of the species tree.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 6 (Discussion), p. 450"
+  },
+  {
+   "id": "durden2019.2",
+   "text": "How does a species-tree method that estimates pairwise divergence times from k-mer and l-mer distances of many genes and then applies a distance method such as Neighbor-Joining perform against other species-tree reconstruction methods?",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 6 (Discussion), p. 451"
+  },
+  {
+   "id": "durden2019.3",
+   "text": "Is the tree parameter generically identifiable from k-mer distances for four-leaf trees when k ≥ 2 (the authors suspect not but found no parameter values showing it)?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 4, before Proposition 4.4, p. 445"
+  }
+ ],
+ "lean4-phylo-algebraic/borges2020": [
+  {
+   "id": "borges2020.1",
+   "text": "Give a formal proof that identifiability and consistency of PoMo still hold when gene trees are inferred jointly with the species tree (gene trees as nuisance parameters), in particular for gene trees undergoing gene gain, loss and transfer.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 6 (Conclusions), p. 4"
+  },
+  {
+   "id": "borges2020.2",
+   "text": "Determine the sequence length requirement of PoMo, in particular whether PoMo is a fast-converging method needing only O(poly(n)) sites to recover the true tree with small error.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 6 (Conclusions), p. 5"
+  },
+  {
+   "id": "borges2020.3",
+   "text": "Give a rigorous proof of identifiability for the GTR+Γ+I model (rate variation across sites plus invariant sites).",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 1 (Introduction), p. 1"
+  }
+ ],
+ "lean4-phylo-algebraic/gross2021": [
+  {
+   "id": "gross2021.1",
+   "text": "Explore the differences between the relationships among network ideals under the Jukes–Cantor constraints and those under the Kimura 2- and 3-parameter constraints.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 6 (Discussion), p. 21"
+  },
+  {
+   "id": "gross2021.2",
+   "text": "Prove rigorously that the equal dimension (with distinct ideals) of double-triangle and 4-cycle network models is a feature only of the Jukes–Cantor constraints, as numerical computations suggest, which may need methods other than computing full generating sets.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 6 (Discussion), p. 22"
+  },
+  {
+   "id": "gross2021.3",
+   "text": "Compare the computational costs, once a candidate subset of variables is found, of computing invariants in a subring of the original variables versus computing the linear matroid of the Jacobian with symbolic parameters.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 6 (Discussion), p. 22"
+  },
+  {
+   "id": "gross2021.4",
+   "text": "Can the generic identifiability of the semi-directed network parameter be extended to higher-level networks, for the group-based models and for the general Markov model?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 6 (Discussion), final paragraph, p. 22"
+  }
+ ],
+ "lean4-phylo-algebraic/legried2022-class": [
+  {
+   "id": "legried2022-class.1",
+   "text": "Conjecture 6: birth–death models whose rates are nonnegative piecewise polynomials of order d with K − 1 internal knots (fixed sampling fraction ρ) are identifiable from extant timetrees with n > 8K(1 + d) tips; the obstacle is bounding the sign change complexity of spline-based models (Lemma 13) when d > 0.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 2 (Results), Conjecture 6, p. 4; restated in Section 3 (Discussion), p. 4"
+  },
+  {
+   "id": "legried2022-class.2",
+   "text": "Is the sufficient tip-count bound of Theorem 4 (n > 8K for piecewise-constant models with K pieces) sharp?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 3 (Discussion), p. 4"
+  },
+  {
+   "id": "legried2022-class.3",
+   "text": "Find a necessary condition on the number of tips for identifiability of piecewise-constant birth–death models.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 3 (Discussion), p. 4"
+  },
+  {
+   "id": "legried2022-class.4",
+   "text": "Understand the finite-sample accuracy and rate of convergence of piecewise-constant estimators in birth–death models.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 3 (Discussion), p. 5"
+  },
+  {
+   "id": "legried2022-class.5",
+   "text": "Conjecture that identifiable birth–death parameter spaces of smooth rate functions exist (finite-dimensional spaces such as fixed-degree polynomials), that is, that each Louca–Pennell congruence class meets a sufficiently simple function space in at most one element.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 3 (Discussion), p. 5"
+  },
+  {
+   "id": "legried2022-class.6",
+   "text": "Does identifiability of piecewise-constant birth–death models also hold when sampling occurs through time (the random sampling models of Louca et al.)?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 3 (Discussion), p. 5"
+  },
+  {
+   "id": "legried2022-class.7",
+   "text": "Understand the circumstances under which inference in identifiable birth–death models can be carried out successfully on real-world data.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 3 (Discussion), last paragraph, p. 5"
+  }
+ ],
+ "lean4-phylo-algebraic/legried2022-identifiability": [
+  {
+   "id": "legried2022-identifiability.1",
+   "text": "When is practical estimation of birth–death rate functions from finite data possible within identifiable model classes (such as piecewise-polynomial or spline models)?",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 4 (Discussion), p. 4"
+  },
+  {
+   "id": "legried2022-identifiability.2",
+   "text": "How much harder is inference when the time tree must itself be estimated: does plugging estimated merger times into estimation of the pulled rate λ_p give accurate birth–death estimates even in the infinite-data limit, and how far are the lower bounds of Theorems 2 and 3 from sharp?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 4 (Discussion), p. 4"
+  },
+  {
+   "id": "legried2022-identifiability.3",
+   "text": "Are piecewise-polynomial birth–death models identifiable from observed character data rather than from a known time tree, for instance by showing that an asymptotically expanding time tree is estimable?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 4 (Discussion), p. 4"
+  }
+ ],
+ "lean4-phylo-algebraic/tiley2023": [
+  {
+   "id": "tiley2023.1",
+   "text": "Is a species network identifiable from the distribution of gene trees under the full likelihood of the multispecies network coalescent, as species trees are under the multispecies coalescent (only quartet-based pseudolikelihood identifiability is proven)?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Introduction, p. 2"
+  },
+  {
+   "id": "tiley2023.2",
+   "text": "Understand the identifiability of the placement of the hybrid node in hybridization cycles larger (and smaller) than four nodes.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Discussion, Mathematical insights, p. 7"
+  },
+  {
+   "id": "tiley2023.3",
+   "text": "Question 1: for an n-taxon semi-directed level-1 network with one hybridization event producing a 3-node cycle, are the three rotations N1, N2, N3 (placements of the hybrid node in the cycle) generically identifiable?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Discussion, Mathematical insights, Question 1, p. 9"
+  },
+  {
+   "id": "tiley2023.4",
+   "text": "Study the identifiability of semi-directed phylogenetic networks of level higher than one, to which all existing identifiability studies are restricted.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Discussion, Mathematical insights, p. 9"
+  },
+  {
+   "id": "tiley2023.5",
+   "text": "Why did InferNetwork_MPL perform poorly on diamonds d4, d7 and d9 under gene tree error for the ingroup rooting r3 (possibly an artifact of how rooting errors were simulated)?",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, Biological insights from simulations and best practices, pp. 9–11"
+  }
+ ],
+ "lean4-phylo-algebraic/xu2023": [
+  {
+   "id": "xu2023.1",
+   "text": "Develop interactive visualizations that let users zip and slide each reticulation, to explore the full equivalence class of networks represented by a zipped-up network.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 1 (Introduction), p. 3"
+  },
+  {
+   "id": "xu2023.2",
+   "text": "Develop interactive visualizations that let users re-assign the hybrid node within a 4-cycle, to explore the class of phylogenetic networks with a given mixed representation.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 1 (Introduction), p. 4"
+  },
+  {
+   "id": "xu2023.3",
+   "text": "The tree of blobs is conjectured to be identifiable from many other data types, such as distance sets, the logdet distance and other distances.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 1 (Introduction), p. 4"
+  },
+  {
+   "id": "xu2023.4",
+   "text": "Characterize the general properties a distance function must satisfy for the distance split tree derived from it to identify a relevant refinement of the network's tree of blobs.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 1 (Introduction), p. 4"
+  },
+  {
+   "id": "xu2023.5",
+   "text": "Conjecture 9: for any metric semidirected network N, there is a semidirected network of level at most that of N with the same average distances whose tree of blobs is the distance split tree reconstructed from those distances.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 2.3 (Main results), Conjecture 9, p. 16"
+  },
+  {
+   "id": "xu2023.6",
+   "text": "Study the identifiability of the network and its parameters under various models and for various ways of estimating evolutionary distances, such as average coalescence time, average internode distance or the f2 statistic.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 2.4 (Biological relevance), p. 18"
+  },
+  {
+   "id": "xu2023.7",
+   "text": "Network inference software, including Bayesian approaches and interactive visualization tools, should report the class of equivalent networks with identical optimal fit rather than a single network.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 2.4 (Biological relevance), p. 19"
+  }
+ ],
+ "lean4-phylo-algebraic/casanellas2024": [
+  {
+   "id": "casanellas2024.1",
+   "text": "Incorporate into tree-reconstruction methods the constraint that each inner node of the tree T^e is joined to exactly one leaf, which may improve their performance in recovering the tree from corrupted data.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5.2 (Learning T* from distances), p. 12"
+  },
+  {
+   "id": "casanellas2024.2",
+   "text": "Choose the threshold ε for shrinking short internal edges of the Neighbor-Joining tree in a data-driven way, ideally using prior knowledge of the noise level or of the underlying tree.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 5.2.2 (Using neighbor-joining algorithm), p. 14"
+  }
+ ],
+ "lean4-phylo-algebraic/kubatko2024": [
+  {
+   "id": "kubatko2024.1",
+   "text": "Are the speciation times (species-tree branch lengths) identifiable under the multispecies coalescent when the species tree does not satisfy the molecular clock, using the non-clock site pattern probabilities of Long and Kubatko (2019)?",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 7 (Discussion and conclusions), p. 7"
+  },
+  {
+   "id": "kubatko2024.2",
+   "text": "Scale the identifiability argument and the closed-form branch-length estimators beyond four taxa, which first requires deriving site pattern probabilities for species trees with more than four species.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 7 (Discussion and conclusions), p. 7"
+  }
+ ],
+ "lean4-phylo-algebraic/englander2025": [
+  {
+   "id": "englander2025.1",
+   "text": "Under the Jukes-Cantor model, does every strict level-k semi-directed trinet (k > 0) without trivial parameter values satisfy the trinet inequality q011 q101 q110 − q111^2 > 0, which the authors prove only for level 2, case by case, so that tree-like and network-like evolution can be told apart at every level?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 2.4, Conjecture 2.28, p. 21; announced in Section 1, p. 5"
+  },
+  {
+   "id": "englander2025.2",
+   "text": "Prove identifiability of level-2 and higher-level networks for classes broader than the strongly tree-child, triangle-free level-2 networks treated here (beyond level 2 this will likely need improved algebraic tools, since level-3 networks are not encoded by their quarnets and would require analysing many level-3 quinnets).",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 4 (Discussion), pp. 28–29"
+  },
+  {
+   "id": "englander2025.3",
+   "text": "Lift the level-2 identifiability result from the Jukes-Cantor model to the Kimura 2-parameter model (and other models), which would only require generalizing Lemma 2.25 and Proposition 2.26.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 4 (Discussion), p. 29"
+  },
+  {
+   "id": "englander2025.4",
+   "text": "Determine the vanishing ideals and other basic algebraic properties of the Markov models on level-2 networks, even on level-2 quarnets.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 4 (Discussion), p. 29"
+  },
+  {
+   "id": "englander2025.5",
+   "text": "Explain why some pairs of level-2 networks have the same algebraic matroid but different phylogenetic ideals, and why some networks have lower dimension than a parameter count predicts.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 4 (Discussion), p. 29"
+  },
+  {
+   "id": "englander2025.6",
+   "text": "Design theoretical algorithms that assemble quarnets into a complete level-2 network, as a foundation for consistent level-2 network inference methods.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 4 (Discussion), p. 29"
+  },
+  {
+   "id": "englander2025.7",
+   "text": "Develop consistent methods, analogous to the invariant-based ones for level-1 quarnets, for inferring level-2 quarnets from sequence data, to complete a pipeline from sequences to level-2 networks.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 4 (Discussion), p. 29"
+  },
+  {
+   "id": "englander2025.8",
+   "text": "Can the labelings of quarnet 1b that differ only away from the top middle leaf (such as circular orders 1234 and 3214), which have the same ideal, be distinguished under the Jukes-Cantor model (the authors suspect not)?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 2.3, proof of Lemma 2.25(a), p. 18"
+  }
+ ],
+ "lean4-phylo-algebraic/brits2026": [
+  {
+   "id": "brits2026.1",
+   "text": "Can part (i) of Lemma 5.1 be strengthened from equal topological closures to equality: does suppressing a 2-sub-blob that traps the root leave the JC, K2P or K3P model on Θ0 unchanged?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5.1, after Lemma 5.1, p. 20"
+  },
+  {
+   "id": "brits2026.2",
+   "text": "Do different phylogenetic networks have different leaf-pattern probability distributions under more complex substitution models such as GTR?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 6 (Discussion), p. 24"
+  },
+  {
+   "id": "brits2026.3",
+   "text": "Can the trinet results be used to relax the cycle-size restrictions (notably the exclusion of 4-cycles) in the identifiability of outer-labelled planar level-2 networks from quartets?",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 6 (Discussion), pp. 24-25"
+  },
+  {
+   "id": "brits2026.4",
+   "text": "Does the high-level (level-k) trinet inequality extend from JC to the K2P and K3P models?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 6 (Discussion), p. 25"
+  },
+  {
+   "id": "brits2026.5",
+   "text": "Does quartet distinguishability extend to the K3P model, and can the identifiability results for level-2 networks then be fully lifted to K2P and K3P?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 6 (Discussion), p. 25"
+  },
+  {
+   "id": "brits2026.6",
+   "text": "Do the results hold for the more general class of equivariant substitution models, including the strand-symmetric model and the general Markov model?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 6 (Discussion), p. 25"
+  },
+  {
+   "id": "brits2026.7",
+   "text": "Describe the further intersections between network models when transition parameters may equal 1 (branches of length zero), extending Θ0 from (0,1) to (0,1].",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 6 (Discussion), p. 25"
+  },
+  {
+   "id": "brits2026.8",
+   "text": "Extend the full identifiability and distinguishability results to non-binary trees and networks.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 6 (Discussion), p. 25"
+  }
+ ],
+ "lean4-phylo-algebraic/matsen2007": [
+  {
+   "id": "matsen2007.1",
+   "text": "Is exact mixed branch repulsion (a mixture of branch-length sets on one quartet topology giving exactly the site pattern frequencies of a tree of another topology) an issue for any nontrivial model on four states?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Final section (before the Acknowledgements), p. 771"
+  },
+  {
+   "id": "matsen2007.2",
+   "text": "What is the zone of parameter space in which a mixture of branch lengths on a tree is closer, in some meaningful sense, to the expected site pattern frequencies of a tree of a different topology than to those of a tree of the original topology?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Final section (before the Acknowledgements), p. 771"
+  },
+  {
+   "id": "matsen2007.3",
+   "text": "How often does mixed branch repulsion occur when the branch lengths are chosen at random?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Final section (before the Acknowledgements), p. 771"
+  }
+ ],
+ "lean4-phylo-algebraic/stefankovic2007": [
+  {
+   "id": "stefankovic2007.1",
+   "text": "Does Theorem 2 (maximum likelihood over a single tree picks the wrong topology for the two-tree mixture of Figure 1) hold for a more general class of examples, such as arbitrary x and any sufficiently small function on the internal edge, rather than only for x sufficiently small?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 1.3 (Maximum likelihood and MCMC results), p. 160"
+  }
+ ],
+ "lean4-phylo-algebraic/matsen2008": [
+  {
+   "id": "matsen2008.1",
+   "text": "Do the results on the large non-identifiable region of the CFN mixture polytope, built from specific trees with extreme branch lengths, also hold for more reasonable parameter regimes and for “random” sets of trees such as one might find from data?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 4 (Conclusion), p. 1138; also end of Section 2.2, p. 1127"
+  },
+  {
+   "id": "matsen2008.2",
+   "text": "Is it possible to find simple H-descriptions of the phylogenetic mixture polytope for star trees larger than the quartet?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 4 (Conclusion), p. 1138"
+  },
+  {
+   "id": "matsen2008.3",
+   "text": "Develop an algorithm for disentangling a pair of trees from their induced subtrees of size at most six (Theorem 23, and so Corollary 25) more efficient than the straightforward O(|X|^7) implementation.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 3.1 (Combinatorics), Remarks after Corollary 25, p. 1129"
+  },
+  {
+   "id": "matsen2008.4",
+   "text": "Show that clocklike two-class phylogenetic mixtures are identifiable, which by Theorem 28 reduces to distinguishing a mixture on the two six-leaf tree pairs of Fig. 1 under a molecular clock.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 3.2.1 (Clocklike mixtures), Theorem 28, p. 1131; Section 4 (Conclusion), p. 1138"
+  }
+ ],
+ "lean4-phylo-algebraic/allman2011-mixtures": [
+  {
+   "id": "allman2011-mixtures.1",
+   "text": "Can exactly 6, 10 or 12 biologically relevant (stochastic) parameter choices produce the same distribution in the 4-taxon two-class JC mixture on a single tree topology, whose parameterization is generically 12-to-1?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 6 (Identifiability of Continuous Parameters), Example 26, p. 720"
+  },
+  {
+   "id": "allman2011-mixtures.2",
+   "text": "For which triples of trees T1, T2, T3 is the unmixed variety V_T3 not contained in the two-tree mixture variety V_T1 ∗ V_T2, that is, characterize precisely when such containments arise.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5 (Comparing Two-Tree Mixtures with Unmixed Models), opening paragraph and discussion after Theorem 22, p. 718"
+  },
+  {
+   "id": "allman2011-mixtures.3",
+   "text": "Does the containment V_T3 ⊆ V_T1 ∗ V_T2 of Theorem 22 hold for stochastic parameters (M_T3 ⊆ M_T1 ∗ M_T2), given that computations find matching two-tree mixtures only with some internal edge lengths zero or infinite; settling this requires a detailed semialgebraic analysis.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5, discussion after Theorem 22, p. 718"
+  },
+  {
+   "id": "allman2011-mixtures.4",
+   "text": "Is the containment of an unmixed tree model in a two-tree mixture (Theorem 22) a special phenomenon of the JC model, or does it occur for other group-based or more general phylogenetic models?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5, end, p. 718"
+  },
+  {
+   "id": "allman2011-mixtures.5",
+   "text": "Are the continuous parameters of two-tree K2P and K3P mixtures on distinct 4-taxon trees generically identifiable, extending Proposition 24 beyond the JC model?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 6 (Identifiability of Continuous Parameters), after Proposition 24, p. 720"
+  },
+  {
+   "id": "allman2011-mixtures.6",
+   "text": "Give rigorous proofs of the computationally established (starred) results on continuous-parameter identifiability, such as Theorem* 23 and Proposition* 24, which technically remain conjectures.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 1 (Introduction), p. 711; Section 6, p. 719"
+  },
+  {
+   "id": "allman2011-mixtures.7",
+   "text": "Extend the identifiability results for two-tree mixtures beyond the group-based models to the more general models routinely used in data analysis.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 1 (Introduction), last paragraph, p. 711"
+  }
+ ],
+ "lean4-phylo-algebraic/mossel2011-mixtures": [
+  {
+   "id": "mossel2011-mixtures.1",
+   "text": "Generalize the identifiability and reconstruction results, possibly in a weaker form, to mixtures of “similar” phylogenies, whose topologies are not sufficiently distinct as they typically are under a permutation-invariant measure.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 2.2 (Main results), Remark 2.3, p. 2435; see also Section 1 (Introduction), p. 2430"
+  }
+ ],
+ "lean4-phylo-algebraic/rhodes2012": [
+  {
+   "id": "rhodes2012.1",
+   "text": "Show that the rare (probability-zero) non-identifiable instances of general Markov mixture parameters allowed by the generic results do not exist, or understand them fully.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 1 (Introduction), p. 215"
+  },
+  {
+   "id": "rhodes2012.2",
+   "text": "Are mixtures of GTR models generically identifiable, that is, is the subvariety of commuting GTR transition matrices unrelated to the exceptional sets arising in the proofs?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5 (Further Directions), p. 229"
+  },
+  {
+   "id": "rhodes2012.3",
+   "text": "Establish generic identifiability of numerical or tree parameters for phylogenetic mixtures whose trees share no common substructure.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5 (Further Directions), p. 229"
+  },
+  {
+   "id": "rhodes2012.4",
+   "text": "For a general Markov mixture on two 4-leaf trees of different topologies, are the tree parameters generically identifiable?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5 (Further Directions), p. 229"
+  },
+  {
+   "id": "rhodes2012.5",
+   "text": "For a general Markov mixture on two given 4-leaf trees, are the numerical parameters generically identifiable?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5 (Further Directions), p. 229"
+  }
+ ],
+ "lean4-phylo-algebraic/casanellas2012": [
+  {
+   "id": "casanellas2012.1",
+   "text": "Does the equality of the space of phylogenetic mixtures D_M with the linear space L_G (Theorem 17) hold for equivariant models other than JC69, K80, K81, SSM and GMM, for which no description of the linear invariants is available?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Remark 16(b), p. 7"
+  },
+  {
+   "id": "casanellas2012.2",
+   "text": "Are mixtures of 2 or 3 different tree topologies under the Kimura 3-parameter model on four taxa identifiable, for the tree parameters or the continuous parameters?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Example 33, p. 12"
+  }
+ ],
+ "lean4-phylo-algebraic/allman2012": [
+  {
+   "id": "allman2012.1",
+   "text": "Is local overparameterization the only source of mimicking by phylogenetic mixtures, or are there examples of mimicking of other sorts?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Results, subsection Local Over-parameterization, last paragraph, p. 7"
+  },
+  {
+   "id": "allman2012.2",
+   "text": "Extend Theorem 31 of Matsen et al. (2008), that 2-class single-tree CFN mixtures can mimic CFN nonmixtures on large trees only through quartet overparameterization, to other models and to more mixture components.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Results, subsection Local Over-parameterization, last paragraph, p. 7"
+  },
+  {
+   "id": "allman2012.3",
+   "text": "Raise the bound on the number of mixture components (3 or fewer for DNA models) below which a single-tree mixture of general continuous-time models cannot mimic an unmixed model, which would require cataloguing the exceptional cases, from local overparameterization and any other causes.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Conclusion, p. 8"
+  },
+  {
+   "id": "allman2012.4",
+   "text": "Understand the nature of the possible exceptions to the generic identifiability bound of Rhodes and Sullivant (2012) on the number of mixture components, which holds only for generic parameters.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Conclusion, p. 8"
+  },
+  {
+   "id": "allman2012.5",
+   "text": "Are the parameters, including the tree topology, of the F81+Γ+I model identifiable, the special case left open by the proof of Chai and Housworth (2011) for GTR+Γ(+I)?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Mixture Models and Identifiability, p. 2"
+  }
+ ],
+ "lean4-phylo-algebraic/long2015": [
+  {
+   "id": "long2015.1",
+   "text": "Are the tree parameters of the 3-class Jukes–Cantor mixture model also identifiable on 5-leaf trees, that is, can the eight pairs of distinct 5-leaf tree triplets with the same linear invariants be separated (necessarily by higher-degree invariants)?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 6.1 (Linear invariants), p. 106"
+  }
+ ],
+ "lean4-phylo-algebraic/casanellas2017": [
+  {
+   "id": "casanellas2017.1",
+   "text": "Generalize Lake-type invariants so that, together with model invariants, they generate the space of linear topology invariants also when the number of states κ is smaller than the number of leaves n.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 9 (Future work), p. 1137"
+  },
+  {
+   "id": "casanellas2017.2",
+   "text": "Give explicit linear model invariants (with many symmetries) for the equal input model on any number of leaves, as done for n = 3, 4, for use in model selection.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 9 (Future work), p. 1137"
+  },
+  {
+   "id": "casanellas2017.3",
+   "text": "Extend the explicit construction of linear invariants of Section 4 to other substitution models, widening the models available to model-selection software such as SPIn.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 9 (Future work), p. 1137"
+  }
+ ],
+ "lean4-phylo-algebraic/banos2019-dimensions": [
+  {
+   "id": "banos2019-dimensions.1",
+   "text": "Conjecture 5.1: for any phylogenetic [n]-trees T1, …, Tr with n ≥ 3, any abelian group G and B ⊂ Aut(G), the join variety V_T1^(G,B) ∗ ··· ∗ V_Tr^(G,B) has the expected dimension (is nondefective), the bound n ≥ 2r + 5 of Theorem 1.1 reflecting only the proof technique; settling the cases n < 2r + 5 is expected to need different proof techniques.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5 (Improved Bounds for Special Cases), Conjecture 5.1, p. 332; closing paragraph of Section 5.2, p. 334"
+  },
+  {
+   "id": "banos2019-dimensions.2",
+   "text": "Do the 3-tree secant varieties for 9-leaf trees and the 2-tree joins for pairs of 7-leaf trees have the expected dimension under the JC, K2P and K3P models, the cases the computations could not complete?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5.2 (Trees with Few Leaves), Propositions 5.4 and 5.5 and Remark 3, p. 334"
+  }
+ ],
+ "lean4-phylo-algebraic/yourdkhani2021": [
+  {
+   "id": "yourdkhani2021.1",
+   "text": "The restriction to fewer than 74 profiles (73 classes) in the main identifiability theorem is likely not a strict upper bound and could be raised, with more complicated arguments, or extended to larger numbers of profiles if they become of interest.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 1 (Introduction), p. 571; restated in Section 3, p. 576"
+  },
+  {
+   "id": "yourdkhani2021.2",
+   "text": "Whether the profile mixture model parameters are generically identifiable on the remaining 8-taxon binary tree shape (e) of Figure 7, which the paper's arguments do not settle.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5, Figure 7 caption (after Corollary 5.8), p. 584"
+  }
+ ],
+ "lean4-phylo-algebraic/banos2024": [
+  {
+   "id": "banos2024.1",
+   "text": "Conjecture: the tree topology is generically identifiable for profile mixture models with fixed frequency vectors with C classes, K rates and m taxa, for some C·K > 74 and all m > 8, beyond the C·K < 74 range of Yourdkhani et al. (2021).",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Materials and Methods, Over-Parameterization, pp. 56–57"
+  },
+  {
+   "id": "banos2024.2",
+   "text": "Do the small-sample findings on over-parameterization of profile mixture models extend to rates-across-sites mixtures and to the codon model-based mixtures used to infer selection pressure?",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, main finding (1), p. 68"
+  },
+  {
+   "id": "banos2024.3",
+   "text": "Investigate the impact of the F-class and of the exchangeabilities on tree estimation in other collections of empirical datasets where a correct topology is known.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Results, Real Data, p. 68"
+  },
+  {
+   "id": "banos2024.4",
+   "text": "Develop software that estimates by maximum likelihood a GTR exchangeability matrix over all sites in the presence of a profile mixture model (the authors suspect that exchangeabilities so estimated would be more uniform than LG's).",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, main finding (4) and following paragraph, p. 69"
+  },
+  {
+   "id": "banos2024.5",
+   "text": "Construct mixing distributions that approximate the true CDF of amino acid frequencies in the data more closely, in the hope of more accurate tree estimation than current models.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, p. 69"
+  },
+  {
+   "id": "banos2024.6",
+   "text": "How do analogous profile mixture models behave for short alignments in nucleotide or codon settings, where saturation and compositional bias may trouble estimation, given that the long-alignment results extend easily?",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, p. 70"
+  },
+  {
+   "id": "banos2024.7",
+   "text": "Investigate the relative importance of modeling heterotachy, changing amino acid composition over the tree and heterogeneity of the substitution process over sites, together with site-frequency heterogeneity, for estimating deep phylogenetic relationships.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, last paragraph, p. 70"
+  }
+ ],
+ "lean4-phylo-algebraic/kagy2026": [
+  {
+   "id": "kagy2026.1",
+   "text": "Improve the bound on the number r of mixture classes for the Kimura 2-parameter, Kimura 3-parameter and Strand Symmetric models, which here inherit r ≤ 2^(k−1) − k + 1 from Jukes-Cantor, by analysing the rank property and the extended rank property (e.g. The generalized Vandermonde matrices) of each model directly.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 2, after Corollary 2.7, p. 5; Section 7, after Corollary 7.7, p. 24; Remark 7.9, p. 26"
+  }
+ ],
+ "lean4-phylo-algebraic/rius2005": [
+  {
+   "id": "rius2005.1",
+   "text": "Use phylogenetic invariants as the basis of quartet methods and design new invariant-based tree reconstruction algorithms for trees with an arbitrary number of taxa, beyond the 4-taxon trees tested here.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, p. 13"
+  },
+  {
+   "id": "rius2005.2",
+   "text": "Extend and test the invariant-based reconstruction method under other evolutionary models, such as the other group-based models and the general Markov model, for which generating or large sets of invariants are known.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, p. 13"
+  },
+  {
+   "id": "rius2005.3",
+   "text": "Use phylogenetic invariants for recovering the model parameters, not only the tree topology (a suggestion of Allman and Rhodes that the authors restate).",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, p. 13"
+  }
+ ],
+ "lean4-phylo-algebraic/eriksson2005": [
+  {
+   "id": "eriksson2005.1",
+   "text": "Can the additional information of Theorem 19.5 about non-splits that are almost splits be harnessed to produce an improved SVD-based tree-construction algorithm?",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 19.4 (Tree-construction algorithm), p. 352"
+  }
+ ],
+ "lean4-phylo-algebraic/casanellas2007": [
+  {
+   "id": "casanellas2007.1",
+   "text": "Study how the choice of another generating set of invariants, or a different weighting of the polynomials in the score, changes the results of the invariants method.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, p. 292"
+  },
+  {
+   "id": "casanellas2007.2",
+   "text": "Develop tree reconstruction algorithms based on invariants for an arbitrary number of taxa, for instance by using invariants as the starting point of quartet methods.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, p. 292"
+  },
+  {
+   "id": "casanellas2007.3",
+   "text": "Extend the invariants method to other evolutionary models (other group-based models, the general Markov model, the strand symmetric model, rate-class models and further models), and test whether invariants also perform well for models with site-to-site rate variation.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, p. 292"
+  },
+  {
+   "id": "casanellas2007.4",
+   "text": "Use phylogenetic invariants for recovering model parameters, not only the tree topology.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, p. 292"
+  }
+ ],
+ "lean4-phylo-algebraic/spin": [
+  {
+   "id": "spin.1",
+   "text": "Distinguish whether data evolved along a mixture on different tree topologies, a mixture on the same topology, or a single tree, using (nonlinear) phylogenetic invariants, of which only a few are known for these cases, so that further mathematical tools must be developed.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, p. 936"
+  },
+  {
+   "id": "spin.2",
+   "text": "Extend SPIn to larger numbers of species (the implementation is limited to 21 and tested up to ten) through more statistical work, in particular sampling-based statistical inference.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, p. 936"
+  },
+  {
+   "id": "spin.3",
+   "text": "Expand the models available in SPIn to the Algebraic Time Reversible, Stable Base Distribution and covarion models.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, p. 936"
+  },
+  {
+   "id": "spin.4",
+   "text": "After SPIn selects a model class such as JC69*, determine whether an unmixed model, a +Γ or a +Γ+I variant fits the data better, and how many distinct tree topologies the mixture should include.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, p. 936"
+  },
+  {
+   "id": "spin.5",
+   "text": "Add methods to SPIn for highly sparse data and short alignments, to handle incomplete or new genomes.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, p. 936"
+  }
+ ],
+ "lean4-phylo-algebraic/holland2013": [
+  {
+   "id": "holland2013.1",
+   "text": "Are current models of sequence evolution adequate?",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Introduction, first paragraph, p. 78"
+  },
+  {
+   "id": "holland2013.2",
+   "text": "Extend supertree and supernetwork methods that do not use quartet weights (MRP, Z-Closure, Q-Imputation) to make use of the confidence or edge-length weights the squangle method assigns to quartets.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Methods, 'Quartet Weights', p. 81"
+  },
+  {
+   "id": "holland2013.3",
+   "text": "Use the weighted quartets output by the SQi method as input to quartet-based tree, supertree or supernetwork methods other than MRP, which is the only amalgamation method the paper illustrates.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Conclusions, answer 2 to the questions of the introduction, pp. 89–90"
+  }
+ ],
+ "lean4-phylo-algebraic/fernandezsanchez2016": [
+  {
+   "id": "fernandezsanchez2016.1",
+   "text": "Extend Erik+2 from quartets to larger numbers of taxa, for instance by feeding its quartet weights to a quartet-based method, where the choice of weighting plays a key role.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion and conclusions, p. 18 (accepted manuscript)"
+  },
+  {
+   "id": "fernandezsanchez2016.2",
+   "text": "Adapt Erik+2 to evaluate the confidence of particular bipartitions of large taxon sets (allowing more mixture categories m), overcoming the effect of short alignments relative to the size of the bipartition matrices on their rank.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion and conclusions, p. 18 (accepted manuscript)"
+  },
+  {
+   "id": "fernandezsanchez2016.3",
+   "text": "Extend Erik+2 to amino acid data (up to 19 mixture categories for quartets), addressing the natural biases this raises.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion and conclusions, p. 18 (accepted manuscript); also Introduction, p. 4"
+  },
+  {
+   "id": "fernandezsanchez2016.4",
+   "text": "Carry out a detailed statistical study to decide in which cases (for example short alignments) ErikSVD is a better choice than Erik+2.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion and conclusions, p. 18 (accepted manuscript)"
+  }
+ ],
+ "lean4-phylo-algebraic/jaffe2020": [
+  {
+   "id": "jaffe2020.1",
+   "text": "Give a more rigorous comparison between Atteson's sufficient condition for perfect tree recovery by neighbor joining and the SNJ guarantee of Theorem 4.9, beyond the qualitative comparison (equal adjacent affinities, δ² ≥ 0.5) made in the paper.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 6 (Comparison between Atteson's NJ guarantee and its SNJ analogue), last paragraph, p. 133"
+  }
+ ],
+ "lean4-phylo-algebraic/barton2022": [
+  {
+   "id": "barton2022.1",
+   "text": "Which phylogenetic invariants are the most effective for inferring phylogenies, here for distinguishing between level-one quarnets from residuals?",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Section 2.2 (Permutation Invariance), p. 9; also p. 11"
+  },
+  {
+   "id": "barton2022.2",
+   "text": "Can a smaller permutation-invariant set of invariants, for instance culled by a measure of variable importance, be as effective as the 1126 polynomials used while saving training and classification time?",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 4 (Conclusion and Discussion), p. 20"
+  },
+  {
+   "id": "barton2022.3",
+   "text": "Determine theoretically, from algebraic or geometric principles, which invariants should perform best at distinguishing between certain quarnets, and symmetrize that set to obtain a permutation-invariant set.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 4 (Conclusion and Discussion), p. 20"
+  },
+  {
+   "id": "barton2022.4",
+   "text": "How can QNR-SVM be made more robust with respect to sequence length and to branch lengths outside the range of the training data?",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 4 (Conclusion and Discussion), p. 20; Section 3.2, p. 14"
+  },
+  {
+   "id": "barton2022.5",
+   "text": "How does a mismatch between the number of sites in the training and the test data affect model accuracy, and does pretraining several models on alignments of different lengths help?",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 4 (Conclusion and Discussion), p. 20"
+  },
+  {
+   "id": "barton2022.6",
+   "text": "Determine distinguishing sets of invariants for level-k networks, so that the method can be extended beyond level-one networks.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 4 (Conclusion and Discussion), p. 20"
+  },
+  {
+   "id": "barton2022.7",
+   "text": "Adapt the method to more general group-based models of DNA evolution, such as the Kimura 2- and 3-parameter models, for which invariants of level-one quarnets are known.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 4 (Conclusion and Discussion), p. 20"
+  },
+  {
+   "id": "barton2022.8",
+   "text": "Can a classifier trained with the same set of invariants distinguish data from more complicated models, such as one with a coalescent process or a general time-reversible substitution process?",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 4 (Conclusion and Discussion), p. 20"
+  },
+  {
+   "id": "barton2022.9",
+   "text": "Build software that combines semi-directed quarnets into a single larger network (analogous to QuartetsMaxCut), or returns the level-one network that maximizes the number of displayed quarnets.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 4 (Biological Examples), after Figure 13, p. 17"
+  },
+  {
+   "id": "barton2022.10",
+   "text": "Explore the tuning of the SVM cost parameter further to improve accuracy.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 3.1 (Training the Support Vector Machine), p. 12"
+  },
+  {
+   "id": "barton2022.11",
+   "text": "How does balancing the training classes, which makes the number of independent samples differ between quarnets, affect the construction of the support vector classifiers?",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 3.1 (Training the Support Vector Machine), p. 12"
+  },
+  {
+   "id": "barton2022.12",
+   "text": "Which misspecification, of the model or of the gene tree branch length distribution, drives the loss of accuracy of QNR-SVM under high levels of incomplete lineage sorting?",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 3.3 (Simulation under the Coalescent), p. 16"
+  }
+ ],
+ "lean4-phylo-algebraic/wu2024": [
+  {
+   "id": "wu2024.1",
+   "text": "Extend the method to hybridization cycles of five or more nodes by generating the phylogenetic invariants (on concordance factors) for such cycles.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 4 (Discussion), p. 10"
+  },
+  {
+   "id": "wu2024.2",
+   "text": "Develop a merging algorithm that produces a fully resolved n-taxon phylogenetic network from the eight-taxon networks estimated by the invariants method (which cannot resolve the topology inside the four clades).",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 4 (Discussion), p. 10"
+  },
+  {
+   "id": "wu2024.3",
+   "text": "Exploit the concordance factor formulas, which depend on branch lengths and inheritance probabilities, to estimate these parameters from the observed CFs, which the method cannot yet infer.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 4 (Discussion), last paragraph, p. 10"
+  }
+ ]
+}

@@ -1,0 +1,2357 @@
+{
+ "lean4-phylo-placement/mltreemap": [
+  {
+   "id": "mltreemap.1",
+   "text": "Extend MLTreeMap's functional reference set beyond its four enzyme families to a significantly larger number of diagnostic protein/enzyme families indicative of core functions, updating the references yearly with newly sequenced genomes.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Results and Discussion, p. 6; Materials and methods, p. 9"
+  },
+  {
+   "id": "mltreemap.2",
+   "text": "Enhance the accuracy of MLTreeMap by improving the coverage and evenness of the reference trees and by optionally giving deeply assembled contigs more weight in the final aggregation step.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Results and Discussion, p. 8"
+  },
+  {
+   "id": "mltreemap.3",
+   "text": "Optimize the pipeline further for computational speed, in particular the pre-processing steps outside RAxML.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Results and Discussion, p. 8"
+  },
+  {
+   "id": "mltreemap.4",
+   "text": "Apply MLTreeMap comparatively to hundreds of samples to reveal quantitative correlations between taxonomic clades and functional gene abundance profiles ('who does what' in microbial assemblages).",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Conclusions, p. 8"
+  }
+ ],
+ "lean4-phylo-placement/pplacer": [
+  {
+   "id": "pplacer.1",
+   "text": "Extend the edge-confidence calculations (likelihood weight ratios, posterior probabilities and EDPL) by integrating the marginal likelihoods over the potential attachment positions on the edges of interest, a calculation the authors have not pursued.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Methods (likelihood weight ratio, posterior probability and EDPL), p. 13"
+  },
+  {
+   "id": "pplacer.2",
+   "text": "Build on pplacer to extend the utility of phylogenetic placement, in particular by automating the selection of appropriate reference sequences and the assignment of taxonomic names from placements (of which only a preliminary version exists).",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Conclusions, pp. 11–12"
+  }
+ ],
+ "lean4-phylo-placement/epa": [
+  {
+   "id": "epa.1",
+   "text": "Align query sequences to the reference alignment as part of placement: ideally place and align each query simultaneously to its insertion edge, via a tree-dependent alignment procedure for short reads closely integrated with the placement process.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Conclusion, p. 301"
+  },
+  {
+   "id": "epa.2",
+   "text": "Deal with assigning short-read sequences to a reference alignment when there is compositional heterogeneity across the sequences, in particular when sequences have acquired the same nucleotide or amino acid composition independently.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Conclusion, p. 301"
+  },
+  {
+   "id": "epa.3",
+   "text": "Develop appropriate visualization tools and metrics for analyzing distributions of reads on trees computed by the EPA or pplacer.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Conclusion, p. 301"
+  }
+ ],
+ "lean4-phylo-placement/sepp": [
+  {
+   "id": "sepp.1",
+   "text": "Conjecture: when some pairs of full-length sequences are at large evolutionary distances, HMMs built by HMMER on the full taxon set are not sufficient to align query sequences accurately, which degrades placement accuracy.",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Section 5 (Discussion), p. 257"
+  },
+  {
+   "id": "sepp.2",
+   "text": "Conjecture: PaPaRa+pplacer beats HMMALIGN+pplacer only on 16S.B.ALL because that dataset has a low evolutionary diameter, the per-edge transition state matrices being highly accurate only when the backbone tree has a low evolutionary diameter.",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Section 5 (Discussion), pp. 257–258"
+  },
+  {
+   "id": "sepp.3",
+   "text": "Couple SEPP with PaPaRa to improve accuracy when the backbone tree and alignment have a small enough evolutionary diameter to produce highly accurate extended alignments.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 6 (Conclusions and Future Work), p. 258"
+  }
+ ],
+ "lean4-phylo-placement/matsen2012": [
+  {
+   "id": "matsen2012.1",
+   "text": "Extend the .jplace format to incorporate additional information such as taxonomic assignments, changing the specification in the future if extensibility alone does not suffice.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Introduction, p. 1"
+  },
+  {
+   "id": "matsen2012.2",
+   "text": "Extend the EPA .jplace output to the full information EPA computes by adding a proximal_length field, once downstream analysis tools use it.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Methods, Specification (Fields), p. 3"
+  }
+ ],
+ "lean4-phylo-placement/lshplace": [
+  {
+   "id": "lshplace.1",
+   "text": "Improve LSHPlace's accuracy by replacing its distance-based local search with maximum likelihood inference, at modest cost in running time.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "§1 Introduction, p. 311; §5 Conclusion, p. 318"
+  },
+  {
+   "id": "lshplace.2",
+   "text": "Account in the local search for the dependencies between ancestral-sequence reconstruction errors, which the implementation ignores, using techniques from the authors' earlier tree-reconstruction work.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "§3.4 Local search, p. 315"
+  },
+  {
+   "id": "lshplace.3",
+   "text": "Find out why LSHPlace's accuracy is poor on real data, where its placements largely disagree with pplacer's, possibly because many near-constant alignment sites distort the distance estimates.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "§4.2 Accuracy, p. 317"
+  },
+  {
+   "id": "lshplace.4",
+   "text": "Explore the importance of alignment quality in the placement process.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "§5 Conclusion, p. 318"
+  }
+ ],
+ "lean4-phylo-placement/matsen2013-closest-leaf": [
+  {
+   "id": "matsen2013-closest-leaf.1",
+   "text": "Determine the computational complexity class of the ADCL optimization problem.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Discussion, p. 831"
+  },
+  {
+   "id": "matsen2013-closest-leaf.2",
+   "text": "Develop improved algorithms for minimizing ADCL that exploit the special geometric structure of the problem, for large-scale use: trying only a subset of exchanges in each PAM step, smarter reassignment of mass, and better use of the optimality intervals for a more efficient exact algorithm.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, p. 831"
+  },
+  {
+   "id": "matsen2013-closest-leaf.3",
+   "text": "Understand when the PAM heuristic becomes stuck in local optima, starting from situations such as those of Figure 4.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, p. 831"
+  },
+  {
+   "id": "matsen2013-closest-leaf.4",
+   "text": "Design alternate stopping criteria for PAM when an approximate ADCL solution is acceptable, since PAM may reach a near-optimal solution quickly and then spend substantial time on minimal improvements.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, p. 831"
+  },
+  {
+   "id": "matsen2013-closest-leaf.5",
+   "text": "Determine what number k of selected leaves is appropriate for a given phylogenetic tree given desirable characteristics of the cut-down set.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Introduction, p. 826; Discussion, p. 831"
+  },
+  {
+   "id": "matsen2013-closest-leaf.6",
+   "text": "Determine the computational complexity of the exact k-medoids problem, which appears to be unknown beyond the brute-force upper bound.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Introduction, p. 826"
+  }
+ ],
+ "lean4-phylo-placement/epa-ng": [
+  {
+   "id": "epa-ng.1",
+   "text": "Integrate EPA-ng more tightly with upstream and downstream analysis tools: programs aligning query sequences against the reference MSA, placement post-analysis tools, and methods that use the EPA such as SATIVA.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Conclusions and Future Work, p. 368"
+  },
+  {
+   "id": "epa-ng.2",
+   "text": "Explore novel approaches for handling increasingly large reference trees, such as trees comprising all known bacteria.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Conclusions and Future Work, p. 368"
+  }
+ ],
+ "lean4-phylo-placement/apples": [
+  {
+   "id": "apples.1",
+   "text": "Can APPLES be combined with other alignment-free (assembly-free) methods of computing distances, beyond Skmer, and which way of computing distances without assemblies works best?",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, Observations on Distance-Based Placement, p. 576"
+  },
+  {
+   "id": "apples.2",
+   "text": "Does using the Skmer trick for computing log-det distances from genome skims, and GTR instead of JC69, improve the accuracy of assembly-free placement with APPLES?",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, Observations on Distance-Based Placement, p. 576"
+  },
+  {
+   "id": "apples.3",
+   "text": "Improve the scalability of the APPLES code as the number of queries grows, for example with heuristic techniques used by EPA-ng.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, Further Observations on the Results, p. 576"
+  },
+  {
+   "id": "apples.4",
+   "text": "Would more complex substitution models, or simultaneously estimated distances, improve APPLES if model parameters were estimated on the backbone alignment/tree (or jointly over queries and references) instead of pairwise?",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, Further Observations on the Results, p. 576"
+  }
+ ],
+ "lean4-phylo-placement/genesis-gappa": [
+  {
+   "id": "genesis-gappa.1",
+   "text": "Offer Python API bindings for the GENESIS library in future releases, to make it more accessible to developers.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 4 Conclusion, p. 3265"
+  },
+  {
+   "id": "genesis-gappa.2",
+   "text": "Implement additional GAPPA commands, in particular for phylogenetic placements, and re-implement the remaining GUPPY commands so that larger datasets can be analysed.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 4 Conclusion, p. 3265"
+  }
+ ],
+ "lean4-phylo-placement/misa": [
+  {
+   "id": "misa.1",
+   "text": "Design heuristic methods for double placement that avoid examining all pairs of placement branches, so that the approach scales to much larger backbone trees.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5 Discussion, p. i341"
+  },
+  {
+   "id": "misa.2",
+   "text": "Allow cherries (sister constituents placed on the same branch) as solutions of the optimization problem, which requires a second round of cherry placements and a change in the approximation used for x3.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5.2 Shortcomings and future work, p. i342"
+  },
+  {
+   "id": "misa.3",
+   "text": "Explore the optimizer settings (number of iterations, multiple initial points) and additional constraints such as the triangle inequality, whose effect on convergence is unknown.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 5.2 Shortcomings and future work, p. i342"
+  },
+  {
+   "id": "misa.4",
+   "text": "Improve the approximations used by the method, such as the use of h^-1 in deriving the Jacobian and the approximation of x3.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5.2 Shortcomings and future work, p. i342"
+  },
+  {
+   "id": "misa.5",
+   "text": "Explore alternative formulations in which the model of the mixture distances is treated as uncertain rather than as hard constraints, e.g. By adding the model residual to the objective, which requires a principled way to combine it with the additivity penalty.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5.2 Shortcomings and future work, p. i342"
+  },
+  {
+   "id": "misa.6",
+   "text": "Use Fitch–Margoliash weighting of the terms of the objective function to improve the accuracy of MISA.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 5.2 Shortcomings and future work, p. i342"
+  },
+  {
+   "id": "misa.7",
+   "text": "Under the model, are the constituent distances unique given the observed distances of the mixture to a set of references (they are not for one or two references)?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5.2 Shortcomings and future work, p. i342"
+  },
+  {
+   "id": "misa.8",
+   "text": "Extend the model to mixtures of three or more species (phylogenetic multi-placement).",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5.2 Shortcomings and future work, p. i342; also Section 2.2.2, p. i338"
+  },
+  {
+   "id": "misa.9",
+   "text": "Explore whether metagenomics methods, such as spectral factorization of k-mer frequency matrices, can be adapted to the placement of eukaryote mixtures.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5.1 Relevant literature, p. i342"
+  }
+ ],
+ "lean4-phylo-placement/barbera2021": [
+  {
+   "id": "barbera2021.1",
+   "text": "Fix the imperfect memory-consumption accounting behind the memory budget of EPA-NG's memory-saving mode, which can yield a larger footprint than the user-set limit.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section V.A, Execution Time, p. 223"
+  },
+  {
+   "id": "barbera2021.2",
+   "text": "Use the ability to explicitly limit EPA-NG's memory footprint to integrate GPGPU acceleration, where on-card memory is limited.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section VI, Conclusion and Future Work, p. 226"
+  },
+  {
+   "id": "barbera2021.3",
+   "text": "Find alternative ways to improve parallel efficiency of EPA-NG under the memory-saving (active CLV management) option.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section VI, Conclusion and Future Work, p. 226"
+  },
+  {
+   "id": "barbera2021.4",
+   "text": "Improve execution times under memory constraints through memory-saving-specific changes to the parallelization strategy and through different (e.g. Adaptive or machine-learning based) CLV replacement strategies.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section VI, Conclusion and Future Work, p. 226"
+  }
+ ],
+ "lean4-phylo-placement/pplacer-dc": [
+  {
+   "id": "pplacer-dc.1",
+   "text": "Re-implement pplacerDC (written in Python on Dendropy, research-grade code) to reduce memory usage and running time, starting by reducing the reliance on Dendropy (Step 3a) and moving to TreeSwift, so that it scales to larger datasets.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 6 (Conclusion), p. 7; also Section 5 (Discussion), p. 6, and Appendix, p. 8"
+  },
+  {
+   "id": "pplacer-dc.2",
+   "text": "Determine whether Step 3b, which scores candidate placements by maximum likelihood on the entire backbone tree, makes pplacerDC infeasible on ultra-large backbone trees, by evaluating it on the 200,000-leaf backbone trees.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 6 (Conclusion), p. 7"
+  },
+  {
+   "id": "pplacer-dc.3",
+   "text": "Address the numerical issues that the authors hypothesize will arise in likelihood scoring on sufficiently large backbone trees, so that pplacerDC keeps its high accuracy.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 6 (Conclusion), p. 7; anticipated in Section 5 (Discussion), p. 6"
+  },
+  {
+   "id": "pplacer-dc.4",
+   "text": "Confirm the prediction that likelihood-based placement methods are more accurate than distance-based ones when placing metagenomic reads (short query sequences with sequencing error), a setting not explored in this study.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 6 (Conclusion), p. 7"
+  },
+  {
+   "id": "pplacer-dc.5",
+   "text": "Explore pplacerDC's running time and its scalability in the number of query sequences, which would require re-implementing it to become competitive with APPLES and EPA-ng in these respects.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 6 (Conclusion), p. 7"
+  },
+  {
+   "id": "pplacer-dc.6",
+   "text": "Why is pplacer more accurate than EPA-ng on the datasets on which it can run, although both use the same optimization criterion and presumably similar heuristics?",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Section 6 (Conclusion), p. 7"
+  },
+  {
+   "id": "pplacer-dc.7",
+   "text": "Understand why pplacer loses accuracy towards the upper end of its range of applicability and why it is limited to small backbone trees (the authors hypothesize numerical issues, and that an improved implementation of pplacer may bring large benefits).",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Section 6 (Conclusion), pp. 7–8"
+  },
+  {
+   "id": "pplacer-dc.8",
+   "text": "Investigate additional divide-and-conquer strategies for highly accurate phylogenetic placement, including using the pplacerDC pipeline with placement methods other than pplacer that may improve on its accuracy.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 6 (Conclusion), p. 8"
+  }
+ ],
+ "lean4-phylo-placement/pplacer-xr": [
+  {
+   "id": "pplacer-xr.1",
+   "text": "Find ways to reduce the running time of pplacer-XR, whose main disadvantage against APPLES is speed (roughly two to three times slower).",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5 (Conclusions), p. 104"
+  },
+  {
+   "id": "pplacer-xr.2",
+   "text": "Improve the accuracy of pplacer-XR by changing its algorithmic design, for example how the placement subtree is defined.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5 (Conclusions), p. 104"
+  },
+  {
+   "id": "pplacer-xr.3",
+   "text": "Evaluate pplacer-XR when the query sequences are short (perhaps with sequencing errors) and not aligned to the backbone sequences, rather than full-length and given in the true alignment.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 5 (Conclusions), p. 104"
+  },
+  {
+   "id": "pplacer-xr.4",
+   "text": "Modify pplacer-XR to place multiple query sequences at the same time, as EPA-ng is designed to do.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5 (Conclusions), p. 104"
+  },
+  {
+   "id": "pplacer-xr.5",
+   "text": "Compare pplacer-XR to APPLES2, the newly developed improvement on APPLES.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 5 (Conclusions), p. 104"
+  }
+ ],
+ "lean4-phylo-placement/hasan2022": [
+  {
+   "id": "hasan2022.1",
+   "text": "Parametric sampling of placement support should account for the dependence among a query's distances to the backbone taxa (their paths share branches), by sampling the whole distance vector from a joint distribution whose covariance might be approximated from the best placement.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "§4 Conclusions, p. 15"
+  },
+  {
+   "id": "hasan2022.2",
+   "text": "Can a reliable measure of placement support be developed solely from the least-squares error that APPLES-2 reports, making resampling unnecessary? The observed correlation between LSE and support is significant but weak.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "§4 Conclusions, p. 15"
+  },
+  {
+   "id": "hasan2022.3",
+   "text": "Find ways for distance-based placement to handle the interaction between the query's missing sites and rate variation across sites, since recomputing the backbone branch lengths for each query on the sites it covers is infeasible.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "§4 Conclusions, pp. 15–16"
+  },
+  {
+   "id": "hasan2022.4",
+   "text": "Incorporate multiple placements weighted by their support into downstream analyses such as UniFrac sample comparison and taxonomic profiling with TIPP.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "§4 Conclusions, p. 17"
+  }
+ ],
+ "lean4-phylo-placement/apples-2": [
+  {
+   "id": "apples-2.1",
+   "text": "Evaluate APPLES-2 on simulated mixed metagenomic reads (communities) rather than reads generated and assembled from individual genomes.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 2.2.1, Data set of simulated genome assemblies and scaffolds, p. 1217"
+  },
+  {
+   "id": "apples-2.2",
+   "text": "Can the highly inaccurate placements of APPLES-2 be identified, e.g. By turning the observed signals (high MLSE, zero pendant and distal branch lengths) into a predictive value of placement error?",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 4, Discussion, p. 1224"
+  },
+  {
+   "id": "apples-2.3",
+   "text": "Further improve accuracy, e.g. By choosing centroid sequences for backbone partitions via ancestral state reconstruction instead of consensus, at higher computational cost.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 4, Discussion, p. 1224"
+  },
+  {
+   "id": "apples-2.4",
+   "text": "Given fully assembled genomes, should all genes or a subsample be used, and can weighting genes (or sites within genes) differently, e.g. With weights learned by machine learning, improve placement accuracy?",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 4, Discussion, p. 1225"
+  },
+  {
+   "id": "apples-2.5",
+   "text": "Design a principled framework for deciding which metagenomic scaffolds (with few marker genes) can be placed accurately and which cannot.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 4, Discussion, p. 1225"
+  },
+  {
+   "id": "apples-2.6",
+   "text": "For downstream applications, is it better to place a few scaffolds with many genes (or binned contigs) with high confidence, or all or most scaffolds with lower confidence hoping noise is overcome by numbers?",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Section 4, Discussion, p. 1225"
+  },
+  {
+   "id": "apples-2.7",
+   "text": "Explore the use of the APPLES-2 divide-and-conquer step for genome skimming with very diverse reference databases, and choose the best thresholds for genome skimming.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 4, Discussion, p. 1225"
+  },
+  {
+   "id": "apples-2.8",
+   "text": "Find the best pipelines for expanding large microbial phylogenies to hundreds of thousands of genomes by successive insertion with APPLES-2.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 4, Discussion, p. 1225"
+  }
+ ],
+ "lean4-phylo-placement/jiang2022": [
+  {
+   "id": "jiang2022.1",
+   "text": "Use deep learning (H-DEPP) to update existing species trees of many tens of thousands of species with new species using only a handful of marker genes.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "§4.1, p. 17"
+  },
+  {
+   "id": "jiang2022.2",
+   "text": "Why is hyperbolic embedding worse than Euclidean embedding at estimating small distances, and why do small distances not improve with more dimensions? The paper offers candidate explanations (limited floating-point precision near the boundary, learned curvature, local optima, batch sampling) without settling it.",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "§4.2, p. 18"
+  },
+  {
+   "id": "jiang2022.3",
+   "text": "Why does increasing the batch size beyond 128 reduce the accuracy of large distances?",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "§4.2, p. 18"
+  },
+  {
+   "id": "jiang2022.4",
+   "text": "Choose dataset-dependent hyper-parameters (batch size, learning rate) in a two-step approach on a validation set, adapting bilevel optimization techniques from machine learning.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "§4.3, p. 19"
+  },
+  {
+   "id": "jiang2022.5",
+   "text": "Test H-DEPP systematically on fragmentary query data, as used in microbiome analyses.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "§4.3, p. 19"
+  },
+  {
+   "id": "jiang2022.6",
+   "text": "Study the effect of alignment errors on the methods, and of the information leakage from testing to training through a shared alignment of queries and references.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "§4.3, p. 19"
+  },
+  {
+   "id": "jiang2022.7",
+   "text": "Study the impact of the number of species on training, and whether a divide-and-conquer approach with an ensemble of models trained on smaller trees improves accuracy.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "§4.3, p. 19"
+  },
+  {
+   "id": "jiang2022.8",
+   "text": "Adopt further improvements in methods for training hyperbolic neural networks into H-DEPP for improved accuracy.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "§5 Conclusions, p. 19"
+  }
+ ],
+ "lean4-phylo-placement/pathphynder": [
+  {
+   "id": "pathphynder.1",
+   "text": "More extensive sampling of ancient and present-day African groups should reveal more about the patterns of Y-chromosomal lineage change and persistence in the region.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, p. 7"
+  },
+  {
+   "id": "pathphynder.2",
+   "text": "Apply pathPhynder to examine ancient Y-chromosome and mitochondrial lineages in ancient cattle, wolves and dogs, in which large lineage turnovers have occurred.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, p. 8"
+  }
+ ],
+ "lean4-phylo-placement/depp": [
+  {
+   "id": "depp.1",
+   "text": "Explore forms of model misspecification other than gene tree discordance, and other reasons for discordance (e.g., a taxonomic or morphology-based reference tree), as use cases for DEPP.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, p. 31"
+  },
+  {
+   "id": "depp.2",
+   "text": "Explore whether a black-box model can learn the essential features of an expensive model used to infer a tree, so that the tree can be extended more cheaply than by applying the expensive model to the entire data set.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, p. 31"
+  },
+  {
+   "id": "depp.3",
+   "text": "Find ways to perform backpropagation in partially differentiable spaces such as phylogenetic placement, so that a loss function that evaluates the accuracy of the final placement (with discrete components such as the placement branch) can be optimized.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, p. 31"
+  },
+  {
+   "id": "depp.4",
+   "text": "Explore hyperbolic neural networks and hyperbolic distances to overcome the limitations of Euclidean distances in DEPP's embeddings.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, p. 31"
+  },
+  {
+   "id": "depp.5",
+   "text": "Remedy DEPP's inability to exploit novel data (unobserved sequence patterns such as changes at sites invariable in the training data, which, like novel HGT events, cause the rare large placement errors) by more explicit modeling of unseen data, data augmentation, or a different loss function.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, p. 32"
+  }
+ ],
+ "lean4-phylo-placement/scampp-fasttree": [
+  {
+   "id": "scampp-fasttree.1",
+   "text": "Why does pplacer have numeric problems when placing into large placement trees with RAxML numeric parameters but not with FastTree numeric parameters?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 4 (Conclusion), p. 8"
+  },
+  {
+   "id": "scampp-fasttree.2",
+   "text": "Leverage the uncertainty of query placements (for instance when the most likely edge has very low probability), using the edge probabilities that pplacer-FastTree and pplacer-SCAMPP-FastTree output.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 4 (Conclusion), p. 8"
+  }
+ ],
+ "lean4-phylo-placement/scampp": [
+  {
+   "id": "scampp.1",
+   "text": "Extend the multilevel 'Russian Doll' placement technique, which requires rooted trees, to work with unrooted backbone trees.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5.3 (Related Studies), p. 1428"
+  },
+  {
+   "id": "scampp.2",
+   "text": "Understand how dataset properties and the placement method determine the best placement-subtree size B, and find better techniques than the nearest-taxon construction for extracting the placement subtree.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5.4 (Other Future Work), Improving the SCAMPP Design, p. 1428"
+  },
+  {
+   "id": "scampp.3",
+   "text": "Explore a different divide-and-conquer framework that can take advantage of the batch processing of placement methods such as EPA-ng, which SCAMPP forgoes by giving each query its own subtree.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5.4 (Other Future Work), Improving the SCAMPP Design, p. 1428"
+  },
+  {
+   "id": "scampp.4",
+   "text": "Evaluate SCAMPP more fully, by a leave-clade-out study in addition to the leave-one-out study and by examining the impact of alignment error in the placement pipeline.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 5.4 (Other Future Work), Additional Evaluation, p. 1428"
+  },
+  {
+   "id": "scampp.5",
+   "text": "Evaluate pplacer-SCAMPP and EPA-ng-SCAMPP for microbiome abundance profiling and taxon identification, beyond growing a large tree.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 5.4 (Other Future Work), Additional Evaluation, p. 1428"
+  },
+  {
+   "id": "scampp.6",
+   "text": "Why does the delta error of SCAMPP placement of fragmentary sequences drop as the backbone tree size increases?",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Section 4.3.2 (Experiment 3b: Scalability of Fragmentary Sequence Placement), p. 1426"
+  },
+  {
+   "id": "scampp.7",
+   "text": "Why does peak memory usage stay roughly constant with backbone tree size for EPA-ng-SCAMPP but grow for pplacer-SCAMPP?",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 4.3.2 (Experiment 3b: Scalability of Fragmentary Sequence Placement), p. 1426"
+  },
+  {
+   "id": "scampp.8",
+   "text": "Would addressing pplacer's numerical instability on large placement trees in a future implementation eliminate, or even reverse, the accuracy advantage of pplacer-SCAMPP over pplacer?",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5.1 (Impact of Using SCAMPP), p. 1426"
+  }
+ ],
+ "lean4-phylo-placement/jiang2024": [
+  {
+   "id": "jiang2024.1",
+   "text": "For tree updates, explore alternative pipelines, such as computing an updated tree per gene and combining them with ASTRAL instead of summarizing across genes by the median distance.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "§4 Discussions, p. 8"
+  },
+  {
+   "id": "jiang2024.2",
+   "text": "Constrain ASTRAL to keep the backbone tree fixed when updating trees, which may improve accuracy.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "§4 Discussions, p. 8"
+  },
+  {
+   "id": "jiang2024.3",
+   "text": "Create (C-)DEPP models robust to highly gappy queries, so that one model trained on the full-length MSA can place reads aligned to that MSA.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "§4 Discussions, p. 8"
+  },
+  {
+   "id": "jiang2024.4",
+   "text": "Incorporate placement support into C-DEPP with measures that account for classification errors, for example using the classifier's probability output as an indicator of uncertainty.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "§4 Discussions, p. 8"
+  },
+  {
+   "id": "jiang2024.5",
+   "text": "Study the impact of alignment error and of gaps on the classification step of C-DEPP.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "§4 Discussions, p. 8"
+  },
+  {
+   "id": "jiang2024.6",
+   "text": "Use C-DEPP to place queries on reference trees with millions of leaves.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "§4 Discussions, p. 8"
+  }
+ ],
+ "lean4-phylo-placement/bscampp": [
+  {
+   "id": "bscampp.1",
+   "text": "Does EPA-ng have numerical issues when placing into very large backbone trees that explain its increased placement error there?",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Section VI, Discussion, p. 1603"
+  },
+  {
+   "id": "bscampp.2",
+   "text": "Study phylogenetic placement of full-length sequences, and possibly genome-length sequences, which raises heterogeneity across the genome.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section VII, Conclusion, p. 1603"
+  },
+  {
+   "id": "bscampp.3",
+   "text": "Reduce BSCAMPP(e) runtime by processing subtrees in parallel (concurrent EPA-ng instances), and analyse the runtime and memory impact of running EPA-ng on multiple nodes or as several fewer-thread instances on one node.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section VII, Conclusion, pp. 1603–1604"
+  },
+  {
+   "id": "bscampp.4",
+   "text": "Speed up the computation of query alignments to the reference alignment while maintaining high accuracy.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section VII, Conclusion, p. 1604"
+  },
+  {
+   "id": "bscampp.5",
+   "text": "Explore BSCAMPP for maximum likelihood tree estimation under sequence length heterogeneity: build a tree on full-length sequences and add the short sequences by placement.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section VII, Conclusion, p. 1604"
+  },
+  {
+   "id": "bscampp.6",
+   "text": "Would using BSCAMPP(p) within TIPP3 be a fruitful compromise between pplacer (most accurate) and BSCAMPP(e) (fastest) for taxonomic abundance profiling?",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section VII, Conclusion, p. 1604"
+  }
+ ],
+ "lean4-phylo-placement/markin2026": [
+  {
+   "id": "markin2026.1",
+   "text": "Adapt Splicer to scale up other placement algorithms, including very fast ones such as UShER, which currently scales linearly with sequence volume.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 4 (Discussion), p. 11"
+  },
+  {
+   "id": "markin2026.2",
+   "text": "Make Splicer dynamic, so that it updates the reference phylogeny (blob-trees and blob-edges) whenever new sequences are placed, recomputing the decomposition once a blob exceeds a threshold size.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 4 (Discussion), p. 11"
+  },
+  {
+   "id": "markin2026.3",
+   "text": "Chain the decomposition into nested decompositions with placement runtime of order n^{1/3}, n^{1/4} and so on, while keeping placement accurate, for example by exploring neighboring blobs.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 4 (Discussion), p. 11"
+  },
+  {
+   "id": "markin2026.4",
+   "text": "Use Splicer to build maximum-likelihood alternatives to the UShER (maximum-parsimony) SARS-CoV-2 phylogenies, whose topologies the clade comparison suggests would differ.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 3.2, p. 11"
+  }
+ ],
+ "lean4-phylo-placement/rappas": [
+  {
+   "id": "rappas.1",
+   "text": "Parallelize the steps of RAPPAS, whose implementation is single-threaded, to obtain even faster placements.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 4.1 (Advantages of alignment-free placements), p. 3310"
+  },
+  {
+   "id": "rappas.2",
+   "text": "Reduce the sensitivity of RAPPAS to gappy reference alignments, for instance by inexact (approximate) matching between query k-mers and stored phylo-kmers adapted to a probabilistic setting.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 4.2 (Accuracy limitations and future work), p. 3310"
+  },
+  {
+   "id": "rappas.3",
+   "text": "Improve accuracy on longer reads by taking into account the positions in the reference alignment from which the phylo-kmers originated, enforcing positional consistency or collinearity of k-mer matches.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 4.2 (Accuracy limitations and future work), pp. 3310–3311"
+  },
+  {
+   "id": "rappas.4",
+   "text": "Adapt the k-mer size k to the data at hand, for instance through a module that lets users test different values of k (by pruning experiments) before building the phylo-kmer database.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 4.2 (Accuracy limitations and future work), p. 3311"
+  },
+  {
+   "id": "rappas.5",
+   "text": "Improve the computational efficiency of RAPPAS through tailored k-mer indexing techniques and by reducing the memory footprint of the phylo-kmer database to the most discriminant phylo-kmers.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 4.3 (Conclusion), p. 3311"
+  }
+ ],
+ "lean4-phylo-placement/skmer": [
+  {
+   "id": "skmer.1",
+   "text": "How to place a query genome skim in a phylogeny of reference species, a more advanced problem than finding the closest reference match and not addressed in the paper.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Background, p. 2"
+  },
+  {
+   "id": "skmer.2",
+   "text": "What exact level of sequencing (coverage) is required for accurate ordering of species at genomic distances of order 10^-3 or less.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, p. 11"
+  },
+  {
+   "id": "skmer.3",
+   "text": "Whether the minimum coverage required for distance estimation from genome skims admits information-theoretical bounds and near-optimal solutions, as established for the assembly problem.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Discussion, p. 11"
+  },
+  {
+   "id": "skmer.4",
+   "text": "Develop better methods for finding extraneous (contaminant) reads in genome skims without reliance on known sources such as reference bacterial or human genomes.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, p. 14"
+  },
+  {
+   "id": "skmer.5",
+   "text": "Whether Skmer can be extended to environmental DNA analyses, i.e. To queries consisting of genome skims of multi-taxa samples, which requires decomposing a mixed genome skim into its constituent species.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, p. 14 (also Background, p. 2)"
+  },
+  {
+   "id": "skmer.6",
+   "text": "Test the authors' prediction that Skmer works as well for plants as for the birds and insects tested.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, p. 14"
+  },
+  {
+   "id": "skmer.7",
+   "text": "Compare the accuracy of GTR (log-det) distances estimated with Skmer against the genomic distance for ranking matches to a query.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, p. 14"
+  },
+  {
+   "id": "skmer.8",
+   "text": "What is the correct definition of evolutionary and genomic distance in the presence of large structural variations (indels, duplications, losses), and how the Jaccard index should be translated into genomic distance in that setting.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Discussion, p. 14"
+  }
+ ],
+ "lean4-phylo-placement/app-spam": [
+  {
+   "id": "app-spam.1",
+   "text": "Combine the two sources of information used by the placement heuristics, the number of spaced-word matches and the estimated phylogenetic distances, into one placement method that could also express placement uncertainty, like the likelihood-weight ratios of ML-based methods.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "§4 Discussion, final paragraph, p. 8 (the lack of placement uncertainty is raised on p. 7)"
+  },
+  {
+   "id": "app-spam.2",
+   "text": "Optimize App-SpaM's implementation for speed and memory, for instance by referencing positions in the input sequences instead of holding all spaced words in main memory in a non-optimized format.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "§4 Discussion, final paragraph, p. 8"
+  }
+ ],
+ "lean4-phylo-placement/balaban2022": [
+  {
+   "id": "balaban2022.1",
+   "text": "Are TK4 distances accurate on data simulated under the GTR+Γ model, i.e. With rate heterogeneity across sites?",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 4, Discussion, p. 9"
+  },
+  {
+   "id": "balaban2022.2",
+   "text": "Can a measure of rate variation across sites be incorporated into the TK4 distance formula?",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 4, Discussion, p. 9"
+  },
+  {
+   "id": "balaban2022.3",
+   "text": "Compare NSB with TK4 distances computed from local alignments found by tools such as pyANI and Co-phylog.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 4, Discussion, p. 9"
+  },
+  {
+   "id": "balaban2022.4",
+   "text": "When assemblies and alignments are available, how does NSB compare with standard alignment-based distance and phylogeny estimation under simulations with indels and rearrangements, and can alignment-free methods with richer models surpass alignment-based ones?",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 4, Discussion, p. 10"
+  },
+  {
+   "id": "balaban2022.5",
+   "text": "Incorporate MinHash sketching into NSB for smaller distances, with hash functions updated for genomes with replaced letters so that the replaced Jaccard indices are estimated accurately.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 4, Discussion, p. 10"
+  },
+  {
+   "id": "balaban2022.6",
+   "text": "Can all four Jaccard indices be computed without actually replacing letters, using hash functions that do not distinguish letters?",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 4, Discussion, p. 10"
+  },
+  {
+   "id": "balaban2022.7",
+   "text": "Can NSB use compressed k-mer sets to reduce its storage while keeping the same accuracy?",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 4, Discussion, p. 10"
+  }
+ ],
+ "lean4-phylo-placement/rachtman2022": [
+  {
+   "id": "rachtman2022.1",
+   "text": "Find a more accurate choice of the rate of convergence τn used in the subsampling correction (τn = √n is justified only for the Jaccard estimation step, and Skmer's true rate may be higher for small distances and lower for large ones).",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Discussion, p. 827"
+  },
+  {
+   "id": "rachtman2022.2",
+   "text": "Design improved assembly-free distance estimators under more complex models of evolution, the only principled remedy for the overestimated support caused by systematic bias of the estimator under model violation.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, p. 827"
+  },
+  {
+   "id": "rachtman2022.3",
+   "text": "Test the subsampling procedure on genomes sequenced at high coverage rather than only low-coverage genome skims, where Skmer's change of coverage-estimation algorithm above 4× coverage makes subsampling tricky.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, p. 827"
+  },
+  {
+   "id": "rachtman2022.4",
+   "text": "Compare the accuracy of bootstrapping and subsampling for distance-based methods where both apply, for example alignment-based methods computing distances on subsets of sites.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, pp. 827–828"
+  },
+  {
+   "id": "rachtman2022.5",
+   "text": "Replace the binary counting of bipartitions used to draw support from subsampled trees, which can be sensitive to rogue taxa, by alternative support measures such as those of Lemoine et al. (2018).",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "STAR Methods, Method details, 'Subsampling', p. e2"
+  }
+ ],
+ "lean4-phylo-placement/romashchenko2023": [
+  {
+   "id": "romashchenko2023.1",
+   "text": "Adapt the Chained Windows technique at every recursion level of the divide-and-conquer algorithm, so that only a single call DC(j, h, ε) is made for each valid pair (j, h), with ε the minimum over all sub-windows from which it could be executed.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section III-C (Divide-and-Conquer With Chained Windows), p. 2894"
+  },
+  {
+   "id": "romashchenko2023.2",
+   "text": "Find an algorithm that, instead of computing the phylo-k-mers of a tree node v from scratch, updates the list computed for a nearby node u by exploiting the proximity of their probability matrices P^u and P^v.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section V (Conclusion and Future Work), p. 2896"
+  }
+ ],
+ "lean4-phylo-placement/epik": [
+  {
+   "id": "epik.1",
+   "text": "Develop an algorithm that assesses k-mer informativeness (mutual information) directly during phylo-k-mer computation, rather than only once all branch-specific scores of a k-mer are available.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5 Discussion, p. 7"
+  },
+  {
+   "id": "epik.2",
+   "text": "Extend phylo-k-mer-based placement to metagenomic applications with large reference sequences such as large eukaryotic genomes, which may require larger k and limit filtering.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5 Discussion, p. 7"
+  }
+ ],
+ "lean4-phylo-placement/rachtman2025": [
+  {
+   "id": "rachtman2025.1",
+   "text": "Develop an ensemble approach that automatically switches between 'expert' models trained on various chunk sizes (or query length ranges), so that users need not choose between chunked and unchunked models.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 4 (Discussion and Future Works), p. 15; restated p. 16"
+  },
+  {
+   "id": "rachtman2025.2",
+   "text": "Reduce the memory needed to train the clade classifier for very large reference sets by training it in several batches, each made of a subset of the data.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 4 (Discussion and Future Works), p. 16"
+  },
+  {
+   "id": "rachtman2025.3",
+   "text": "Can a base model be fine-tuned to the length distribution of a particular input, in place of the single chunk-number distribution used for chunking?",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 4 (Discussion and Future Works), p. 16"
+  },
+  {
+   "id": "rachtman2025.4",
+   "text": "Extend the methodology to much smaller virus genomes, for which k = 7 will likely not work, perhaps by combining frequencies from multiple k values into a single model.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 4 (Discussion and Future Works), p. 16"
+  },
+  {
+   "id": "rachtman2025.5",
+   "text": "Quantify the uncertainty of kf2vec's embeddings and placements, which give one placement per input, using resampling or subsampling of the data with appropriate corrections.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 4 (Discussion and Future Works), p. 16"
+  },
+  {
+   "id": "rachtman2025.6",
+   "text": "Use hyperbolic geometry to obtain lower-dimensional embeddings with high fidelity, overcoming its technical challenges.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 4 (Discussion and Future Works), p. 16"
+  },
+  {
+   "id": "rachtman2025.7",
+   "text": "Investigate whether more complex neural network architectures can further improve accuracy over the simple architectures used.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 4 (Discussion and Future Works), p. 16"
+  },
+  {
+   "id": "rachtman2025.8",
+   "text": "Integrate more advanced methods for including taxonomic information to improve taxonomic identification, particularly at lower taxonomic ranks.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 4 (Discussion and Future Works), p. 16"
+  }
+ ],
+ "lean4-phylo-placement/krepp": [
+  {
+   "id": "krepp.1",
+   "text": "Benchmark systematically the trade-off between krepp's accuracy and the k-mer subsampling rate, which is likely dataset-specific.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, p. 15"
+  },
+  {
+   "id": "krepp.2",
+   "text": "Incorporate tree-based k-mer subsampling methods such as KRANK into krepp.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, p. 15"
+  },
+  {
+   "id": "krepp.3",
+   "text": "Explore parameter settings other than the short-read defaults for long reads, contigs, and fragmentary ancient and sedimentary DNA reads.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, p. 15"
+  },
+  {
+   "id": "krepp.4",
+   "text": "Incorporate sequencing-error models into krepp's likelihood formulation to improve accuracy for queries with non-random or higher error rates.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, p. 15"
+  },
+  {
+   "id": "krepp.5",
+   "text": "Test krepp systematically on eukaryotic species to assess the impact of large and repetitive genomes on accuracy and scalability.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, p. 15"
+  },
+  {
+   "id": "krepp.6",
+   "text": "What is the effect of non-random k-mer removal, such as masking low-complexity regions with symmetric DUST, on the maximum pseudo-likelihood distance estimates?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Discussion, p. 15"
+  },
+  {
+   "id": "krepp.7",
+   "text": "Design placement algorithms that use backbone branch lengths when they are in interpretable units, with guarantees for trees that deviate strongly from ultrametricity (for example via least-squares error placement); the current branch-length-agnostic algorithm lacks such guarantees.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, p. 15"
+  },
+  {
+   "id": "krepp.8",
+   "text": "Relax the placement algorithm's requirement of a rooted backbone tree.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, p. 15"
+  },
+  {
+   "id": "krepp.9",
+   "text": "Incorporate the uncertainty of krepp's multiple placements per read, with their probabilities, into downstream applications such as sample differentiation.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, p. 15"
+  },
+  {
+   "id": "krepp.10",
+   "text": "Apply krepp's read-genome distances to other tasks: homology mapping, taxonomic abundance profiling, contamination detection, contig-to-contig binning, detecting regions of abnormal evolutionary rate, and perhaps horizontal transfer.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, pp. 15–16"
+  },
+  {
+   "id": "krepp.11",
+   "text": "Use the highly distant placements found among statistically indistinguishable placements to design methods that detect horizontal gene transfer or contamination across the genome.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, p. 16"
+  }
+ ],
+ "lean4-phylo-placement/usher": [
+  {
+   "id": "usher.1",
+   "text": "Quantifying uncertainty in sample placement on reference phylogenies is an important unsolved problem: bootstrapping is impractical at this scale, ultrafast bootstrapping does not apply to placement, and the approximate likelihood-ratio test is too slow and hard to interpret.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Introduction, p. 809"
+  },
+  {
+   "id": "usher.2",
+   "text": "Quantify and represent the placement uncertainty imposed by the sequential incorporation of several samples, beyond the single-sample branch parsimony score (BPS).",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Results, 'Quantifying uncertainty in sample placement', pp. 812–813"
+  },
+  {
+   "id": "usher.3",
+   "text": "Future versions of the reference tree should rigorously filter sequences containing ambiguities at phylogenetically informative positions, which caused inconsistent placements.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Results, 'UShER is congruous with standard methods on SARS-CoV-2 data', p. 814"
+  },
+  {
+   "id": "usher.4",
+   "text": "Maximum likelihood might break ties between equally parsimonious placements better than UShER's descendant-count rule in some applications.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Methods, 'Implementation and optimization of algorithms in UShER' (placement phase), PDF p. 9"
+  },
+  {
+   "id": "usher.5",
+   "text": "Challenges remain for routinely deploying pathogen surveillance methodologies, including rapid genomic data production and sharing, and outreach for public health officers.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, p. 815"
+  }
+ ],
+ "lean4-phylo-placement/matoptimize": [
+  {
+   "id": "matoptimize.1",
+   "text": "Apply matOptimize to large datasets of other densely sampled pathogens beyond SARS-CoV-2, to which it appears to generalize.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 4 (Discussion), p. 3739 (see also Section 3.4, p. 3739)"
+  }
+ ],
+ "lean4-phylo-placement/zaharias2022": [
+  {
+   "id": "zaharias2022.1",
+   "text": "Better understand how to use RAxML-NG and IQ-TREE 2 to estimate ultra-large trees without requiring very large amounts of memory or time (e.g. Whether RAxML-NG would produce good trees from a different starting tree).",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 3 (Recent advances in maximum-likelihood tree estimation), pp. 3–4"
+  },
+  {
+   "id": "zaharias2022.2",
+   "text": "Understand the empirical conditions under which SVDquartets and its variants are more reliable than standard ML concatenation analyses.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 4(a) (Species tree estimation in the presence of incomplete lineage sorting), p. 5"
+  },
+  {
+   "id": "zaharias2022.3",
+   "text": "Orthology detection, needed to reduce multi-copy gene families to single-copy genes for species tree estimation under gene duplication and loss, is still not reliably solved.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 4(b) (Species tree estimation in the presence of gene duplication and loss), p. 6"
+  },
+  {
+   "id": "zaharias2022.4",
+   "text": "Compare the other methods that estimate species trees from MUL-trees (DupTree, MixTrEm-DLRS, MulRF, FastMulRFS, SpeciesRax) with ASTRAL-Pro, since not all have been evaluated against it.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 4(b) (Species tree estimation in the presence of gene duplication and loss), p. 6"
+  },
+  {
+   "id": "zaharias2022.5",
+   "text": "Compare the parsimony-based placement method UShER with pplacer, APPLES and APPLES-2, which has not been done.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 5(a) (Adding sequences to gene trees), p. 7"
+  },
+  {
+   "id": "zaharias2022.6",
+   "text": "Explore and understand the conditions under which the new large-scale alignment and tree estimation methods reviewed are reliably more accurate than alternative methods.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 6 (Concluding remarks), p. 7"
+  },
+  {
+   "id": "zaharias2022.7",
+   "text": "Efficiently and accurately estimate numeric parameters (e.g. Branch lengths) and evaluate branch support in a large tree.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 6 (Concluding remarks), pp. 7–8"
+  },
+  {
+   "id": "zaharias2022.8",
+   "text": "Scale Bayesian phylogenetic methods to large datasets so that a good estimate of the posterior distribution, not only of point estimates, can be obtained; this requires techniques beyond those surveyed.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 6 (Concluding remarks), p. 8"
+  },
+  {
+   "id": "zaharias2022.9",
+   "text": "Develop scalable methods for explicit phylogenetic network estimation (likelihood-based methods being limited to a few tens of species), as well as approximate representations of evolutionary relationships for very large, complex datasets.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 6 (Concluding remarks), p. 8"
+  }
+ ],
+ "lean4-phylo-placement/maple": [
+  {
+   "id": "maple.1",
+   "text": "Combine MAPLE with divide-and-conquer phylogenetic algorithms to further improve its performance and applicability.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, p. 751"
+  },
+  {
+   "id": "maple.2",
+   "text": "Extend MAPLE's applicability through implementation in more efficient programming languages, sorting of genome positions, and representing ancestral genomes as differences from genomes at neighboring phylogenetic nodes.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, p. 751"
+  },
+  {
+   "id": "maple.3",
+   "text": "Represent insertions efficiently in the MAPLE format and extend the algorithm and substitution model to account for indel events.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, p. 751"
+  },
+  {
+   "id": "maple.4",
+   "text": "Use MAPLE's algorithms and data structures in a Bayesian phylogenetic setting (for example in BEAST), which shares the same data and likelihood calculations.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, p. 751"
+  },
+  {
+   "id": "maple.5",
+   "text": "Use MAPLE's speed to apply techniques for assessing phylogenetic uncertainty, such as the transfer bootstrap and approximate likelihood ratio tests, to large datasets.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, p. 751"
+  }
+ ],
+ "lean4-phylo-placement/cmaple": [
+  {
+   "id": "cmaple.1",
+   "text": "Further reduce CMAPLE's runtime by parallelizing its tree search (the sequential search for SPR moves) with OpenMP and/or MPI, and consider other parallelization approaches such as parallel tree searches, parallelizing the likelihood calculation over genome list entries, and GPUs.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussions, p. 4"
+  },
+  {
+   "id": "cmaple.2",
+   "text": "Devise a model selection mechanism that automatically chooses the most appropriate substitution model for a given data set (e.g., by BIC or AIC) instead of the default GTR and LG models.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussions, p. 4"
+  },
+  {
+   "id": "cmaple.3",
+   "text": "Relax the MAPLE assumption that all alignment sites evolve at the same substitution rate by implementing models of rate heterogeneity across sites.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussions, p. 4"
+  },
+  {
+   "id": "cmaple.4",
+   "text": "Implement sequence error models in CMAPLE to make inference robust to sequencing errors.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussions, p. 4"
+  },
+  {
+   "id": "cmaple.5",
+   "text": "Create a Python package for CMAPLE to reach a wider user base.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussions, p. 4"
+  },
+  {
+   "id": "cmaple.6",
+   "text": "Combine CMAPLE's methods with classical phylogenetic approaches (as in PLL and BEAGLE) into a unifying approach that works efficiently at any level of divergence, switching from classical algorithms and data structures to CMAPLE's as one moves from long branches into densely sampled clades.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussions, pp. 4–5"
+  }
+ ],
+ "lean4-phylo-placement/sprta": [
+  {
+   "id": "sprta.1",
+   "text": "Implement SPRTA within other likelihood-based phylogenetic inference tools and apply it beyond low-divergence data, where mutational histories conditional on the tree become more uncertain and the mutation-based simulation benchmark might not be readily interpretable.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, p. 478"
+  },
+  {
+   "id": "sprta.2",
+   "text": "Use SPRTA to build a phylogenetic network from a backbone maximum-likelihood tree extended with additional branches of lower but substantial support, so as to summarize vast numbers of possible phylogenetic trees.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, p. 478"
+  },
+  {
+   "id": "sprta.3",
+   "text": "Develop, on the basis of SPRTA, an efficient approach complementary to Bayesian phylogenetics that accounts for tree uncertainty in applications such as phylodynamics.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, p. 478"
+  },
+  {
+   "id": "sprta.4",
+   "text": "Apply SPRTA to the evaluation of unrooted trees, by also considering SPR moves that place the complement T\\Sb within Sb for each branch b.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Methods, 'SPRTA and aBayes', PDF p. 9"
+  }
+ ],
+ "lean4-phylo-placement/demaio2026": [
+  {
+   "id": "demaio2026.1",
+   "text": "Improve the handling of genomes whose consensus sequences are affected by contamination, for example by model-based inference of contamination in read data, stricter consensus calling, or, more appealingly, a phylogenetic approach that identifies putative recombinant and contaminated genomes without read data.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, p. 571"
+  },
+  {
+   "id": "demaio2026.2",
+   "text": "Include time data in pandemic-scale phylogenetic inference, for example to place genomes with substantial sequence uncertainty into more likely regions of the tree.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, pp. 571–572"
+  },
+  {
+   "id": "demaio2026.3",
+   "text": "Assess and represent phylogenetic uncertainty in genomic epidemiology (from multiple plausible mutational histories or multiple possible placements of incomplete genomes) more efficiently and interpretably than by repeated inference runs.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, p. 572"
+  },
+  {
+   "id": "demaio2026.4",
+   "text": "Implement the algorithms and models in C++ with an OpenMP shared-memory parallel tree search, reduced memory usage, and automatic inference of the optimal number of cores for parallelizing the tree search.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, p. 572"
+  },
+  {
+   "id": "demaio2026.5",
+   "text": "Generalize the approach to arbitrary phylogenetic scales using multiple local references, switching between parsimony-like approximations and standard phylogenetic likelihood techniques across branches depending on their length.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, p. 572"
+  }
+ ],
+ "lean4-phylo-placement/unifrac": [
+  {
+   "id": "unifrac.1",
+   "text": "Whether Arctic and Antarctic bacterial communities of the same environment type differ (as predicted by difficulties in dispersing psychrophilic bacteria across the equator) is not definitively resolved, and more sequences and more samples are needed to resolve it.",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Results, 'Geography plays a minor role in structuring communities compared to the environment type', p. 8233"
+  }
+ ],
+ "lean4-phylo-placement/lozupone2007": [
+  {
+   "id": "lozupone2007.1",
+   "text": "Apply weighted UniFrac to transient community changes related to nutrient availability, and to seasonal changes and changes under the influence of different pollutants, for which the authors expect it to be suited.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, p. 1584"
+  },
+  {
+   "id": "lozupone2007.2",
+   "text": "Develop public resources that record the abundance of each sequence in a sample and whether clones were prescreened for diversity, so that weighted UniFrac can be used for large-scale comparisons across studies.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, p. 1584"
+  }
+ ],
+ "lean4-phylo-placement/amphora": [
+  {
+   "id": "amphora.1",
+   "text": "Develop a probability-based method that evaluates the positional homology of the multiple sequence alignment, so that masking can be fully automated.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Results and discussion, Future issues: Additional markers, p. R151.8"
+  },
+  {
+   "id": "amphora.2",
+   "text": "Expand the marker database beyond the initial 31 proteins (RecA, HSP70, EF-Tu and others) by systematically assessing many other protein families for their suitability as phylogenetic markers.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Results and discussion, Future issues: Additional markers, p. R151.8"
+  },
+  {
+   "id": "amphora.3",
+   "text": "Determine the extent of lateral gene transfer in natural microbial communities, which decides whether arbitrary metagenomic protein sequences can be used for microbial diversity studies.",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Results and discussion, Future issues: Additional markers, p. R151.8"
+  },
+  {
+   "id": "amphora.4",
+   "text": "Select microbes for genome sequencing systematically by their phylogenetic positions, to obtain reference genomes representative of microbial diversity for metagenomic phylotyping.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Results and discussion, Future issues: More reference genomes, p. R151.8 (also Strategically located reference genomes)"
+  }
+ ],
+ "lean4-phylo-placement/munch2008-barcoding": [
+  {
+   "id": "munch2008-barcoding.1",
+   "text": "For pre-aligned databases such as the Barcoding of Life Database, precompute the database distances locally and align the sample by a profile hidden Markov model, so that only sample-to-database distances need computing and thousands or millions of homologues can be included.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 4 Discussion, p. 4001"
+  },
+  {
+   "id": "munch2008-barcoding.2",
+   "text": "Correct DNA barcoding inferences statistically for the possibility of species absent from the database, which would require modelling the distribution of unsampled species.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 4 Discussion, p. 4001"
+  }
+ ],
+ "lean4-phylo-placement/munch2008-assignment": [
+  {
+   "id": "munch2008-assignment.1",
+   "text": "Explore alternative, faster tree-sampling approaches (for example a modified neighbor-joining algorithm allowing topological constraints) so that statistical assignment can be applied to very large datasets such as environmental samples.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, p. 755"
+  },
+  {
+   "id": "munch2008-assignment.2",
+   "text": "Future ancient DNA studies should provide confidence measures for each position of an inferred sequence, which could be obtained with the assignment method of the paper.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, p. 756"
+  }
+ ],
+ "lean4-phylo-placement/evans2012": [
+  {
+   "id": "evans2012.1",
+   "text": "How to normalize (scale) Kantorovich–Rubinstein distances computed on two very different reference trees so that similar scaled values convey a readily interpretable indication of similar differences between the pairs of samples.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 2 (Phylogenetic Kantorovich–Rubinstein metric), p. 577"
+  },
+  {
+   "id": "evans2012.2",
+   "text": "What is the rate of convergence in the tail asymptotic for the limiting Gaussian functional (the linear combination of independent chi-squared variables), which appears to require detailed knowledge of the spectrum of the matrix M.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 3.1 (Gaussian approximation), p. 580"
+  },
+  {
+   "id": "evans2012.3",
+   "text": "Partition the tree into subsets in a principal components fashion for a single data set, using the sign of the product of the first k eigenfunctions of the covariance kernel.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 6 (Conclusion), p. 590"
+  },
+  {
+   "id": "evans2012.4",
+   "text": "Incorporate organism-specific biases from DNA extraction procedures into the KR-metric analysis of environmental samples.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 6 (Conclusion), p. 590"
+  }
+ ],
+ "lean4-phylo-placement/zhang2013": [
+  {
+   "id": "zhang2013.1",
+   "text": "How molecular operational taxonomic units (MOTUs) obtained by similarity-threshold clustering correspond to species is currently unclear.",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Section 1 (Introduction), p. 2870"
+  },
+  {
+   "id": "zhang2013.2",
+   "text": "Validate the putative species delimited by PTP by integrating additional data (morphological characters, multigene sequence data) within an integrative taxonomy framework, e.g. Using PTP delimitations as initial hypotheses for multilocus coalescent methods such as BP&P.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 5 (Discussion), p. 2875"
+  },
+  {
+   "id": "zhang2013.3",
+   "text": "For datasets with unbalanced per-species sampling, find a criterion for removing over-sampled sequences, or a criterion to decide when and how many additional PTP classes (λ parameters) of branches need to be introduced.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5 (Discussion), p. 2875"
+  },
+  {
+   "id": "zhang2013.4",
+   "text": "Design and evaluate heuristic search strategies for finding the maximum likelihood species delimitation (in PTP, and likewise in GMYC), whose search space grows significantly with additional PTP classes.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5 (Discussion), p. 2875"
+  }
+ ],
+ "lean4-phylo-placement/mccoy2013": [
+  {
+   "id": "mccoy2013.1",
+   "text": "Compute the expectation of BWPDθ (and of the other abundance-weighted alpha measures) under rarefaction, to formalize their observed robustness to sampling depth; only phylogenetic quadratic entropy is handled in closed form.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Results (Vaginal microbiome), p. 8"
+  },
+  {
+   "id": "mccoy2013.2",
+   "text": "Test whether abundance-weighted phylogenetic diversity measures perform best in general, beyond the three human microbiome datasets studied, and implement them in commonly used microbial ecology software (mothur, QIIME).",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, p. 13"
+  },
+  {
+   "id": "mccoy2013.3",
+   "text": "Determine whether non-phylogenetic measures on family-level taxonomic groupings remain more discriminating than the same measures on OTUs in a taxonomically less well characterized environment than the human microbiome.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, p. 13"
+  }
+ ],
+ "lean4-phylo-placement/matsen2013-edge-pca": [
+  {
+   "id": "matsen2013-edge-pca.1",
+   "text": "Apply the basic step of edge PCA, transforming phylogenetic placement samples into vectors indexed by the edges of the tree, in other contexts, starting with classical supervised learning techniques on the transformed data.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion (Conclusions), p. 8"
+  },
+  {
+   "id": "matsen2013-edge-pca.2",
+   "text": "Develop 'length PCA', an alternate formulation using mass differences on either side of each point of the reference tree, which incorporates edge lengths and is not perturbed by taxon sampling levels as edge PCA is.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion (Generalization and limitations), p. 10"
+  }
+ ],
+ "lean4-phylo-placement/nipperess2013": [
+  {
+   "id": "nipperess2013.1",
+   "text": "Extend the exact mean and variance formulae under rarefaction to variants of PD, in particular the abundance-weighted PD qD of Chao et al. (2010), whose q = 1 and q = 2 cases are nonlinear functions of other abundance-weighted measures.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Discussion, p. 571"
+  },
+  {
+   "id": "nipperess2013.2",
+   "text": "Study the sensitivity of the PD rarefaction curve to tree shape and to the distribution of individuals among species.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, p. 571"
+  },
+  {
+   "id": "nipperess2013.3",
+   "text": "Extend the rarefaction formulae for PD to the coverage-based framework of Chao & Jost (2012).",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, p. 571"
+  },
+  {
+   "id": "nipperess2013.4",
+   "text": "Extend the rarefaction formulae for PD to the 'unconditional variance' formulation of Colwell et al. (2012).",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, p. 571"
+  }
+ ],
+ "lean4-phylo-placement/obrien2014": [
+  {
+   "id": "obrien2014.1",
+   "text": "Determine where, in biological systems, the regime of environmental mixing lies in which the lineage model gives reliable phylogenetic inference, between the low-mixing (standard phylogenetics) and very-high-mixing (unidentifiable) extremes.",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Discussion, p. 935"
+  },
+  {
+   "id": "obrien2014.2",
+   "text": "Replace the error model, which treats every read as possibly erroneous, by more biologically sophisticated models in which low-frequency variants can be included.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, p. 936"
+  },
+  {
+   "id": "obrien2014.3",
+   "text": "Conjecture: including the joint states of multiple SNPs from a single organism (paired-end or longer reads, i.e. Linkage information) in the model will permit better inference and more elaborate population models, though finding MCMC approaches that mix efficiently over the enlarged parameter space is a methodological challenge.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, p. 936; announced in the Introduction, p. 926"
+  },
+  {
+   "id": "obrien2014.4",
+   "text": "Weaken the assumption that pools are independent, for example by a Gaussian Markov random field prior on the pool distribution determined by the graph of the sampling procedure (e.g. Sampling times).",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, p. 936"
+  }
+ ],
+ "lean4-phylo-placement/phylosift": [
+  {
+   "id": "phylosift.1",
+   "text": "Improve the alignment of highly divergent sequences to the reference alignments, since profile-HMM alignment accuracy decreases with the divergence of the sequences used to build the profile; an avenue for improving PhyloSift and protein evolution models in general.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Methods, 'Alignment to reference multiple alignment', p. 8"
+  },
+  {
+   "id": "phylosift.2",
+   "text": "For applications such as medical diagnostics, develop a more elaborate Bayesian hypothesis test that checks for a collection of genes diagnostic of the organism rather than a single gene, so as to be less sensitive to sporadic lateral gene transfer in any one gene family.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, p. 21"
+  },
+  {
+   "id": "phylosift.3",
+   "text": "Develop tests of equal community composition (based on the phylogenetic Kantorovich-Rubenstein distance) that use many technical replicates to account for the variability in apparent community structure introduced by normal sample handling.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, pp. 21–22"
+  },
+  {
+   "id": "phylosift.4",
+   "text": "Study systematically how the rates and patterns of lateral gene transfer relate to the effectiveness of PhyloSift's approach to labeling the branches of the phylogeny with taxonomic labels.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, p. 22"
+  },
+  {
+   "id": "phylosift.5",
+   "text": "Extend the taxonomic labeling method to gene families in which duplication and loss are prevalent.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, p. 22"
+  },
+  {
+   "id": "phylosift.6",
+   "text": "Construct, by large-scale statistical inference (e.g. On more than 1000 microbial genomes), phylogenetic networks that account for duplication, transfer and loss histories, so that all genes can be co-analyzed rather than each gene independently, increasing the sensitivity and power of the statistical tests.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, pp. 22–23"
+  }
+ ],
+ "lean4-phylo-placement/tipp": [
+  {
+   "id": "tipp.1",
+   "text": "The authors conjecture that TIPP's robustness to sequencing errors and novel genomes comes from its HMM Family technique (HMMs in a divide-and-conquer framework) and from its use of local alignment.",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Section 5 (Discussion), p. 3554"
+  },
+  {
+   "id": "tipp.2",
+   "text": "Whether improved profiling performance can be obtained using a different set of marker genes and different techniques to map (bin) reads to the marker genes.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 5 (Discussion), p. 3554"
+  },
+  {
+   "id": "tipp.3",
+   "text": "Develop more sophisticated techniques to combine the abundance distributions estimated for each marker gene, instead of pooling all reads for all markers into one set.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5 (Discussion), p. 3554"
+  }
+ ],
+ "lean4-phylo-placement/chao2015": [
+  {
+   "id": "chao2015.1",
+   "text": "Develop rarefaction and extrapolation for the Hill-number-based class of phylogenetic diversity measures of order q (Chao, Chiu & Jost 2010), beyond Faith's PD (order zero).",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, p. 387"
+  }
+ ],
+ "lean4-phylo-placement/sativa": [
+  {
+   "id": "sativa.1",
+   "text": "Improve the run-times and scalability of SATIVA for larger data sets, such as full 16S rRNA databases or all available GenBank sequences for a taxonomic rank (for instance by analysing each phylum or class independently).",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, Applicability and limitations, p. 5032"
+  },
+  {
+   "id": "sativa.2",
+   "text": "Evaluate SATIVA on marker gene databases for other microbial organisms, such as Fungi and unicellular eukaryotes.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, Future directions, p. 5032"
+  },
+  {
+   "id": "sativa.3",
+   "text": "Assess the consistency between taxonomies and phylogenies built from multiple marker genes or even whole genomes.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, Future directions, p. 5032"
+  },
+  {
+   "id": "sativa.4",
+   "text": "Prevent taxonomic mislabels from entering public databases by an automatic pre-submission plausibility check, which could rely on fast parsimony-based placements as implemented in EPA.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, Future directions, p. 5032"
+  }
+ ],
+ "lean4-phylo-placement/wang2017": [
+  {
+   "id": "wang2017.1",
+   "text": "Replace the sparse group lasso by a tree-based fused lasso regularization, which suits non-zero coefficients that are similar for phylogenetically related OTUs but whose optimization is expected to be more challenging.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 7 (Discussion), p. 8"
+  },
+  {
+   "id": "wang2017.2",
+   "text": "Compare the Dirichlet-tree multinomial regression method with a tree-based fused lasso on multiple data sets.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 7 (Discussion), p. 8"
+  },
+  {
+   "id": "wang2017.3",
+   "text": "Incorporate the branch lengths of the phylogeny, not only its topology (e.g. By weighting each internal node's log-likelihood component by a biologically meaningful summary of its child branch lengths, or by a new model with new inference algorithms), while keeping robustness against tree misspecification.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 7 (Discussion), pp. 8–9"
+  }
+ ],
+ "lean4-phylo-placement/philr": [
+  {
+   "id": "philr.1",
+   "text": "Use the PhILR coordinate system to identify groups of related bacterial taxa that have undergone recent functional adaptation, such as linking individual Corynebacterium species or strains to body sites, which 16S rRNA resolution did not allow here.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, p. 9"
+  },
+  {
+   "id": "philr.2",
+   "text": "Determine how the variance patterns of balances across the phylogeny, in which more closely related clades covary more and the signal plateaus near the species level, should be interpreted evolutionarily, and rule out sequencing-error and OTU-clustering artifacts as their cause.",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Discussion, pp. 9–10"
+  },
+  {
+   "id": "philr.3",
+   "text": "Develop weighting schemes beyond the preliminary taxa weights and branch-length weights, together with knowledge of when a given weighting scheme should be matched to an analysis task (for supervised learning, optimizing the weighting as part of training).",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, p. 10"
+  },
+  {
+   "id": "philr.4",
+   "text": "Handle zero values more sophisticatedly than by zero replacement (which treats every zero as a rounded zero), for instance with mixture models that allow both essential and rounded zeros or with more advanced zero-replacement methods.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, p. 10"
+  },
+  {
+   "id": "philr.5",
+   "text": "Build a fully probabilistic model of counts, in a Bayesian framework viewing observed counts as multinomial draws from a point in the PhILR transformed space, to give more accurate error bounds than the taxa weights.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, p. 10"
+  },
+  {
+   "id": "philr.6",
+   "text": "Interpret the results of the PhILR transform at the level of single taxa (for example to identify causal bacteria or biomarkers of disease), using the inverse ILR transform.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, p. 10"
+  },
+  {
+   "id": "philr.7",
+   "text": "Apply the PhILR transform beyond microbiota surveys, to other compositional data related by an evolutionary tree such as viral community ecology or clonal population structure in cancer.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, p. 11"
+  }
+ ],
+ "lean4-phylo-placement/washburne2017": [
+  {
+   "id": "washburne2017.1",
+   "text": "Employ phylofactorization with other objective functions, e.g. Weighting edges by distance from the tips to identify basal lineages, or increasing with edge length to reflect that the probability of a trait arising grows with elapsed time.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, 'Future work', p. 18"
+  },
+  {
+   "id": "washburne2017.2",
+   "text": "Use bin-based analysis of binned phylogenetic units (BPUs) to inform sequence binning in research that controls for previously identified phylogenetic causes of variation and combines several upstream factors to predict OTU abundance.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, 'Future work', p. 18"
+  },
+  {
+   "id": "washburne2017.3",
+   "text": "How to treat the paraphyletic 'remainder' clades in phylofactorization cross-validation and BPU-based analysis, including whether a trait can be flexibly defined as either the presence or absence of a specialized adaptation.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, 'Future work', pp. 18–19"
+  },
+  {
+   "id": "washburne2017.4",
+   "text": "Which method of dealing with zeros in compositional data is most robust for downstream phylofactorization of sparse OTU tables.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, 'Future work', p. 19"
+  },
+  {
+   "id": "washburne2017.5",
+   "text": "Allow simultaneous rather than sequential (greedy) inference of ILR basis elements, since the greedy set of factors may explain less variation than an alternative set; possibly by running many replicates of a stochastic greedy algorithm.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, 'Future work', p. 19"
+  },
+  {
+   "id": "washburne2017.6",
+   "text": "Map out which objective functions are appropriate for which questions in microbial ecology.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, 'Future work', p. 19"
+  },
+  {
+   "id": "washburne2017.7",
+   "text": "Incorporate the uncertainty in the constructed phylogeny into statistical statements of confidence in phylofactors.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, 'Future work', p. 19"
+  },
+  {
+   "id": "washburne2017.8",
+   "text": "Investigate the sensitivity of phylofactorization to binning and filtering methods for sequence-count data, given the researcher's objectives and objective function.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, 'Future work', p. 19"
+  },
+  {
+   "id": "washburne2017.9",
+   "text": "Investigate the unique kinds of errors in phylofactorization: multiple testing of edges, error propagation in the greedy algorithm, and uncertainty about the exact edge along which a putative trait arose when several factors fall in the same region of the tree.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, 'Future work', pp. 19–20"
+  },
+  {
+   "id": "washburne2017.10",
+   "text": "Consider how to organize, analyze and visualize the large amounts of phylogenetic detail that phylofactorization of microbiome datasets yields.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, 'Future work', p. 20"
+  },
+  {
+   "id": "washburne2017.11",
+   "text": "Cultivate taxa within lineages identified by phylofactorization and screen their genomes to uncover the physiological mechanisms underlying the lineages' shared response.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Conclusions, p. 20"
+  },
+  {
+   "id": "washburne2017.12",
+   "text": "Annotate online databases of the microbial tree of life with phylofactorization inferences, to predict the physiology of unclassified and uncharacterized organisms.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Conclusions, pp. 20–21"
+  }
+ ],
+ "lean4-phylo-placement/graftm": [
+  {
+   "id": "graftm.1",
+   "text": "Add a masking step that removes poorly conserved HMM regions from the analysis, which may give a more accurate estimate of the relative abundance of a gene of interest.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, p. 8"
+  },
+  {
+   "id": "graftm.2",
+   "text": "Expedite high-throughput placement of reads into large phylogenies (e.g. 16S rRNA) with algorithms that decompose the tree into more tractable, less memory- and CPU-intensive subsets.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, p. 8"
+  },
+  {
+   "id": "graftm.3",
+   "text": "Expand GraftM's genome annotation capabilities, so that the taxonomy of a microorganism and the annotation of multiple genes can guide understanding of a community's overall metabolism.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, p. 8"
+  }
+ ],
+ "lean4-phylo-placement/hmmufotu": [
+  {
+   "id": "hmmufotu.1",
+   "text": "Extend HmmUFOtu's algorithms beyond prokaryotes to eukaryotic marker genes such as the 18S rRNA gene and the fungal ITS region, once their databases provide curated phylogenetic trees with branch lengths.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, p. 15"
+  },
+  {
+   "id": "hmmufotu.2",
+   "text": "Use future eukaryotic marker-gene databases to distinguish prokaryotic from eukaryotic sequences in a sample, so as to remove contaminating mitochondrial and chloroplast 16S sequences.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, p. 15"
+  }
+ ],
+ "lean4-phylo-placement/czech2019-visualization": [
+  {
+   "id": "czech2019-visualization.1",
+   "text": "Fully explore, as a method of its own, the use of Generalized Linear Models instead of correlation coefficients to relate meta-data features to per-branch placement masses (which would allow several meta-data features at once).",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Methods, Visualization (Edge Correlation), p. 10"
+  },
+  {
+   "id": "czech2019-visualization.2",
+   "text": "Adapt to placement-based balances the second PhILR weighting scheme, based on the branch lengths of the underlying phylogeny (only the taxon-abundance weights are adapted).",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Methods, Phylogenetic ILR transform and phylofactorization (Edge weights), p. 16"
+  },
+  {
+   "id": "czech2019-visualization.3",
+   "text": "Give Placement-Factorization a stopping criterion for its iterations, such as the Kolmogorov-Smirnov test on phylofactor test statistics proposed for the original Phylofactorization (the implementation runs a fixed number of iterations).",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Methods, Phylogenetic factorization, p. 20; restated in Conclusion, p. 35"
+  },
+  {
+   "id": "czech2019-visualization.4",
+   "text": "Explore the effect on Placement-Factorization of the other aggregation, contrast and objective functions explored for Phylofactorization; the authors conjecture that they behave as reported for the original method.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Results and discussion, Placement-Factorization, p. 29; restated in Conclusion, p. 35"
+  },
+  {
+   "id": "czech2019-visualization.5",
+   "text": "Adapt further concepts of Phylofactorization, such as binned phylogenetic units (BPUs), to phylogenetic placements; the authors conjecture that these concepts are readily applicable to Placement-Factorization.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Conclusion, pp. 34–35"
+  },
+  {
+   "id": "czech2019-visualization.6",
+   "text": "Confirm that the unexpectedly large clades split by Phylofactorization and Placement-Factorization result from random variability of the objective function along a path of branches that are equally relevant for the factor.",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Results and discussion, Future directions, p. 33"
+  },
+  {
+   "id": "czech2019-visualization.7",
+   "text": "Introduce a significance value for each phylogenetic factor, assessing how relevant the winning edge is compared with other edges of high objective value (related to the KS stopping function and to confidence regions), which might also enable a soft factorization that does not greedily pick one winning edge per iteration.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Results and discussion, Future directions, pp. 33–34"
+  },
+  {
+   "id": "czech2019-visualization.8",
+   "text": "Exploit the gradient of the objective function along the branches of the tree in a gradient-ascending graph-walking algorithm that finds the phylogenetic factors of extremely large datasets without evaluating the objective function at every edge.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Results and discussion, Future directions, p. 34"
+  },
+  {
+   "id": "czech2019-visualization.9",
+   "text": "Adapt other forms of cluster analysis, such as soft k-means or density-based methods, to phylogenetic placement data by making them phylogeny-aware (working on mass distributions on trees instead of vectors in R^n).",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Conclusion, p. 34"
+  }
+ ],
+ "lean4-phylo-placement/treesapp": [
+  {
+   "id": "treesapp.1",
+   "text": "Expand TreeSAPP's support for sequence databases beyond EggNOG and Entrez so that users can more easily create reference packages.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 4 (Discussion), p. 4710"
+  },
+  {
+   "id": "treesapp.2",
+   "text": "How to build reference packages for complex gene families containing homologous but functionally diverse genes (such as the composite DsrAB package) without losing taxonomic accuracy.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 4.1 (Performance), p. 4711"
+  },
+  {
+   "id": "treesapp.3",
+   "text": "Carry out further diversity and correlation-based analyses of the IMG/M metagenome-derived McrA dataset to inform future sequencing and cultivation efforts.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 4.2 (Application), p. 4711"
+  },
+  {
+   "id": "treesapp.4",
+   "text": "Whether adopting a search-specific HMM built from taxonomically deduplicated sequences (as in GraftM) would increase TreeSAPP's sensitivity without increasing the false positive rate.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 4.3 (Future development), p. 4711"
+  },
+  {
+   "id": "treesapp.5",
+   "text": "Improve sequential and parallel computing efficiency of TreeSAPP by adopting RAxML-NG and EPA-NG in place of RAxML's EPA.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 4.3 (Future development), p. 4711"
+  },
+  {
+   "id": "treesapp.6",
+   "text": "Use hierarchical phylogenetic placement (placement onto a broad, sparse backbone tree followed by placement onto high-resolution phylogenies) to increase placement precision while reducing computational requirements.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 4.3 (Future development), p. 4711"
+  },
+  {
+   "id": "treesapp.7",
+   "text": "Leverage phylogenetically informed Bacterial and Archaeal taxonomic hierarchies (such as GTDB) to improve the taxonomic classifications of phylogenetic methods.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 4.3 (Future development), p. 4711"
+  },
+  {
+   "id": "treesapp.8",
+   "text": "Replace the slow, iterative generation of EDR training data for rank recommendation, which also fails without sufficient taxonomic redundancy, by distances taken directly from the tree, as GTDB-Tk does with RED.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 4.3 (Future development), p. 4711"
+  }
+ ],
+ "lean4-phylo-placement/scrapp": [
+  {
+   "id": "scrapp.1",
+   "text": "Explore further applications of SCRAPP beyond diversity metrics, notably using its species delimitation of the query sequences as a phylogeny-aware OTU clustering.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 2 (Description), p. 342"
+  }
+ ],
+ "lean4-phylo-placement/tipp2": [
+  {
+   "id": "tipp2.1",
+   "text": "The authors conjecture that TIPP2 performs well on novel genomes because it detects distant homology through sequence alignment (enhanced by an ensemble of profile HMMs) and phylogenetic placement.",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Section 5 (Discussion), p. 1844"
+  },
+  {
+   "id": "tipp2.2",
+   "text": "Obtain further improvement by maintaining and improving TIPP2's reference package, in particular keeping it up to date with rearrangements, renaming and changes in microbial taxonomy.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 6 (Conclusions), pp. 1844–1845"
+  },
+  {
+   "id": "tipp2.3",
+   "text": "Develop taxonomy-agnostic annotation approaches that rely on sequence characteristics rather than man-made (and error-prone) taxonomic labels.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 6 (Conclusions), p. 1845"
+  },
+  {
+   "id": "tipp2.4",
+   "text": "Scale accurate phylogenetic placement up to the number of publicly available sequences, since denser taxon sampling of the reference improves accuracy.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 6 (Conclusions), p. 1845"
+  },
+  {
+   "id": "tipp2.5",
+   "text": "Investigate how to select a subset of the marker genes so as to improve accuracy and reduce running time.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 6 (Conclusions), p. 1845"
+  }
+ ],
+ "lean4-phylo-placement/czech2022": [
+  {
+   "id": "czech2022.1",
+   "text": "How can uncertainty in the reference tree inference (and in the alignment computation) be incorporated into phylogenetic placement?",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "§2.3.3 Tree Inference, p. 7"
+  },
+  {
+   "id": "czech2022.2",
+   "text": "Quantify placement uncertainties in a meaningful and interpretable way and distinguish between their causes (too many closely related references, missing references, chimeras, misalignment, outgroup long-branch attraction, or a genuinely new species), possibly using the EDPL, the flatness of the LWR distribution and relative pendant lengths.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "§3.3 Placement Quality and Uncertainty Quantification, p. 12"
+  },
+  {
+   "id": "czech2022.3",
+   "text": "Examine how the different statistical properties of edge imbalances and edge balances affect placement analyses.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "§3.6.2 Transformations of Compositional Data, p. 15"
+  },
+  {
+   "id": "czech2022.4",
+   "text": "Establish Gamma-Poisson models, their zero-inflated versions and other methods for abundance normalization in the context of phylogenetic placement.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "§3.6.2 Transformations of Compositional Data, final paragraph, pp. 15–16"
+  },
+  {
+   "id": "czech2022.5",
+   "text": "Simplify the creation of high-quality reference trees, for example by designing methods that streamline and automate the involved tasks, and by research communities creating and sharing (possibly versioned) gold-standard reference trees and alignments.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "§4 Conclusion and Outlook, p. 18"
+  },
+  {
+   "id": "czech2022.6",
+   "text": "Develop metrics that specifically evaluate the suitability of a tree as a reference for phylogenetic placement, given some expected input data.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "§4 Conclusion and Outlook, p. 18"
+  },
+  {
+   "id": "czech2022.7",
+   "text": "Establish standardized methods to evaluate placement quality, in particular robust metrics that distinguish reference sequences of known species missing from the tree from placed data that contain undescribed species (perhaps by a classification based on the LWR and pendant length).",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "§4 Conclusion and Outlook, p. 18"
+  },
+  {
+   "id": "czech2022.8",
+   "text": "Connect environmental metadata to the results of phylogenetic placement, notably through placement-based spatio-temporal methods (relating sample geo-locations to placements, placement time series).",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "§4 Conclusion and Outlook, p. 18"
+  }
+ ],
+ "lean4-phylo-placement/tronko": [
+  {
+   "id": "tronko.1",
+   "text": "Extend Tronko to eukaryotic genomic data by constructing whole-genome phylogenetic reference databases, which would require heuristics for addressing the memory requirements.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, p. 11"
+  },
+  {
+   "id": "tronko.2",
+   "text": "Reduce Tronko's memory requirements for very large reference databases by processing the alignment subsets sequentially.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Results (running time and peak memory comparison), pp. 10-11"
+  },
+  {
+   "id": "tronko.3",
+   "text": "Extend the posterior-probability computation of Tronko-build from the Jukes-Cantor model to other models of molecular evolution.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Methods, Tronko-build reference database construction with a single tree, p. 12"
+  }
+ ],
+ "lean4-phylo-placement/tipp3": [
+  {
+   "id": "tipp3.1",
+   "text": "Develop new methods for adding reads into the marker gene alignments that are substantially faster than WITCH but not much less accurate, since this step dominates TIPP3's runtime.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Conclusions, p. 18"
+  },
+  {
+   "id": "tipp3.2",
+   "text": "Design algorithms that let accuracy keep improving as the number of sequences per marker gene grows; in particular, whether pplacer-taxtastic is restricted to about 100,000 sequences, and if so, improve its scalability or rely on BSCAMPP or other fast placement methods.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Conclusions, p. 18"
+  }
+ ],
+ "lean4-phylo-placement/tipp-sd": [
+  {
+   "id": "tipp-sd.1",
+   "text": "What drives the difference in absolute and relative accuracy of species detection methods between the CAMI II marine datasets and the 1000 known genome datasets (likely the widely varying species abundances in CAMI II).",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Discussion and conclusions, p. 15"
+  },
+  {
+   "id": "tipp-sd.2",
+   "text": "The authors conjecture that the high accuracy of Metapresence and TIPP-SD-2000 in Experiment 3 is due to the small reference database (2000 genomes), since database size correlates with loss of species-level resolution.",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Discussion and conclusions, p. 15"
+  },
+  {
+   "id": "tipp-sd.3",
+   "text": "Assess the accuracy of Metapresence with larger reference databases, such as one containing all genomes of the TIPP-SD database.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion and conclusions, p. 15"
+  },
+  {
+   "id": "tipp-sd.4",
+   "text": "Examine the impact on accuracy of not filtering as many reads in TIPP-SD, which might require algorithmic modifications.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion and conclusions, p. 15"
+  },
+  {
+   "id": "tipp-sd.5",
+   "text": "Extend TIPP-SD to reads from genes that are not marker genes (not single copy or universal) by building multiple sequence alignments and taxonomic trees for each added gene.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion and conclusions, p. 15"
+  },
+  {
+   "id": "tipp-sd.6",
+   "text": "Improve the implementation of TIPP-SD and develop a better parallel (perhaps distributed) implementation that could make its running time competitive with other methods.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion and conclusions, p. 15"
+  },
+  {
+   "id": "tipp-sd.7",
+   "text": "Set the default marker confidence thresholds more carefully, taking dataset properties such as the sequencing technology (Illumina, PacBio, nanopore) into account.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion and conclusions, p. 15"
+  },
+  {
+   "id": "tipp-sd.8",
+   "text": "Examine TIPP-SD for detecting other taxonomic levels, such as genera, families or strains.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion and conclusions, p. 15"
+  },
+  {
+   "id": "tipp-sd.9",
+   "text": "Extend TIPP-SD to analyze viral sequences.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion and conclusions, pp. 15–16"
+  },
+  {
+   "id": "tipp-sd.10",
+   "text": "Compare TIPP-SD to other methods that have been developed for species detection.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion and conclusions, p. 16"
+  },
+  {
+   "id": "tipp-sd.11",
+   "text": "Examine TIPP-SD under newer sequencing technologies, including new lower-error PacBio and nanopore reads and hi-fi reads.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion and conclusions, p. 16"
+  },
+  {
+   "id": "tipp-sd.12",
+   "text": "Perform additional experiments on datasets with varying abundance levels and taxonomic sampling strategies.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion and conclusions, p. 16"
+  }
+ ]
+}

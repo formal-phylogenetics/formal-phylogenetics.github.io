@@ -1,0 +1,3213 @@
+{
+ "lean4-phylo-geometry/billera2001": [
+  {
+   "id": "billera2001.1",
+   "text": "What is the best way of combining the information contained in numerous different gene trees for the same set of species?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Motivation, pp. 734–735"
+  },
+  {
+   "id": "billera2001.2",
+   "text": "Compare the consensus rules used to average trees (majority rule, strict consensus, Bayesian combination) in the geometric setting of tree space.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Motivation, p. 737"
+  },
+  {
+   "id": "billera2001.3",
+   "text": "Map a probability measure onto tree space so as to obtain isocontours that determine confidence regions around an estimated tree.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Motivation, p. 738; Section 4.4, Remark (2), p. 761"
+  }
+ ],
+ "lean4-phylo-geometry/amenta2007": [
+  {
+   "id": "amenta2007.1",
+   "text": "Find tighter bounds on the Billera–Holmes–Vogtmann geodesic distance than the linear-time lower and upper bounds (within a factor √2), while keeping an efficient running time.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 7 (Conclusion and future work), p. 65"
+  }
+ ],
+ "lean4-phylo-geometry/kupczok2008": [
+  {
+   "id": "kupczok2008.1",
+   "text": "Is finding the geodesic path (and distance) between two phylogenetic trees in the Billera–Holmes–Vogtmann tree space NP-hard?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 1 (Introduction), p. 578"
+  },
+  {
+   "id": "kupczok2008.2",
+   "text": "Find a closed formula, or a method avoiding a search over the whole tree space, for the median tree of a set of trees under the geodesic distance.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5 (Discussion), p. 589"
+  }
+ ],
+ "lean4-phylo-geometry/owen2011-fast": [
+  {
+   "id": "owen2011-fast.1",
+   "text": "Use the geodesic framework to compute centroids of sets of trees as points of minimum sum of squared distances, which could give a more direct and efficient way of computing centroids than the iterative midpoint construction of Billera et al.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5 (Conclusion), p. 12"
+  },
+  {
+   "id": "owen2011-fast.2",
+   "text": "Use the path space concept and the CAT(0) property as a model for object-oriented data analysis of trees: defining and efficiently computing least-squares 'lines' fitted to sets of trees, and higher-order analogues.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5 (Conclusion), p. 12"
+  },
+  {
+   "id": "owen2011-fast.3",
+   "text": "Apply the geodesic distance, a more euclidean-related dissimilarity, to statistical grouping of tree sets (medial trees, distance-based groupings) so that more powerful statistical techniques can be used.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 5 (Conclusion), p. 12"
+  }
+ ],
+ "lean4-phylo-geometry/owen2011": [
+  {
+   "id": "owen2011.1",
+   "text": "How best to analyze sets of phylogenetic trees in a statistically rigorous manner, for example by providing confidence intervals for the generated trees.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 1 (Introduction), p. 1506"
+  },
+  {
+   "id": "owen2011.2",
+   "text": "Characterize when the general problem of finding the shortest path through R^n with obstacles is NP-hard, to which the linear time algorithm for the subspace V(R^n) is offered as a step.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 6 (Conclusion), p. 1528"
+  }
+ ],
+ "lean4-phylo-geometry/gavryushkin2016": [
+  {
+   "id": "gavryushkin2016.1",
+   "text": "Is there, in some sense, a single optimal parameterisation of the tree space of ultrametric trees, and if not, what is the class of acceptable parameterisations (the question of which parameterisation should be chosen remains open)?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 6 (Conclusion and further directions), Problem 14, p. 208; also Section 1, p. 198"
+  },
+  {
+   "id": "gavryushkin2016.2",
+   "text": "What parameterisation should be used for coalescent models and for birth-death models, and must they differ; as a first step, are the coalescent and birth-death priors continuous in tau-space and t-space, and can the distance between two trees be a simple function of their prior probabilities?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 6, Problem 15, p. 208"
+  },
+  {
+   "id": "gavryushkin2016.3",
+   "text": "What is the complexity of computing geodesics in t-space?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5.1, Problem 11, p. 206"
+  },
+  {
+   "id": "gavryushkin2016.4",
+   "text": "Is there an efficient (in any sense) algorithm for computing shortest paths between trees in t-space, a question also important for CAT(0) simplicial complexes in general?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 6, Problem 16, p. 208"
+  },
+  {
+   "id": "gavryushkin2016.5",
+   "text": "Find a satisfactory characterisation of CAT(0) simplicial complexes, with an eye towards effectiveness properties.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 6, p. 208"
+  },
+  {
+   "id": "gavryushkin2016.6",
+   "text": "For the uniform measure mu_n of pairs of trees on n taxa whose geodesic is a cone path, what is its value in BHV space, tau-space and t-space, does the sequence converge, and what is its limit and its meaning?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 6, Problem 17, p. 208"
+  },
+  {
+   "id": "gavryushkin2016.7",
+   "text": "Extend t-space and its results from ultrametric trees to all time-trees and to sampled ancestor trees, and settle the efficiency of computation there.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 1, p. 198; Section 6, pp. 207-208"
+  },
+  {
+   "id": "gavryushkin2016.8",
+   "text": "Investigate in more detail why t-space geodesics often follow NNI-paths but not necessarily shortest NNI-paths (e.g. Between caterpillar trees).",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5.2, p. 207"
+  },
+  {
+   "id": "gavryushkin2016.9",
+   "text": "Test the geodesic and Fréchet-mean algorithms on simulated and real data sets, compare them with known algorithms, and determine what extra formal properties of a tree-space parameterisation are desirable.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 6, p. 208"
+  },
+  {
+   "id": "gavryushkin2016.10",
+   "text": "Can more efficient proposal mechanisms, such as Hamiltonian Monte Carlo, be employed in Bayesian analysis of phylogenetic data under a given parameterisation of tree space?",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 2 (Preliminaries), p. 198"
+  }
+ ],
+ "lean4-phylo-geometry/lin2017": [
+  {
+   "id": "lin2017.1",
+   "text": "Are geodesic triangles in orthant spaces always closed?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 3 (Geodesic triangles), Problem 9, p. 2022"
+  },
+  {
+   "id": "lin2017.2",
+   "text": "If geodesic triangles are always closed, is each geodesic polytope T a polyhedral complex with cells T_σ = T ∩ O_σ?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 3 (Geodesic triangles), after Problem 9, p. 2022"
+  },
+  {
+   "id": "lin2017.3",
+   "text": "Does the iterated computation of geodesics of Lemma 8, which approximates geodesic polytopes, converge?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 3 (Geodesic triangles), after Lemma 8, p. 2022"
+  },
+  {
+   "id": "lin2017.4",
+   "text": "How can tropical centroids be computed efficiently when the space M is a tropical linear space Trop(M), where a linear program must be solved on each maximal cone?",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 6 (Toward tropical statistics), after Proposition 26, p. 2035"
+  },
+  {
+   "id": "lin2017.5",
+   "text": "Develop the numerical computation of tropical regression planes (optimization problem (21) over the Dressian or tropical Grassmannian), using the blue rule as a subroutine, as a tropical analogue of principal component analysis in tree space.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 6 (Toward tropical statistics), after Example 29, p. 2036"
+  }
+ ],
+ "lean4-phylo-geometry/sturm2003": [
+  {
+   "id": "sturm2003.1",
+   "text": "Find a way, other than the inductive mean value S_n, of defining mean values of i.i.d. Random variables in a global NPC space that converges to a point characterized extrinsically (such as the minimizer of z ↦ E d²(z, Y₁)); none is known to the author.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 4 (Barycenters), Remark 4.8(iii), p. 373"
+  }
+ ],
+ "lean4-phylo-geometry/barden2013": [
+  {
+   "id": "barden2013.1",
+   "text": "Study central limit theorems for Fréchet means on the spaces of phylogenetic trees with more than four leaves, of which this paper's treatment of T_4 is presented as a first step.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 1 (Introduction), p. 3"
+  }
+ ],
+ "lean4-phylo-geometry/hotz2013": [
+  {
+   "id": "hotz2013.1",
+   "text": "Tease out the connection between stickiness of means of probability distributions with values in metric spaces and notions of negative curvature.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Introduction, p. 2241"
+  },
+  {
+   "id": "hotz2013.2",
+   "text": "Understand statistical sampling (laws of large numbers and central limit theorems for Fréchet means) on general topologically stratified spaces, such as phylogenetic tree spaces, shape spaces and spaces of covariance matrices, of which Euclidean open books are only the simplest local model.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Introduction, pp. 2240-2241"
+  }
+ ],
+ "lean4-phylo-geometry/bacak2014": [
+  {
+   "id": "bacak2014.1",
+   "text": "Is there an efficient algorithm for computing geodesics in the Hadamard manifold P(n, R) of symmetric positive definite matrices, which the paper's median and mean algorithms would need for diffusion tensor imaging?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 1 (Introduction), paragraph 'Diffusion tensor imaging', p. 1544"
+  },
+  {
+   "id": "bacak2014.2",
+   "text": "Is the closed convex hull of a finite set in a general Hadamard space compact (a positive answer would let the convergence results drop the assumption that the space is locally compact)?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 3, Remark 3.10, p. 1558"
+  }
+ ],
+ "lean4-phylo-geometry/benner2014": [
+  {
+   "id": "benner2014.1",
+   "text": "The variance of a sample of phylogenetic trees opens the way to generalizing variance-based studies of samples of phylogenetic trees, such as principal components analysis, in tree space.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 4 (Discussion), p. i539"
+  }
+ ],
+ "lean4-phylo-geometry/miller2015": [
+  {
+   "id": "miller2015.1",
+   "text": "Can the hypersurfaces bounding vistal cells in global NPC cubical complexes have components of arbitrarily high degree?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 3, Example 3.2, p. 64"
+  },
+  {
+   "id": "miller2015.2",
+   "text": "Use the stopping parameters K, N and ε of Sturm's algorithm, with Sturm's result, to set confidence intervals on the distance between the approximate and the true mean tree, a more sophisticated statistical analysis not undertaken in the paper.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 2.2, Remark 2.6, p. 63"
+  },
+  {
+   "id": "miller2015.3",
+   "text": "Find an efficient method to move through the vistal facets, or to prune the list of relevant ones, whose number is exponential in n even within one orthant, so as to speed up the calculation of the mean.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 3, Remark 3.36, p. 79"
+  },
+  {
+   "id": "miller2015.4",
+   "text": "What are optimality conditions for the Fréchet mean in tree space when it lies on orthant boundaries, where the gradient of the variance may vanish at non-optimal points?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 4.1, Remark 4.3, p. 81"
+  },
+  {
+   "id": "miller2015.5",
+   "text": "Develop better local search techniques and starting solutions for the descent method, perhaps a hybrid of Sturm's algorithm and descent methods, to improve the accuracy and reliability of computing the mean tree.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 4.2, after Algorithm 4.4, p. 82"
+  },
+  {
+   "id": "miller2015.6",
+   "text": "Is the topology of the species tree always a refinement of the topology of the Fréchet mean of the gene trees, i.e., does stickiness only collapse edges of the mean without adding extraneous ones?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5, Example 5.5, p. 85"
+  },
+  {
+   "id": "miller2015.7",
+   "text": "How best can species trees be reconstructed from gene trees?",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Section 5, Example 5.5, p. 85"
+  },
+  {
+   "id": "miller2015.8",
+   "text": "Extend the idea of vistal cells and the Descent Method from global NPC orthant spaces to global NPC cubical complexes, where polyhedrality is lost.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 6, Remark 6.20, p. 89"
+  },
+  {
+   "id": "miller2015.9",
+   "text": "Apply the statistics of global NPC orthant spaces to other settings, such as the global NPC orthant space generated by the compatibility graph of a computer network, to analyse relationships between its local network configurations.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 6, Example 6.18, p. 89"
+  }
+ ],
+ "lean4-phylo-geometry/barden2018": [
+  {
+   "id": "barden2018.1",
+   "text": "When the Fréchet mean lies in a stratum of co-dimension one, the limiting distribution of the sample Fréchet means is non-standard, so classical hypothesis tests cannot easily be adapted; develop hypothesis tests for this case.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 1 (Introduction), p. 101"
+  },
+  {
+   "id": "barden2018.2",
+   "text": "Apply the central limit theorems for sample Fréchet means in tree space T_m to phylogenetic trees.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 1 (Introduction), p. 101"
+  },
+  {
+   "id": "barden2018.3",
+   "text": "Give a complete description of the limiting behaviour of sample Fréchet means in T_m when the true Fréchet mean lies in a stratum of co-dimension two or more (including refining the incomplete picture for the cone point of T_4).",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5 (Strata of higher co-dimension), p. 128"
+  }
+ ],
+ "lean4-phylo-geometry/willis2019": [
+  {
+   "id": "willis2019.1",
+   "text": "How far does the distribution of the log-mapped trees depart from multivariate normality, and hence how well does the confidence procedure cover, for tree distributions more complex than the low-parameter cases simulated?",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 4 (Procedure), last paragraph, p. 239"
+  },
+  {
+   "id": "willis2019.2",
+   "text": "When normality is doubtful, is bootstrapping from the sampling distribution preferable to the normal approximation, given the tradeoff between a weakly violated assumption and failing to adjust for out-of-sample variability?",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 4 (Procedure), last paragraph, p. 239"
+  },
+  {
+   "id": "willis2019.3",
+   "text": "Conjecture: the uncertainty in each estimated tree used as a data point can be incorporated into the confidence-set procedure through the statistical framework of meta-analysis.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 7.2 (Extension to Incorporate Tree Uncertainty), p. 242"
+  },
+  {
+   "id": "willis2019.4",
+   "text": "Conjecture: ignoring the dependence between trees built from shared individuals is a second-order issue compared with violations of identicality and ignoring uncertainty in the estimated trees; modeling this dependence in the covariance estimate is left open.",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Section 7.4 (Tree Covariance), p. 242"
+  }
+ ],
+ "lean4-phylo-geometry/takazawa2022": [
+  {
+   "id": "takazawa2022.1",
+   "text": "Find an exact algorithm for the closure of the convex hull of finitely many points in T4 × R, and hence for the exact log-concave maximum likelihood estimator on two-dimensional tree space (only an approximation is given).",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 4, p. 8"
+  },
+  {
+   "id": "takazawa2022.2",
+   "text": "Whether the convex hull of a finite number of points in two-dimensional tree space T4 is closed is not known.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 4.2, p. 8"
+  },
+  {
+   "id": "takazawa2022.3",
+   "text": "Derive an algorithm for the log-concave maximum likelihood estimator on tree space of higher dimension, where finding the closure of convex hulls is the obstacle; only one- and two-dimensional (approximate) algorithms exist, covering at most four taxa.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 1 (Introduction), p. 2; Section 6 (Conclusion), p. 13"
+  },
+  {
+   "id": "takazawa2022.4",
+   "text": "Investigate whether the log-concave maximum likelihood estimator on tree space is consistent and, under misspecification, converges to the log-concave projection of the true density (the minimizer of Kullback–Leibler divergence), as in Euclidean space.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 6 (Conclusion), p. 13"
+  },
+  {
+   "id": "takazawa2022.5",
+   "text": "Introduce different shape constraints on densities on tree space to include other types of densities or to lessen the computational load, for instance densities that bend at the boundary beyond the one-dimensional case.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 6 (Conclusion), p. 13"
+  },
+  {
+   "id": "takazawa2022.6",
+   "text": "Carry out further simulation studies of the estimator in both well-modeled and misspecified cases.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 6 (Conclusion), p. 13"
+  },
+  {
+   "id": "takazawa2022.7",
+   "text": "Apply the method to biological data, for example via lower-dimensional representations of large trees obtained by grouping taxa irrelevant to the inconsistency of multiple trees, and compare its performance with existing methods.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 6 (Conclusion), p. 13"
+  },
+  {
+   "id": "takazawa2022.8",
+   "text": "Use the low-dimensional density estimates on large trees by combining them with tree-construction methods based on subtrees, in particular quartets and rooted triples.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 6 (Conclusion), p. 13"
+  },
+  {
+   "id": "takazawa2022.9",
+   "text": "Assess carefully whether the log-concavity assumption holds for the distribution of real tree data.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 6 (Conclusion), p. 13"
+  },
+  {
+   "id": "takazawa2022.10",
+   "text": "Improve the computational efficiency of the log-concave estimator so that it can be used with large datasets.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 6 (Conclusion), p. 13"
+  }
+ ],
+ "lean4-phylo-geometry/smith2022": [
+  {
+   "id": "smith2022.1",
+   "text": "Whether tree sets obtained from other kinds of data (such as molecular data) and other inference methods or optimality criteria occupy tree spaces with the same properties, so that the recommendations drawn from the morphological data sets studied here carry over, is left untested.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, Recommendations, p. 1268 (also Materials and Methods, p. 1256)"
+  }
+ ],
+ "lean4-phylo-geometry/penn2023": [
+  {
+   "id": "penn2023.1",
+   "text": "Make the algorithm fully differentiable by replacing the discrete label-shuffling step (Queue Shuffle) with a permutation distribution such as the Gumbel–Sinkhorn distribution.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, p. 7"
+  },
+  {
+   "id": "penn2023.2",
+   "text": "Scale the O(n^5) method beyond about a thousand taxa to tens of thousands, using parallel computation on GPUs.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, p. 7"
+  },
+  {
+   "id": "penn2023.3",
+   "text": "Use the continuous framework to explore topology and branch lengths jointly with efficient samplers (such as Hamiltonian Monte Carlo) in Bayesian phylogenetics.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, p. 7"
+  },
+  {
+   "id": "penn2023.4",
+   "text": "Extend the continuous path length formulation, based on balanced minimum evolution, to approximations of traditional phylogenetic likelihoods, in particular for Bayesian inference of tree topology.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, p. 7"
+  },
+  {
+   "id": "penn2023.5",
+   "text": "The authors conjecture that for flat (balanced) trees the number of possible orderings of a tree, at least 2^(n−1) in general, may be factorial in size.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Methods, subsection Orderings, p. 11"
+  },
+  {
+   "id": "penn2023.6",
+   "text": "Reduce further the cost of computing the continuous objective and its gradient (an expectation over all ordered trees, O(n^5) for the full Jacobian), which remains well above that of the FastME greedy approach.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Methods, subsection Computational Complexity, p. 14"
+  }
+ ],
+ "lean4-phylo-geometry/woodman2025": [
+  {
+   "id": "woodman2025.1",
+   "text": "Design a more sophisticated bridge proposal that accounts for the topological similarity between the proposed and destination trees and steers around singularities, so that bridges through high-codimension regions are accepted and inference scales to more taxa and more dispersed samples.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 9 (Discussion), third paragraph, p. 19; see also Section 7.4 (Scalability), p. 18"
+  },
+  {
+   "id": "woodman2025.2",
+   "text": "Develop more complex statistical models on BHV tree space, such as regression models and mixture models for clustering, with Brownian kernels as analogues of Gaussians and inference by adapted bridge algorithms.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 9 (Discussion), fourth paragraph, pp. 19–20"
+  },
+  {
+   "id": "woodman2025.3",
+   "text": "Develop theory for a wider class of stochastic processes on BHV tree space, such as Brownian motion with non-trivial covariance structure, to give more flexible families of distributions.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 9 (Discussion), fourth paragraph, p. 20"
+  },
+  {
+   "id": "woodman2025.4",
+   "text": "Adapt the bridge-based inference of diffusion means to other stratified spaces of trees, such as wald space, using approximate geodesic constructions where exact geodesics cannot be computed.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 9 (Discussion), fourth paragraph, p. 20"
+  },
+  {
+   "id": "woodman2025.5",
+   "text": "Find alternative methods for approximating the intractable integrals of this Bayesian inference that could replace the bridge-based framework.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 9 (Discussion), fourth paragraph, p. 20"
+  }
+ ],
+ "lean4-phylo-geometry/nye2011": [
+  {
+   "id": "nye2011.1",
+   "text": "How can the construction of principal paths be generalized beyond the restricted subclass of paths (simple lines), a restriction the author considers the more limiting of the two approximations made?",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 6 (Conclusion), p. 2737"
+  },
+  {
+   "id": "nye2011.2",
+   "text": "Construct higher-dimensional approximations to tree data, analogous to second and third principal components, which requires a theory of two-dimensional subsets (surfaces) of tree-space containing the geodesic between any two of their points.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 6 (Conclusion), p. 2737"
+  },
+  {
+   "id": "nye2011.3",
+   "text": "Assign an empirical p-value to the proportion of variance of a principal line by carrying out PCA on samples simulated from an isotropic random walk in tree-space, as a test for significant departure from isotropy.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 6 (Conclusion), p. 2737"
+  },
+  {
+   "id": "nye2011.4",
+   "text": "Study distributions on tree-space arising from population-genetic effects on gene phylogenies in the context of tree-space geometry, and possibly obtain the sampling theory of principal lines under PCA for them.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 6 (Conclusion), p. 2737"
+  }
+ ],
+ "lean4-phylo-geometry/feragen2013": [
+  {
+   "id": "feragen2013.1",
+   "text": "How should principal components be defined and computed in tree-space?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 1 (Introduction, Background and Related Work), p. 75; also the abstract"
+  },
+  {
+   "id": "feragen2013.2",
+   "text": "Find the optimal geodesic segment PC1, the minimiser over pairs of endpoint trees of the sum of squared distances of the data to their projections onto the geodesic joining them (eq. 2).",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 3.2 (Analysis of Variance: Tree-Space PCA), p. 79"
+  },
+  {
+   "id": "feragen2013.3",
+   "text": "Find exact algorithms for the tree-space statistics defined in the paper, such as PCA and LDA, and develop further how tree-space statistics should ideally be defined.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5 (Discussion and Conclusion), p. 84"
+  },
+  {
+   "id": "feragen2013.4",
+   "text": "Handle small sample sizes, for which set statistics need a large dataset discretising tree-space, by sampling methods in tree-space such as those of Nye, ideally initialised by the original data set.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 5 (Discussion and Conclusion), p. 84"
+  },
+  {
+   "id": "feragen2013.5",
+   "text": "Develop methods that use larger parts of anatomical trees than the segmental level, by heuristics for computing distances between large unordered trees or by alternative distance measures.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5 (Discussion and Conclusion), p. 84"
+  }
+ ],
+ "lean4-phylo-geometry/nye2014": [
+  {
+   "id": "nye2014.1",
+   "text": "Construct second and higher order principal components in treespace, which requires an analogue of a plane or other 2-dimensional surface in treespace, for example by projecting the data onto the convex hull of a configuration of three points.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 4.2 (Further Research), p. 314"
+  },
+  {
+   "id": "nye2014.2",
+   "text": "Find out whether completely different objects, not necessarily based on the geodesic geometry, form better low-dimensional descriptors of distributions of phylogenies.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 4.2 (Further Research), p. 314"
+  },
+  {
+   "id": "nye2014.3",
+   "text": "Develop a probabilistic model and a fuller theory of distributions on treespace to replace the least squares formulation of principal geodesic analysis.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 4.2 (Further Research), p. 314"
+  }
+ ],
+ "lean4-phylo-geometry/nye2017": [
+  {
+   "id": "nye2017.1",
+   "text": "Characterize convex hulls in tree space geometrically; several fundamental questions about them remain unanswered (for instance their dimension, which for three points can be arbitrarily high as the number of leaves grows).",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 2·3 (Convex hulls), p. 908"
+  },
+  {
+   "id": "nye2017.2",
+   "text": "Adapt the algorithms for computing the Fréchet mean in tree space and for projecting onto its locus to allow negative weights, which would make a nested principal component analysis possible in tree space.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 6 (Discussion), p. 920"
+  },
+  {
+   "id": "nye2017.3",
+   "text": "Fit higher-order principal components (k = 3 and beyond), whose computational burden is larger, to bound the additional variance they explain even when a global minimum is not found.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 6 (Discussion), p. 921"
+  },
+  {
+   "id": "nye2017.4",
+   "text": "Assess uncertainty in estimated principal components by bootstrap methods, either resampling the data or perturbing the projected points by random walks, which is computationally expensive.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 6 (Discussion), p. 921"
+  },
+  {
+   "id": "nye2017.5",
+   "text": "Obtain analytical results about uncertainty of principal components in tree space, such as proving validity of the bootstrap procedure or establishing confidence regions, which needs asymptotic theory on the space of configurations of the vertices V.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 6 (Discussion), p. 921"
+  },
+  {
+   "id": "nye2017.6",
+   "text": "Include more information in the graphical representation of the results, such as distances of data points from their projections, the principal geodesic, and proximity of points to orthant boundaries.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 6 (Discussion), p. 921"
+  },
+  {
+   "id": "nye2017.7",
+   "text": "Prove convergence of the geometric projection algorithm (Algorithm 3) and study its properties, including its use on any geodesic metric space such as Riemannian manifolds.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 6 (Discussion), p. 921"
+  }
+ ],
+ "lean4-phylo-geometry/speyer2004": [
+  {
+   "id": "speyer2004.1",
+   "text": "Give a complete description of the tropical Grassmannian 𝒢_{d,n} in the general case d ≥ 3 and n − d ≥ 3, beyond the computed case 𝒢_{3,6}.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 3 (Results on the tropical Grassmannian), p. 394"
+  }
+ ],
+ "lean4-phylo-geometry/lin2018": [
+  {
+   "id": "lin2018.1",
+   "text": "If a sample in the space U_N of equidistant trees has a unique tropical Fermat–Weber point, is that point always the all-one metric 1?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 4 (Fermat–Weber points within treespaces), Conjecture 23, p. 1243"
+  },
+  {
+   "id": "lin2018.2",
+   "text": "What is the time complexity, in m and n, of computing the set of tropical Fermat–Weber points of a sample of m points in R^n/R1, and is there a polynomial-time algorithm for the vertices of its polytope?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 6 (Computing the Fermat–Weber points under the tropical metric), Question 28, p. 1244"
+  },
+  {
+   "id": "lin2018.3",
+   "text": "What are the facets of the polytope of all tropical Fermat–Weber points of a given sample, and how many are there, i.e., what is the minimal set of inequalities defining it?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 6 (Computing the Fermat–Weber points under the tropical metric), Question 29, p. 1244"
+  },
+  {
+   "id": "lin2018.4",
+   "text": "Compare the set of all tropical Fermat–Weber points with summary or consensus trees, such as the majority-rules consensus tree, and with the Fréchet mean over treespaces.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 6 (Computing the Fermat–Weber points under the tropical metric), last paragraph, p. 1244"
+  }
+ ],
+ "lean4-phylo-geometry/yoshida2019": [
+  {
+   "id": "yoshida2019.1",
+   "text": "Under what conditions is the Stiefel tropical linear space defined by points of a tropical linear space L_p itself contained in L_p, which would extend the methods to ultrametrics?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Sect. 3 (after Lemma 7), p. 584; restated in Sect. 7 Discussion, p. 596"
+  },
+  {
+   "id": "yoshida2019.2",
+   "text": "Do tropical principal components (as Stiefel tropical linear spaces or as tropical polytopes) have the nested structure of classical principal components, and can they be defined so that the containment holds?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Sect. 3, p. 584; Sect. 7 Discussion, pp. 595–596"
+  },
+  {
+   "id": "yoshida2019.3",
+   "text": "Can the approximative algorithms for second-order tropical PCA be improved by sampling methods other than uniform sampling, such as Metropolis–Hastings or Gibbs sampling?",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Sect. 7 Discussion, p. 596"
+  },
+  {
+   "id": "yoshida2019.4",
+   "text": "How can one construct a best-fit Stiefel tropical linear space of a given dimension in general (beyond the exact solution for the best-fit tropical hyperplane of e points)?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Sect. 7 Discussion, p. 596"
+  },
+  {
+   "id": "yoshida2019.5",
+   "text": "Is there a more efficient way to compute projections onto tropical linear spaces than enumerating all fixed-size subsets?",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Sect. 7 Discussion, p. 596"
+  },
+  {
+   "id": "yoshida2019.6",
+   "text": "Why does the locus of the weighted Fréchet mean under the BHV metric leave several wide open areas in the Apicomplexa projections, while the tropical projections do not?",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Sect. 6 Apicomplexa Genome, p. 595"
+  }
+ ],
+ "lean4-phylo-geometry/page2020": [
+  {
+   "id": "page2020.1",
+   "text": "Conjecture 3.6: for a sample of ultrametric trees there exists a tropical Fermat–Weber point in U_m contained in the (t − 1)th-order tropical principal polytope of the dataset for 1 ≤ t ≤ (e − 1); straightforward for m = 3, open for larger m or specific t and n.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 3, Conjecture 3.6, p. 4593"
+  },
+  {
+   "id": "page2020.2",
+   "text": "Improve the efficiency and effectiveness of the tropical MCMC implementation, by streamlining its R code and improving the heating and cooling of the MCMC function.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 7 (Discussion), p. 4597"
+  },
+  {
+   "id": "page2020.3",
+   "text": "Determine the best starting set of trees for the tropical triangle in the MCMC search.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 7 (Discussion), p. 4597"
+  },
+  {
+   "id": "page2020.4",
+   "text": "Make the visualization of tropical PCA results clearer, for instance by identifying the tree topologies corresponding to tropical line segments in the plots and by producing three-dimensional plots.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 7 (Discussion), pp. 4597-4598"
+  },
+  {
+   "id": "page2020.5",
+   "text": "Gain a better understanding of tropical tree space and of the mapping of the space to tree topologies, to enable further application of tropical PCA to phylogenetics.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 7 (Discussion), p. 4598"
+  }
+ ],
+ "lean4-phylo-geometry/comaneci2024": [
+  {
+   "id": "comaneci2024.1",
+   "text": "Does the symmetric tropical distance function on the space of equidistant trees give rise to a regular consensus method, as the asymmetric tropical distance does?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 1 (Introduction), p. 814; Section 5.2, p. 832; Section 5.3, p. 835; Section 6 (Conclusion), p. 836"
+  },
+  {
+   "id": "comaneci2024.2",
+   "text": "Analyse in more detail why the running time of the tropical median consensus computation is non-monotone in the number of leaves and spikes for values of m with large gcd(m, n(n−1)/2), which Corollary 19 suggests.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 5.3 (Computational experiments), p. 835"
+  }
+ ],
+ "lean4-phylo-geometry/bhatt2026": [
+  {
+   "id": "bhatt2026.1",
+   "text": "Extend the comparison of topology sampling frequencies (2-adic sampling with Algorithm 2 against the tropical Hit-and-Run variants, such as Vertex HAR) to other values of p and to larger numbers of leaves.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 2.2, p. 25 (and caption of Fig. 5, p. 26)"
+  },
+  {
+   "id": "bhatt2026.2",
+   "text": "Develop biologically meaningful sampling strategies in tropical space, since uniform draws in the open Grassmannian produce highly unbalanced trees unlike Yule or coalescent models.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 4 (Conclusions), p. 28"
+  },
+  {
+   "id": "bhatt2026.3",
+   "text": "Connect tropical geometry with stochastic models of evolution.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 4 (Conclusions), p. 28"
+  },
+  {
+   "id": "bhatt2026.4",
+   "text": "Explore the use of tropical optimization techniques in phylogenetic inference.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 4 (Conclusions), p. 28"
+  },
+  {
+   "id": "bhatt2026.5",
+   "text": "What is the biological interpretation of the tropical metric on tree space, which remains less clear than that of the BHV, SPR or RF distances?",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 4 (Conclusions), p. 28"
+  }
+ ],
+ "lean4-phylo-geometry/monod2026": [
+  {
+   "id": "monod2026.1",
+   "text": "Identify non-uniform probability distributions (for instance tropical Gaussian distributions) on palm tree space, the space of phylogenetic trees with the tropical metric.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Sect. 6 (Discussion), p. 27 of the online-first PDF"
+  },
+  {
+   "id": "monod2026.2",
+   "text": "Adapt existing techniques for data analysis on positively curved spaces with non-unique geodesics (manifold learning, shape statistics, Wasserstein spaces, information geometry) to statistical analysis in palm tree space.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Sect. 6 (Discussion), p. 28 of the online-first PDF"
+  },
+  {
+   "id": "monod2026.3",
+   "text": "Reinterpret existing statistical methods in terms of the tropical metric, so that a wider array of exact analyses becomes available to phylogenetic research.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Sect. 6 (Discussion, Future Work), p. 28 of the online-first PDF"
+  },
+  {
+   "id": "monod2026.4",
+   "text": "Find explicit parametric probability distributions on palm tree space with which to reinterpret classical probability-based statistical approaches on sets of phylogenetic trees, for example via the central limit theorem.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Sect. 6 (Discussion, Future Work), p. 28 of the online-first PDF"
+  },
+  {
+   "id": "monod2026.5",
+   "text": "Formally define and compute tropical Fréchet means and determine the extent of their stickiness.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Sect. 6 (Discussion, Future Work), p. 28 of the online-first PDF"
+  },
+  {
+   "id": "monod2026.6",
+   "text": "Carry out a complete and systematic comparative study of palm tree space and BHV space.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Sect. 6 (Discussion, Future Work), p. 28 of the online-first PDF"
+  }
+ ],
+ "lean4-phylo-geometry/kim2000": [
+  {
+   "id": "kim2000.1",
+   "text": "How does the geometry of phylogenetic estimation for one number of taxa relate to that for another number of taxa (the dimension grows as a product, suggesting a tensor product space structure whose details remain to be worked out)?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Summary, p. 74"
+  },
+  {
+   "id": "kim2000.2",
+   "text": "Can two different tree topologies yield exactly the same character-pattern probabilities when no internal edge has length zero, that is, do tree model manifolds intersect nontrivially in the character simplex (the question to which, the author says, many questions on estimability and consistency reduce; the paper cites Chang (1996) for a separable class and Steel et al. (1994) for mixtures)?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Geometry of Model Manifolds, p. 64; Consistency and Separation of Tree Topologies, p. 71"
+  },
+  {
+   "id": "kim2000.3",
+   "text": "How many polynomial equations (phylogenetic invariants) are required to describe a tree model manifold implicitly, beyond the codimension lower bound, and do the elimination-ideal invariants describe it exactly, which the author says must be examined model by model?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Phylogenetic Invariants, p. 67"
+  }
+ ],
+ "lean4-phylo-geometry/moulton2004": [
+  {
+   "id": "moulton2004.1",
+   "text": "Study further the connection between the edge-product space E(X) and tree-indexed Markov processes, E(X) being homeomorphic to the quotient of edge-weighted trees that induce the same Markov process at the leaves for a fixed rate matrix.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Sect. 1 (Introduction), p. 711"
+  },
+  {
+   "id": "moulton2004.2",
+   "text": "Is there a good characterization of when an arbitrary subset of the Tuffley poset S(X) has a lower bound?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Sect. 4 (Structural properties of the Tuffley poset), p. 720"
+  },
+  {
+   "id": "moulton2004.3",
+   "text": "Determine further structural properties of the Tuffley poset, including its Möbius function and the characterizations of when a pair of its elements has an upper or a lower bound.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Sect. 4 (Structural properties of the Tuffley poset), p. 720"
+  },
+  {
+   "id": "moulton2004.4",
+   "text": "Describe the edge-product space E(X) up to homeomorphism, for instance by deciding whether its cell decomposition C_X is regular, which would make E(X) homeomorphic to the order complex of S(X) (known only for |X| ≤ 3, and for |X| ≤ 4 via recursive coatom orderings).",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Sect. 5 (Topology of the edge-product space), p. 722"
+  }
+ ],
+ "lean4-phylo-geometry/garba2021": [
+  {
+   "id": "garba2021.1",
+   "text": "Explain why parts of the subspace of wald space containing trees with infinitely long edges appear repulsive and are avoided by geodesics, for instance through curvature calculations at such points.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Sect. 6 (Discussion), p. 30"
+  },
+  {
+   "id": "garba2021.2",
+   "text": "Prove that wald space is a geodesic metric space for the two intrinsic information metrics (every pair of points joined by a distance-realizing path), not only a length space.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Sect. 6 (Discussion), p. 30"
+  },
+  {
+   "id": "garba2021.3",
+   "text": "Establish convergence properties of the symmetrized algorithm that constructs information geodesics in wald space through the embedding in the space of covariance matrices.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Sect. 6 (Discussion), p. 30"
+  },
+  {
+   "id": "garba2021.4",
+   "text": "Evaluate the computational cost of the geodesic construction as the number of taxa N grows, and adapt existing algorithms of computational Riemannian geometry to wald space for better performance.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Sect. 6 (Discussion), p. 30"
+  },
+  {
+   "id": "garba2021.5",
+   "text": "Develop methods to compute a Fréchet mean under an intrinsic information metric in wald space, and settle its existence and uniqueness in view of the curvature calculations.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Sect. 6 (Discussion), p. 30"
+  },
+  {
+   "id": "garba2021.6",
+   "text": "Investigate the properties of the extrinsic mean tree obtained by projecting the unique intrinsic Fréchet mean in the space of covariance matrices back into wald space.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Sect. 6 (Discussion), p. 30"
+  },
+  {
+   "id": "garba2021.7",
+   "text": "Test whether the information metrics are better suited than BHV and tropical metrics for statistical tasks such as hypothesis testing, and whether moving along information geodesics improves searches over tree space.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Sect. 6 (Discussion), p. 31"
+  }
+ ],
+ "lean4-phylo-geometry/lueg2024": [
+  {
+   "id": "lueg2024.1",
+   "text": "Are all points on any geodesic in wald space between two trees also trees?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 6 (Discussion), conjecture (1), p. 43"
+  },
+  {
+   "id": "lueg2024.2",
+   "text": "Do geodesics between trees in the same grove stay within the closure of that grove?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 6 (Discussion), conjecture (2), p. 43"
+  },
+  {
+   "id": "lueg2024.3",
+   "text": "Is the disconnected forest F∞ repulsive, in the sense that the only geodesics passing through it have an end point there?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 6 (Discussion), conjecture (3), p. 43"
+  },
+  {
+   "id": "lueg2024.4",
+   "text": "Is wald space a truncated topological cone, and how is this to be formulated precisely?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 6 (Discussion), p. 42, and open problem (4), p. 43"
+  },
+  {
+   "id": "lueg2024.5",
+   "text": "Does Whitney condition (B) hold at the grove boundaries of wald space?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 3.3, after Theorem 3.3.5, p. 32; Section 6 (Discussion), p. 42, and open problem (5), p. 43"
+  },
+  {
+   "id": "lueg2024.6",
+   "text": "Is wald space uniquely geodesic, or can exact non-unique geodesics be constructed, and what is then the structure of cut loci?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 6 (Discussion), open problem (6), p. 43"
+  },
+  {
+   "id": "lueg2024.7",
+   "text": "Do wald space groves feature both positive and negative sectional curvatures, both becoming unbounded on approaching the vantage point F∞?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5.2, Conjecture 5.2.2(i), p. 40"
+  },
+  {
+   "id": "lueg2024.8",
+   "text": "When approaching the infinitely far away boundary of the space P of symmetric positive definite matrices from within wald space, do some Alexandrov curvatures tend to negative infinity?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5.2, Conjecture 5.2.2(ii), p. 40"
+  }
+ ],
+ "lean4-phylo-geometry/grindstaff2019": [
+  {
+   "id": "grindstaff2019.1",
+   "text": "Can the parameters alpha_T and p_T be turned into a quantitative test of compatibility, with a threshold deciding whether a set of trees is sampled from mutually compatible phylogenies, given that p_alpha admits no uniform statistical interpretation and that a probabilistic framework for random trees on different leaf sets would be needed to give the thresholding tests significance?",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 6 (Future work), item (1), p. 718; also Section 1, p. 694"
+  },
+  {
+   "id": "grindstaff2019.2",
+   "text": "Extend results such as Proposition 5.6 and Lemma 5.7 to arbitrary distances, which requires relaxations that include orthants adjacent to those in the support of E_T (relaxations exceeding the boundaries of the supporting orthants).",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 6, item (2), p. 718; also Section 1, p. 694"
+  },
+  {
+   "id": "grindstaff2019.3",
+   "text": "Relax the connection cluster C_T^N to include orthants whose projection agrees with S(T_r) for a majority of the trees rather than all, extending the definitions, computations and parameters to tree sets that need not be combinatorially compatible.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 6, item (2), p. 718; also Section 1, pp. 693-694"
+  },
+  {
+   "id": "grindstaff2019.4",
+   "text": "Extend extension spaces, their relaxations and their intersections to tree sets including unresolved (nonbinary) trees, where the results of section 3 should carry over but sections 4 and 5 present some challenge.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 6, item (3), p. 718; also Section 3, p. 699"
+  }
+ ],
+ "lean4-phylo-geometry/collienne2021": [
+  {
+   "id": "collienne2021.1",
+   "text": "Characterise the complexity of the shortest path problem RNNI(ρ)-SP in terms of the weight ρ of rank moves, which is NP-hard for ρ = 0 and quadratic for ρ = 1.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 4 (For what ρ is RNNI(ρ)-SP polynomial?), Problem 1, p. 14; also proposed in the introduction, p. 4"
+  },
+  {
+   "id": "collienne2021.2",
+   "text": "For which values of ρ does the graph RNNI(ρ) have the cluster property, and how do those values compare with the values of ρ for which RNNI(ρ)-SP is efficient?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5 (Additional open problems), question (1), p. 17"
+  },
+  {
+   "id": "collienne2021.3",
+   "text": "What is the complexity of the shortest path problem in other rearrangement-based graphs on ranked leaf-labelled trees, such as the ranked SPR graph and the ranked TBR graph?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5 (Additional open problems), question (2), p. 17"
+  },
+  {
+   "id": "collienne2021.4",
+   "text": "Can the RNNI results be used to establish whether computing geodesics between trees with real-valued node heights (in t-space) is polynomial-time solvable?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5 (Additional open problems), question (3), p. 17"
+  }
+ ],
+ "lean4-phylo-geometry/collienne2021-discrete": [
+  {
+   "id": "collienne2021-discrete.1",
+   "text": "Can distances between caterpillar trees in DCTm be computed in time O(√n log n), as the paper achieves for caterpillar trees in RNNI?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 4.2 (Caterpillar trees), p. 14"
+  },
+  {
+   "id": "collienne2021-discrete.2",
+   "text": "Is there an algorithm that computes the distance between any two trees in DCTm with better running time than FindPath+ (O(mn)), for instance via an invariant that determines the distance without computing a shortest path?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5 (Conclusion and future research questions), p. 23; also Section 4.3, p. 22"
+  },
+  {
+   "id": "collienne2021-discrete.3",
+   "text": "Study the space of discrete coalescent trees in which rank moves and NNI moves have different weights, combining the DCTm generalisation with the RNNI(ρ) generalisation of RNNI.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5 (Conclusion and future research questions), pp. 23–24"
+  },
+  {
+   "id": "collienne2021-discrete.4",
+   "text": "No algorithm for computing shortest paths or distances in t-space, the space of time-trees with real-valued node times, is known.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5 (Conclusion and future research questions), p. 24"
+  },
+  {
+   "id": "collienne2021-discrete.5",
+   "text": "Find a way to discretise time-trees so that DCTm distances can be used to approximate distances between time-trees in t-space, given that the choice of discretisation drives the complexity of computing shortest paths.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5 (Conclusion and future research questions), p. 24"
+  }
+ ],
+ "lean4-phylo-geometry/berling2024": [
+  {
+   "id": "berling2024.1",
+   "text": "Given a set S of m trees in the RNNI space with m > n (the number of leaves), how many mean trees can S have?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 4 (Discussion), problem 1(a), p. 10"
+  },
+  {
+   "id": "berling2024.2",
+   "text": "Can a mean tree of a set S of m trees in the RNNI space (m > n) be computed in time polynomial in m?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 4 (Discussion), problem 1(b), p. 10"
+  },
+  {
+   "id": "berling2024.3",
+   "text": "Can all mean trees of a set S of m trees in the RNNI space be computed in time polynomial in m, assuming the number of mean trees of S is polynomial in m?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 4 (Discussion), problem 1(c), p. 10"
+  },
+  {
+   "id": "berling2024.4",
+   "text": "Can the running time of the CENTROID algorithm be improved, that is, is there a faster algorithm for approximating mean trees in the RNNI space?",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 4 (Discussion), after problem 1, p. 10"
+  },
+  {
+   "id": "berling2024.5",
+   "text": "Is the branch length annotation used for the ranked mean (centroid) tree in the RNNI space statistically consistent?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 4 (Discussion), problem 2(a), p. 10"
+  },
+  {
+   "id": "berling2024.6",
+   "text": "Is there a better way to annotate the branch lengths of the mean tree in the RNNI space?",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 4 (Discussion), problem 2(b), p. 10"
+  },
+  {
+   "id": "berling2024.7",
+   "text": "Which properties (locality, a well-defined betweenness, smoothness of the probability distributions) should a treespace possess to be suitable for statistical analyses, depending on the use case?",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 4 (Discussion), p. 10"
+  }
+ ],
+ "lean4-phylo-geometry/valdezcabrera2025": [
+  {
+   "id": "valdezcabrera2025.1",
+   "text": "Construct and study Fréchet means of the extension spaces of a collection of trees with non-identical leaf sets, as a measure of their compatibility (a supertree summarizing them).",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section VII (Discussion), second paragraph, p. 625"
+  },
+  {
+   "id": "valdezcabrera2025.2",
+   "text": "Conjecture: although minimal-distance paths between extension spaces need not be unique, Fréchet means of extension spaces may often be unique in applied data.",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Section VII (Discussion), second paragraph, p. 625"
+  },
+  {
+   "id": "valdezcabrera2025.3",
+   "text": "Conjecture: the distance between extension spaces is more robust to topological perturbations (SPR, TBR moves) than typical bipartition-based tree distances; its formal investigation is left to future study.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section VII (Discussion), fourth paragraph, p. 625"
+  },
+  {
+   "id": "valdezcabrera2025.4",
+   "text": "Improve the algorithm's runtime by excluding provably suboptimal orthant pairs: develop formal exclusion criteria and a greedy, iterative prune-and-regraft search, starting from the hypothesis that orthant pairs maximizing common edges while attaching new leaves to long uncommon edges most likely contain the solution.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section VII (Discussion), last paragraph, p. 626"
+  }
+ ],
+ "lean4-phylo-geometry/valdezcabrera2026": [
+  {
+   "id": "valdezcabrera2026.1",
+   "text": "Find a systematic way to select promising sequences of leaf subsets for the geodesic algorithm that still guarantees inclusion of the optimal sequence, avoiding the O(2^{n^2}) exhaustive search.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 4.4 (An algorithm to compute geodesics), end, p. 25"
+  },
+  {
+   "id": "valdezcabrera2026.2",
+   "text": "Adapt the Owen–Provan geodesic algorithm to classify edges efficiently into those preventing prunings and those belonging to the lower trees, giving an efficient partition of the leaf set and a faster algorithm for towering distances.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5 (Discussion), fifth paragraph, pp. 26–27"
+  },
+  {
+   "id": "valdezcabrera2026.3",
+   "text": "Conjecture: towering geodesics are unique almost surely, for example for trees drawn from an absolutely continuous measure with full support on Towering space.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5 (Discussion), sixth paragraph, p. 27"
+  },
+  {
+   "id": "valdezcabrera2026.4",
+   "text": "Develop analytical tools in Towering space, such as Fréchet means and principal paths.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5 (Discussion), sixth paragraph, p. 27"
+  },
+  {
+   "id": "valdezcabrera2026.5",
+   "text": "Conjecture: an implementation of even the preliminary towering-distance algorithm of Section 4.4 will be faster than the fastest current algorithms for distances between extension spaces.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 5 (Discussion), seventh paragraph, p. 27"
+  }
+ ],
+ "lean4-phylo-geometry/robinson1971": [
+  {
+   "id": "robinson1971.1",
+   "text": "Extend the computation of the probability that two randomly chosen trees are at most s crossovers apart beyond s ≤ 3: the exact method should still be feasible for s = 4, but for larger s Monte Carlo methods appear necessary (and the upper bounds given for w_s are rough).",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 2 (Crossovers), closing discussion, p. 118"
+  },
+  {
+   "id": "robinson1971.2",
+   "text": "How can the crossover distance between two given trees be determined, other than by constructing a chain of trees from one to the other and proving (tediously) that it is of minimum length?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 2 (Crossovers), closing discussion, p. 118"
+  },
+  {
+   "id": "robinson1971.3",
+   "text": "Use the crossover distance and the chance probabilities, with such future extensions as may be warranted, to estimate the accuracy of tree-reconstruction methods by testing them on synthetic models of evolution or on the few examples whose actual evolution is known.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 2 (Crossovers), closing discussion, p. 118"
+  }
+ ],
+ "lean4-phylo-geometry/robinson1981": [
+  {
+   "id": "robinson1981.1",
+   "text": "Determine the numbers of phylogenetic trees obtainable from a given tree by single α- and α⁻¹-operations and by combinations of them, which are needed for the probability that two phylogenetic trees are at most a given distance apart.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 4 (An Example), p. 146"
+  },
+  {
+   "id": "robinson1981.2",
+   "text": "Be able to say when the agreement between two phylogenetic trees, measured by the distance, is significant at a given probability level.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5 (Conclusion), p. 146"
+  }
+ ],
+ "lean4-phylo-geometry/hein1996": [
+  {
+   "id": "hein1996.1",
+   "text": "Improve the approximation ratio 3 of the polynomial-time algorithm for the subtree-transfer distance between two trees (no polynomial-time approximation scheme is possible, since the problem is MAX SNP-hard).",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5.2 (An approximation algorithm of ratio 3), end, p. 169"
+  }
+ ],
+ "lean4-phylo-geometry/li1996": [
+  {
+   "id": "li1996.1",
+   "text": "Is the NNI distance between two trees computable in polynomial time, or is computing it NP-complete, for labeled and for unlabeled trees?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Computing the nni-distance, p. 465; Conclusion, p. 467"
+  },
+  {
+   "id": "li1996.2",
+   "text": "Can the discontinuity shown in Lemma 3 (the shape of a shortest NNI path depends on whether two subtrees lie within a certain linear distance) be exploited to prove that computing the NNI distance is NP-complete?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Computing the nni-distance, p. 466"
+  },
+  {
+   "id": "li1996.3",
+   "text": "Can the NNI distance be approximated within a constant factor (the paper gives a log n + O(1) factor)?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Conclusion, p. 467"
+  }
+ ],
+ "lean4-phylo-geometry/rodrigues2001": [
+  {
+   "id": "rodrigues2001.1",
+   "text": "Improve the approximation ratio for the maximum agreement forest problem by designing a set of transactions, one per case, each performing at most k cuts and eliminating at least p links (which would guarantee ratio k/p), possibly using the concept of barriers.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5 (Final Remarks), p. 169"
+  }
+ ],
+ "lean4-phylo-geometry/allen2001": [
+  {
+   "id": "allen2001.1",
+   "text": "Conjecture 3.5: replacing a chain of pendant subtrees common to both trees by three correctly oriented new leaves (Rule 2) preserves the SPR distance between two unrooted binary trees.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 3.1.2 (Conjecture 3.5), p. 13"
+  },
+  {
+   "id": "allen2001.2",
+   "text": "The Parameterized SPR-Distance Problem (whether one unrooted binary tree can be turned into another by at most k SPR operations) is conjectured to be fixed-parameter tractable, which would follow from Conjecture 3.5 by the argument of Theorem 3.8.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 1 (Introduction), p. 2; Section 3.1.3, after Theorem 3.8, p. 15"
+  },
+  {
+   "id": "allen2001.3",
+   "text": "What is the computational complexity of computing the SPR distance between two unrooted binary trees (the authors suspect it is NP-hard, since the earlier proof rests on an incorrect lemma)?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 3 (Complexity of Computing Distances Between Evolutionary Trees), pp. 9–10"
+  }
+ ],
+ "lean4-phylo-geometry/nakhleh2003": [
+  {
+   "id": "nakhleh2003.1",
+   "text": "Develop further measures, algorithms and tools for evaluating phylogenetic network reconstruction, and test more network reconstruction methods on a wider range of data than this study could (only one network method ran, on limited data).",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Sect. 7 (Conclusions), p. 325 (PDF page 12)"
+  }
+ ],
+ "lean4-phylo-geometry/choy2004": [
+  {
+   "id": "choy2004.1",
+   "text": "Determine the computational complexity of MASN restricted to two level-f phylogenetic networks when f is unbounded.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5 (Final remarks), p. 146"
+  },
+  {
+   "id": "choy2004.2",
+   "text": "If MASN on two level-f networks with unbounded f is NP-hard, can it be approximated efficiently in polynomial time?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5 (Final remarks), p. 146"
+  },
+  {
+   "id": "choy2004.3",
+   "text": "Can the running time of the O(n²) algorithm for MASN on two level-1 phylogenetic networks be improved?",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5 (Final remarks), p. 146"
+  }
+ ],
+ "lean4-phylo-geometry/christiansen2005": [
+  {
+   "id": "christiansen2005.1",
+   "text": "Can the O(n^2 d^2) time algorithm for the quartet distance between trees of arbitrary degree be improved by removing one or both factors of d?",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 4 (Conclusions), p. 88"
+  },
+  {
+   "id": "christiansen2005.2",
+   "text": "Can the ideas of the O(n log n) time quartet distance algorithm of Brodal et al. For binary trees be adapted to trees of arbitrary degree?",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 4 (Conclusions), p. 88"
+  }
+ ],
+ "lean4-phylo-geometry/chataigner2005": [
+  {
+   "id": "chataigner2005.1",
+   "text": "Improve the approximation ratios of the steps of the algorithm, whose overall ratio 8 for MAF on k binary trees is worse than the ratio k + 1 of Hein et al. For small k.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 4 (Conclusion), p. 244"
+  },
+  {
+   "id": "chataigner2005.2",
+   "text": "Can the result (constant-ratio approximation, MAXSNP-completeness of MAF on k trees) be extended to bounded-degree trees? Preliminary research suggests it can.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 4 (Conclusion), p. 244"
+  }
+ ],
+ "lean4-phylo-geometry/bordewich2005": [
+  {
+   "id": "bordewich2005.1",
+   "text": "What is the computational complexity of computing the (unrooted) subtree prune and regraft (uSPR) distance between two binary phylogenetic X-trees? The authors expect it to be NP-hard.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 1 (Introduction), p. 412"
+  },
+  {
+   "id": "bordewich2005.2",
+   "text": "Is computing the uSPR distance between two binary phylogenetic X-trees fixed parameter tractable when parameterised by the uSPR distance, as the NNI and TBR distances are?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 3 (Fixed Parameter Tractability), p. 415"
+  },
+  {
+   "id": "bordewich2005.3",
+   "text": "Does the chain reduction rule of Allen and Steel (Rule 2: replace any chain of pendant subtrees common to both trees by three new leaves) preserve the uSPR distance?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 3 (Fixed Parameter Tractability), p. 415"
+  }
+ ],
+ "lean4-phylo-geometry/cardona2008-distance": [
+  {
+   "id": "cardona2008-distance.1",
+   "text": "Use the µ-representation of networks to define alignments between phylogenetic networks that display at a glance the differences between alternative evolutionary histories.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 7 (Conclusions), p. 1488"
+  },
+  {
+   "id": "cardona2008-distance.2",
+   "text": "Implement efficiently the generation of all semi-binary tree-sibling time consistent (sbTSTC) networks on a given set of taxa, for a forthcoming release of BioPerl.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 7 (Conclusions), p. 1488"
+  }
+ ],
+ "lean4-phylo-geometry/cardona2009-comparison": [
+  {
+   "id": "cardona2009-comparison.1",
+   "text": "Characterize the sets of sequences whose evolution can be explained by a tree-child phylogenetic network, give an algorithm to reconstruct such a network, and determine the computational complexity of these problems.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 7 (Conclusion), p. 567"
+  },
+  {
+   "id": "cardona2009-comparison.2",
+   "text": "Can the mu-distance and the alignment method be extended to time-consistent tree-sibling phylogenetic networks, for which no true distance is known?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 7 (Conclusion), p. 567"
+  }
+ ],
+ "lean4-phylo-geometry/cardona2009-metrics1": [
+  {
+   "id": "cardona2009-metrics1.1",
+   "text": "Introduce and study generalizations to tree-child time-consistent (TCTC) networks of the nodal and triplets distances for phylogenetic trees.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 8 (Conclusions), p. 60; also Section 1, p. 47"
+  },
+  {
+   "id": "cardona2009-metrics1.2",
+   "text": "Compare analytically and experimentally the five metrics (Robinson-Foulds, tripartition, mu, nodal and triplets distances) on the class of TCTC-networks.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 8 (Conclusions), p. 60; also Section 1, p. 47"
+  }
+ ],
+ "lean4-phylo-geometry/cardona2009-metrics2": [
+  {
+   "id": "cardona2009-metrics2.1",
+   "text": "Find a formula for the diameter of the space TCTC_n of tree-child time consistent networks with n leaves under the nodal distance (computed as 6, 20, 45 for n = 3, 4, 5 and shown to be O(n^3)).",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 4 (Nodal Distance), p. 460"
+  },
+  {
+   "id": "cardona2009-metrics2.2",
+   "text": "Determine the diameter of the space of binary phylogenetic trees with n leaves under the nodal distance, which to the authors' knowledge is not known.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 4 (Nodal Distance), p. 460"
+  },
+  {
+   "id": "cardona2009-metrics2.3",
+   "text": "Study the behavior of the nodal and triplets metrics, together with the Robinson-Foulds, tripartition and mu distances of part I, in the third paper of the series.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 1 (Introduction), p. 454"
+  }
+ ],
+ "lean4-phylo-geometry/crosby2012": [
+  {
+   "id": "crosby2012.1",
+   "text": "Study in more detail how the number of taxa (and so of inner nodes) affects the memory efficiency of QuickQuartet, whose memory and running-time curves diverge on the 150-taxa dataset, and improve its memory requirements further.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 5 (Experimental Results), p. 70"
+  },
+  {
+   "id": "crosby2012.2",
+   "text": "Improve the QuickQuartet algorithm for computing all-to-all quartet distances.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 6 (Conclusions), p. 70"
+  },
+  {
+   "id": "crosby2012.3",
+   "text": "Compare the quartet distance with other tree measures such as the Robinson–Foulds distance, to study what the quartet distance says about how large tree collections are related.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 6 (Conclusions), p. 70"
+  }
+ ],
+ "lean4-phylo-geometry/jansson2012-computing": [
+  {
+   "id": "jansson2012-computing.1",
+   "text": "Does computing the rooted triplet distance between two galled trees admit a quadratic-time algorithm?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5 (Concluding Remarks), p. 397"
+  },
+  {
+   "id": "jansson2012-computing.2",
+   "text": "Can the triangle-counting method be enhanced to compute the rooted triplet distance for classes of phylogenetic networks larger than galled trees?",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5 (Concluding Remarks), p. 397"
+  }
+ ],
+ "lean4-phylo-geometry/asano2012": [
+  {
+   "id": "asano2012.1",
+   "text": "Is there a faster and more direct method to compute the Robinson–Foulds distance dRF(N1, N2) between two phylogenetic networks without first constructing their cluster collections C(N1) and C(N2)?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 7 (Final remarks), first open problem, p. 89"
+  },
+  {
+   "id": "asano2012.2",
+   "text": "How quickly can the Robinson–Foulds distance between two level-k phylogenetic networks with k > 1 be computed, faster than O(ne) by exploiting the compact interval-list representation of Lemma 6 (perhaps by hashing)?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 7 (Final remarks), second open problem, p. 89"
+  },
+  {
+   "id": "asano2012.3",
+   "text": "Can the paper's techniques be extended to compute efficiently the tripartitions distance and the μ-distance between phylogenetic networks?",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 7 (Final remarks), third open problem, p. 89"
+  },
+  {
+   "id": "asano2012.4",
+   "text": "Can the sublinear-time randomized approximation schemes for all-pairs Robinson–Foulds distances among large collections of trees (Pattengale et al. And others) be adapted to phylogenetic networks?",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 7 (Final remarks), fourth open problem, p. 89"
+  },
+  {
+   "id": "asano2012.5",
+   "text": "Which structural restrictions on phylogenetic networks make the Robinson–Foulds distance a metric (it is one on tree-child time-consistent networks), and do such restrictions coincide with biologically meaningful classes of networks?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 7 (Final remarks), fifth open problem, p. 89"
+  },
+  {
+   "id": "asano2012.6",
+   "text": "What is the computational complexity of computing the minimum spread of an input phylogenetic network?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 7 (Final remarks), last open problem, p. 89"
+  }
+ ],
+ "lean4-phylo-geometry/sand2013": [
+  {
+   "id": "sand2013.1",
+   "text": "Can the triplet and quartet distances be computed faster than the best known O(n log n) (triplet) and O(dn log n) (quartet) worst-case times, in particular in linear time?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 1 (Introduction), p. 1190; restated in Section 6 (Conclusions), p. 1207"
+  }
+ ],
+ "lean4-phylo-geometry/whidden2013": [
+  {
+   "id": "whidden2013.1",
+   "text": "Extend the bounded-search-tree approach to computing maximum agreement forests and maximum acyclic agreement forests of multifurcating (nonbinary) trees, the most important open problem named by the authors.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5 (Conclusions), first paragraph, p. 1464"
+  },
+  {
+   "id": "whidden2013.2",
+   "text": "Extend the approach to computing maximum (acyclic) agreement forests of more than two trees, possibly improving Chen and Wang's FPT algorithm for computing all MAAFs of a set of rooted phylogenies.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5 (Conclusions), first and second paragraphs, p. 1464"
+  }
+ ],
+ "lean4-phylo-geometry/shi2014-parameterized": [
+  {
+   "id": "shi2014-parameterized.1",
+   "text": "Improve further the running time of the parameterized algorithms for the Maximum Agreement Forest problem on multiple binary phylogenetic trees (O(3^k n) for rooted trees, O(4^k n) for unrooted trees), which seems to require new observations and new algorithmic techniques.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5 (Conclusion), p. 10"
+  }
+ ],
+ "lean4-phylo-geometry/cardona2014": [
+  {
+   "id": "cardona2014.1",
+   "text": "Define polynomially computable metrics on the class of all tree-sibling time consistent (TSTC) networks on a given set of taxa whose hybrid nodes have in-degree bounded by some d (the mu-distance and Nakhleh's m metric work for d = 2 but fail for d = 3).",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 4 (Conclusion), p. 5"
+  },
+  {
+   "id": "cardona2014.2",
+   "text": "Conjecture: the isomorphism problem for TSTC networks on a given set of taxa with globally bounded in-degree of hybrid nodes (tree-node out-degree unbounded) is in P.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 4 (Conclusion), p. 5"
+  }
+ ],
+ "lean4-phylo-geometry/olver2015": [
+  {
+   "id": "olver2015.1",
+   "text": "Can the approximation factor 2 for Maximum Agreement Forest on two rooted binary trees be improved, in particular using the new linear program, whose integrality gap is at most 2 but whose worst known example has gap 5/4?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 6 (Conclusion), p. 846"
+  },
+  {
+   "id": "olver2015.2",
+   "text": "Apply LP rounding to the efficiently solvable relaxation (via its compact formulation) to obtain a better approximation algorithm for MAF.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 6 (Conclusion), p. 846"
+  },
+  {
+   "id": "olver2015.3",
+   "text": "Use the integer linear programming formulation with ILP solvers to solve MAF exactly in practice, where it may work better than simpler formulations such as Wu's.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 6 (Conclusion), p. 846"
+  },
+  {
+   "id": "olver2015.4",
+   "text": "Find a factor-2 approximation algorithm for MAF with linear or near-linear running time, matching what is achieved for factor 3.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 6 (Conclusion), p. 846"
+  },
+  {
+   "id": "olver2015.5",
+   "text": "Extend the approach to other variants of MAF, such as more than two trees (current best factor 3) or non-binary trees.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 6 (Conclusion), p. 846"
+  },
+  {
+   "id": "olver2015.6",
+   "text": "Find a truly simple factor-2 approximation algorithm for MAF.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 6 (Conclusion), p. 846"
+  }
+ ],
+ "lean4-phylo-geometry/whidden2015-fixedparameter": [
+  {
+   "id": "whidden2015-fixedparameter.1",
+   "text": "Implement and test the O(2.42^k n) fixed-parameter algorithm and the O(n log n) 3-approximation algorithm for maximum agreement forests of multifurcating trees.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 6 (Conclusions), first paragraph, p. 1052"
+  },
+  {
+   "id": "whidden2015-fixedparameter.2",
+   "text": "Improve the practical running time of the FPT algorithm, for instance by extending Linz and Semple's reduction rules for MAAFs of multifurcating trees to MAF computation and combining them with the algorithm.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 6 (Conclusions), second paragraph, p. 1052"
+  },
+  {
+   "id": "whidden2015-fixedparameter.3",
+   "text": "Extend the FPT algorithm to compute maximum acyclic agreement forests (MAAFs), and hence the hybridization number, of multifurcating trees, building on the paper's structural lemmas.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 6 (Conclusions), second paragraph, pp. 1052–1053"
+  }
+ ],
+ "lean4-phylo-geometry/chen2015": [
+  {
+   "id": "chen2015.1",
+   "text": "Use the bottommost-sibling-set techniques to obtain new and more efficient parameterized and approximation algorithms for other phylogenetic similarity problems on general trees, such as the SPR distance and the rooted SPR distance.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 6 (Conclusions), p. 512"
+  },
+  {
+   "id": "chen2015.2",
+   "text": "Extend the approach to computing maximum (acyclic) agreement forests for multifurcating trees and for more than two trees, the open problem of Whidden, Beiko and Zeh to which this paper answers only the case of MAF on two unrooted general trees.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 6 (Conclusions), p. 512"
+  }
+ ],
+ "lean4-phylo-geometry/huber2015-spaces": [
+  {
+   "id": "huber2015-spaces.1",
+   "text": "Characterize the unrooted level-1 networks with the largest LST neighborhoods (each cycle can be assumed to have length 4 or 5, but the possible structures are not characterized).",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5, Remark 1, p. 717"
+  },
+  {
+   "id": "huber2015-spaces.2",
+   "text": "Obtain sharp bounds for the diameter Δ(n) of the LST metric on level-1 networks, known to lie in Ω(n) and O(n log(n)).",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 6, pp. 717-718"
+  },
+  {
+   "id": "huber2015-spaces.3",
+   "text": "Is computing the LST metric between two level-1 networks NP-complete, as computing the NNI metric between trees is?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 6, p. 718"
+  },
+  {
+   "id": "huber2015-spaces.4",
+   "text": "Compare the rLST metric on rooted level-1 networks with other known metrics on such networks.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 7, p. 722"
+  },
+  {
+   "id": "huber2015-spaces.5",
+   "text": "Are LST operations sufficient to convert an arbitrary unrooted (or rooted) phylogenetic network into any other, or must additional (reversible, possibly level-preserving) operations be defined, and does excluding 3-cycle edges, links and chords suffice for reversible operations on general networks?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 8 (Discussion), p. 722"
+  },
+  {
+   "id": "huber2015-spaces.6",
+   "text": "Define operations on special classes of networks such as tree-child networks that are guaranteed to stay within the class, and study the resulting spaces of networks.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 8, pp. 722-723"
+  },
+  {
+   "id": "huber2015-spaces.7",
+   "text": "Extend SPR and TBR operations to phylogenetic networks in general and control the network resulting from a single operation, possibly via a concept extending agreement forests to networks.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 8, p. 723"
+  },
+  {
+   "id": "huber2015-spaces.8",
+   "text": "Can the spaces of level-1 phylogenetic networks with LST operations be traversed by Hamiltonian paths, as NNI tree spaces can (true for n = 4)?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 8, p. 723"
+  },
+  {
+   "id": "huber2015-spaces.9",
+   "text": "How is the NNI metric space of unrooted phylogenetic trees related to the space of unrooted level-1 networks with the LST metric; in particular, does tree space embed isometrically into the network space?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 8, p. 723"
+  },
+  {
+   "id": "huber2015-spaces.10",
+   "text": "Develop search algorithms based on LST operations to search systematically through phylogenetic networks with parsimony, likelihood or Bayesian scoring, which requires insight into how best to score networks (e.g. How scoring schemes behave on NNI neighborhoods of networks).",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 8, p. 723"
+  }
+ ],
+ "lean4-phylo-geometry/shi2016": [
+  {
+   "id": "shi2016.1",
+   "text": "Find a polynomial-time approximation algorithm for the maximum agreement forest problem on two rooted binary phylogenetic trees with ratio better than 2.5, which seems to require new observations on the graph structures of the trees and new algorithmic techniques.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5 (Conclusion), p. 142"
+  },
+  {
+   "id": "shi2016.2",
+   "text": "Keep the approximation ratio 2.5 for the maximum agreement forest problem on two rooted binary phylogenetic trees while improving on the quadratic O(n^2) running time of the algorithm.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5 (Conclusion), p. 142"
+  }
+ ],
+ "lean4-phylo-geometry/fischer2016": [
+  {
+   "id": "fischer2016.1",
+   "text": "Is computing the MP distance NP-hard when both trees are binary? The authors strongly believe it is, but a hardness result for binary trees remains elusive.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5 (Discussion), p. 108"
+  },
+  {
+   "id": "fischer2016.2",
+   "text": "What exactly is the relationship between the MP distance and the SPR distance (and the TBR distance and other phylogenetic measures), in theory and in practice?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5 (Discussion), p. 109"
+  },
+  {
+   "id": "fischer2016.3",
+   "text": "Is randomized sampling of characters a good polynomial-time heuristic for maximizing the MP distance, and does it give good lower bounds on the SPR distance?",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 5 (Discussion), p. 109"
+  },
+  {
+   "id": "fischer2016.4",
+   "text": "How far can the NP-hardness of computing the MP distance be tamed in practice?",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5 (Discussion), p. 109"
+  }
+ ],
+ "lean4-phylo-geometry/alon2016": [
+  {
+   "id": "alon2016.1",
+   "text": "Conjecture 1.1 (Bandelt and Dress), restated as open: the maximum quartet distance between two phylogenetic trees on n leaves is (2/3 + o(1)) binom(n,4); the paper proves it only for caterpillar trees.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 1 (Introduction), Conjecture 1.1, p. 719; Section 6 (Concluding remarks), p. 734"
+  },
+  {
+   "id": "alon2016.2",
+   "text": "Can the flag-algebra techniques of the paper be pushed further, from the bound (0.69 + o(1)) binom(n,4) down to (2/3 + o(1)) binom(n,4), thereby establishing Conjecture 1.1?",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 6 (Concluding remarks), p. 734"
+  },
+  {
+   "id": "alon2016.3",
+   "text": "For the 4-uniform hypergraph whose edges are the 4-leaf sets inducing the crossing quartet pair cr4 in a tree-pair, characterize the family of forbidden induced subhypergraphs (of which K_6^4 is one); in particular, is this family finite?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 6 (Concluding remarks), p. 734"
+  }
+ ],
+ "lean4-phylo-geometry/kelk2016": [
+  {
+   "id": "kelk2016.1",
+   "text": "Are the chain reduction and the generalized subtree reduction together sufficient to give a kernel for d_MP, that is, is the number of taxa of a fully reduced instance bounded by a function of d_MP, so that d_MP is FPT in itself?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 6 (Discussion and open problems), pp. 12–13; announced in Section 1, p. 2"
+  },
+  {
+   "id": "kelk2016.2",
+   "text": "Is d_TBR ≤ g(d_MP) for some function g depending only on d_MP, in particular is the claim d_TBR ≤ 2 d_MP of [21], whose proof is incorrect, true?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 6 (Discussion and open problems), p. 13"
+  },
+  {
+   "id": "kelk2016.3",
+   "text": "Can d_MP be computed in time O(|X|^f(d_MP)) for some computable function f depending only on d_MP?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 6 (Discussion and open problems), p. 13"
+  },
+  {
+   "id": "kelk2016.4",
+   "text": "Find a polynomial-time computable upper bound, bounded by a function of d_MP, on the number of states used by some optimal character, so that the length of the MSOL sentence is bounded in terms of d_MP.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 6 (Discussion and open problems), p. 13"
+  },
+  {
+   "id": "kelk2016.5",
+   "text": "Is the treewidth of the display graph of two trees bounded by a function of their maximum parsimony distance d_MP (rather than d_TBR)?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Abstract; Section 1, p. 2; Section 6 (Discussion and open problems), pp. 13–14"
+  },
+  {
+   "id": "kelk2016.6",
+   "text": "Whether, and under which circumstances, can the presence of (grid) minors in the display graph D(T1, T2) be translated into phylogenetic-topological statements about T1 and T2?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 6 (Discussion and open problems), p. 14"
+  }
+ ],
+ "lean4-phylo-geometry/huber2016": [
+  {
+   "id": "huber2016.1",
+   "text": "Understand properties of the network metrics d (NNI and Δ operations) and d_NNI (within a tier), such as ways to compute them or to bound the distance between any pair of networks.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5 (Network spaces), p. 37"
+  },
+  {
+   "id": "huber2016.2",
+   "text": "Use theoretical tools for cubic graphs and associated structures to obtain new approaches to understanding and constructing phylogenetic networks.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 6 (Discussion), p. 38"
+  },
+  {
+   "id": "huber2016.3",
+   "text": "Extend the transformation results to rooted phylogenetic networks and understand general properties of rooted network spaces.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 6, p. 38"
+  },
+  {
+   "id": "huber2016.4",
+   "text": "How could network optimization searches be performed by fixing network size (NNI only) and/or level, or using other operations such as generalizations of SPR and TBR or other cubic-graph operations?",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 6, p. 38"
+  },
+  {
+   "id": "huber2016.5",
+   "text": "Understand neighborhoods in network spaces better and use their structure to develop new network search algorithms.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 6, p. 38"
+  },
+  {
+   "id": "huber2016.6",
+   "text": "Develop ways to bound the level of a network for a given data set (e.g. With the Bayesian information criterion) so that searches run over finite spaces of bounded-level networks.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 6, p. 38"
+  }
+ ],
+ "lean4-phylo-geometry/moulton2017": [
+  {
+   "id": "moulton2017.1",
+   "text": "Is there a more efficient algorithm to compute the trinet distance between two level-1 networks that does not list the trinets displayed by the networks?",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Sect. 6 (Discussion), p. 40"
+  },
+  {
+   "id": "moulton2017.2",
+   "text": "Can ideas like Day's linear-time Robinson–Foulds algorithm for trees be used to compute the trinet and Robinson–Foulds distances between two level-1 networks more efficiently?",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Sect. 6 (Discussion), p. 40"
+  },
+  {
+   "id": "moulton2017.3",
+   "text": "Determine analytical formulae for the expected values and variances of the trinet distance, the Robinson–Foulds distance and other metrics on level-1 networks.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Sect. 6 (Discussion), p. 40"
+  },
+  {
+   "id": "moulton2017.4",
+   "text": "Develop ways to generate level-1 networks with a given distribution, for example uniformly at random.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Sect. 6 (Discussion), p. 40"
+  },
+  {
+   "id": "moulton2017.5",
+   "text": "Find the diameters of the other proper metrics on level-1 networks (such as the tripartition and NNI metrics), so that they can be normalized and compared with the trinet and Robinson–Foulds metrics.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Sect. 6 (Discussion), pp. 40–41; also Sect. 1, p. 37"
+  },
+  {
+   "id": "moulton2017.6",
+   "text": "Develop efficient algorithms to compute trinet metrics for level-k networks with k ≥ 2, especially k = 2, where trinets determine the network.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Sect. 6 (Discussion), p. 41"
+  },
+  {
+   "id": "moulton2017.7",
+   "text": "Study trinet metrics on special classes of networks, such as tree-child networks, whose structure is better understood than that of general higher-level networks.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Sect. 6 (Discussion), p. 41"
+  }
+ ],
+ "lean4-phylo-geometry/jansson2017": [
+  {
+   "id": "jansson2017.1",
+   "text": "Can the theoretical running time of the CPDT-based algorithm be reduced, for instance to O(n log^2 n) by refining it so that the analysis technique of Brodal et al. (2013) applies?",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 6 (Concluding Remarks), pp. 124–125"
+  },
+  {
+   "id": "jansson2017.2",
+   "text": "Make the CPDT-based algorithm faster in practice, for instance by parallelizing it despite tree imbalance and the algorithm's data dependencies.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 6 (Concluding Remarks), p. 125"
+  },
+  {
+   "id": "jansson2017.3",
+   "text": "Can the centroid path decomposition tree be adapted to give an efficient algorithm for the quartet distance between unrooted trees?",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 6 (Concluding Remarks), p. 125"
+  },
+  {
+   "id": "jansson2017.4",
+   "text": "Can the rooted triplet distance be computed in O(n) time?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 6 (Concluding Remarks), p. 125"
+  }
+ ],
+ "lean4-phylo-geometry/bordewich2017-lost": [
+  {
+   "id": "bordewich2017-lost.1",
+   "text": "Extend the SNPR framework so that it distinguishes between the two reticulation edges directed into a reticulation, as would be desirable for horizontal gene transfer.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 9 (Concluding remarks), p. 12"
+  },
+  {
+   "id": "bordewich2017-lost.2",
+   "text": "Does the layer-by-layer search of phylogenetic network space of Yu et al. Find each network within each layer, and what are its other mathematical properties?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 1 (Introduction), p. 1"
+  }
+ ],
+ "lean4-phylo-geometry/gambette2017-rearrangement": [
+  {
+   "id": "gambette2017-rearrangement.1",
+   "text": "Derive the exact size of the rNNI neighbourhood of a rooted binary network; acyclicity prevents a simple formula even for level-1 networks, and any exact formula must use network parameters beyond those of the paper's bound.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Results, Studying the size of the rNNI neighborhood, pp. 14–15"
+  },
+  {
+   "id": "gambette2017-rearrangement.2",
+   "text": "Build practical network-search heuristics in the manner of tree software such as PhyML and RAxML, in particular speeding up the scoring of networks in the neighbourhood of an already evaluated network by not repeating shared computation.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, p. 18"
+  },
+  {
+   "id": "gambette2017-rearrangement.3",
+   "text": "Constrain horizontal rearrangement moves so that they preserve both the reticulate complexity and the level of the network, keeping the level bounded during local search.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, p. 18"
+  },
+  {
+   "id": "gambette2017-rearrangement.4",
+   "text": "What is the maximum level reached by intermediate networks when transforming a level-k network into another level-k network with the same number of reticulations by rNNI or rSPR moves?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Discussion, p. 18"
+  },
+  {
+   "id": "gambette2017-rearrangement.5",
+   "text": "Study the metrics induced by the rNNI and rSPR moves, such as the maximum distance between networks (the diameter of the network spaces).",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Discussion, pp. 18–19"
+  }
+ ],
+ "lean4-phylo-geometry/gambette2017-uprooted": [
+  {
+   "id": "gambette2017-uprooted.1",
+   "text": "Establish a 1-nested analogue of the splits equivalence theorem for the multi-set of splits that a 1-nested network induces.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Sect. 4, after Corollary 2, p. 2039"
+  },
+  {
+   "id": "gambette2017-uprooted.2",
+   "text": "Regarding Corollary 2, what is the minimal size of a split system Σ that allows one to uniquely recover Σ(N)?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Sect. 6 (Conclusion), p. 2046"
+  },
+  {
+   "id": "gambette2017-uprooted.3",
+   "text": "Characterize the split systems induced by more complex uprooted networks such as level-2 networks.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Sect. 6 (Conclusion), p. 2046"
+  },
+  {
+   "id": "gambette2017-uprooted.4",
+   "text": "Can uprooted networks serve as an intermediate structure bringing results on unrooted networks to bear on rooted ones; in particular, can this work together with closure results for unrooted networks give triplet inference rules for rooted phylogenetic networks?",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Sect. 6 (Conclusion), p. 2046"
+  },
+  {
+   "id": "gambette2017-uprooted.5",
+   "text": "Do the paper's arguments shed new light on the gene tree and species tree reconciliation problem linked to stable networks, of which rooted 1-nested networks are special cases?",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Sect. 6 (Conclusion), p. 2047"
+  }
+ ],
+ "lean4-phylo-geometry/shi2018": [
+  {
+   "id": "shi2018.1",
+   "text": "Apply the new branch-and-bound scheme, in which branching operations act on different trees of the input, to further algorithms for the Maximum Agreement Forest problem.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 6 (Conclusion), p. 43"
+  }
+ ],
+ "lean4-phylo-geometry/francis2018-bounds": [
+  {
+   "id": "francis2018-bounds.1",
+   "text": "Can the factor (i − 1)! Be removed from the denominator of the general lower bound of Corollary 2 on the number of tier-i networks for i > 1, for instance by counting echidna networks for general permutations?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Sect. 3 (Echidna graphs), Remark 1, p. 1237"
+  },
+  {
+   "id": "francis2018-bounds.2",
+   "text": "Can the n² upper bound on the number of SPR moves needed to move between two pseudo-Hamiltonian networks be improved, which would improve the upper bounds on the SPR and TBR diameters?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Sect. 7, after Proposition 5, p. 1246"
+  },
+  {
+   "id": "francis2018-bounds.3",
+   "text": "Improve the upper and lower bounds on the NNI, SPR and TBR diameters of the tier-i network spaces and determine how close they are to sharp; the NNI lower bound might be raised via a larger lower bound on the number of tier-i networks.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Sect. 8 (Discussion), p. 1247"
+  },
+  {
+   "id": "francis2018-bounds.4",
+   "text": "Understand the relationship between the structure of the space N(X) under d_Θ and the tier subspaces obtained by restricting d_Θ to the tiers N_i^Θ(X); for instance the tiers are not isometric subspaces for i ≥ 1.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Sect. 8 (Discussion), p. 1247"
+  },
+  {
+   "id": "francis2018-bounds.5",
+   "text": "Extend the results to rooted networks: define operation-based metrics on spaces of rooted networks and bound their diameters, which may need a new approach to graph grammars for directed graphs.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Sect. 8 (Discussion), p. 1247"
+  },
+  {
+   "id": "francis2018-bounds.6",
+   "text": "What is the computational complexity of computing the metrics d_Θ (likely NP-complete)? One route would be to prove that tree space N_0(X) is an isometric subgraph of the network space under d_Θ.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Sect. 8 (Discussion), p. 1247"
+  },
+  {
+   "id": "francis2018-bounds.7",
+   "text": "How should continuous spaces of networks with edge weights, and metrics on them, be defined, and what are their properties?",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Sect. 8 (Discussion), p. 1247"
+  }
+ ],
+ "lean4-phylo-geometry/janssen2018-exploring": [
+  {
+   "id": "janssen2018-exploring.1",
+   "text": "Are the rNNI diameter and the distance-1 tail-move diameter of the tiers of rooted network space quadratic in the number of leaves, or O(n log(n))?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5 (Discussion), pp. 2207-2208"
+  },
+  {
+   "id": "janssen2018-exploring.2",
+   "text": "Find tight bounds for the tail, rSPR and SPR diameters of the tiers of network space, which are known to be linear in the number of leaves.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5, p. 2208; also Section 4.4, p. 2204"
+  },
+  {
+   "id": "janssen2018-exploring.3",
+   "text": "Develop algorithms for computing the tail-move distance between networks; in particular, is the problem fixed-parameter tractable with the tail-move distance as parameter?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5, p. 2207"
+  },
+  {
+   "id": "janssen2018-exploring.4",
+   "text": "Is it safe, for the tail-move distance, to reduce common subtrees (and, similarly, clusters) to size 2 rather than to a single leaf?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5, p. 2207"
+  },
+  {
+   "id": "janssen2018-exploring.5",
+   "text": "Is reducing common chains to length 2 (or any other constant length) safe for the tail-move distance?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5, p. 2207"
+  },
+  {
+   "id": "janssen2018-exploring.6",
+   "text": "Determine by practical experiments which moves (or combinations of local distance-1 and non-local head and tail moves) explore network space most efficiently, and implement and analyse such local-search methods.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 5, p. 2207"
+  }
+ ],
+ "lean4-phylo-geometry/klawitter2018": [
+  {
+   "id": "klawitter2018.1",
+   "text": "Find the size of the unit SNPR neighbourhood for reticulation-visible and tree-based networks, where isomorphic vertices and edges make operations redundant; the author expects a recursive count to be possible but a closed formula to need more parameters.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5 (Discussion and outlook), pp. 352–353"
+  },
+  {
+   "id": "klawitter2018.2",
+   "text": "Study the space of rooted phylogenetic networks (tree-child networks) under NNI operations and its properties.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5 (Discussion and outlook), p. 353"
+  }
+ ],
+ "lean4-phylo-geometry/janssen2019": [
+  {
+   "id": "janssen2019.1",
+   "text": "Is the space of unrooted phylogenetic trees uT_n an isometric subgraph of the space of unrooted phylogenetic networks uN_n under NNI (a question of Francis et al. That the paper restates as open)?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 6, p. 23; Section 8 (Concluding remarks), p. 27"
+  },
+  {
+   "id": "janssen2019.2",
+   "text": "Is the space of unrooted phylogenetic trees uT_n an isometric subgraph of uN_n under PR?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 8 (Concluding remarks), p. 27"
+  },
+  {
+   "id": "janssen2019.3",
+   "text": "Is computing the NNI-distance between two unrooted phylogenetic networks NP-hard?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 8, pp. 27-28"
+  },
+  {
+   "id": "janssen2019.4",
+   "text": "Is computing the PR-distance between two unrooted phylogenetic networks in the same tier NP-hard?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 8, p. 28"
+  },
+  {
+   "id": "janssen2019.5",
+   "text": "Do shortest TBR-sequences between networks in the same higher tier never traverse higher tiers (so that higher tiers are isometric subgraphs of uN_n under TBR), possibly provable with agreement graphs?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 8, p. 27"
+  },
+  {
+   "id": "janssen2019.6",
+   "text": "Is the NNI diameter of the higher tiers of rooted phylogenetic networks also asymptotically linearithmic, as shown here for unrooted networks?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 8, p. 27"
+  }
+ ],
+ "lean4-phylo-geometry/lafond2019-complexity": [
+  {
+   "id": "lafond2019-complexity.1",
+   "text": "Is there a fixed-parameter tractable algorithm for computing the extension d*_path of the path-difference distance to MUL-trees?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 7 (Open problems), p. 29"
+  },
+  {
+   "id": "lafond2019-complexity.2",
+   "text": "Is there a constant-factor approximation algorithm for computing d*_path or d*_RF on MUL-trees?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 7 (Open problems), p. 29"
+  },
+  {
+   "id": "lafond2019-complexity.3",
+   "text": "Is it NP-hard to compute the extension d* of the triplet distance to MUL-trees (which differs from the polynomial-time triplet distance between MUL-trees with fixed labels)?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 7 (Open problems), p. 29"
+  },
+  {
+   "id": "lafond2019-complexity.4",
+   "text": "Is computing uMAST({T1, T2, T3}), a maximum agreement sub-MUL-tree of three trees, NP-hard when T1, T2, T3 are binary tree shapes (it is NP-complete for unbounded degree)?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 7 (Open problems), p. 29"
+  },
+  {
+   "id": "lafond2019-complexity.5",
+   "text": "For a metric d, how hard is computing d* between two MUL-trees whose leaf multiset has multiplicities bounded by a constant (already exponentially many assignments for multiplicity 2)?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 7 (Open problems), p. 29"
+  }
+ ],
+ "lean4-phylo-geometry/forcey2020-galois": [
+  {
+   "id": "forcey2020-galois.1",
+   "text": "For 0 ≤ k < n − 3, the split facets of the polytopes BME(n, k) do not need the split's parts to be larger than 3, as they must for k = n − 3 (stated as a conjecture).",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Sect. 5 (Implications for polytopes), p. 195"
+  },
+  {
+   "id": "forcey2020-galois.2",
+   "text": "Quantify how good the neighbor-net approximation is versus how long linear programming over BME(n, k) takes to improve on it, possibly combining the two (neighbor-net first, its number of bridges fixing k, then linear programming).",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Sect. 6 (Conclusion and future work), p. 202"
+  },
+  {
+   "id": "forcey2020-galois.3",
+   "text": "Write computer code with efficient branch and cut algorithms for the linear programming over the BME(n, k) polytopes.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Sect. 6 (Conclusion and future work), p. 202"
+  },
+  {
+   "id": "forcey2020-galois.4",
+   "text": "Enumerate circular split networks and subclasses such as the outer-path networks via the Galois connections, by enumerating the fibers of the lower adjoint L.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Sect. 6 (Conclusion and future work), p. 202"
+  },
+  {
+   "id": "forcey2020-galois.5",
+   "text": "Use the dual relationship between the Kalmanson simplicial complex and its image under L (a subposet of the Symmetric Travelling Salesman polytope) to determine the unknown topology of the Kalmanson complex.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Sect. 6 (Conclusion and future work), p. 202"
+  },
+  {
+   "id": "forcey2020-galois.6",
+   "text": "What are the antipodes of the incidence Hopf algebras of the posets of networks related by these Galois connections, and how might they help with phylogenetic reconstruction?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Sect. 6 (Conclusion and future work), p. 202"
+  }
+ ],
+ "lean4-phylo-geometry/fischer2020-treebased": [
+  {
+   "id": "fischer2020-treebased.1",
+   "text": "What is the maximum value of the NNI proximity measure δNNI for a given number of leaves n and tier k? Beyond the small cases (k ≤ 5 in the binary case), bounds on δNNI remain to be determined.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Sect. 4.4 (Further questions regarding δNNI), p. 107"
+  },
+  {
+   "id": "fischer2020-treebased.2",
+   "text": "Understand which features of a tree-based network give it positive tree-based rank.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Sect. 4.4 (Further questions regarding δNNI), p. 108"
+  },
+  {
+   "id": "fischer2020-treebased.3",
+   "text": "Determine the relationships among the eight proximity measures not yet settled, such as between δNNI(N) and ℓ(N), and between λ(N) and e(N).",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Sect. 5, Fig. 12 caption, p. 110; Sect. 7 (Discussion), p. 114"
+  },
+  {
+   "id": "fischer2020-treebased.4",
+   "text": "Do the new proximity measures for unrooted phylogenetic networks have analogues in the rooted setting, i.e. How do they lift to rooted networks?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Sect. 6.2, p. 113; Sect. 7 (Discussion), p. 114"
+  },
+  {
+   "id": "fischer2020-treebased.5",
+   "text": "Conjecture 6.6: every rooted phylogenetic network N can be made a tree-based rooted phylogenetic network on the same leaf set by adding directed edges, and ℓ(N) ≤ e(N) ≤ 2ℓ(N).",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Sect. 6.2, Conjecture 6.6, p. 113"
+  },
+  {
+   "id": "fischer2020-treebased.6",
+   "text": "Find good approximations to the unrooted proximity measures, whose computation is NP-complete in general.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Sect. 7 (Discussion), p. 114"
+  }
+ ],
+ "lean4-phylo-geometry/durell2020": [
+  {
+   "id": "durell2020.1",
+   "text": "For which n and k do the splits with one part of size two correspond to facets of BME(n, k)? The authors conjecture this for all k < n − 3 and can confirm it only for n = 5.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 6 (Facets), p. 1257; restated in Section 8 (Applications and further investigation), p. 1261"
+  },
+  {
+   "id": "durell2020.2",
+   "text": "Which of the lower bound faces x_ij ≥ 0 of BME(n, k) (Theorem 17) are facets? The authors conjecture that all lower bound faces are facets.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 6 (Facets), pp. 1257–1258; restated in Section 8, p. 1261"
+  },
+  {
+   "id": "durell2020.3",
+   "text": "Determine the topology of the complex formed, inside the polytopes BME(n, j) for k > j ≥ 0, by the faces corresponding to networks that refine a given 1-nested network with n leaves and k bridges.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5 (Metrics and faces), Remark 12, p. 1252"
+  },
+  {
+   "id": "durell2020.4",
+   "text": "Implement and test linear programming algorithms (simplex, branch-and-bound and branch-and-cut on the relaxation given by the split and lower bound inequalities) that find the phylogenetic network best fitting the data under the balanced minimum evolution criterion.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 1 (Introduction), p. 1236; Section 8 (Applications and further investigation), p. 1262"
+  }
+ ],
+ "lean4-phylo-geometry/forcey2020-networks": [
+  {
+   "id": "forcey2020-networks.1",
+   "text": "Which split systems correspond to 2-nested networks via a weighting, the minimum path distance and the unique corresponding circular split network? This specializes the question of Gambette et al. (2017) on characterizing split systems induced by 2-nested networks.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Sect. 5.1 (2-Nested Networks), p. 12"
+  },
+  {
+   "id": "forcey2020-networks.2",
+   "text": "Is there a general formula, or a two-variable formula like the one for 1-nested networks with k bridges, for the number of binary triangle-free 2-nested networks with n leaves?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Sect. 5.1.1 (Counting 2-Nested Networks), p. 14"
+  },
+  {
+   "id": "forcey2020-networks.3",
+   "text": "Find necessary conditions for a network's resistance distance to be Kalmanson.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Sect. 5.3 (Non-Kalmanson Networks), p. 15"
+  },
+  {
+   "id": "forcey2020-networks.4",
+   "text": "Conjecture: outer planarity is sufficient for Kalmanson; if a weighted phylogenetic network can be drawn in the plane with its leaves on the exterior, its resistance distance is Kalmanson.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Sect. 5.4 (Outer Planarity), p. 15"
+  },
+  {
+   "id": "forcey2020-networks.5",
+   "text": "Conjecture: every faithfully phylogenetic Kalmanson distance vector d is the resistance distance dRN of some weighted phylogenetic network N.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Sect. 5.5 (Faithfully Phylogenetic Kalmanson Distance Vectors), p. 16"
+  },
+  {
+   "id": "forcey2020-networks.6",
+   "text": "Conjecture: 2-nested phylogenetic networks have Kalmanson resistance distance.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Sect. 5.6 (2-Nested Kalmanson Networks), p. 16"
+  },
+  {
+   "id": "forcey2020-networks.7",
+   "text": "Conjecture: for every weighted 2-nested network there is a weighted 1-nested network with the same resistance distance.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Sect. 5.7 (Indistinguishable Weightings and Invariants), p. 16"
+  },
+  {
+   "id": "forcey2020-networks.8",
+   "text": "Conjecture: the exterior shape of a network is an invariant of resistance distance; outer planar networks N, N′ with dRN = dRN′ satisfy L(Rw(N)) = L(Rw(N′)).",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Sect. 5.7 (Indistinguishable Weightings and Invariants), p. 16"
+  },
+  {
+   "id": "forcey2020-networks.9",
+   "text": "What experimental measurement of genetic distance would behave as a resistance distance in real data, e.g. Whether a mutation-model distance such as Jukes–Cantor obeys the parallel-circuit law D = D1D2/(D1 + D2) under recombination, testable on two genomes, their hybrid and a common ancestor?",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Sect. 6 (Distance Measures), pp. 16–17"
+  }
+ ],
+ "lean4-phylo-geometry/adams2020": [
+  {
+   "id": "adams2020.1",
+   "text": "Extend probabilistic species tree distances from gene tree topology probabilities to full gene tree probabilities, including coalescent time variation.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, p. 204"
+  },
+  {
+   "id": "adams2020.2",
+   "text": "Extend the computation of gene tree probabilities under the MSC and network MSC, and hence pSTD, from a single sampled lineage per species to more complex sampling schemes with several lineages per species.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, p. 205"
+  },
+  {
+   "id": "adams2020.3",
+   "text": "Use pSTD to compare species delimitation models (lumping or splitting individuals into species) in terms of their gene tree probabilities, for instance by setting internal species tree branch lengths to zero.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, p. 205"
+  },
+  {
+   "id": "adams2020.4",
+   "text": "Extend pSTD beyond incomplete lineage sorting and hybridization to species tree models with other sources of gene tree heterogeneity, such as migration, recombination and natural selection.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, p. 205; Conclusions, p. 206"
+  }
+ ],
+ "lean4-phylo-geometry/klawitter2020": [
+  {
+   "id": "klawitter2020.1",
+   "text": "Is computing the endpoint agreement distance (replug distance) NP-hard for two trees, as conjectured by Whidden and Matsen (2019)?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 4 (Endpoint agreement graph and distance), p. 14"
+  },
+  {
+   "id": "klawitter2020.2",
+   "text": "Is it NP-hard to compute the endpoint agreement distance of two unrooted phylogenetic networks?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 4 (Endpoint agreement graph and distance), p. 14"
+  },
+  {
+   "id": "klawitter2020.3",
+   "text": "Determine exactly when the agreement distance of two networks equals their TBR-distance (they agree for trees and for distance at most one, but not in general).",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 6 (Concluding remarks), p. 20"
+  },
+  {
+   "id": "klawitter2020.4",
+   "text": "For networks that are not required to be proper, are the agreement distance and the TBR-distance equivalent?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 6 (Concluding remarks), p. 20"
+  },
+  {
+   "id": "klawitter2020.5",
+   "text": "Can maximum agreement graphs be used to develop approximation algorithms for the agreement distance (which would also approximate the TBR- and PR-distances)?",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 6 (Concluding remarks), p. 20"
+  }
+ ],
+ "lean4-phylo-geometry/fischer2020-space": [
+  {
+   "id": "fischer2020-space.1",
+   "text": "Obtain estimates of the size of the tree-based NNI neighbourhood of a given network in TBN(n, k), to support sampling the space of tree-based networks with NNI-based MCMC.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Sect. 5 (Discussion), p. 14"
+  },
+  {
+   "id": "fischer2020-space.2",
+   "text": "Determine the density of the tier-k tree-based networks TBN(n, k) within all tier-k networks N(n, k) as n grows (believed to decrease markedly), and explain why the diameter bounds of the two spaces are of similar order.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Sect. 5 (Discussion), p. 15"
+  },
+  {
+   "id": "fischer2020-space.3",
+   "text": "Establish a lower bound on the NNI diameter of the space TBN(n, k) of tier-k tree-based networks; the methods giving the lower bound for N(n, k) do not apply in any obvious way.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Sect. 5 (Discussion), p. 15"
+  },
+  {
+   "id": "fischer2020-space.4",
+   "text": "Is the set of networks of tree-based rank −i disconnected under NNI for negative ranks other than −1, and how are the networks of positive tree-based rank (the core of the space of tree-based networks) connected?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Sect. 5 (Discussion), p. 16"
+  },
+  {
+   "id": "fischer2020-space.5",
+   "text": "Determine the diameter of the space of tier-k tree-based networks under SPR and TBR moves, known only to be within O(n²) and possibly smaller.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Sect. 5 (Discussion), p. 16"
+  },
+  {
+   "id": "fischer2020-space.6",
+   "text": "Find shorter tree-based NNI paths between tree-based networks than the constructive route through lineal and shoat networks, in particular by moving directly from one lineal network to another without shoat networks.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Sect. 5 (Discussion), p. 16"
+  },
+  {
+   "id": "fischer2020-space.7",
+   "text": "Do the results on the connectedness of the space of tree-based networks under NNI lift to rooted tree-based networks and rooted NNI moves?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Sect. 5 (Discussion), p. 16"
+  }
+ ],
+ "lean4-phylo-geometry/jansson2021": [
+  {
+   "id": "jansson2021.1",
+   "text": "Create algorithms for computing the rooted triplet distance between phylogenetic networks that are even more efficient than the two given in the paper.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5 (Final Remarks), p. 1824"
+  },
+  {
+   "id": "jansson2021.2",
+   "text": "Define a more flexible rooted triplet distance for networks that assigns different weights to different triplets, for instance less weight to triplets created by building a network from a multilabeled tree.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 4.4 (Experiment 2: Limitations of the Rooted Triplet Distance), p. 1823"
+  },
+  {
+   "id": "jansson2021.3",
+   "text": "Research variants of the rooted triplet distance that give more biologically meaningful comparisons of networks, for instance by taking into account how many times each triplet occurs in each network.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5 (Final Remarks), pp. 1824–1826"
+  },
+  {
+   "id": "jansson2021.4",
+   "text": "Under what circumstances is definition B of the multiplicity of a triplet (counting pairs of vertices) good enough in practice compared with definition A (counting quadruples of paths)?",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 5 (Final Remarks), p. 1826"
+  },
+  {
+   "id": "jansson2021.5",
+   "text": "Develop efficient algorithms for the alternative generalization of the rooted triplet distance to networks given by Cardona et al.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5 (Final Remarks), p. 1826"
+  },
+  {
+   "id": "jansson2021.6",
+   "text": "Find more informative generalizations of the rooted triplet distance to networks, given that neither the Gambette–Huber nor the Cardona et al. Extension is a metric for all classes of phylogenetic networks.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5 (Final Remarks), p. 1826"
+  }
+ ],
+ "lean4-phylo-geometry/janssen2021": [
+  {
+   "id": "janssen2021.1",
+   "text": "How disconnected are the spaces of phylogenetic networks under distance-1 head moves, that is, which networks are connected by distance-1 head moves?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 3.1, end, p. 272; restated in Section 7 (Discussion), p. 306"
+  },
+  {
+   "id": "janssen2021.2",
+   "text": "Prove the conjectured quadratic dependence on the number of leaves of the tail move neighbourhood size of a phylogenetic network.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5.2.1 (Comparison with tail move neighbourhood), p. 298"
+  },
+  {
+   "id": "janssen2021.3",
+   "text": "Find bounds on, or the exact sizes of, the neighbourhoods of phylogenetic networks under the various rearrangement moves, to compare the moves and possibly to improve diameter bounds.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5.2.2 (Comparing local neighbourhoods), end, p. 299"
+  },
+  {
+   "id": "janssen2021.4",
+   "text": "Unify the connectivity results for head and tail moves by studying these moves on multi-rooted networks with at least one leaf.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 7 (Discussion), p. 305"
+  },
+  {
+   "id": "janssen2021.5",
+   "text": "Improve the bounds on the head move diameters of the tiers of network space, or determine the exact diameters.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 7 (Discussion), p. 306"
+  },
+  {
+   "id": "janssen2021.6",
+   "text": "Apply the diameter-bounding techniques of the paper to other moves such as SNPR and PR moves, which include vertical moves.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 7 (Discussion), pp. 306–307"
+  },
+  {
+   "id": "janssen2021.7",
+   "text": "Analyse how head moves and the other rearrangement moves relate to phylogenetic optimisation objectives on networks, for instance the occurrence of local optima for different kinds of parsimony.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 7 (Discussion), p. 307"
+  },
+  {
+   "id": "janssen2021.8",
+   "text": "Do head moves connect the tiers of subclasses of networks, such as tree-child networks?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 7 (Discussion), p. 307"
+  },
+  {
+   "id": "janssen2021.9",
+   "text": "Is computing the head move distance NP-hard within each fixed tier of network space, starting with tier-1?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 6, after Theorem 5, p. 305; Section 7 (Discussion), p. 307"
+  },
+  {
+   "id": "janssen2021.10",
+   "text": "Find an efficient (FPT) algorithm for computing a shortest head move sequence, or characterise the exact distance between two phylogenetic networks in a more abstract way.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 7 (Discussion), last paragraph, p. 307"
+  }
+ ],
+ "lean4-phylo-geometry/jones2021": [
+  {
+   "id": "jones2021.1",
+   "text": "How far can the analysis be tightened or changed to improve the bound α = 560 on the size of the linear kernel for maximum parsimony distance (no bound below 20k − 12 is possible for these two reduction rules)?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5 (Conclusion), manuscript p. 23 (PDF p. 24)"
+  },
+  {
+   "id": "jones2021.2",
+   "text": "Design an explicit FPT algorithm for maximum parsimony distance that does not rely on kernelization, for example by branching or by dynamic programming over a suitable decomposition.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5 (Conclusion), manuscript p. 23 (PDF p. 24)"
+  },
+  {
+   "id": "jones2021.3",
+   "text": "Design polynomial-time approximation algorithms for maximum parsimony distance with small constant ratios that do not rely on kernelization.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5 (Conclusion), manuscript pp. 23–24 (PDF pp. 24–25)"
+  },
+  {
+   "id": "jones2021.4",
+   "text": "Prove or disprove the conjecture that d_MP ≥ (1/2) d_TBR, which would be the best possible bound.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5 (Conclusion), manuscript p. 24 (PDF p. 25)"
+  },
+  {
+   "id": "jones2021.5",
+   "text": "Which of the five new reduction rules of the 11k − 9 TBR kernel work, possibly in modified form, for maximum parsimony distance, and how might they give a smaller linear kernel for d_MP?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5 (Conclusion), manuscript p. 24 (PDF p. 25)"
+  },
+  {
+   "id": "jones2021.6",
+   "text": "Do the results extend to the restricted-states distance d2_MP, in particular do the reduction rules of [23] preserve it and does an analogue of Lemma 5 hold for it?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5 (Conclusion), manuscript p. 24 (PDF p. 25)"
+  },
+  {
+   "id": "jones2021.7",
+   "text": "How much smaller can d2_MP be than d_MP, that is, how important are additional states for maximizing the parsimony distance, below the known sufficient number 7d_MP − 5 of states?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5 (Conclusion), manuscript p. 24 (PDF p. 25)"
+  }
+ ],
+ "lean4-phylo-geometry/yakici2022": [
+  {
+   "id": "yakici2022.1",
+   "text": "Can the rooted network branch score (rNBS) of two networks be computed more efficiently without explicitly building the bipartite graph of their displayed trees, whose size grows exponentially in the number of reticulations?",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 2.1 (Rooted Network Branch Score), p. 90; restated in Section 4 (Conclusions and Future Work), p. 100"
+  },
+  {
+   "id": "yakici2022.2",
+   "text": "Incorporate inheritance probabilities into the dissimilarity measures (a weighted path distance for APD, trees weighted by inheritance probabilities for rNBS), weighting them so that the measures are not overly sensitive to inaccurate inheritance-probability estimates.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 4 (Conclusions and Future Work), 'Incorporating Inheritance Probabilities in the Dissimilarity Measures', pp. 99–100"
+  },
+  {
+   "id": "yakici2022.3",
+   "text": "Define a tree-based network dissimilarity suited to incomplete lineage sorting by building the rNBS bipartite graph on the parental trees rather than the displayed trees, with faster computations or heuristics since parental trees can be far more numerous.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 4 (Conclusions and Future Work), 'Tree-Based Dissimilarity in the Presence of Incomplete Lineage Sorting', p. 100"
+  }
+ ],
+ "lean4-phylo-geometry/kelk2023": [
+  {
+   "id": "kelk2023.1",
+   "text": "Elucidate the relationship between agreement forests and TBR distance on caterpillars when all intermediate trees must be caterpillars, and find whether a variant of agreement forests models this restricted TBR distance.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 7.1 (Caterpillars and TBR distance: a complex relationship), p. 32"
+  },
+  {
+   "id": "kelk2023.2",
+   "text": "Since uMAF remains hard on caterpillars, what kind of topological restrictions on the input trees make uMAF easy?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 7.2 (Future research), p. 32"
+  },
+  {
+   "id": "kelk2023.3",
+   "text": "Can new reduction rules reduce the kernel bound for uMAF on caterpillars below 7k?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 7.2 (Future research), p. 32"
+  },
+  {
+   "id": "kelk2023.4",
+   "text": "What new branching rules would reduce the running time of the caterpillar branching algorithm below 2.49^k?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 7.2 (Future research), p. 32"
+  },
+  {
+   "id": "kelk2023.5",
+   "text": "Can the insights of the 2.49^k caterpillar branching algorithm be leveraged to improve the state-of-the-art 3^k branching algorithm for uMAF on general trees?",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 7.2 (Future research), p. 32"
+  },
+  {
+   "id": "kelk2023.6",
+   "text": "Can the analysis of branching rules and reduction rules be systematized?",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 7.2 (Future research), p. 32"
+  }
+ ],
+ "lean4-phylo-geometry/landry2023": [
+  {
+   "id": "landry2023.1",
+   "text": "Design algorithms for computing the cherry-operation distances between networks (where the naive algorithm is exponential), via approximation, heuristics, or parameterization by a variable other than input size such as the distance itself.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 6 (Discussion and future work), p. 1666"
+  },
+  {
+   "id": "landry2023.2",
+   "text": "Do the results for binary cherry-picking networks carry over to the other three reconstructible network classes of Janssen and Murakami?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 6 (Discussion and future work), p. 1666"
+  },
+  {
+   "id": "landry2023.3",
+   "text": "Extend cherry-operation-based distances to general (non-cherry-picking) networks, possibly with a leaf-attaching operation that makes any network reducible.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 6 (Discussion and future work), p. 1666"
+  }
+ ],
+ "lean4-phylo-geometry/linz2023": [
+  {
+   "id": "linz2023.1",
+   "text": "What is the computational complexity of determining the CET distance between two semi-directed level-1 networks?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 6 (Concluding remarks), p. 28"
+  },
+  {
+   "id": "linz2023.2",
+   "text": "What further properties, such as the radius, do the space of semi-directed phylogenetic networks on a fixed leaf set and its subspaces have?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 6 (Concluding remarks), p. 28"
+  },
+  {
+   "id": "linz2023.3",
+   "text": "Which of the connectedness and diameter results for semi-directed level-1 networks carry over to unrooted phylogenetic networks?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 6 (Concluding remarks), p. 28"
+  }
+ ],
+ "lean4-phylo-geometry/landry2024": [
+  {
+   "id": "landry2024.1",
+   "text": "Test in practice whether restricting MACRS-Simple to pairs of reticulation-trimmed subnetworks with equal numbers of reticulations speeds up the algorithm.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 3 (An MACRS algorithm on level-1 networks), p. 365"
+  },
+  {
+   "id": "landry2024.2",
+   "text": "Does Proposition 1 (the dependency tree of a network is a tree rooted at its root) hold for level-2 networks, as the authors believe?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5 (Counting the number of reticulation-trimmed subnetworks), p. 374"
+  },
+  {
+   "id": "landry2024.3",
+   "text": "Use the exact MACRS algorithm to compare this distance with other distances, such as the mixed distance, and to evaluate the accuracy of heuristic approaches.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 6 (Conclusion and discussion), p. 377"
+  },
+  {
+   "id": "landry2024.4",
+   "text": "Implement a filter that uses isomorphism of dependency trees to discard input pairs to the MACRS-Simple solver, with a bottom-up enumeration that yields only valid reticulation-trimmed networks.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 7 (Future extensions), p. 377"
+  },
+  {
+   "id": "landry2024.5",
+   "text": "Generalize the MACRS algorithm to networks of level higher than 1, for instance by extending the MACRS-Simple dynamic programming over isomorphisms of pairs of biconnected components.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 7 (Future extensions), p. 377"
+  },
+  {
+   "id": "landry2024.6",
+   "text": "Can attaching leaves to a non-orchard network, as Linz and Semple did for minimum hybridization, generalize the MACRS algorithm to non-orchard networks?",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 7 (Future extensions), p. 377"
+  },
+  {
+   "id": "landry2024.7",
+   "text": "Find an algorithm for MACRS whose complexity depends only on the level of the two input networks rather than exponentially on their total number of reticulations.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 7 (Future extensions), p. 377"
+  }
+ ],
+ "lean4-phylo-geometry/rutecka2024": [
+  {
+   "id": "rutecka2024.1",
+   "text": "Prove Hypothesis 2 (correctness of the fast dynamic programming DP3): the RF-score between a gene tree G and a tree-child network N can be computed in O(|G||N|) time, which would bring the RF-cost algorithm to O(2^r n^2).",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 3.1 (Algorithm DP3 and Hypothesis 2), pp. 5–6; also abstract, Section 1 and Section 5 (Conclusions and Future Work), pp. 9–10"
+  },
+  {
+   "id": "rutecka2024.2",
+   "text": "Can the conflict-resolution approaches for the RF-distance and for the deep coalescence and duplication costs, which need different scoring functions and proofs, be unified?",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5 (Conclusions and Future Work), p. 9"
+  },
+  {
+   "id": "rutecka2024.3",
+   "text": "Develop a scalable low-level (e.g. C++) tool for phylogenetic network inference under the RF-cost, using a hybrid of the naïve and branching algorithms, and use it to compare the accuracy of RF-based network inference with other approaches on larger, more diverse simulated data.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 5 (Conclusions and Future Work), p. 10"
+  },
+  {
+   "id": "rutecka2024.4",
+   "text": "Compare the runtime of the algorithm with that of the algorithms implemented in references [23] and [24].",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 5 (Conclusions and Future Work), p. 10"
+  },
+  {
+   "id": "rutecka2024.5",
+   "text": "Extend the algorithms to compute the RF-cost for gene trees with missing species.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5 (Conclusions and Future Work), p. 10"
+  }
+ ],
+ "lean4-phylo-geometry/mestel2024": [
+  {
+   "id": "mestel2024.1",
+   "text": "How far can the branching factors of the split-or-decompose algorithms for rMAF and uMAF be reduced?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 7 (Future work), pp. 26-27"
+  },
+  {
+   "id": "mestel2024.2",
+   "text": "What improvements can the split-or-decompose branching scheme yield for other variants of rMAF and uMAF, for example on multiple trees or nonbinary trees?",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 7 (Future work), p. 27; see also Section 1, p. 3"
+  },
+  {
+   "id": "mestel2024.3",
+   "text": "Implement the branching scheme with practical speed-ups, such as applying kernelization to the disjoint tree-tree instances arising deeper in the recursion (branch and reduce), the common cluster reduction and fast lower bounds, and profile it on realistic data to guide engineering decisions.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 7 (Future work), p. 26"
+  },
+  {
+   "id": "mestel2024.4",
+   "text": "Evaluate empirically whether overlapping components arise frequently in practice and whether adding the split-or-decompose technique improves existing MAF algorithms on practical problems.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 1 (Introduction), p. 3"
+  }
+ ],
+ "lean4-phylo-geometry/moulton2025": [
+  {
+   "id": "moulton2025.1",
+   "text": "Can the rNNI*-distance between two binary ranked tree-child networks be computed in polynomial time, as the rNNI-distance between binary ranked trees can?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Sect. 7 (Conclusion), p. 19"
+  },
+  {
+   "id": "moulton2025.2",
+   "text": "Can Corollary 4.3 be strengthened so that, for any two binary ranked trees, a shortest sequence of rNNI*s and a shortest sequence of rNNIs transforming one into the other always have the same length?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Sect. 7 (Conclusion), p. 19"
+  },
+  {
+   "id": "moulton2025.3",
+   "text": "Define alternative distances on ranked tree-child networks by generalizing other ranked tree modifications, such as ranked subtree prune and regraft operations.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Sect. 7 (Conclusion), p. 19"
+  },
+  {
+   "id": "moulton2025.4",
+   "text": "Generalize the ranked tree distances considered by Kim et al. (2020) to ranked tree-child networks.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Sect. 7 (Conclusion), p. 19"
+  },
+  {
+   "id": "moulton2025.5",
+   "text": "Define alternative continuous network spaces for other classes of networks, for example networks whose vertices carry a different type of ranking such as HGT-consistent labelings.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Sect. 7 (Conclusion), p. 19"
+  },
+  {
+   "id": "moulton2025.6",
+   "text": "Study further the combinatorial and topological properties of the poset (T(X), ⪯); in particular, is it shellable (which would give the space (S(X), δ) special topological properties)?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Sect. 7 (Conclusion), pp. 19–20"
+  },
+  {
+   "id": "moulton2025.7",
+   "text": "Apply or extend statistical methods for CAT(0) spaces (Fréchet mean and variance, partial principal component analysis, confidence sets) to the space (S(X), δ) of equidistant tree-child networks, for example to compute a consensus of a collection of networks.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Sect. 7 (Conclusion), p. 20"
+  },
+  {
+   "id": "moulton2025.8",
+   "text": "Investigate the geometric properties of the space (S(X), δ) of equidistant tree-child networks.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Sect. 7 (Conclusion), p. 20"
+  },
+  {
+   "id": "moulton2025.9",
+   "text": "Devise an encoding with which to define a metric on all (possibly non-binary) rooted phylogenetic networks that are tree-child and have ranked vertices.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Sect. 5 (Non-binary ranked tree-child networks), p. 15"
+  }
+ ],
+ "lean4-phylo-geometry/ribas2026": [
+  {
+   "id": "ribas2026.1",
+   "text": "Add to the PhyloNetworks function mudistance_semidirected an option to use bidirectional μ-entries (with an extra :i-tagged μ-vector) for edges adjacent to a root component, so that the software matches the μ-representation of the paper.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Code availability, p. 12"
+  }
+ ],
+ "lean4-phylo-geometry/kelk2026": [
+  {
+   "id": "kelk2026.1",
+   "text": "Is the overall O(t · r · k) bound on the size of the kernel for MAF tight for t > 2?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5 (Future Work), p. 380"
+  },
+  {
+   "id": "kelk2026.2",
+   "text": "Can the counting in Lemmas 3 and 4 (and their rooted analogues) be done more carefully for t > 2, in particular by finding an alternative to generators, which do not work for more than two trees?",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5 (Future Work), p. 381"
+  },
+  {
+   "id": "kelk2026.3",
+   "text": "Can new, additional reduction rules, starting with those known for t = 2 (the 3-2 chain reduction for rMAF and the eight extra rules for uMAF), give a smaller kernel for MAF on t > 2 trees?",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5 (Future Work), p. 381"
+  },
+  {
+   "id": "kelk2026.4",
+   "text": "Design specialized reduction rules for the regimes t ≪ k (few highly discordant gene trees) and k ≪ t (many broadly similar gene trees).",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5 (Future Work), p. 381"
+  },
+  {
+   "id": "kelk2026.5",
+   "text": "Do rMAF and uMAF admit a kernel whose size is polynomial in k only, or can such a polynomial kernel be ruled out under reasonable complexity-theoretic assumptions, for example by cross-composition?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5 (Future Work), pp. 381–382; announced in Section 1, p. 364"
+  }
+ ],
+ "lean4-phylo-geometry/li2026": [
+  {
+   "id": "li2026.1",
+   "text": "Is there a quantitative relationship between the arc-deletion distance and the leaf-addition distance to orchard networks, possibly depending on structural restrictions such as binary or tree-based networks?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 6 (Discussion), p. 17"
+  },
+  {
+   "id": "li2026.2",
+   "text": "How does the vertex-deletion distance to orchard networks compare with the arc-deletion distance: does a small arc-deletion distance imply a small vertex-deletion distance, and conversely?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 6 (Discussion), pp. 17-18"
+  },
+  {
+   "id": "li2026.3",
+   "text": "Is the vertex-deletion version of the distance to orchard networks NP-hard, does it admit fixed-parameter algorithms in the deletion budget, and do approximation-preserving reductions exist between the arc-deletion and vertex-deletion variants?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 6 (Discussion), p. 18"
+  },
+  {
+   "id": "li2026.4",
+   "text": "Is EOR-Distance fixed-parameter tractable with respect to the deletion budget k, or is it APX-hard, and which approximation algorithms does it admit?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 6 (Discussion), p. 18"
+  }
+ ],
+ "lean4-phylo-geometry/reichling2026": [
+  {
+   "id": "reichling2026.1",
+   "text": "Can the extended μ-representation of Cardona et al., which encodes binary orchard networks, be extended to encode semi-binary orchard networks?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5 (Conclusion and discussion), p. 33"
+  },
+  {
+   "id": "reichling2026.2",
+   "text": "Can the bridge-nodes and the stability of reticulations be identified from the μ-representation for non-binary strongly reticulation-visible networks, as the paper shows for semi-binary ones?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5 (Conclusion and discussion), p. 33"
+  },
+  {
+   "id": "reichling2026.3",
+   "text": "Are semi-binary stack-free orchard networks encoded by their (unmodified) μ-representations? This original problem remains open.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5 (Conclusion and discussion), p. 33"
+  }
+ ]
+}
