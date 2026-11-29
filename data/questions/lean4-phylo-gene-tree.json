@@ -2502,7 +2502,18 @@
    "text": "How fast does the size of the polytopal complex of NJ optimality regions grow with n?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Open Problems), Question 2, p. 95"
+   "state": "partial",
+   "at": "Section 6 (Open Problems), Question 2, p. 95",
+   "answer": "The number of polyhedral regions (NJ cones) of the whole NJ subdivision is known exactly and grows like n!(n-1)!/(3*2^n); how many cones make up the optimality region of a single tree topology, and the full face structure of the complex, are still open.",
+   "by": [
+    {
+     "title": "Combinatorial and Computational Investigations of Neighbor-Joining Bias",
+     "url": "https://doi.org/10.3389/fgene.2020.584785",
+     "authors": "Davidson R, Martín del Campo A",
+     "year": "2020",
+     "shows": "Gives a bijection between NJ cones and weighted Motzkin paths and a closed formula for the number of NJ cones for n taxa, n!(n-1)!/(3*2^n) (30 for n = 5, 450 for n = 6), but leaves open the number of cones (agglomeration orders) belonging to one tree topology (its Problem 3.5)."
+    }
+   ]
   }
  ],
  "lean4-phylo-gene-tree/bordewich2009": [
@@ -2518,14 +2529,57 @@
    "text": "Can the safety radius of at least 1/3 shown for BSPR be improved, or extended to other variants of minimum evolution and to different search algorithms?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 Discussion, p. 116"
+   "state": "partial",
+   "at": "Section 6 Discussion, p. 116",
+   "answer": "The guarantees have been extended to other minimum evolution criteria (exact BME 1/2, OLS-ME tending to 0) and to GreedyBME/FastME through edge safety radius 1/3, but the 1/3 bound for BSPR from an arbitrary starting tree has not been improved.",
+   "by": [
+    {
+     "title": "Robustness of Phylogenetic Inference Based on Minimum Evolution",
+     "url": "https://doi.org/10.1007/s11538-010-9510-y",
+     "authors": "Pardi F, Guillemot S, Gascuel O",
+     "year": "2010",
+     "shows": "Extends safety-radius analysis to other minimum evolution criteria: exact BME has the optimal radius 1/2, while OLS minimum evolution has a radius tending to 0 as the number of taxa grows."
+    },
+    {
+     "title": "Accuracy Guarantees for Phylogeny Reconstruction Algorithms Based on Balanced Minimum Evolution",
+     "url": "https://doi.org/10.1109/TCBB.2013.39",
+     "authors": "Bordewich M, Mihaescu R",
+     "year": "2013",
+     "shows": "Extends guarantees to other BME search algorithms: GreedyBME and FastME (GreedyBME start plus NNI or SPR search) have edge safety radius 1/3, and GreedyBME returns the true tree on quartet-consistent input."
+    },
+    {
+     "title": "Computational Phylogenetics: An Introduction to Designing Methods for Phylogeny Estimation",
+     "url": "https://doi.org/10.1017/9781316882313",
+     "authors": "Warnow T",
+     "year": "2018",
+     "shows": "States that the safety radius of the SPR-based FastME heuristic is still only known to be at least 1/3."
+    }
+   ]
   },
   {
    "id": "bordewich2009.3",
    "text": "The authors believe the safety radius of the balanced minimum evolution principle itself is 1/2 (the largest possible for a distance method), but only a lower bound of 1/3 is proved.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 Discussion, observation 2, p. 116"
+   "state": "solved",
+   "at": "Section 6 Discussion, observation 2, p. 116",
+   "answer": "Pardi, Guillemot and Gascuel (2010) proved the belief: the BME principle has safety radius 1/2.",
+   "by": [
+    {
+     "title": "Robustness of Phylogenetic Inference Based on Minimum Evolution",
+     "url": "https://doi.org/10.1007/s11538-010-9510-y",
+     "authors": "Pardi F, Guillemot S, Gascuel O",
+     "year": "2010",
+     "shows": "Proves that the balanced minimum evolution criterion has safety radius exactly 1/2, the best achievable for a distance method."
+    },
+    {
+     "title": "Accuracy Guarantees for Phylogeny Reconstruction Algorithms Based on Balanced Minimum Evolution",
+     "url": "https://doi.org/10.1109/TCBB.2013.39",
+     "authors": "Bordewich M, Mihaescu R",
+     "year": "2013",
+     "shows": "Restates that Pardi et al. showed the BME principle (any algorithm returning the optimal BMEP solution) has safety radius 1/2."
+    }
+   ]
   },
   {
    "id": "bordewich2009.4",

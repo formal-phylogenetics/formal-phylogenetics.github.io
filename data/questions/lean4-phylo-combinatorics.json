@@ -5551,14 +5551,36 @@
    "text": "Are there constants c2, c3 > 0 such that the numbers of labelled tree-child and normal networks on n vertices are (c2 + o(1))^n n^{5n/4} and (c3 + o(1))^n n^{5n/4}, and is c2 = c3?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 7 (Concluding Remarks), p. 223"
+   "state": "partial",
+   "at": "Section 7 (Concluding Remarks), p. 223",
+   "answer": "For tree-child networks the constant exists and equals (3/e^5)^{1/4}. Whether a constant c3 exists for normal networks, and whether it equals c2, is still unknown; the method used for tree-child networks does not carry over to normal networks.",
+   "by": [
+    {
+     "title": "On the asymptotic growth of the number of tree-child networks",
+     "url": "https://doi.org/10.1016/j.ejc.2020.103278",
+     "authors": "Michael Fuchs, Guan-Ru Yu, Louxin Zhang",
+     "year": "2021",
+     "shows": "Corollary 1 proves that the number of tree-child networks with N labelled non-root vertices is ((3/e^5)^{1/4} + o(1))^N N^{5N/4} for odd N, so the constant c2 exists; the paper leaves the normal-network constant and the comparison with it open."
+    }
+   ]
   },
   {
    "id": "mcdiarmid2015.3",
    "text": "Find the corresponding refined asymptotic counts (with constants) for leaf-labelled general, tree-child and normal networks.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 7 (Concluding Remarks), p. 223"
+   "state": "partial",
+   "at": "Section 7 (Concluding Remarks), p. 223",
+   "answer": "For leaf-labelled tree-child networks the growth is known up to a constant factor, including the base 12/e^2 and a stretched-exponential term. No comparable refined count is known for all leaf-labelled normal networks or general networks.",
+   "by": [
+    {
+     "title": "On the asymptotic growth of the number of tree-child networks",
+     "url": "https://doi.org/10.1016/j.ejc.2020.103278",
+     "authors": "Michael Fuchs, Guan-Ru Yu, Louxin Zhang",
+     "year": "2021",
+     "shows": "Theorem 1 proves that the number of tree-child networks with n labelled leaves is Theta(n^{-2/3} e^{a1 (3n)^{1/3}} (12/e^2)^n n^{2n}), with a1 the largest root of the Airy function, which gives the exponential constant 12/e^2 for leaf-labelled tree-child networks."
+    }
+   ]
   },
   {
    "id": "mcdiarmid2015.4",
@@ -5581,14 +5603,57 @@
    "text": "Is the tree containment problem solvable in polynomial time for networks with other weak structural properties than near-stability?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5 (Conclusion), p. 106"
+   "state": "partial",
+   "at": "Section 5 (Conclusion), p. 106",
+   "answer": "Tree containment is polynomial for several further classes defined by weak visibility or stability properties, notably reticulation-visible and genetically stable networks. The question is open-ended and has no single settled answer.",
+   "by": [
+    {
+     "title": "Reticulation-visible networks",
+     "url": "https://doi.org/10.1016/j.aam.2016.04.004",
+     "authors": "Magnus Bordewich, Charles Semple",
+     "year": "2016",
+     "shows": "Gives a cubic-time tree containment algorithm for binary reticulation-visible networks."
+    },
+    {
+     "title": "A decomposition theorem and two algorithms for reticulation-visible networks",
+     "url": "https://doi.org/10.1016/j.ic.2016.11.001",
+     "authors": "Andreas D. M. Gunawan, Bhaskar DasGupta, Louxin Zhang",
+     "year": "2017",
+     "shows": "Proves that the tree containment problem is solvable in quadratic time for arbitrary reticulation-visible networks."
+    },
+    {
+     "title": "Solving the Tree Containment Problem for Genetically Stable Networks in Quadratic Time",
+     "url": "https://doi.org/10.1007/978-3-319-29516-9_17",
+     "authors": "Philippe Gambette, Andreas D. M. Gunawan, Anthony Labarre, Stephane Vialette, Louxin Zhang",
+     "year": "2016",
+     "shows": "Gives a quadratic-time tree containment algorithm for genetically stable networks, another class defined by a weak stability property."
+    }
+   ]
   },
   {
    "id": "gambette2015.2",
    "text": "Determine the complexity of the tree containment problem for binary networks with the reticulation-visibility property (a class properly containing tree-child networks).",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 1, p. 97; Section 5 (Conclusion), p. 106"
+   "state": "solved",
+   "at": "Section 1, p. 97; Section 5 (Conclusion), p. 106",
+   "answer": "Tree containment for binary reticulation-visible networks is polynomial: cubic and quadratic algorithms were published in 2016-2017, and linear-time algorithms followed.",
+   "by": [
+    {
+     "title": "Reticulation-visible networks",
+     "url": "https://doi.org/10.1016/j.aam.2016.04.004",
+     "authors": "Magnus Bordewich, Charles Semple",
+     "year": "2016",
+     "shows": "Gives a cubic-time algorithm for the tree containment problem on binary reticulation-visible networks."
+    },
+    {
+     "title": "A decomposition theorem and two algorithms for reticulation-visible networks",
+     "url": "https://doi.org/10.1016/j.ic.2016.11.001",
+     "authors": "Andreas D. M. Gunawan, Bhaskar DasGupta, Louxin Zhang",
+     "year": "2017",
+     "shows": "Answers the open problem by a quadratic-time tree containment algorithm for arbitrary reticulation-visible networks, built on a decomposition theorem."
+    }
+   ]
   }
  ],
  "lean4-phylo-combinatorics/semple2015": [
@@ -5606,28 +5671,100 @@
    "text": "Given a tree-based network, how many base trees can it have?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Concluding Comments, item 2, p. 774"
+   "state": "partial",
+   "at": "Concluding Comments, item 2, p. 774",
+   "answer": "The number of support trees (embeddings) of a tree-based network can be computed exactly and quickly, and upper bounds on the number of distinct base trees are known. Exactly how many distinct base trees a network has remains open.",
+   "by": [
+    {
+     "title": "Tree-based networks: characterisations, metrics, and support trees",
+     "url": "https://doi.org/10.1007/s00285-018-1296-9",
+     "authors": "Joan Carles Pons, Charles Semple, Mike Steel",
+     "year": "2019",
+     "shows": "Gives an exact formula, computable in polynomial time, for the number of support trees of a tree-based network."
+    },
+    {
+     "title": "A Structure Theorem for Rooted Binary Phylogenetic Networks and Its Implications for Tree-Based Networks",
+     "url": "https://doi.org/10.1137/19M1297403",
+     "authors": "Momoko Hayamizu",
+     "year": "2021",
+     "shows": "Counts subdivision (support) trees in linear time and recalls Jetten's upper bound on the number of base trees, while stating that counting the distinct base trees (Problem 7.2) remains unsolved and conjecturally #P-complete."
+    }
+   ]
   },
   {
    "id": "francis2015-networks.2",
    "text": "Is it possible to characterize the set of rooted binary phylogenetic trees on which a tree-based network N can be based?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Concluding Comments, item 2(a), p. 774; raised first at the start of the section The Trees Displayed by a Tree-Based Network, p. 774"
+   "state": "partial",
+   "at": "Concluding Comments, item 2(a), p. 774; raised first at the start of the section The Trees Displayed by a Tree-Based Network, p. 774",
+   "answer": "The embeddings of base trees in a tree-based network (its support trees) are described exactly. A characterisation of the set of distinct phylogenetic trees that are base trees is still lacking, and deciding whether a given tree is a base tree is NP-complete.",
+   "by": [
+    {
+     "title": "A Structure Theorem for Rooted Binary Phylogenetic Networks and Its Implications for Tree-Based Networks",
+     "url": "https://doi.org/10.1137/19M1297403",
+     "authors": "Momoko Hayamizu",
+     "year": "2021",
+     "shows": "Characterises the set of subdivision trees of any rooted binary network as a direct product over its maximal zig-zag trails, with linear-time listing; base trees are the images of these, which can coincide."
+    },
+    {
+     "title": "Tree-based networks: characterisations, metrics, and support trees",
+     "url": "https://doi.org/10.1007/s00285-018-1296-9",
+     "authors": "Joan Carles Pons, Charles Semple, Mike Steel",
+     "year": "2019",
+     "shows": "Characterises tree-based networks and their support trees through matchings in an associated bipartite graph."
+    }
+   ]
   },
   {
    "id": "francis2015-networks.3",
    "text": "Given a tree-based network N and an arbitrary rooted binary phylogenetic tree T, can it be decided in polynomial time whether N is based on T?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Concluding Comments, item 2(b), p. 774"
+   "state": "solved",
+   "at": "Concluding Comments, item 2(b), p. 774",
+   "answer": "The decision problem is NP-complete, so a polynomial-time algorithm is not expected.",
+   "by": [
+    {
+     "title": "On Determining if Tree-based Networks Contain Fixed Trees",
+     "url": "https://doi.org/10.1007/s11538-016-0169-x",
+     "authors": "Maria Anaya, Olga Anipchenko-Ulaj, Aisha Ashfaq, Joyce Chiu, Mahedi Kaiser, Max Shoji Ohsawa, Megan Owen, Ella Pavlechko, Katherine St. John, Shivam Suleria, Keith Thompson, Corrine Yap",
+     "year": "2016",
+     "shows": "Proves that deciding whether a tree-based network is based on a given tree is NP-complete, so no polynomial-time algorithm exists unless P = NP."
+    }
+   ]
   },
   {
    "id": "francis2015-networks.4",
    "text": "Is there a network on a leaf set X that is a tree-based network for all trees on X (true for |X| = 3, by Figure 1)?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Concluding Comments, item 2(c), p. 774"
+   "state": "solved",
+   "at": "Concluding Comments, item 2(c), p. 774",
+   "answer": "Yes: universal tree-based networks exist for every leaf set, infinitely many of them, and one with the fewest possible reticulations is known.",
+   "by": [
+    {
+     "title": "On Tree-Based Phylogenetic Networks",
+     "url": "https://doi.org/10.1089/cmb.2015.0228",
+     "authors": "Louxin Zhang",
+     "year": "2016",
+     "shows": "Constructs, for every taxon set X, a universal tree-based network that has every phylogenetic tree on X as a base tree."
+    },
+    {
+     "title": "On the existence of infinitely many universal tree-based networks",
+     "url": "https://doi.org/10.1016/j.jtbi.2016.02.023",
+     "authors": "Momoko Hayamizu",
+     "year": "2016",
+     "shows": "Proves that for every n there are infinitely many universal tree-based networks on n leaves."
+    },
+    {
+     "title": "A universal tree-based network with the minimum number of reticulations",
+     "url": "https://doi.org/10.1016/j.dam.2018.05.010",
+     "authors": "Magnus Bordewich, Charles Semple",
+     "year": "2018",
+     "shows": "Constructs a universal tree-based network with the minimum possible number of reticulations."
+    }
+   ]
   }
  ],
  "lean4-phylo-combinatorics/gambette2016": [
@@ -5675,7 +5812,25 @@
    "text": "Test in polynomial time whether two reticulation-visible networks display the same set of binary trees.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 7 (Concluding remarks), p. 174"
+   "state": "partial",
+   "at": "Section 7 (Concluding remarks), p. 174",
+   "answer": "The question can be decided in polynomial time when one network is normal and the other tree-child, and it is hard for arbitrary networks. For two reticulation-visible networks, and even for two tree-child networks, its complexity is still open.",
+   "by": [
+    {
+     "title": "Displaying trees across two phylogenetic networks",
+     "url": "https://doi.org/10.1016/j.tcs.2019.09.003",
+     "authors": "Janosch Döcker, Simone Linz, Charles Semple",
+     "year": "2019",
+     "shows": "Shows that deciding whether two arbitrary networks display the same set of trees is Pi_2^P-complete, and notes that for reticulation-visible networks the problem lies in co-NP, leaving its exact complexity open."
+    },
+    {
+     "title": "Display Sets of Normal and Tree-Child Networks",
+     "url": "https://doi.org/10.37236/9128",
+     "authors": "Janosch Döcker, Simone Linz, Charles Semple",
+     "year": "2021",
+     "shows": "Gives a quadratic-time algorithm deciding whether a normal network and a tree-child network display the same set of trees, and states that the reticulation-visible case remains open."
+    }
+   ]
   },
   {
    "id": "gunawan2017.3",
@@ -5714,28 +5869,107 @@
    "text": "Find precise asymptotics for the total numbers of vertex-labeled and leaf-labeled tree-child and normal networks, for which only bounds of the form n^{5n/4+O(n/log n)} and ℓ^{2ℓ+O(ℓ/log ℓ)} are known.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 1 (Introduction and Results), p. 387"
+   "state": "partial",
+   "at": "Section 1 (Introduction and Results), p. 387",
+   "answer": "For tree-child networks the main growth term is known up to a constant (leaf-labelled) or up to the subexponential factor (vertex-labelled); a first-order asymptotic is still missing. For normal networks no precise asymptotic of the total count is known.",
+   "by": [
+    {
+     "title": "On the asymptotic growth of the number of tree-child networks",
+     "url": "https://doi.org/10.1016/j.ejc.2020.103278",
+     "authors": "Michael Fuchs, Guan-Ru Yu, Louxin Zhang",
+     "year": "2021",
+     "shows": "Proves that leaf-labelled tree-child networks number Theta(n^{-2/3} e^{a1 (3n)^{1/3}} (12/e^2)^n n^{2n}) and vertex-labelled ones ((3/e^5)^{1/4} + o(1))^N N^{5N/4}, and states that its method fails for normal networks."
+    }
+   ]
   },
   {
    "id": "fuchs2018.2",
    "text": "Count phylogenetic (tree-child and normal) networks when the number k of reticulation vertices is allowed to grow with the size n.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Conclusion), p. 417"
+   "state": "partial",
+   "at": "Section 6 (Conclusion), p. 417",
+   "answer": "Asymptotic counts are proved for normal networks when k = o(n^{1/3}), and tree-child networks with k = n - 1 are counted. A preprint extends the fixed-k formula to k = o(sqrt n) for tree-child, normal and all binary networks. The full range of k growing with n is still open.",
+   "by": [
+    {
+     "title": "Asymptotic Enumeration of Normal and Hybridization Networks via Tree Decoration",
+     "url": "https://doi.org/10.1007/s11538-025-01444-y",
+     "authors": "Michael Fuchs, Mike Steel, Qiang Zhang",
+     "year": "2025",
+     "shows": "Extends the asymptotic count of normal networks, and of hybridization networks, to a number k of reticulations growing like o(n^{1/3})."
+    },
+    {
+     "title": "On the asymptotic growth of the number of tree-child networks",
+     "url": "https://doi.org/10.1016/j.ejc.2020.103278",
+     "authors": "Michael Fuchs, Guan-Ru Yu, Louxin Zhang",
+     "year": "2021",
+     "shows": "Counts tree-child networks with the maximal number k = n - 1 of reticulations and shows they dominate the total count."
+    },
+    {
+     "title": "Asymptotic Counting of Binary Phylogenetic Networks",
+     "url": "https://arxiv.org/abs/2605.23126",
+     "authors": "Hao Yu, Louxin Zhang",
+     "year": "2026",
+     "shows": "Claims that for k = o(sqrt n) the numbers of binary, tree-child and normal networks with k reticulations on n taxa are all asymptotic to binom(n,k) 2^{n+k-1/2} n^{n+k-1} e^{-n}, and that the range is essentially tight."
+    },
+    {
+     "title": "A cube-root phase transition in tree-child networks and the enumeration threshold for galled networks",
+     "url": "https://arxiv.org/abs/2608.20860",
+     "authors": "Michael Fuchs, Hao Yu",
+     "year": "2026",
+     "shows": "Claims a phase transition at k of order n^{1/3} in the structure of random tree-child networks and shows that the galled-network formula holds exactly up to k = o(n^{1/3})."
+    }
+   ]
   },
   {
    "id": "fuchs2018.3",
    "text": "Extend the method to count vertex-labeled general phylogenetic networks with a fixed number of reticulation vertices; the authors guess that the same first-order asymptotics as in Theorems 1.1 and 1.2 hold.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Conclusion), pp. 417–418"
+   "state": "solved",
+   "at": "Section 6 (Conclusion), pp. 417–418",
+   "answer": "For a fixed number of reticulations, vertex-labelled general networks have the same first-order asymptotics as tree-child and normal networks, as guessed, and the same second-order term as tree-child networks.",
+   "by": [
+    {
+     "title": "Counting general phylogenetic networks",
+     "url": "https://arxiv.org/abs/2005.14547",
+     "authors": "Marefatollah Mansouri",
+     "year": "2022",
+     "shows": "Theorem 1.1 proves that vertex-labelled general networks with k reticulations satisfy G_{k,n} ~ d_k (1-(-1)^n) (sqrt2/e)^n n^{n+2k-1} with the same constants as for tree-child and normal networks, confirming the guess."
+    },
+    {
+     "title": "Exact and Asymptotic Counts of Binary Phylogenetic Networks with a Few Reticulation Events",
+     "url": "https://doi.org/10.1177/15578666251400786",
+     "authors": "Hao Yu, Michael Fuchs, Guan-Ru Yu, Louxin Zhang",
+     "year": "2026",
+     "shows": "Gives a simple proof of the known asymptotic count of binary phylogenetic networks with a fixed number of reticulations."
+    }
+   ]
   },
   {
    "id": "fuchs2018.4",
    "text": "Count leaf-labeled general phylogenetic networks with k reticulation vertices, coping with symmetries; the same first-order asymptotics as in Theorem 3.5 are expected.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Conclusion), p. 418"
+   "state": "solved",
+   "at": "Section 6 (Conclusion), p. 418",
+   "answer": "The expected asymptotics hold: leaf-labelled general networks with a fixed number of reticulations grow like their tree-child counterparts, and exact formulas are known for up to three reticulations.",
+   "by": [
+    {
+     "title": "Counting general phylogenetic networks",
+     "url": "https://arxiv.org/abs/2005.14547",
+     "authors": "Marefatollah Mansouri",
+     "year": "2022",
+     "shows": "Theorem 1.2 proves that leaf-labelled general networks with k reticulations satisfy G~_{k,l} ~ 2^{3k-1} d_k (2/e)^l l^{l+2k-1}, the same first-order asymptotics as for leaf-labelled tree-child and normal networks, by showing networks with symmetric vertices are negligible."
+    },
+    {
+     "title": "Exact and Asymptotic Counts of Binary Phylogenetic Networks with a Few Reticulation Events",
+     "url": "https://doi.org/10.1177/15578666251400786",
+     "authors": "Hao Yu, Michael Fuchs, Guan-Ru Yu, Louxin Zhang",
+     "year": "2026",
+     "shows": "Derives closed formulas for binary networks with two and three reticulations and re-proves the fixed-k asymptotic count."
+    }
+   ]
   },
   {
    "id": "fuchs2018.5",
@@ -6897,7 +7131,18 @@
    "text": "Does the same asymptotic counting result, $\\binom{n}{k}2^{n+k-1/2}n^{n+k-1}e^{-n}$, hold for galled networks when $1 \\le k = o(\\sqrt{n})$ (it is shown in the appendix only for $k = o(n^{1/3})$)?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Conclusions), p. 22"
+   "state": "claimed",
+   "at": "Section 6 (Conclusions), p. 22",
+   "answer": "A preprint answers the question in the negative: the asymptotic formula holds for galled networks precisely in the range k = o(n^{1/3}), not up to o(sqrt n).",
+   "by": [
+    {
+     "title": "A Cube-Root Phase Transition in Tree-Child Networks and the Enumeration Threshold for Galled Networks",
+     "url": "https://arxiv.org/abs/2608.20860",
+     "authors": "Michael Fuchs, Hao Yu",
+     "year": "2026",
+     "shows": "Theorem 1.6 gives GN_{n,k} = TC-asymptotic x (exp(-sqrt(2)k^3/n) + o(1)) for k = o(sqrt n), so the tree-child/galled counting formula holds for galled networks exactly when k = o(n^{1/3}) and fails beyond, answering the question negatively; the authors say it resolves the problem posed in Yu & Zhang."
+    }
+   ]
   }
  ],
  "lean4-phylo-combinatorics/yu2026-exact": [
@@ -6985,7 +7230,32 @@
    "text": "What is the complexity of Tree-Child Orientation, i.e. Of deciding whether an undirected binary phylogenetic network can be oriented to a tree-child network (conjectured NP-hard by Maeda et al.), and more generally of 𝒞-Orientation for most popular network classes?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 'Acyclic orientation problems and known results', Problem 3, p. 4; restated in 'Conclusion and future work', p. 13"
+   "state": "partial",
+   "at": "Section 'Acyclic orientation problems and known results', Problem 3, p. 4; restated in 'Conclusion and future work', p. 13",
+   "answer": "Tree-Child Orientation for binary networks is NP-complete (van Iersel, Jones, Linz & Zeh), and orientation to orchards is NP-hard; for other popular classes such as reticulation-visible, temporal, tree-sibling and galled networks the complexity is still open (Schestag & Zeh 2026).",
+   "by": [
+    {
+     "title": "A class of unrooted phylogenetic networks inspired by the properties of rooted tree-child networks",
+     "url": "https://doi.org/10.1016/j.dam.2026.10.022",
+     "authors": "Leo van Iersel, Mark Jones, Simone Linz, Norbert Zeh",
+     "year": "2026",
+     "shows": "Theorem 4 proves Tree-Child Orientation NP-complete for unrooted binary phylogenetic networks (reduction from 2-Balanced 3-SAT), confirming the conjecture of Maeda et al."
+    },
+    {
+     "title": "A wild sheep chase through an orchard",
+     "url": "https://doi.org/10.1016/j.jcss.2026.103879",
+     "authors": "Jordan Dempsey, Leo van Iersel, Mark Jones, Yukihiro Murakami, Norbert Zeh",
+     "year": "2026",
+     "shows": "Proves that deciding whether an undirected binary phylogenetic network can be oriented as a rooted orchard is NP-hard."
+    },
+    {
+     "title": "Orientations without transitive arcs for cubic graphs and phylogenetic networks",
+     "url": "https://arxiv.org/abs/2608.28654",
+     "authors": "Janosch Döcker, Simone Linz",
+     "year": "2026",
+     "shows": "Proves NP-complete the orientation of an unrooted binary network as a rooted binary network without shortcuts."
+    }
+   ]
   },
   {
    "id": "urata2026.2",
@@ -7082,14 +7352,43 @@
    "text": "Why do some areas contribute (or not) strongly to phylogenetic diversity for many different groups of taxa, so that such high-value areas can be identified or predicted for conservation planning?",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Discussion, Prospects, p. 9"
+   "state": "partial",
+   "at": "Discussion, Prospects, p. 9",
+   "answer": "Multi-taxon studies map phylogenetic-diversity hotspots and their environmental correlates: across China, phylogenetic diversity is strongly congruent between vascular plants and insects but weakly for vertebrates, and tracks energy, water availability and climatic seasonality. No general explanation of why some areas are rich in phylogenetic diversity for many groups has been established.",
+   "by": [
+    {
+     "title": "Spatial Synchronization and Determinants of Multidimensional Biodiversity and Endemism Across Multiple Taxa in China",
+     "url": "https://doi.org/10.1002/advs.78914",
+     "authors": "Liao et al.",
+     "year": "2026",
+     "shows": "A national-scale study of vertebrates, vascular plants and insects finds phylogenetic diversity strongly congruent between plants and insects but weakly for vertebrates, with energy, water availability and climatic seasonality as its main determinants."
+    }
+   ]
   },
   {
    "id": "faith1992.2",
    "text": "Is the assumption of a hierarchical, cladistic model for the relationships among units below the species level (populations, subspecies, mtDNA genomes) justified, as applying PD at those levels requires?",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Discussion, Choice of conservation units, p. 8"
+   "state": "partial",
+   "at": "Discussion, Choice of conservation units, p. 8",
+   "answer": "For populations, bifurcating trees often misrepresent differentiation (spotted-owl data are far from treelike), and phylogenetic-diversity indices have been extended to split networks for ranking populations and to reticulate networks for hybridizing species. There is no general criterion for when a tree model is justified below the species level.",
+   "by": [
+    {
+     "title": "Prioritizing Populations for Conservation Using Phylogenetic Networks",
+     "url": "https://doi.org/10.1371/journal.pone.0088945",
+     "authors": "Leonie Volkmann, Iain Martyn, Vincent Moulton, Andreas Spillner, Arne O. Mooers",
+     "year": "2014",
+     "shows": "Argues that trees may poorly represent differentiation below the species level and extends PD-based isolation indices to phylogenetic (split) networks, applying them to populations of the spotted owl and the mountain pygmy-possum."
+    },
+    {
+     "title": "Phylogenetic diversity and biodiversity indices on phylogenetic networks",
+     "url": "https://doi.org/10.1016/j.mbs.2018.02.005",
+     "authors": "Kristina Wicke, Mareike Fischer",
+     "year": "2018",
+     "shows": "Generalizes phylogenetic diversity and its indices from trees to rooted reticulation networks for histories that are not treelike."
+    }
+   ]
   }
  ],
  "lean4-phylo-combinatorics/wicke2018": [
