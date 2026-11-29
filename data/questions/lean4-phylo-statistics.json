@@ -5847,7 +5847,18 @@
    "text": "Can the polynomial sequence-length reconstruction results with indels be extended from the bounded-rates model (logarithmic diameter) to general trees with bounded branch lengths, which may have linear diameter, where far-away leaves are almost uncorrelated and the block structure does not apply?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Concluding remarks), p. 719"
+   "state": "partial",
+   "at": "Section 6 (Concluding remarks), p. 719",
+   "answer": "Reconstruction with indels from polylogarithmic-length sequences works for trees of polylogarithmic depth with discretized branch lengths below the Kesten-Stigum threshold, but general bounded-branch-length trees with linear diameter remain open.",
+   "by": [
+    {
+     "title": "Optimal sequence length requirements for phylogenetic tree reconstruction with indels",
+     "url": "https://doi.org/10.1145/3313276.3316345",
+     "authors": "Arun Ganesh, Qiuyi Zhang",
+     "year": "2019",
+     "shows": "Reconstructs the tree under a CFN model with constant indel probabilities from polylog(n)-length sequences for trees of O(polylog n) diameter with discretized branch lengths, going beyond the logarithmic-diameter bounded-rates setting but not reaching linear diameter; its closing section says trees of depth Omega(n) might only be reachable in a different (infinite-sequence) model."
+    }
+   ]
   }
  ],
  "lean4-phylo-statistics/hossain2015": [
@@ -6015,7 +6026,25 @@
    "text": "Explicitly calculate the limit, as the sequence length grows, of the posterior density f(P1, P2, P3) of the posterior probabilities of the three resolved trees when the data come from a 3-taxon star tree.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Concluding Remarks, p. 1077"
+   "state": "partial",
+   "at": "Concluding Remarks, p. 1077",
+   "answer": "The limiting distribution of the posterior tree probabilities under a star tree has been characterized, through a Laplace approximation for three taxa and theoretically for four taxa, but a closed-form exact limit density f(P1,P2,P3) for the three-taxon case as posed was not found.",
+   "by": [
+    {
+     "title": "Fair-balance paradox, star-tree paradox, and Bayesian phylogenetics",
+     "url": "https://doi.org/10.1093/molbev/msm081",
+     "authors": "Ziheng Yang",
+     "year": "2007",
+     "shows": "For three species, binary characters and a clock (the Yang-Rannala setting), uses a Laplace expansion to compute posterior tree probabilities for arbitrarily large data and characterizes the limiting distribution of the posterior probabilities, with theory for the analogous fair-coin and fair-balance problems and simulation for the tree problem."
+    },
+    {
+     "title": "On the distributions of bootstrap support and posterior distributions for a star tree",
+     "url": "https://doi.org/10.1080/10635150802302468",
+     "authors": "Edward Susko",
+     "year": "2008",
+     "shows": "Derives the limiting distributions of posterior probabilities (and bootstrap support) for a four-taxon star tree, showing they do not depend on the prior and depend on the edge lengths."
+    }
+   ]
   },
   {
    "id": "steel2007-bayesian.2",
@@ -6142,7 +6171,18 @@
    "text": "Find the exact distribution under neutrality of the information statistic B = −Σ x_i log x_i, so that an exact test of selective neutrality can be given (only its mean and variance, and an approximate beta/F test, are derived).",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Hypothesis Testing, p. 103"
+   "state": "partial",
+   "at": "Hypothesis Testing, p. 103",
+   "answer": "Exact (conditional, enumeration-based) tests of neutrality under the Ewens sampling formula exist, but no closed-form exact distribution of the information statistic B was found.",
+   "by": [
+    {
+     "title": "An exact test for neutrality based on the Ewens sampling distribution",
+     "url": "https://doi.org/10.1017/S0016672300032560",
+     "authors": "Montgomery Slatkin",
+     "year": "1994",
+     "shows": "Gives an exact test of selective neutrality by enumerating all allelic configurations with the observed sample size and number of alleles under the Ewens sampling distribution (corrected in Genet. Res. 68:259-260, 1996), so an exact test exists without a closed-form law of B."
+    }
+   ]
   },
   {
    "id": "ewens1972.2",
@@ -6177,7 +6217,25 @@
    "text": "How much of the sample theory (derived for sample size n much less than N) describes population properties? The population analogue (27) of the distribution of K appears to overestimate the variance for larger θ.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Appendix 1, p. 106; see also p. 96 after Eq. (28)"
+   "state": "partial",
+   "at": "Appendix 1, p. 106; see also p. 96 after Eq. (28)",
+   "answer": "For the Moran (and Karlin-McGregor) models the sample formulas describe the whole population exactly; for Wright-Fisher-type populations they remain approximations, and no general account of when the sample theory carries over was found.",
+   "by": [
+    {
+     "title": "The sampling theory of selectively neutral alleles",
+     "url": "https://doi.org/10.2307/1426228",
+     "authors": "G. A. Watterson",
+     "year": "1974",
+     "shows": "Develops the sampling theory for samples from deterministic or stochastic populations, proves results for both a population and its sample in the Karlin-McGregor model, shows Ewens' sampling theory applies to that model, and conjectures the population-level law for the Moran model."
+    },
+    {
+     "title": "On a conjecture of G. A. Watterson",
+     "url": "https://doi.org/10.2307/1426229",
+     "authors": "A. C. Trajstman",
+     "year": "1974",
+     "shows": "Proves Watterson's conjecture that in the Moran model the number of allelic types in the whole population has Ewens' sample distribution with the population size in place of the sample size (as recalled in Watterson 1975)."
+    }
+   ]
   }
  ],
  "lean4-phylo-statistics/watterson1975": [
@@ -6186,7 +6244,18 @@
    "text": "Study the joint behaviour of the number of segregating sites K_i and the number of alleles K_i* in a sample of i gametes, for instance in Moran's model, where the analysis is usually simpler.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 1.4 (The Number of Alleles in a Sample), p. 263"
+   "state": "solved",
+   "at": "Section 1.4 (The Number of Alleles in a Sample), p. 263",
+   "answer": "Griffiths (1982) derived the joint distribution of the numbers of segregating sites and of alleles in a sample.",
+   "by": [
+    {
+     "title": "The number of alleles and segregating sites in a sample from the infinite-alleles model",
+     "url": "https://doi.org/10.2307/1426518",
+     "authors": "R. C. Griffiths",
+     "year": "1982",
+     "shows": "Finds the joint probability generating function of the number of segregating sites and the number of alleles in a sample, by tracing the sample's ancestry, viewing an allele as an infinite sequence of completely linked sites (as described in Tavare 1984, Section 9.1)."
+    }
+   ]
   }
  ],
  "lean4-phylo-statistics/kingman1982": [
@@ -6248,14 +6317,50 @@
    "text": "How much do homoplasy and other possibly confounding factors in tree estimation influence the distribution of tree balance (Colless's I) of estimated trees?",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Discussion, p. 2033"
+   "state": "partial",
+   "at": "Discussion, p. 2033",
+   "answer": "Simulation studies show that noise and high rates of change bias estimated trees toward imbalance, quantified for several methods and conditions, without a general account of all confounding factors.",
+   "by": [
+    {
+     "title": "Phylogenetic noise leads to unbalanced cladistic tree reconstructions",
+     "url": "https://doi.org/10.2307/2413596",
+     "authors": "Arne O. Mooers, Roderic D. M. Page, Andy Purvis, Paul H. Harvey",
+     "year": "1995",
+     "shows": "Shows that phylogenetic noise in the characters makes reconstructed cladistic trees less balanced than the true trees."
+    },
+    {
+     "title": "Do phylogenetic methods produce trees with biased shapes?",
+     "url": "https://doi.org/10.1111/j.1558-5646.1996.tb03915.x",
+     "authors": "John P. Huelsenbeck, Mark Kirkpatrick",
+     "year": "1996",
+     "shows": "Simulations with parsimony, neighbor joining, UPGMA (with and without outgroup) and maximum likelihood show estimated trees are on average more asymmetrical than the true tree, especially at high rates of evolution, and a corrected tree-shape test is proposed."
+    }
+   ]
   },
   {
    "id": "rogers1994.2",
    "text": "Do nonbiological factors, such as biases in certain tree estimation procedures, produce estimated trees that are more symmetrical than the real trees?",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Discussion, p. 2035"
+   "state": "partial",
+   "at": "Discussion, p. 2035",
+   "answer": "Simulations of parsimony, neighbor joining, UPGMA and maximum likelihood show estimation bias toward less symmetrical trees, but the minimize-deep-coalescence species-tree criterion is expected to give highly balanced estimates and gives more balanced trees than other methods on the same data, so some procedures may bias toward symmetry; how far any of them makes estimates more symmetrical than the true trees has not been measured.",
+   "by": [
+    {
+     "title": "Do phylogenetic methods produce trees with biased shapes?",
+     "url": "https://doi.org/10.1111/j.1558-5646.1996.tb03915.x",
+     "authors": "John P. Huelsenbeck, Mark Kirkpatrick",
+     "year": "1996",
+     "shows": "All five methods simulated give estimated trees that are on average more asymmetrical, not more symmetrical, than the true tree, especially when rates of evolution are high."
+    },
+    {
+     "title": "Phylogenetic noise leads to unbalanced cladistic tree reconstructions",
+     "url": "https://doi.org/10.2307/2413596",
+     "authors": "Arne O. Mooers, Roderic D. M. Page, Andy Purvis, Paul H. Harvey",
+     "year": "1995",
+     "shows": "Noise biases cladistic reconstructions toward unbalanced, not more symmetrical, trees."
+    }
+   ]
   }
  ],
  "lean4-phylo-statistics/aldous1996": [
@@ -6285,14 +6390,57 @@
    "text": "Is the strikingly better fit of the β = -1 beta-splitting model to the root-split sizes of large published cladograms (Guyer and Slowinski's data) just a fluke?",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Section 4.3 (A data-set), p. 12"
+   "state": "solved",
+   "at": "Section 4.3 (A data-set), p. 12",
+   "answer": "The fit to beta near -1 is not a fluke: large databases of published trees show typical beta values around -1.",
+   "by": [
+    {
+     "title": "Which random processes describe the tree of life? A large-scale study of phylogenetic tree imbalance",
+     "url": "https://doi.org/10.1080/10635150600889625",
+     "authors": "Michael G. B. Blum, Olivier Francois",
+     "year": "2006",
+     "shows": "A large-scale study of a database of published phylogenies (TreeBASE) finds the Yule model inadequate and many trees consistent with Aldous's beta-splitting model, with typical beta values around -1 (as summarized in Fischer et al. 2023, Tree Balance Indices)."
+    },
+    {
+     "title": "Age-dependent speciation can explain the shape of empirical phylogenies",
+     "url": "https://doi.org/10.1093/sysbio/syv001",
+     "authors": "Oskar Hagen, Klaas Hartmann, Mike Steel, Tanja Stadler",
+     "year": "2015",
+     "shows": "Confirms on thousands of TreeBASE trees that empirical imbalance departs systematically from standard null models and fits an age-dependent speciation model."
+    }
+   ]
   },
   {
    "id": "aldous1996.5",
    "text": "For the β = -1 beta-splitting model, whose mean depth grows as Θ(log² n): is the mean height also Θ(log² n), what are the spreads of the depth and height statistics, and are there other models for which these statistics are Θ(log² n) with different constants?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6.1 (More on the beta-splitting model), p. 16"
+   "state": "partial",
+   "at": "Section 6.1 (More on the beta-splitting model), p. 16",
+   "answer": "For beta = -1 the depth of a random leaf has mean (3/pi^2) log^2 n, variance of order log^3 n and a CLT, and the height is of order log^2 n, with a preprint claiming height/log^2 n tends to about 0.976 almost surely and in L^p; the spreads of the height, of the average depth and of the larger-branch depth, and other models with log^2 n behaviour, were not found.",
+   "by": [
+    {
+     "title": "The critical beta-splitting random tree I: Heights and related results",
+     "url": "https://doi.org/10.1214/24-aap2112",
+     "authors": "David Aldous, Boris Pittel",
+     "year": "2025",
+     "shows": "Sharp first two moments and CLTs for the edge-height (depth) of a uniform random leaf, E[L_n] ~ (3/pi^2) log^2 n, and an upper tail bound P(L*_n >= (1+eps) c log^2 n) <= exp(-Theta(eps log n)) for the tree height, so the height is of order log^2 n."
+    },
+    {
+     "title": "The height of discrete-time critical beta-splitting trees",
+     "url": "https://arxiv.org/abs/2609.14329",
+     "authors": "Heng Ma",
+     "year": "2026",
+     "shows": "Claims L*_n/(log n)^2 converges almost surely and in L^p to an explicit constant of about 0.976, answering Aldous-Janson Open Problem 4."
+    },
+    {
+     "title": "The Critical Beta-splitting Random Tree II: Overview and Open Problems",
+     "url": "https://arxiv.org/abs/2303.02529",
+     "authors": "David Aldous, Svante Janson",
+     "year": "2023",
+     "shows": "Surveys the CLTs and variance results for leaf heights (with Kolesnik 2025 and Iksanov proofs) and states the concentration of the tree height as Open Problem 4."
+    }
+   ]
   },
   {
    "id": "aldous1996.6",
@@ -6306,7 +6454,25 @@
    "text": "Open Problem 1: characterize the subclass of Markov branching models that satisfy the sampling consistency property; it contains the beta-splitting models but the author suspects it is much larger.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6.3 (Another characterization question), Open Problem 1, p. 17"
+   "state": "solved",
+   "at": "Section 6.3 (Another characterization question), Open Problem 1, p. 17",
+   "answer": "The sampling consistent Markov branching models are characterized by an erosion coefficient and a dislocation measure, and the class is indeed much larger than the beta-splitting family.",
+   "by": [
+    {
+     "title": "Continuum tree asymptotics of discrete fragmentations and applications to phylogenetic models",
+     "url": "https://doi.org/10.1214/07-AOP377",
+     "authors": "Benedicte Haas, Gregory Miermont, Jim Pitman, Matthias Winkel",
+     "year": "2008",
+     "shows": "Characterizes sampling consistent Markov branching models as those induced by homogeneous fragmentations: binary sampling consistent splitting rules are in one-to-one correspondence with pairs (erosion coefficient, binary dislocation measure) through an explicit integral formula (Corollary 4), answering Aldous's open problem."
+    },
+    {
+     "title": "Probabilities on cladograms: introduction to the alpha model",
+     "url": "https://arxiv.org/abs/math/0511246",
+     "authors": "Daniel J. Ford",
+     "year": "2005",
+     "shows": "Gives a consistency condition on the split probabilities equivalent to sampling consistency for Markovian self-similar models, and the alpha model as a further sampling consistent family."
+    }
+   ]
   }
  ],
  "lean4-phylo-statistics/mckenzie2000": [
