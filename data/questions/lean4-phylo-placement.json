@@ -1686,7 +1686,25 @@
    "text": "How molecular operational taxonomic units (MOTUs) obtained by similarity-threshold clustering correspond to species is currently unclear.",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Section 1 (Introduction), p. 2870"
+   "state": "partial",
+   "at": "Section 1 (Introduction), p. 2870",
+   "answer": "Later benchmark studies have measured the correspondence: threshold OTUs track species only roughly, the best threshold depends on the marker and the group, and the usual 97% cutoff is too low for 16S. No general account of how MOTUs map to species has emerged.",
+   "by": [
+    {
+     "title": "Updating the 97% identity threshold for 16S ribosomal RNA OTUs",
+     "url": "https://doi.org/10.1093/bioinformatics/bty113",
+     "authors": "Robert C. Edgar",
+     "year": "2018",
+     "shows": "Measures how well OTUs from five clustering algorithms correspond to species on 16S sequences from finished genomes, and finds the conventional 97% threshold far from optimal, with best thresholds near 99% for full-length 16S and 100% for the V4 region."
+    },
+    {
+     "title": "Divergence thresholds and divergent biodiversity estimates: can metabarcoding reliably describe zooplankton communities?",
+     "url": "https://doi.org/10.1002/ece3.1485",
+     "authors": "Emily A. Brown, Frederic J. J. Chain, Teresa J. Crease, Hugh J. MacIsaac, Melania E. Cristescu",
+     "year": "2015",
+     "shows": "On mock zooplankton communities, OTU counts at a 3% divergence threshold matched species richness in 59-84% of cases with one individual per species and only 31-63% with several individuals per species."
+    }
+   ]
   },
   {
    "id": "zhang2013.2",
@@ -1716,7 +1734,18 @@
    "text": "Compute the expectation of BWPDθ (and of the other abundance-weighted alpha measures) under rarefaction, to formalize their observed robustness to sampling depth; only phylogenetic quadratic entropy is handled in closed form.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Results (Vaginal microbiome), p. 8"
+   "state": "partial",
+   "at": "Results (Vaginal microbiome), p. 8",
+   "answer": "Rarefaction formulas now exist for the phylogenetic Hill numbers built on phylogenetic entropy and quadratic entropy, two of the other abundance-weighted measures. No published work computes the expectation of BWPD-theta under rarefaction.",
+   "by": [
+    {
+     "title": "Rarefaction and Extrapolation: Making Fair Comparison of Abundance-Sensitive Phylogenetic Diversity among Multiple Assemblages",
+     "url": "https://doi.org/10.1093/sysbio/syw073",
+     "authors": "T. C. Hsieh, Anne Chao",
+     "year": "2017",
+     "shows": "Derives theoretical formulas and estimators for rarefaction and extrapolation of abundance-sensitive phylogenetic diversity of orders 1 and 2 (transformations of phylogenetic entropy and of quadratic entropy), with bootstrap confidence intervals; BWPD-theta is not treated."
+    }
+   ]
   },
   {
    "id": "mccoy2013.2",
@@ -1755,7 +1784,25 @@
    "text": "Extend the exact mean and variance formulae under rarefaction to variants of PD, in particular the abundance-weighted PD qD of Chao et al. (2010), whose q = 1 and q = 2 cases are nonlinear functions of other abundance-weighted measures.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Discussion, p. 571"
+   "state": "partial",
+   "at": "Discussion, p. 571",
+   "answer": "Rarefaction curves for abundance-weighted phylogenetic diversity of orders 1 and 2 are defined from the exact expected phylogenetic entropy and expected quadratic entropy of a rarefied sample. The expected value of qD itself, the nonlinear case the paper singles out, is not derived, and no analytic variance is given; uncertainty is handled by a bootstrap.",
+   "by": [
+    {
+     "title": "Rarefaction and Extrapolation: Making Fair Comparison of Abundance-Sensitive Phylogenetic Diversity among Multiple Assemblages",
+     "url": "https://doi.org/10.1093/sysbio/syw073",
+     "authors": "T. C. Hsieh, Anne Chao",
+     "year": "2017",
+     "shows": "Extends rarefaction and extrapolation from Faith's PD to the abundance-sensitive phylogenetic diversity of Chao et al. (orders q = 1 and 2), giving theoretical formulas and estimators; uncertainty is handled by a bootstrap rather than an analytic variance."
+    },
+    {
+     "title": "Rarefaction and extrapolation of phylogenetic diversity",
+     "url": "https://doi.org/10.1111/2041-210X.12247",
+     "authors": "Anne Chao, Chun-Huo Chiu, T. C. Hsieh, Thomas Davis, David A. Nipperess, Daniel P. Faith",
+     "year": "2015",
+     "shows": "Extends the Nipperess-Matsen rarefaction of Faith's PD to extrapolation and coverage-based standardization, and announces the extension to the order-q measures as work in progress."
+    }
+   ]
   },
   {
    "id": "nipperess2013.2",
@@ -1859,7 +1906,18 @@
    "text": "The authors conjecture that TIPP's robustness to sequencing errors and novel genomes comes from its HMM Family technique (HMMs in a divide-and-conquer framework) and from its use of local alignment.",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Section 5 (Discussion), p. 3554"
+   "state": "partial",
+   "at": "Section 5 (Discussion), p. 3554",
+   "answer": "In the successor pipeline TIPP3, aligning reads with an ensemble of HMMs instead of BLAST gives only a small gain in accuracy, while the BLAST-based variant often keeps a large lead over other profilers on reads with sequencing error or from novel genomes. The HMM step thus accounts for only part of the robustness; local alignment is not tested on its own, and marker-gene filtering and reference size also matter.",
+   "by": [
+    {
+     "title": "TIPP3 and TIPP3-fast: Improved abundance profiling in metagenomics",
+     "url": "https://doi.org/10.1371/journal.pcbi.1012593",
+     "authors": "Chengze Shen, Eleanor Wedell, Mihai Pop, Tandy Warnow",
+     "year": "2025",
+     "shows": "In pipeline variants that swap the alignment and placement steps (training data with known and novel genomes, Illumina and PacBio reads), the choice of alignment method makes the largest difference, with ensemble-of-HMMs alignment (WITCH) more accurate than BLAST; TIPP3-fast, which uses BLAST and a faster placement method, is less accurate in the conditions with sequencing error or novel genomes."
+    }
+   ]
   },
   {
    "id": "tipp.2",
@@ -2252,7 +2310,18 @@
    "text": "The authors conjecture that TIPP2 performs well on novel genomes because it detects distant homology through sequence alignment (enhanced by an ensemble of profile HMMs) and phylogenetic placement.",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Section 5 (Discussion), p. 1844"
+   "state": "partial",
+   "at": "Section 5 (Discussion), p. 1844",
+   "answer": "In the successor pipeline TIPP3, alignment followed by phylogenetic placement often keeps a large accuracy lead on novel genomes over other profilers, including k-mer methods given the same marker-gene reads, and replacing likelihood placement by distance-based or alignment-free placement lowers accuracy. Aligning with an ensemble of HMMs instead of BLAST adds little. Distant homology detection is not tested directly, and reference size and marker-gene choice also matter.",
+   "by": [
+    {
+     "title": "TIPP3 and TIPP3-fast: Improved abundance profiling in metagenomics",
+     "url": "https://doi.org/10.1371/journal.pcbi.1012593",
+     "authors": "Chengze Shen, Eleanor Wedell, Mihai Pop, Tandy Warnow",
+     "year": "2025",
+     "shows": "Replacing the ensemble-of-HMMs alignment (WITCH) by BLAST, or the likelihood placement by faster placement methods, reduces accuracy, mostly in the hard conditions (novel genomes, sequencing error); the authors attribute the accuracy advantage also to marker-gene filtering and to larger reference packages."
+    }
+   ]
   },
   {
    "id": "tipp2.2",

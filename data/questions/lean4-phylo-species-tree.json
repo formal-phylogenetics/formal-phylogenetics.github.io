@@ -202,7 +202,18 @@
    "text": "Derive tighter bounds for the bipartition cover problem (how many genes are needed before every species tree bipartition appears in some gene tree), which governs the data requirement of ASTRAL-I and ASTRAL-II.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 4.2 (ASTRAL-I and ASTRAL-II), p. 1742 (PDF p. 5)"
+   "state": "partial",
+   "at": "Section 4.2 (ASTRAL-I and ASTRAL-II), p. 1742 (PDF p. 5)",
+   "answer": "A preprint gives topology-free upper bounds for the bipartition cover that improve on the earlier bound by large factors, provably so for fixed shortest branch length as the number of species grows. In the short-branch regime, where the earlier bound grows like f^-(n-3), it gives no provable improvement, and no lower bounds are known, so whether ASTRAL-I needs many more genes than ASTRAL* is open.",
+   "by": [
+    {
+     "title": "An Improved Bipartition Cover Bound for the Multispecies Coalescent Model",
+     "url": "https://arxiv.org/abs/2604.09509",
+     "authors": "Zachary McNulty",
+     "year": "2026",
+     "shows": "Derives topology-free upper bounds on the number of loci needed for a bipartition cover under the MSC, using caterpillar and balanced trees as extremal cases, that improve on Uricchio et al. by orders of magnitude for short branches."
+    }
+   ]
   },
   {
    "id": "shekhar2018.3",
@@ -211,7 +222,15 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 4.4 (Practical Implications), p. 1743 (PDF p. 6)",
+   "answer": "An information-theoretic lower bound of order f^-2 gene trees is proved for 3-leaf species trees when substitution rates vary across loci by a gamma distribution. It holds for any method using the gene trees, with or without branch lengths, so the O(f^-2) achieved from gene tree topologies cannot be improved in f there. For larger trees, and for the dependence on the number of species, no lower bound valid for all methods is known.",
    "by": [
+    {
+     "title": "Lower Bounds on the Sample Complexity of Species Tree Estimation when Substitution Rates Vary Across Loci",
+     "url": "https://doi.org/10.1007/s11538-025-01533-y",
+     "authors": "Max Hill, Sebastien Roch",
+     "year": "2025",
+     "shows": "Proves an information-theoretic lower bound of order f^-2 on the number of gene trees needed to recover a 3-leaf species tree when substitution rates are gamma distributed across loci, matching the O(f^-2) upper bounds of topology-based methods such as ASTRAL."
+    },
     {
      "title": "Short internal branches and the number of loci required by neighbor joining on mean internode distances",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/shekhar2018.1-njst-short-branch",
@@ -363,7 +382,25 @@
    "text": "Is U-STAR statistically inconsistent under non-uniform patterns of missing taxa on gene trees? A formal proof would have to show that no distance method of tree construction can overcome the lack of tree fit.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 7 (Species Tree Inference by Quartet Distance Consensus), p. 2113"
+   "state": "claimed",
+   "at": "Section 7 (Species Tree Inference by Quartet Distance Consensus), p. 2113",
+   "answer": "A preprint gives a six-taxon species tree on which, with every taxon missing independently with the same probability, the expected internode distances favor a quartet absent from the species tree. It concludes that NJst and ASTRID converge to a wrong tree, and a published correction withdraws the earlier consistency theorem on that basis. The written proof checks only that quartet, and non-uniform patterns are not discussed, though the strict inequality survives small changes to the deletion probabilities.",
+   "by": [
+    {
+     "title": "NJst and ASTRID are not statistically consistent under a random model of missing data",
+     "url": "https://arxiv.org/abs/2001.07844",
+     "authors": "John A. Rhodes, Michael G. Nute, Tandy Warnow",
+     "year": "2020",
+     "shows": "Gives a 6-taxon species tree on which, under the MSC with i.i.d. taxon deletion, the expected internode distances satisfy the strict four-point condition for a quartet absent from the species tree, so NJst and ASTRID converge to a wrong tree."
+    },
+    {
+     "title": "Correction to: The performance of coalescent-based species tree estimation methods under models of missing data",
+     "url": "https://doi.org/10.1186/s12864-020-6540-1",
+     "authors": "Michael Nute, Jed Chou, Erin K. Molloy, Tandy Warnow",
+     "year": "2020",
+     "shows": "Withdraws the earlier consistency claim for NJst and ASTRID under i.i.d. taxon deletion and summarizes the Rhodes-Nute-Warnow counterexample."
+    }
+   ]
   },
   {
    "id": "rhodes2020.6",
