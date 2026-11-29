@@ -63,7 +63,7 @@ themselves, with the registries named at the foot of the page as references.
 The page reads the registry of the collection (`collection/repos.toml` in lean4-phylogenetics) and
 the catalog of each hub (`catalog/papers.toml`) from GitHub each time it opens, so a hub, family or
 entry appears as soon as it is pushed. The citations and the abstracts are not read at each visit:
-they are stored in `citations.json` and `works.json`, written from the collection's library of
+they are stored in `citations.json`, `works.json` and `abstracts/`, written from the collection's library of
 papers, which is private. The citations come from the papers' own reference lists, in every version
 the library holds (the list the publisher deposited with [Crossref](https://www.crossref.org), the
 full text in PubMed Central, the PDF, the arXiv source), checked one by one where they differ from
@@ -81,7 +81,8 @@ and [Europe PMC](https://europepmc.org), or, where none gives the abstract, from
   `query.js` (the search) and `page.js` (the page and its wiring);
 - `data/`: the data, written from the library: `catalogue.json`, the catalogs the page falls back on
   when GitHub cannot be reached; `citations.json`, the citations between the entries; `works.json`,
-  the authors, venue and abstract of each entry; `people.json`, the authors, the venues with their
+  the authors, venue, volume and pages and byline of each entry; `abstracts/<hub>.json`, the
+  abstracts of each hub's entries, read when one of them is shown; `people.json`, the authors, the venues with their
   publishers, the institutions with the authors and the papers their bylines place there, and the
   co-authorship with its layout; `profiles.json`, read when a panel shows one,
   the profiles of the authors and the venues; `questions.json`, the open questions, written from the catalogue of research questions in

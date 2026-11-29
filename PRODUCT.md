@@ -73,8 +73,8 @@ others named in the footer) are references for that curation, credited, not mirr
 
 ## Evidence on Hand
 
-- The data in `data/` (`catalogue.json`, `citations.json`, `works.json`, `people.json`,
-  `profiles.json`, `questions.json`) and the hubs' catalogs on GitHub.
+- The data in `data/` (`catalogue.json`, `citations.json`, `works.json`, `abstracts/`,
+  `people.json`, `profiles.json`, `questions.json`) and the hubs' catalogs on GitHub.
 - `assets/share.png` (the image shown when the page is shared), `assets/icon.svg` and
   `assets/apple-touch-icon.png`.
 - No usage figures, testimonials or endorsements exist; none may be invented.

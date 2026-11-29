@@ -156,7 +156,28 @@ export function readWorks() {
   return worksFile;
 }
 
-export const readWork = (e) => readWorks().then((all) => all[e.key] || {});
+// the abstracts, apart from the works, a file for each hub, read when an entry of the hub is shown
+const abstractFiles = new Map();
+const readAbstracts = (hub) => {
+  if (!abstractFiles.has(hub))
+    abstractFiles.set(
+      hub,
+      fetch(HERE(`data/abstracts/${hub}.json`), FRESH)
+        .then((r) => (r.ok ? r.json() : {}))
+        .catch(() => ({})),
+    );
+  return abstractFiles.get(hub);
+};
+
+// an entry's work, with its abstract (one the works still hold stands)
+export const readWork = (e) =>
+  Promise.all([readWorks(), readAbstracts(e.key.split("/")[0])]).then(
+    ([all, abstracts]) => {
+      const w = all[e.key] || {};
+      const abstract = w.abstract || abstracts[e.key];
+      return abstract ? { ...w, abstract } : w;
+    },
+  );
 
 export let peopleFile = null;
 

@@ -651,13 +651,8 @@ export function createTimeline(els, m, links) {
     // left, and the citations behind them
     enter() {
       if (still() || !("IntersectionObserver" in window)) return;
-      const d = dims();
-      for (const e of nodes)
-        if (e.vis)
-          e.node.style.setProperty(
-            "--d",
-            `${Math.round(((e.px - d.L) / d.PW) * 1100)}ms`,
-          );
+      // the edge sets out from the left of the years, past the names of the rows
+      svg.style.setProperty("--plot-left", `${dims().L}px`);
       flag("pending", true);
       const io = new IntersectionObserver(
         (seen) => {
@@ -675,5 +670,5 @@ export function createTimeline(els, m, links) {
 }
 
 // ---------------------------------------------------------------------------------------------
-// The card of an entry: what the catalog says at once, then the authors, the venue and the
-// abstract stored in works.json.
+// The card of an entry: what the catalog says at once, then the authors and the venue stored in
+// works.json and the abstract stored in abstracts/.
