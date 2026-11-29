@@ -2351,16 +2351,36 @@ a.q-title:hover {
 .q-part + .q-list {
   margin-top: var(--s2);
 }
-/* a question, and under it where the paper poses it, or beside it where the page is wide */
+/* a question hung on its number in its paper, and under it where the paper poses it, or beside
+   it where the page is wide */
 .q-item {
   display: grid;
-  grid-template-columns: minmax(0, 33rem);
+  grid-template-columns: 2.2rem minmax(0, 33rem);
+  grid-template-areas:
+    "id text"
+    ". meta";
   margin: -6px -8px;
   padding: 6px 8px;
   border-radius: 6px;
   scroll-margin-top: 30vh;
 }
+.q-id {
+  grid-area: id;
+  align-self: start;
+  justify-self: end;
+  padding: 0.2rem 0.7rem 0 0;
+  font-size: 0.74rem;
+  line-height: 1.4;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+}
+.q-id:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
 .q-text {
+  grid-area: text;
   margin: 0;
   font-size: 0.92rem;
   line-height: 1.5;
@@ -2368,18 +2388,11 @@ a.q-title:hover {
   text-wrap: pretty;
 }
 .q-meta {
+  grid-area: meta;
   margin: 3px 0 0;
   font-size: 0.78rem;
   line-height: 1.45;
   color: var(--ink-3);
-}
-.q-meta a.q-id {
-  color: var(--ink-3);
-  text-decoration: none;
-}
-.q-meta a.q-id:hover {
-  color: var(--ink);
-  text-decoration: underline;
 }
 .q-state {
   font-weight: 600;
@@ -2410,8 +2423,8 @@ a.q-title:hover {
 
 @media (min-width: 1180px) {
   .q-item {
-    grid-template-columns: minmax(0, 33rem) minmax(0, 26rem);
-    column-gap: var(--s6);
+    grid-template-columns: 2.2rem minmax(0, 33rem) var(--s6) minmax(0, 26rem);
+    grid-template-areas: "id text . meta";
   }
   .q-meta {
     margin-top: 0;

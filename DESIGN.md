@@ -367,9 +367,10 @@ The open problems of the papers, about twenty to a page and never a paper split 
 under their hubs (the hub's name in Literata after its dot, as a hub's row has it) and their
 families (a muted label in a column of their own, as in the list of the hubs). Each paper is its
 citation, its title in Literata with a link to it, its authors as a reference shortens them, venue
-and year, and its entry tag; under it its questions, each at most 33rem, and where the paper poses
-it, linked, with "experimental" and the question's id, beside the question where the page is wide
-and under it elsewhere, the parts separated by a faint "·" that ends the line where it wraps. The
+and year, and its entry tag; under it its questions, each at most 33rem and hung on its number in
+the paper, in Ink Muted, which links to it and names its id on hover; and where the paper poses
+it, linked, with "experimental", beside the question where the page is wide and under it
+elsewhere, the parts separated by a faint "·" that ends the line where it wraps. The
 switches above narrow them by hub, each hub's segment led by its dot, and by kind, each with its
 count. A pinned paper takes their place: a switch names it beside "All papers", and its questions
 come under two Labels, "Open problems" and "Further work", each with its count; the panel's

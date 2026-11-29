@@ -84,19 +84,19 @@ const arrowed = (label) => {
 const ext = (url, label, cls = "") =>
   `<a${cls ? ` class="${cls}"` : ""} href="${esc(url)}" target="_blank" rel="noopener">${arrowed(label)}</a>`;
 
-// a question: its text, then where the paper poses it, its kind when it asks for an experiment,
-// and its address
+// a question: hung on its number in its paper, which links to it and names its id; its text; then
+// where the paper poses it, and its kind when it asks for an experiment
 function itemHtml(q, url) {
   const state = q.state && q.state !== "open" ? STATE[q.state] : "";
   const meta = [
     state ? `<span class="q-state">${esc(state)}</span>` : "",
     url ? ext(url, q.at || "In the paper") : q.at ? esc(q.at) : "",
     q.kind === "experimental" ? "experimental" : "",
-    q.id
-      ? `<a class="q-id" href="#${esc(q.id)}" title="The address of this question">${esc(q.id)}</a>`
-      : "",
   ].filter(Boolean);
-  return `<li class="q-item${q.state ? ` s-${esc(q.state)}` : ""}"${q.id ? ` id="${esc(q.id)}"` : ""}><p class="q-text">${esc(q.text)}</p><p class="q-meta">${meta.map((x) => `<span>${x}</span>`).join("")}</p></li>`;
+  const num = q.id
+    ? `<a class="q-id" href="#${esc(q.id)}" title="${esc(q.id)}" aria-label="Question ${esc(q.id)}">${esc(q.id.split(".").pop())}</a>`
+    : "";
+  return `<li class="q-item${q.state ? ` s-${esc(q.state)}` : ""}"${q.id ? ` id="${esc(q.id)}"` : ""}>${num}<p class="q-text">${esc(q.text)}</p>${meta.length ? `<p class="q-meta">${meta.map((x) => `<span>${x}</span>`).join("")}</p>` : ""}</li>`;
 }
 
 // a paper: its title, a link to it, its authors, venue and year, and its entry
