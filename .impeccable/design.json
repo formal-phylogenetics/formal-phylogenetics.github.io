@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-28T15:57:53+00:00",
+  "generatedAt": "2026-11-29T00:04:10+00:00",
   "title": "Design System: Formal Phylogenetics",
   "extensions": {
     "colorMeta": {
@@ -429,6 +429,10 @@
       "label": {
         "displayName": "Label",
         "purpose": "Uppercase section labels, meta lines, stat and credit labels."
+      },
+      "key-name": {
+        "displayName": "Key name",
+        "purpose": "The name of a starred paper over its row of the timeline: a method by its name, a theory paper by its authors."
       }
     },
     "shadows": [
@@ -458,7 +462,17 @@
       {
         "name": "ease-pop",
         "value": "cubic-bezier(0.3, 1.5, 0.5, 1)",
-        "purpose": "The tree's tips appearing on first load (0.5s, staggered)."
+        "purpose": "The cover's tips appearing on first load (0.5s, staggered)."
+      },
+      {
+        "name": "ease-reveal",
+        "value": "cubic-bezier(0.45, 0.05, 0.25, 1)",
+        "purpose": "The timeline's entrance: the papers and their names come in from the left under one edge that crosses every row (1.4s); the citations fade in behind them."
+      },
+      {
+        "name": "root-pulse",
+        "value": "3.6s ease-in-out infinite",
+        "purpose": "The glow at the root of the cover, while the cover is in sight; it rests once scrolled past."
       },
       {
         "name": "state-quick",
@@ -562,11 +576,27 @@
       "description": "An entry's authors as the paper prints them, each with the institutions it gives them and their countries; every name a link.",
       "html": "<ol class=\"ds-byline\"><li><button class=\"ds-who\" type=\"button\">Thomas Wong</button><span class=\"ds-at\"><button class=\"ds-inst\" type=\"button\">Australian National University</button><span class=\"ds-sep\">, </span><button class=\"ds-land\" type=\"button\">Australia</button></span></li><li><button class=\"ds-who\" type=\"button\">Hector Baños</button><span class=\"ds-at\"><button class=\"ds-inst\" type=\"button\">California State University, San Bernardino</button><span class=\"ds-sep\">, </span><button class=\"ds-land\" type=\"button\">United States</button><span class=\"ds-sep\"> · </span><button class=\"ds-inst\" type=\"button\">Dalhousie University</button><span class=\"ds-sep\">, </span><button class=\"ds-land\" type=\"button\">Canada</button></span></li></ol>",
       "css": ".ds-byline{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:5px 16px;margin:0;padding:0;list-style:none;font:400 0.84rem/1.4 \"IBM Plex Sans\", \"Helvetica Neue\", sans-serif} .ds-byline li{display:contents} .ds-byline button{padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;text-underline-offset:2px;text-decoration-color:var(--ink-4, #a8a297);cursor:pointer} .ds-who{color:var(--ink, #22201b);font-weight:600!important} .ds-at{color:var(--ink-2, #4f4b44)} .ds-land{color:var(--ink-3, #6b665e)!important} .ds-byline button:hover{color:var(--ink, #22201b);text-decoration-line:underline} .ds-byline button:focus-visible{outline:2px solid var(--focus, #2563eb);outline-offset:2px} .ds-sep{color:var(--ink-4, #a8a297)}"
+    },
+    {
+      "name": "Pager",
+      "kind": "nav",
+      "refersTo": "pager-page",
+      "description": "The pages of the authors, above the list and below it: the range shown, and the pages near the current one in the track of the switches.",
+      "html": "<nav class=\"ds-pager\" aria-label=\"Pages of the authors\"><p class=\"ds-pg-at\">1–50 of … authors</p><div class=\"ds-pg-track\"><button type=\"button\" class=\"ds-pg-prev\" aria-label=\"Previous page\" disabled><svg viewBox=\"0 0 12 12\" width=\"12\" height=\"12\" aria-hidden=\"true\"><path d=\"M4.5 2.5L8 6l-3.5 3.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button><button type=\"button\" aria-current=\"page\">1</button><button type=\"button\">2</button><button type=\"button\">3</button><button type=\"button\">4</button><button type=\"button\">5</button><span class=\"ds-pg-gap\" aria-hidden=\"true\">…</span><button type=\"button\">50</button><button type=\"button\" aria-label=\"Next page\"><svg viewBox=\"0 0 12 12\" width=\"12\" height=\"12\" aria-hidden=\"true\"><path d=\"M4.5 2.5L8 6l-3.5 3.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button></div></nav>",
+      "css": ".ds-pager{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;font:400 0.8rem \"IBM Plex Sans\", \"Helvetica Neue\", sans-serif} .ds-pg-at{margin:0;padding-left:8px;color:var(--ink-3, #6b665e);font-variant-numeric:tabular-nums} .ds-pg-track{display:inline-flex;align-items:center;gap:2px;padding:2px;border-radius:8px;background:color-mix(in oklab,var(--ink, #22201b) 5%,transparent)} .ds-pg-track button{display:inline-flex;align-items:center;justify-content:center;min-width:32px;min-height:28px;padding:0 8px;border:0;border-radius:6px;background:none;color:var(--ink-3, #6b665e);font:400 0.8rem \"IBM Plex Sans\", \"Helvetica Neue\", sans-serif;font-variant-numeric:tabular-nums;cursor:pointer} .ds-pg-track button:hover:not(:disabled){color:var(--ink, #22201b)} .ds-pg-track button[aria-current=\"page\"]{background:var(--card, #fffdf8);color:var(--ink, #22201b);box-shadow:0 1px 2px color-mix(in oklab,var(--ink, #22201b) 12%,transparent);cursor:default} .ds-pg-track button:focus-visible{outline:2px solid var(--focus, #2563eb);outline-offset:1px} .ds-pg-track button:disabled{opacity:0.35;cursor:default} .ds-pg-prev svg{transform:rotate(180deg)} .ds-pg-gap{min-width:20px;text-align:center;color:var(--ink-3, #6b665e)}"
+    },
+    {
+      "name": "Starred Switch",
+      "kind": "button",
+      "refersTo": "text-switch",
+      "description": "A text button beside the search that keeps only the starred entries; its star fills and it turns ink while on.",
+      "html": "<div class=\"ds-switches\"><button type=\"button\" class=\"ds-switch\" aria-pressed=\"false\"><svg viewBox=\"0 0 12 12\" width=\"12\" height=\"12\" aria-hidden=\"true\"><path d=\"M6.00 1.20L7.37 4.51L10.95 4.79L8.23 7.13L9.06 10.61L6.00 8.74L2.94 10.61L3.77 7.13L1.05 4.79L4.63 4.51Z\" stroke-linejoin=\"round\"/></svg>Starred only</button><button type=\"button\" class=\"ds-switch\" aria-pressed=\"true\"><svg viewBox=\"0 0 12 12\" width=\"12\" height=\"12\" aria-hidden=\"true\"><path d=\"M6.00 1.20L7.37 4.51L10.95 4.79L8.23 7.13L9.06 10.61L6.00 8.74L2.94 10.61L3.77 7.13L1.05 4.79L4.63 4.51Z\" stroke-linejoin=\"round\"/></svg>Starred only</button></div>",
+      "css": ".ds-switches{display:flex;gap:24px} .ds-switch{display:inline-flex;align-items:center;gap:5px;min-height:32px;padding:0;border:0;background:none;color:var(--ink-3, #6b665e);font:400 0.85rem \"IBM Plex Sans\", \"Helvetica Neue\", sans-serif;white-space:nowrap;cursor:pointer} .ds-switch svg{fill:none;stroke:currentColor;stroke-width:1.2} .ds-switch:hover,.ds-switch[aria-pressed=\"true\"]{color:var(--ink, #22201b)} .ds-switch[aria-pressed=\"true\"] svg{fill:currentColor} .ds-switch:focus-visible{outline:2px solid var(--focus, #2563eb);outline-offset:2px}"
     }
   ],
   "narrative": {
     "northStar": "The Annotated Atlas",
-    "overview": "The site is a map of a field. Each hub of the collection is a region with its own colour, and every name on the map leads somewhere: a paper to what it cites, an author to their co-authors and institutions, a venue to its authors. The notes stay quiet beside the map. The interface is ink on archive paper by day and the same ink, lightened, on a green-black forest night: little text, small type, hairlines, and colour spent only where it carries information.\n\nOne visual language runs through every view, list, chip and card. Colour is the hub. Shape is the kind of paper: round for a method, square for theory. Fill is the status: solid once formalized, half while in progress, dotted when partly covered, hollow to do. What an entry cites is drawn in ink, what cites it in amber. A reader who learns these four encodings once can read the timeline, the graphs and the lists without a legend.\n\nThe density is that of a well-set reference work: compact, labelled, legible at a glance and in bulk. Nothing is raised, glowing or ornamental; the data carries the colour, and the chrome stays paper and ink. The cover is the one ornament: a phylogeny drawn as a fan, the palette's warm hues swept along its theory side and the cool ones along its inference side, which encodes no data and stays the same whatever the catalogs hold.",
+    "overview": "The site is a map of a field. Each hub of the collection is a region with its own colour, and every name on the map leads somewhere: a paper to what it cites, an author to their co-authors and institutions, a venue to its authors. The notes stay quiet beside the map. The interface is ink on archive paper by day and the same ink, lightened, on a green-black forest night: little text, small type, hairlines, and colour spent only where it carries information.\n\nOne visual language runs through every view, list, chip and card. Colour is the hub. Shape is the kind of paper: round for a method, square for theory. Fill is the status: solid once formalized, half while in progress, dotted when partly covered, hollow to do. Size is the star: a starred paper, on the shorter route through the field, is drawn larger in the timeline and named over its row, as a map names its cities; in the lists a star follows its name. What an entry cites is drawn in ink, what cites it in amber. A reader who learns these encodings once can read the timeline, the graphs and the lists without a legend.\n\nThe density is that of a well-set reference work: compact, labelled, legible at a glance and in bulk. Nothing is raised, glowing or ornamental; the data carries the colour, and the chrome stays paper and ink. The cover is the one ornament: a phylogeny drawn as a fan, the palette's warm hues swept along its theory side and the cool ones along its inference side, which encodes no data and stays the same whatever the catalogs hold.",
     "keyCharacteristics": [
       "Warm archive paper and iron-gall ink by day; forest night by dark, chosen by the reader or the system.",
       "Hub colour as the only categorical colour; citation amber as the only directional one.",
@@ -612,7 +642,7 @@
       },
       {
         "name": "The Mark Grammar Rule",
-        "body": "Round is a method, square is theory; solid is formalized, half is in progress, dotted is partly covered, hollow is to do. These shapes and fills mean nothing else anywhere on the site.",
+        "body": "Round is a method, square is theory; solid is formalized, half is in progress, dotted is partly covered, hollow is to do; large is starred. These shapes, fills and sizes mean nothing else anywhere on the site.",
         "section": "shapes"
       }
     ],

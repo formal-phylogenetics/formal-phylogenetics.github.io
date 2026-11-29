@@ -69,6 +69,10 @@ typography:
     fontSize: "0.7rem"
     fontWeight: 600
     letterSpacing: "0.1em"
+  key-name:
+    fontFamily: "Literata, Georgia, serif"
+    fontSize: "10.5px"
+    fontWeight: 500
 rounded:
   mark: "1.5px"
   sm: "6px"
@@ -125,6 +129,25 @@ components:
     rounded: "{rounded.sm}"
     padding: "0 10px"
     height: "28px"
+  pager-page:
+    textColor: "{colors.ink-muted}"
+    rounded: "{rounded.sm}"
+    padding: "0 8px"
+    height: "28px"
+    width: "32px"
+  pager-page-current:
+    backgroundColor: "{colors.card-paper}"
+    textColor: "{colors.iron-gall-ink}"
+    rounded: "{rounded.sm}"
+    padding: "0 8px"
+    height: "28px"
+    width: "32px"
+  text-switch:
+    textColor: "{colors.ink-muted}"
+    height: "32px"
+  text-switch-on:
+    textColor: "{colors.iron-gall-ink}"
+    height: "32px"
   panel:
     backgroundColor: "{colors.raised-paper}"
     rounded: "{rounded.lg}"
@@ -328,6 +351,15 @@ mean nothing else anywhere on the site.
   the previous and the next page.
 - **Links:** inherit the text colour, underlined in Ink Faint at a 0.2em offset; the underline takes
   the text colour on hover.
+
+### Timeline (signature)
+The papers along time, a row for each hub, a column for each year as wide as its papers need. Each
+paper is its mark, 3px in radius, or 5.2px when starred; a starred paper stands first in its year,
+and its name (Key name) is set over its row from the left edge of its mark, on the lower of two
+lines where it meets no other name, and is left to the card where it has no room. A name is marked
+and dimmed with its paper. On arrival the papers and their names come in from the left under one
+edge that crosses every row (1.4s), and the citations fade in behind them; a change of the years
+lets the papers glide (0.38s) while the citations and the names step aside.
 
 ### Byline (signature)
 An entry's authors as a reference prints them: names in a semibold column, beside each the
