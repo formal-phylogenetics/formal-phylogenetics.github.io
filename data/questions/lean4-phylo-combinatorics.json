@@ -4361,7 +4361,32 @@
    "text": "Cladograms inferred by Hennigian methods are strongly asymmetrical (pectinate), as measured by the review's normalized index of asymmetry (the later Colless index); what does this asymmetry reflect in Hennigian diagrams?",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Closing questions, question (3), p. 103"
+   "state": "partial",
+   "at": "Closing questions, question (3), p. 103",
+   "answer": "Studies since then show that published cladograms are not more imbalanced than phenograms and are less balanced than the Yule model predicts, and that reconstruction methods add some bias toward asymmetry; how much of the asymmetry is real remains debated.",
+   "by": [
+    {
+     "title": "Patterns in tree balance among cladistic, phenetic, and randomly generated phylogenetic trees",
+     "url": "https://doi.org/10.1111/j.1558-5646.1992.tb01171.x",
+     "authors": "Stephen B. Heard",
+     "year": "1992",
+     "shows": "In 208 published cladograms and phenograms, cladistic trees are no more imbalanced than phenetic ones once confounding variables are controlled, and the imbalance exceeds the uniform-rate speciation model, most likely through rate variation among lineages."
+    },
+    {
+     "title": "Do phylogenetic methods produce trees with biased shapes?",
+     "url": "https://doi.org/10.1111/j.1558-5646.1996.tb03915.x",
+     "authors": "John P. Huelsenbeck, Mark Kirkpatrick",
+     "year": "1996",
+     "shows": "Simulations show that parsimony, neighbor joining, UPGMA and maximum likelihood all estimate trees that are on average more asymmetrical than the true tree, especially at high rates of evolution."
+    },
+    {
+     "title": "Asymmetry and explanations",
+     "url": "https://doi.org/10.1111/j.1096-0031.1998.tb00329.x",
+     "authors": "James S. Farris, Mari Källersjö",
+     "year": "1998",
+     "shows": "Disputes Colless's (1995) finding that cladograms of random matrices are strongly asymmetrical, arguing that once poorly supported groups are removed random data give unresolved trees while real data still give strong asymmetry."
+    }
+   ]
   },
   {
    "id": "colless1982.4",
@@ -4384,7 +4409,39 @@
    "text": "Do the comb-like (unbalanced) tree shapes often obtained by cladists and paleontologists reflect real patterns of speciation, or biases of the estimation method? A suitable measure of tree balance is a prerequisite for investigating either.",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Introduction, p. 268"
+   "state": "partial",
+   "at": "Introduction, p. 268",
+   "answer": "Empirical trees are consistently less balanced than Yule trees; reconstruction methods add some bias toward asymmetry, but the imbalance persists across methods and data quality, so both causes are supported and the question is not settled.",
+   "by": [
+    {
+     "title": "Patterns in tree balance among cladistic, phenetic, and randomly generated phylogenetic trees",
+     "url": "https://doi.org/10.1111/j.1558-5646.1992.tb01171.x",
+     "authors": "Stephen B. Heard",
+     "year": "1992",
+     "shows": "Finds published trees more imbalanced than the uniform-rate (Yule) model, with cladistic trees no more imbalanced than phenetic ones once confounders are controlled, and attributes the excess to variation in speciation and extinction rates."
+    },
+    {
+     "title": "Do phylogenetic methods produce trees with biased shapes?",
+     "url": "https://doi.org/10.1111/j.1558-5646.1996.tb03915.x",
+     "authors": "John P. Huelsenbeck, Mark Kirkpatrick",
+     "year": "1996",
+     "shows": "Shows by simulation that common reconstruction methods produce trees more asymmetrical than the true tree, especially at high rates of evolution, and proposes a corrected test."
+    },
+    {
+     "title": "Does imbalance in phylogenies reflect only bias?",
+     "url": "https://doi.org/10.1111/j.0014-3820.2002.tb01440.x",
+     "authors": "Erik Stam",
+     "year": "2002",
+     "shows": "In 69 complete phylogenies the excess imbalance over the Yule model does not correlate with consistency or retention indices, kingdom, taxon level or data type, so it is not explained by data quality."
+    },
+    {
+     "title": "Probabilities on cladograms: introduction to the alpha model",
+     "url": "https://arxiv.org/abs/math/0511246",
+     "authors": "Daniel J. Ford",
+     "year": "2005",
+     "shows": "Fits the alpha model to 761 binary TreeBASE trees: median alpha about 0.22, between Yule and uniform, with similar values for parsimony, likelihood and neighbor-joining trees."
+    }
+   ]
   }
  ],
  "lean4-phylo-combinatorics/fill2005": [
@@ -4416,14 +4473,36 @@
    "text": "The variance σ²_U(Φ_n) of the total cophenetic index under the uniform model is conjectured to be in O(n^5), the order of E_U(Φ_n)^2 (numerical regression up to n = 1000 gives O(n^5.0657)).",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 7 (Discussion and conclusions), p. 135"
+   "state": "solved",
+   "at": "Section 7 (Discussion and conclusions), p. 135",
+   "answer": "The variance of the total cophenetic index under the uniform model is known in closed form and grows like (56-15π)/240 · n^5.",
+   "by": [
+    {
+     "title": "On Sackin's original proposal: the variance of the leaves' depths as a phylogenetic balance index",
+     "url": "https://doi.org/10.1186/s12859-020-3405-1",
+     "authors": "Tomás M. Coronado, Arnau Mir, Francesc Rosselló, Lucía Rotger",
+     "year": "2020",
+     "shows": "Obtains a closed formula for the variance of the total cophenetic index under the uniform model, asymptotic to (56-15π)/240 · n^5, proving the conjectured order n^5."
+    }
+   ]
   },
   {
    "id": "mir2013.2",
    "text": "Derive an explicit formula for E_U(Φ_n^2), and hence for the variance of the total cophenetic index under the uniform model, from the recurrence the authors give.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 7 (Discussion and conclusions), p. 135"
+   "state": "solved",
+   "at": "Section 7 (Discussion and conclusions), p. 135",
+   "answer": "An explicit formula for the second moment follows from the closed-form variance of Coronado, Mir, Rosselló and Rotger and the known mean.",
+   "by": [
+    {
+     "title": "On Sackin's original proposal: the variance of the leaves' depths as a phylogenetic balance index",
+     "url": "https://doi.org/10.1186/s12859-020-3405-1",
+     "authors": "Tomás M. Coronado, Arnau Mir, Francesc Rosselló, Lucía Rotger",
+     "year": "2020",
+     "shows": "Gives a closed formula for the variance of the total cophenetic index under the uniform model, which with the known mean yields E_U(Φ_n^2) explicitly."
+    }
+   ]
   },
   {
    "id": "mir2013.3",
@@ -4679,21 +4758,61 @@
    "text": "For the ŝ-shape statistic on rooted binary trees whose leaf number is not a power of two, determine the minimum value, characterize the minimizing trees and count them.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Chapter 9 (ŝ-shape statistic) fact sheet, p. 90–91"
+   "state": "solved",
+   "at": "Chapter 9 (ŝ-shape statistic) fact sheet, p. 90–91",
+   "answer": "For every n the ŝ-shape statistic has a unique minimal tree, the greedy-from-the-bottom tree, and its minimum value has an explicit formula.",
+   "by": [
+    {
+     "title": "The GFB tree and tree imbalance indices",
+     "url": "https://doi.org/10.1007/s11538-025-01522-1",
+     "authors": "Sean Cleary, Mareike Fischer, Katherine St. John",
+     "year": "2025",
+     "shows": "Proves that the greedy-from-the-bottom (complete) tree is the unique minimizer of the ŝ-shape statistic for every n and gives explicit formulas for the minimum value."
+    }
+   ]
   },
   {
    "id": "fischer2023-balance.16",
    "text": "Determine the expected value and the variance of the ŝ-shape statistic under the Yule model and under the uniform model.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Chapter 9 (ŝ-shape statistic) fact sheet, p. 91"
+   "state": "partial",
+   "at": "Chapter 9 (ŝ-shape statistic) fact sheet, p. 91",
+   "answer": "Cleary, Fischer and St. John give the mean under the Yule and uniform models as a finite sum over clade sizes, leaving out the root's term, and prove bounds on the uniform mean. A preprint by Bauman and Rosenberg corrects the Yule mean and gives the Yule variance as an exact finite sum with no closed form. The variance under the uniform model is unknown.",
+   "by": [
+    {
+     "title": "The GFB tree and tree imbalance indices",
+     "url": "https://doi.org/10.1007/s11538-025-01522-1",
+     "authors": "Sean Cleary, Mareike Fischer, Katherine St. John",
+     "year": "2025",
+     "shows": "Gives lower and upper bounds on the expected ŝ-shape statistic under the uniform model."
+    },
+    {
+     "title": "Basis statistics for phylogenetic tree shape: tree balance formulas beyond expectations",
+     "url": "https://arxiv.org/abs/2610.40894",
+     "authors": "Daniel J. Bauman, Noah A. Rosenberg",
+     "year": "2026",
+     "shows": "Derives exact formulas for the mean and variance of the ŝ-shape statistic under the Yule model, correcting a missing root term in an earlier mean formula."
+    }
+   ]
   },
   {
    "id": "fischer2023-balance.17",
    "text": "Determine the maximum value of the B1 index on arbitrary rooted trees and the maximizing trees and their number, and on rooted binary trees whose leaf number is not a power of two determine the maximum value and characterize and count the maximizing trees.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Chapter 10 (B1 index) fact sheet, p. 108"
+   "state": "partial",
+   "at": "Chapter 10 (B1 index) fact sheet, p. 108",
+   "answer": "The maximum value and the maximizing trees of the B1 index are known on arbitrary and binary trees, and it is known when the maximizer is unique; no general formula for the number of maximizing trees is given.",
+   "by": [
+    {
+     "title": "A height-based metaconcept for rooted tree balance and its implications for the B1 index",
+     "url": "https://doi.org/10.1016/j.aam.2026.103158",
+     "authors": "Mareike Fischer, Tom Niklas Hamann, Kristina Wicke",
+     "year": "2027",
+     "shows": "Proves that the B1 maximizers on arbitrary trees are binary and are exactly the trees with the height sequence of the greedy-from-the-bottom tree, gives explicit formulas for the maximum value, and determines the leaf numbers with a unique maximizer."
+    }
+   ]
   },
   {
    "id": "fischer2023-balance.18",
@@ -4827,7 +4946,18 @@
    "text": "Determine the expected value and the variance of the equal weights Colless (I2) index under the Yule model and under the uniform model.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Chapter 14 (Equal weights Colless index / I2 index) fact sheet, p. 156"
+   "state": "partial",
+   "at": "Chapter 14 (Equal weights Colless index / I2 index) fact sheet, p. 156",
+   "answer": "A preprint gives the Yule-model mean of the I2 index in closed form and its Yule variance as an exact finite sum with no closed form. The uniform model is not treated.",
+   "by": [
+    {
+     "title": "Basis statistics for phylogenetic tree shape: tree balance formulas beyond expectations",
+     "url": "https://arxiv.org/abs/2610.40894",
+     "authors": "Daniel J. Bauman, Noah A. Rosenberg",
+     "year": "2026",
+     "shows": "Represents the I2 index in a daughter-number basis and derives its exact mean and variance under the Yule model."
+    }
+   ]
   },
   {
    "id": "fischer2023-balance.28",
@@ -4869,7 +4999,18 @@
    "text": "Determine the remaining statistical properties of the I-based indices: the exact expected values of the mean I and total I indices and the variances of the mean I, mean I', total I and total I' indices under the Yule model, and the expected value and variance under the uniform model.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Chapter 17 (I-based indices) fact sheet, p. 187"
+   "state": "partial",
+   "at": "Chapter 17 (I-based indices) fact sheet, p. 187",
+   "answer": "A preprint gives the Yule-model mean of the total I index in closed form and the Yule variances of the total I and total I′ indices as exact finite sums with no closed form. The mean I and mean I′ indices and the uniform model remain open.",
+   "by": [
+    {
+     "title": "Basis statistics for phylogenetic tree shape: tree balance formulas beyond expectations",
+     "url": "https://arxiv.org/abs/2610.40894",
+     "authors": "Daniel J. Bauman, Noah A. Rosenberg",
+     "year": "2026",
+     "shows": "Derives exact means and variances of the total I and total I' indices under the Yule model and shows that the mean I and mean I' indices cannot be represented in its bases."
+    }
+   ]
   },
   {
    "id": "fischer2023-balance.34",
@@ -4897,35 +5038,90 @@
    "text": "Determine the expected value and the variance of the Rogers J index under the Yule model and under the uniform model.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Chapter 19 (Rogers J index) fact sheet, p. 226"
+   "state": "partial",
+   "at": "Chapter 19 (Rogers J index) fact sheet, p. 226",
+   "answer": "A preprint gives the Yule-model mean of the Rogers J index in closed form and its Yule variance as an exact finite sum with no closed form. The uniform model is not treated.",
+   "by": [
+    {
+     "title": "Basis statistics for phylogenetic tree shape: tree balance formulas beyond expectations",
+     "url": "https://arxiv.org/abs/2610.40894",
+     "authors": "Daniel J. Bauman, Noah A. Rosenberg",
+     "year": "2026",
+     "shows": "Represents the Rogers J index in a daughter-number basis and derives its exact mean and variance under the Yule model."
+    }
+   ]
   },
   {
    "id": "fischer2023-balance.38",
    "text": "Find a closed formula for the maximum rooted quartet index on rooted binary trees with n leaves; only a recursion is known.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Chapter 20 (Rooted quartet index) fact sheet, p. 233; also p. 238"
+   "state": "solved",
+   "at": "Chapter 20 (Rooted quartet index) fact sheet, p. 233; also p. 238",
+   "answer": "The maximum rooted quartet index on binary trees with n leaves has an explicit formula in terms of the binary expansion of n.",
+   "by": [
+    {
+     "title": "Explicit solution of divide-and-conquer dividing by a half recurrences with polynomial independent term",
+     "url": "https://doi.org/10.1371/journal.pone.0274448",
+     "authors": "Tomás M. Coronado, Arnau Mir, Francesc Rosselló",
+     "year": "2022",
+     "shows": "Solves divide-and-conquer recurrences with polynomial independent term explicitly and, as Example 9, gives a closed formula for the maximum rooted quartet index (OEIS A300445), attained at the maximally balanced tree."
+    }
+   ]
   },
   {
    "id": "fischer2023-balance.39",
    "text": "For the Colijn–Plazzotta rank on arbitrary (non-binary) rooted trees: does it satisfy the (im)balance index criteria, what are its computation time and recursiveness, and what are its maximum and minimum values, extremal trees and their number?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Chapter 21 (Colijn–Plazzotta rank), p. 241, and fact sheet, p. 242–243"
+   "state": "partial",
+   "at": "Chapter 21 (Colijn–Plazzotta rank), p. 241, and fact sheet, p. 242–243",
+   "answer": "For the Maranca–Rosenberg extension of the ranking, a preprint finds the strictly k-furcating and at-most-k-furcating trees of maximal rank (caterpillar-like; among at-most-k-furcating trees, the binary caterpillar) and of minimal rank (maximally balanced), with recurrences and growth rates for the extremal ranks. Since the encoding is bijective, each extremum is attained by a single tree. Whether this extension meets the full imbalance-index criteria, its computation time, its recursiveness, and the Colijn–Plazzotta extension remain open.",
+   "by": [
+    {
+     "title": "Extremal ranks of unlabeled multifurcating rooted trees in a bijective encoding by the positive integers",
+     "url": "https://arxiv.org/abs/2606.28539",
+     "authors": "Michael R. Doboli, Alessandra R. P. Maranca, Noah A. Rosenberg",
+     "year": "2026",
+     "shows": "For the Maranca-Rosenberg extension of the Colijn-Plazzotta ranking to multifurcating trees, identifies the strictly k-furcating and at-most-k-furcating trees of maximal rank (caterpillar-like) and minimal rank (maximally balanced) and gives recurrences and growth rates for the extremal ranks."
+    }
+   ]
   },
   {
    "id": "fischer2023-balance.40",
    "text": "Find closed formulas for the maximum b(n) and the minimum a(n) of the Colijn–Plazzotta rank on rooted binary trees with n leaves; only recursions are known.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Chapter 21 (Colijn–Plazzotta rank) fact sheet, p. 243"
+   "state": "partial",
+   "at": "Chapter 21 (Colijn–Plazzotta rank) fact sheet, p. 243",
+   "answer": "The minimal and maximal ranks are known asymptotically (Rosenberg 2021 for the maximum, Doboli, Hwang and Rosenberg 2024 for the minimum); no closed formulas are known.",
+   "by": [
+    {
+     "title": "Periodic behavior of the minimal Colijn-Plazzotta rank for trees with a fixed number of leaves",
+     "url": "https://doi.org/10.4230/LIPIcs.AofA.2024.18",
+     "authors": "Michael R. Doboli, Hsien-Kuei Hwang, Noah A. Rosenberg",
+     "year": "2024",
+     "shows": "Shows that the minimal Colijn-Plazzotta rank satisfies a_n ~ 2[2^{P(log2 n)}]^n with a 1-periodic function P, so its growth is known asymptotically."
+    }
+   ]
   },
   {
    "id": "fischer2023-balance.41",
    "text": "Determine the expected value and the variance of the Colijn–Plazzotta rank under the Yule model and under the uniform model.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Chapter 21 (Colijn–Plazzotta rank) fact sheet, p. 243"
+   "state": "partial",
+   "at": "Chapter 21 (Colijn–Plazzotta rank) fact sheet, p. 243",
+   "answer": "The asymptotic mean and variance of the rank under both models are known; exact formulas are open.",
+   "by": [
+    {
+     "title": "Tree height and the asymptotic mean of the Colijn-Plazzotta rank of unlabeled binary rooted trees",
+     "url": "https://doi.org/10.1007/s11538-025-01538-7",
+     "authors": "Luc Devroye, Michael R. Doboli, Noah A. Rosenberg, Stephan Wagner",
+     "year": "2025",
+     "shows": "Obtains the asymptotic mean and variance of the Colijn-Plazzotta rank under the uniform and Yule-Harding models, both governed by the rank of the caterpillar, and leaves the exact mean and variance open."
+    }
+   ]
   },
   {
    "id": "fischer2023-balance.42",
@@ -4939,21 +5135,54 @@
    "text": "Determine the expected value and the variance of the total internal path length under the Yule model and under the uniform model.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 23.1 (Total internal path length) fact sheet, p. 270–271"
+   "state": "solved",
+   "at": "Section 23.1 (Total internal path length) fact sheet, p. 270–271",
+   "answer": "On binary trees the total internal path length is the Sackin index minus 2(n−1). So under the Yule and uniform models its mean is the Sackin mean minus 2(n−1) and its variance is the Sackin variance, both known in closed form. Under the Yule model the mean is 2nH_n − 4n + 2, where H_n is the n-th harmonic number.",
+   "by": [
+    {
+     "title": "Basis statistics for phylogenetic tree shape: tree balance formulas beyond expectations",
+     "url": "https://arxiv.org/abs/2610.40894",
+     "authors": "Daniel J. Bauman, Noah A. Rosenberg",
+     "year": "2026",
+     "shows": "Derives the exact mean and variance of the total internal path length under the Yule model."
+    }
+   ]
   },
   {
    "id": "fischer2023-balance.44",
    "text": "Determine the expected value and the variance of the total path length under the Yule model and under the uniform model.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 23.2 (Total path length) fact sheet, p. 277"
+   "state": "solved",
+   "at": "Section 23.2 (Total path length) fact sheet, p. 277",
+   "answer": "On binary trees the total path length is twice the Sackin index minus 2(n−1). So under the Yule and uniform models its mean is twice the Sackin mean minus 2(n−1) and its variance is four times the Sackin variance, both known in closed form. Under the Yule model the mean is 4nH_n − 6n + 2, where H_n is the n-th harmonic number.",
+   "by": [
+    {
+     "title": "Basis statistics for phylogenetic tree shape: tree balance formulas beyond expectations",
+     "url": "https://arxiv.org/abs/2610.40894",
+     "authors": "Daniel J. Bauman, Noah A. Rosenberg",
+     "year": "2026",
+     "shows": "Derives the exact mean and variance of the total path length under the Yule model."
+    }
+   ]
   },
   {
    "id": "fischer2023-balance.45",
    "text": "Determine the expected value and the variance of the average vertex depth under the Yule model and under the uniform model.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 23.3 (Average (vertex) depth) fact sheet, p. 284"
+   "state": "solved",
+   "at": "Section 23.3 (Average (vertex) depth) fact sheet, p. 284",
+   "answer": "A binary tree has 2n−1 vertices, so its average vertex depth is (2S − 2(n−1))/(2n−1), where S is the Sackin index. Its mean and variance under the Yule and uniform models therefore follow from the closed-form Sackin moments. Under the Yule model the mean is (4nH_n − 6n + 2)/(2n−1), where H_n is the n-th harmonic number.",
+   "by": [
+    {
+     "title": "Basis statistics for phylogenetic tree shape: tree balance formulas beyond expectations",
+     "url": "https://arxiv.org/abs/2610.40894",
+     "authors": "Daniel J. Bauman, Noah A. Rosenberg",
+     "year": "2026",
+     "shows": "Derives the exact mean and variance of the average vertex depth under the Yule model."
+    }
+   ]
   },
   {
    "id": "fischer2023-balance.46",
@@ -5016,21 +5245,54 @@
    "text": "Determine the expected value and the variance of the stairs1 index under the Yule model and under the uniform model.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 23.8 (stairs1) fact sheet, p. 315"
+   "state": "partial",
+   "at": "Section 23.8 (stairs1) fact sheet, p. 315",
+   "answer": "The stairs1 index is the Rogers J index divided by n−1. A preprint gives its Yule-model mean in closed form and its Yule variance as an exact finite sum with no closed form. The uniform model is not treated.",
+   "by": [
+    {
+     "title": "Basis statistics for phylogenetic tree shape: tree balance formulas beyond expectations",
+     "url": "https://arxiv.org/abs/2610.40894",
+     "authors": "Daniel J. Bauman, Noah A. Rosenberg",
+     "year": "2026",
+     "shows": "Derives the exact mean and variance of the stairs1 index under the Yule model."
+    }
+   ]
   },
   {
    "id": "fischer2023-balance.55",
    "text": "Determine the maximum value of the stairs2 index and the maximizing trees on rooted binary trees whose leaf number is not a power of two.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 23.9 (stairs2) fact sheet, p. 318"
+   "state": "solved",
+   "at": "Section 23.9 (stairs2) fact sheet, p. 318",
+   "answer": "For every n the stairs2 index has a unique maximal tree, the binary echelon tree, and its maximum value has a closed expression.",
+   "by": [
+    {
+     "title": "On the maximum value of the stairs2 index",
+     "url": "https://doi.org/10.1016/j.aam.2024.102732",
+     "authors": "Bryan Currie, Kristina Wicke",
+     "year": "2024",
+     "shows": "Proves that for every n the binary echelon tree is the unique rooted binary tree maximizing the stairs2 index and gives recursive and closed expressions for the maximum value."
+    }
+   ]
   },
   {
    "id": "fischer2023-balance.56",
    "text": "Determine the expected value and the variance of the stairs2 index under the Yule model and under the uniform model.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 23.9 (stairs2) fact sheet, p. 318"
+   "state": "partial",
+   "at": "Section 23.9 (stairs2) fact sheet, p. 318",
+   "answer": "A preprint gives the Yule-model mean of the stairs2 index in closed form and its Yule variance as an exact finite sum with no closed form. The uniform model is not treated.",
+   "by": [
+    {
+     "title": "Basis statistics for phylogenetic tree shape: tree balance formulas beyond expectations",
+     "url": "https://arxiv.org/abs/2610.40894",
+     "authors": "Daniel J. Bauman, Noah A. Rosenberg",
+     "year": "2026",
+     "shows": "Derives the exact mean and variance of the stairs2 index under the Yule model."
+    }
+   ]
   }
  ],
  "lean4-phylo-combinatorics/knuver2024": [
@@ -6816,14 +7078,85 @@
    "text": "Conjecture 1: the number of tree-child networks with n leaves and k reticulations satisfies |TC_{n,k}| = n!/(n−k)! × |C_{n−1,k}|, where C_{n−1,k} is the class of words of Definition 2 (letters repeated twice or thrice with a prefix condition).",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 'Tree-child networks and words', subsection 'The conjecture', Conjecture 1, p. 7; restated in Concluding remarks, p. 13"
+   "state": "claimed",
+   "at": "Section 'Tree-child networks and words', subsection 'The conjecture', Conjecture 1, p. 7; restated in Concluding remarks, p. 13",
+   "answer": "Conjecture 1 is proved in 2026 preprints. Lin et al. prove the Fuchs–Yu identity for Young tableaux with walls, which with the published formula |TC_{n,k}| = n!/2^{n−k−1} b_{n−1,k} of Chang et al. (2024) gives the conjecture. Yu and Zhang prove the recurrence (13) directly from a root decomposition of tree-child networks. Lin, Liu and Liu give a short proof through a weighted symmetry of tableaux with walls and holes. In peer-reviewed form the identity is verified for k ≤ 250 and all n (Liu, Wallner and Yu, AofA 2026).",
+   "by": [
+    {
+     "title": "Proof of a Conjecture on Young Tableaux with Walls",
+     "url": "https://arxiv.org/abs/2601.09551",
+     "authors": "Zhicong Lin, Feihu Liu, Jiahang Liu, Jing Liu, Guoce Xin",
+     "year": "2026",
+     "shows": "Proves the Fuchs-Yu enumeration of three-row Young tableaux with walls, which together with Chang et al.'s Theorem 3.4 gives |TC_{n,k}| = n!/(n-k)! |C_{n-1,k}| (Conjecture 1) and makes Propositions 8-12 of Pons-Batle unconditional."
+    },
+    {
+     "title": "Enumerative and distributional results for d-combining tree-child networks",
+     "url": "https://doi.org/10.1016/j.aam.2024.102704",
+     "authors": "Yu-Sheng Chang, Michael Fuchs, Hexuan Liu, Michael Wallner, Guan-Ru Yu",
+     "year": "2024",
+     "shows": "Proves bijectively that |TC_{n,k}| = n!/2^{n-k-1} b_{n-1,k} for a related class of words (Young tableaux with walls), the published half of the proof."
+    },
+    {
+     "title": "A Short Combinatorial Proof of the Pons-Batle Identity for Counting Tree-Child Networks",
+     "url": "https://arxiv.org/abs/2609.04979",
+     "authors": "Hao Yu, Louxin Zhang",
+     "year": "2026",
+     "shows": "Gives a short combinatorial proof, on tree-child networks themselves, of the Pons-Batle recurrence, which is equivalent to Conjecture 1."
+    },
+    {
+     "title": "A symmetry on Young tableaux with walls and holes",
+     "url": "https://arxiv.org/abs/2611.15038",
+     "authors": "Zhicong Lin, Feihu Liu, Jing Liu",
+     "year": "2026",
+     "shows": "Gives a simpler proof of the conjecture through a weighted symmetry of Young tableaux with walls and holes."
+    },
+    {
+     "title": "A Combinatorial Framework for the Pons-Batle Identity: Young Tableaux, Lattice Paths, and Limit Laws",
+     "url": "https://arxiv.org/abs/2605.07587",
+     "authors": "Hexuan Liu, Michael Wallner, Guan-Ru Yu",
+     "year": "2026",
+     "shows": "Peer-reviewed confirmation of the identity for bounded numbers of reticulations (checked for k <= 250)."
+    },
+    {
+     "title": "A Short Note on the Exact Counting of Tree-Child Networks",
+     "url": "https://arxiv.org/abs/2110.03842",
+     "authors": "Michael Fuchs, Hexuan Liu, Guan-Ru Yu",
+     "year": "2021",
+     "shows": "Proves the conjecture for one-component tree-child networks."
+    }
+   ]
   },
   {
    "id": "pons2021-combinatorial.2",
    "text": "Conjecture 2: there is a surjective map ψ : TC_{n,k} → C_{n−1,k} all of whose equivalence classes have the same size n!/(n−k)! (a 'natural map' from tree-child networks to words).",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 'Tree-child networks and words', subsection 'The conjecture', Conjecture 2, p. 7; Section 'Implications of the conjecture', p. 10"
+   "state": "partial",
+   "at": "Section 'Tree-child networks and words', subsection 'The conjecture', Conjecture 2, p. 7; Section 'Implications of the conjecture', p. 10",
+   "answer": "Taken literally, Conjecture 2 follows from Conjecture 1 (proved in preprints), since the networks can be split into blocks of size n!/(n−k)!. Natural maps with fibres of that size are known for trees, for maximally reticulated networks, and for one-component networks, which Fuchs, Liu and Yu map bijectively to pairs of a word from a subclass of C_{n−1,k} and a k-tuple of distinct leaves. For general networks, Chang et al. (2024) encode a network with a choice of free edges by a permutation and a word of a related class. Composing that encoding with the involution by which Lin, Liu and Liu (preprint) prove the Fuchs–Yu identity gives a bijection between decorated networks and decorated Pons–Batle words. No natural map from the networks themselves onto C_{n−1,k} is known.",
+   "by": [
+    {
+     "title": "Enumerative and distributional results for d-combining tree-child networks",
+     "url": "https://doi.org/10.1016/j.aam.2024.102704",
+     "authors": "Yu-Sheng Chang, Michael Fuchs, Hexuan Liu, Michael Wallner, Guan-Ru Yu",
+     "year": "2024",
+     "shows": "Constructs an explicit bijection between tree-child networks with a choice of one free edge per free tree node and pairs (permutation, word) for a slightly different class of words, a uniform-fibre map onto those words rather than onto C_{n-1,k}."
+    },
+    {
+     "title": "Proof of a Conjecture on Young Tableaux with Walls",
+     "url": "https://arxiv.org/abs/2601.09551",
+     "authors": "Zhicong Lin, Feihu Liu, Jiahang Liu, Jing Liu, Guoce Xin",
+     "year": "2026",
+     "shows": "Proves the cardinality identity of Conjecture 1, so a surjection with equal fibres of size n!/(n-k)! exists abstractly, but the proof is computational and gives no natural map; it asks for combinatorial proofs (Problem 5.1)."
+    },
+    {
+     "title": "A Combinatorial Framework for the Pons-Batle Identity: Young Tableaux, Lattice Paths, and Limit Laws",
+     "url": "https://arxiv.org/abs/2605.07587",
+     "authors": "Hexuan Liu, Michael Wallner, Guan-Ru Yu",
+     "year": "2026",
+     "shows": "Builds explicit bijections between tableaux with walls and holes and Pons-Batle words, and notes that apart from k = 0 no bijection is known between the tableaux that count networks and Pons-Batle words."
+    }
+   ]
   },
   {
    "id": "pons2021-combinatorial.3",
@@ -6837,14 +7170,43 @@
    "text": "Prove any of the counting formulas deduced from Conjecture 1 (Propositions 8–11, e.g. The recurrence (13) or the particular case (16b) of recurrence (15)) using only properties of tree-child networks, which would prove the conjecture.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 'Implications of the conjecture', pp. 10–11; Concluding remarks, p. 13"
+   "state": "claimed",
+   "at": "Section 'Implications of the conjecture', pp. 10–11; Concluding remarks, p. 13",
+   "answer": "Yu and Zhang's 2026 preprint proves the recurrence (13) by a decomposition of tree-child networks, which is the requested proof; it has not yet appeared in a peer-reviewed venue.",
+   "by": [
+    {
+     "title": "A Short Combinatorial Proof of the Pons-Batle Identity for Counting Tree-Child Networks",
+     "url": "https://arxiv.org/abs/2609.04979",
+     "authors": "Hao Yu, Louxin Zhang",
+     "year": "2026",
+     "shows": "Proves the recurrence (13) by a root decomposition of tree-child networks, using only properties of the networks."
+    },
+    {
+     "title": "Proof of a Conjecture on Young Tableaux with Walls",
+     "url": "https://arxiv.org/abs/2601.09551",
+     "authors": "Zhicong Lin, Feihu Liu, Jiahang Liu, Jing Liu, Guoce Xin",
+     "year": "2026",
+     "shows": "Proves the conjecture and derives Propositions 8-12 unconditionally (Corollaries 2.11-2.15), through Young tableaux rather than network properties alone."
+    }
+   ]
   },
   {
    "id": "pons2021-combinatorial.5",
    "text": "Are words satisfying the prefix condition with letters repeated up to an arbitrary number of times related, as in Conjecture 1, to some class of labeled directed acyclic graphs, and does that class correspond to a known class of phylogenetic networks?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Concluding remarks, p. 13"
+   "state": "partial",
+   "at": "Concluding remarks, p. 13",
+   "answer": "Chang et al. (2024) encode d-combining tree-child networks, whose reticulations have in-degree d, by words in which k letters occur d+1 times and the others twice. Their words obey an adapted prefix condition that differs from Pons and Batle's, and the count is |TC^{(d)}_{n,k}| = n!/2^{n−k−1} c^{(d)}_{n−1,k}. It is open whether Pons and Batle's own words with letters repeated d+1 times relate to these networks as in Conjecture 1. Words mixing several multiplicities have no known network counterpart.",
+   "by": [
+    {
+     "title": "Enumerative and distributional results for d-combining tree-child networks",
+     "url": "https://doi.org/10.1016/j.aam.2024.102704",
+     "authors": "Yu-Sheng Chang, Michael Fuchs, Hexuan Liu, Michael Wallner, Guan-Ru Yu",
+     "year": "2024",
+     "shows": "Encodes d-combining tree-child networks (every reticulation of in-degree d) by words in which k letters occur d+1 times and n-k letters occur twice, under an extended prefix condition, with |TC^(d)_{n,k}| = n!/2^{n-k-1} c^(d)_{n-1,k}."
+    }
+   ]
   }
  ],
  "lean4-phylo-combinatorics/bai2021": [
@@ -6853,7 +7215,18 @@
    "text": "Does Theorem 3.2 (two orchard networks with the same ancestral profile become isomorphic after resolving vertices of high in-degree) remain true when the second network is not required to be orchard, even for binary networks?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5 (Concluding comments), p. 6"
+   "state": "partial",
+   "at": "Section 5 (Concluding comments), p. 6",
+   "answer": "Once reticulations of any in-degree are allowed, as in Bai et al.'s setting, the answer is no. Reichling, van Iersel and Murakami (2026, Figure 1) give a binary stack-free orchard network and a stack-free network with reticulations of in-degree three that is not orchard. The two have the same ancestral profile but are not isomorphic, and since neither has stacks, their stack identifications differ. Among semi-binary stack-free networks, an orchard network is determined by its path counts together with in-degrees, and by the path counts alone when it is strongly reticulation-visible. The binary case is open.",
+   "by": [
+    {
+     "title": "Metrics for classes of semi-binary phylogenetic networks using μ-representations",
+     "url": "https://doi.org/10.1016/j.aam.2025.102953",
+     "authors": "Christopher Reichling, Leo van Iersel, Yukihiro Murakami",
+     "year": "2026",
+     "shows": "For semi-binary stack-free networks (the form obtained by identifying stacks), an orchard network is determined among all semi-binary stack-free networks, orchard or not, by its modified μ-representation (Theorem 1), and by its plain μ-representation when it is also strongly reticulation-visible (Theorem 4)."
+    }
+   ]
   },
   {
    "id": "bai2021.2",
@@ -6915,7 +7288,39 @@
    "text": "Can asymptotic results like Theorem 1 and Corollary 1 be proved for other classes of phylogenetic networks, in particular normal networks: what are their exponential growth rates (and do they coincide with those of tree-child networks), and are there stretched exponentials in the main asymptotic growth term in the leaf-labeled and node-labeled cases?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 7 (Conclusion), p. 18"
+   "state": "partial",
+   "at": "Section 7 (Conclusion), p. 18",
+   "answer": "Analogues of Theorem 1 exist for galled networks (first-order) and for d-combining tree-child networks (up to constants); for normal networks only counts with few reticulations are known, and the total count, its growth rate and stretched exponentials remain open.",
+   "by": [
+    {
+     "title": "Asymptotic enumeration and distributional properties of galled networks",
+     "url": "https://doi.org/10.1016/j.jcta.2022.105599",
+     "authors": "Michael Fuchs, Guan-Ru Yu, Louxin Zhang",
+     "year": "2022",
+     "shows": "Proves a first-order asymptotic formula for the total number of galled networks with n leaves, an analogue of Theorem 1 for another class."
+    },
+    {
+     "title": "Enumerative and distributional results for d-combining tree-child networks",
+     "url": "https://doi.org/10.1016/j.aam.2024.102704",
+     "authors": "Yu-Sheng Chang, Michael Fuchs, Hexuan Liu, Michael Wallner, Guan-Ru Yu",
+     "year": "2024",
+     "shows": "Proves Theta-asymptotics with a stretched exponential for the number of d-combining tree-child networks with n leaves, for every d >= 2."
+    },
+    {
+     "title": "Asymptotic Enumeration of Normal and Hybridization Networks via Tree Decoration",
+     "url": "https://doi.org/10.1007/s11538-025-01444-y",
+     "authors": "Michael Fuchs, Mike Steel, Qiang Zhang",
+     "year": "2025",
+     "shows": "Counts normal networks asymptotically only for k = o(n^{1/3}) reticulations and notes that this regime is not representative of normal networks with n leaves, which almost all have about n reticulations."
+    },
+    {
+     "title": "Asymptotic Counting of Binary Phylogenetic Networks",
+     "url": "https://arxiv.org/abs/2605.23126",
+     "authors": "Hao Yu, Louxin Zhang",
+     "year": "2026",
+     "shows": "Extends the asymptotic count of normal networks with k reticulations to k = o(sqrt(n)), still not the total count over all k."
+    }
+   ]
   }
  ],
  "lean4-phylo-combinatorics/pons2021-exact": [
@@ -6924,14 +7329,64 @@
    "text": "Is there a “natural bijection” ψ from each subclass TC_{n,k} of tree-child networks with n leaves and k reticulations onto the class C_{n−1,k} of words with n−1−k letters repeated twice and k letters repeated thrice (so that |TC_{n,k}| = n!/(n−k)! · |C_{n−1,k}|), made an actual bijection by equipping the words with extra characters, for instance by interpreting recurrence (11) through removing leaves down to a maximally reticulated network and applying the Fuchs et al. Bijection?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "§2.3 (The conjecture), p. 7 (PDF p. 8); restated in §4 (Implications of the conjecture), pp. 10–11, and §5 (Conclusions), pp. 13–14"
+   "state": "partial",
+   "at": "§2.3 (The conjecture), p. 7 (PDF p. 8); restated in §4 (Implications of the conjecture), pp. 10–11, and §5 (Conclusions), pp. 13–14",
+   "answer": "The counting identity behind the conjectured bijection is proved in 2026 preprints, but no natural bijection from TC_{n,k} onto Pons–Batle words with extra characters is known in general. Such bijections exist for trees, for maximally reticulated networks, and for one-component networks, which Fuchs, Liu and Yu map bijectively to a word from a subclass of C_{n−1,k} together with a k-tuple of distinct leaves. For general networks, Chang et al. (2024) encode a network with a choice of free edges by a permutation and a word of a related class. Composing that encoding with Lin, Liu and Liu's bijective proof of the Fuchs–Yu identity (preprint) matches decorated networks with decorated Pons–Batle words, with decorations on both sides.",
+   "by": [
+    {
+     "title": "Enumerative and distributional results for d-combining tree-child networks",
+     "url": "https://doi.org/10.1016/j.aam.2024.102704",
+     "authors": "Yu-Sheng Chang, Michael Fuchs, Hexuan Liu, Michael Wallner, Guan-Ru Yu",
+     "year": "2024",
+     "shows": "Gives an explicit bijection between tree-child networks equipped with a choice of free edges and pairs (permutation, word) for a word class slightly different from C_{n-1,k}, the kind of 'words with extra characters' bijection the conjecture asks for, but onto other words."
+    },
+    {
+     "title": "Proof of a Conjecture on Young Tableaux with Walls",
+     "url": "https://arxiv.org/abs/2601.09551",
+     "authors": "Zhicong Lin, Feihu Liu, Jiahang Liu, Jing Liu, Guoce Xin",
+     "year": "2026",
+     "shows": "Proves the counting identity |TC_{n,k}| = n!/(n-k)! |C_{n-1,k}| by computation, without a bijection, and asks for combinatorial proofs."
+    },
+    {
+     "title": "A Combinatorial Framework for the Pons-Batle Identity: Young Tableaux, Lattice Paths, and Limit Laws",
+     "url": "https://arxiv.org/abs/2605.07587",
+     "authors": "Hexuan Liu, Michael Wallner, Guan-Ru Yu",
+     "year": "2026",
+     "shows": "States that apart from k = 0 no bijection is known between the tableaux counting networks and Pons-Batle words."
+    }
+   ]
   },
   {
    "id": "pons2021-exact.2",
    "text": "Prove the counting conjecture (2), equivalently the recurrence (9) for |TC_{n,k}|, by an inductive argument relating the cardinalities of network subclasses, for instance through relation (11) by deleting leaves down to a maximally reticulated tree-child network, the particular case (12b) for |TC_{k+2,k}| being presumed a decisive step.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "§4 (Implications of the conjecture), p. 11 (PDF p. 12)"
+   "state": "claimed",
+   "at": "§4 (Implications of the conjecture), p. 11 (PDF p. 12)",
+   "answer": "The counting conjecture is proved in 2026 preprints, by Lin et al. via Young tableaux and by Yu and Zhang via a decomposition of the networks; neither proof has yet appeared in a peer-reviewed venue.",
+   "by": [
+    {
+     "title": "A Short Combinatorial Proof of the Pons-Batle Identity for Counting Tree-Child Networks",
+     "url": "https://arxiv.org/abs/2609.04979",
+     "authors": "Hao Yu, Louxin Zhang",
+     "year": "2026",
+     "shows": "Proves the recurrence by a root decomposition of tree-child networks, an inductive argument on the networks themselves."
+    },
+    {
+     "title": "Proof of a Conjecture on Young Tableaux with Walls",
+     "url": "https://arxiv.org/abs/2601.09551",
+     "authors": "Zhicong Lin, Feihu Liu, Jiahang Liu, Jing Liu, Guoce Xin",
+     "year": "2026",
+     "shows": "Proves the counting conjecture through Chang et al.'s bijection to Young tableaux with walls and an analytic enumeration of those tableaux."
+    },
+    {
+     "title": "A Combinatorial Framework for the Pons-Batle Identity: Young Tableaux, Lattice Paths, and Limit Laws",
+     "url": "https://arxiv.org/abs/2605.07587",
+     "authors": "Hexuan Liu, Michael Wallner, Guan-Ru Yu",
+     "year": "2026",
+     "shows": "Peer-reviewed confirmation for bounded numbers of reticulations (checked for k <= 250)."
+    }
+   ]
   },
   {
    "id": "pons2021-exact.3",
@@ -6956,7 +7411,32 @@
    "text": "Enumerate tree-child networks and find an algorithm to sample them uniformly at random (an open problem of [10, 14] that the authors restate).",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 1 (Introduction), p. 654"
+   "state": "partial",
+   "at": "Section 1 (Introduction), p. 654",
+   "answer": "Exact counting of tree-child networks is available in published form through Chang et al.'s (2024) encoding of the networks by words, which gives a recurrence for their numbers, and the simpler Pons–Batle recurrence is proved in 2026 preprints. No uniform sampler has been described, although that encoding gives every network with k reticulations the same number of codes, so decoding uniformly drawn words yields uniform networks.",
+   "by": [
+    {
+     "title": "Enumerative and distributional results for d-combining tree-child networks",
+     "url": "https://doi.org/10.1016/j.aam.2024.102704",
+     "authors": "Yu-Sheng Chang, Michael Fuchs, Hexuan Liu, Michael Wallner, Guan-Ru Yu",
+     "year": "2024",
+     "shows": "Encodes tree-child networks bijectively by words and Young tableaux with walls, giving |TC_{n,k}| = n!/2^{n-k-1} b_{n-1,k} and a recurrence for computing it."
+    },
+    {
+     "title": "Proof of a Conjecture on Young Tableaux with Walls",
+     "url": "https://arxiv.org/abs/2601.09551",
+     "authors": "Zhicong Lin, Feihu Liu, Jiahang Liu, Jing Liu, Guoce Xin",
+     "year": "2026",
+     "shows": "Proves (preprint) the Pons-Batle formula |TC_{n,k}| = n!/(n-k)! |C_{n-1,k}|, a simple recurrence for the number of tree-child networks."
+    },
+    {
+     "title": "A Short Combinatorial Proof of the Pons-Batle Identity for Counting Tree-Child Networks",
+     "url": "https://arxiv.org/abs/2609.04979",
+     "authors": "Hao Yu, Louxin Zhang",
+     "year": "2026",
+     "shows": "Proves (preprint) the Pons-Batle recurrence combinatorially."
+    }
+   ]
   },
   {
    "id": "bienvenu2022.2",
@@ -6965,7 +7445,15 @@
    "tag": "problem",
    "state": "claimed",
    "at": "Section 1.2 (Ranked tree-child networks), p. 656",
+   "answer": "Counting the rankings of a tree-child network reduces to counting linear extensions of a derived digraph, with a closed formula when that digraph is a tree; no general formula is known and #P-completeness is open.",
    "by": [
+    {
+     "title": "Counting Rankings of Tree-Child Networks",
+     "url": "https://doi.org/10.1007/s11538-026-01606-6",
+     "authors": "Qiang Zhang, Mike Steel",
+     "year": "2026",
+     "shows": "Shows that the rankings of a rankable separated (binary or semi-binary) tree-child network N are in bijection with the topological orderings of a derived digraph Ψ(N), giving a hook-length formula when Ψ(N) is a tree, and the asymptotic expected number of rankings of a random tree-child network; the complexity in general is left open."
+    },
     {
      "title": "Counting rankings of binary tree-child networks is #P-complete",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/bienvenu2022.2-tree-child-ranking-counts",

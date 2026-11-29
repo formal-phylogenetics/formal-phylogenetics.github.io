@@ -5388,7 +5388,32 @@
    "text": "To what extent does failing to account for covarion-like (stationary heterotachous) evolution generally lead to topological misestimation, and how much do covarion models impact phylogenetic estimation more generally?",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Discussion, p. 303"
+   "state": "partial",
+   "at": "Discussion, p. 303",
+   "answer": "Ignoring covarion evolution can bias ML topology (a long-branch repulsion bias in four-taxon settings), but simulations of stationary covarion data show homotachous ML can be just as accurate, so whether misestimation is general remains unsettled.",
+   "by": [
+    {
+     "title": "Topological estimation biases with covarion evolution",
+     "url": "https://doi.org/10.1007/s00239-007-9062-4",
+     "authors": "Wang H.-C., Susko E., Spencer M., Roger A.J.",
+     "year": "2008",
+     "shows": "Analytical limiting distances and four-taxon simulations show that ignoring covarion evolution (fitting a rates-across-sites model) can cause systematic topological error, in the form of a long-branch repulsion bias, under some branch-length conditions."
+    },
+    {
+     "title": "A Mixed Branch Length Model of Heterotachy Improves Phylogenetic Accuracy",
+     "url": "https://doi.org/10.1093/molbev/msn042",
+     "authors": "Kolaczkowski B., Thornton J.W.",
+     "year": "2008",
+     "shows": "On data simulated under a stationary covarion process, homotachous ML was as accurate as the covarion model, and on the empirical sets tested the covarion model did not improve accuracy, so ignoring covarion-like evolution does not always mislead topology."
+    },
+    {
+     "title": "Markov-Modulated Continuous-Time Markov Chains to Identify Site- and Branch-Specific Evolutionary Variation in BEAST",
+     "url": "https://doi.org/10.1093/sysbio/syaa037",
+     "authors": "Baele G., Gill M.S., Bastide P., Lemey P., Suchard M.A.",
+     "year": "2021",
+     "shows": "Covarion-like Markov-modulated models change the estimated trees and markedly improve fit on bacterial, viral and plastid data sets."
+    }
+   ]
   },
   {
    "id": "wang2007.3",
@@ -5411,7 +5436,39 @@
    "text": "How do model selection procedures such as AIC and BIC behave for mixed branch length models, in particular when the data contain forms of heterogeneity that no available model captures?",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Discussion, p. 1064"
+   "state": "partial",
+   "at": "Discussion, p. 1064",
+   "answer": "Among mixed branch length mixtures with some short edges AIC prefers richer and BIC simpler mixtures, AIC is biased with short edges or small mixture weights, and on heterotachous data AIC can favour a partition model over a mixed branch length model that recovers the true tree more often; relative-fit selection can also pick models that give wrong trees under unmodelled heterotachy. No study settles how AIC and BIC perform for mixed branch length models when the data contain heterogeneity that no model captures.",
+   "by": [
+    {
+     "title": "Performance of Akaike Information Criterion and Bayesian Information Criterion in Selecting Partition Models and Mixture Models",
+     "url": "https://doi.org/10.1093/sysbio/syac081",
+     "authors": "Liu Q., Charleston M.A., Richards S.A., Holland B.R.",
+     "year": "2023",
+     "shows": "Simulations show that when some edges are short AIC prefers complex mixture models and BIC simpler ones (the former estimating edge lengths better, the latter substitution parameters), and examine how mispartitioned data affect AIC/BIC selection."
+    },
+    {
+     "title": "On the Use of Information Criteria for Model Selection in Phylogenetics",
+     "url": "https://doi.org/10.1093/molbev/msz228",
+     "authors": "Susko E., Roger A.J.",
+     "year": "2020",
+     "shows": "Shows that AIC is a biased estimate of its target when edges are short or mixture weights are small, derives that the BIC penalty for partitioned models should use each partition's own number of sites, and finds AICc ill-defined and without theoretical justification for phylogenetic models."
+    },
+    {
+     "title": "Comparing Partitioned Models to Mixture Models: Do Information Criteria Apply?",
+     "url": "https://doi.org/10.1093/sysbio/syac003",
+     "authors": "Crotty S.M., Holland B.R.",
+     "year": "2022",
+     "shows": "Argues theoretically and shows by simulation that information criteria are biased towards partition models over mixture models, so AIC/BIC are unsuitable for that comparison."
+    },
+    {
+     "title": "Phylogenetic Tree Reconstruction Accuracy and Model Fit when Proportions of Variable Sites Change across the Tree",
+     "url": "https://doi.org/10.1093/sysbio/syq003",
+     "authors": "Shavit Grievink L., Penny D., Hendy M.D., Holland B.R.",
+     "year": "2010",
+     "shows": "When the data contain lineage-specific changes in the proportion of variable sites that no fitted model captures, the model chosen by a relative-fit criterion often yields the wrong tree, while an absolute fit test better predicts accuracy."
+    }
+   ]
   },
   {
    "id": "kolaczkowski2008.2",
@@ -5531,7 +5588,18 @@
    "text": "The sample size of an alignment, needed for the small-sample corrected AIC (AICc) and approximated by default as the number of sites, is presently unknown.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section \"Information Criteria\", p. 1254"
+   "state": "partial",
+   "at": "Section \"Information Criteria\", p. 1254",
+   "answer": "Susko and Roger show that for BIC to approximate a Bayes factor in partitioned models the penalty must use each partition's own number of sites, and that AICc is not clearly defined in partitioned models and can be strongly biased when there are many parameters; no general definition of an alignment's sample size has been settled.",
+   "by": [
+    {
+     "title": "On the Use of Information Criteria for Model Selection in Phylogenetics",
+     "url": "https://doi.org/10.1093/molbev/msz228",
+     "authors": "Susko E., Roger A.J.",
+     "year": "2020",
+     "shows": "Shows that AIC is a biased estimate of its target when edges are short or mixture weights are small, derives that the BIC penalty for partitioned models should use each partition's own number of sites, and finds AICc ill-defined and without theoretical justification for phylogenetic models."
+    }
+   ]
   },
   {
    "id": "jmodeltest.2",
@@ -5561,14 +5629,78 @@
    "text": "Why trees inferred under CAT differ so markedly from LG trees (better accuracy, e.g. Resistance to long-branch attraction, or a loss of accuracy from the F81 processes).",
    "kind": "experimental",
    "tag": "problem",
-   "at": "§6, p. 3974"
+   "state": "partial",
+   "at": "§6, p. 3974",
+   "answer": "Both suggested causes have support: profile mixtures resist long-branch attraction in simulations, while CAT's F81 exchangeabilities lose accuracy (CAT-F81 does worse than CAT-GTR, and misspecified exchangeabilities hurt profile mixtures); no study isolates the CAT-versus-LG differences on Le et al.'s data.",
+   "by": [
+    {
+     "title": "Who Let the CAT Out of the Bag? Accurately Dealing with Substitutional Heterogeneity in Phylogenomic Analyses",
+     "url": "https://doi.org/10.1093/sysbio/syw084",
+     "authors": "Whelan N.V., Halanych K.M.",
+     "year": "2017",
+     "shows": "Simulations with known trees show CAT-F81 consistently recovers the correct branching pattern less often than CAT-GTR or partitioned site-homogeneous models, and both CAT models often overestimate substitutional heterogeneity."
+    },
+    {
+     "title": "GTRpmix: A Linked General Time-Reversible Model for Profile Mixture Models",
+     "url": "https://doi.org/10.1093/molbev/msae174",
+     "authors": "Banos H., Wong T.K.F., Daneau J., Susko E., Minh B.Q., Lanfear R., Brown M.W., Eme L., Roger A.J.",
+     "year": "2024",
+     "shows": "Exchangeabilities estimated jointly with a profile mixture differ markedly from LG and improve fit and topological accuracy on empirical test cases, showing that the exchangeability component of a profile mixture affects the inferred tree."
+    },
+    {
+     "title": "Is Over-parameterization a Problem for Profile Mixture Models?",
+     "url": "https://doi.org/10.1093/sysbio/syad063",
+     "authors": "Banos H., Susko E., Roger A.J.",
+     "year": "2024",
+     "shows": "Proves that maximum likelihood under profile mixture models is consistent even with many frequency classes and shows by simulation on short, LBA-prone alignments that over-parameterization does not harm ML topology estimation, while misspecified exchangeabilities do."
+    },
+    {
+     "title": "Modeling Site Heterogeneity with Posterior Mean Site Frequency Profiles Accelerates Accurate Phylogenomic Estimation",
+     "url": "https://doi.org/10.1093/sysbio/syx068",
+     "authors": "Wang H.-C., Minh B.Q., Susko E., Roger A.J.",
+     "year": "2018",
+     "shows": "Simulations and empirical analyses show that profile mixture models and their PMSF approximation ameliorate long-branch attraction relative to site-homogeneous models."
+    }
+   ]
   },
   {
    "id": "le2008-mixture.4",
    "text": "Whether the topologies inferred under the mixture and profile models, which differ from those of standard models and have higher likelihood, are closer to the true topologies.",
    "kind": "experimental",
    "tag": "problem",
-   "at": "§6, p. 3974"
+   "state": "partial",
+   "at": "§6, p. 3974",
+   "answer": "In simulations with site-heterogeneous data, profile mixture models recover the true tree more often than standard models, but on single-gene protein data better fit does not predict accuracy, and for empirical alignments the true tree is unknown.",
+   "by": [
+    {
+     "title": "Phylogenomic mixture models outperform homogeneous and partitioned models",
+     "url": "https://doi.org/10.1093/molbev/msag090",
+     "authors": "Pisani D., Giacomelli M., Szollosi G.J., Rossi M.E., Domenech M., Lozano-Fernandez J., et al.",
+     "year": "2026",
+     "shows": "A large simulation study finds that mixture models accounting for across-site compositional heterogeneity, CAT-GTR above all, fit best and recover the true tree more accurately than homogeneous and partitioned models."
+    },
+    {
+     "title": "Modeling Site Heterogeneity with Posterior Mean Site Frequency Profiles Accelerates Accurate Phylogenomic Estimation",
+     "url": "https://doi.org/10.1093/sysbio/syx068",
+     "authors": "Wang H.-C., Minh B.Q., Susko E., Roger A.J.",
+     "year": "2018",
+     "shows": "Simulations and empirical analyses show that profile mixture models and their PMSF approximation ameliorate long-branch attraction relative to site-homogeneous models."
+    },
+    {
+     "title": "Is Over-parameterization a Problem for Profile Mixture Models?",
+     "url": "https://doi.org/10.1093/sysbio/syad063",
+     "authors": "Banos H., Susko E., Roger A.J.",
+     "year": "2024",
+     "shows": "Proves that maximum likelihood under profile mixture models is consistent even with many frequency classes and shows by simulation on short, LBA-prone alignments that over-parameterization does not harm ML topology estimation, while misspecified exchangeabilities do."
+    },
+    {
+     "title": "Relative Model Fit Does Not Predict Topological Accuracy in Single-Gene Protein Phylogenetics",
+     "url": "https://doi.org/10.1093/molbev/msaa075",
+     "authors": "Spielman S.J.",
+     "year": "2020",
+     "shows": "On single-gene protein data simulated under site-heterogeneous mechanistic models, better-fitting models do not systematically give more accurate topologies."
+    }
+   ]
   },
   {
    "id": "le2008-mixture.5",
@@ -5626,7 +5758,18 @@
    "text": "Are Equus (horse) and Rhinolophus (a bat), whose pairwise test shows a different substitution pattern but no change of base composition, strong offenders of the model's assumptions, and is the bat plus perissodactyl grouping (and likewise the placement of Sus and Camelus) to be trusted?",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Results, 'Fit of RAG1 Sequence Using Marginal Tests', p. 294"
+   "state": "partial",
+   "at": "Results, 'Fit of RAG1 Sequence Using Marginal Tests', p. 294",
+   "answer": "A larger phylogenomic data set does not support the bat+perissodactyl grouping (Pegasoferae) and favours Perissodactyla+Cetartiodactyla, but no study has been found that examines whether Equus and Rhinolophus strongly violate the model's assumptions.",
+   "by": [
+    {
+     "title": "Phylogenomic Analysis Resolves the Interordinal Relationships and Rapid Diversification of the Laurasiatherian Mammals",
+     "url": "https://doi.org/10.1093/sysbio/syr089",
+     "authors": "Zhou X., Xu S., Xu J., Chen B., Zhou K., Yang G.",
+     "year": "2012",
+     "shows": "With 97 orthologs and 1608 exons, alternative placements of Perissodactyla were tested and Perissodactyla+Cetartiodactyla received the highest support, so the bat+perissodactyl grouping (Pegasoferae) is not supported."
+    }
+   ]
   },
   {
    "id": "waddell2009.4",
@@ -5647,7 +5790,18 @@
    "text": "Find a computationally efficient algorithm, if one exists, for computing the expected frequencies of the grouped parsimony patterns of Table 2 without summing over (or simulating) the 4ᵗ site patterns.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Discussion, p. 297"
+   "state": "solved",
+   "at": "Discussion, p. 297",
+   "answer": "Koch and Holder give a pruning-style dynamic programme, polynomial in the number of tips, for the probability of each class of patterns with a given number of parsimony steps and set of observed states; on Waddell et al.'s RAG1 tree and model it matches their simulated expectations summed into these classes, without enumerating or simulating the 4^t patterns.",
+   "by": [
+    {
+     "title": "An Algorithm for Calculating the Probability of Classes of Data Patterns on a Genealogy",
+     "url": "https://doi.org/10.1371/4fd1286980c08",
+     "authors": "Koch J.M., Holder M.T.",
+     "year": "2012",
+     "shows": "Gives a pruning-style dynamic programme, polynomial in the number of tips, for the probability of the class of patterns with a given number of parsimony steps and set of observed states, built for Waddell et al.'s marginal test and matching their simulated Table 2 expectations on the same RAG1 tree and model."
+    }
+   ]
   },
   {
    "id": "waddell2009.7",
@@ -5737,7 +5891,18 @@
    "text": "Extract structural information about heterogeneous site patterns from the posterior of a mixture model by canonizing and classifying the sampled (unordered) sets of Q matrices and analysing the classes, a problem made harder by estimating the mixture degree d(M); a practical solution could infer varied constraints among sites.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Discussion, pp. 19–20"
+   "state": "partial",
+   "at": "Discussion, pp. 19–20",
+   "answer": "Site classification from phylogenetic mixture posteriors is practical when the number of components is fixed in advance by marginal likelihood, but canonizing and classifying samples when the mixture degree itself is estimated remains unsolved.",
+   "by": [
+    {
+     "title": "Classification of molecular sequence data using Bayesian phylogenetic mixture models",
+     "url": "https://doi.org/10.1016/j.csda.2014.01.008",
+     "authors": "Loza-Reyes E., Hurn M.A., Robinson A.",
+     "year": "2014",
+     "shows": "Answers the classification problem raised by Evans and Sullivan in a restricted form: the number of mixture components is chosen beforehand by stepping-stone marginal likelihoods, sites are classified through allocation variables, and label switching is handled after the run."
+    }
+   ]
   },
   {
    "id": "evans2012-generalized.2",
@@ -5753,7 +5918,25 @@
    "text": "What explains the decrease and homogenization of GC content across great ape genomes over time: changes in the recombination map (and hence in gBGC intensity), or a reduction in effective population size weakening gBGC? Additional studies on other mammalian clades are needed to decide.",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Discussion, p. 2257"
+   "state": "partial",
+   "at": "Discussion, p. 2257",
+   "answer": "Later work finds gBGC intensity varies among great apes with their demographies and correlates positively with effective population size across mammals, which supports the population-size scenario, but no study decides between it and recombination-map change for the great-ape GC decline.",
+   "by": [
+    {
+     "title": "Quantifying GC-Biased Gene Conversion in Great Ape Genomes Using Polymorphism-Aware Models",
+     "url": "https://doi.org/10.1534/genetics.119.302074",
+     "authors": "Borges R., Szollosi G.J., Kosiol C.",
+     "year": "2019",
+     "shows": "Estimates allelic selection matching gBGC across great apes and finds its intensity varies among species in line with their distinct demographies."
+    },
+    {
+     "title": "Fine-scale quantification of GC-biased gene conversion intensity in mammals",
+     "url": "https://doi.org/10.1101/2021.05.05.442789",
+     "authors": "Galtier N.",
+     "year": "2021",
+     "shows": "From substitution patterns in closely related mammal species, finds gBGC pervasive, variable among species and genes, and positively correlated with effective population size."
+    }
+   ]
   },
   {
    "id": "demaio2013.2",
@@ -6047,7 +6230,18 @@
    "text": "Is substitution model over-parameterization a problem for phylogenetic inference in a maximum likelihood framework, where nuisance parameters are optimized rather than integrated over? A simulation study like this one could answer it.",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Discussion and Conclusions, pp. 1430–1431"
+   "state": "partial",
+   "at": "Discussion and Conclusions, pp. 1430–1431",
+   "answer": "In ML, GTR+I+G gives topologies as accurate as the true or selected nucleotide model on simulated data, with somewhat worse branch lengths, and profile mixture models are proved consistent and found unharmed by many frequency classes; no ML study of the bias and precision of support and tree length under over-parameterized nucleotide models, of the kind proposed, has been found.",
+   "by": [
+    {
+     "title": "Is Over-parameterization a Problem for Profile Mixture Models?",
+     "url": "https://doi.org/10.1093/sysbio/syad063",
+     "authors": "Banos H., Susko E., Roger A.J.",
+     "year": "2024",
+     "shows": "Proves that maximum likelihood under profile mixture models is consistent even with many frequency classes and shows by simulation on short, LBA-prone alignments that over-parameterization does not harm ML topology estimation, while misspecified exchangeabilities do."
+    }
+   ]
   },
   {
    "id": "fabreti2023.2",
@@ -6179,7 +6373,32 @@
    "text": "Whether and how to partition nucleotide data and/or to use a mixture model, or some combination, remains a continuing issue.",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Discussion, p. 16"
+   "state": "partial",
+   "at": "Discussion, p. 16",
+   "answer": "A marginal AIC makes partition and mixture models directly comparable, user-specified DNA partition subsets are usually not well described by a single process, and mixtures are favoured over partitions on amino acid data, but no general answer exists for how to model nucleotide data.",
+   "by": [
+    {
+     "title": "Comparing Partition and Mixture Models with Akaike Information Criteria",
+     "url": "https://doi.org/10.1093/sysbio/syag013",
+     "authors": "Susko E., Lanfear R., Roger A.J.",
+     "year": "2026",
+     "shows": "Explains why AIC favours partition over mixture models (conditional versus marginal site likelihoods) and gives generally applicable corrections, including a marginal AIC, that make the two directly comparable."
+    },
+    {
+     "title": "MixtureFinder: Estimating DNA Mixture Models for Phylogenetic Analyses",
+     "url": "https://doi.org/10.1093/molbev/msae264",
+     "authors": "Ren H., Wong T.K.F., Minh B.Q., Lanfear R.",
+     "year": "2025",
+     "shows": "Shows on DNA data that user-specified partition subsets are usually not well described by a single process, and gives a method to choose the number of Q-matrix classes of a DNA mixture model."
+    },
+    {
+     "title": "A New Information Theoretic Approach Shows that Mixture Models Outperform Partition Models for Phylogenetic Analyses of Amino Acid Data",
+     "url": "https://doi.org/10.64898/2026.03.16.712229",
+     "authors": "Ren H., Jiang C., Wong T.K.F., Shao Y., Susko E., et al.",
+     "year": "2026",
+     "shows": "Using the marginal AIC across empirical data sets, finds mixture models universally favoured over partitioned models for amino acid data (nucleotide data not settled)."
+    }
+   ]
   },
   {
    "id": "waddell2024.5",
@@ -8065,14 +8284,50 @@
    "text": "How to bootstrap phylogenies when characters evolve non-independently (correlated characters, which make the inferred variability too small) is set aside; the paper calls such correlations the most serious challenge to bootstrap methods.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Bootstrapping Phylogenies, p. 785"
+   "state": "partial",
+   "at": "Bootstrapping Phylogenies, p. 785",
+   "answer": "Hierarchical (gene-then-site) resampling handles one kind of dependence among characters, namely shared features of sites within a gene; no general method for bootstrapping arbitrarily correlated characters was found.",
+   "by": [
+    {
+     "title": "Incorporating gene-specific variation when inferring and evaluating optimal evolutionary tree topologies from multilocus sequence data",
+     "url": "https://doi.org/10.1073/pnas.0408313102",
+     "authors": "Tae-Kun Seo, Hirohisa Kishino, Jeffrey L. Thorne",
+     "year": "2005",
+     "shows": "Proposes a two-stage bootstrap that resamples genes and then alignment columns within genes, so that sites sharing gene-specific evolutionary features are not treated as independent."
+    }
+   ]
   },
   {
    "id": "felsenstein1985.2",
    "text": "How to correct bootstrap support for multiple tests when the subsets of species examined are chosen after seeing the result and the tests (the groups on the majority-rule consensus tree) are correlated is left open; the paper simply uses the 95% level.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Confidence Limits on Phylogenies, p. 787"
+   "state": "partial",
+   "at": "Confidence Limits on Phylogenies, p. 787",
+   "answer": "Selection bias from choosing trees or groups after seeing the data is handled by multiple-comparison, multiscale-bootstrap and selective-inference p-values; a correction for the number of correlated tests over all groups of a consensus tree was not found.",
+   "by": [
+    {
+     "title": "Multiple Comparisons of Log-Likelihoods with Applications to Phylogenetic Inference",
+     "url": "https://doi.org/10.1093/oxfordjournals.molbev.a026201",
+     "authors": "Hidetoshi Shimodaira, Masami Hasegawa",
+     "year": "1999",
+     "shows": "Gives a multiple-comparisons test of trees that corrects the selection bias arising when the tested tree is chosen from the data."
+    },
+    {
+     "title": "An Approximately Unbiased Test of Phylogenetic Tree Selection",
+     "url": "https://doi.org/10.1080/10635150290069913",
+     "authors": "Hidetoshi Shimodaira",
+     "year": "2002",
+     "shows": "Uses the multiscale bootstrap to correct the bias of bootstrap probabilities for trees and edges, adjusting the selection bias of comparing many trees."
+    },
+    {
+     "title": "Selective Inference for Testing Trees and Edges in Phylogenetics",
+     "url": "https://doi.org/10.3389/fevo.2019.00174",
+     "authors": "Hidetoshi Shimodaira, Yoshikazu Terada",
+     "year": "2019",
+     "shows": "Defines selective p-values for edges selected from the data, controlling type-I error conditional on the selection event when many trees and edges are tested at once."
+    }
+   ]
   },
   {
    "id": "felsenstein1985.3",
@@ -8088,7 +8343,32 @@
    "text": "Resolve the branching order among human, chimpanzee and gorilla confidently without assuming rate constancy; by the authors' estimate this needs roughly ten times the present ψη-globin pseudogene data (about 70 kb), or insertion/deletion information that may give a confident order from less sequence.",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Section 'Branching Order among Human, Chimpanzee, and Gorilla', p. 175"
+   "state": "solved",
+   "at": "Section 'Branching Order among Human, Chimpanzee, and Gorilla', p. 175",
+   "answer": "With many independent loci and whole genomes the order ((human, chimpanzee), gorilla) is resolved with high confidence without a molecular clock; about 30% of the genome follows other gene trees because of incomplete lineage sorting.",
+   "by": [
+    {
+     "title": "Molecular phylogeny of the hominoids: inferences from multiple independent DNA sequence data sets",
+     "url": "https://doi.org/10.1093/oxfordjournals.molbev.a025761",
+     "authors": "Maryellen Ruvolo",
+     "year": "1997",
+     "shows": "Across 14 independent data sets, 11 support a human-chimpanzee clade; a multiple-locus likelihood-ratio test rejects the trichotomy and the alternatives (P = 0.002)."
+    },
+    {
+     "title": "Genomic Divergences between Humans and Other Hominoids and the Effective Population Size of the Common Ancestor of Humans and Chimpanzees",
+     "url": "https://doi.org/10.1086/318206",
+     "authors": "Feng-Chi Chen, Wen-Hsiung Li",
+     "year": "2001",
+     "shows": "A neighbor-joining tree (no clock assumed) from 53 intergenic segments totalling 24,234 bp supports the Homo-Pan clade with 100% bootstrap."
+    },
+    {
+     "title": "Insights into hominid evolution from the gorilla genome sequence",
+     "url": "https://doi.org/10.1038/nature10842",
+     "authors": "Aylwyn Scally et al.",
+     "year": "2012",
+     "shows": "Whole-genome comparison places the human-chimpanzee split after the split from gorilla, with about 30% of the genome showing incomplete lineage sorting."
+    }
+   ]
   },
   {
    "id": "kishino1989.2",
@@ -8143,9 +8423,17 @@
    "text": "For leaf colorations with r ≥ 2 colors on the fully bifurcating tree T_k of height k, does the minimum number f_k of leaves that must be colored 0 to force the Fitch root set X_ρ = {0} satisfy f_k = f_{k−p} + f_{k−p−1} when r = 2p and f_k = 2f_{k−p} when r = 2p − 1?",
    "kind": "theoretical",
    "tag": "problem",
-   "state": "claimed",
+   "state": "solved",
    "at": "Section 2 (Results), after the proof of Theorem 2, p. 373",
+   "answer": "The recursion holds for every even number of states r = 2p. For odd r = 2p - 1 it fails as stated (f_{p+1} = 3 rather than 4), though for r = 3 it holds from height 3 on with f_2 = 2 and f_3 = 3; other odd r with adjusted initial values are not settled.",
    "by": [
+    {
+     "title": "Ancestral Sequence Reconstruction with Maximum Parsimony",
+     "url": "https://doi.org/10.1007/s11538-017-0354-6",
+     "authors": "Lina Herbst, Mareike Fischer",
+     "year": "2017",
+     "shows": "Proves the Steel-Charleston recursion for all even numbers of character states and shows it fails in general for odd numbers of states (unless the initial conditions are chosen specially), with positive results for the odd case."
+    },
     {
      "title": "How few tips can determine a Fitch root state?",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/herbst2017.2-fitch-extremal",
@@ -8167,7 +8455,18 @@
    "text": "Find exact formulae analogous to those for leaf bicolorations for leaf r-colorations (r > 2), in particular for r = 4, where the analogue of Theorem 1 would have to take the shape of the tree into account.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 3 (Conclusion), p. 374"
+   "state": "partial",
+   "at": "Section 3 (Conclusion), p. 374",
+   "answer": "For r-colorations there is a recursive way to compute the length distribution on a given tree and an asymptotic normal law, but no closed formulae analogous to the two-color ones; the r-color counts depend on tree shape.",
+   "by": [
+    {
+     "title": "A central limit theorem for the parsimony length of trees",
+     "url": "https://doi.org/10.2307/1428164",
+     "authors": "Mike Steel, Larry Goldstein, Michael S. Waterman",
+     "year": "1996",
+     "shows": "For leaves assigned letters independently with prescribed probabilities, gives a recursive, readily computable description of the parsimony-length distribution, large-deviation bounds, efficient mean and variance, and asymptotic normality; an exact closed description is said to exist only in one special case."
+    }
+   ]
   }
  ],
  "lean4-phylo-gene-tree/huelsenbeck1996": [
@@ -8176,7 +8475,25 @@
    "text": "How many parameters does tree topology represent, that is, what is the difference in the number of parameters between the general and null hypotheses, so that the likelihood-ratio statistic for a topological constraint could be referred to a chi-squared distribution instead of a simulated null distribution?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 'Likelihood-Ratio Test of Monophyly', pp. 547–548"
+   "state": "partial",
+   "at": "Section 'Likelihood-Ratio Test of Monophyly', pp. 547–548",
+   "answer": "Tree topology is not a regular parameter, and for constraints expressed through zero-length edges the LR statistic follows chi-bar-squared mixtures rather than a chi-squared with a fixed number of degrees of freedom; no general asymptotic distribution for a monophyly constraint was found.",
+   "by": [
+    {
+     "title": "Appropriate Likelihood Ratio Tests and Marginal Distributions for Evolutionary Tree Models with Constraints on Parameters",
+     "url": "https://doi.org/10.1093/oxfordjournals.molbev.a026358",
+     "authors": "Rissa Ota, Peter J. Waddell, Masami Hasegawa, Hidetoshi Shimodaira, Hirohisa Kishino",
+     "year": "2000",
+     "shows": "Proves that under the null of a zero edge length the likelihood-ratio statistic is asymptotically a 50:50 mixture of chi-squared with 0 and 1 degrees of freedom, not a plain chi-squared."
+    },
+    {
+     "title": "Tests for Two Trees Using Likelihood Methods",
+     "url": "https://doi.org/10.1093/molbev/msu039",
+     "authors": "Edward Susko",
+     "year": "2014",
+     "shows": "Extends mixture-of-chi-squares (chi-bar) thresholds to the likelihood-ratio statistic comparing two trees when a tree with two or three zero edge lengths exhibits both."
+    }
+   ]
   },
   {
    "id": "huelsenbeck1996.2",
@@ -8229,14 +8546,43 @@
    "text": "Construct multiple local optima of the likelihood function strictly within the interior of the space of edge parameters.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 7 (Summary), p. 606"
+   "state": "solved",
+   "at": "Section 7 (Summary), p. 606",
+   "answer": "Data sets whose likelihood on a fixed four-taxon tree has several separate maxima, or continua of maxima, at positive finite edge lengths are known; the authors sketch an extension to n taxa with 2^(n/4) separate maximum regions.",
+   "by": [
+    {
+     "title": "Multiple Maxima of Likelihood in Phylogenetic Trees: An Analytic Approach",
+     "url": "https://doi.org/10.1093/oxfordjournals.molbev.a026252",
+     "authors": "Benny Chor, Michael D. Hendy, Barbara R. Holland, David Penny",
+     "year": "2000",
+     "shows": "Constructs four-taxon two-state data sets whose likelihood on a fixed tree has two separate regions of maxima and isolated multiple maxima with all edge lengths positive and finite, unlike Steel's 1994 example whose maxima lie on the saturation boundary."
+    }
+   ]
   },
   {
    "id": "tuffley1997.3",
    "text": "Whether Theorem 7 can be extended so that the number of constant sites needed to force maximum likelihood to return a maximum parsimony tree is bounded by a polynomial in n and |X|, which would make finding a maximum likelihood tree under this model NP-hard.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 7 (Summary), p. 606"
+   "state": "partial",
+   "at": "Section 7 (Summary), p. 606",
+   "answer": "Finding an ML tree under this model is NP-hard, which was the stated aim; but the exact form of Theorem 7 (ML returns an MP tree) with only polynomially many constant sites was not proved, only an approximate relation.",
+   "by": [
+    {
+     "title": "A Short Proof That Phylogenetic Tree Reconstruction by Maximum Likelihood Is Hard",
+     "url": "https://doi.org/10.1109/tcbb.2006.4",
+     "authors": "Sebastien Roch",
+     "year": "2006",
+     "shows": "Shows that a polynomial number of added constant sites imposes a weaker, approximate relation between likelihood and parsimony, which with the hardness of approximating parsimony makes ML tree reconstruction NP-hard (even to approximate within a constant ratio)."
+    },
+    {
+     "title": "Finding a maximum likelihood tree is hard",
+     "url": "https://doi.org/10.1145/1183907.1183909",
+     "authors": "Benny Chor, Tamir Tuller",
+     "year": "2006",
+     "shows": "Proves ML tree reconstruction NP-hard under the Jukes-Cantor (fully symmetric) model and generalisations by a reduction from a gap version of vertex cover, controlling likelihood losses with the Tuffley-Steel bounds."
+    }
+   ]
   }
  ],
  "lean4-phylo-gene-tree/ronquist1998": [
@@ -8254,14 +8600,50 @@
    "text": "Find tighter bounds on the convergence rates (sequence lengths needed for accurate reconstruction) of classical phylogenetic methods, whose performance in simulation suggests the known upper bounds are loose.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Related Work), p. 384"
+   "state": "partial",
+   "at": "Section 6 (Related Work), p. 384",
+   "answer": "For maximum likelihood under the r-state symmetric model, the sequence length needed is logarithmic in n below the Kesten-Stigum threshold, matching the lower bound up to constants, and polynomial in general; for neighbor-joining a signal-to-noise analysis on caterpillar trees indicates that polynomial-length sequences do not suffice, so its exponential bound is not loose in general; sharper bounds for the other classical distance methods were not found.",
+   "by": [
+    {
+     "title": "A signal-to-noise analysis of phylogeny estimation by neighbor-joining: Insufficiency of polynomial length sequences",
+     "url": "https://doi.org/10.1016/j.mbs.2005.11.003",
+     "authors": "Michelle R. Lacey, Joseph T. Chang",
+     "year": "2006",
+     "shows": "Shows that on caterpillar trees neighbor-joining fails from polynomial-length sequences, so the exponential upper bound for NJ cannot be improved for general trees."
+    },
+    {
+     "title": "Phase transition in the sample complexity of likelihood-based phylogeny inference",
+     "url": "https://doi.org/10.1007/s00440-017-0793-x",
+     "authors": "Sebastien Roch, Allan Sly",
+     "year": "2017",
+     "shows": "Proves an upper bound on the sequence-length requirement of maximum likelihood that matches the known lower bound up to constants for the r-state symmetric model with bounded edge lengths, replacing the earlier exponential bounds."
+    }
+   ]
   },
   {
    "id": "dcm.2",
    "text": "Bound the false-negative rate of fast-converging methods (such as DCM–Buneman) as a function of the error in the estimated tree distances, as is known for some distance methods.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Related Work), p. 384"
+   "state": "solved",
+   "at": "Section 6 (Related Work), p. 384",
+   "answer": "Fast-converging methods with guarantees on which true edges they may miss are known: only edges shorter than a threshold set by the sequence length (distance noise) and tree depth are contracted.",
+   "by": [
+    {
+     "title": "Fast and Reliable Reconstruction of Phylogenetic Trees With Indistinguishable Edges",
+     "url": "https://doi.org/10.1002/rsa.20372",
+     "authors": "Ilan Gronau, Shlomo Moran, Sagi Snir",
+     "year": "2012",
+     "shows": "Gives an absolute, adaptive fast-converging algorithm that returns a contracted tree with no false edges and proves an upper bound on the weights of the contracted (missed) edges as a function of the tree depth and the noise in the distance estimates; it credits the Disk-Covering paper with first raising this aim."
+    },
+    {
+     "title": "Phylogenies without Branch Bounds: Contracting the Short, Pruning the Deep",
+     "url": "https://doi.org/10.1137/09075576x",
+     "authors": "Constantinos Daskalakis, Elchanan Mossel, Sebastien Roch",
+     "year": "2011",
+     "shows": "Gives a polynomial-time distance method returning a forest guaranteed to contain every edge that is sufficiently long and close to the leaves, the recovered part depending on the sequence length."
+    }
+   ]
   }
  ],
  "lean4-phylo-gene-tree/huson1999-hybrid": [
@@ -8270,7 +8652,25 @@
    "text": "The convergence rate of Neighbor-Joining (the sequence length it needs to recover the edges of a Jukes-Cantor model tree with high probability) is an open problem; the paper's upper bound covers AddTree, the Single Pivot algorithm and the Buneman Tree method but not Neighbor-Joining.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 2.3.1 (Tree reconstruction methods), after Theorem 1, p. 6"
+   "state": "solved",
+   "at": "Section 2.3.1 (Tree reconstruction methods), after Theorem 1, p. 6",
+   "answer": "Neighbor-joining recovers the topology from sequences exponentially long in the largest distance, as AddTree does, and recovers every edge longer than four times the distance error; a signal-to-noise analysis on caterpillar trees indicates that polynomial-length sequences do not suffice, so NJ is not fast-converging.",
+   "by": [
+    {
+     "title": "The Performance of Neighbor-Joining Methods of Phylogenetic Reconstruction",
+     "url": "https://doi.org/10.1007/pl00008277",
+     "authors": "K. Atteson",
+     "year": "1999",
+     "shows": "Proves that neighbor-joining recovers the topology when distance errors are below half the shortest edge (optimal l-infinity radius) and derives from this an upper bound, exponential in the largest distance, on the sequence length NJ needs."
+    },
+    {
+     "title": "A signal-to-noise analysis of phylogeny estimation by neighbor-joining: Insufficiency of polynomial length sequences",
+     "url": "https://doi.org/10.1016/j.mbs.2005.11.003",
+     "authors": "Michelle R. Lacey, Joseph T. Chang",
+     "year": "2006",
+     "shows": "Proves that for caterpillar trees NJ fails from sequences of any polynomial length, so NJ is not fast-converging and the exponential bound cannot be improved for general trees."
+    }
+   ]
   }
  ],
  "lean4-phylo-gene-tree/shimodaira1999": [
@@ -8380,7 +8780,25 @@
    "text": "Show that the ancestral-polymorphism (multi-tree) model is identifiable, i.e. That the data distribution is unique for all parameter combinations, on which the consistency of multi-tree ML rests.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 3.4 (BP and BPP Estimates Given Ancestral Polymorphism), pp. 89–90"
+   "state": "partial",
+   "at": "Section 3.4 (BP and BPP Estimates Given Ancestral Polymorphism), pp. 89–90",
+   "answer": "For unlinked sites under the coalescent, the species tree topology and, for four taxa with a clock and known theta, the speciation times are identifiable; identifiability of all parameters including theta has not been proved.",
+   "by": [
+    {
+     "title": "Identifiability of the unrooted species tree topology under the coalescent model with time-reversible substitution processes, site-specific rate variation, and invariable sites",
+     "url": "https://doi.org/10.1016/j.jtbi.2015.03.006",
+     "authors": "Julia Chifman, Laura Kubatko",
+     "year": "2015",
+     "shows": "Proves that site-pattern probabilities of unlinked sites under the multispecies coalescent with a time-reversible substitution model identify the unrooted species tree topology."
+    },
+    {
+     "title": "Identifiability of speciation times under the multispecies coalescent",
+     "url": "https://doi.org/10.1016/j.jtbi.2024.111927",
+     "authors": "Laura Kubatko, Alexander Leonard, Julia Chifman",
+     "year": "2024",
+     "shows": "Proves that the branch lengths (speciation times) of clock-like three- and four-taxon species trees are identifiable from site patterns under the coalescent with JC69, assuming the population-size parameter theta is known."
+    }
+   ]
   },
   {
    "id": "waddell2002.5",
@@ -9809,14 +10227,43 @@
    "text": "Prove mathematically that the procedure is valid, i.e. That it yields every minimum-change (most parsimonious) assignment of ancestral states on a given topology and none that is not minimal; the author found no counterexample but has no rigorous proof and invites mathematicians to supply one.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Discussion, p. 415"
+   "state": "solved",
+   "at": "Discussion, p. 415",
+   "answer": "Hartigan (1973) supplied the rigorous proof Fitch asked for: the bottom-up set operations count the minimum number of changes, and his top-down rules list exactly the minimum-change ancestral assignments.",
+   "by": [
+    {
+     "title": "Minimum Mutation Fits to a Given Tree",
+     "url": "https://doi.org/10.2307/2529676",
+     "authors": "J. A. Hartigan",
+     "year": "1973",
+     "shows": "Gives Fitch's construction rules for general (not only binary) trees, proves that they produce a minimum-mutation fit and that the root set is exactly the set of states taken in some minimal fit, and proves rules (Theorems 2-4) that enumerate all minimum-mutation assignments and only those."
+    }
+   ]
   },
   {
    "id": "fitch1971.2",
    "text": "Find an algorithm for the most parsimonious tree(s) other than the brute-force examination of nearly every possible tree, which is impractical for a dozen or more taxonomic units.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Introduction (unheaded), p. 406"
+   "state": "solved",
+   "at": "Introduction (unheaded), p. 406",
+   "answer": "Exact algorithms other than enumeration exist (branch and bound, practical for a few dozen taxa), and the problem is NP-hard, so every exact method is expected to take exponential time in the worst case; large instances are handled by heuristics.",
+   "by": [
+    {
+     "title": "Branch and bound algorithms to determine minimal evolutionary trees",
+     "url": "https://doi.org/10.1016/0025-5564(82)90027-X",
+     "authors": "M. D. Hendy, D. Penny",
+     "year": "1982",
+     "shows": "Gives an exact branch-and-bound algorithm that finds all most parsimonious trees while pruning most of tree space, so without examining nearly every tree."
+    },
+    {
+     "title": "The Steiner problem in phylogeny is NP-complete",
+     "url": "https://doi.org/10.1016/S0196-8858(82)80004-3",
+     "authors": "L. R. Foulds, R. L. Graham",
+     "year": "1982",
+     "shows": "Proves that finding a most parsimonious tree is NP-complete, so no exact algorithm can be efficient in the worst case unless P = NP."
+    }
+   ]
   }
  ],
  "lean4-phylo-gene-tree/hartigan1973": [
@@ -9825,7 +10272,25 @@
    "text": "Find the tree minimizing the number of mutations summed over all variables without complete enumeration of all trees; the paper's joining heuristic does not guarantee the optimal tree in general.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 7 (Constructing the Tree), pp. 62–64"
+   "state": "solved",
+   "at": "Section 7 (Constructing the Tree), pp. 62–64",
+   "answer": "The minimum-mutation tree can be found exactly without full enumeration by branch and bound, but the problem is NP-hard, so exact methods remain exponential in the worst case.",
+   "by": [
+    {
+     "title": "Branch and bound algorithms to determine minimal evolutionary trees",
+     "url": "https://doi.org/10.1016/0025-5564(82)90027-X",
+     "authors": "M. D. Hendy, D. Penny",
+     "year": "1982",
+     "shows": "Finds the tree(s) of minimum total mutations exactly by branch and bound, without complete enumeration of all trees; it cites Hartigan 1973."
+    },
+    {
+     "title": "The Steiner problem in phylogeny is NP-complete",
+     "url": "https://doi.org/10.1016/S0196-8858(82)80004-3",
+     "authors": "L. R. Foulds, R. L. Graham",
+     "year": "1982",
+     "shows": "Proves the minimum-mutation tree problem NP-complete, explaining why no method avoids exponential worst-case time unless P = NP."
+    }
+   ]
   }
  ],
  "lean4-phylo-gene-tree/yang1995": [
@@ -9868,7 +10333,29 @@
    "tag": "problem",
    "state": "claimed",
    "at": "Discussion, p. 652",
+   "answer": "The conjecture holds for two, three and four states (peer reviewed), while a 2026 preprint gives an exact three-leaf counterexample with twenty states, so the general statement appears false; whether it fails for the other numbers of states above four is not stated.",
    "by": [
+    {
+     "title": "A three-leaf counterexample for Fitch reconstruction under a molecular clock",
+     "url": "https://clopen.solutions/submissions/aim-paper-main-43/v1/",
+     "authors": "Kaiwen Jin",
+     "year": "2026",
+     "shows": "Exhibits a three-leaf ultrametric binary tree under the symmetric 20-state model on which Fitch parsimony recovers the root with probability 38829/400000, below the single-leaf conservation probability 39/400, disproving the conjecture as stated for all symmetric models; an exact recomputation of this example confirms the numbers."
+    },
+    {
+     "title": "Maximum parsimony on subsets of taxa",
+     "url": "https://doi.org/10.1016/j.jtbi.2009.06.010",
+     "authors": "M. Fischer, B. D. Thatte",
+     "year": "2009",
+     "shows": "Proves the conjecture for the two-state symmetric model."
+    },
+    {
+     "title": "On the Accuracy of Ancestral Sequence Reconstruction for Ultrametric Trees with Parsimony",
+     "url": "https://doi.org/10.1007/s11538-018-0407-5",
+     "authors": "L. Herbst, M. Fischer",
+     "year": "2018",
+     "shows": "Proves the conjecture for the symmetric three- and four-state models (also against any pair of taxa) and leaves r > 4 open."
+    },
     {
      "title": "Accuracy and safety radii for Fitch ancestral-state reconstruction",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/herbst2019.2-fitch-ancestral-reconstruction",
@@ -9899,7 +10386,18 @@
    "text": "Generalize the convergence result for the accuracy of the Fitch method on complete phylogenetic trees (Section 4) to arbitrary large trees.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 7 (Conclusion), p. 1777"
+   "state": "partial",
+   "at": "Section 7 (Conclusion), p. 1777",
+   "answer": "For two states, the accuracy of parsimony stays bounded away from 1/2 on arbitrarily large binary trees with general edge weights satisfying a branching-number condition (for equal weights, substitution probability below 1/8). Neither convergence of the accuracy nor its limit is known on general trees, nor whether it tends to 1/2 when the condition fails.",
+   "by": [
+    {
+     "title": "Sufficient condition for root reconstruction by parsimony on binary trees with general weights",
+     "url": "https://doi.org/10.1214/21-ECP423",
+     "authors": "S. Roch, K.-C. Wang",
+     "year": "2021",
+     "shows": "Extends the complete-binary-tree result to binary trees with arbitrary (deterministic or i.i.d.) edge weights: under a branching-number condition the Fitch root accuracy stays bounded away from 1/2 uniformly over all cutsets, generalising Zhang et al. and Gascuel-Steel; whether accuracy tends to 1/2 when the condition fails is left open."
+    }
+   ]
   }
  ],
  "lean4-phylo-gene-tree/gascuel2010": [
@@ -9945,7 +10443,18 @@
    "text": "For equal-branch complete binary trees under the N-state Jukes–Cantor model, for every number of states N: (1) UA or AA on a root-to-leaf path is always at most AA on all terminal taxa, and (2) UA or AA on a root-to-leaf path exceeds UA on all taxa for small conservation probability q but falls below it above a threshold.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Results and Discussion, 'Reconstruction Accuracies for Equal-branch Complete Binary Trees', p. 4"
+   "state": "partial",
+   "at": "Results and Discussion, 'Reconstruction Accuracies for Equal-branch Complete Binary Trees', p. 4",
+   "answer": "Property (1) holds for N = 2, 3, 4 states as a special case of results on ultrametric trees; it is open for larger N, and property (2) (the crossover of single-path accuracy with all-taxa unambiguous accuracy) has no proof.",
+   "by": [
+    {
+     "title": "On the Accuracy of Ancestral Sequence Reconstruction for Ultrametric Trees with Parsimony",
+     "url": "https://doi.org/10.1007/s11538-018-0407-5",
+     "authors": "L. Herbst, M. Fischer",
+     "year": "2018",
+     "shows": "Proves that on every ultrametric tree under the symmetric 3- and 4-state models Fitch's accuracy using all taxa is at least the conservation probability of any single leaf, which gives property (1) on equal-branch complete binary trees for N = 3, 4 (N = 2 was known from Fischer and Thatte 2009)."
+    }
+   ]
   },
   {
    "id": "yang2011.2",
