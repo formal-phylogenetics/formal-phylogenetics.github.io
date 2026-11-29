@@ -270,7 +270,25 @@
    "text": "Find a way, other than the inductive mean value S_n, of defining mean values of i.i.d. Random variables in a global NPC space that converges to a point characterized extrinsically (such as the minimizer of z ↦ E d²(z, Y₁)); none is known to the author.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 4 (Barycenters), Remark 4.8(iii), p. 373"
+   "state": "partial",
+   "at": "Section 4 (Barycenters), Remark 4.8(iii), p. 373",
+   "answer": "Later work gives other incremental schemes that converge to the barycenter (resolvent or proximal iterations with general step sizes, weighted inductive means). These are all generalisations of the inductive mean, so whether they are the kind of new construction Sturm had in mind is unclear.",
+   "by": [
+    {
+     "title": "Discrete-time gradient flows and law of large numbers in Alexandrov spaces",
+     "url": "https://doi.org/10.1007/s00526-015-0837-y",
+     "authors": "Ohta, Pálfia",
+     "year": "2015",
+     "shows": "Proves that the resolvent iteration S_{k+1} = J_{λ_k}^{f_k}(S_k) for i.i.d. convex functions f_k converges almost surely to the minimizer of the expected function for any step sizes λ_k → 0 with Σλ_k = ∞, so with f_k = d²(·,Y_k) it gives schemes other than Sturm's S_n that converge to the barycenter (bounded support)."
+    },
+    {
+     "title": "Law of large numbers for weighted inductive means in a Hadamard space",
+     "url": "https://doi.org/10.1002/mana.201600504",
+     "authors": "Choi, Heo, Ji",
+     "year": "2017",
+     "shows": "Proves a law of large numbers in Hadamard spaces for weighted inductive means, a weighted generalisation of Sturm's S_n."
+    }
+   ]
   }
  ],
  "lean4-phylo-geometry/barden2013": [
@@ -288,7 +306,25 @@
    "text": "Tease out the connection between stickiness of means of probability distributions with values in metric spaces and notions of negative curvature.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Introduction, p. 2241"
+   "state": "partial",
+   "at": "Introduction, p. 2241",
+   "answer": "Stickiness of Fréchet means has been described at cone points of angle more than 2π, the isolated hyperbolic planar singularities, and in tree space. On locally compact, geodesically complete CAT(κ) spaces, a distribution can be Wasserstein-sticky at a point exactly when every direction there has more than one opposite direction (Lammers, Van and Huckemann). This ties stickiness to branching singularities and rules it out on Riemannian manifolds with an upper curvature bound. Stickiness to larger sets, and spaces outside this setting, are not covered.",
+   "by": [
+    {
+     "title": "Sticky central limit theorems at isolated hyperbolic planar singularities",
+     "url": "https://doi.org/10.1214/EJP.v20-3887",
+     "authors": "Huckemann, Mattingly, Miller, Nolen",
+     "year": "2015",
+     "shows": "Derives the limit law of barycenters on a planar cone of angle larger than 2π (a point of concentrated negative curvature), with fully sticky, partly sticky and nonsticky cases, and proposes a topological definition of stickiness for general metric spaces."
+    },
+    {
+     "title": "Sticky flavors",
+     "url": "https://doi.org/10.1007/s10463-026-01008-4",
+     "authors": "Lammers, Van, Huckemann",
+     "year": "2026",
+     "shows": "Relates several notions of stickiness of Fréchet means on CAT(κ) spaces, proving their equivalence there, and rules stickiness out on sufficiently regular spaces such as manifolds with curvature bounds."
+    }
+   ]
   },
   {
    "id": "hotz2013.2",
@@ -304,14 +340,50 @@
    "text": "Is there an efficient algorithm for computing geodesics in the Hadamard manifold P(n, R) of symmetric positive definite matrices, which the paper's median and mean algorithms would need for diffusion tensor imaging?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 1 (Introduction), paragraph 'Diffusion tensor imaging', p. 1544"
+   "state": "solved",
+   "at": "Section 1 (Introduction), paragraph 'Diffusion tensor imaging', p. 1544",
+   "answer": "Geodesics in P(n,R) with the trace metric have the closed form A #_t B = A^{1/2}(A^{-1/2}BA^{-1/2})^t A^{1/2}, computable with a few eigendecompositions in O(n^3) operations. Pennec, Fillard and Ayache, whom Bačák cites, give it, and later papers use it to compute Karcher means of matrices with inductive schemes of the kind Bačák studies. The formula is older than the question.",
+   "by": [
+    {
+     "title": "A Riemannian Framework for Tensor Computing",
+     "url": "https://doi.org/10.1007/s11263-005-3222-z",
+     "authors": "Pennec, Fillard, Ayache",
+     "year": "2006",
+     "shows": "Gives the exponential and logarithm maps of the affine-invariant metric on symmetric positive definite matrices in closed form, so the geodesic from A to B is A^{1/2}(A^{-1/2}BA^{-1/2})^t A^{1/2}, computable with a few eigendecompositions."
+    },
+    {
+     "title": "Matrix geometric means based on shuffled inductive sequences",
+     "url": "https://doi.org/10.1016/j.laa.2017.05.036",
+     "authors": "Massart, Hendrickx, Absil",
+     "year": "2018",
+     "shows": "Computes Karcher means of positive definite matrices with inductive sequences of weighted geometric means A #_t B, the closed-form geodesic points, following Bačák's and Sturm's schemes."
+    }
+   ]
   },
   {
    "id": "bacak2014.2",
    "text": "Is the closed convex hull of a finite set in a general Hadamard space compact (a positive answer would let the convergence results drop the assumption that the space is locally compact)?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 3, Remark 3.10, p. 1558"
+   "state": "claimed",
+   "at": "Section 3, Remark 3.10, p. 1558",
+   "answer": "Two 2026 preprints answer the question negatively: some Hadamard space has a three-point set whose closed convex hull is not compact. So the local compactness assumption in Bačák's convergence results cannot be dropped this way in general.",
+   "by": [
+    {
+     "title": "A finite set with noncompact closed convex hull in a Hadamard space",
+     "url": "https://arxiv.org/abs/2609.06455",
+     "authors": "Goodwin",
+     "year": "2026",
+     "shows": "Constructs, from a Euclidean cone over an inductively built CAT(1) metric graph, a Hadamard space in which the closed convex hull of three points is not compact."
+    },
+    {
+     "title": "Non-compact convex hulls in CAT(0) spaces revisited",
+     "url": "https://arxiv.org/abs/2609.12189",
+     "authors": "Lytchak",
+     "year": "2026",
+     "shows": "Gives a simplified self-contained construction of a two-dimensional CAT(0) Euclidean cone where the convex hull of three points contains a neighbourhood of the tip, so its closure is not compact."
+    }
+   ]
   }
  ],
  "lean4-phylo-geometry/benner2014": [
@@ -350,7 +422,32 @@
    "text": "What are optimality conditions for the Fréchet mean in tree space when it lies on orthant boundaries, where the gradient of the variance may vanish at non-optimal points?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 4.1, Remark 4.3, p. 81"
+   "state": "solved",
+   "at": "Section 4.1, Remark 4.3, p. 81",
+   "answer": "Barden and Le give necessary and sufficient conditions, through limits of the logarithm map, for a point in a stratum of any co-dimension of an orthant space, tree space included, to be the Fréchet mean. Skwerer, Provan and Marron give necessary and sufficient conditions, with an algorithm to check them, for a boundary point to minimize the Fréchet function over a given orthant. A fast check over all orthants containing the point is left open.",
+   "by": [
+    {
+     "title": "The logarithm map, its limits and Fréchet means in orthant spaces",
+     "url": "https://doi.org/10.1112/plms.12149",
+     "authors": "Barden, Le",
+     "year": "2018",
+     "shows": "Theorem 3 gives necessary and sufficient conditions, through directional limits of the logarithm map, for a point in a stratum of any positive co-dimension of an orthant space (including BHV tree space) to be the Fréchet mean."
+    },
+    {
+     "title": "Relative Optimality Conditions and Algorithms for Treespace Fréchet Means",
+     "url": "https://doi.org/10.1137/15M1050914",
+     "authors": "Skwerer, Provan, Marron",
+     "year": "2018",
+     "shows": "Decomposes directional derivatives of the Fréchet function along geodesics and proves recursive necessary and sufficient optimality conditions (Theorem 4.5) for a boundary point to minimize it over an orthant, with an algorithm to verify them where the gradient does not exist."
+    },
+    {
+     "title": "Properties for the Fréchet mean in Billera-Holmes-Vogtmann treespace",
+     "url": "https://doi.org/10.1016/j.aam.2020.102072",
+     "authors": "Anaya, Anipchenko-Ulaj, Ashfaq, Chiu, Kaiser, Ohsawa, Owen, Pavlechko, St. John, Suleria, Thompson, Yap",
+     "year": "2020",
+     "shows": "Gives necessary and sufficient conditions, as inequalities on edge weights, for an edge to be in the Fréchet mean, which locate the orthant containing the mean."
+    }
+   ]
   },
   {
    "id": "miller2015.5",
@@ -408,7 +505,25 @@
    "text": "Give a complete description of the limiting behaviour of sample Fréchet means in T_m when the true Fréchet mean lies in a stratum of co-dimension two or more (including refining the incomplete picture for the cone point of T_4).",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5 (Strata of higher co-dimension), p. 128"
+   "state": "claimed",
+   "at": "Section 5 (Strata of higher co-dimension), p. 128",
+   "answer": "Barden and Le give the limit law of sample Fréchet means at a stratum of any co-dimension of an orthant space, tree space included, away from the boundary of its support, assuming the rescaled means converge. A 2023 preprint by Mattingly, Miller and Tran claims a central limit theorem for Fréchet means on smoothly stratified spaces of curvature bounded above, tree space included, that describes the limit law in full, on the boundary of its support as well. It assumes the measure meets a second-order integrability condition.",
+   "by": [
+    {
+     "title": "The logarithm map, its limits and Fréchet means in orthant spaces",
+     "url": "https://doi.org/10.1112/plms.12149",
+     "authors": "Barden, Le",
+     "year": "2018",
+     "shows": "Theorem 4 identifies, under regularity assumptions and assuming the rescaled sample means converge in distribution, the limit law on parts of the tangent cone when the true Fréchet mean lies in a stratum of any positive co-dimension, including co-dimension two or more."
+    },
+    {
+     "title": "A central limit theorem for random tangent fields on stratified spaces",
+     "url": "https://arxiv.org/abs/2311.09454",
+     "authors": "Mattingly, Miller, Tran",
+     "year": "2023",
+     "shows": "Proves that random tangent fields encoding the variation of empirical Fréchet means on stratified spaces of curvature bounded above converge to a Gaussian field, as groundwork for CLTs for the means themselves."
+    }
+   ]
   }
  ],
  "lean4-phylo-geometry/willis2019": [
@@ -468,7 +583,18 @@
    "text": "Investigate whether the log-concave maximum likelihood estimator on tree space is consistent and, under misspecification, converges to the log-concave projection of the true density (the minimizer of Kullback–Leibler divergence), as in Euclidean space.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Conclusion), p. 13"
+   "state": "solved",
+   "at": "Section 6 (Conclusion), p. 13",
+   "answer": "The log-concave MLE on tree space is consistent and, under misspecification, converges in total variation to the log-concave projection of the true density, as in Euclidean space; rates of convergence remain open.",
+   "by": [
+    {
+     "title": "Consistency of nonparametric density estimators in CAT(0) orthant space",
+     "url": "https://doi.org/10.1214/26-ejs2501",
+     "authors": "Takazawa, Sei",
+     "year": "2026",
+     "shows": "Proves existence of the log-concave projection and continuity of the projection map in CAT(0) orthant spaces (including BHV tree space), so the log-concave MLE converges in total variation to the log-concave projection of the true density, which equals the density when it is log-concave (Theorem 3.5, Corollary 3.6)."
+    }
+   ]
   },
   {
    "id": "takazawa2022.5",
@@ -2326,42 +2452,115 @@
    "text": "Are the chain reduction and the generalized subtree reduction together sufficient to give a kernel for d_MP, that is, is the number of taxa of a fully reduced instance bounded by a function of d_MP, so that d_MP is FPT in itself?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Discussion and open problems), pp. 12–13; announced in Section 1, p. 2"
+   "state": "solved",
+   "at": "Section 6 (Discussion and open problems), pp. 12–13; announced in Section 1, p. 2",
+   "answer": "Yes: the two reductions give a linear kernel of at most 560(d_MP + 1) taxa, and d_MP is FPT when parameterized by itself.",
+   "by": [
+    {
+     "title": "Maximum parsimony distance on phylogenetic trees: A linear kernel and constant factor approximation algorithm",
+     "url": "https://doi.org/10.1016/j.jcss.2020.10.003",
+     "authors": "Mark Jones, Steven Kelk, Leen Stougie",
+     "year": "2021",
+     "shows": "Proves that exhaustive application of the cherry (common subtree) reduction and the chain reduction (chains cut to length 4), both rules of Kelk et al. 2016, leaves at most 560(d_MP+1) taxa, a linear kernel, so d_MP is fixed-parameter tractable in itself."
+    }
+   ]
   },
   {
    "id": "kelk2016.2",
    "text": "Is d_TBR ≤ g(d_MP) for some function g depending only on d_MP, in particular is the claim d_TBR ≤ 2 d_MP of [21], whose proof is incorrect, true?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Discussion and open problems), p. 13"
+   "state": "partial",
+   "at": "Section 6 (Discussion and open problems), p. 13",
+   "answer": "A linear function g exists: d_TBR <= 1120 d_MP. Whether the sharper claim d_TBR <= 2 d_MP holds is still open.",
+   "by": [
+    {
+     "title": "Maximum parsimony distance on phylogenetic trees: A linear kernel and constant factor approximation algorithm",
+     "url": "https://doi.org/10.1016/j.jcss.2020.10.003",
+     "authors": "Mark Jones, Steven Kelk, Leen Stougie",
+     "year": "2021",
+     "shows": "Proves d_TBR <= 2*alpha*d_MP with alpha = 560 (Theorem 5), so such a function g exists, and states that the conjecture d_MP >= d_TBR/2 (equivalently d_TBR <= 2 d_MP) remains far from proved or disproved."
+    }
+   ]
   },
   {
    "id": "kelk2016.3",
    "text": "Can d_MP be computed in time O(|X|^f(d_MP)) for some computable function f depending only on d_MP?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Discussion and open problems), p. 13"
+   "state": "solved",
+   "at": "Section 6 (Discussion and open problems), p. 13",
+   "answer": "Yes: d_MP is FPT in itself, so it can be computed in f(d_MP)*poly(|X|) time, which implies the weaker |X|^f(d_MP) form.",
+   "by": [
+    {
+     "title": "Maximum parsimony distance on phylogenetic trees: A linear kernel and constant factor approximation algorithm",
+     "url": "https://doi.org/10.1016/j.jcss.2020.10.003",
+     "authors": "Mark Jones, Steven Kelk, Leen Stougie",
+     "year": "2021",
+     "shows": "Gives an algorithm for d_MP running in time f(d_MP)*poly(|X|) via the linear kernel (Corollary 1), which is stronger than the requested O(|X|^f(d_MP)) bound, and notes that 'Is d_MP >= k?' is polynomial for fixed k."
+    }
+   ]
   },
   {
    "id": "kelk2016.4",
    "text": "Find a polynomial-time computable upper bound, bounded by a function of d_MP, on the number of states used by some optimal character, so that the length of the MSOL sentence is bounded in terms of d_MP.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Discussion and open problems), p. 13"
+   "state": "solved",
+   "at": "Section 6 (Discussion and open problems), p. 13",
+   "answer": "A polynomial-time 3-approximation of d_TBR gives t with d_TBR <= t <= 3 d_TBR, and 7t - 5 bounds the number of states of some optimal character. Since d_TBR <= 1120 d_MP, this bound is at most 23520 d_MP - 5. Some optimal character, convex on one of the trees, uses at most 2 d_MP states.",
+   "by": [
+    {
+     "title": "Maximum parsimony distance on phylogenetic trees: A linear kernel and constant factor approximation algorithm",
+     "url": "https://doi.org/10.1016/j.jcss.2020.10.003",
+     "authors": "Mark Jones, Steven Kelk, Leen Stougie",
+     "year": "2021",
+     "shows": "Gives a polynomial-time constant-factor approximation of d_MP and the bound d_TBR <= 1120 d_MP; with the known 7d_MP-5 bound on states this yields a polynomial-time computable bound on the number of states that is linear in d_MP, and the paper states that it supplies the sufficient conditions named by Kelk et al. 2016 for the MSOL route."
+    },
+    {
+     "title": "A strengthened bound on the number of states required to characterize maximum parsimony distance",
+     "url": "https://doi.org/10.1016/j.tcs.2026.116057",
+     "authors": "Mareike Fischer, Steven Kelk, Sofia Vazquez Alferez",
+     "year": "2026",
+     "shows": "Proves that d_MP = k is always attained by a character, convex on one tree, with at most 2k states, and that k+1 states can be necessary."
+    }
+   ]
   },
   {
    "id": "kelk2016.5",
    "text": "Is the treewidth of the display graph of two trees bounded by a function of their maximum parsimony distance d_MP (rather than d_TBR)?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Abstract; Section 1, p. 2; Section 6 (Discussion and open problems), pp. 13–14"
+   "state": "solved",
+   "at": "Abstract; Section 1, p. 2; Section 6 (Discussion and open problems), pp. 13–14",
+   "answer": "Yes: the treewidth of the display graph is at most 1120 d_MP + 2.",
+   "by": [
+    {
+     "title": "Maximum parsimony distance on phylogenetic trees: A linear kernel and constant factor approximation algorithm",
+     "url": "https://doi.org/10.1016/j.jcss.2020.10.003",
+     "authors": "Mark Jones, Steven Kelk, Leen Stougie",
+     "year": "2021",
+     "shows": "Proves tw(D(T1,T2)) <= 2*alpha*d_MP(T1,T2) + 2 with alpha = 560 (Theorem 6), resolving the question of whether the treewidth of the display graph is bounded by a function of d_MP."
+    }
+   ]
   },
   {
    "id": "kelk2016.6",
    "text": "Whether, and under which circumstances, can the presence of (grid) minors in the display graph D(T1, T2) be translated into phylogenetic-topological statements about T1 and T2?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Discussion and open problems), p. 14"
+   "state": "partial",
+   "at": "Section 6 (Discussion and open problems), p. 14",
+   "answer": "A k x k grid minor in the display graph forces d_MP >= (k - 2)/1120. This follows from the bound tw <= 1120 d_MP + 2, not from an analysis of the minors themselves. No general account of what minors in a display graph say about the two trees has been given.",
+   "by": [
+    {
+     "title": "Maximum parsimony distance on phylogenetic trees: A linear kernel and constant factor approximation algorithm",
+     "url": "https://doi.org/10.1016/j.jcss.2020.10.003",
+     "authors": "Mark Jones, Steven Kelk, Leen Stougie",
+     "year": "2021",
+     "shows": "Its bound tw(D(T1,T2)) <= 1120 d_MP + 2 implies that a k x k grid minor in the display graph forces d_MP >= (k-2)/1120, the translation Kelk et al. 2016 sought for grid minors, though it is obtained via the kernel rather than from the minors themselves."
+    }
+   ]
   }
  ],
  "lean4-phylo-geometry/huber2016": [
@@ -2486,7 +2685,18 @@
    "text": "Can the rooted triplet distance be computed in O(n) time?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Concluding Remarks), p. 125"
+   "state": "partial",
+   "at": "Section 6 (Concluding Remarks), p. 125",
+   "answer": "Linear time is known when one of the trees has a constant number of internal nodes, through an O(qn) algorithm with q the number of internal nodes of the tree with fewer of them. For general trees the best bound is O(n log n) and the O(n) question is open.",
+   "by": [
+    {
+     "title": "Building a small and informative phylogenetic supertree",
+     "url": "https://doi.org/10.1016/j.ic.2023.105082",
+     "authors": "Jesper Jansson, Konstantinos Mampentzidis, T.P. Sandhya",
+     "year": "2023",
+     "shows": "Gives an O(qn)-time algorithm for the rooted triplet distance, where q is the number of internal nodes of one tree, so O(n) time when one tree has O(1) internal nodes, and restates the general O(n) question as open."
+    }
+   ]
   }
  ],
  "lean4-phylo-geometry/bordewich2017-lost": [
@@ -2502,7 +2712,25 @@
    "text": "Does the layer-by-layer search of phylogenetic network space of Yu et al. Find each network within each layer, and what are its other mathematical properties?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 1 (Introduction), p. 1"
+   "state": "partial",
+   "at": "Section 1 (Introduction), p. 1",
+   "answer": "The within-layer moves of this search, relocating the source of an edge (a tail move) and the destination of a reticulation edge (a head move), connect each layer: every network with a given number of reticulations can be reached from every other, and tail moves alone suffice (except for one reticulation on two leaves). The diameters of the layers under these moves are linear in the number of leaves and reticulations. How the search procedure itself behaves is not settled.",
+   "by": [
+    {
+     "title": "Rearrangement moves on rooted phylogenetic networks",
+     "url": "https://doi.org/10.1371/journal.pcbi.1005611",
+     "authors": "Philippe Gambette, Leo van Iersel, Mark Jones, Manuel Lafond, Fabio Pardi, Celine Scornavacca",
+     "year": "2017",
+     "shows": "Proves that each tier of rooted binary network space is connected under rSPR and rNNI moves and notes that Yu et al.'s horizontal moves are essentially rSPR moves, so PhyloNet's search can reach any network of a layer from any other."
+    },
+    {
+     "title": "Exploring the Tiers of Rooted Phylogenetic Network Space Using Tail Moves",
+     "url": "https://doi.org/10.1007/s11538-018-0452-0",
+     "authors": "Remie Janssen, Mark Jones, Péter L. Erdős, Leo van Iersel, Celine Scornavacca",
+     "year": "2018",
+     "shows": "Proves that each tier is connected using only tail moves (even distance-1 tail moves), which correspond to Yu et al.'s 'relocating the source of an edge' move."
+    }
+   ]
   }
  ],
  "lean4-phylo-geometry/gambette2017-rearrangement": [
@@ -2532,14 +2760,43 @@
    "text": "What is the maximum level reached by intermediate networks when transforming a level-k network into another level-k network with the same number of reticulations by rNNI or rSPR moves?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Discussion, p. 18"
+   "state": "partial",
+   "at": "Discussion, p. 18",
+   "answer": "For level-1 networks and rSPR moves the level need not rise above 1 (when k <= |X|-2). For rNNI moves and for level k >= 2 the question is still open.",
+   "by": [
+    {
+     "title": "Exploring spaces of semi-directed level-1 networks",
+     "url": "https://doi.org/10.1007/s00285-023-02004-5",
+     "authors": "Simone Linz, Kristina Wicke",
+     "year": "2023",
+     "shows": "Proves that for k <= |X|-2 any two rooted level-1 networks with k reticulations are joined by a sequence of cut edge transfers (tail moves of cut edges, hence rSPR moves) through rooted level-1 networks only, with diameter O(|X|+k)."
+    }
+   ]
   },
   {
    "id": "gambette2017-rearrangement.5",
    "text": "Study the metrics induced by the rNNI and rSPR moves, such as the maximum distance between networks (the diameter of the network spaces).",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Discussion, pp. 18–19"
+   "state": "partial",
+   "at": "Discussion, pp. 18–19",
+   "answer": "Diameter bounds and hardness results exist for the metrics of rNNI, rSPR, tail and head moves, but exact diameters are unknown (rNNI is between n log n and n^2).",
+   "by": [
+    {
+     "title": "Exploring the Tiers of Rooted Phylogenetic Network Space Using Tail Moves",
+     "url": "https://doi.org/10.1007/s11538-018-0452-0",
+     "authors": "Remie Janssen, Mark Jones, Péter L. Erdős, Leo van Iersel, Celine Scornavacca",
+     "year": "2018",
+     "shows": "Gives diameter bounds for the tiers under tail, distance-1 tail, rNNI (Omega(n log n) to O(n^2)) and rSPR moves, and proves that computing the tail-move and rSPR distances is NP-hard."
+    },
+    {
+     "title": "Heading in the right direction? Using head moves to traverse phylogenetic network space",
+     "url": "https://doi.org/10.7155/jgaa.00559",
+     "authors": "Remie Janssen",
+     "year": "2021",
+     "shows": "Gives the upper bound 6n + 6k - 1 on the head-move diameter of tier k, relates head, tail and rSPR distances within constant factors, and proves that computing head-move distance is NP-hard."
+    }
+   ]
   }
  ],
  "lean4-phylo-geometry/gambette2017-uprooted": [
@@ -2601,14 +2858,43 @@
    "text": "Can the n² upper bound on the number of SPR moves needed to move between two pseudo-Hamiltonian networks be improved, which would improve the upper bounds on the SPR and TBR diameters?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Sect. 7, after Proposition 5, p. 1246"
+   "state": "solved",
+   "at": "Sect. 7, after Proposition 5, p. 1246",
+   "answer": "Yes: SPR distance within a tier is at most linear (n + 8k/3), which also improves the SPR and TBR diameter bounds.",
+   "by": [
+    {
+     "title": "Exploring the Tiers of Rooted Phylogenetic Network Space Using Tail Moves",
+     "url": "https://doi.org/10.1007/s11538-018-0452-0",
+     "authors": "Remie Janssen, Mark Jones, Péter L. Erdős, Leo van Iersel, Celine Scornavacca",
+     "year": "2018",
+     "shows": "Theorem 4.22 bounds the SPR diameter of tier k of unrooted network space by n + 8k/3, a linear bound that replaces the quadratic bound of Francis et al.; in particular any two pseudo-Hamiltonian networks of a tier are within this many SPR moves."
+    }
+   ]
   },
   {
    "id": "francis2018-bounds.3",
    "text": "Improve the upper and lower bounds on the NNI, SPR and TBR diameters of the tier-i network spaces and determine how close they are to sharp; the NNI lower bound might be raised via a larger lower bound on the number of tier-i networks.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Sect. 8 (Discussion), p. 1247"
+   "state": "partial",
+   "at": "Sect. 8 (Discussion), p. 1247",
+   "answer": "The tier diameters are known up to constant factors: Theta(n + r) under SPR and TBR (SPR at most n + 8r/3), and Theta((n + r) log(n + r)) under NNI for networks whose cut edges all separate leaves. The exact diameters are unknown.",
+   "by": [
+    {
+     "title": "Exploring the Tiers of Rooted Phylogenetic Network Space Using Tail Moves",
+     "url": "https://doi.org/10.1007/s11538-018-0452-0",
+     "authors": "Remie Janssen, Mark Jones, Péter L. Erdős, Leo van Iersel, Celine Scornavacca",
+     "year": "2018",
+     "shows": "Gives a linear upper bound n + 8k/3 on the SPR diameter of unrooted tiers, matching the order of the linear lower bound."
+    },
+    {
+     "title": "Rearrangement operations on unrooted phylogenetic networks",
+     "url": "https://doi.org/10.20429/tag.2019.060206",
+     "authors": "Remie Janssen, Jonathan Klawitter",
+     "year": "2019",
+     "shows": "Proves for tiers of proper unrooted networks that the NNI diameter is Theta(m log m), the PR diameter Theta(m) with upper bound n + 2r, and the TBR diameter Theta(m), where m = n + r."
+    }
+   ]
   },
   {
    "id": "francis2018-bounds.4",
@@ -2629,7 +2915,18 @@
    "text": "What is the computational complexity of computing the metrics d_Θ (likely NP-complete)? One route would be to prove that tree space N_0(X) is an isometric subgraph of the network space under d_Θ.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Sect. 8 (Discussion), p. 1247"
+   "state": "partial",
+   "at": "Sect. 8 (Discussion), p. 1247",
+   "answer": "Computing the TBR distance between unrooted networks is NP-hard, both on the whole space and within a tier, because tree space is an isometric subgraph under TBR. The PR (SPR) distance is NP-hard on the whole space. The complexity of the NNI distance and of the PR distance within a tier is open, and so is whether tree space is an isometric subgraph under NNI or PR.",
+   "by": [
+    {
+     "title": "Rearrangement operations on unrooted phylogenetic networks",
+     "url": "https://doi.org/10.20429/tag.2019.060206",
+     "authors": "Remie Janssen, Jonathan Klawitter",
+     "year": "2019",
+     "shows": "Proves that tree space is an isometric subgraph of network space under TBR, and that computing the TBR distance and the PR (SPR) distance between unrooted networks is NP-hard, answering this question of Francis et al. for TBR."
+    }
+   ]
   },
   {
    "id": "francis2018-bounds.7",

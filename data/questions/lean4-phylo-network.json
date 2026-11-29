@@ -790,7 +790,18 @@
    "text": "When a set M of sequences can be derived on a galled-tree, is the number of recombinations used (the same for every galled-tree for M) equal to m_M, the minimum number of recombinations over all phylogenetic networks deriving M? The authors conjecture so.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 1.2.1 (Main Result), pp. 3–4; Section 9 (Future Work and Open Questions), p. 12"
+   "state": "solved",
+   "at": "Section 1.2.1 (Main Result), pp. 3–4; Section 9 (Future Work and Open Questions), p. 12",
+   "answer": "Yes: when M can be derived on a galled-tree, every reduced galled-tree for M (one gall per non-trivial component of the conflict graph, the fewest recombinations of any galled-tree) uses exactly m_M recombinations, the minimum over all phylogenetic networks for M, even with multiple-crossover recombination. The journal version of the paper proves this with a modified Myers-Griffiths lower bound, for input without duplicate columns.",
+   "by": [
+    {
+     "title": "Optimal, Efficient Reconstruction of Phylogenetic Networks with Constrained Recombination",
+     "url": "https://doi.org/10.1142/s0219720004000521",
+     "authors": "Dan Gusfield, Satish Eddhu, Charles Langley",
+     "year": "2004",
+     "shows": "Section 8 proves that every reduced galled-tree for M uses exactly m_M recombinations, so a galled-tree minimizes the number of recombinations over all phylogenetic networks for M, even with multiple-crossover recombination."
+    }
+   ]
   },
   {
    "id": "gusfield2003.2",
@@ -836,7 +847,32 @@
    "text": "Can bi-convexity of a graph on m nodes be tested, and a minimum node cover of a bi-convex graph be found, in linear time rather than O(m²)? The authors conjecture so.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 3.1 (Selecting the recombination point r on Q), p. 189"
+   "state": "partial",
+   "at": "Section 3.1 (Selecting the recombination point r on Q), p. 189",
+   "answer": "Classical algorithms that predate the conjecture appear to give it, in time linear in the size of the graph: PQ-trees test convexity of each side, and maximum matching (hence minimum node cover) of a convex bipartite graph takes linear time. No later work was found that addresses the conjecture explicitly, and the paper does not say whether 'linear' means linear in the number of nodes or in the size of the graph.",
+   "by": [
+    {
+     "title": "Testing for the consecutive ones property, interval graphs, and graph planarity using PQ-tree algorithms",
+     "url": "https://doi.org/10.1016/S0022-0000(76)80045-1",
+     "authors": "Kellogg S. Booth, George S. Lueker",
+     "year": "1976",
+     "shows": "Tests the consecutive-ones property in time linear in the size of the matrix; applied to each side of the bipartition, this tests bi-convexity (both sides convex, with independent orderings) in time linear in the size of the graph."
+    },
+    {
+     "title": "Efficient algorithms for finding maximum matchings in convex bipartite graphs and related problems",
+     "url": "https://doi.org/10.1007/BF00264533",
+     "authors": "Witold Lipski, Franco P. Preparata",
+     "year": "1981",
+     "shows": "Finds a maximum matching of a convex bipartite graph in near-linear time; by Konig's theorem a minimum node cover follows from a maximum matching in linear time."
+    },
+    {
+     "title": "A linear-time algorithm for a special case of disjoint set union",
+     "url": "https://doi.org/10.1016/0022-0000(85)90014-5",
+     "authors": "Harold N. Gabow, Robert E. Tarjan",
+     "year": "1985",
+     "shows": "Its linear-time union-find makes the convex bipartite matching algorithm run in linear time."
+    }
+   ]
   },
   {
    "id": "gusfield2004-optimal.2",
@@ -871,7 +907,32 @@
    "text": "How can the perfect phylogeny haplotyping problem be solved when the underlying haplotypes were derived on a galled-tree?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 11 (Program, Future Work and Open Questions), p. 211"
+   "state": "solved",
+   "at": "Section 11 (Program, Future Work and Open Questions), p. 211",
+   "answer": "Haplotyping via galled-tree networks is NP-complete, even when every gall has at most k mutations for any fixed k >= 3, so it has no polynomial-time algorithm unless P = NP. Polynomial algorithms exist for a single gall and, under a natural condition on the genotype matrix, for galls with two mutations each.",
+   "by": [
+    {
+     "title": "Haplotype inferring via galled-tree networks is NP-complete",
+     "url": "https://doi.org/10.1089/cmb.2009.0117",
+     "authors": "Arvind Gupta, Mehdi M. Karimi, Jan Manuch, Ladislav Stacho, Xiaohong Zhao",
+     "year": "2010",
+     "shows": "Proves that haplotyping via galled-tree networks (finding haplotypes for a genotype matrix that can be derived on a galled-tree) is NP-complete, even when every gall has at most k mutations for any k >= 3."
+    },
+    {
+     "title": "Algorithms for Imperfect Phylogeny Haplotyping (IPPH) with a Single Homoplasy or Recombination Event",
+     "url": "https://doi.org/10.1007/11557067_13",
+     "authors": "Yun S. Song, Yufeng Wu, Dan Gusfield",
+     "year": "2005",
+     "shows": "Gives a polynomial-time algorithm when the galled-tree has a single gall."
+    },
+    {
+     "title": "Algorithm for haplotype inference via galled-tree networks with simple galls",
+     "url": "https://doi.org/10.1089/cmb.2010.0145",
+     "authors": "Arvind Gupta, Jan Manuch, Ladislav Stacho, Xiaohong Zhao",
+     "year": "2012",
+     "shows": "Gives a polynomial-time algorithm when every gall has two mutations, under a natural condition on the genotype matrix."
+    }
+   ]
   }
  ],
  "lean4-phylo-network/moret2004": [
@@ -912,7 +973,18 @@
    "text": "What is the computational complexity of computing the parsimony score of a fixed phylogenetic network (the PSPN problem), which the authors suspect may be NP-hard though it is polynomial for a fixed number of reticulations?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 3.1 (Parsimony on Phylogenetic Networks), p. 3; also Section 1, p. 2"
+   "state": "solved",
+   "at": "Section 3.1 (Parsimony on Phylogenetic Networks), p. 3; also Section 1, p. 2",
+   "answer": "Computing the parsimony score of a fixed phylogenetic network is NP-hard, even for one binary character; it is polynomial when the number of reticulations is fixed.",
+   "by": [
+    {
+     "title": "Efficient parsimony-based methods for phylogenetic network reconstruction",
+     "url": "https://doi.org/10.1093/bioinformatics/btl313",
+     "authors": "Guohua Jin, Luay Nakhleh, Sagi Snir, Tamir Tuller",
+     "year": "2007",
+     "shows": "Proves by reduction from MAX-2-SAT that computing the parsimony score of a fixed phylogenetic network (PSPN) is NP-hard, already for a single binary site and bounded degree, and gives an improved fixed-parameter algorithm."
+    }
+   ]
   },
   {
    "id": "nakhleh2005-reconstructing.2",
@@ -942,14 +1014,43 @@
    "text": "Determine the computational complexity of inferring a level-1 phylogenetic network consistent with a set T of rooted triplets when T is not dense.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5 (Concluding remarks), p. 68"
+   "state": "solved",
+   "at": "Section 5 (Concluding remarks), p. 68",
+   "answer": "For non-dense triplet sets the level-1 consistency problem is NP-hard; the dense case is solvable in O(|T|) time.",
+   "by": [
+    {
+     "title": "Algorithms for Combining Rooted Triplets into a Galled Phylogenetic Network",
+     "url": "https://doi.org/10.1137/s0097539704446529",
+     "authors": "Jesper Jansson, Nguyen Bao Nguyen, Wing-Kin Sung",
+     "year": "2006",
+     "shows": "Proves, by reduction from Set Splitting, that deciding whether a non-dense set of rooted triplets is consistent with a galled (level-1) network is NP-hard, even for simple networks."
+    }
+   ]
   },
   {
    "id": "jansson2006-level1.3",
    "text": "Is it possible to construct a level-f phylogenetic network consistent with a dense set of rooted triplets in polynomial time for every constant f > 1?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5 (Concluding remarks), p. 68"
+   "state": "solved",
+   "at": "Section 5 (Concluding remarks), p. 68",
+   "answer": "Yes: for every constant k a level-k network consistent with a dense set of rooted triplets can be constructed in polynomial time (To and Habib), after the level-2 case was settled by van Iersel et al.",
+   "by": [
+    {
+     "title": "Level-k Phylogenetic Networks Are Constructable from a Dense Triplet Set in Polynomial Time",
+     "url": "https://doi.org/10.1007/978-3-642-02441-2_25",
+     "authors": "Thu-Hien To, Michel Habib",
+     "year": "2009",
+     "shows": "Gives, for every fixed k, a polynomial-time algorithm that decides whether a level-k network consistent with a dense triplet set exists and constructs one, answering the question posed by Jansson and Sung."
+    },
+    {
+     "title": "Constructing Level-2 Phylogenetic Networks from Triplets",
+     "url": "https://doi.org/10.1109/tcbb.2009.22",
+     "authors": "Leo van Iersel, Judith Keijsper, Steven Kelk, Leen Stougie, Ferry Hagen, Teun Boekhout",
+     "year": "2009",
+     "shows": "Solves the level-2 case in polynomial time for dense triplet sets."
+    }
+   ]
   },
   {
    "id": "jansson2006-level1.4",
@@ -1106,7 +1207,25 @@
    "text": "Is the problem of deciding whether a dense triplet set is consistent with a level-k network (and constructing one) polynomial-time solvable for every fixed k? It is unclear whether Theorem 3, the pushing of maximal SN-sets below cut-arcs, generalizes to level 3 and higher.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 1, p. 668; Section 5, item 2, p. 678"
+   "state": "solved",
+   "at": "Section 1, p. 668; Section 5, item 2, p. 678",
+   "answer": "For every fixed k, deciding whether a dense triplet set is consistent with a level-k network, and building one, is polynomial-time (To and Habib 2009; Habib and To 2012).",
+   "by": [
+    {
+     "title": "Level-k Phylogenetic Networks Are Constructable from a Dense Triplet Set in Polynomial Time",
+     "url": "https://doi.org/10.1007/978-3-642-02441-2_25",
+     "authors": "T.-H. To, M. Habib",
+     "year": "2009",
+     "shows": "Proves that for every fixed k a level-k network consistent with a dense triplet set can be constructed, if one exists, in polynomial time (O(|T|^{k+1}) style algorithm via a property of SN-sets)."
+    },
+    {
+     "title": "Constructing a Minimum Phylogenetic Network from a Dense Triplet Set",
+     "url": "https://doi.org/10.1142/S0219720012500138",
+     "authors": "M. Habib, T.-H. To",
+     "year": "2012",
+     "shows": "Journal version: for every fixed k, constructs in time O(|T|^{k+1} n^{floor(4k/3)+1}) a level-k network consistent with a dense triplet set with the minimum number of reticulations, if one exists."
+    }
+   ]
   },
   {
    "id": "vaniersel2009.4",
@@ -1120,14 +1239,43 @@
    "text": "For dense triplet sets, what is the complexity of the level-k problem when k is not fixed?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5, item 2, p. 678"
+   "state": "solved",
+   "at": "Section 5, item 2, p. 678",
+   "answer": "With k part of the input the dense problem is NP-hard (van Iersel and Kelk 2011), while it is polynomial for each fixed k (To and Habib).",
+   "by": [
+    {
+     "title": "When two trees go to war",
+     "url": "https://doi.org/10.1016/j.jtbi.2010.10.032",
+     "authors": "L. van Iersel, S. Kelk",
+     "year": "2011",
+     "shows": "Shows that MinLevTriplets (find a consistent network of smallest level) is NP-hard and APX-hard even for dense triplet sets, via triplets induced by two binary trees, so the level-k problem with k part of the input is NP-hard on dense inputs."
+    },
+    {
+     "title": "Constructing a Minimum Phylogenetic Network from a Dense Triplet Set",
+     "url": "https://doi.org/10.1142/S0219720012500138",
+     "authors": "M. Habib, T.-H. To",
+     "year": "2012",
+     "shows": "States in its introduction and conclusion that van Iersel and Kelk proved NP-hardness when the level is unrestricted."
+    }
+   ]
   },
   {
    "id": "vaniersel2009.6",
    "text": "What is the computational complexity of computing the smallest k for which some level-k network is consistent with a given dense triplet set?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5, item 2, p. 678"
+   "state": "solved",
+   "at": "Section 5, item 2, p. 678",
+   "answer": "Computing the smallest k such that a dense triplet set is consistent with a level-k network is NP-hard and APX-hard.",
+   "by": [
+    {
+     "title": "When two trees go to war",
+     "url": "https://doi.org/10.1016/j.jtbi.2010.10.032",
+     "authors": "L. van Iersel, S. Kelk",
+     "year": "2011",
+     "shows": "Corollary 4: computing the minimum level of a network consistent with the triplets of two binary trees is NP-hard and APX-hard, hence MinLevTriplets is NP-hard and APX-hard for dense triplet sets."
+    }
+   ]
   },
   {
    "id": "vaniersel2009.7",
@@ -1155,7 +1303,25 @@
    "text": "Under what conditions on a triplet set T is there only one network consistent with T (also for level-1 networks)?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5, item 5, pp. 678–679"
+   "state": "partial",
+   "at": "Section 5, item 5, pp. 678–679",
+   "answer": "Among level-1 networks it is known exactly when no other level-1 network has the same triplet set (no 4-cycles; Gambette and Huber 2012). For uniqueness among the level-1 networks consistent with a given triplet set, which is the sense of the question, only sufficient conditions are known (4-outwards and simple, or 4-outwards and saturated; Gambette, Huber and Kelk 2017). Nothing comparable is known for level 2 and higher.",
+   "by": [
+    {
+     "title": "On encodings of phylogenetic networks of bounded level",
+     "url": "https://doi.org/10.1007/s00285-011-0456-y",
+     "authors": "P. Gambette, K. T. Huber",
+     "year": "2012",
+     "shows": "Theorem 1: a level-1 network N is the only level-1 network whose triplet set equals R(N) if and only if N has no block with four vertices (no 4-cycle), and the analogous characterisation fails at level 2."
+    },
+    {
+     "title": "On the challenge of reconstructing level-1 phylogenetic networks from triplets and clusters",
+     "url": "https://doi.org/10.1007/s00285-016-1068-3",
+     "authors": "P. Gambette, K. T. Huber, S. Kelk",
+     "year": "2017",
+     "shows": "Gives sufficient conditions for a binary level-1 network to be the unique binary level-1 network consistent with a triplet set: 4-outwards simple networks are determined by at most 2|X|-1 triplets, and saturated 4-outwards networks by R(N); also shows some level-1 networks are not determined even by all of R(N)."
+    }
+   ]
   },
   {
    "id": "vaniersel2009.11",
@@ -1185,7 +1351,25 @@
    "text": "Can a network consistent with a dense triplet set and of minimum level be found in polynomial time?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "1 Introduction, Related works, p. 276"
+   "state": "solved",
+   "at": "1 Introduction, Related works, p. 276",
+   "answer": "No: finding a minimum-level network consistent with a dense triplet set is NP-hard and APX-hard, though polynomial when the level is bounded by a constant.",
+   "by": [
+    {
+     "title": "When two trees go to war",
+     "url": "https://doi.org/10.1016/j.jtbi.2010.10.032",
+     "authors": "L. van Iersel, S. Kelk",
+     "year": "2011",
+     "shows": "Shows MinLevTriplets is NP-hard and APX-hard even for dense triplet sets, so a minimum-level consistent network cannot be found in polynomial time unless P = NP."
+    },
+    {
+     "title": "Constructing a Minimum Phylogenetic Network from a Dense Triplet Set",
+     "url": "https://doi.org/10.1142/S0219720012500138",
+     "authors": "M. Habib, T.-H. To",
+     "year": "2012",
+     "shows": "Its conclusion records that van Iersel and Kelk proved NP-hardness of computing Treerank(T) for dense triplet sets, and that a minimum-level network can be built in polynomial time only when the minimum level is bounded."
+    }
+   ]
   },
   {
    "id": "to2009.2",
@@ -1199,7 +1383,25 @@
    "text": "Conjecture: computing treerank(T), the minimum k for which a level-k network represents T, is NP-hard for dense or extremely dense triplet sets.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "4 Conclusion and Perspectives, p. 287"
+   "state": "partial",
+   "at": "4 Conclusion and Perspectives, p. 287",
+   "answer": "The conjecture holds for dense triplet sets (NP-hard and APX-hard); NP-hardness for extremely dense sets (triplet sets equal to those of a network) was not found.",
+   "by": [
+    {
+     "title": "When two trees go to war",
+     "url": "https://doi.org/10.1016/j.jtbi.2010.10.032",
+     "authors": "L. van Iersel, S. Kelk",
+     "year": "2011",
+     "shows": "Proves the dense case of the conjecture: computing the minimum level (treerank) of a dense triplet set is NP-hard and APX-hard."
+    },
+    {
+     "title": "Constructing a Minimum Phylogenetic Network from a Dense Triplet Set",
+     "url": "https://doi.org/10.1142/S0219720012500138",
+     "authors": "M. Habib, T.-H. To",
+     "year": "2012",
+     "shows": "Its conclusion states that van Iersel and Kelk proved the NP-hardness of computing Treerank(T) for dense triplet sets."
+    }
+   ]
   },
   {
    "id": "to2009.4",
@@ -1213,7 +1415,25 @@
    "text": "Under which conditions on a triplet set T is there only one network consistent with T?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "4 Conclusion and Perspectives, p. 287"
+   "state": "partial",
+   "at": "4 Conclusion and Perspectives, p. 287",
+   "answer": "Among level-1 networks it is known exactly when no other level-1 network has the same triplet set (no 4-cycles; Gambette and Huber 2012). For uniqueness among the level-1 networks consistent with a given triplet set, only sufficient conditions are known (Gambette, Huber and Kelk 2017). No characterization is known for arbitrary triplet sets or for higher levels.",
+   "by": [
+    {
+     "title": "On encodings of phylogenetic networks of bounded level",
+     "url": "https://doi.org/10.1007/s00285-011-0456-y",
+     "authors": "P. Gambette, K. T. Huber",
+     "year": "2012",
+     "shows": "Characterises the level-1 networks N that are the only level-1 network with triplet set R(N): exactly those without a 4-cycle."
+    },
+    {
+     "title": "On the challenge of reconstructing level-1 phylogenetic networks from triplets and clusters",
+     "url": "https://doi.org/10.1007/s00285-016-1068-3",
+     "authors": "P. Gambette, K. T. Huber, S. Kelk",
+     "year": "2017",
+     "shows": "Gives sufficient conditions (4-outwards and simple, or 4-outwards and saturated) under which a binary level-1 network is the unique binary level-1 network consistent with a given triplet set, and shows uniqueness can fail even with all triplets."
+    }
+   ]
   },
   {
    "id": "to2009.6",
@@ -1238,7 +1458,25 @@
    "text": "Characterize the phylogenetic networks that are uniquely defined by the set of triplets they are consistent with; the paper gives only a partial answer, one unique level-k network for each k.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 4 (A Unique Level-k Network), p. 605"
+   "state": "partial",
+   "at": "Section 4 (A Unique Level-k Network), p. 605",
+   "answer": "Among level-1 networks, those whose triplet set no other level-1 network shares are characterized (no 4-cycles; Gambette and Huber 2012). Being the only level-1 network consistent with all of one's triplets, the sense used here, has only sufficient conditions (4-outwards and saturated; Gambette, Huber and Kelk 2017). No characterization is known for general networks or for level 2 and higher.",
+   "by": [
+    {
+     "title": "On encodings of phylogenetic networks of bounded level",
+     "url": "https://doi.org/10.1007/s00285-011-0456-y",
+     "authors": "P. Gambette, K. T. Huber",
+     "year": "2012",
+     "shows": "Gives a full characterisation for level-1: a level-1 network is uniquely determined among level-1 networks by its triplet set iff it has no 4-cycle; shows no such simple characterisation holds at level 2."
+    },
+    {
+     "title": "On the challenge of reconstructing level-1 phylogenetic networks from triplets and clusters",
+     "url": "https://doi.org/10.1007/s00285-016-1068-3",
+     "authors": "P. Gambette, K. T. Huber, S. Kelk",
+     "year": "2017",
+     "shows": "Shows some level-1 networks are not determined by all their triplets, and gives large subclasses (4-outwards simple or saturated binary level-1 networks) that are uniquely determined, some by at most 2|X|-1 triplets."
+    }
+   ]
   },
   {
    "id": "vaniersel2009-uniqueness.2",
@@ -1266,7 +1504,25 @@
    "text": "Is it polynomial-time solvable, for each k ≥ 0, to decide whether a dense triplet set is consistent with some level-k network? Positive results for level 3 and higher remain out of reach.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 7 (Open Problems), p. 620"
+   "state": "solved",
+   "at": "Section 7 (Open Problems), p. 620",
+   "answer": "Yes: for each fixed k, consistency of a dense triplet set with a level-k network is decidable in polynomial time.",
+   "by": [
+    {
+     "title": "Level-k Phylogenetic Networks Are Constructable from a Dense Triplet Set in Polynomial Time",
+     "url": "https://doi.org/10.1007/978-3-642-02441-2_25",
+     "authors": "T.-H. To, M. Habib",
+     "year": "2009",
+     "shows": "Proves that for each fixed k, a level-k network consistent with a dense triplet set can be found (or shown not to exist) in polynomial time."
+    },
+    {
+     "title": "Constructing a Minimum Phylogenetic Network from a Dense Triplet Set",
+     "url": "https://doi.org/10.1142/S0219720012500138",
+     "authors": "M. Habib, T.-H. To",
+     "year": "2012",
+     "shows": "Journal version with running time O(|T|^{k+1} n^{floor(4k/3)+1}), also minimising the number of reticulations."
+    }
+   ]
   },
   {
    "id": "vaniersel2009-uniqueness.6",
@@ -1280,7 +1536,18 @@
    "text": "Improve the best known approximation ratios for MaxCL-k, 1/3 for MaxCL-0 and 0.48 for MaxCL-1.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 7 (Open Problems), p. 621"
+   "state": "partial",
+   "at": "Section 7 (Open Problems), p. 621",
+   "answer": "For MaxCL-0 the ratio 1/3 is optimal under the Unique Games Conjecture: beating 1/3 + eps is UG-hard (Chatziafratis and Makarychev 2023). Whether the ratio 0.48 for MaxCL-1 can be improved is open.",
+   "by": [
+    {
+     "title": "New Results on Optimizing Rooted Triplets Consistency",
+     "url": "https://doi.org/10.1007/978-3-540-92182-0_44",
+     "authors": "J. Byrka, S. Guillemot, J. Jansson",
+     "year": "2008",
+     "shows": "Combines a 3-approximation (Modified Best-Pair-Merge-First) with a beta-approximation for MinRTI to obtain a (3 - 2/beta)-approximation for MaxRTC (= MaxCL-0), the first ratio below 3; with the available (n-2)-approximation for MinRTI this tends to 3 as n grows, and the authors leave an asymptotically better constant open."
+    }
+   ]
   },
   {
    "id": "vaniersel2009-uniqueness.8",
@@ -1296,28 +1563,93 @@
    "text": "Does Cass always construct a minimum-level network, i.e. A level-k network with minimum k, even when this minimum is three or more (the authors conjecture that it does)?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "§1 Introduction, p. i125 (conjecture); §6 Discussion, p. i131 (open problem)"
+   "state": "solved",
+   "at": "§1 Introduction, p. i125 (conjecture); §6 Discussion, p. i131 (open problem)",
+   "answer": "The conjecture is false: CASS does not always construct a minimum-level network once level 3 or more is needed (Kelk, Scornavacca and van Iersel 2012).",
+   "by": [
+    {
+     "title": "On the Elusiveness of Clusters",
+     "url": "https://doi.org/10.1109/TCBB.2011.128",
+     "authors": "S. Kelk, C. Scornavacca, L. van Iersel",
+     "year": "2012",
+     "shows": "Gives an explicit separating cluster set on which CASS does not return a minimum-level network when the minimum level is 3 or more, disproving the conjecture; it also shows CASS does minimise level (and reticulations) for clusters from two trees."
+    }
+   ]
   },
   {
    "id": "cass.2",
    "text": "What is the complexity of constructing a minimum-level network representing a set of clusters when the minimum level k is not fixed but part of the input?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "§6 Discussion, p. i131"
+   "state": "solved",
+   "at": "§6 Discussion, p. i131",
+   "answer": "Constructing a minimum-level network representing a cluster set is NP-hard and APX-hard when the level is part of the input.",
+   "by": [
+    {
+     "title": "When two trees go to war",
+     "url": "https://doi.org/10.1016/j.jtbi.2010.10.032",
+     "authors": "L. van Iersel, S. Kelk",
+     "year": "2011",
+     "shows": "Corollary 4: computing the minimum level of a network representing the clusters of two binary trees is NP-hard and APX-hard, so MinLevClusters with k part of the input is NP-hard and APX-hard."
+    },
+    {
+     "title": "Constructing Minimal Phylogenetic Networks from Softwired Clusters is Fixed Parameter Tractable",
+     "url": "https://doi.org/10.1007/s00453-012-9708-5",
+     "authors": "S. Kelk, C. Scornavacca",
+     "year": "2014",
+     "shows": "Its introduction records that both level and reticulation-number minimisation for clusters are NP-hard and APX-hard (citing van Iersel and Kelk 2011 and Bordewich and Semple 2007)."
+    }
+   ]
   },
   {
    "id": "cass.3",
    "text": "Is constructing a minimum-level network representing a set of clusters fixed-parameter tractable when parameterized by the level k?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "§6 Discussion, p. i131"
+   "state": "solved",
+   "at": "§6 Discussion, p. i131",
+   "answer": "Yes: minimum-level network construction from clusters is fixed-parameter tractable in the level k (Kelk and Scornavacca 2014).",
+   "by": [
+    {
+     "title": "Constructing Minimal Phylogenetic Networks from Softwired Clusters is Fixed Parameter Tractable",
+     "url": "https://doi.org/10.1007/s00453-012-9708-5",
+     "authors": "S. Kelk, C. Scornavacca",
+     "year": "2014",
+     "shows": "Proves that deciding whether a cluster set can be represented by a level-<=k network, and constructing one, takes f(k) poly(n) time, i.e. the problem is fixed-parameter tractable in the level."
+    },
+    {
+     "title": "On the Elusiveness of Clusters",
+     "url": "https://doi.org/10.1109/TCBB.2011.128",
+     "authors": "S. Kelk, C. Scornavacca, L. van Iersel",
+     "year": "2012",
+     "shows": "Earlier step: proves the problem polynomial for every fixed k (XP), with k in the exponent."
+    }
+   ]
   },
   {
    "id": "cass.4",
    "text": "Design an algorithm that finds a network representing a given set of clusters with minimum reticulation number; not even a non-trivial exponential-time algorithm is known for this problem.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "§6 Discussion, p. i131"
+   "state": "solved",
+   "at": "§6 Discussion, p. i131",
+   "answer": "Minimum-reticulation network construction from an arbitrary cluster set is fixed-parameter tractable in the reticulation number (Kelk and Scornavacca 2014), with a very large dependence on the parameter. For clusters from binary trees, all binary networks with r reticulations can be listed in polynomial time for each fixed r (Kelk, Scornavacca and van Iersel 2012).",
+   "by": [
+    {
+     "title": "Constructing Minimal Phylogenetic Networks from Softwired Clusters is Fixed Parameter Tractable",
+     "url": "https://doi.org/10.1007/s00453-012-9708-5",
+     "authors": "S. Kelk, C. Scornavacca",
+     "year": "2014",
+     "shows": "Extends its FPT result to the reticulation number of the whole network: one can decide in f(r) poly(n) time whether a cluster set is represented by a network with r reticulations and construct one, giving an exact algorithm for minimum reticulation number."
+    },
+    {
+     "title": "On the Elusiveness of Clusters",
+     "url": "https://doi.org/10.1109/TCBB.2011.128",
+     "authors": "S. Kelk, C. Scornavacca, L. van Iersel",
+     "year": "2012",
+     "shows": "For clusters induced by any set of binary trees, generates in polynomial time, for each fixed r, all binary networks with exactly r reticulations representing the clusters (implemented as Clustistic)."
+    }
+   ]
   }
  ],
  "lean4-phylo-network/huson2010": [
@@ -2283,7 +2615,18 @@
    "text": "Are all of the inter-taxa distances (the full multi-set distance matrix) necessary to recover a weighted tree-child network?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 1 (Introduction), closing remarks, p. 2244"
+   "state": "partial",
+   "at": "Section 1 (Introduction), closing remarks, p. 2244",
+   "answer": "Not all inter-taxa distances are needed when the tree-child network is normal, but for tree-child networks with shortcuts the shortest distances are not enough, and how much of the multi-set is needed in general is unknown.",
+   "by": [
+    {
+     "title": "Recovering normal networks from shortest inter-taxa distance information",
+     "url": "https://doi.org/10.1007/s00285-018-1218-x",
+     "authors": "Magnus Bordewich, Katharina T. Huber, Vincent Moulton, Charles Semple",
+     "year": "2018",
+     "shows": "For normal networks (tree-child without shortcuts) a quadratic amount of distance data suffices: the shortest inter-taxa distances under an equidistant weighting, or the shortest distances plus the maximum distances to the outgroup under a reticulation-pair weighting; this information cannot detect shortcuts, so it does not extend to all tree-child networks."
+    }
+   ]
   },
   {
    "id": "bordewich2017-constructing.2",
@@ -2442,7 +2785,18 @@
    "text": "Are there other types of inference rules for quarnets (as there are for quartets, giving alternative closures), and what are their properties?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Discussion), p. 2152"
+   "state": "partial",
+   "at": "Section 6 (Discussion), p. 2152",
+   "answer": "Rules of another kind exist for the quartet profiles of semi-directed networks, with a dyadic closure under which a linear-sized set of profiles determines a semi-directed level-1 network; alternative rules for the undirected level-1 quarnets of the paper are not known, and closure for semi-directed quarnets is open.",
+   "by": [
+    {
+     "title": "Bounds on the Sequence Length Sufficient to Reconstruct Binary Level-1 Phylogenetic Networks Under the CFN Model",
+     "url": "https://doi.org/10.1007/s00026-026-00830-0",
+     "authors": "Martin Frohn, Niels Holtgrefe, Leo van Iersel, Mark Jones, Steven Kelk",
+     "year": "2026",
+     "shows": "Introduces new dyadic and triadic inference rules for quartet profiles of semi-directed networks (rules different from the undirected quarnet rules), defines the resulting dyadic closure and shows that a linear-sized set of quarnets encodes a semi-directed level-1 network."
+    }
+   ]
   },
   {
    "id": "huber2018.3",
@@ -2470,7 +2824,25 @@
    "text": "Are there inference rules, rooted or unrooted, for more complicated networks such as those of level higher than one (expected to be quite complicated if they exist)?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Discussion), pp. 2152–2153"
+   "state": "partial",
+   "at": "Section 6 (Discussion), pp. 2152–2153",
+   "answer": "Inference rules valid for networks of any level exist for quartet profiles of semi-directed networks and for blob quartets, and the blob-quartet rule recovers the tree of blobs; no closure result, and no reconstruction of the network itself from such rules, is known beyond level 1.",
+   "by": [
+    {
+     "title": "Bounds on the Sequence Length Sufficient to Reconstruct Binary Level-1 Phylogenetic Networks Under the CFN Model",
+     "url": "https://doi.org/10.1007/s00026-026-00830-0",
+     "authors": "Martin Frohn, Niels Holtgrefe, Leo van Iersel, Mark Jones, Steven Kelk",
+     "year": "2026",
+     "shows": "Proves that several quartet-profile inference rules (R1-R3 and the triadic R4*) are valid for semi-directed networks of any level, while closure results are established only for level-1 and the rules are not expected to suffice beyond it."
+    },
+    {
+     "title": "The tree of blobs of a species network: identifiability under the coalescent",
+     "url": "https://doi.org/10.1007/s00285-022-01838-9",
+     "authors": "Elizabeth S. Allman, Hector Baños, Jonathan D. Mitchell, John A. Rhodes",
+     "year": "2023",
+     "shows": "Gives a B-quartet inference rule valid for binary networks of any level and shows that repeated application identifies all 4-taxon sets related through a blob, which yields the tree of blobs but not the blob structure."
+    }
+   ]
   }
  ],
  "lean4-phylo-network/bordewich2018": [
@@ -4504,7 +4876,18 @@
    "text": "How should all the equally good (optimal) networks for a Hybridization instance be summarized, given that networks are not uniquely determined by the trees they display?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 1 (Introduction), p. 2"
+   "state": "partial",
+   "at": "Section 1 (Introduction), p. 2",
+   "answer": "Consensus methods summarize a collection of networks through a consensus tree of blobs, which accepts networks of any complexity but keeps only the tree-like structure between blobs, and through L1N consensus, which returns a full level-1 network with support values for its components. The optimal networks of a Hybridization instance are generally of higher level, for which a consensus that retains the reticulation structure remains open.",
+   "by": [
+    {
+     "title": "Consensus Methods for Trees of Blobs and Level-1 Phylogenetic Networks",
+     "url": "https://doi.org/10.64898/2026.10.31.763369",
+     "authors": "Wicke, Baños, Holtgrefe, Allman, Ané, Gascuel",
+     "year": "2026",
+     "shows": "Gives a consensus tree of blobs for collections of networks of any complexity, including ties among equally supported networks, and a consensus (L1N) for rooted or semi-directed level-1 networks with support values."
+    }
+   ]
   }
  ],
  "lean4-phylo-network/lin2024": [
