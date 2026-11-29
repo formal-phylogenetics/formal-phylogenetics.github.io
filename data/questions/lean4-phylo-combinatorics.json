@@ -828,9 +828,17 @@
    "text": "How far does the shellability of minimum triplet covers extend; in particular, is every triplet cover shellable?",
    "kind": "theoretical",
    "tag": "problem",
-   "state": "claimed",
+   "state": "solved",
    "at": "Sect. 7 (Conclusion and open problems), p. 1839, item (ii)",
+   "answer": "Not every triplet cover is shellable: Grünewald, Huber, Moulton and Steel give a non-shellable sparse triplet cover. Shellability extends beyond minimum covers to covers whose patchwork is ample, including those whose cover graph splits into at most two 2-tree blocks; an exact characterization of shellable covers is not known.",
    "by": [
+    {
+     "title": "Combinatorial properties of triplet covers for binary trees",
+     "url": "https://doi.org/10.1016/j.aam.2018.04.002",
+     "authors": "Stefan Grünewald, Katharina T. Huber, Vincent Moulton, Mike Steel",
+     "year": "2018",
+     "shows": "Fig. 6 and the remark before it in Section 5 give a sparse triplet cover of a binary tree that is not shellable, so the answer to 'is every triplet cover shellable?' is no; Theorem 5.4 and Corollaries 5.5 and 5.6 give sufficient conditions (an ample patchwork, or a cover graph with a strict 2-tree decomposition into at most two blocks) under which a triplet cover is shellable."
+    },
     {
      "title": "When can a sparse triplet cover have no first shelling step?",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/huber2017-minimum.3-triplet-cover-shellability",
@@ -856,21 +864,68 @@
    "text": "For 3 ≤ k ≤ 11, are level-k phylogenetic networks uniquely determined (encoded) by their trinets, the 3-leaf subnetworks?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "§5.1 List of open problems, item 1, p. 150 (also §3.12, p. 143, and §4.5, p. 149, where it is stated for binary level-k networks, with a counterexample known for level 12)"
+   "state": "solved",
+   "at": "§5.1 List of open problems, item 1, p. 150 (also §3.12, p. 143, and §4.5, p. 149, where it is stated for binary level-k networks, with a counterexample known for level 12)",
+   "answer": "The answer is no for every k from 3 to 11: two distinct binary level-3 networks have the same trinets, and a level-3 network is also level-k for every k >= 3. Level-1 and level-2 networks are encoded by their trinets.",
+   "by": [
+    {
+     "title": "An algorithm for reconstructing level-2 phylogenetic networks from trinets",
+     "url": "https://doi.org/10.1016/j.ipl.2022.106300",
+     "authors": "Leo van Iersel, Sjors Kole, Vincent Moulton, Leonie Nipius",
+     "year": "2022",
+     "shows": "Fig. 1 gives two distinct recoverable binary level-3 networks on four leaves with the same set of trinets, and the paper concludes that level-k networks are encoded by their trinets only if k <= 2."
+    },
+    {
+     "title": "Trinets encode orchard phylogenetic networks",
+     "url": "https://doi.org/10.1007/s00285-021-01654-7",
+     "authors": "Charles Semple, Gerry Toft",
+     "year": "2021",
+     "shows": "Section 5 gives two non-isomorphic recoverable level-4 networks with the same trinets, showing that the largest k for which all level-k networks are encoded by trinets is at most 3."
+    }
+   ]
   },
   {
    "id": "bordewich2020.2",
    "text": "For 3 ≤ k ≤ 11, can level-k phylogenetic networks be reconstructed from their trinets in polynomial time?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "§5.1 List of open problems, item 1, p. 150"
+   "state": "solved",
+   "at": "§5.1 List of open problems, item 1, p. 150",
+   "answer": "Level-k networks with k >= 3 cannot be reconstructed from their trinets at all, because trinets do not determine them. What remains open is a reformulated question: a polynomial algorithm for level-3 networks up to the one known ambiguity, or reconstruction from quarnets.",
+   "by": [
+    {
+     "title": "An algorithm for reconstructing level-2 phylogenetic networks from trinets",
+     "url": "https://doi.org/10.1016/j.ipl.2022.106300",
+     "authors": "Leo van Iersel, Sjors Kole, Vincent Moulton, Leonie Nipius",
+     "year": "2022",
+     "shows": "Shows that distinct binary level-3 networks can have the same trinets, so no algorithm, polynomial or not, can reconstruct every level-k network (k >= 3) from its trinets; the authors leave open a polynomial algorithm for level-3 up to this one symmetry."
+    },
+    {
+     "title": "Trinets encode orchard phylogenetic networks",
+     "url": "https://doi.org/10.1007/s00285-021-01654-7",
+     "authors": "Charles Semple, Gerry Toft",
+     "year": "2021",
+     "shows": "Gives two non-isomorphic level-4 networks with the same trinets, a second obstruction to reconstructing level-k networks from trinets."
+    }
+   ]
   },
   {
    "id": "bordewich2020.3",
    "text": "Can tree-child networks be reconstructed from their trinets in polynomial time?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "§5.1 List of open problems, item 2, p. 150 (also §4.5, pp. 149–150, where the working group reports a sketch for temporal networks and believes a slower polynomial-time algorithm exists for tree-child networks)"
+   "state": "solved",
+   "at": "§5.1 List of open problems, item 2, p. 150 (also §4.5, pp. 149–150, where the working group reports a sketch for temporal networks and believes a slower polynomial-time algorithm exists for tree-child networks)",
+   "answer": "Yes: Semple and Toft give a polynomial-time algorithm that rebuilds a rooted binary orchard network, in particular a tree-child network, from its trinets.",
+   "by": [
+    {
+     "title": "Trinets encode orchard phylogenetic networks",
+     "url": "https://doi.org/10.1007/s00285-021-01654-7",
+     "authors": "Charles Semple, Gerry Toft",
+     "year": "2021",
+     "shows": "Proves that orchard networks, which contain the rooted binary tree-child networks, are encoded by their trinets and can be reconstructed from them in O(|V|^6) time; since a tree-child network has a number of vertices linear in its leaves, this is polynomial, and the abstract states that it affirmatively answers the question for tree-child networks."
+    }
+   ]
   },
   {
    "id": "bordewich2020.4",
@@ -891,7 +946,18 @@
    "text": "Is constructing a temporal network displaying a given set of non-binary trees fixed-parameter tractable with the number of reticulations (and possibly the maximum outdegree of the input trees) as parameters?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "§5.1 List of open problems, item 5, p. 150"
+   "state": "partial",
+   "at": "§5.1 List of open problems, item 5, p. 150",
+   "answer": "The problem is FPT in the reticulation number for two nonbinary trees and for any number of binary trees. For an arbitrary set of nonbinary trees no FPT algorithm is known.",
+   "by": [
+    {
+     "title": "New FPT algorithms for finding the temporal hybridization number for sets of phylogenetic trees",
+     "url": "https://doi.org/10.1007/s00453-022-00946-8",
+     "authors": "Sander Borst, Leo van Iersel, Mark Jones, Steven Kelk",
+     "year": "2022",
+     "shows": "Gives an O(6^k k! k n^2) algorithm for a minimum temporal hybridization network for two nonbinary trees, FPT in the number of reticulations, and an O(5^k n m) algorithm for any number of binary trees; the case of more than two nonbinary trees is not treated."
+    }
+   ]
   },
   {
    "id": "bordewich2020.7",
@@ -905,7 +971,18 @@
    "text": "Is there a polynomial-time algorithm to decide whether a given unrooted binary network can be oriented to become a rooted tree-child network?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "§5.1 List of open problems, item 7, p. 150"
+   "state": "solved",
+   "at": "§5.1 List of open problems, item 7, p. 150",
+   "answer": "Deciding whether an unrooted binary network can be oriented as a rooted tree-child network is NP-complete. Döcker and Linz (TCS 2025) showed hardness for nonbinary networks, and the problem is FPT in the level (Huber et al., JCSS 2024).",
+   "by": [
+    {
+     "title": "A class of unrooted phylogenetic networks inspired by the properties of rooted tree-child networks",
+     "url": "https://doi.org/10.1016/j.dam.2026.10.022",
+     "authors": "Leo van Iersel, Mark Jones, Simone Linz, Norbert Zeh",
+     "year": "2026",
+     "shows": "Proves that Tree-Child Orientation is NP-complete even for unrooted binary phylogenetic networks (Theorem 4, reduction from 2-Balanced 3-SAT), so no polynomial-time algorithm exists unless P = NP."
+    }
+   ]
   },
   {
    "id": "bordewich2020.9",
@@ -933,7 +1010,18 @@
    "text": "Is constructing a network with reticulation number at most k displaying a given set of binary trees with non-equal leaf sets FPT in k and the number of leaves that do not appear in all trees?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "§5.1 List of open problems, item 10, p. 150"
+   "state": "claimed",
+   "at": "§5.1 List of open problems, item 10, p. 150",
+   "answer": "The Dagstuhl working group reports a proof of fixed-parameter tractability through an O(k^2 + l) kernel, but the claim rests on the report's summary alone, with no published proof.",
+   "by": [
+    {
+     "title": "Algorithms and Complexity in Phylogenetics (Dagstuhl Seminar 19443), Section 4.2: Hybridization for many trees with non-identical leaf sets",
+     "url": "https://doi.org/10.4230/DagRep.9.10.134",
+     "authors": "Britta Dorn, Christian Komusiewicz, Catherine McCartin, André Nichterlein, Mathias Weller, Norbert Zeh (working group); report edited by Magnus Bordewich, Britta Dorn, Simone Linz, Rolf Niedermeier",
+     "year": "2020",
+     "shows": "The working-group summary states that the group proved Hybridization Number FPT in k and the number l of leaves missing from some tree, via a kernel of size O(k^2 + l), and also FPT in k and the number of trees; no proof is given and no published version was found."
+    }
+   ]
   },
   {
    "id": "bordewich2020.13",
@@ -989,7 +1077,18 @@
    "text": "Is the size of a maximum agreement subtree of two balanced trees on n leaves bounded below by Ω(√n), as conjectured by Martin and Thatte?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "§4.4 Maximum agreement subtrees (working group), p. 149"
+   "state": "solved",
+   "at": "§4.4 Maximum agreement subtrees (working group), p. 149",
+   "answer": "The conjecture is false: two balanced trees can have a maximum agreement subtree smaller than any constant multiple of sqrt(n). For balanced trees, the same paper proves a lower bound of n^0.17.",
+   "by": [
+    {
+     "title": "On the maximum agreement subtree conjecture for balanced trees",
+     "url": "https://doi.org/10.1137/20M1379678",
+     "authors": "Magnus Bordewich, Simone Linz, Megan Owen, Katherine St. John, Charles Semple, Kristina Wicke",
+     "year": "2022",
+     "shows": "Theorem 1.1: for any c > 0 there are two balanced rooted binary trees on n leaves whose maximum agreement subtree has fewer than c n^(1/2) leaves, which disproves the Martin-Thatte conjecture and the Omega(sqrt n) bound; Theorem 1.3 raises the general lower bound to n^0.17."
+    }
+   ]
   }
  ],
  "lean4-phylo-combinatorics/parvini2020": [
@@ -998,7 +1097,32 @@
    "text": "Is the phylogenetic decisiveness problem co-NP-complete (equivalently, is no-rainbow 4-coloring of the associated hypergraph NP-complete)?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 2 (Preliminaries), Conjecture 1, p. 192; Section 1, p. 190"
+   "state": "solved",
+   "at": "Section 2 (Preliminaries), Conjecture 1, p. 192; Section 1, p. 190",
+   "answer": "Decisiveness is co-NP-complete: Zhuk proved no-rainbow 3-coloring NP-complete, and the journal version of this paper (TCBB 2022, Theorem 3) uses it to prove that checking decisiveness is co-NP-complete.",
+   "by": [
+    {
+     "title": "Checking Phylogenetics Decisiveness in Theory and in Practice",
+     "url": "https://doi.org/10.1109/TCBB.2021.3128381",
+     "authors": "Ghazaleh Parvini, Katherine Braught, David Fernández-Baca",
+     "year": "2022",
+     "shows": "The journal version of the paper proves that checking decisiveness is co-NP-complete (its Theorem 3), through the equivalence with no-rainbow 4-coloring."
+    },
+    {
+     "title": "No-Rainbow Problem and the Surjective Constraint Satisfaction Problem",
+     "url": "https://arxiv.org/abs/2003.11764",
+     "authors": "Dmitriy Zhuk",
+     "year": "2021",
+     "shows": "Proves that the no-rainbow 3-coloring problem is NP-complete, the hardness result on which the co-NP-completeness of decisiveness rests."
+    },
+    {
+     "title": "Perfect Taxon Sampling and Fixing Taxon Traceability: Introducing a Class of Phylogenetically Decisive Collections of Taxon Sets",
+     "url": "https://doi.org/10.1007/s11538-025-01457-7",
+     "authors": "Mareike Fischer, Janne Pott",
+     "year": "2025",
+     "shows": "States that Parvini, Braught and Fernández-Baca (2022, Theorem 3) showed that unrooted decisiveness is coNP-complete."
+    }
+   ]
   },
   {
    "id": "parvini2020.2",
@@ -1322,14 +1446,50 @@
    "text": "Is the O(n^{k+1}) time bound for the triangulating colored graphs problem (n vertices, k colors) the best possible?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 4 (Conclusions), p. 258"
+   "state": "partial",
+   "at": "Section 4 (Conclusions), p. 258",
+   "answer": "Under ETH the exponent of n must grow linearly in k (no f(k)n^{o(k)} algorithm), so O(n^{k+1}) is optimal up to a constant factor in the exponent; whether k+1 itself is optimal is still open (de Vlas expects an n^{k-eps} lower bound under SETH).",
+   "by": [
+    {
+     "title": "The Hardness of Perfect Phylogeny, Feasible Register Assignment and Other Problems on Thin Colored Graphs",
+     "url": "https://doi.org/10.1016/S0304-3975(98)00342-9",
+     "authors": "Hans L. Bodlaender, Michael R. Fellows, Michael T. Hallett, H. Todd Wareham, Tandy J. Warnow",
+     "year": "2000",
+     "shows": "Proves triangulating colored graphs W[t]-hard for every t when parameterized by the number k of colors, so no f(k)n^c algorithm exists unless FPT = W[1]."
+    },
+    {
+     "title": "On the Parameterized Complexity of the Perfect Phylogeny Problem",
+     "url": "https://doi.org/10.1007/978-3-031-52113-3_12",
+     "authors": "Jorke M. de Vlas",
+     "year": "2024",
+     "shows": "Proves triangulating colored graphs XALP-complete and, assuming ETH, rules out any f(k)n^{o(k)} algorithm, so the exponent of n must grow linearly in k."
+    }
+   ]
   },
   {
    "id": "kannan1992.2",
    "text": "Conjecture: the techniques of [12] (Kannan and Warnow's algorithm for perfect phylogeny from DNA sequences) extend to the perfect phylogeny problem with characters having at most r states, r a fixed constant, yielding an O(r^{r-2} n^2 k) algorithm for n species and k characters.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 4 (Conclusions), p. 258"
+   "state": "partial",
+   "at": "Section 4 (Conclusions), p. 258",
+   "answer": "Perfect phylogeny with at most r states per character is solvable in polynomial time for every fixed r, best in O(2^{2r}nk^2) (Kannan and Warnow 1997); the conjectured O(r^{r-2}n^2k) bound by extension of the four-state technique has not been obtained.",
+   "by": [
+    {
+     "title": "A Polynomial-Time Algorithm for the Perfect Phylogeny Problem When the Number of Character States Is Fixed",
+     "url": "https://doi.org/10.1137/S0097539793244587",
+     "authors": "Richa Agarwala, David Fernández-Baca",
+     "year": "1994",
+     "shows": "Gives an O(2^{3r}(nk^3 + k^4)) algorithm, so perfect phylogeny is polynomial for every fixed number r of states, by a technique other than Kannan and Warnow's."
+    },
+    {
+     "title": "A Fast Algorithm for the Computation and Enumeration of Perfect Phylogenies",
+     "url": "https://doi.org/10.1137/S0097539794279067",
+     "authors": "Sampath Kannan, Tandy Warnow",
+     "year": "1997",
+     "shows": "Gives an O(2^{2r}nk^2) algorithm for k r-state characters on n species, polynomial for every fixed r but with a bound different from the conjectured O(r^{r-2}n^2k)."
+    }
+   ]
   }
  ],
  "lean4-phylo-combinatorics/agarwala1994": [
@@ -1338,7 +1498,18 @@
    "text": "Can the O(2^{3r}(nm^3 + m^4)) perfect phylogeny algorithm (even with Kannan and Warnow's 2^r speed-up) be improved to match the faster bounds of the special-case algorithms of Kannan and Warnow for r ≤ 4 and of Dress and Steel for r ≤ 3?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Concluding remarks), pp. 1222–1223"
+   "state": "partial",
+   "at": "Section 6 (Concluding remarks), pp. 1222–1223",
+   "answer": "The general fixed-r algorithm runs in O(2^{2r}nk^2) (Kannan and Warnow 1997), which matches the Dress-Steel bound for three states; matching the O(n^2k) bound for four states (when k > n) remains open.",
+   "by": [
+    {
+     "title": "A Fast Algorithm for the Computation and Enumeration of Perfect Phylogenies",
+     "url": "https://doi.org/10.1137/S0097539794279067",
+     "authors": "Sampath Kannan, Tandy Warnow",
+     "year": "1997",
+     "shows": "Improves the algorithm of Agarwala and Fernández-Baca to O(2^{2r}nk^2), which for fixed r matches the O(nk^2) bound of Dress and Steel for r <= 3 but is incomparable with the O(n^2k) bound of Kannan and Warnow for r <= 4."
+    }
+   ]
   }
  ],
  "lean4-phylo-combinatorics/kannan1994": [
@@ -1347,7 +1518,25 @@
    "text": "Conjecture: the techniques used for compatibility of four-state characters extend to the general case, yielding an O(r^{r-2} n^2 k) algorithm for k characters, n species and at most r states per character.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5.6 (Analysis of running time), p. 736"
+   "state": "partial",
+   "at": "Section 5.6 (Analysis of running time), p. 736",
+   "answer": "Polynomial-time algorithms for every fixed number r of states exist, best in O(2^{2r}nk^2); the conjectured O(r^{r-2}n^2k) bound from extending the four-state technique has not been obtained.",
+   "by": [
+    {
+     "title": "A Polynomial-Time Algorithm for the Perfect Phylogeny Problem When the Number of Character States Is Fixed",
+     "url": "https://doi.org/10.1137/S0097539793244587",
+     "authors": "Richa Agarwala, David Fernández-Baca",
+     "year": "1994",
+     "shows": "Gives an O(2^{3r}(nk^3 + k^4)) algorithm, so perfect phylogeny is polynomial for every fixed number r of states, by a technique other than Kannan and Warnow's."
+    },
+    {
+     "title": "A Fast Algorithm for the Computation and Enumeration of Perfect Phylogenies",
+     "url": "https://doi.org/10.1137/S0097539794279067",
+     "authors": "Sampath Kannan, Tandy Warnow",
+     "year": "1997",
+     "shows": "Gives an O(2^{2r}nk^2) algorithm for k r-state characters on n species, polynomial for every fixed r but with a bound different from the conjectured O(r^{r-2}n^2k)."
+    }
+   ]
   }
  ],
  "lean4-phylo-combinatorics/mcmorris1994": [
@@ -1356,7 +1545,25 @@
    "text": "Is there a deterministic algorithm that decides whether a given n-vertex k-colored graph can be c-triangulated in time O(C_k p(n, k)), for a constant C_k depending only on k and a polynomial p(n, k)?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Further problems), p. 305"
+   "state": "partial",
+   "at": "Section 6 (Further problems), p. 305",
+   "answer": "The answer is negative under standard assumptions: such an algorithm would give FPT = W[1] and contradict ETH; no unconditional answer is known.",
+   "by": [
+    {
+     "title": "The Hardness of Perfect Phylogeny, Feasible Register Assignment and Other Problems on Thin Colored Graphs",
+     "url": "https://doi.org/10.1016/S0304-3975(98)00342-9",
+     "authors": "Hans L. Bodlaender, Michael R. Fellows, Michael T. Hallett, H. Todd Wareham, Tandy J. Warnow",
+     "year": "2000",
+     "shows": "Proves triangulating colored graphs W[t]-hard for every t when parameterized by the number of colors, so an O(C_k p(n,k)) algorithm would imply FPT = W[t] for all t."
+    },
+    {
+     "title": "On the Parameterized Complexity of the Perfect Phylogeny Problem",
+     "url": "https://doi.org/10.1007/978-3-031-52113-3_12",
+     "authors": "Jorke M. de Vlas",
+     "year": "2024",
+     "shows": "Proves triangulating colored graphs XALP-complete and, assuming ETH, rules out any f(k)n^{o(k)} algorithm, hence any algorithm of the form O(C_k p(n,k))."
+    }
+   ]
   }
  ],
  "lean4-phylo-combinatorics/bodlaender2000": [
@@ -1372,7 +1579,25 @@
    "text": "Do the problems shown W[t]-hard for all t (Triangulating Colored Graphs/perfect phylogeny, Colored Cutwidth variants, Feasible Register Assignment, Module Allocation) belong to some level of the W hierarchy?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5 (Conclusions), p. 186"
+   "state": "partial",
+   "at": "Section 5 (Conclusions), p. 186",
+   "answer": "For triangulating colored graphs (perfect phylogeny) the exact class is known, XALP-complete, which makes membership in any W[t] unlikely; membership remains unsettled, and for colored cutwidth, feasible register assignment and module allocation nothing beyond W[t]-hardness was found.",
+   "by": [
+    {
+     "title": "On the Parameterized Complexity of the Perfect Phylogeny Problem",
+     "url": "https://doi.org/10.1007/978-3-031-52113-3_12",
+     "authors": "Jorke M. de Vlas",
+     "year": "2024",
+     "shows": "Proves perfect phylogeny and triangulating colored graphs XALP-complete, so they lie in XALP (inside XP), and membership in any level W[t] would put all of XALP inside W[t]."
+    },
+    {
+     "title": "Parameterized Problems Complete for Nondeterministic FPT time and Logarithmic Space",
+     "url": "https://arxiv.org/abs/2105.14882",
+     "authors": "Hans L. Bodlaender, Carla Groenland, Jesper Nederlof, Céline Swennenhuis",
+     "year": "2021",
+     "shows": "Develops the XNLP framework, notes de Vlas's XALP-completeness of perfect phylogeny, and lists Colored Cutwidth and Feasible Register Allocation only as candidate XNLP-complete problems."
+    }
+   ]
   }
  ],
  "lean4-phylo-combinatorics/gusfield2002": [
@@ -1402,7 +1627,18 @@
    "text": "Conjecture: the data-structure representing all solutions to the PPH problem will lead to a non-trivial upper bound on the number of distinct solutions.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 4 (Future work), pp. 172-174"
+   "state": "solved",
+   "at": "Section 4 (Future work), pp. 172-174",
+   "answer": "The number of PPH solutions is either zero or a power of two, 2^r with r < m, so at most 2^(m-1), and at most 2^(m-k) when k sites show both homozygous states; this is far fewer than the number of unconstrained phasings.",
+   "by": [
+    {
+     "title": "Haplotyping as Perfect Phylogeny: A Direct Approach",
+     "url": "https://doi.org/10.1089/10665270360688048",
+     "authors": "Vineet Bafna, Dan Gusfield, Giuseppe Lancia, Shibu Yooseph",
+     "year": "2003",
+     "shows": "Using a linear-space representation of all PPH solutions, it proves that the number of solutions is either 0 or exactly 2^r (r < m the number of edges of a spanning forest) and at most 2^(m-k) when k columns contain both a 0 and a 1, and states that this settles the bound sought in Gusfield 2002."
+    }
+   ]
   },
   {
    "id": "gusfield2002.5",
@@ -1441,14 +1677,50 @@
    "text": "Can the graph G_M on which the PPH algorithm rests, now its computational bottleneck, be built in o(nm²) time?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 8 (Conclusions and open problem), p. 339"
+   "state": "solved",
+   "at": "Section 8 (Conclusions and open problem), p. 339",
+   "answer": "Yes: G_M can be built in O(nm^(omega-1)) time with fast Boolean matrix multiplication, and building it is equivalent to Boolean matrix multiplication, so a much faster construction would need a faster matrix multiplication.",
+   "by": [
+    {
+     "title": "A Note on Efficient Computation of Haplotypes via Perfect Phylogeny",
+     "url": "https://doi.org/10.1089/cmb.2004.11.858",
+     "authors": "Vineet Bafna, Dan Gusfield, Sridhar Hannenhalli, Shibu Yooseph",
+     "year": "2004",
+     "shows": "Corollary 4 builds the genotype graph G_M in O(nm^(omega-1)) time (omega < 2.52 the Boolean matrix multiplication exponent), which is o(nm^2), and Lemma 5 shows that building G_M is as hard as Boolean matrix multiplication."
+    }
+   ]
   },
   {
    "id": "bafna2003.2",
    "text": "The authors conjecture that O(nm) time is achievable for their PPH algorithm.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 8 (Conclusions and open problem), p. 339"
+   "state": "partial",
+   "at": "Section 8 (Conclusions and open problem), p. 339",
+   "answer": "The PPH problem itself is solvable in O(nm) time by other algorithms (Ding, Filkov and Gusfield; Vijaya Satya and Mukherjee). For the Bafna et al. algorithm itself, O(nm) is not known and would require Boolean matrix multiplication faster than is known.",
+   "by": [
+    {
+     "title": "A Linear-Time Algorithm for the Perfect Phylogeny Haplotyping (PPH) Problem",
+     "url": "https://doi.org/10.1089/cmb.2006.13.522",
+     "authors": "Zhihong Ding, Vladimir Filkov, Dan Gusfield",
+     "year": "2006",
+     "shows": "Gives a deterministic O(nm) algorithm for the PPH problem, based on a shadow tree rather than on the graph G_M."
+    },
+    {
+     "title": "An Optimal Algorithm for Perfect Phylogeny Haplotyping",
+     "url": "https://doi.org/10.1089/cmb.2006.13.897",
+     "authors": "Ravi Vijaya Satya, Amar Mukherjee",
+     "year": "2006",
+     "shows": "Gives an O(nm) PPH algorithm (OPPH, FlexTree) that uses a column-sum ordering which the Bafna et al. algorithm ignores, and describes it as answering the conjecture that PPH is O(nm)."
+    },
+    {
+     "title": "A Note on Efficient Computation of Haplotypes via Perfect Phylogeny",
+     "url": "https://doi.org/10.1089/cmb.2004.11.858",
+     "authors": "Vineet Bafna, Dan Gusfield, Sridhar Hannenhalli, Shibu Yooseph",
+     "year": "2004",
+     "shows": "Shows that the first step of the Bafna et al. 2003 algorithm (building G_M) is equivalent to Boolean matrix multiplication, so speeding that algorithm up to O(nm + m^2), and hence O(nm), would need near-quadratic matrix multiplication."
+    }
+   ]
   }
  ],
  "lean4-phylo-combinatorics/chung2003": [
@@ -1509,7 +1781,25 @@
    "text": "What is the complexity of PH(∗, 2) and MPPH(∗, 2), i.e. Of Parsimony Haplotyping and Minimum Perfect Phylogeny Haplotyping with at most two 2s per column (possibly approached through the variants whose compatibility graph is a sum of q cliques for small q)?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5 (Conclusion), p. 311; also Section 1.1, p. 302, and Section 3, p. 306"
+   "state": "partial",
+   "at": "Section 5 (Conclusion), p. 311; also Section 1.1, p. 302, and Section 3, p. 306",
+   "answer": "PH(*,2) is polynomial on several structured classes of compatibility graphs, but its general complexity is still open, as is that of MPPH(*,2), for which only the clique case is known.",
+   "by": [
+    {
+     "title": "Graphs of separability at most 2",
+     "url": "https://doi.org/10.1016/j.dam.2011.01.016",
+     "authors": "Ferdinando Cicalese, Martin Milanič",
+     "year": "2012",
+     "shows": "Characterizes the compatibility graphs of (*,2)-bounded instances as the graphs of separability at most 2, built from cliques and cycles by pasting along edges, and shows that for them bounded treewidth is equivalent to bounded clique number; with their 2008 report this makes PH(*,2) polynomial on compatibility graphs of bounded treewidth."
+    },
+    {
+     "title": "Tractable Cases of (*,2)-Bounded Parsimony Haplotyping",
+     "url": "https://doi.org/10.1109/tcbb.2014.2352031",
+     "authors": "Judith Keijsper, Tim Oosterwijk",
+     "year": "2015",
+     "shows": "Proves PH(*,2) polynomial-time solvable when the compatibility graph is pasted along a bounded number of edges from cliques, trees and circuits (or graphs of bounded clique number), and leaves the general PH(*,2) open."
+    }
+   ]
   },
   {
    "id": "vaniersel2008.2",
@@ -1606,7 +1896,18 @@
    "text": "Exploit Theorem 4 (the legal-minimal-separator characterization of three-state perfect phylogeny without missing data) to construct a three-state perfect phylogeny, when one exists, in the same time bound as the algorithms of Dress and Steel (1993) and Kannan and Warnow (1997).",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 4.1.1 (The special case of three states and no missing data), p. 392"
+   "state": "solved",
+   "at": "Section 4.1.1 (The special case of three states and no missing data), p. 392",
+   "answer": "A three-state perfect phylogeny can be built from the minimal separators of the partition intersection graph in O(nm^2) time, matching the earlier three-state algorithms.",
+   "by": [
+    {
+     "title": "Constructing perfect phylogenies and proper triangulations for three-state characters",
+     "url": "https://doi.org/10.1186/1748-7188-7-26",
+     "authors": "Rob Gysel, Fumei Lam, Dan Gusfield",
+     "year": "2012",
+     "shows": "Uses the legal-minimal-separator approach on the partition intersection graph to construct a three-state perfect phylogeny, when one exists, in O(nm^2) time, the bound of the Dress-Steel and Kannan-Warnow algorithms."
+    }
+   ]
   },
   {
    "id": "gusfield2010.2",

@@ -7156,14 +7156,50 @@
    "text": "Is there an approximation algorithm for tree alignment on arbitrary trees that labels internal nodes with Steiner sequences from leaf sets of size 3 and achieves a performance ratio better than 2?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 4 (Open problems), p. 365"
+   "state": "partial",
+   "at": "Section 4 (Open problems), p. 365",
+   "answer": "On binary trees, Wang and Gusfield's approximation scheme with its smallest components labels each internal node with a leaf sequence or with an optimal median of three leaf sequences (a Steiner sequence of a leaf set of size at most 3), and it stays within 1.75 of the optimum in O(kdn^3) time. For trees with nodes of higher degree, no algorithm with such labels and a ratio below 2 is known.",
+   "by": [
+    {
+     "title": "Improved Approximation Algorithms for Tree Alignment",
+     "url": "https://doi.org/10.1006/jagm.1997.0882",
+     "authors": "Lusheng Wang, Dan Gusfield",
+     "year": "1997",
+     "shows": "Gives an approximation scheme that, on binary trees with t = 2, optimally labels local components by aligning three sequences at a time (time O(kdn^3)) and guarantees a ratio of 1.75, with the analysis carried over to regular deg-ary trees."
+    },
+    {
+     "title": "A More Efficient Approximation Scheme for Tree Alignment",
+     "url": "https://doi.org/10.1137/S0097539796313507",
+     "authors": "Lusheng Wang, Tao Jiang, Dan Gusfield",
+     "year": "2000",
+     "shows": "Refines the partition into overlapping constant-size components and obtains an improved approximation ratio for each component size (for example ratio 1.6 in O(kdn^4) time)."
+    }
+   ]
   },
   {
    "id": "ravi1998.3",
    "text": "Is there a method for bottleneck tree-alignment under unit-cost edit operations, perhaps avoiding dynamic programming, that uses considerably less time and space than the exact dynamic-programming algorithm?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 4 (Open problems), p. 365"
+   "state": "partial",
+   "at": "Section 4 (Open problems), p. 365",
+   "answer": "No faster exact method has been found, but two limits are now known: the problem is NP-complete on binary trees under a metric, and under SETH no algorithm under edit distance runs in O(n^(k-epsilon)) time. The gap between n^k and the n^(2k) of the known dynamic programming on stars is still open, and on general trees even an n^(2k) algorithm is not known.",
+   "by": [
+    {
+     "title": "On the bottleneck tree alignment problems",
+     "url": "https://doi.org/10.1016/j.ins.2010.02.008",
+     "authors": "Yen Hung Chen, Chuan Yi Tang",
+     "year": "2010",
+     "shows": "Proves that bottleneck tree alignment is NP-complete even when the tree is binary and the distance is a metric, and gives exact algorithms for the lifted version in special cases and an approximation whose bound depends on the tree height."
+    },
+    {
+     "title": "The Fine-Grained Complexity of Median and Center String Problems Under Edit Distance",
+     "url": "https://doi.org/10.4230/LIPIcs.ESA.2020.61",
+     "authors": "Gary Hoppenworth, Jason W. Bentley, Daniel Gibney, Sharma V. Thankachan",
+     "year": "2020",
+     "shows": "Proves that, unless SETH fails, k-center string under edit distance (bottleneck tree alignment on a star) has no O(n^(k-epsilon)) algorithm, a lower bound that carries over to k-bottleneck tree alignment, while the best known algorithm on stars takes O(n^(2k))."
+    }
+   ]
   }
  ],
  "lean4-phylo-alignment/kobayashi1998": [
@@ -7376,14 +7412,36 @@
    "text": "Can the reduction be generalized to prove NP-completeness of the decision version of multiple sequence alignment under further restrictions on the SP-score matrices?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5 (Conclusions), p. 78"
+   "state": "solved",
+   "at": "Section 5 (Conclusions), p. 78",
+   "answer": "The approach was generalized as hoped: NP-hardness of SP multiple alignment now holds for every metric scoring matrix over any alphabet with at least two letters.",
+   "by": [
+    {
+     "title": "Settling the Intractability of Multiple Alignment",
+     "url": "https://doi.org/10.1089/cmb.2006.13.1323",
+     "authors": "Isaac Elias",
+     "year": "2006",
+     "shows": "Building on the ideas of Bonizzoni and Della Vedova's reduction, proves that multiple alignment with SP-score is NP-hard for every metric over binary or larger alphabets, including the unit metric, and likewise for star and tree alignment."
+    }
+   ]
   },
   {
    "id": "bonizzoni2001.2",
    "text": "Conjecture: multiple sequence alignment remains NP-hard for the SP-score in which distinct letters are at distance 1 and the space is at distance 2 from every other letter, a metric that is also an ultrametric.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5 (Conclusions), p. 78"
+   "state": "solved",
+   "at": "Section 5 (Conclusions), p. 78",
+   "answer": "The conjecture holds: SP multiple alignment is NP-hard for every symbol metric, in particular for the one with letter distance 1 and space distance 2.",
+   "by": [
+    {
+     "title": "Settling the Intractability of Multiple Alignment",
+     "url": "https://doi.org/10.1089/cmb.2006.13.1323",
+     "authors": "Isaac Elias",
+     "year": "2006",
+     "shows": "Proves that multiple alignment with SP-score is NP-hard for all metrics over binary or larger alphabets (Theorem 2.1), which includes the metric with distance 1 between distinct letters and distance 2 between a letter and the space."
+    }
+   ]
   },
   {
    "id": "bonizzoni2001.3",
@@ -7413,7 +7471,18 @@
    "text": "Can the tight 3(n/2π)^{2/3}+O(n^{1/3} log n) bound on the number of optimality regions for two sequences, proved for an unbounded alphabet, be extended to fixed-size alphabets? (The authors suspect not; their best binary-alphabet bound is Ω(√n).)",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "End of Section 3 (Exact bounds with an unbounded alphabet), p. 191; see also Section 1, p. 182"
+   "state": "partial",
+   "at": "End of Section 3 (Exact bounds with an unbounded alphabet), p. 191; see also Section 1, p. 182",
+   "answer": "Contrary to the authors' suspicion, the n^(2/3) order of the bound does extend to the binary alphabet; whether the exact leading constant 3/(2 pi)^(2/3) is reached over a fixed alphabet is not settled, since the binary construction gives a constant about 2^(5/3) times smaller.",
+   "by": [
+    {
+     "title": "Lower bounds for optimal alignments of binary sequences",
+     "url": "https://doi.org/10.1016/j.dam.2009.06.028",
+     "authors": "Cynthia Vinzant",
+     "year": "2009",
+     "shows": "Constructs binary sequences of length n with 3/(2^(7/3) pi^(2/3)) n^(2/3) + O(n^(1/3) log n) optimality regions, so the maximum over binary strings is Theta(n^(2/3)), matching the order of the unbounded-alphabet bound but with a smaller leading constant."
+    }
+   ]
   },
   {
    "id": "fernandezbaca2002.2",
