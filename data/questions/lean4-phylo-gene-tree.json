@@ -72,7 +72,25 @@
    "text": "Resolve the branching order among man, chimpanzee and gorilla: the maximum likelihood tree makes the chimpanzee man's closest relative, but the alternative orders cannot be completely ruled out.",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Section 3 (Evolution of Hominoidea), p. 4"
+   "state": "solved",
+   "at": "Section 3 (Evolution of Hominoidea), p. 4",
+   "answer": "Genome-scale data settle that the chimpanzee (with the bonobo) is the closest living relative of humans; the alternative branching orders seen at single loci are explained by incomplete lineage sorting in a large ancestral population.",
+   "by": [
+    {
+     "title": "Genomic divergences between humans and other hominoids and the effective population size of the common ancestor of humans and chimpanzees",
+     "url": "https://doi.org/10.1086/318206",
+     "authors": "Feng-Chi Chen, Wen-Hsiung Li",
+     "year": "2001",
+     "shows": "With 53 autosomal intergenic segments (24,234 bp) sequenced in human, chimpanzee, gorilla and orangutan, the concatenated tree supports the Homo-Pan clade with 100% bootstrap, while 42% of single segments disagree because of a large ancestral population."
+    },
+    {
+     "title": "Insights into hominid evolution from the gorilla genome sequence",
+     "url": "https://doi.org/10.1038/nature10842",
+     "authors": "Aylwyn Scally et al.",
+     "year": "2012",
+     "shows": "Whole-genome comparison of all great ape genera places the human-chimpanzee split near 6 Ma and the human-chimpanzee-gorilla split near 10 Ma, with gorilla closer to human or chimpanzee in only 30% of the genome, as incomplete lineage sorting."
+    }
+   ]
   },
   {
    "id": "hasegawa1984.2",
@@ -104,7 +122,25 @@
    "text": "Does the Newton–Raphson branch-length optimization (using analytic first and second derivatives of the likelihood) that replaces dnaml's EM step always converge to the true optimum? No guarantee is known, though it works in practice.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Algorithm, Improving performance, p. 42"
+   "state": "partial",
+   "at": "Algorithm, Improving performance, p. 42",
+   "answer": "Multiple likelihood maxima mean that branch-by-branch optimization cannot be guaranteed to find the global optimum in general; a convergence guarantee exists only for coordinate maximization on model-generated two-state data started near the truth, and no result covers the Newton-Raphson scheme of fastDNAml as such.",
+   "by": [
+    {
+     "title": "Multiple Maxima of Likelihood in Phylogenetic Trees: An Analytic Approach",
+     "url": "https://doi.org/10.1093/oxfordjournals.molbev.a026252",
+     "authors": "Benny Chor, Michael D. Hendy, Barbara R. Holland, David Penny",
+     "year": "2000",
+     "shows": "Shows analytically that the likelihood of a fixed tree as a function of its branch lengths can have several local maxima, so no local branch-length optimizer can be guaranteed in general to reach the global optimum."
+    },
+    {
+     "title": "Sample Complexity of Branch-length Estimation by Maximum Likelihood",
+     "url": "https://proceedings.mlr.press/v267/clancy25a.html",
+     "authors": "David Clancy Jr., Hanbaek Lyu, Sebastien Roch",
+     "year": "2025",
+     "shows": "Under the two-state symmetric model deep inside the Kesten-Stigum regime and with polynomially many sites, the log-likelihood is strongly concave near the true branch lengths with high probability, and coordinate maximization from a close enough start converges exponentially fast to the maximum-likelihood estimate."
+    }
+   ]
   },
   {
    "id": "fastdnaml.2",
@@ -162,28 +198,100 @@
    "text": "Prove or disprove the morphologically unexpected close relationship of Dama to Antilocapra americana (pronghorn) found in the cytochrome b ProtML tree.",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Section 5.1.4 (Phylogeny of Artiodactyla), p. 107"
+   "state": "solved",
+   "at": "Section 5.1.4 (Phylogeny of Artiodactyla), p. 107",
+   "answer": "The Dama-pronghorn grouping is disproved: Dama is a deer of the tribe Cervini, and complete cytochrome b sequences of more deer already place it inside a monophyletic Cervidae, apart from the pronghorn.",
+   "by": [
+    {
+     "title": "New phylogenetic perspectives on the Cervidae (Artiodactyla) are provided by the mitochondrial cytochrome b gene",
+     "url": "https://doi.org/10.1098/rspb.1998.0362",
+     "authors": "Ettore Randi, Nadia Mucci, Massimo Pierpaoli, Emmanuel Douzery",
+     "year": "1998",
+     "shows": "Complete cytochrome b of eleven deer including Dama dama, rooted with Tragulidae, Antilocapridae, Giraffidae and Bovidae, recovers a monophyletic Cervidae with Dama in the Eurasian Cervinae clade, not with the pronghorn."
+    },
+    {
+     "title": "Mitochondrial and nuclear phylogenies of Cervidae (Mammalia, Ruminantia): Systematics, morphology, and biogeography",
+     "url": "https://doi.org/10.1016/j.ympev.2006.02.017",
+     "authors": "Clement Gilbert, Anne Ropiquet, Alexandre Hassanin",
+     "year": "2006",
+     "shows": "Two mitochondrial genes and two nuclear introns for 25 deer species give strongly supported intergeneric relationships, placing Dama in the tribe Cervini with Cervus, Axis and Rucervus."
+    },
+    {
+     "title": "The systematics of the Cervidae: a total evidence approach",
+     "url": "https://doi.org/10.7717/peerj.8114",
+     "authors": "Nicola S. Heckeberg",
+     "year": "2020",
+     "shows": "Mitochondrial genomes and five nuclear markers for 50 extant cervids place Dama dama and D. mesopotamica as sisters within Cervini, sister to the clade of Cervus, Rusa, Elaphurus and Rucervus eldii."
+    }
+   ]
   },
   {
    "id": "molphy.6",
    "text": "Settle whether Cratogeomys is monophyletic, or whether C. Merriami is an outgroup to the other pocket gophers as in the ProtML tree.",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Section 5.1.5 (Phylogeny of Rodentia), p. 107"
+   "state": "partial",
+   "at": "Section 5.1.5 (Phylogeny of Rodentia), p. 107",
+   "answer": "Mitochondrial analyses of the whole family recover each geomyine genus and subgenus, Cratogeomys included, as a strongly supported monophyletic group, and C. merriami is classed within the castanops species group of Cratogeomys, against the ProtML placement of C. merriami outside all other pocket gophers; the molecular evidence on the genus is mitochondrial only.",
+   "by": [
+    {
+     "title": "Genus-level review of pocket gophers in the family Geomyidae",
+     "url": "https://doi.org/10.12933/therya-25-6153",
+     "authors": "Sergio Ticul Álvarez-Castañeda, Cintya A. Segura-Trujillo",
+     "year": "2025",
+     "shows": "Phylogenetic analyses of all GenBank cytochrome b (47 species) and COI (33 species) sequences of Geomyidae recover every genus and subgenus of the tribe Geomyini as a distinct monophyletic group with very strong support, while calling for a multi-locus revision."
+    }
+   ]
   },
   {
    "id": "molphy.7",
    "text": "Clarify, with different genes, the relationships among Falconiformes, Ciconiiformes, Pelecaniformes, Phoenicopteriformes and Gruiformes, which cytochrome b leaves unresolved.",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Section 5.1.9 (Phylogeny of Aves), p. 110"
+   "state": "partial",
+   "at": "Section 5.1.9 (Phylogeny of Aves), p. 110",
+   "answer": "Multi-locus and genome data have sorted out the main groupings (falcons apart from hawks, flamingos with grebes, herons, ibises and pelicans together), but the order of the deep Neoaves branches linking these groups still differs between genome-scale studies.",
+   "by": [
+    {
+     "title": "A Phylogenomic Study of Birds Reveals Their Evolutionary History",
+     "url": "https://doi.org/10.1126/science.1157704",
+     "authors": "Shannon J. Hackett et al.",
+     "year": "2008",
+     "shows": "Nineteen nuclear loci for 169 species give a robust phylogeny that corroborates the flamingo-grebe grouping and other interordinal relationships, splitting the traditional Falconiformes, Ciconiiformes and Pelecaniformes."
+    },
+    {
+     "title": "Whole-genome analyses resolve early branches in the tree of life of modern birds",
+     "url": "https://doi.org/10.1126/science.1253451",
+     "authors": "Erich D. Jarvis et al.",
+     "year": "2014",
+     "shows": "Genome-scale data for 48 birds resolve the early Neoaves branches that hold these orders."
+    },
+    {
+     "title": "Complexity of avian evolution revealed by family-level genomes",
+     "url": "https://doi.org/10.1038/s41586-024-07323-1",
+     "authors": "Josefin Stiller et al.",
+     "year": "2024",
+     "shows": "Genomes of 363 species from 218 families give a well-supported tree but marked discordance, and some recalcitrant deep nodes of Neoaves remain unresolved."
+    }
+   ]
   },
   {
    "id": "molphy.8",
    "text": "Determine whether the New World quail groups with the guinea fowl, or whether the coupled lysozyme amino acid replacements arose independently (convergently) in two lineages of Galliformes.",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Section 5.1.10 (Phylogeny of Galliformes), p. 111"
+   "state": "solved",
+   "at": "Section 5.1.10 (Phylogeny of Galliformes), p. 111",
+   "answer": "New World quail (Odontophoridae) are sister to Phasianidae, with guineafowl (Numididae) outside them, so the two do not form a clade: the lysozyme residues they share either arose twice or arose once and reverted in Phasianidae.",
+   "by": [
+    {
+     "title": "Assessing Phylogenetic Relationships among Galliformes: A Multigene Phylogeny with Expanded Taxon Sampling in Phasianidae",
+     "url": "https://doi.org/10.1371/journal.pone.0064312",
+     "authors": "Ning Wang, Rebecca T. Kimball, Edward L. Braun, Bin Liang, Zhengwang Zhang",
+     "year": "2013",
+     "shows": "Concatenated and species-tree analyses of multiple nuclear and mitochondrial loci strongly support the branching order Megapodiidae, Cracidae, Numididae, then Odontophoridae sister to Phasianidae, so the New World quail do not group with the guineafowl."
+    }
+   ]
   }
  ],
  "lean4-phylo-gene-tree/paml": [
@@ -511,7 +619,18 @@
    "text": "Whether maximum average likelihood can be calculated efficiently, in polynomial time, on a single tree.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Introduction, p. 10516"
+   "state": "partial",
+   "at": "Introduction, p. 10516",
+   "answer": "A preprint shows that maximum (average) likelihood on a single tree can be approximated within any fixed factor 1+epsilon in polynomial time under the CFN model, and that a fully polynomial scheme is unlikely; whether the exact optimum can be computed in polynomial time is still not settled.",
+   "by": [
+    {
+     "title": "Small Maximum Likelihood on Fixed Cavender-Farris-Neyman Trees: An Approximation Scheme and Limits to Fully Polynomial Approximation",
+     "url": "https://arxiv.org/abs/2611.15784",
+     "authors": "Mohammad-Hadi Foroughmand-Araabi, Sama Goliaei",
+     "year": "2026",
+     "shows": "For the two-state CFN model on a fixed binary tree, gives a deterministic polynomial-time approximation scheme for the maximum likelihood over edge parameters, and shows that an FPTAS returning feasible rational edge probabilities would imply RP = NP; deterministic NP-hardness of the exact problem is left open."
+    }
+   ]
   },
   {
    "id": "lemmon2002.2",
@@ -624,7 +743,25 @@
    "text": "Is phylogenetic inference under the maximum likelihood criterion NP-hard? It is believed to be, but this had not been demonstrated because of the mathematical complexity of the model.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 1 (Introduction), p. 1"
+   "state": "solved",
+   "at": "Section 1 (Introduction), p. 1",
+   "answer": "Maximum-likelihood tree reconstruction is NP-hard (Chor and Tuller; Roch), so the belief stated in the paper is proved.",
+   "by": [
+    {
+     "title": "Finding a Maximum Likelihood Tree Is Hard",
+     "url": "https://doi.org/10.1145/1183907.1183909",
+     "authors": "Benny Chor, Tamir Tuller",
+     "year": "2006",
+     "shows": "Proves by a reduction from an approximation version of vertex cover that finding the maximum-likelihood tree is NP-hard under the Neyman two-state model, extending to Jukes-Cantor and richer models."
+    },
+    {
+     "title": "A Short Proof that Phylogenetic Tree Reconstruction by Maximum Likelihood Is Hard",
+     "url": "https://doi.org/10.1109/TCBB.2006.4",
+     "authors": "Sebastien Roch",
+     "year": "2006",
+     "shows": "Gives a short reduction from the hardness of approximating parsimony showing that maximum-likelihood tree reconstruction is NP-hard, even to approximate within some constant ratio."
+    }
+   ]
   },
   {
    "id": "stamatakis2005-program.2",
@@ -663,7 +800,32 @@
    "text": "Are there approximation algorithms for log-likelihood on general inputs, for instance a constant-factor one as exists for parsimony (none is known)?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5 (Discussion and Conclusion), p. i104; also Section 1, p. i97"
+   "state": "claimed",
+   "at": "Section 5 (Discussion and Conclusion), p. i104; also Section 1, p. i97",
+   "answer": "Constant-factor approximations are published for ancestral maximum likelihood, and a 2026 preprint claims constant-factor approximations (4, and 2 ln 4 + epsilon) for the usual log-likelihood under symmetric models by transferring them; no peer-reviewed result yet gives one for maximum likelihood itself.",
+   "by": [
+    {
+     "title": "Small Maximum Likelihood on Fixed Cavender-Farris-Neyman Trees: An Approximation Scheme and Limits to Fully Polynomial Approximation",
+     "url": "https://arxiv.org/abs/2611.15784",
+     "authors": "Mohammad-Hadi Foroughmand-Araabi, Sama Goliaei",
+     "year": "2026",
+     "shows": "Derives polynomial-time constant-factor approximations of the negative log-likelihood over all topologies and edge parameters for symmetric models (factor 4 from the spanning-tree method for ancestral reconstruction, and 2 ln 4 + epsilon via Steiner-tree approximation), by bounding marginal likelihood against ancestral likelihood within a factor two."
+    },
+    {
+     "title": "Reconstruction of Ancestral Genomic Sequences Using Likelihood",
+     "url": "https://doi.org/10.1089/cmb.2006.0101",
+     "authors": "Isaac Elias, Tamir Tuller",
+     "year": "2007",
+     "shows": "Gives a factor-2 log-likelihood approximation and a PTAS for ancestral maximum likelihood (ancestral sequences and edge lengths jointly), with the tree known or unknown; this is the related ancestral form, not the marginal likelihood."
+    },
+    {
+     "title": "Approximate Maximum Parsimony and Ancestral Maximum Likelihood",
+     "url": "https://doi.org/10.1109/TCBB.2008.13",
+     "authors": "Noga Alon, Benny Chor, Fabio Pardi, Anat Rapoport",
+     "year": "2010",
+     "shows": "Casts ancestral maximum likelihood as a Steiner tree problem and obtains a 16/9 approximation ratio for it."
+    }
+   ]
   },
   {
    "id": "chor2005.3",
@@ -677,28 +839,79 @@
    "text": "Identify regions of the sequence space where ML reconstruction is tractable.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5 (Discussion and Conclusion), p. i104"
+   "state": "partial",
+   "at": "Section 5 (Discussion and Conclusion), p. i104",
+   "answer": "On data generated under a symmetric model with bounded, discretized branch lengths and long enough sequences, polynomial-time methods return the maximum-likelihood tree with high probability, without certifying it; this is an average-case regime, not a class of inputs on which ML is solved exactly in the worst case.",
+   "by": [
+    {
+     "title": "Phase transition in the sample complexity of likelihood-based phylogeny inference",
+     "url": "https://doi.org/10.1007/s00440-017-0793-x",
+     "authors": "Sebastien Roch, Allan Sly",
+     "year": "2017",
+     "shows": "For data generated under the r-state symmetric model on a tree with bounded, discretized branch lengths and sequences of the required (polynomial, or logarithmic below the Kesten-Stigum threshold) length, the maximum-likelihood tree coincides with high probability with the output of polynomial-time methods, so ML is computable efficiently on such random data."
+    }
+   ]
   },
   {
    "id": "chor2005.5",
    "text": "What is the computational complexity of finding optimal edge lengths when the sequences and the unweighted tree are given?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5 (Discussion and Conclusion), p. i104"
+   "state": "partial",
+   "at": "Section 5 (Discussion and Conclusion), p. i104",
+   "answer": "A 2026 preprint shows that small ML under the two-state model has a polynomial-time approximation scheme but, unless RP = NP, no fully polynomial one; the exact complexity of finding optimal edge lengths is still not pinned down.",
+   "by": [
+    {
+     "title": "Small Maximum Likelihood on Fixed Cavender-Farris-Neyman Trees: An Approximation Scheme and Limits to Fully Polynomial Approximation",
+     "url": "https://arxiv.org/abs/2611.15784",
+     "authors": "Mohammad-Hadi Foroughmand-Araabi, Sama Goliaei",
+     "year": "2026",
+     "shows": "For the CFN model on a given binary tree, gives a deterministic PTAS for optimal edge parameters and shows that an FPTAS returning feasible rational edge probabilities would imply RP = NP; it notes that the reduction is randomized and does not establish deterministic NP-hardness."
+    }
+   ]
   },
   {
    "id": "chor2005.6",
    "text": "Prove performance guarantees for local search (EM, hill climbing) for edge-length optimization, whose worst-case correctness multiple likelihood maxima put in doubt.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5 (Discussion and Conclusion), p. i104"
+   "state": "partial",
+   "at": "Section 5 (Discussion and Conclusion), p. i104",
+   "answer": "Coordinate maximization of branch lengths has a proved guarantee on model-generated two-state data with short branches and polynomially many sites, when started near the true parameters; multiple likelihood maxima rule out a guarantee for arbitrary data and starting points.",
+   "by": [
+    {
+     "title": "Sample Complexity of Branch-length Estimation by Maximum Likelihood",
+     "url": "https://proceedings.mlr.press/v267/clancy25a.html",
+     "authors": "David Clancy Jr., Hanbaek Lyu, Sebastien Roch",
+     "year": "2025",
+     "shows": "For two-state symmetric data on a binary tree deep inside the Kesten-Stigum regime with polynomially many sites, the log-likelihood is strongly concave and smooth near the true branch parameters with high probability, and coordinate maximization from a close enough start converges exponentially fast to the MLE."
+    },
+    {
+     "title": "Likelihood landscape of binary latent model on a tree",
+     "url": "https://arxiv.org/abs/2501.17622",
+     "authors": "David Clancy Jr., Hanbaek Lyu, Sebastien Roch",
+     "year": "2025",
+     "shows": "Proves that, sufficiently deep inside the reconstruction regime, the population log-likelihood of the CFN model is strongly concave and smooth in a box around the true parameter whose size does not depend on the tree, so coordinate maximization converges exponentially fast to an O(1/sqrt(m))-consistent MLE."
+    }
+   ]
   },
   {
    "id": "chor2005.7",
    "text": "Is the exponential upper bound (Steel and Székely) on the sample size for ML to recover the generating tree tight, so that ML reconstruction may be hard even for tree-induced data, or does a polynomial sample size suffice?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5 (Discussion and Conclusion), p. i104"
+   "state": "solved",
+   "at": "Section 5 (Discussion and Conclusion), p. i104",
+   "answer": "The exponential bound is not tight: for symmetric models with bounded, discretized branch lengths, polynomially long sequences suffice for ML to recover the tree, and logarithmically long ones when branches are below the Kesten-Stigum threshold.",
+   "by": [
+    {
+     "title": "Phase transition in the sample complexity of likelihood-based phylogeny inference",
+     "url": "https://doi.org/10.1007/s00440-017-0793-x",
+     "authors": "Sebastien Roch, Allan Sly",
+     "year": "2017",
+     "shows": "Proves that under the r-state symmetric model with bounded, discretized branch lengths the sequence length ML needs to recover the tree grows at most polynomially in the number of tips, and only logarithmically below the Kesten-Stigum threshold, matching the information-theoretic lower bound up to constants; the Steel-Szekely exponential bound is not tight."
+    }
+   ]
   }
  ],
  "lean4-phylo-gene-tree/raxml-iii": [
@@ -730,7 +943,25 @@
    "text": "Identify regions of inputs where ML reconstruction is tractable.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Concluding Remarks and Further Research), p. 743"
+   "state": "partial",
+   "at": "Section 6 (Concluding Remarks and Further Research), p. 743",
+   "answer": "On data generated under the CFN or r-state symmetric model with bounded, discretized branch lengths and sequences above the sequence-length requirement, polynomial-time methods return the ML topology with high probability (Roch and Sly), without certifying ML on a given input. For the CFN model on balanced trees deep in the Kesten-Stigum regime, coordinate maximization started near the true branch lengths converges fast to the likelihood's maximizer in a box around them (Clancy, Lyu and Roch). A description of the inputs on which ML is tractable is lacking.",
+   "by": [
+    {
+     "title": "Phase transition in the sample complexity of likelihood-based phylogeny inference",
+     "url": "https://doi.org/10.1007/s00440-017-0793-x",
+     "authors": "Sebastien Roch, Allan Sly",
+     "year": "2017",
+     "shows": "On data generated under the CFN/r-state symmetric model with sequences above its (logarithmic or polynomial) sequence-length bound, existing polynomial-time reconstruction methods return the ML tree with high probability, so ML is computable efficiently on such random inputs."
+    },
+    {
+     "title": "Sample Complexity of Branch-length Estimation by Maximum Likelihood",
+     "url": "https://arxiv.org/abs/2507.22038",
+     "authors": "David Clancy, Hanbaek Lyu, Sebastien Roch",
+     "year": "2025",
+     "shows": "For the two-state symmetric model on a balanced binary tree deep in the Kesten-Stigum regime with polynomially many samples, the branch-length log-likelihood is strongly concave and smooth near the truth with high probability, and coordinate maximization started close enough converges exponentially fast to the MLE."
+    }
+   ]
   },
   {
    "id": "chor2006.3",
@@ -744,7 +975,25 @@
    "text": "Prove performance guarantees for local search (EM, hill climbing) for small ML, whose worst-case correctness multiple likelihood maxima put in doubt.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Concluding Remarks and Further Research), p. 743"
+   "state": "partial",
+   "at": "Section 6 (Concluding Remarks and Further Research), p. 743",
+   "answer": "Under the two-state model on trees deep in the Kesten-Stigum regime, with enough sites (polynomially many for balanced trees), coordinate maximization started within O(delta) of the true branch lengths is proved to converge exponentially fast, with high probability, to the likelihood's maximizer in a box around them (Clancy, Lyu and Roch). One-dimensional branch-length likelihoods have at most one stationary point under binary, JC and F81 models but can have several local maxima under K2P (Dinh and Matsen). No guarantee is known for EM or for worst-case inputs.",
+   "by": [
+    {
+     "title": "Sample Complexity of Branch-length Estimation by Maximum Likelihood",
+     "url": "https://arxiv.org/abs/2507.22038",
+     "authors": "David Clancy, Hanbaek Lyu, Sebastien Roch",
+     "year": "2025",
+     "shows": "For the two-state symmetric model on a balanced binary tree deep in the Kesten-Stigum regime with polynomially many samples, the branch-length log-likelihood is strongly concave and smooth near the truth with high probability, and coordinate maximization started close enough converges exponentially fast to the MLE."
+    },
+    {
+     "title": "The shape of the one-dimensional phylogenetic likelihood function",
+     "url": "https://doi.org/10.1214/16-AAP1240",
+     "authors": "Vu Dinh, Frederick A. Matsen IV",
+     "year": "2017",
+     "shows": "With all but one branch length fixed, the likelihood has at most one stationary point (the ML branch length) under all binary models, Jukes-Cantor and F81, so each coordinate step of hill climbing is well posed; under K2P the one-dimensional likelihood can have several local maxima."
+    }
+   ]
   }
  ],
  "lean4-phylo-gene-tree/raxml": [
@@ -1120,7 +1369,32 @@
    "text": "Find time-parameterized transducers that solve the transducer Chapman–Kolmogorov equation T_t T_u ≡ T_{t+u} and so may be appropriate for Felsenstein recursions.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 3.10 (Chapman-Kolmogorov equation), p. 63"
+   "state": "partial",
+   "at": "Section 3.10 (Chapman-Kolmogorov equation), p. 63",
+   "answer": "Approximate solutions of the transducer Chapman-Kolmogorov equation for multi-residue indel models are derived systematically as three-state pair HMMs whose transition probabilities follow differential equations (Holmes 2020, with TKF91 as an exact case; De Maio 2021). Among indel models on plain strings only TKF91 is solved exactly; exact time-parameterized transducers for multi-residue indel models are unknown.",
+   "by": [
+    {
+     "title": "A Model of Indel Evolution by Finite-State, Continuous-Time Machines",
+     "url": "https://doi.org/10.1534/genetics.120.303630",
+     "authors": "Ian H. Holmes",
+     "year": "2020",
+     "shows": "Derives ODEs for a coarse-grained pair HMM that approximately solves the transducer Chapman-Kolmogorov equation F(t)G(dt) = F(t+dt) for multi-residue (geometric-length) indel models, recovering TKF91 exactly for single-residue indels; it states that TKF91 is the only exactly solved model."
+    },
+    {
+     "title": "The Cumulative Indel Model: Fast and Accurate Statistical Evolutionary Alignment",
+     "url": "https://doi.org/10.1093/sysbio/syaa050",
+     "authors": "Nicola De Maio",
+     "year": "2021",
+     "shows": "Approximates the finite-time behaviour of the geometric-length indel model by a pair HMM whose time-dependent parameters follow differential equations."
+    },
+    {
+     "title": "Parameterizing sequence alignment with an explicit evolutionary model",
+     "url": "https://doi.org/10.1186/s12859-015-0832-5",
+     "authors": "Elena Rivas, Sean R. Eddy",
+     "year": "2015",
+     "shows": "Proves that the indel model with geometrically distributed event lengths has no geometric (affine) finite-time solution, and identifies other continuous-time indel models whose finite-time distributions are affine three-state pair HMMs."
+    }
+   ]
   },
   {
    "id": "westesson2011.3",
@@ -1847,7 +2121,25 @@
    "text": "Resolve the inference problems exposed by the singularities of the likelihood surface of the branching Brownian-motion model, for which no fully satisfactory solution exists.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "section 'Details of the Methodology', 'Estimation based on maximum likelihood', p. 561"
+   "state": "solved",
+   "at": "section 'Details of the Methodology', 'Estimation based on maximum likelihood', p. 561",
+   "answer": "The singularities came from estimating the ancestral phenotypes at the forks. The likelihood of the tree form and fork times alone, with the initial population removed by a marginal-likelihood argument, has no singularities except in the trivial case of two tips with identical phenotypes in all characters, and maximum likelihood for the Brownian-motion tree model works on it (Felsenstein 1973).",
+   "by": [
+    {
+     "title": "Maximum-Likelihood Estimation of Evolutionary Trees from Continuous Characters",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1762641/",
+     "authors": "Joseph Felsenstein",
+     "year": "1973",
+     "shows": "Shows the singularities arise from estimating the phenotypes at the forks; dropping them (and integrating out the root, a marginal likelihood) gives a likelihood surface without singularities on which ordinary maximum-likelihood estimation of the Brownian-motion tree is possible."
+    },
+    {
+     "title": "Estimation of the Branch Points of a Branching Diffusion Process",
+     "url": "https://doi.org/10.1111/j.2517-6161.1970.tb00828.x",
+     "authors": "A. W. F. Edwards",
+     "year": "1970",
+     "shows": "Shows that the singularities disappear once likelihood is kept distinct from conditional probability, conceding that the function maximised in 1967 was not the likelihood."
+    }
+   ]
   },
   {
    "id": "cavallisforza1967.8",
@@ -1868,14 +2160,50 @@
    "text": "What is the likelihood surface for the node times of a tree on n populations chosen at random from a randomly generated (Yule) tree on m ≥ n populations?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "section 'Details of the Methodology', 'Estimation based on maximum likelihood', p. 562"
+   "state": "solved",
+   "at": "section 'Details of the Methodology', 'Estimation based on maximum likelihood', p. 562",
+   "answer": "The law of the node times of a random sample of tips from a Yule or birth-death tree is known: under Bernoulli sampling the times are order statistics of iid draws from an explicit kernel depending on the sampling fraction, under uniform sampling of n of m tips its density is derived and the depths are not iid; it is not uniform.",
+   "by": [
+    {
+     "title": "Bayesian Phylogenetic Inference Using DNA Sequences: A Markov Chain Monte Carlo Method",
+     "url": "https://doi.org/10.1093/oxfordjournals.molbev.a025811",
+     "authors": "Ziheng Yang, Bruce Rannala",
+     "year": "1997",
+     "shows": "Derives the joint density of the labelled history and node times of s species sampled (each with probability rho = s/S) from a birth-death tree, reducing to Edwards' Yule result under complete sampling; the node times are order statistics of iid draws from an explicit kernel that depends on the sampling fraction, not uniform."
+    },
+    {
+     "title": "On incomplete sampling under birth-death models and connections to the sampling-based coalescent",
+     "url": "https://doi.org/10.1016/j.jtbi.2009.07.018",
+     "authors": "Tanja Stadler",
+     "year": "2009",
+     "shows": "Introduces n-sampling, in which n tips are chosen uniformly from the m tips of a birth-death (including Yule) tree, and derives the distribution of the resulting reconstructed tree and its node times."
+    },
+    {
+     "title": "Birth-death models and coalescent point processes: The shape and probability of reconstructed phylogenies",
+     "url": "https://doi.org/10.1016/j.tpb.2013.10.002",
+     "authors": "Amaury Lambert, Tanja Stadler",
+     "year": "2013",
+     "shows": "Shows that after n-sampling the node depths are no longer iid (conditionally or not on the total number m of tips) while the ranked tree shape stays uniform, characterising the node-time law of a random n-subtree."
+    }
+   ]
   },
   {
    "id": "cavallisforza1967.11",
    "text": "Find an algorithm for the general solution of the Steiner problem in p dimensions, to which finding the minimum-evolution tree reduces.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "section 'Details of the Methodology', 'Estimation by the method of minimum evolution', p. 563"
+   "state": "solved",
+   "at": "section 'Details of the Methodology', 'Estimation by the method of minimum evolution', p. 563",
+   "answer": "Steiner minimal trees in Euclidean space of any dimension are found by Smith's branch-and-bound algorithm, which enumerates full Steiner topologies and finds each one's optimal Steiner points by a convergent iteration. Later exact algorithms built on it replace a faulty pruning test of his published program with valid lower bounds. The problem is NP-hard, so no efficient algorithm is expected.",
+   "by": [
+    {
+     "title": "How to find Steiner minimal trees in Euclidean d-space",
+     "url": "https://doi.org/10.1007/BF01758756",
+     "authors": "Warren D. Smith",
+     "year": "1992",
+     "shows": "Gives a branch-and-bound algorithm, over full Steiner topologies with an iterative optimization of Steiner point positions, that finds Steiner minimal trees for point sets in Euclidean space of any dimension d."
+    }
+   ]
   },
   {
    "id": "cavallisforza1967.12",
@@ -2002,7 +2330,32 @@
    "text": "Find approximately optimal solutions to fitting additive and ultrametric trees under the L1- and L2-norms.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 10 (Open Problems), p. 178"
+   "state": "partial",
+   "at": "Section 10 (Open Problems), p. 178",
+   "answer": "Under L1 the question is answered for both additive and ultrametric trees: constant-factor approximation is possible and is the best one can hope for, since the problems are APX-hard. Under L2 only polylogarithmic approximation factors are known, so whether a constant-factor (approximately optimal) fit exists there remains open.",
+   "by": [
+    {
+     "title": "Fitting Tree Metrics: Hierarchical Clustering and Phylogeny",
+     "url": "https://doi.org/10.1137/100806886",
+     "authors": "Nir Ailon, Moses Charikar",
+     "year": "2011",
+     "shows": "Gives polynomial-time O(((log n)(log log n))^{1/p}) approximations for fitting ultrametrics and tree metrics under every Lp norm, including L1 and L2."
+    },
+    {
+     "title": "Fitting Distances by Tree Metrics Minimizing the Total Error within a Constant Factor",
+     "url": "https://doi.org/10.1145/3639453",
+     "authors": "Vincent Cohen-Addad, Debarati Das, Evangelos Kipouridis, Nikos Parotsidis, Mikkel Thorup",
+     "year": "2024",
+     "shows": "Gives a deterministic polynomial-time constant-factor approximation for L1 fitting of both tree metrics and ultrametrics, which are APX-hard; it states that for L2 nothing better than the Ailon-Charikar bound is known."
+    },
+    {
+     "title": "Approximating the Best-Fit Tree Under Lp Norms",
+     "url": "https://doi.org/10.1007/11538462_11",
+     "authors": "Boulos Harb, Sampath Kannan, Andrew McGregor",
+     "year": "2005",
+     "shows": "Gives an O(min{n, k log n}^{1/p}) approximation for Lp fitting by ultrametrics, k being the number of distinct input distances."
+    }
+   ]
   }
  ],
  "lean4-phylo-gene-tree/bionj": [
@@ -2110,7 +2463,18 @@
    "text": "Does Saitou and Nei's neighbor-joining method have edge l∞ radius exactly 1/4, i.e. Does it correctly reconstruct every edge of length at least 4ε when the observed distances are within ε of the true tree distances (the paper proves the upper bound 1/4, Lemma 13)?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 3.2, p. 258; restated in Section 6.2, p. 276"
+   "state": "solved",
+   "at": "Section 3.2, p. 258; restated in Section 6.2, p. 276",
+   "answer": "Neighbor-joining has edge l∞ radius exactly 1/4: it reconstructs every edge of length at least 4ε when the distances are within ε of the tree metric, as Atteson conjectured.",
+   "by": [
+    {
+     "title": "Why Neighbor-Joining Works",
+     "url": "https://doi.org/10.1007/s00453-007-9116-4",
+     "authors": "Radu Mihaescu, Dan Levy, Lior Pachter",
+     "year": "2009",
+     "shows": "Proves Atteson's conjecture in a stronger form: neighbor-joining recovers every edge of length at least 4ε when the input is within ε of the tree metric, so its edge l∞ radius is exactly 1/4 (Atteson's example shows it cannot be larger); it also shows that the earlier inductive proofs of Dai, Xu and Zhu are incomplete."
+    }
+   ]
   }
  ],
  "lean4-phylo-gene-tree/pauplin2000": [
@@ -2146,14 +2510,43 @@
    "text": "What is the formal relationship between weighted least-squares tree fitting and the balanced minimum evolution criterion?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5 (Discussion), p. 700"
+   "state": "solved",
+   "at": "Section 5 (Discussion), p. 700",
+   "answer": "BME is weighted least squares with variances growing exponentially in the topological distance between taxa (null covariances), and the BME length is then the minimum-variance tree length estimate.",
+   "by": [
+    {
+     "title": "Theoretical Foundation of the Balanced Minimum Evolution Method of Phylogenetic Inference and Its Relationship to Weighted Least-Squares Tree Fitting",
+     "url": "https://doi.org/10.1093/molbev/msh049",
+     "authors": "Richard Desper, Olivier Gascuel",
+     "year": "2004",
+     "shows": "Proves (Theorem 1) that the balanced minimum evolution tree length is the weighted least-squares tree length, and the minimum-variance tree length estimator, when the distance variances are proportional to 2 raised to the topological distance and covariances are null; so BME is a special case of WLS."
+    },
+    {
+     "title": "Combinatorics of least-squares trees",
+     "url": "https://doi.org/10.1073/pnas.0802089105",
+     "authors": "Radu Mihaescu, Lior Pachter",
+     "year": "2008",
+     "shows": "Characterizes the WLS variance models with tree-additive Lagrange multipliers by a multiplicative four-point condition, placing BME, OLS and the taxon-weighted model in one family and showing that several variance models give the same tree length as BME."
+    }
+   ]
   },
   {
    "id": "desper2002.2",
    "text": "Do topology searches minimizing the weighted least-squares criterion and minimizing the balanced minimum evolution criterion produce output trees of roughly the same quality?",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Section 5 (Discussion), p. 700"
+   "state": "partial",
+   "at": "Section 5 (Discussion), p. 700",
+   "answer": "A large simulation by the same authors found the BME search consistently more accurate than PAUP*'s WLS search, but the two programs also differ in search strategy and variance model, so the comparison of the criteria themselves is not settled.",
+   "by": [
+    {
+     "title": "Theoretical Foundation of the Balanced Minimum Evolution Method of Phylogenetic Inference and Its Relationship to Weighted Least-Squares Tree Fitting",
+     "url": "https://doi.org/10.1093/molbev/msh049",
+     "authors": "Richard Desper, Olivier Gascuel",
+     "year": "2004",
+     "shows": "On 5,000 simulated 100-taxon trees, FastME's BME search (BNNI) gives more accurate trees than PAUP*'s weighted least-squares search (TBR) at every setting tested, contrary to the hypothesis of roughly equal quality."
+    }
+   ]
   }
  ],
  "lean4-phylo-gene-tree/ranwez2002": [
@@ -2185,7 +2578,18 @@
    "text": "Can the statistical consistency of the minimum evolution principle be extended beyond the object-weighted model (3), Var(δij) = 1/(wi wj) with null covariances, by generalizing that model or by finding other models, possibly with non-null covariances, under which ME stays consistent?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5 (Discussion), p. 76"
+   "state": "solved",
+   "at": "Section 5 (Discussion), p. 76",
+   "answer": "Consistency of minimum evolution extends well beyond model (3). It holds for the balanced minimum evolution variance model (Desper and Gascuel 2004). It also holds for every branch-length scheme given by Pardi and Gascuel's (γ,λ)-formulae, which include weighted least squares under all multiplicative variance models (Pardi and Gascuel 2012, Theorem 3, for least squares and for three versions of ME). Model (3) is a special case of these models. Models with non-null covariances are covered only when their generalized least-squares estimates coincide with such formulae, which Pardi and Gascuel remark is easy to arrange. ME stays inconsistent for some WLS weightings.",
+   "by": [
+    {
+     "title": "Theoretical Foundation of the Balanced Minimum Evolution Method of Phylogenetic Inference and Its Relationship to Weighted Least-Squares Tree Fitting",
+     "url": "https://doi.org/10.1093/molbev/msh049",
+     "authors": "Richard Desper, Olivier Gascuel",
+     "year": "2004",
+     "shows": "Shows that the balanced minimum evolution principle, a weighted least-squares model with null covariances and variances proportional to 2 raised to the topological distance, is statistically consistent; this is a model beyond model (3) under which ME stays consistent."
+    }
+   ]
   },
   {
    "id": "denis2003.2",
@@ -2201,7 +2605,25 @@
    "text": "Is the balanced nearest-neighbor interchange (BNNI) topology search itself statistically consistent? Simulations suggest so, but a complete formal proof is lacking.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 'Consistency of the BME Principle of Phylogenetic Inference', pp. 589–590"
+   "state": "partial",
+   "at": "Section 'Consistency of the BME Principle of Phylogenetic Inference', pp. 589–590",
+   "answer": "BNNI is proved consistent when started from the GreedyBME tree, as in FastME. Consistency of BNNI from an arbitrary starting tree was not found proved.",
+   "by": [
+    {
+     "title": "Consistency of Topological Moves Based on the Balanced Minimum Evolution Principle of Phylogenetic Inference",
+     "url": "https://doi.org/10.1109/tcbb.2008.37",
+     "authors": "Magnus Bordewich, Olivier Gascuel, Katharina T. Huber, Vincent Moulton",
+     "year": "2009",
+     "shows": "Proves that the balanced SPR search (BSPR) is consistent, with safety radius at least 1/3, and states that consistency of BNNI remains open."
+    },
+    {
+     "title": "Accuracy Guarantees for Phylogeny Reconstruction Algorithms Based on Balanced Minimum Evolution",
+     "url": "https://doi.org/10.1109/tcbb.2013.39",
+     "authors": "Magnus Bordewich, Radu Mihaescu",
+     "year": "2013",
+     "shows": "Proves that an NNI-based BME local search never destroys a sufficiently long true edge already present, so FastME with a GreedyBME starting tree and BNNI search has edge safety radius 1/3 and is consistent."
+    }
+   ]
   }
  ],
  "lean4-phylo-gene-tree/ogurtsov2004": [
@@ -2217,7 +2639,25 @@
    "text": "Determine by quantitative analysis, using the evolutionary distance between murine and human neutral sequences, whether selectively constrained regions cover more than 10%, about 5%, or only 2% of mammalian noncoding sequences.",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Discussion, p. 1616"
+   "state": "partial",
+   "at": "Discussion, p. 1616",
+   "answer": "Indel-based quantitative estimates exist: about 3% of human euchromatin from human-mouse comparison, and about 8% presently constrained once lineage-specific turnover is counted, with only about 2% shared by human and mouse. The fraction depends on how constraint is defined, so the three figures posed are not reduced to one answer.",
+   "by": [
+    {
+     "title": "Genome-Wide Identification of Human Functional DNA Using a Neutral Indel Model",
+     "url": "https://doi.org/10.1371/journal.pcbi.0020005",
+     "authors": "Gerton Lunter, Chris P. Ponting, Jotun Hein",
+     "year": "2006",
+     "shows": "Fits a neutral indel model to human-mouse ancestral repeats and estimates that 2.56-3.25% of human euchromatin is under indel-purifying selection, against 1.2% protein-coding."
+    },
+    {
+     "title": "8.2% of the Human Genome Is Constrained: Variation in Rates of Turnover across Functional Element Classes in the Human Lineage",
+     "url": "https://doi.org/10.1371/journal.pgen.1004525",
+     "authors": "Chris M. Rands, Stephen Meader, Chris P. Ponting, Gerton Lunter",
+     "year": "2014",
+     "shows": "Using indel-constrained sequence across pairs of eutherian genomes, estimates that 8.2% (7.1-9.2%) of the human genome is presently under negative selection, while only 2.2% has stayed constrained in both human and mouse since their split."
+    }
+   ]
   }
  ],
  "lean4-phylo-gene-tree/xu2005": [
@@ -2226,7 +2666,18 @@
    "text": "Whether the gap between the 1/6 lower bound proved here and Atteson's 1/4 upper bound on the edge l∞ radius of Saitou and Nei's neighbor-joining method can be tightened (Atteson asked whether 1/4 is also the lower bound).",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 4 (Closing remarks), p. 230"
+   "state": "solved",
+   "at": "Section 4 (Closing remarks), p. 230",
+   "answer": "The gap is closed at 1/4. Mihaescu, Levy and Pachter prove that neighbor-joining recovers every edge of length at least 4ε when the distances are within ε of the tree metric, and Atteson's example shows that 1/4 cannot be exceeded. They also show that Atteson's condition does not carry through the agglomeration steps. The inductive proofs of the 1/6 bound here and of 1/4 by Dai, Xu and Zhu (2006) therefore establish only the base case. The 1/6 bound follows from their theorem.",
+   "by": [
+    {
+     "title": "Why Neighbor-Joining Works",
+     "url": "https://doi.org/10.1007/s00453-007-9116-4",
+     "authors": "Radu Mihaescu, Dan Levy, Lior Pachter",
+     "year": "2009",
+     "shows": "Proves that neighbor-joining has edge l∞ radius exactly 1/4, closing the gap between the 1/6 lower bound and Atteson's 1/4 upper bound."
+    }
+   ]
   },
   {
    "id": "xu2005.2",
@@ -2258,7 +2709,25 @@
    "text": "Obtain an analog of the four-point condition that characterizes the space of m-dissimilarity maps arising from trees.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Discussion, p. 496"
+   "state": "solved",
+   "at": "Discussion, p. 496",
+   "answer": "Four-point-type characterizations of tree m-dissimilarity maps exist: an m-dissimilarity comes from a tree exactly when every 2m-point restriction does, and for m = 3 a 6-point condition plays the role of the 4-point condition.",
+   "by": [
+    {
+     "title": "Recognizing Treelike k-Dissimilarities",
+     "url": "https://doi.org/10.1007/s00357-012-9115-2",
+     "authors": "Sven Herrmann, Katharina T. Huber, Vincent Moulton, Andreas Spillner",
+     "year": "2012",
+     "shows": "Proves that for k ≥ 3 a k-dissimilarity arises from a tree if and only if its restriction to every 2k-element subset does, 2k being the least such size, which gives a polynomial-time test, and gives a 6-point condition for 3-dissimilarities analogous to the 4-point condition."
+    },
+    {
+     "title": "A characterization of dissimilarity families of trees",
+     "url": "https://doi.org/10.1016/j.dam.2016.12.007",
+     "authors": "Agnese Baldisserri, Elena Rubei",
+     "year": "2017",
+     "shows": "Characterizes, using the Levy-Yoshida-Pachter sums S_ij, the families indexed by k-subsets that are k-weights of trees with positive internal edge weights."
+    }
+   ]
   },
   {
    "id": "levy2005.2",
@@ -2279,7 +2748,18 @@
    "text": "Gain a deeper understanding of neighbor-joining that rigorously explains why it succeeds even when Atteson's l-infinity radius condition fails, and why m-subtree weights improve its accuracy.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Results, p. 495"
+   "state": "partial",
+   "at": "Results, p. 495",
+   "answer": "Why neighbor-joining succeeds beyond Atteson's l∞ condition is explained by a quartet-based guarantee. A rigorous explanation of why m-subtree weights improve its accuracy was not found.",
+   "by": [
+    {
+     "title": "Why Neighbor-Joining Works",
+     "url": "https://doi.org/10.1007/s00453-007-9116-4",
+     "authors": "Radu Mihaescu, Dan Levy, Lior Pachter",
+     "year": "2009",
+     "shows": "Shows that neighbor-joining is a robust quartet method: it reconstructs the tree when it works locally on the quartets, a guarantee that contains Atteson's radius bound and explains success in many cases where Atteson's criterion fails."
+    }
+   ]
   },
   {
    "id": "levy2005.5",
@@ -2366,7 +2846,25 @@
    "text": "Is RNJ's advantage over NJ on the treezilla-based (biological) experiments peculiar to the treezilla data, or does RNJ build better trees than NJ for a wide range of biologically based data?",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Discussion, p. 791"
+   "state": "partial",
+   "at": "Discussion, p. 791",
+   "answer": "Later benchmarks on biologically based simulations find relaxed neighbor joining as accurate as or slightly less accurate than neighbor-joining, so its advantage on the treezilla-based data does not seem to generalize; no study designed around this question was found.",
+   "by": [
+    {
+     "title": "FastTree: Computing Large Minimum Evolution Trees with Profiles instead of a Distance Matrix",
+     "url": "https://doi.org/10.1093/molbev/msp077",
+     "authors": "Morgan N. Price, Paramvir S. Dehal, Adam P. Arkin",
+     "year": "2009",
+     "shows": "On simulated protein alignments with gaps, Clearcut (relaxed neighbor joining) is less accurate than traditional neighbor-joining (QuickTree) at every size tested."
+    },
+    {
+     "title": "FastTree 2 – Approximately Maximum-Likelihood Trees for Large Alignments",
+     "url": "https://doi.org/10.1371/journal.pone.0009490",
+     "authors": "Morgan N. Price, Paramvir S. Dehal, Adam P. Arkin",
+     "year": "2010",
+     "shows": "On simulations derived from a 16S rRNA alignment, Clearcut's topological accuracy is equal to or below exact neighbor-joining at every size tested."
+    }
+   ]
   },
   {
    "id": "evans2006.2",
@@ -2414,7 +2912,18 @@
    "text": "Characterize, for general n, the non-edges of the BME polytope (pairs of trees that are never the only co-optimal BME trees); for n ≤ 6 the edge graph is complete and for n = 7 the non-edges are the pairs of three-cherry trees related by two leaf exchanges.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 3 (The balanced minimum evolution polytope), p. 5"
+   "state": "partial",
+   "at": "Section 3 (The balanced minimum evolution polytope), p. 5",
+   "answer": "Pairs of trees one SPR move apart always form edges of the BME polytope; a full characterization of non-edges for n > 7 was not found.",
+   "by": [
+    {
+     "title": "Optimality of the Neighbor Joining Algorithm and Faces of the Balanced Minimum Evolution Polytope",
+     "url": "https://doi.org/10.1007/s11538-011-9640-x",
+     "authors": "David C. Haws, Terrell L. Hodge, Ruriko Yoshida",
+     "year": "2011",
+     "shows": "Proves that any two binary trees related by a subtree-prune-regraft move are joined by an edge of the BME polytope, so every non-edge pairs trees that are not SPR neighbors, and describes the clade-faces of the polytope."
+    }
+   ]
   },
   {
    "id": "eickmeyer2008.2",
@@ -2428,14 +2937,43 @@
    "text": "Is there a combinatorial criterion, like pruning/re-grafting or another tree operation, for two tree topologies to form an edge of the BME polytope, which could define a pivoting rule (an edge-walk on the polytope) for hill-climbing tree search?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Discussion), Question 6.1, p. 10"
+   "state": "partial",
+   "at": "Section 6 (Discussion), Question 6.1, p. 10",
+   "answer": "SPR adjacency is a combinatorial sufficient condition for an edge of the BME polytope and yields an edge-walking pivoting rule; an exact combinatorial criterion for edges was not found.",
+   "by": [
+    {
+     "title": "Optimality of the Neighbor Joining Algorithm and Faces of the Balanced Minimum Evolution Polytope",
+     "url": "https://doi.org/10.1007/s11538-011-9640-x",
+     "authors": "David C. Haws, Terrell L. Hodge, Ruriko Yoshida",
+     "year": "2011",
+     "shows": "Proves that an SPR move (hence also an NNI move) between binary trees always corresponds to an edge of the BME polytope, so SPR or NNI hill-climbing such as FastME is an edge-walk on the polytope."
+    }
+   ]
   },
   {
    "id": "eickmeyer2008.4",
    "text": "Find a combinatorial description of the NJ cones for general n, including how many facets and rays they have.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Discussion), Question 6.2, p. 10"
+   "state": "partial",
+   "at": "Section 6 (Discussion), Question 6.2, p. 10",
+   "answer": "The number of NJ cones is known for every n, and the cones are described in detail for up to six taxa; their facets and rays for general n are not described.",
+   "by": [
+    {
+     "title": "Combinatorial and Computational Investigations of Neighbor-Joining Bias",
+     "url": "https://doi.org/10.3389/fgene.2020.584785",
+     "authors": "Ruth Davidson, Abraham Martín del Campo",
+     "year": "2020",
+     "shows": "Defines agglomeration orders and gives a bijection between the distinct NJ regions and weighted Motzkin paths, yielding a formula for the number of NJ cones for every n; it notes that a V-representation (extreme rays) of the cones is still lacking."
+    },
+    {
+     "title": "The Geometry of the Neighbor-Joining Algorithm for Small Trees",
+     "url": "https://doi.org/10.1007/978-3-540-85101-1_7",
+     "authors": "Kord Eickmeyer, Ruriko Yoshida",
+     "year": "2008",
+     "shows": "Describes the hyperplane representations and the geometry of the NJ cones for five and six taxa."
+    }
+   ]
   },
   {
    "id": "eickmeyer2008.5",
@@ -3233,7 +3771,25 @@
    "text": "Is the rate at which evolutionary changes accumulate in the globins, which is correlated with the passage of time, linear in time?",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Section II.B (The Globins), pp. 58 and 66"
+   "state": "partial",
+   "at": "Section II.B (The Globins), pp. 58 and 66",
+   "answer": "Over long spans globin change grows roughly in proportion to time (the molecular clock), but tests reject a strictly constant rate: rates vary among lineages more than a linear clock allows, so the relation is approximately, not exactly, linear.",
+   "by": [
+    {
+     "title": "An examination of the constancy of the rate of molecular evolution",
+     "url": "https://doi.org/10.1007/BF01797451",
+     "authors": "C. H. Langley, W. M. Fitch",
+     "year": "1974",
+     "shows": "Tests the clock on the alpha and beta globins (with cytochrome c and fibrinopeptide A) against paleontological dates: change accumulates roughly in proportion to time, but lineages differ more than a uniform constant-rate clock allows."
+    },
+    {
+     "title": "The molecular clock may be an episodic clock",
+     "url": "https://doi.org/10.1073/pnas.81.24.8009",
+     "authors": "J. H. Gillespie",
+     "year": "1984",
+     "shows": "Statistical analysis of protein evolution rejects a stationary (Poisson) clock and finds episodic, overdispersed rates, so the apparent linearity is only approximate."
+    }
+   ]
   },
   {
    "id": "jukes1969.2",
@@ -3247,7 +3803,25 @@
    "text": "Did the immunoglobulin Fc fragment evolve as a trimer from a smaller polypeptide chain or by a chain doubling whose internal homology was later obscured by mutation?",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Section V (Statistical Procedures and Computer Techniques), pp. 123–125"
+   "state": "solved",
+   "at": "Section V (Statistical Procedures and Computer Techniques), pp. 123–125",
+   "answer": "The Fc fragment is made of two homologous domains (CH2 and CH3) of about 110 residues each, related to the light-chain constant domain: it arose by chain doubling through gene duplication, not as a trimer.",
+   "by": [
+    {
+     "title": "The covalent structure of an entire gammaG immunoglobulin molecule",
+     "url": "https://doi.org/10.1073/pnas.63.1.78",
+     "authors": "G. M. Edelman, B. A. Cunningham, W. E. Gall, P. D. Gottlieb, U. Rutishauser, M. J. Waxdal",
+     "year": "1969",
+     "shows": "The complete sequence of a human IgG1 shows the heavy-chain constant region made of homology regions about 110 residues long, each homologous to the light-chain constant region, so the Fc part (two of them, CH2 and CH3) arose by duplication of one unit, not as a trimer of a smaller chain."
+    },
+    {
+     "title": "Crystallographic refinement and atomic models of a human Fc fragment and its complex with fragment B of protein A from Staphylococcus aureus at 2.9- and 2.8-A resolution",
+     "url": "https://doi.org/10.1021/bi00512a001",
+     "authors": "J. Deisenhofer",
+     "year": "1981",
+     "shows": "The atomic structure of the Fc fragment consists of two immunoglobulin domains per chain, CH2 and CH3, confirming the two-unit (doubled) organisation."
+    }
+   ]
   }
  ],
  "lean4-phylo-gene-tree/fitch1970": [
@@ -3263,7 +3837,18 @@
    "text": "Whether orderings of paired amino acid replacements predicted from the forthcoming three-dimensional structure of cytochrome c agree with the orderings inferred from its phylogeny.",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Spatial Correlations in Amino Acid Replacements, p. 587"
+   "state": "partial",
+   "at": "Spatial Correlations in Amino Acid Replacements, p. 587",
+   "answer": "Structure and mutation experiments on cytochrome c agree with phylogenetically inferred orderings for a few residue pairs; no systematic comparison of structure-based predictions with all the phylogenetic orderings was found.",
+   "by": [
+    {
+     "title": "Functional correlation in amino acid residue mutations of yeast iso-2-cytochrome c that is consistent with the prediction of the concomitantly variable codon theory in cytochrome c evolution",
+     "url": "https://doi.org/10.1023/A:1001977630789",
+     "authors": "A. Fisher, Y. Shi, A. Ritter, J. A. Ferretti, G. Perez-Lamboy, M. Shah, J. Shiloach, H. Taniuchi",
+     "year": "2000",
+     "shows": "Mutating core residues of yeast cytochrome c in pairs, for two residue pairs only one of the two possible orders of replacement gives a functional protein, and it is the order found in present-day cytochromes c and the reconstructed ancestor."
+    }
+   ]
   },
   {
    "id": "fitch1970.3",
@@ -3284,14 +3869,57 @@
    "text": "Decide how a second, more variable group of codons arises: hypermutable hot spots, a greater variety of acceptable alternatives, or acceptability over a greater portion of the time span.",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Evolutionary Rates, p. 591"
+   "state": "partial",
+   "at": "Evolutionary Rates, p. 591",
+   "answer": "Fast sites are mostly exposed surface residues where more amino acids are acceptable, which supports the 'more acceptable alternatives' explanation; the causes of rate variation among sites are still only partly explained.",
+   "by": [
+    {
+     "title": "The molecular evolution of cytochrome c in eukaryotes",
+     "url": "https://doi.org/10.1007/BF01738880",
+     "authors": "W. M. Fitch",
+     "year": "1976",
+     "shows": "With many more cytochrome c sequences, the hypervariable and most highly variable codons code for surface residues and the non-randomness of replacements comes from the acceptability of the new amino acid rather than from mutational bias, favouring the 'more acceptable alternatives' explanation over hot spots."
+    },
+    {
+     "title": "Causes of evolutionary rate variation among protein sites",
+     "url": "https://doi.org/10.1038/nrg.2015.18",
+     "authors": "J. Echave, S. J. Spielman, C. O. Wilke",
+     "year": "2016",
+     "shows": "Site-specific rates correlate with structural traits such as burial and packing, but current models explain at most about 60% of the variation among sites."
+    }
+   ]
   },
   {
    "id": "fitch1970.6",
    "text": "Verify that most mutations fixed in structural genes are neutral and that fixation rates per concomitantly variable codon are uniform, which with one paleontological reference point would give an evolutionary time scale.",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Evolutionary Rates, p. 592"
+   "state": "partial",
+   "at": "Evolutionary Rates, p. 592",
+   "answer": "Neither claim holds as a general rule: the share of adaptive amino-acid substitutions is large in many animals and small in primates, and substitution rates are overdispersed rather than uniform; the neutralist-selectionist debate continues.",
+   "by": [
+    {
+     "title": "The molecular clock may be an episodic clock",
+     "url": "https://doi.org/10.1073/pnas.81.24.8009",
+     "authors": "J. H. Gillespie",
+     "year": "1984",
+     "shows": "Protein substitution rates are overdispersed relative to a stationary process, against uniform fixation rates and, the author argues, against the strictly neutral account."
+    },
+    {
+     "title": "Adaptive protein evolution in Drosophila",
+     "url": "https://doi.org/10.1038/4151022a",
+     "authors": "N. G. C. Smith, A. Eyre-Walker",
+     "year": "2002",
+     "shows": "Estimates that about 45% of amino-acid substitutions between Drosophila simulans and D. yakuba were fixed by natural selection."
+    },
+    {
+     "title": "Adaptive protein evolution in animals and the effective population size hypothesis",
+     "url": "https://doi.org/10.1371/journal.pgen.1005774",
+     "authors": "N. Galtier",
+     "year": "2016",
+     "shows": "Across 44 animal species pairs, adaptive substitutions make a major contribution to amino-acid change in all major phyla, except in humans and primates where nearly neutral processes dominate."
+    }
+   ]
   }
  ],
  "lean4-phylo-gene-tree/neyman1971": [
@@ -3300,7 +3928,18 @@
    "text": "How much information is lost by using only the pairwise numbers of differing sites Δ instead of the counts N_i of the five site-comparison outcomes for three species, and for which substitution mechanisms are the three Δ a sufficient statistic?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 3 (Statistical problems and stochastic models), p. 11"
+   "state": "partial",
+   "at": "Section 3 (Statistical problems and stochastic models), p. 11",
+   "answer": "For three species the pairwise differences carry all the information under the symmetric two-state model, but not with more states or richer models; how much information is lost in those cases has not been quantified.",
+   "by": [
+    {
+     "title": "Maximum likelihood estimation and natural pairwise estimating equations are identical for three sequences and a symmetric 2-state substitution model",
+     "url": "https://doi.org/10.1016/j.tpb.2023.12.004",
+     "authors": "A. Hobolth, C. Wiuf",
+     "year": "2024",
+     "shows": "For three sequences under the symmetric two-state model (general, clock-like or star tree) the maximum likelihood estimates are obtained from pairwise comparisons, and by counting free parameters against the dimension of the minimal sufficient statistic this fails for more states, richer models or more leaves."
+    }
+   ]
   },
   {
    "id": "neyman1971.2",
@@ -3314,7 +3953,25 @@
    "text": "Do studies of several different macromolecules carried by the same species all lead to mutually consistent estimates of the basic parameters (the same lineage structure and identification, and no significant differences in the time parameters τ)?",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Section 3, p. 11; restated as a test of model adequacy in Section 4, pp. 20–21"
+   "state": "partial",
+   "at": "Section 3, p. 11; restated as a test of model adequacy in Section 4, pp. 20–21",
+   "answer": "Different molecules largely agree on deep relationships, but for closely related species a sizeable share of loci disagree with the species tree (incomplete lineage sorting), so estimates from different molecules are not always mutually consistent.",
+   "by": [
+    {
+     "title": "Testing the theory of evolution by comparing phylogenetic trees constructed from five different protein sequences",
+     "url": "https://doi.org/10.1038/297197a0",
+     "authors": "D. Penny, L. R. Foulds, M. D. Hendy",
+     "year": "1982",
+     "shows": "Trees built separately from five proteins for the same mammals are far more similar to one another than random trees would be, supporting a common lineage structure across molecules."
+    },
+    {
+     "title": "Insights into hominid evolution from the gorilla genome sequence",
+     "url": "https://doi.org/10.1038/nature10842",
+     "authors": "A. Scally et al.",
+     "year": "2012",
+     "shows": "In 30% of the genome gorilla is closer to human or chimpanzee than these are to each other, so different loci give different lineage structures for closely related species."
+    }
+   ]
   },
   {
    "id": "neyman1971.4",
@@ -3328,7 +3985,25 @@
    "text": "Can a convincing lineage, with approximate timings, be traced to a common ancestor linking not only Man, Ape and Monkey but also Carp, Whale, Yeast and some bacteria?",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Section 3, p. 13"
+   "state": "partial",
+   "at": "Section 3, p. 13",
+   "answer": "A lineage linking humans, other animals, yeast and bacteria to one common ancestor is now strongly supported, and dated trees of life exist, but the timings of the deepest splits remain uncertain.",
+   "by": [
+    {
+     "title": "A formal test of the theory of universal common ancestry",
+     "url": "https://doi.org/10.1038/nature09014",
+     "authors": "D. L. Theobald",
+     "year": "2010",
+     "shows": "Model selection on phylogenies of universally conserved proteins overwhelmingly favours a single common ancestry of bacteria, archaea and eukaryotes over independent origins."
+    },
+    {
+     "title": "Integrated genomic and fossil evidence illuminates life's early evolution and eukaryote origin",
+     "url": "https://doi.org/10.1038/s41559-018-0644-x",
+     "authors": "H. C. Betts, M. N. Puttick, J. W. Clark, T. A. Williams, P. C. J. Donoghue, D. Pisani",
+     "year": "2018",
+     "shows": "Molecular clock analyses with fossil calibrations date the last universal common ancestor to more than 3.9 billion years ago and crown eukaryotes to less than 1.84 billion years ago, while noting that the deep timescale remains controversial."
+    }
+   ]
   },
   {
    "id": "neyman1971.6",
@@ -3342,7 +4017,25 @@
    "text": "Solve the set-estimation problem for the basic vector parameter: derive a confidence region for the parameter point (τ, s, λ and the identification ϑ1) under Model 1 for three species, including a test of the identification by whether N3 and N4 differ significantly.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 4, Model 1, p. 20; Section 5 (Concluding remarks), p. 23"
+   "state": "partial",
+   "at": "Section 4, Model 1, p. 20; Section 5 (Concluding remarks), p. 23",
+   "answer": "Point estimation for three species under Neyman-type clock models is solved analytically for two and four states, but no confidence region for the full parameter (times, rate, number of states and identification) has been derived.",
+   "by": [
+    {
+     "title": "Complexity of the simplest phylogenetic estimation problem",
+     "url": "https://doi.org/10.1098/rspb.2000.0974",
+     "authors": "Z. Yang",
+     "year": "2000",
+     "shows": "For three species, binary characters and a molecular clock, the maximum likelihood estimates and the partition of the sample space by the ML rooted tree are obtained analytically, as a basis for significance evaluation."
+    },
+    {
+     "title": "Maximum likelihood Jukes-Cantor triplets: analytic solutions",
+     "url": "https://doi.org/10.1093/molbev/msj069",
+     "authors": "B. Chor, M. D. Hendy, S. Snir",
+     "year": "2006",
+     "shows": "Finds all critical points of the likelihood analytically for a rooted triple under the four-state Jukes-Cantor model with a clock."
+    }
+   ]
   },
   {
    "id": "neyman1971.8",
@@ -3372,7 +4065,32 @@
    "text": "Can the tree shape T be estimated directly by maximizing P{T|D}, the integral of P{E|D} over all evolutionary hypotheses E of shape T, without imposing additional assumptions on the stochastic evolutionary model?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "An Evolutionary Model, p. 254"
+   "state": "partial",
+   "at": "An Evolutionary Model, p. 254",
+   "answer": "Summing the probability over all histories on a tree shape and maximizing over free edge rates for each character (no common mechanism, fully symmetric model) selects the same trees as parsimony, with no prior. Bayesian methods integrate over branch lengths or branching times, but only under a prior on them.",
+   "by": [
+    {
+     "title": "Maximum likelihood inference of phylogenetic trees, with special reference to a Poisson process model of DNA substitution and to parsimony analyses",
+     "url": "https://doi.org/10.2307/2992355",
+     "authors": "N. Goldman",
+     "year": "1990",
+     "shows": "Shows that estimating the tree alone by integrating out branch times is not possible under the model without further assumptions, such as a Yule branching process for the times."
+    },
+    {
+     "title": "Probability distribution of molecular evolutionary trees: a new method of phylogenetic inference",
+     "url": "https://doi.org/10.1007/BF02338839",
+     "authors": "B. Rannala, Z. Yang",
+     "year": "1996",
+     "shows": "Computes posterior probabilities of tree topologies by integrating over branching times under a birth-death prior."
+    },
+    {
+     "title": "A Bayesian perspective on a non-parsimonious parsimony model",
+     "url": "https://doi.org/10.1080/10635150802166046",
+     "authors": "J. P. Huelsenbeck, C. Ane, B. Larget, F. Ronquist",
+     "year": "2008",
+     "shows": "Under the no-common-mechanism model with independent gamma priors on branch lengths, the branch lengths integrate out analytically and the integrated likelihood is a rescaling of the parsimony score."
+    }
+   ]
   }
  ],
  "lean4-phylo-gene-tree/cavender1978": [
@@ -3402,7 +4120,25 @@
    "text": "Find a method for computing the most parsimonious topology that is known to work and is efficient enough to be practical for a moderate number of species.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "section 'The Test', p. 276"
+   "state": "solved",
+   "at": "section 'The Test', p. 276",
+   "answer": "Exact branch-and-bound search finds the most parsimonious trees for moderate numbers of species, while NP-completeness rules out (unless P = NP) a method that stays efficient as the number of species grows.",
+   "by": [
+    {
+     "title": "Branch and bound algorithms to determine minimal evolutionary trees",
+     "url": "https://doi.org/10.1016/0025-5564(82)90027-X",
+     "authors": "M. D. Hendy, D. Penny",
+     "year": "1982",
+     "shows": "Gives an exact branch-and-bound algorithm guaranteed to find all most parsimonious trees, practical for moderate numbers of species and since used in standard software."
+    },
+    {
+     "title": "The Steiner problem in phylogeny is NP-complete",
+     "url": "https://doi.org/10.1016/S0196-8858(82)80004-3",
+     "authors": "L. R. Foulds, R. L. Graham",
+     "year": "1982",
+     "shows": "Proves that finding a most parsimonious tree is NP-complete, so no method efficient for all numbers of species is expected."
+    }
+   ]
   },
   {
    "id": "cavender1978.5",
@@ -3418,7 +4154,25 @@
    "text": "Test the constancy of the mtDNA clock with respect to absolute geological time and improve its accuracy by sequencing mtDNA from Old and New World monkeys and from other primate families and mammalian orders.",
    "kind": "experimental",
    "tag": "problem",
-   "at": "'Some Characteristics of the Relationship Between V̄ and S̄', p. 168; Discussion, 'Uniformity of the Rate of the Molecular Clock', p. 169"
+   "state": "partial",
+   "at": "'Some Characteristics of the Relationship Between V̄ and S̄', p. 168; Discussion, 'Uniformity of the Rate of the Molecular Clock', p. 169",
+   "answer": "The mtDNA clock is roughly constant among the hominoids, but across mammals the mitochondrial rate varies about a hundredfold, so it cannot be used as one clock for all orders.",
+   "by": [
+    {
+     "title": "Recent African origin of modern humans revealed by complete sequences of hominoid mitochondrial DNAs",
+     "url": "https://doi.org/10.1073/pnas.92.2.532",
+     "authors": "S. Horai, K. Hayasaka, R. Kondo, K. Tsugane, N. Takahata",
+     "year": "1995",
+     "shows": "Complete mtDNA genomes of humans and great apes show nonsynonymous and RNA-gene substitutions accumulating with approximately clock-like regularity among hominoids, with a human-chimpanzee divergence of 4.9 million years under a 13-million-year orangutan calibration."
+    },
+    {
+     "title": "Strong variations of mitochondrial mutation rate across mammals - the longevity hypothesis",
+     "url": "https://doi.org/10.1093/molbev/msm248",
+     "authors": "B. Nabholz, S. Glemin, N. Galtier",
+     "year": "2008",
+     "shows": "Across 1,696 mammal species the mitochondrial mutation rate varies by two orders of magnitude between lineages, so a single mtDNA clock does not hold across mammals."
+    }
+   ]
   },
   {
    "id": "hasegawa1985.2",
@@ -3432,35 +4186,146 @@
    "text": "Test whether rodent DNA has evolved faster than that of other placental mammals, once an outside reference such as marsupial mtDNA is available.",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Discussion, 'Uniformity of the Rate of the Molecular Clock', p. 169"
+   "state": "partial",
+   "at": "Discussion, 'Uniformity of the Rate of the Molecular Clock', p. 169",
+   "answer": "Nuclear DNA of murid rodents has evolved markedly faster than that of other placentals, but rates differ among rodents, and the marsupial-rooted mtDNA test found mostly clock-like rates; the answer depends on the lineage and the genome compartment.",
+   "by": [
+    {
+     "title": "The marsupial mitochondrial genome and the evolution of placental mammals",
+     "url": "https://doi.org/10.1093/genetics/137.1.243",
+     "authors": "A. Janke, G. Feldmaier-Fuchs, W. K. Thomas, A. von Haeseler, S. Paabo",
+     "year": "1994",
+     "shows": "With the complete opossum mitochondrial genome as outgroup, the overall rates of evolution of most of the placental mitochondrial genome are clock-like, giving no strong rodent acceleration in mtDNA."
+    },
+    {
+     "title": "Evidence for higher rates of nucleotide substitution in rodents than in man",
+     "url": "https://doi.org/10.1073/pnas.82.6.1741",
+     "authors": "C.-I. Wu, W.-H. Li",
+     "year": "1985",
+     "shows": "Relative-rate comparisons of 11 nuclear genes with an outgroup show rodents evolving about twice as fast as humans at synonymous sites."
+    },
+    {
+     "title": "The dynamics, causes, and impacts of mammalian evolutionary rates revealed by the analyses of capybara draft genome sequences",
+     "url": "https://doi.org/10.1093/gbe/evaa157",
+     "authors": "I. A. Babarinde, N. Saitou",
+     "year": "2020",
+     "shows": "Across 39 mammalian genomes neutral rates are very heterogeneous, the highest (8.5 times the human rate) in the common ancestor of mice, rats and hamsters, while capybara and guinea pig rates are similar to each other."
+    }
+   ]
   },
   {
    "id": "hasegawa1985.4",
    "text": "Examine the validity of the hypothesis that Australopithecus afarensis was a human ancestor that evolved after the human–ape splitting, which the mtDNA dating calls into question.",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Discussion, 'Possibility That Australopithecus afarensis Is Not an Ancestor of Humans That Evolved After the Human–Ape Splitting', p. 170"
+   "state": "partial",
+   "at": "Discussion, 'Possibility That Australopithecus afarensis Is Not an Ancestor of Humans That Evolved After the Human–Ape Splitting', p. 170",
+   "answer": "The human-chimpanzee split is now dated to about 6-8 million years ago, well before A. afarensis, so the timing conflict raised by the 1985 mtDNA clock is gone; whether A. afarensis is directly ancestral to Homo is a separate, still debated question.",
+   "by": [
+    {
+     "title": "Genetic evidence for complex speciation of humans and chimpanzees",
+     "url": "https://doi.org/10.1038/nature04789",
+     "authors": "N. Patterson, D. J. Richter, S. Gnerre, E. S. Lander, D. Reich",
+     "year": "2006",
+     "shows": "Genomic divergence places human-chimpanzee speciation at less than 6.3 million years ago, still well before Australopithecus afarensis (about 3.7 to 3.0 million years ago)."
+    },
+    {
+     "title": "Generation times in wild chimpanzees and gorillas suggest earlier divergence times in great ape and human evolution",
+     "url": "https://doi.org/10.1073/pnas.1211740109",
+     "authors": "K. E. Langergraber et al.",
+     "year": "2012",
+     "shows": "Pedigree-based generation times and mutation rates date the human-chimpanzee split to at least 7 to 8 million years ago, compatible with 6- to 7-million-year-old fossils on the human lineage."
+    },
+    {
+     "title": "Parting ways: Pan-Homo divergence revisited",
+     "url": "https://doi.org/10.1007/s10329-026-01269-w",
+     "authors": "J. d'Oliveira Coelho, R. L. Anemone, R. Bobe, S. Carvalho",
+     "year": "2026",
+     "shows": "A meta-analysis of 202 published estimates puts the Pan-Homo split most likely before 7 million years ago (pooled 8.69 to 7.28 million years), with early molecular estimates biased young."
+    },
+    {
+     "title": "Ardipithecus ramidus and the paleobiology of early hominids",
+     "url": "https://doi.org/10.1126/science.1175802",
+     "authors": "T. D. White et al.",
+     "year": "2009",
+     "shows": "A 4.4-million-year-old hominid with a primitive form of terrestrial bipedality lies on the human side of the split, older than Australopithecus."
+    }
+   ]
   },
   {
    "id": "hasegawa1985.5",
    "text": "Decide between the two explanations of the origin of bipedalism if A. Afarensis is not a post-split human ancestor: chimpanzee and gorilla lost bipedalism, or bipedalism evolved independently in the A. Afarensis and human lines.",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Discussion, 'Possibility That Australopithecus afarensis Is Not an Ancestor ...', p. 170"
+   "state": "partial",
+   "at": "Discussion, 'Possibility That Australopithecus afarensis Is Not an Ancestor ...', p. 170",
+   "answer": "The dilemma assumed that A. afarensis predates the human-ape split, which current dates reject; how bipedality relates to the locomotion of the last common ancestor of humans and chimpanzees is still debated.",
+   "by": [
+    {
+     "title": "Parting ways: Pan-Homo divergence revisited",
+     "url": "https://doi.org/10.1007/s10329-026-01269-w",
+     "authors": "J. d'Oliveira Coelho, R. L. Anemone, R. Bobe, S. Carvalho",
+     "year": "2026",
+     "shows": "Places the Pan-Homo split most likely before 7 million years ago, so A. afarensis postdates the split and the condition under which the two explanations were offered does not hold."
+    },
+    {
+     "title": "Ardipithecus ramidus and the paleobiology of early hominids",
+     "url": "https://doi.org/10.1126/science.1175802",
+     "authors": "T. D. White et al.",
+     "year": "2009",
+     "shows": "The early hominid Ar. ramidus lacks knuckle-walking and suspensory adaptations and combines climbing with primitive bipedality, suggesting the last common ancestor differed from living African apes, which specialised separately."
+    }
+   ]
   },
   {
    "id": "hasegawa1985.6",
    "text": "Whether the last common ancestor of human and chimpanzee resembled the living chimpanzee or the living human, which calls for fossils ancestral to the chimpanzee or the gorilla but not to humans.",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Discussion, 'Possibility That Australopithecus afarensis Is Not an Ancestor ...', pp. 170–171"
+   "state": "partial",
+   "at": "Discussion, 'Possibility That Australopithecus afarensis Is Not an Ancestor ...', pp. 170–171",
+   "answer": "Ardipithecus ramidus has been used to argue that the last common ancestor of humans and chimpanzees was unlike any living African ape, but this is contested. No fossil is securely placed on the chimpanzee or gorilla line near the split (the earliest fossil chimpanzee is Middle Pleistocene), and the ancestor's form is still debated.",
+   "by": [
+    {
+     "title": "First fossil chimpanzee",
+     "url": "https://doi.org/10.1038/nature04008",
+     "authors": "S. McBrearty, N. G. Jablonski",
+     "year": "2005",
+     "shows": "Reports the first fossil chimpanzee, Middle Pleistocene teeth from Kenya, far too young to show what the last common ancestor looked like."
+    },
+    {
+     "title": "Ardipithecus ramidus and the paleobiology of early hominids",
+     "url": "https://doi.org/10.1126/science.1175802",
+     "authors": "T. D. White et al.",
+     "year": "2009",
+     "shows": "Argues from Ar. ramidus that the last common ancestor of humans and chimpanzees probably differed substantially from any living African ape."
+    }
+   ]
   },
   {
    "id": "hasegawa1985.7",
    "text": "Whether mtDNA was transferred by hybridization between proto-human and proto-chimpanzee (and in which direction), to be settled by nuclear DNA sequences together with future fossil findings.",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Discussion, 'Possibility of Interspecies Transfer of Mitochondrial DNA between Proto-human and Proto-chimpanzee', pp. 171–172"
+   "state": "partial",
+   "at": "Discussion, 'Possibility of Interspecies Transfer of Mitochondrial DNA between Proto-human and Proto-chimpanzee', pp. 171–172",
+   "answer": "With complete mtDNA and nuclear genomes, the mtDNA divergence is no longer anomalously young; gene exchange between early human and chimpanzee lineages has been proposed from nuclear data but is disputed, and a transfer of mtDNA has not been shown.",
+   "by": [
+    {
+     "title": "Genetic evidence for complex speciation of humans and chimpanzees",
+     "url": "https://doi.org/10.1038/nature04789",
+     "authors": "N. Patterson, D. J. Richter, S. Gnerre, E. S. Lander, D. Reich",
+     "year": "2006",
+     "shows": "Nuclear genome comparisons find widely varying human-chimpanzee divergence and a very young X chromosome, which the authors explain by gene exchange between the lineages after an initial split; the inference concerns nuclear DNA and remains contested."
+    },
+    {
+     "title": "Recent African origin of modern humans revealed by complete sequences of hominoid mitochondrial DNAs",
+     "url": "https://doi.org/10.1073/pnas.92.2.532",
+     "authors": "S. Horai, K. Hayasaka, R. Kondo, K. Tsugane, N. Takahata",
+     "year": "1995",
+     "shows": "Complete mtDNA genomes date the human-chimpanzee mtDNA divergence to 4.9 million years, removing the very young mtDNA date that motivated the transfer hypothesis."
+    }
+   ]
   }
  ],
  "lean4-phylo-gene-tree/tavare1986": [
@@ -3531,7 +4396,39 @@
    "text": "Whether Felsenstein's constant-rate maximum-likelihood method, like neighbor joining in Jin and Nei's simulations, performs poorly when variation of substitution rates over sites is ignored.",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Discussion, p. 1399"
+   "state": "solved",
+   "at": "Discussion, p. 1399",
+   "answer": "Yes: maximum likelihood that ignores rate variation across sites can be statistically inconsistent in some parameter regions (proved by Chang 1996, seen in simulation by Gaut and Lewis 1995), though in simulations it is usually more robust than neighbor joining.",
+   "by": [
+    {
+     "title": "Inconsistency of evolutionary tree topology reconstruction methods when substitution rates vary across characters",
+     "url": "https://doi.org/10.1016/0025-5564(95)00172-7",
+     "authors": "J. T. Chang",
+     "year": "1996",
+     "shows": "Proves with four-taxon examples that Felsenstein's maximum-likelihood method, consistent under the homogeneous model, can be inconsistent (positively misleading) when invariable characters or other rate heterogeneity across characters are present but ignored."
+    },
+    {
+     "title": "Success of maximum likelihood phylogeny inference in the four-taxon case",
+     "url": "https://doi.org/10.1093/oxfordjournals.molbev.a040183",
+     "authors": "B. S. Gaut, P. O. Lewis",
+     "year": "1995",
+     "shows": "Simulations with gamma-distributed site-to-site rate variation find maximum likelihood inconsistent for some branch-length combinations when rate variation is not modelled, while remaining an efficient estimator of topology under most conditions."
+    },
+    {
+     "title": "A simulation comparison of phylogeny algorithms under equal and unequal evolutionary rates",
+     "url": "https://doi.org/10.1093/oxfordjournals.molbev.a040126",
+     "authors": "M. K. Kuhner, J. Felsenstein",
+     "year": "1994",
+     "shows": "When rates varied among sites, all methods compared, maximum likelihood included, showed inaccuracy and bias, although maximum likelihood was the most successful method overall."
+    },
+    {
+     "title": "The robustness of two phylogenetic methods: four-taxon simulations reveal a slight superiority of maximum likelihood over neighbor joining",
+     "url": "https://doi.org/10.1093/oxfordjournals.molbev.a040261",
+     "authors": "J. P. Huelsenbeck",
+     "year": "1995",
+     "shows": "Under violated assumptions, including unmodelled gamma rate variation, maximum likelihood outperformed neighbor joining in 133 of 180 simulated conditions."
+    }
+   ]
   }
  ],
  "lean4-phylo-gene-tree/goldman1993": [
@@ -3540,14 +4437,57 @@
    "text": "Replace the computationally heavy Monte Carlo simulation by a suitable approximation to the distribution of the Cox test statistic Δ (for example a scaled ½χ² distribution), so that χ² or other tabulated distributions can be used reliably.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Discussion, p. 196"
+   "state": "partial",
+   "at": "Discussion, p. 196",
+   "answer": "Cheaper alternatives exist (a fast resampling approximation that matches full simulation in one data set, and binned Pearson tests with a chi-square reference), but no tabulated approximation to the distribution of Goldman's statistic itself has been established.",
+   "by": [
+    {
+     "title": "Measuring Fit of Sequence Data to Phylogenetic Model: Gain of Power Using Marginal Tests",
+     "url": "https://doi.org/10.1007/s00239-009-9268-8",
+     "authors": "P. J. Waddell, R. Ota, D. Penny",
+     "year": "2009",
+     "shows": "Finds that the fast resampling approximation of Waddell (1995), with tree and parameters fixed, gives nearly identical P values to the full Monte Carlo goodness-of-fit tests of Reeves and Goldman, and that the simulated G2 distribution is close to normal rather than its asymptotic chi-square."
+    },
+    {
+     "title": "Testing adequacy for DNA substitution models",
+     "url": "https://doi.org/10.1186/s12859-019-2905-3",
+     "authors": "W. Chen, T. Kenney, J. Bielawski et al.",
+     "year": "2019",
+     "shows": "Proposes a goodness-of-fit test based on Pearson's statistic over binned site patterns, which controls Type I error without simulating the null distribution of the Goldman-Cox statistic."
+    }
+   ]
   },
   {
    "id": "goldman1993.2",
    "text": "Evaluate whether χ² approximations are more useful for tests between two similar (nested) models.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Discussion, p. 196"
+   "state": "solved",
+   "at": "Discussion, p. 196",
+   "answer": "The evaluation was carried out: for nested substitution models chi-square approximations are adequate in regular cases, and boundary cases (gamma shape, invariant sites) need mixture-of-chi-square references.",
+   "by": [
+    {
+     "title": "Distributions of Statistics Used for the Comparison of Models of Sequence Evolution in Phylogenetics",
+     "url": "https://doi.org/10.1093/oxfordjournals.molbev.a026219",
+     "authors": "S. Whelan, N. Goldman",
+     "year": "1999",
+     "shows": "Examines twelve comparisons among common nucleotide models and finds chi-square distributions adequate for testing nested models that differ by transition/transversion or base-frequency parameters estimated by maximum likelihood (per the Semantic Scholar summary; full text not accessible here)."
+    },
+    {
+     "title": "Appropriate Likelihood Ratio Tests and Marginal Distributions for Evolutionary Tree Models with Constraints on Parameters",
+     "url": "https://doi.org/10.1093/oxfordjournals.molbev.a026358",
+     "authors": "R. Ota, P. J. Waddell, M. Hasegawa, H. Shimodaira, H. Kishino",
+     "year": "2000",
+     "shows": "Gives the appropriate asymptotic null distributions for nested likelihood-ratio tests when parameters lie on a boundary, and simulations show some parameters, including the proportion of invariant sites, fit them closely even with 125 sites."
+    },
+    {
+     "title": "Statistical Tests of Gamma-Distributed Rate Heterogeneity in Models of Sequence Evolution in Phylogenetics",
+     "url": "https://doi.org/10.1093/oxfordjournals.molbev.a026378",
+     "authors": "N. Goldman, S. Whelan",
+     "year": "2000",
+     "shows": "Extends the evaluation to the nested test for gamma-distributed rate heterogeneity, a boundary case where the plain chi-square reference does not apply."
+    }
+   ]
   },
   {
    "id": "goldman1993.3",
@@ -3568,7 +4508,25 @@
    "text": "Determine the effects on phylogenetic comparison of many sequences of non-independence of sites (for example neighbouring-base effects arising from natural selection), which are unknown.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Discussion, p. 196"
+   "state": "partial",
+   "at": "Discussion, p. 196",
+   "answer": "Simulation studies have measured the effect of site dependence on tree accuracy for particular dependence models (loss of efficiency, mild for proteins, larger for RNA); there is no general account.",
+   "by": [
+    {
+     "title": "Effect of Nonindependent Substitution on Phylogenetic Accuracy",
+     "url": "https://doi.org/10.1080/106351599260319",
+     "authors": "J. P. Huelsenbeck, R. Nielsen",
+     "year": "1999",
+     "shows": "Under a compound Poisson model of correlated substitutions, the asymptotic behaviour and rank order of common phylogenetic methods do not change, but all methods become less efficient."
+    },
+    {
+     "title": "Quantifying the Impact of Dependent Evolution among Sites in Phylogenetic Inference",
+     "url": "https://doi.org/10.1093/sysbio/syq074",
+     "authors": "C. A. Nasrallah, D. H. Mathews, J. P. Huelsenbeck",
+     "year": "2011",
+     "shows": "Simulating RNA and protein-coding data with dependence among sites, finds that independence-assuming methods lose accuracy, mildly for proteins and possibly substantially for RNA."
+    }
+   ]
   },
   {
    "id": "goldman1993.6",
@@ -3584,7 +4542,32 @@
    "text": "Determine at what levels of divergence translating DNA to amino acids removes enough stochastic noise to outweigh the information lost and increase the accuracy of phylogenetic estimation.",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Introduction, p. 725"
+   "state": "partial",
+   "at": "Introduction, p. 725",
+   "answer": "Empirical and simulation studies compare nucleotide, amino acid and codon analyses at different depths, but they disagree (translation helped deep nodes in yeast, while a 2023 study finds DNA as good as protein for deep phylogenies), so no divergence threshold is established.",
+   "by": [
+    {
+     "title": "An Empirical Examination of the Utility of Codon-Substitution Models in Phylogeny Reconstruction",
+     "url": "https://doi.org/10.1080/10635150500354688",
+     "authors": "F. Ren, H. Tanaka, Z. Yang",
+     "year": "2005",
+     "shows": "On 106 yeast genes, nucleotide analyses recovered recent divergences better and amino acid analyses deep divergences, with translation losing about 30% (deep nodes) to 66% (recent nodes) of the information on divergence times."
+    },
+    {
+     "title": "DNA Sequences Are as Useful as Protein Sequences for Inferring Deep Phylogenies",
+     "url": "https://doi.org/10.1093/sysbio/syad036",
+     "authors": "P. Kapli, I. Kotari, M. J. Telford, N. Goldman, Z. Yang",
+     "year": "2023",
+     "shows": "In simulations with heterogeneous processes and in a metazoan data set, DNA analysed under nucleotide models recovered the true tree at least as often as the translated proteins, even for deep divergences."
+    },
+    {
+     "title": "ModelOMatic: Fast and Automated Model Selection between RY, Nucleotide, Amino Acid, and Codon Substitution Models",
+     "url": "https://doi.org/10.1093/sysbio/syu062",
+     "authors": "S. Whelan, J. E. Allen, B. P. Blackburne, D. Talavera",
+     "year": "2015",
+     "shows": "Model selection across data types picks amino acid models for most PANDIT and arthropod alignments but codon models for nearly all vertebrate alignments, with divergence among the suggested factors."
+    }
+   ]
   },
   {
    "id": "goldman1994.2",
@@ -3598,7 +4581,25 @@
    "text": "Find how amino acid interchange probability matrices such as Dayhoff's PAM matrices, which are averaged probabilities for a single evolutionary time, could be converted to time-independent evolutionary rates.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Discussion (The Distances between Amino Acids), p. 734"
+   "state": "solved",
+   "at": "Discussion (The Distances between Amino Acids), p. 734",
+   "answer": "Methods now exist to turn Dayhoff-type probability matrices, or the counts behind them, into time-independent rate matrices (Kosiol and Goldman's DCMut; the resolvent method), and rate matrices are also estimated directly by maximum likelihood (WAG, LG).",
+   "by": [
+    {
+     "title": "Different Versions of the Dayhoff Rate Matrix",
+     "url": "https://doi.org/10.1093/molbev/msi005",
+     "authors": "C. Kosiol, N. Goldman",
+     "year": "2005",
+     "shows": "Shows that earlier eigen-decomposition conversions of Dayhoff's time-dependent P(t) used too large a t to converge, and gives two methods that derive the instantaneous rate matrix Q directly from Dayhoff's published data without approximation (DCMut is recommended as the standard)."
+    },
+    {
+     "title": "Modeling Amino Acid Replacement",
+     "url": "https://doi.org/10.1089/10665270050514918",
+     "authors": "T. Müller, M. Vingron",
+     "year": "2000",
+     "shows": "The resolvent method estimates a time-continuous Markov rate model of amino acid exchange from alignments of varying divergence, removing Dayhoff's restriction to a single small distance."
+    }
+   ]
   },
   {
    "id": "goldman1994.4",
@@ -3643,7 +4644,43 @@
    "tag": "problem",
    "state": "partial",
    "at": "'Evolution of Sites', open problem after the proof of Theorem 3, p. 160; announced in the Introduction, p. 154",
+   "answer": "Many further sufficient conditions are now known (gamma and gamma-plus-invariable rates under GTR, invariable sites under GM, few-class mixtures, nonparametric rates on large trees), but no complete characterization of when the sequence spectrum determines the tree exists.",
    "by": [
+    {
+     "title": "On Rogers' Proof of Identifiability for the GTR + Γ + I Model",
+     "url": "https://doi.org/10.1093/sysbio/syr023",
+     "authors": "J. Chai, E. A. Housworth",
+     "year": "2011",
+     "shows": "Completes Rogers' 2001 argument: GTR+Γ+I is identifiable (tree, rate matrix, shape and invariable proportion) from pairwise distributions when the rate matrix has at least two distinct nonzero eigenvalues and the tree has at least three distinct interspecies distances."
+    },
+    {
+     "title": "Identifiability of a Markovian model of molecular evolution with gamma-distributed rates",
+     "url": "https://doi.org/10.1239/aap/1208358894",
+     "authors": "E. S. Allman, C. Ané, J. A. Rhodes",
+     "year": "2008",
+     "shows": "Proves GTR+Γ identifiable for generic parameters and for all parameters with four-state models."
+    },
+    {
+     "title": "Identifying evolutionary trees and substitution parameters for the general Markov model with invariable sites",
+     "url": "https://doi.org/10.1016/j.mbs.2007.09.001",
+     "authors": "E. S. Allman, J. A. Rhodes",
+     "year": "2008",
+     "shows": "Proves the tree and generic parameters identifiable under GM+I, an unknown proportion of invariable sites with the rest evolving under a general Markov model."
+    },
+    {
+     "title": "Identifiability and inference of non-parametric rates-across-sites models on large-scale phylogenies",
+     "url": "https://doi.org/10.1007/s00285-012-0571-4",
+     "authors": "E. Mossel, S. Roch",
+     "year": "2013",
+     "shows": "Shows large phylogenies are typically identifiable under rate variation with no parametric form, by clustering sites by rate using concentration of measure."
+    },
+    {
+     "title": "The Identifiability of Tree Topology for Phylogenetic Models, Including Covarion and Mixture Models",
+     "url": "https://doi.org/10.1089/cmb.2006.13.1101",
+     "authors": "E. S. Allman, J. A. Rhodes",
+     "year": "2006",
+     "shows": "Establishes tree identifiability for a covarion model and for mixture models with a limited number of classes."
+    },
     {
      "title": "Identifying covarion trees with arbitrarily many hidden classes",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/allman2006.1-covarion-identifiability",
@@ -3681,7 +4718,29 @@
    "tag": "problem",
    "state": "partial",
    "at": "'Evolution of Sites', open problem after the proof of Theorem 3, p. 160",
+   "answer": "The analogous question is answered for GTR-type models with an unknown proportion of invariable sites and gamma rates (generic, at least two distinct eigenvalues), but the generalized Cavender-Farris case with invariable sites and an arbitrary known rate distribution remains unsettled.",
    "by": [
+    {
+     "title": "On Rogers' Proof of Identifiability for the GTR + Γ + I Model",
+     "url": "https://doi.org/10.1093/sysbio/syr023",
+     "authors": "J. Chai, E. A. Housworth",
+     "year": "2011",
+     "shows": "For a more general model (GTR with an unknown invariable proportion and gamma rates for the rest), the tree is identifiable when the rate matrix has at least two distinct nonzero eigenvalues; this excludes F81-type matrices and hence the two-state Cavender-Farris case."
+    },
+    {
+     "title": "Identifying evolutionary trees and substitution parameters for the general Markov model with invariable sites",
+     "url": "https://doi.org/10.1016/j.mbs.2007.09.001",
+     "authors": "E. S. Allman, J. A. Rhodes",
+     "year": "2008",
+     "shows": "Treats the case where the variable sites share a single rate (GM+I) and proves the tree identifiable for generic parameters."
+    },
+    {
+     "title": "Rate-variation need not defeat phylogenetic inference through pairwise sequence comparisons",
+     "url": "https://doi.org/10.1016/j.jtbi.2009.12.022",
+     "authors": "J. Wu, E. Susko",
+     "year": "2010",
+     "shows": "Shows pairwise distributions identify GTR+Γ parameters when the rate matrix has at least two distinct nonzero eigenvalues, and notes that two-state models (one nonzero eigenvalue) fall outside this result."
+    },
     {
      "title": "Identifying covarion trees with arbitrarily many hidden classes",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/allman2006.1-covarion-identifiability",
@@ -3719,7 +4778,39 @@
    "text": "How to obtain an accurate estimate of the proportion of invariable sites θ: many sequences are needed to reduce sampling variance at prohibitive computational cost, and the estimate is sensitive to nearly invariable sites when α < 1.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Discussion, p. 556"
+   "state": "partial",
+   "at": "Discussion, p. 556",
+   "answer": "The computational barrier has gone and tree-free estimators exist. The invariable proportion is identifiable under the continuous-gamma model, and better optimization heuristics estimate it accurately, but under the discrete gamma used in practice its estimate remains confounded with the slow gamma categories.",
+   "by": [
+    {
+     "title": "Invariable Sites Models and Their Use in Phylogeny Reconstruction",
+     "url": "https://doi.org/10.1093/sysbio/49.2.225",
+     "authors": "M. A. Steel, D. H. Huson, P. J. Lockhart",
+     "year": "2000",
+     "shows": "Gives a tree-independent capture-recapture estimator of the proportion of invariable sites."
+    },
+    {
+     "title": "On Rogers' Proof of Identifiability for the GTR + Γ + I Model",
+     "url": "https://doi.org/10.1093/sysbio/syr023",
+     "authors": "J. Chai, E. A. Housworth",
+     "year": "2011",
+     "shows": "Proves the proportion of invariable sites and the gamma shape are identifiable under GTR+Γ+I for generic rate matrices, so they can in principle be estimated consistently."
+    },
+    {
+     "title": "Complex Models of Sequence Evolution Require Accurate Estimators as Exemplified with the Invariable Site Plus Gamma Model",
+     "url": "https://doi.org/10.1093/sysbio/syx092",
+     "authors": "L.-T. Nguyen, A. von Haeseler, B. Q. Minh",
+     "year": "2018",
+     "shows": "Shows PhyML, RAxML, IQ-TREE and MrBayes cannot always reliably estimate the shape, invariable proportion and tree length, and proposes an optimization heuristic that estimates all three accurately."
+    },
+    {
+     "title": "The Impact of Modelling Rate Heterogeneity among Sites on Phylogenetic Estimates of Intraspecific Evolutionary Rates and Timescales",
+     "url": "https://doi.org/10.1371/journal.pone.0095722",
+     "authors": "F. Jia, N. Lo, S. Y. W. Ho",
+     "year": "2014",
+     "shows": "Finds the estimated proportion of invariable sites highly sensitive to the number of discrete gamma categories."
+    }
+   ]
   },
   {
    "id": "gu1995.2",
@@ -3852,7 +4943,25 @@
    "text": "Are the similar compositional biases and altered distributions of variable sites in Strepsiptera and Diptera signs of inconsistency in tree building or themselves characteristic of a close phylogenetic affinity, to be investigated with the larger 18S rDNA data set of Whiting et al. (1997)?",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Discussion, p. 230"
+   "state": "solved",
+   "at": "Discussion, p. 230",
+   "answer": "Strepsiptera are the sister group of beetles, so the shared compositional biases and site-variability patterns with Diptera are convergent and the Strepsiptera-Diptera grouping was an artifact of tree building.",
+   "by": [
+    {
+     "title": "Genomic and Morphological Evidence Converge to Resolve the Enigma of Strepsiptera",
+     "url": "https://doi.org/10.1016/j.cub.2012.05.018",
+     "authors": "O. Niehuis, G. Hartig, S. Grath et al.",
+     "year": "2012",
+     "shows": "Genome-scale data from about 4,500 genes and genomic metacharacters give overwhelming support for Strepsiptera as the closest living relatives of beetles, not of flies."
+    },
+    {
+     "title": "Strepsiptera, Phylogenomics and the Long Branch Attraction Problem",
+     "url": "https://doi.org/10.1371/journal.pone.0107709",
+     "authors": "B. Boussau, Z. Walton, J. A. Delgado et al.",
+     "year": "2014",
+     "shows": "Models robust to long-branch attraction place Strepsiptera sister to Coleoptera; groupings with Diptera appear only under parsimony and are attributed to long-branch artifacts, and recoding shows compositional heterogeneity does not drive the beetle placement."
+    }
+   ]
   },
   {
    "id": "steel2000-invariable.2",
@@ -3953,7 +5062,32 @@
    "text": "Which covarion-like model (on/off switching as in Tuffley and Steel, incremental gamma-rate switching as in Galtier, or another) best fits biological sequences?",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Results and Discussion, p. 706"
+   "state": "partial",
+   "at": "Results and Discussion, p. 706",
+   "answer": "Comparisons on real data favour more general covarion-like models than either the on/off or the Galtier form, with switching varying across sites, but no single best model has emerged.",
+   "by": [
+    {
+     "title": "Testing for Covarion-like Evolution in Protein Sequences",
+     "url": "https://doi.org/10.1093/molbev/msl155",
+     "authors": "H.-C. Wang, M. Spencer, E. Susko et al.",
+     "year": "2007",
+     "shows": "On 23 protein data sets, a general covarion model combining on/off switching (Huelsenbeck/Tuffley-Steel) with switching among rate classes (Galtier) fits better than either simpler model in most cases."
+    },
+    {
+     "title": "Spatial and Temporal Heterogeneity in Nucleotide Sequence Evolution",
+     "url": "https://doi.org/10.1093/molbev/msn119",
+     "authors": "S. Whelan",
+     "year": "2008",
+     "shows": "Temporal hidden Markov models applied to 16 nucleotide alignments: the most general version fits best in all, and further gains suggest none captures all the heterogeneity."
+    },
+    {
+     "title": "A Dirichlet Process Covarion Mixture Model and Its Assessments Using Posterior Predictive Discrepancy Tests",
+     "url": "https://doi.org/10.1093/molbev/msp248",
+     "authors": "Y. Zhou, H. Brinkmann, N. Rodrigue, N. Lartillot, H. Philippe",
+     "year": "2010",
+     "shows": "Finds covarion switching parameters significantly heterogeneous across sites, so a single shared switching process fits poorly."
+    }
+   ]
   },
   {
    "id": "huelsenbeck2002-testing.2",
@@ -3985,14 +5119,78 @@
    "text": "To what extent is the CpG effect (e.g. Synonymous transitions at CpG) responsible for the likelihood improvement of the Markov-dependent models on coding data, and how similar are the context effects in coding DNA, particularly at unconstrained sites, to those observed in putatively neutral DNA?",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Results for Coding Data (Goodness of Fit), p. 479"
+   "state": "partial",
+   "at": "Results for Coding Data (Goodness of Fit), p. 479",
+   "answer": "The CpG effect in coding DNA has been measured (CpG-specific terms significantly improve codon-model fit for BRCA1; about 14% of human coding substitutions are due to CpG hypermutability), and some apparent context effects were shown to be modelling artifacts. How much of the Markov-dependent models' likelihood gain the CpG effect explains, and how coding and neutral context effects compare, are not settled.",
+   "by": [
+    {
+     "title": "Modeling the Impact of DNA Methylation on the Evolution of BRCA1 in Mammals",
+     "url": "https://doi.org/10.1093/molbev/msh187",
+     "authors": "G. A. Huttley",
+     "year": "2004",
+     "shows": "Codon models with CpG, CpA and CpT dinucleotide terms significantly improve fit for BRCA1 exon 11, with elevated CpG transition and transversion rates confounded with selection."
+    },
+    {
+     "title": "Evaluation of the effect of CpG hypermutability on human codon substitution",
+     "url": "https://doi.org/10.1016/j.gene.2008.11.006",
+     "authors": "K. Misawa, R. F. Kikuno",
+     "year": "2009",
+     "shows": "From thousands of human-chimpanzee coding regions, estimates that 14% of synonymous and nonsynonymous substitutions on human genes are caused by CpG hypermutability."
+    },
+    {
+     "title": "Pitfalls of the most commonly used models of context dependent substitution",
+     "url": "https://doi.org/10.1186/1745-6150-3-52",
+     "authors": "H. Lindsay, V. B. Yap, H. Ying, G. A. Huttley",
+     "year": "2008",
+     "shows": "Shows tuple-frequency-weighted context models can report a CpG effect where none exists and that the elevated CpG transversion rate found with that form is an artifact."
+    }
+   ]
   },
   {
    "id": "siepel2003.2",
    "text": "Which context effects are the most important in noncoding regions, and can simpler parameterizations of context-dependent rate matrices be justified?",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Discussion, p. 480"
+   "state": "partial",
+   "at": "Discussion, p. 480",
+   "answer": "In noncoding DNA, ranking methods and model-building studies identify the main context effects (CpG modulated by flanking bases, possibly TpA) and show that reduced parameterizations fit as well or better, but results are data-specific.",
+   "by": [
+    {
+     "title": "Identification and measurement of neighbor-dependent nucleotide substitution processes",
+     "url": "https://doi.org/10.1093/bioinformatics/bti376",
+     "authors": "P. F. Arndt, T. Hwa",
+     "year": "2005",
+     "shows": "Adds neighbor-dependent processes one at a time by likelihood gain to identify and rank the most relevant ones in repetitive elements of human, zebrafish and fly genomes."
+    },
+    {
+     "title": "A Model-Based Approach to Study Nearest-Neighbor Influences Reveals Complex Substitution Patterns in Non-coding Sequences",
+     "url": "https://doi.org/10.1080/10635150802422324",
+     "authors": "G. Baele, Y. Van de Peer, S. Vansteelandt",
+     "year": "2008",
+     "shows": "In non-coding data, the CpG effect depends on the 5' neighbor, a possible TpA effect appears, and the dinucleotide substitution pattern is complex."
+    },
+    {
+     "title": "Efficient context-dependent model building based on clustering posterior distributions for non-coding sequences",
+     "url": "https://doi.org/10.1186/1471-2148-9-87",
+     "authors": "G. Baele, Y. Van de Peer, S. Vansteelandt",
+     "year": "2009",
+     "shows": "Parameter-reduction strategies that merge contexts with similar substitution behaviour greatly improve model fit in primate ancestral repeats, justifying simpler parameterizations."
+    },
+    {
+     "title": "Pitfalls of the most commonly used models of context dependent substitution",
+     "url": "https://doi.org/10.1186/1745-6150-3-52",
+     "authors": "H. Lindsay, V. B. Yap, H. Ying, G. A. Huttley",
+     "year": "2008",
+     "shows": "In primate introns, as few as 5 parameters may account for about 85% of neighboring-nucleotide influence."
+    },
+    {
+     "title": "Context dependent substitution biases vary within the human genome",
+     "url": "https://doi.org/10.1186/1471-2105-11-462",
+     "authors": "P. A. Nevarez, C. M. DeBoever, B. J. Freeland, M. A. Quitt, E. C. Bush",
+     "year": "2010",
+     "shows": "Finds significant context biases for patterns of 2 to 5 bp in the human lineage, beyond the adjacent base, varying across genomic regions."
+    }
+   ]
   },
   {
    "id": "siepel2003.3",
@@ -4020,7 +5218,32 @@
    "text": "What effect do violations of the assumptions that the substitution process is homogeneous and stationary have on the estimates, a question that could be examined by relaxing homogeneity as in the model of Yang and Roberts (1995)?",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Discussion, p. 482"
+   "state": "partial",
+   "at": "Discussion, p. 482",
+   "answer": "Context-dependent models that relax homogeneity across lineages, or reversibility, show the processes vary between lineages and fit better, but how violating homogeneity and stationarity biases the homogeneous estimates has not been quantified.",
+   "by": [
+    {
+     "title": "Bayesian Markov chain Monte Carlo sequence analysis reveals varying neutral substitution patterns in mammalian evolution",
+     "url": "https://doi.org/10.1073/pnas.0404142101",
+     "authors": "D. G. Hwang, P. Green",
+     "year": "2004",
+     "shows": "A context-dependent model with branch-specific rates applied to 19 mammals shows the relative contributions of context-dependent processes varying across lineages, with CpG transitions roughly clock-like."
+    },
+    {
+     "title": "Inferring Divergence of Context-Dependent Substitution Rates in Drosophila Genomes with Applications to Comparative Genomics",
+     "url": "https://doi.org/10.1093/molbev/mss056",
+     "authors": "R. Chachick, A. Tanay",
+     "year": "2012",
+     "shows": "Comparing parameter-rich context-dependent models between lineages of 12 fly genomes, finds the substitution rates in flanking contexts constantly changing."
+    },
+    {
+     "title": "Using Non-Reversible Context-Dependent Evolutionary Models to Study Substitution Patterns in Primate Non-Coding Sequences",
+     "url": "https://doi.org/10.1007/s00239-010-9362-y",
+     "authors": "G. Baele, Y. Van de Peer, S. Vansteelandt",
+     "year": "2010",
+     "shows": "Relaxing reversibility in context-dependent models drastically increases fit on primate non-coding data."
+    }
+   ]
   },
   {
    "id": "siepel2003.7",
@@ -6041,7 +7264,18 @@
    "text": "Determine the cause of tree-space bottlenecks in terms of sequence features (for example mixtures of tree topologies), which will need nontrivial methods in the likelihood-based framework.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Discussion, pp. 489–490"
+   "state": "partial",
+   "at": "Discussion, pp. 489–490",
+   "answer": "In large phylodynamic data sets of closely related sequences, the valleys between posterior peaks have been traced, where they could be dissected, to a few sequences that wobble between distant positions, among them putative recombinants, consensus sequences of mixed samples and recurrent mutants; removing them makes the valleys vanish. Slow crossings also come from relaxed-clock models whose branch rates do not follow the topology moves. Recognising such sequences from the alignment before an analysis, and explaining the bottlenecks of data from divergent species, remain open.",
+   "by": [
+    {
+     "title": "Biological causes and impacts of rugged tree landscapes in phylodynamic inference",
+     "url": "https://doi.org/10.1073/pnas.2510938123",
+     "authors": "Jiansi Gao, Marius Brusselmans, Luiz Max Carvalho, Marc A. Suchard, Guy Baele, Frederick A. Matsen IV",
+     "year": "2026",
+     "shows": "In 15 large phylodynamic data sets, peaks separated by valleys in tree space are usually driven by a few sequences, including putative recombinants and recurrent mutants, each wobbling between distant positions; removing them makes the valleys vanish."
+    }
+   ]
   },
   {
    "id": "whidden2015.12",
@@ -6611,7 +7845,18 @@
    "text": "Choosing the best tractable tree-distribution model (CCD0, CCD1, CCD2, sDAG) for a given analysis remains open, since performance depends on sample size and dimensionality in nontrivial ways and there are no automatic guidelines for model selection.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Introduction, p. 2; restated in the Discussion, p. 11"
+   "state": "partial",
+   "at": "Introduction, p. 2; restated in the Discussion, p. 11",
+   "answer": "A preprint proposes a regularised family of CCD models whose regularisation is chosen per data set by cross-validation, giving a data-driven way to pick the model; there is still no general rule for choosing among CCD0, CCD1, CCD2 and sDAG.",
+   "by": [
+    {
+     "title": "Full-Support Conditional Clade Distribution for Bayesian Tree Topology Testing",
+     "url": "https://doi.org/10.64898/2025.12.16.694737",
+     "authors": "Ziyi Yang, Jonathan Klawitter, Remco Bouckaert, Alexei J. Drummond",
+     "year": "2025",
+     "shows": "Introduces regularised CCD models (KRegCCD) that combine the strengths of the existing CCD parameterisations, with a cross-validation procedure that tunes the regularisation for each posterior tree set."
+    }
+   ]
   },
   {
    "id": "klawitter2026.2",
@@ -7393,7 +8638,18 @@
    "text": "State quantitatively or algorithmically, and prove, the expectation that very long leaf edges have an adverse effect on ancestral state reconstruction by maximum parsimony.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 2 (Discussion), p. 293"
+   "state": "partial",
+   "at": "Section 2 (Discussion), p. 293",
+   "answer": "A special case is proved: long leaf edges can make parsimony's root-state estimate nearly useless when the top of the tree is caterpillar-like, but not when it is balanced. No general quantitative or algorithmic statement of the adverse effect of long leaf edges has been proved.",
+   "by": [
+    {
+     "title": "Predicting the Ancestral Character Changes in a Tree is Typically Easier than Predicting the Root State",
+     "url": "https://doi.org/10.1093/sysbio/syu010",
+     "authors": "Gascuel, Steel",
+     "year": "2014",
+     "shows": "Theorem 3(2) proves that on trees with long pendant edges, very short interior edges and a caterpillar-shaped top, the root-state accuracy of maximum parsimony falls to within epsilon of the trivial bound while majority rule tends to 1; Proposition 4 shows that with a completely balanced top the same long pendant edges still let parsimony's accuracy tend to 1."
+    }
+   ]
   },
   {
    "id": "fischer2009.2",
@@ -7402,7 +8658,22 @@
    "tag": "problem",
    "state": "claimed",
    "at": "Section 2 (Discussion), p. 293",
+   "answer": "The inequality holds for three and four states (published); a note that is not peer reviewed gives an exact three-leaf ultrametric counterexample with twenty states (Fitch accuracy 38829/400000 against 39/400 for a single leaf), so the expectation fails as a statement about every alphabet size. Its arithmetic checks out. Which other alphabet sizes of five or more fail is not settled.",
    "by": [
+    {
+     "title": "On the Accuracy of Ancestral Sequence Reconstruction for Ultrametric Trees with Parsimony",
+     "url": "https://doi.org/10.1007/s11538-018-0407-5",
+     "authors": "Herbst, Fischer",
+     "year": "2018",
+     "shows": "Proves the Li-Steel-Zhang inequality (Fitch on all taxa at least as accurate as any single taxon, or pair of taxa, on an ultrametric tree) for the symmetric three-state and four-state models, and leaves r > 4 open."
+    },
+    {
+     "title": "A three-leaf counterexample for Fitch reconstruction under a molecular clock",
+     "url": "https://clopen.solutions/submissions/aim-paper-main-43/v1/",
+     "authors": "Jin",
+     "year": "2026",
+     "shows": "Exhibits a three-leaf ultrametric tree under the symmetric twenty-state model where Fitch accuracy is 38829/400000, below the single-leaf conservation probability 39/400, so the inequality fails for more than two states in general."
+    },
     {
      "title": "Accuracy and safety radii for Fitch ancestral-state reconstruction",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/herbst2019.2-fitch-ancestral-reconstruction",
@@ -7731,7 +9002,18 @@
    "text": "Does the higher accuracy of summary methods that take unrooted gene trees (over those that need rooted ones) come from incorrect rooting of the gene trees?",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Introduction, p. 2"
+   "state": "partial",
+   "at": "Introduction, p. 2",
+   "answer": "For the triplet method STELAR, gene-tree rooting has a limited, condition-dependent effect, and on 500-taxon data ASTRAL still beats STELAR with every rooting, outgroup rooting included, so rooting error does not explain the whole gap there; Mai et al.'s own simulations found no significant effect of rooting error on STAR. MP-EST, whose lower accuracy prompted the question, is not tested.",
+   "by": [
+    {
+     "title": "Triplet-based species tree estimation: Sensitivity to gene tree rooting (or lack thereof)",
+     "url": "https://doi.org/10.1371/journal.pcbi.1014782",
+     "authors": "Zaman, Momin, Bayzid",
+     "year": "2026",
+     "shows": "Simulations show that the rooted-input triplet method STELAR is largely robust to how gene trees are rooted (even random rooting is competitive on 200- and 500-taxon data), and that ASTRAL can still beat it on 500 taxa with every rooting, so rooting error explains at most part of the gap between rooted- and unrooted-input methods."
+    }
+   ]
   },
   {
    "id": "mai2017.2",
@@ -7842,7 +9124,25 @@
    "text": "Conjecture 1 for every k with k < n/4: a binary phylogenetic X-tree T with |X| = n is the unique maximum parsimony tree for the alignment A_k(T) of all binary characters with exactly k changes on T; the paper proves only the case k = 2 and says more research is needed for the general case.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 2.1, Conjecture 1, p. 129; restated as open in Section 4 (Discussion and outlook), p. 135"
+   "state": "partial",
+   "at": "Section 2.1, Conjecture 1, p. 129; restated as open in Section 4 (Discussion and outlook), p. 135",
+   "answer": "Conjecture 1 is proved for k ≤ 2 and, for k up to about n/12, within the NNI neighborhood of T; the global statement for 3 ≤ k < n/4 is open, although A_k(T) is known to determine T for n ≥ 2k + 3.",
+   "by": [
+    {
+     "title": "On the Correctness of Maximum Parsimony for Data with Few Substitutions in the NNI Neighborhood of Phylogenetic Trees",
+     "url": "https://doi.org/10.1007/s00026-024-00725-y",
+     "authors": "Fischer",
+     "year": "2025",
+     "shows": "For n > 9k − 11 + sqrt(9k² − 22k + 17) (in particular n ≥ 12k), T is the unique maximum parsimony tree for A_k(T) within its NNI neighborhood, a local form of Conjecture 1."
+    },
+    {
+     "title": "A Complete Characterization of Pairs of Binary Phylogenetic Trees with Identical A_k-Alignments",
+     "url": "https://doi.org/10.1007/s00026-026-00848-4",
+     "authors": "Wilde, Fischer",
+     "year": "2026",
+     "shows": "Proves the necessary condition that A_k(T) determines T whenever n ≥ 2k + 3, and states that recovery by maximum parsimony is known only for k ≤ 2 and within the NNI neighborhood."
+    }
+   ]
   },
   {
    "id": "fischer2018.2",
@@ -7856,7 +9156,25 @@
    "text": "For k ≥ 3 and k < n/4, prove the Buneman-type condition that distinct binary trees T1 ≠ T2 have distinct alignments A_k(T1) ≠ A_k(T2), a necessary first step towards Conjecture 1 for these k, since the condition fails for n = 2k.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 4 (Discussion and outlook), p. 136"
+   "state": "solved",
+   "at": "Section 4 (Discussion and outlook), p. 136",
+   "answer": "Distinct binary trees have distinct A_k-alignments whenever n ≥ 2k + 3, so in particular whenever k < n/4.",
+   "by": [
+    {
+     "title": "Defining binary phylogenetic trees using parsimony: New bounds",
+     "url": "https://doi.org/10.1016/j.dam.2023.08.005",
+     "authors": "Wilde, Fischer",
+     "year": "2023",
+     "shows": "Proves that every binary phylogenetic tree with n ≥ 4k leaves is uniquely defined by A_k(T), which covers all k < n/4."
+    },
+    {
+     "title": "A Complete Characterization of Pairs of Binary Phylogenetic Trees with Identical A_k-Alignments",
+     "url": "https://doi.org/10.1007/s00026-026-00848-4",
+     "authors": "Wilde, Fischer",
+     "year": "2026",
+     "shows": "Extends this to all n ≥ 2k + 3, which is optimal."
+    }
+   ]
   },
   {
    "id": "fischer2018.4",
@@ -8059,14 +9377,43 @@
    "text": "The factor 20 in Theorem 3 (every binary phylogenetic tree with n ≥ 20k leaves is uniquely defined by Ak(T)) can be reduced; study the gap between the factor 2, known to be insufficient for k ≥ 3, and 20.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 4 (Discussion and Outlook), p. 465"
+   "state": "solved",
+   "at": "Section 4 (Discussion and Outlook), p. 465",
+   "answer": "The exact threshold is n >= 2k + 3: A_k(T) defines every binary tree with at least 2k + 3 leaves, and for every k >= 3 it fails for some trees with at most 2k + 2.",
+   "by": [
+    {
+     "title": "Defining binary phylogenetic trees using parsimony: New bounds",
+     "url": "https://doi.org/10.1016/j.dam.2023.08.005",
+     "authors": "Wilde, Fischer",
+     "year": "2023",
+     "shows": "Reduces the factor 20 to 4 (A_k(T) defines T for n ≥ 4k) and shows that A_k(T) can fail to define T up to n = 2k + 2."
+    },
+    {
+     "title": "A Complete Characterization of Pairs of Binary Phylogenetic Trees with Identical A_k-Alignments",
+     "url": "https://doi.org/10.1007/s00026-026-00848-4",
+     "authors": "Wilde, Fischer",
+     "year": "2026",
+     "shows": "Closes the gap: every binary tree with n ≥ 2k + 3 leaves is defined by A_k(T), and this bound is optimal."
+    }
+   ]
   },
   {
    "id": "fischer2023-defining.2",
    "text": "Whether, for n ≥ 20k, a binary phylogenetic tree T can be uniquely recovered from Ak(T) by maximum parsimony, i.e. Whether T is the unique maximum parsimony tree for Ak(T).",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 4 (Discussion and Outlook), p. 465"
+   "state": "partial",
+   "at": "Section 4 (Discussion and Outlook), p. 465",
+   "answer": "Recovery of T from A_k(T) by maximum parsimony is proved only within the NNI neighborhood of T; global uniqueness of the maximum parsimony tree for k ≥ 3 is open.",
+   "by": [
+    {
+     "title": "On the Correctness of Maximum Parsimony for Data with Few Substitutions in the NNI Neighborhood of Phylogenetic Trees",
+     "url": "https://doi.org/10.1007/s00026-024-00725-y",
+     "authors": "Fischer",
+     "year": "2025",
+     "shows": "For n ≥ 12k (so in particular n ≥ 20k), T is the unique maximum parsimony tree for A_k(T) among the trees in its NNI neighborhood."
+    }
+   ]
   }
  ],
  "lean4-phylo-gene-tree/wilde2023": [
@@ -8075,21 +9422,54 @@
    "text": "Conjecture: for k ≥ 3 and binary phylogenetic trees T and T̃ on a taxon set X with |X| ≥ 2k + 3, T ≅ T̃ if and only if A_k(T) = A_k(T̃); this would close the remaining gap n ∈ [2k + 3, 4k − 1] for whether A_k(T) defines T.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 4 (Discussion and outlook), p. 268"
+   "state": "solved",
+   "at": "Section 4 (Discussion and outlook), p. 268",
+   "answer": "Proved: A_k(T) determines T for all n ≥ 2k + 3, closing the gap [2k + 3, 4k − 1].",
+   "by": [
+    {
+     "title": "A Complete Characterization of Pairs of Binary Phylogenetic Trees with Identical A_k-Alignments",
+     "url": "https://doi.org/10.1007/s00026-026-00848-4",
+     "authors": "Wilde, Fischer",
+     "year": "2026",
+     "shows": "Theorem 5 proves that for n ≥ 2k + 3 two binary phylogenetic trees have identical A_k-alignments if and only if they are isomorphic, which is the conjecture."
+    }
+   ]
   },
   {
    "id": "wilde2023.2",
    "text": "Question: for k ≥ 3, if A_k(T) = A_k(T̃), can T̃ always be obtained from T by a series of problematic NNI moves (moves with s(T, T̃) < k − 2)? A positive answer would prove the conjecture above.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 4 (Discussion and outlook), p. 268"
+   "state": "solved",
+   "at": "Section 4 (Discussion and outlook), p. 268",
+   "answer": "Answered yes: trees with identical A_k-alignments are exactly those joined by a path of problematic NNI moves.",
+   "by": [
+    {
+     "title": "A Complete Characterization of Pairs of Binary Phylogenetic Trees with Identical A_k-Alignments",
+     "url": "https://doi.org/10.1007/s00026-026-00848-4",
+     "authors": "Wilde, Fischer",
+     "year": "2026",
+     "shows": "Theorem 6 proves that for k ≥ 2, A_k(T) = A_k(T̃) if and only if T̃ is obtained from T by a series of k-problematic NNI moves (moves with s(T, T̃) < k − 2), answering the question affirmatively."
+    }
+   ]
   },
   {
    "id": "wilde2023.3",
    "text": "Tree reconstruction by parsimony from A_k-alignments: is T the unique maximum parsimony tree of A_k(T) whenever n ≥ 4k + 1 (that is, k < n/4), generalizing the known case k = 2 with n ≥ 9? The conjecture is from earlier work and the authors restate it as their own.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 1 (Introduction), p. 258; Section 4 (Discussion and outlook), pp. 268–269"
+   "state": "partial",
+   "at": "Section 1 (Introduction), p. 258; Section 4 (Discussion and outlook), pp. 268–269",
+   "answer": "The conjecture is proved for k ≤ 2 and, within the NNI neighborhood of T, for k up to about n/12; the global statement for 3 ≤ k < n/4 is open.",
+   "by": [
+    {
+     "title": "On the Correctness of Maximum Parsimony for Data with Few Substitutions in the NNI Neighborhood of Phylogenetic Trees",
+     "url": "https://doi.org/10.1007/s00026-024-00725-y",
+     "authors": "Fischer",
+     "year": "2025",
+     "shows": "For n > 9k − 11 + sqrt(9k² − 22k + 17) (in particular n ≥ 12k), T is the unique maximum parsimony tree for A_k(T) within its NNI neighborhood, and for k of order n/2 some NNI neighbor scores better."
+    }
+   ]
   }
  ],
  "lean4-phylo-gene-tree/wang2023": [

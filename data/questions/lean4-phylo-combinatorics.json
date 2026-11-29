@@ -2911,7 +2911,32 @@
    "text": "Is there an efficient algorithm for reconstructing a tree from weighted quartets whose output is guaranteed to satisfy more than one-third of the maximum total quartet weight (what a random tree achieves in expectation)?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 7 (Discussion), p. 388"
+   "state": "partial",
+   "at": "Section 7 (Discussion), p. 388",
+   "answer": "Assuming the Unique Games Conjecture the answer is no: no efficient algorithm beats 1/3 in the worst case. Ratios above 1/3 are known only for special inputs (complete quartet sets, random samples of consistent quartets); no unconditional answer is known.",
+   "by": [
+    {
+     "title": "Triplet Reconstruction and all other Phylogenetic CSPs are Approximation Resistant",
+     "url": "https://doi.org/10.1109/FOCS57990.2023.00024",
+     "authors": "Vaggos Chatziafratis, Konstantin Makarychev",
+     "year": "2023",
+     "shows": "Assuming the Unique Games Conjecture, unrooted quartet reconstruction (MaxQuartets) is approximation resistant: no polynomial-time algorithm does asymptotically better than the 1/3 of a random tree."
+    },
+    {
+     "title": "A Polynomial Time Approximation Scheme for Inferring Evolutionary Trees from Quartet Topologies and Its Application",
+     "url": "https://doi.org/10.1137/S0097539799361683",
+     "authors": "Tao Jiang, Paul Kearney, Ming Li",
+     "year": "2001",
+     "shows": "A PTAS for complete (dense) quartet inputs, a special case where ratios above 1/3 are attainable."
+    },
+    {
+     "title": "Reconstructing Approximate Phylogenetic Trees from Quartet Samples",
+     "url": "https://doi.org/10.1137/11086964X",
+     "authors": "Sagi Snir, Raphael Yuster",
+     "year": "2012",
+     "shows": "A polynomial-time algorithm with expected ratio above 0.425 when the input is a random sample of consistent quartets."
+    }
+   ]
   },
   {
    "id": "bendor1998.6",
@@ -2984,7 +3009,32 @@
    "text": "Can an approximation ratio better than 1/3 be obtained for the sparse MQC problem (a PTAS being hopeless since it is MAX-SNP-hard)?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5 (Discussion), p. 1960"
+   "state": "partial",
+   "at": "Section 5 (Discussion), p. 1960",
+   "answer": "Assuming the Unique Games Conjecture no polynomial-time algorithm beats 1/3 on general sparse inputs; better ratios, up to approximation schemes, hold for random samples of consistent quartets. An unconditional answer is missing.",
+   "by": [
+    {
+     "title": "Triplet Reconstruction and all other Phylogenetic CSPs are Approximation Resistant",
+     "url": "https://doi.org/10.1109/FOCS57990.2023.00024",
+     "authors": "Vaggos Chatziafratis, Konstantin Makarychev",
+     "year": "2023",
+     "shows": "Assuming the Unique Games Conjecture, MaxQuartets on arbitrary (sparse) inputs cannot be approximated better than 1/3 in polynomial time."
+    },
+    {
+     "title": "Reconstructing Approximate Phylogenetic Trees from Quartet Samples",
+     "url": "https://doi.org/10.1137/11086964X",
+     "authors": "Sagi Snir, Raphael Yuster",
+     "year": "2012",
+     "shows": "First polynomial-time algorithm with expected ratio strictly above 1/3 (above 0.425) when the sparse input is a random sample of consistent quartets."
+    },
+    {
+     "title": "A Linear Time Approximation Scheme for Maximum Quartet Consistency on Sparse Sampled Inputs",
+     "url": "https://doi.org/10.1137/110820555",
+     "authors": "Sagi Snir, Raphael Yuster",
+     "year": "2011",
+     "shows": "A randomized linear-time approximation scheme for random consistent samples of at least Theta(n^2 log n) quartets."
+    }
+   ]
   }
  ],
  "lean4-phylo-combinatorics/bryant2001": [
@@ -3030,7 +3080,25 @@
    "text": "Does Minimum Quartet Inconsistency admit a reduction to a problem kernel?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 9 (Conclusion), pp. 254–255"
+   "state": "partial",
+   "at": "Section 9 (Conclusion), pp. 254–255",
+   "answer": "Instances with fewer than (n-3)/2 errors are solved in polynomial time by the quartet cleaning of Berry et al., which the source cites, and instances with more than 4k taxa by the anchoring argument of Wu, You and Lin (2006). By the standard argument this gives a polynomial kernel: an instance with more than 2k+3 taxa is solved outright, and the rest have at most 2k+3 taxa and O(k^4) quartets. No paper states this as a kernel or gives reduction rules that shrink the instances the search tree has to handle.",
+   "by": [
+    {
+     "title": "A polynomial time algorithm for the minimum quartet inconsistency problem with O(n) quartet errors",
+     "url": "https://doi.org/10.1016/j.ipl.2006.05.013",
+     "authors": "Gang Wu, Jia-Huai You, Guohui Lin",
+     "year": "2006",
+     "shows": "Lemmas 2.2 and 2.3 give a polynomial-time exact solution whenever n > 4k, so the remaining instances have at most 4k taxa, a polynomial-size reduction that is not stated as a kernel."
+    },
+    {
+     "title": "A logarithm-free subexponential algorithm for minimum quartet inconsistency",
+     "url": "https://arxiv.org/abs/2611.01569",
+     "authors": "Chuang-Chieh Lin",
+     "year": "2026",
+     "shows": "Handles the case n > 4k in polynomial time by this anchoring argument and assumes n <= 4k afterwards (preprint)."
+    }
+   ]
   },
   {
    "id": "gramm2001.6",
@@ -3148,7 +3216,25 @@
    "text": "Find a reduction to a problem kernel (a kernelization) for Minimum Quartet Inconsistency.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 8 (Conclusion), p. 739"
+   "state": "partial",
+   "at": "Section 8 (Conclusion), p. 739",
+   "answer": "Instances with fewer than (n-3)/2 errors are solved in polynomial time by the quartet cleaning of Berry et al., which the source cites, and instances with more than 4k taxa by the anchoring argument of Wu, You and Lin (2006). By the standard argument this gives a polynomial kernel: an instance with more than 2k+3 taxa is solved outright, and the rest have at most 2k+3 taxa and O(k^4) quartets. No paper states this as a kernel or gives reduction rules that shrink the instances the search tree has to handle.",
+   "by": [
+    {
+     "title": "A polynomial time algorithm for the minimum quartet inconsistency problem with O(n) quartet errors",
+     "url": "https://doi.org/10.1016/j.ipl.2006.05.013",
+     "authors": "Gang Wu, Jia-Huai You, Guohui Lin",
+     "year": "2006",
+     "shows": "Lemmas 2.2 and 2.3 give a polynomial-time exact solution whenever n > 4k, so the remaining instances have at most 4k taxa, a polynomial-size reduction that is not stated as a kernel."
+    },
+    {
+     "title": "A logarithm-free subexponential algorithm for minimum quartet inconsistency",
+     "url": "https://arxiv.org/abs/2611.01569",
+     "authors": "Chuang-Chieh Lin",
+     "year": "2026",
+     "shows": "Handles the case n > 4k in polynomial time by this anchoring argument and assumes n <= 4k afterwards (preprint)."
+    }
+   ]
   },
   {
    "id": "gramm2003-fixedparameter.6",
@@ -3179,7 +3265,18 @@
    "text": "Parameterizing above the guaranteed value: is it fixed-parameter tractable to find a tree that violates at most (n − 3)/2 + k quartet topologies, k ≥ 0?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 8 (Conclusion), p. 739"
+   "state": "partial",
+   "at": "Section 8 (Conclusion), p. 739",
+   "answer": "Wu, You and Lin solve complete MQI exactly in O(n^5 + 2^{4c} n^{12c+2}) time whenever at most cn quartets disagree. With c = 3/2 this decides (n-3)/2+k disagreements in polynomial time when k <= n, and when k > n the instance has fewer than k taxa and brute force over all trees takes time bounded by a function of k, so the problem is fixed-parameter tractable in k. No paper found states this deduction.",
+   "by": [
+    {
+     "title": "A polynomial time algorithm for the minimum quartet inconsistency problem with O(n) quartet errors",
+     "url": "https://doi.org/10.1016/j.ipl.2006.05.013",
+     "authors": "Gang Wu, Jia-Huai You, Guohui Lin",
+     "year": "2006",
+     "shows": "Polynomial-time exact algorithm for complete MQI with at most cn quartet errors for any fixed c, extending the (n-3)/2 bound; with the trivial case k > n this gives fixed-parameter tractability above (n-3)/2."
+    }
+   ]
   }
  ],
  "lean4-phylo-combinatorics/gramm2003-consensus": [
@@ -3188,7 +3285,25 @@
    "text": "Do Closest String, Closest Substring and Consensus Patterns admit efficient polynomial-time approximation schemes (EPTASs)? Their known PTASs are not efficient.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Chapter 5 introduction, p. 46; Section 5.2 introduction, p. 65"
+   "state": "solved",
+   "at": "Chapter 5 introduction, p. 46; Section 5.2 introduction, p. 65",
+   "answer": "None of the three problems has an EPTAS unless FPT = W[1]. For Closest String this holds over a binary alphabet. For Closest Substring it follows from its W[1]-hardness for d and k together, even over a binary alphabet. For Consensus Patterns it holds although the problem is fixed-parameter tractable in the distance.",
+   "by": [
+    {
+     "title": "Lower Bounds for Approximation Schemes for Closest String",
+     "url": "https://doi.org/10.4230/LIPIcs.SWAT.2016.12",
+     "authors": "Marek Cygan, Daniel Lokshtanov, Marcin Pilipczuk, Michał Pilipczuk, Saket Saurabh",
+     "year": "2016",
+     "shows": "Closest String has no EPTAS unless FPT = W[1]."
+    },
+    {
+     "title": "Closest Substring Problems with Small Distances",
+     "url": "https://doi.org/10.1137/060673898",
+     "authors": "Dániel Marx",
+     "year": "2008",
+     "shows": "Closest Substring is W[1]-hard with d and k as combined parameters even for binary alphabets, which rules out an EPTAS unless FPT = W[1]."
+    }
+   ]
   },
   {
    "id": "gramm2003-consensus.2",
@@ -3216,7 +3331,18 @@
    "text": "For constant alphabet size, what is the parameterized complexity of Closest Substring (and Consensus Patterns) with respect to d alone and to d and k together? W[1]-hardness for d would rule out an EPTAS for Closest Substring.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5.2 introduction, p. 66; Section 5.3, Question 3, p. 84"
+   "state": "solved",
+   "at": "Section 5.2 introduction, p. 66; Section 5.3, Question 3, p. 84",
+   "answer": "For constant alphabets Closest Substring is W[1]-hard for d and for d and k together, and Consensus Patterns is fixed-parameter tractable in the distance.",
+   "by": [
+    {
+     "title": "Closest Substring Problems with Small Distances",
+     "url": "https://doi.org/10.1137/060673898",
+     "authors": "Dániel Marx",
+     "year": "2008",
+     "shows": "Closest Substring is W[1]-hard even with d and k together (hence also for d alone) for constant alphabets, while Consensus Patterns is fixed-parameter tractable in the distance parameter for bounded alphabets, answering the questions of Fellows, Gramm and Niedermeier."
+    }
+   ]
   },
   {
    "id": "gramm2003-consensus.6",
@@ -3313,7 +3439,18 @@
    "text": "Since MQI is polynomial-time solvable for k < (n−3)/2, is it fixed-parameter tractable in k to find a tree violating at most (n−3)/2+k quartet topologies?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6.7, Question 6, p. 107; Section 9.4, pp. 163–164"
+   "state": "partial",
+   "at": "Section 6.7, Question 6, p. 107; Section 9.4, pp. 163–164",
+   "answer": "Wu, You and Lin solve complete MQI exactly in O(n^5 + 2^{4c} n^{12c+2}) time whenever at most cn quartets disagree. With c = 3/2 this decides (n-3)/2+k disagreements in polynomial time when k <= n, and when k > n the instance has fewer than k taxa and brute force over all trees takes time bounded by a function of k, so the problem is fixed-parameter tractable in k. No paper found states this deduction.",
+   "by": [
+    {
+     "title": "A polynomial time algorithm for the minimum quartet inconsistency problem with O(n) quartet errors",
+     "url": "https://doi.org/10.1016/j.ipl.2006.05.013",
+     "authors": "Gang Wu, Jia-Huai You, Guohui Lin",
+     "year": "2006",
+     "shows": "Polynomial-time exact algorithm for complete MQI with at most cn quartet errors for any fixed c, extending the (n-3)/2 bound; with the trivial case k > n this gives fixed-parameter tractability above (n-3)/2."
+    }
+   ]
   },
   {
    "id": "gramm2003-consensus.15",
@@ -3362,7 +3499,18 @@
    "text": "What is the computational complexity of APS(crossing, plain)?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Chapter 8 introduction, Table 8.2, p. 140"
+   "state": "solved",
+   "at": "Chapter 8 introduction, Table 8.2, p. 140",
+   "answer": "APS(crossing, plain) is NP-complete.",
+   "by": [
+    {
+     "title": "What Makes the Arc-Preserving Subsequence Problem Hard?",
+     "url": "https://doi.org/10.1007/11567752_1",
+     "authors": "Guillaume Blin, Guillaume Fertin, Romeo Rizzi, Stéphane Vialette",
+     "year": "2005",
+     "shows": "Proves APS(crossing, plain) NP-complete, answering the open problem, and classifies refined subcases."
+    }
+   ]
   },
   {
    "id": "gramm2003-consensus.22",
@@ -3418,7 +3566,18 @@
    "text": "Determine the parameterized complexity of Cluster Editing with respect to both an upper bound p on the number of clusters and the number k of allowed edge modifications.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 10.1.1, pp. 168 and 170"
+   "state": "solved",
+   "at": "Section 10.1.1, pp. 168 and 170",
+   "answer": "Cluster Editing with at most p clusters and k edits is fixed-parameter tractable in p and k combined, with a 2^{O(sqrt(pk))} bound that is optimal under ETH.",
+   "by": [
+    {
+     "title": "Tight bounds for parameterized complexity of Cluster Editing with a small number of clusters",
+     "url": "https://doi.org/10.1016/j.jcss.2014.04.015",
+     "authors": "Fedor V. Fomin, Stefan Kratsch, Marcin Pilipczuk, Michał Pilipczuk, Yngve Villanger",
+     "year": "2014",
+     "shows": "p-Cluster Editing is solvable in 2^{O(sqrt(pk))} + O(n+m) time, and this is tight under the Exponential Time Hypothesis."
+    }
+   ]
   },
   {
    "id": "gramm2003-consensus.30",
@@ -3439,7 +3598,18 @@
    "text": "Design fixed-parameter algorithms for Minimum Fragment Removal, Minimum SNP Removal and Minimum Entry Removal with non-contiguous fragments, parameterized by the number of fragments, SNP positions or entries removed.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 10.1.2, p. 171"
+   "state": "partial",
+   "at": "Section 10.1.2, p. 171",
+   "answer": "Minimum Fragment Removal with gaps is Vertex Bipartization of the fragment conflict graph and so fixed-parameter tractable. Minimum Entry Removal has the same optimum as Minimum Error Correction, which is fixed-parameter tractable in the number of corrections with gaps allowed, by a reduction to vertex bipartization with one removable vertex per entry. No fixed-parameter algorithm in the number of removed SNPs was found for Minimum SNP Removal with gaps.",
+   "by": [
+    {
+     "title": "Finding odd cycle transversals",
+     "url": "https://doi.org/10.1016/j.orl.2003.10.009",
+     "authors": "Bruce Reed, Kaleigh Smith, Adrian Vetta",
+     "year": "2004",
+     "shows": "Vertex Bipartization (odd cycle transversal) is FPT in O(4^k kmn) time; the thesis notes that MFR with non-contiguous fragments is equivalent to it, so MFR is FPT in the number of removed fragments."
+    }
+   ]
   },
   {
    "id": "gramm2003-consensus.33",
@@ -3460,7 +3630,25 @@
    "text": "Are Edge Bipartization and Vertex Bipartization fixed-parameter tractable with respect to the number of allowed edge or vertex deletions?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 10.1.2, p. 173"
+   "state": "solved",
+   "at": "Section 10.1.2, p. 173",
+   "answer": "Both Vertex Bipartization and Edge Bipartization are fixed-parameter tractable in the number of deletions.",
+   "by": [
+    {
+     "title": "Finding odd cycle transversals",
+     "url": "https://doi.org/10.1016/j.orl.2003.10.009",
+     "authors": "Bruce Reed, Kaleigh Smith, Adrian Vetta",
+     "year": "2004",
+     "shows": "Vertex Bipartization (odd cycle transversal) is FPT: O(4^k kmn) time."
+    },
+    {
+     "title": "Compression-based fixed-parameter algorithms for feedback vertex set and edge bipartization",
+     "url": "https://doi.org/10.1016/j.jcss.2006.02.001",
+     "authors": "Jiong Guo, Jens Gramm, Falk Hüffner, Rolf Niedermeier, Sebastian Wernicke",
+     "year": "2006",
+     "shows": "Edge Bipartization is FPT: O(2^k m^2) time by iterative compression."
+    }
+   ]
   },
   {
    "id": "gramm2003-consensus.36",
