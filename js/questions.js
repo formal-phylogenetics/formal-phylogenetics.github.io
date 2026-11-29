@@ -82,34 +82,34 @@ const arrowed = (label) => {
 const ext = (url, label, cls = "") =>
   `<a${cls ? ` class="${cls}"` : ""} href="${esc(url)}" target="_blank" rel="noopener">${arrowed(label)}</a>`;
 
-// what has happened to a question since: what is known now, and the works that settle or advance
-// it, each with what it shows, a draft named as one
+// what has happened to a question since: its status when it is not open, what is known now, and
+// the works that settle or advance it, each what it shows and then the work, a draft named as one
 function sinceHtml(q) {
+  const state = q.state && q.state !== "open" ? STATE[q.state] : "";
   const works = (q.by || []).filter((w) => w && w.title);
-  if (!q.answer && !works.length) return "";
+  if (!state && !q.answer && !works.length) return "";
   const work = (w) => {
     const who = w.draft
       ? "draft"
       : [byline(w.authors), w.year].filter(Boolean).join(", ");
-    return `<li>${w.url ? ext(w.url, w.title) : esc(w.title)}${who ? `<span class="q-who">${esc(who)}</span>` : ""}${w.shows ? `<span class="q-shows">${esc(w.shows)}</span>` : ""}</li>`;
+    const title = w.url ? ext(w.url, w.title) : esc(w.title);
+    return `<li>${w.shows ? `<p class="q-shows">${esc(w.shows)}</p>` : ""}<p class="q-work">${title}${who ? `<span class="q-who">${esc(who)}</span>` : ""}</p></li>`;
   };
-  return `<div class="q-since">${q.answer ? `<p class="q-answer">${esc(q.answer)}</p>` : ""}${works.length ? `<ul class="q-works">${works.map(work).join("")}</ul>` : ""}</div>`;
+  return `<div class="q-since">${state ? `<p class="q-state">${esc(state)}</p>` : ""}${q.answer ? `<p class="q-answer">${esc(q.answer)}</p>` : ""}${works.length ? `<ul class="q-works">${works.map(work).join("")}</ul>` : ""}</div>`;
 }
 
-// a question: hung on its number in its paper, which links to it and names its id; its text; then
-// its status when it is not open, where the paper poses it, and its kind when it asks for an
-// experiment; then what has happened to it since
+// a question: hung on its number in its paper, which links to it and names its id; its text, and
+// under it where the paper poses it and its kind when it asks for an experiment; then what has
+// happened to it since, beside it where the page is wide
 function itemHtml(q, url) {
-  const state = q.state && q.state !== "open" ? STATE[q.state] : "";
-  const meta = [
-    state ? `<span class="q-state">${esc(state)}</span>` : "",
+  const where = [
     url ? ext(url, q.at || "In the paper") : q.at ? esc(q.at) : "",
     q.kind === "experimental" ? "experimental" : "",
   ].filter(Boolean);
   const num = q.id
     ? `<a class="q-id" href="#${esc(q.id)}" title="${esc(q.id)}" aria-label="Question ${esc(q.id)}">${esc(q.id.split(".").pop())}</a>`
     : "";
-  return `<li class="q-item${q.state ? ` s-${esc(q.state)}` : ""}"${q.id ? ` id="${esc(q.id)}"` : ""}>${num}<p class="q-text">${esc(q.text)}</p>${meta.length ? `<p class="q-meta">${meta.map((x) => `<span>${x}</span>`).join("")}</p>` : ""}${sinceHtml(q)}</li>`;
+  return `<li class="q-item${q.state ? ` s-${esc(q.state)}` : ""}"${q.id ? ` id="${esc(q.id)}"` : ""}>${num}<div class="q-ask"><p class="q-text">${esc(q.text)}</p>${where.length ? `<p class="q-meta">${where.map((x) => `<span>${x}</span>`).join("")}</p>` : ""}</div>${sinceHtml(q)}</li>`;
 }
 
 // a paper: its title, a link to it, its authors, venue and year, and its entry

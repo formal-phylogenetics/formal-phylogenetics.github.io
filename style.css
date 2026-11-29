@@ -2351,14 +2351,13 @@ a.q-title:hover {
 .q-part + .q-list {
   margin-top: var(--s2);
 }
-/* a question hung on its number in its paper, and under it where the paper poses it, or beside
-   it where the page is wide; then what has happened to it since */
+/* a question hung on its number in its paper, where the paper poses it under it; then what has
+   happened to it since, under it, or beside it where the page is wide */
 .q-item {
   display: grid;
   grid-template-columns: 2.2rem minmax(0, 33rem);
   grid-template-areas:
-    "id text"
-    ". meta"
+    "id ask"
     ". since";
   margin: -6px -8px;
   padding: 6px 8px;
@@ -2380,8 +2379,10 @@ a.q-title:hover {
   color: var(--ink);
   text-decoration: underline;
 }
+.q-ask {
+  grid-area: ask;
+}
 .q-text {
-  grid-area: text;
   margin: 0;
   font-size: 0.92rem;
   line-height: 1.5;
@@ -2389,23 +2390,29 @@ a.q-title:hover {
   text-wrap: pretty;
 }
 .q-meta {
-  grid-area: meta;
   margin: 3px 0 0;
   font-size: 0.78rem;
   line-height: 1.45;
   color: var(--ink-3);
 }
+/* what has happened to a question since: its status, what is known now, and the works that settle
+   or advance it, each what it shows and then the work */
+.q-since {
+  grid-area: since;
+  margin-top: var(--s3);
+}
+.q-since > :first-child {
+  margin-top: 0;
+}
 .q-state {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.45;
   font-weight: 600;
   color: var(--ink);
 }
-/* what is known now, and the works that settle or advance it, each with what it shows */
-.q-since {
-  grid-area: since;
-  margin-top: var(--s2);
-}
 .q-answer {
-  margin: 0;
+  margin: 2px 0 0;
   font-size: 0.86rem;
   line-height: 1.5;
   color: var(--ink-2);
@@ -2414,13 +2421,21 @@ a.q-title:hover {
 .q-works {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  margin: 4px 0 0;
+  gap: var(--s2);
+  margin: var(--s2) 0 0;
   padding: 0;
   list-style: none;
   font-size: 0.8rem;
   line-height: 1.45;
   color: var(--ink-3);
+}
+.q-since > .q-state + .q-works {
+  margin-top: 2px;
+}
+.q-shows,
+.q-work {
+  margin: 0;
+  text-wrap: pretty;
 }
 .q-works a {
   color: var(--ink-2);
@@ -2430,15 +2445,13 @@ a.q-title:hover {
   color: var(--ink);
   text-decoration-color: currentColor;
 }
+.q-who {
+  white-space: nowrap;
+}
 .q-who::before {
   content: "\00a0· ";
   word-spacing: 0.14em;
   color: var(--ink-4);
-}
-.q-shows {
-  display: block;
-  color: var(--ink-3);
-  text-wrap: pretty;
 }
 /* a status other than open: partial or claimed a step lighter; solved lighter again, its question
    with it */
@@ -2466,11 +2479,9 @@ a.q-title:hover {
 @media (min-width: 1180px) {
   .q-item {
     grid-template-columns: 2.2rem minmax(0, 33rem) var(--s6) minmax(0, 26rem);
-    grid-template-areas:
-      "id text . meta"
-      ". since . .";
+    grid-template-areas: "id ask . since";
   }
-  .q-meta {
+  .q-since {
     margin-top: 0;
     padding-top: 0.12rem;
   }
