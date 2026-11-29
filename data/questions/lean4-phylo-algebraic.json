@@ -3649,7 +3649,18 @@
    "text": "Do the results on the large non-identifiable region of the CFN mixture polytope, built from specific trees with extreme branch lengths, also hold for more reasonable parameter regimes and for “random” sets of trees such as one might find from data?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 4 (Conclusion), p. 1138; also end of Section 2.2, p. 1127"
+   "state": "partial",
+   "at": "Section 4 (Conclusion), p. 1138; also end of Section 2.2, p. 1127",
+   "answer": "For large trees with branch lengths bounded away from zero and infinity, a fixed number of classes and independently random leaf labels, mixtures outside an asymptotically negligible set are identifiable, so non-identifiable mixtures are atypical in that regime. Mixtures on a single topology, as in the polytopes of the source, mixtures on similar trees such as those found in data, and the non-identifiable share of the quartet CFN polytope under realistic branch lengths are not covered.",
+   "by": [
+    {
+     "title": "Phylogenetic mixtures: Concentration of measure in the large-tree limit",
+     "url": "https://doi.org/10.1214/11-AAP837",
+     "authors": "Elchanan Mossel, Sebastien Roch",
+     "year": "2012",
+     "shows": "For mixtures of GTR phylogenies with branch lengths bounded between fixed positive constants, a minimum class frequency and leaf labels drawn independently and uniformly at random, the non-identifiable mixtures have probability tending to zero as the number of leaves grows; the paper presents the earlier non-identifiable examples (including this one) as relying on special topologies and branch lengths rather than being typical."
+    }
+   ]
   },
   {
    "id": "matsen2008.2",
@@ -3686,14 +3697,36 @@
    "text": "For which triples of trees T1, T2, T3 is the unmixed variety V_T3 not contained in the two-tree mixture variety V_T1 ∗ V_T2, that is, characterize precisely when such containments arise.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5 (Comparing Two-Tree Mixtures with Unmixed Models), opening paragraph and discussion after Theorem 22, p. 718"
+   "state": "partial",
+   "at": "Section 5 (Comparing Two-Tree Mixtures with Unmixed Models), opening paragraph and discussion after Theorem 22, p. 718",
+   "answer": "Under JC there is a general construction of triples with V_T3 contained in V_T1 * V_T2 (T1 and T2 refining the two contractions of T3 at a vertex), and the stochastic version with positive branch lengths never occurs for JC and K2P. An exact characterization of all such triples of varieties is not known.",
+   "by": [
+    {
+     "title": "When Do Phylogenetic Mixture Models Mimic Other Phylogenetic Models?",
+     "url": "https://doi.org/10.1093/sysbio/sys064",
+     "authors": "Elizabeth S. Allman, John A. Rhodes, Seth Sullivant",
+     "year": "2012",
+     "shows": "Theorem 4 proves that under JC, mixtures on the two trees obtained from a tree T by contracting, one at a time, two of the edges at an internal vertex reproduce every distribution of T, so V_T3 is contained in V_T1 * V_T2 whenever T1 and T2 refine those two contractions (the triple of Theorem 22 is the smallest case); Theorem 3 proves that for JC and K2P no distribution on a binary tree is a mixture on other binary trees with positive internal branch lengths."
+    }
+   ]
   },
   {
    "id": "allman2011-mixtures.3",
    "text": "Does the containment V_T3 ⊆ V_T1 ∗ V_T2 of Theorem 22 hold for stochastic parameters (M_T3 ⊆ M_T1 ∗ M_T2), given that computations find matching two-tree mixtures only with some internal edge lengths zero or infinite; settling this requires a detailed semialgebraic analysis.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5, discussion after Theorem 22, p. 718"
+   "state": "solved",
+   "at": "Section 5, discussion after Theorem 22, p. 718",
+   "answer": "Under the JC model, every distribution of T3 with positive lengths on the three edges at its central vertex is a mixture on T1 and T2 in which each tree has one internal edge of length zero, while no mixture with positive internal edges on both T1 and T2 gives a distribution of T3 (JC and K2P).",
+   "by": [
+    {
+     "title": "When Do Phylogenetic Mixture Models Mimic Other Phylogenetic Models?",
+     "url": "https://doi.org/10.1093/sysbio/sys064",
+     "authors": "Elizabeth S. Allman, John A. Rhodes, Seth Sullivant",
+     "year": "2012",
+     "shows": "Theorem 3 proves that under JC and K2P an unmixed distribution on a binary tree T3 is never a mixture on binary trees other than T3 with positive internal branch lengths, and Theorem 4 proves that under JC, mixtures on the two contractions of T3 at its central vertex (the trees T1 and T2 of Theorem 22, each with one internal edge of length zero) reproduce every distribution of T3."
+    }
+   ]
   },
   {
    "id": "allman2011-mixtures.4",
@@ -3707,14 +3740,43 @@
    "text": "Are the continuous parameters of two-tree K2P and K3P mixtures on distinct 4-taxon trees generically identifiable, extending Proposition 24 beyond the JC model?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Identifiability of Continuous Parameters), after Proposition 24, p. 720"
+   "state": "partial",
+   "at": "Section 6 (Identifiability of Continuous Parameters), after Proposition 24, p. 720",
+   "answer": "On distinct 4-taxon trees the K2P and K3P two-tree mixtures are known to be generically finite-to-one, and on larger trees sharing a vertex their parameters are generically identifiable, but generic one-to-oneness on 4-taxon trees remains unproved.",
+   "by": [
+    {
+     "title": "Dimensions of Group-Based Phylogenetic Mixtures",
+     "url": "https://doi.org/10.1007/s11538-018-0489-0",
+     "authors": "Hector Baños, Nathaniel Bushek, Ruth Davidson, Elizabeth Gross, Pamela E. Harris, Robert Krone, Colby Long, Allen Stewart, Robert Walker",
+     "year": "2019",
+     "shows": "Certifies by Jacobian rank computations that the 2-tree join varieties of the K2P and K3P models have the expected dimension for all pairs of trees with at most six leaves (Proposition 5.5), so on distinct 4-taxon trees the continuous parameters are generically determined up to finitely many choices."
+    },
+    {
+     "title": "Identifiability of Large Phylogenetic Mixtures for Many Phylogenetic Model Structures",
+     "url": "https://doi.org/10.1007/s11538-026-01782-5",
+     "authors": "Bryson Kagy, Seth Sullivant",
+     "year": "2026",
+     "shows": "Proves that the tree and numerical parameters of K2P and K3P (and JC, SSM) 2-tree mixtures are generically identifiable on trees with at least five leaves when both trees have a vertex inducing the same tripartition with two parts of size at least two; 4-taxon trees are outside this class."
+    }
+   ]
   },
   {
    "id": "allman2011-mixtures.6",
    "text": "Give rigorous proofs of the computationally established (starred) results on continuous-parameter identifiability, such as Theorem* 23 and Proposition* 24, which technically remain conjectures.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 1 (Introduction), p. 711; Section 6, p. 719"
+   "state": "partial",
+   "at": "Section 1 (Introduction), p. 711; Section 6, p. 719",
+   "answer": "Part of Theorem* 23 (JC, at least five leaves, trees sharing such a vertex) now has a proof; Proposition* 24 on distinct 4-taxon trees and the remaining cases of Theorem* 23 still rest on computation at random points.",
+   "by": [
+    {
+     "title": "Identifiability of Large Phylogenetic Mixtures for Many Phylogenetic Model Structures",
+     "url": "https://doi.org/10.1007/s11538-026-01782-5",
+     "authors": "Bryson Kagy, Seth Sullivant",
+     "year": "2026",
+     "shows": "Proves, by rank arguments on flattenings and Kruskal's theorem with one computer check of commutation invariants at a random Jukes-Cantor point, that for JC, K2P, K3P and SSM the tree and numerical parameters of 2-tree mixtures are generically identifiable on trees with at least five leaves whose two trees share a vertex with the same tripartition having two parts of size at least two, a case asserted computationally in Theorem* 23."
+    }
+   ]
   },
   {
    "id": "allman2011-mixtures.7",
@@ -3730,7 +3792,25 @@
    "text": "Generalize the identifiability and reconstruction results, possibly in a weaker form, to mixtures of “similar” phylogenies, whose topologies are not sufficiently distinct as they typically are under a permutation-invariant measure.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 2.2 (Main results), Remark 2.3, p. 2435; see also Section 1 (Introduction), p. 2430"
+   "state": "partial",
+   "at": "Section 2.2 (Main results), Remark 2.3, p. 2435; see also Section 1 (Introduction), p. 2430",
+   "answer": "Mixtures of phylogenies with a common topology are identifiable and reconstructible on large trees when they differ by a rate scaling, and mixtures of trees sharing a vertex are generically identifiable for the main algebraic models. An identifiability and reconstruction result for general mixtures of similar but distinct topologies, in the large-tree setting of the source, is not known.",
+   "by": [
+    {
+     "title": "Identifiability and inference of non-parametric rates-across-sites models on large-scale phylogenies",
+     "url": "https://doi.org/10.1007/s00285-012-0571-4",
+     "authors": "Elchanan Mossel, Sebastien Roch",
+     "year": "2013",
+     "shows": "Proves that rates-across-sites mixtures, in which all classes share one topology and differ by a rescaling of branch lengths with a general nonparametric rate distribution, are typically identifiable on large trees and gives an efficient site-clustering reconstruction with sequence-length bounds; the source cites it as progress toward similar phylogenies."
+    },
+    {
+     "title": "Identifiability of Large Phylogenetic Mixtures for Many Phylogenetic Model Structures",
+     "url": "https://doi.org/10.1007/s11538-026-01782-5",
+     "authors": "Bryson Kagy, Seth Sullivant",
+     "year": "2026",
+     "shows": "Proves generic identifiability of tree and numerical parameters for mixtures (JC, K2P, K3P, SSM, general Markov) whose trees all share a vertex inducing the same tripartition, including mixtures on one identical tree."
+    }
+   ]
   }
  ],
  "lean4-phylo-algebraic/rhodes2012": [
@@ -3739,21 +3819,68 @@
    "text": "Show that the rare (probability-zero) non-identifiable instances of general Markov mixture parameters allowed by the generic results do not exist, or understand them fully.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 1 (Introduction), p. 215"
+   "state": "partial",
+   "at": "Section 1 (Introduction), p. 215",
+   "answer": "Some exceptional parameters are understood: local overparameterization on a small part of the tree produces mimicking, and for general continuous-time models a mixture of fewer classes than states on one tree never reproduces an unmixed distribution, with positive internal branch lengths, on a tree it does not refine. The full exceptional set of the general Markov mixture theorems is not described.",
+   "by": [
+    {
+     "title": "When Do Phylogenetic Mixture Models Mimic Other Phylogenetic Models?",
+     "url": "https://doi.org/10.1093/sysbio/sys064",
+     "authors": "Elizabeth S. Allman, John A. Rhodes, Seth Sullivant",
+     "year": "2012",
+     "shows": "The announced follow-up: proves without any genericity assumption that for kappa-state general continuous-time models a mixture of at most kappa-1 classes on one tree cannot reproduce an unmixed distribution on a tree it does not refine, and shows that local overparameterization on a small core of the tree produces genuine non-generic failures (mimicking)."
+    }
+   ]
   },
   {
    "id": "rhodes2012.2",
    "text": "Are mixtures of GTR models generically identifiable, that is, is the subvariety of commuting GTR transition matrices unrelated to the exceptional sets arising in the proofs?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5 (Further Directions), p. 229"
+   "state": "partial",
+   "at": "Section 5 (Further Directions), p. 229",
+   "answer": "Generic identifiability is proved for mixtures under the Jukes-Cantor model and under group-based K2P and K3P models with a separate matrix on each edge, on trees sharing a vertex, and for profile mixtures of GTR processes that share exchangeabilities and branch lengths on one tree. Mixtures of general GTR processes, including K2P and K3P processes with one rate matrix per class, are not covered.",
+   "by": [
+    {
+     "title": "Identifiability of Large Phylogenetic Mixtures for Many Phylogenetic Model Structures",
+     "url": "https://doi.org/10.1007/s11538-026-01782-5",
+     "authors": "Bryson Kagy, Seth Sullivant",
+     "year": "2026",
+     "shows": "Extends the main theorem of Rhodes-Sullivant to the equivariant submodels JC, K2P, K3P and SSM, which the generic GM result does not cover; JC, K2P and K3P are GTR submodels whose transition matrices commute, so mixtures of these processes are proved generically identifiable."
+    },
+    {
+     "title": "Parameter Identifiability for a Profile Mixture Model of Protein Evolution",
+     "url": "https://doi.org/10.1089/cmb.2020.0315",
+     "authors": "Samaneh Yourdkhani, Elizabeth S. Allman, John A. Rhodes",
+     "year": "2021",
+     "shows": "Proves that profile mixture models, finite mixtures of GTR processes on one tree sharing exchangeabilities and branch lengths but with class-specific stationary distributions, have generically identifiable tree and numerical parameters for 20 states, at least 9 taxa and fewer than 74 classes, noting that the Rhodes-Sullivant result does not apply to this structure."
+    }
+   ]
   },
   {
    "id": "rhodes2012.3",
    "text": "Establish generic identifiability of numerical or tree parameters for phylogenetic mixtures whose trees share no common substructure.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5 (Further Directions), p. 229"
+   "state": "partial",
+   "at": "Section 5 (Further Directions), p. 229",
+   "answer": "Tree parameters of mixtures on unrelated trees are generically identifiable for 3-class JC and 2-class CFN and K3P, adding to the 2-class JC and K2P results; numerical parameters, the general Markov model and more classes remain open.",
+   "by": [
+    {
+     "title": "Identifiability of 3-class Jukes-Cantor mixtures",
+     "url": "https://doi.org/10.1016/j.aam.2014.12.003",
+     "authors": "Colby Long, Seth Sullivant",
+     "year": "2015",
+     "shows": "Proves that the tree parameters of 3-class Jukes-Cantor mixtures on arbitrary, possibly unrelated, trees are identifiable on trees with at least six leaves."
+    },
+    {
+     "title": "Identifiability in phylogenetics using algebraic matroids",
+     "url": "https://doi.org/10.1016/j.jsc.2020.04.012",
+     "authors": "Benjamin Hollering, Seth Sullivant",
+     "year": "2021",
+     "shows": "Proves that the tree parameters of 2-tree CFN mixtures (at least six leaves) and 2-tree K3P mixtures (at least four leaves) on arbitrary pairs of trees are generically identifiable."
+    }
+   ]
   },
   {
    "id": "rhodes2012.4",
@@ -3776,14 +3903,36 @@
    "text": "Does the equality of the space of phylogenetic mixtures D_M with the linear space L_G (Theorem 17) hold for equivariant models other than JC69, K80, K81, SSM and GMM, for which no description of the linear invariants is available?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Remark 16(b), p. 7"
+   "state": "partial",
+   "at": "Remark 16(b), p. 7",
+   "answer": "The equality also holds for the Jukes-Cantor model on any number of states. For groups of permutations of four states in which some state has trivial stabiliser it follows from Proposition 13 of the source; for the other equivariant models, such as those given by S3 on three of the four states or by A4, it is not settled.",
+   "by": [
+    {
+     "title": "Phylogenetic mixtures and linear invariants for equal input models",
+     "url": "https://doi.org/10.1007/s00285-016-1055-8",
+     "authors": "Marta Casanellas, Mike Steel",
+     "year": "2017",
+     "shows": "For the equal-input model with uniform stationary distribution, i.e. the kappa-state Jukes-Cantor model equivariant under the full symmetric group on kappa states, proves that the linear model invariants are spanned by the state-permutation symmetries x_chi = x_chi' and that the space of mixtures over all trees is their common zero set (intersected with the sum-to-one hyperplane), for every kappa and number of leaves (Lemma 7(b), Theorem 1)."
+    }
+   ]
   },
   {
    "id": "casanellas2012.2",
    "text": "Are mixtures of 2 or 3 different tree topologies under the Kimura 3-parameter model on four taxa identifiable, for the tree parameters or the continuous parameters?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Example 33, p. 12"
+   "state": "partial",
+   "at": "Example 33, p. 12",
+   "answer": "Mixtures of two K3P tree topologies on four taxa have generically identifiable trees; mixtures of three topologies and the continuous parameters remain unproved.",
+   "by": [
+    {
+     "title": "Identifiability in phylogenetics using algebraic matroids",
+     "url": "https://doi.org/10.1016/j.jsc.2020.04.012",
+     "authors": "Benjamin Hollering, Seth Sullivant",
+     "year": "2021",
+     "shows": "Proves (Theorem 4.7) that the tree parameters of 2-tree K3P mixtures are generically identifiable on trees with at least four leaves, the 4-leaf case by a symbolically verified certificate for every pair of multisets of quartet trees."
+    }
+   ]
   }
  ],
  "lean4-phylo-algebraic/allman2012": [

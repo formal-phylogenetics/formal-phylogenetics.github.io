@@ -6742,7 +6742,25 @@
    "text": "What is the distribution of the length of the longest common subsequence of two random sequences, needed for tests of significance other than Monte-Carlo ones; the paper studies only its mean as a first step?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 1 (Introduction), p. 306"
+   "state": "partial",
+   "at": "Section 1 (Introduction), p. 306",
+   "answer": "When the variance is of order n, as proven for biased Bernoulli sequences, the centred and scaled LCS length is asymptotically normal. The limiting distribution for equiprobable letters is not established, since its variance order is unknown.",
+   "by": [
+    {
+     "title": "A central limit theorem for the length of the longest common subsequences in random words",
+     "url": "https://doi.org/10.1214/22-EJP894",
+     "authors": "C. Houdré, Ü. Işlak",
+     "year": "2023",
+     "shows": "Proves a Gaussian central limit theorem for the LCS length of two random words under a linear lower bound on its variance, which holds in the biased Bernoulli case of Lember and Matzinger."
+    },
+    {
+     "title": "Standard deviation of the longest common subsequence",
+     "url": "https://doi.org/10.1214/08-AOP436",
+     "authors": "J. Lember, H. Matzinger",
+     "year": "2009",
+     "shows": "Proves Var(L_n) is of order n for two i.i.d. Bernoulli(p) sequences with p small enough, so the o(n^(2/3)) form fails for strongly biased binary sequences; the equiprobable case is left open."
+    }
+   ]
   }
  ],
  "lean4-phylo-alignment/waterman1976": [
@@ -6882,7 +6900,32 @@
    "text": "Can other linear programming algorithms, such as Khachian's ellipsoid algorithm or Karmarkar's algorithm, be generalized to solve the circular programming problem (minimizing an objective whose level hyperplanes rotate about a hyperline)?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Circular programming), p. 204"
+   "state": "solved",
+   "at": "Section 6 (Circular programming), p. 204",
+   "answer": "The circular programming problem minimizes (C' - sum_p c_p x_p)/x_q over a polyhedron with x_q > 0, which is a linear fractional program. Such programs reduce to linear programs, and both Karmarkar-type projective methods and interior-point methods have been generalized to solve them directly in polynomial time.",
+   "by": [
+    {
+     "title": "An interior-point method for fractional programs with convex constraints",
+     "url": "https://doi.org/10.1007/BF01582229",
+     "authors": "R. W. Freund, F. Jarre",
+     "year": "1994",
+     "shows": "Gives an interior-point method with a polynomial rate of convergence for fractional programs, which include minimizing a ratio of affine functions over a polyhedron. The level sets of such an objective are hyperplanes rotating about a common hyperline."
+    },
+    {
+     "title": "A monotonic projective algorithm for fractional linear programming",
+     "url": "https://doi.org/10.1007/BF01840458",
+     "authors": "K. M. Anstreicher",
+     "year": "1986",
+     "shows": "Generalizes Karmarkar's projective algorithm to linear fractional programming. The paper predates the question."
+    },
+    {
+     "title": "Programming with linear fractional functionals",
+     "url": "https://doi.org/10.1002/nav.3800090303",
+     "authors": "A. Charnes, W. W. Cooper",
+     "year": "1962",
+     "shows": "Transforms a linear fractional program into an equivalent linear program, which the ellipsoid method or Karmarkar's algorithm then solves in polynomial time. The paper predates the question."
+    }
+   ]
   },
   {
    "id": "altschul1989-stars.2",
@@ -6919,7 +6962,18 @@
    "text": "Conjecture: for an arbitrary fixed l, there exists a polynomial approximation algorithm for multiple alignment (SP-score) of k ≥ l sequences with guaranteed upper bound c ≤ 2 − l/k.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 7 (Search for an optimal 3-star), Conjecture, p. 1773; announced in Section 1, p. 1764, and restated in Section 10 (Discussion), p. 1776"
+   "state": "solved",
+   "at": "Section 7 (Search for an optimal 3-star), Conjecture, p. 1773; announced in Section 1, p. 1764, and restated in Section 10 (Discussion), p. 1776",
+   "answer": "Bafna, Lawler and Pevzner proved the conjecture: for each fixed l there is a polynomial algorithm with ratio 2 - l/k, built from balanced sets of (2l-1)-stars and matchings.",
+   "by": [
+    {
+     "title": "Approximation algorithms for multiple sequence alignment",
+     "url": "https://doi.org/10.1016/S0304-3975(97)00023-6",
+     "authors": "V. Bafna, E. L. Lawler, P. A. Pevzner",
+     "year": "1997",
+     "shows": "For every fixed l < k, gives deterministic and randomized polynomial-time algorithms (in n and k) for SP-score multiple alignment under a metric with performance guarantee 2 - l/k (Theorem 3), proving the conjecture."
+    }
+   ]
   },
   {
    "id": "pevzner1992.2",
@@ -6933,7 +6987,25 @@
    "text": "What is the computational complexity of optimal multiple alignment under the SP-score or the evolutionary tree score (Maier's NP-completeness reduction for MLCS does not extend to these scores)?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 3 (The score of multiple alignment), Comment, p. 1768"
+   "state": "solved",
+   "at": "Section 3 (The score of multiple alignment), Comment, p. 1768",
+   "answer": "Optimal multiple alignment is NP-hard under the SP-score and under the tree score, including every metric scoring over a binary alphabet.",
+   "by": [
+    {
+     "title": "On the Complexity of Multiple Sequence Alignment",
+     "url": "https://doi.org/10.1089/cmb.1994.1.337",
+     "authors": "L. Wang, T. Jiang",
+     "year": "1994",
+     "shows": "Proves SP-score multiple alignment NP-complete and tree alignment MAX SNP-hard, for scoring schemes that are not metrics."
+    },
+    {
+     "title": "Settling the Intractability of Multiple Alignment",
+     "url": "https://doi.org/10.1089/cmb.2006.13.1323",
+     "authors": "I. Elias",
+     "year": "2006",
+     "shows": "Proves SP-score multiple alignment, star alignment and tree alignment for a given phylogeny NP-hard for every metric over binary or larger alphabets."
+    }
+   ]
   },
   {
    "id": "pevzner1992.4",
@@ -7055,7 +7127,25 @@
    "text": "How large can the number R of polygons in the parametric decomposition be when character-specific scoring matrices are used and the match and mismatch weights α, β are the two variable parameters?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Efficiency of XPARAL, Time Analysis and New Idea, p. 494"
+   "state": "partial",
+   "at": "Efficiency of XPARAL, Time Analysis and New Idea, p. 494",
+   "answer": "R grows at most polynomially in the sequence length for a fixed alphabet, by the general bounds for alphabet-dependent parametric alignment. The degree of these bounds is large, and the true worst-case growth with alpha and beta variable is unknown.",
+   "by": [
+    {
+     "title": "Parametric multiple sequence alignment and phylogeny construction",
+     "url": "https://doi.org/10.1016/S1570-8667(03)00078-9",
+     "authors": "D. Fernández-Baca, T. Seppäläinen, G. Slutzki",
+     "year": "2004",
+     "shows": "Proves the number of optimality regions is polynomial in the sequence length when scoring is alphabet-dependent (a substitution matrix), and so bounds R by a polynomial in the scoring-matrix case. A slice of the parameter space with alpha and beta free has at most that many regions."
+    },
+    {
+     "title": "Parametric inference for biological sequence analysis",
+     "url": "https://doi.org/10.1073/pnas.0406011101",
+     "authors": "L. Pachter, B. Sturmfels",
+     "year": "2004",
+     "shows": "Bounds the number of vertices of the alignment (Newton) polytope by a polynomial of degree d(d-1)/(d+1) in sequence length for d free parameters. Treating each scoring-matrix entry as a parameter, this bounds R polynomially."
+    }
+   ]
   },
   {
    "id": "gusfield1996.2",
@@ -7792,7 +7882,18 @@
    "text": "What is the order of the expected number of optimality regions, rather than the maximum, in parametric alignment?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "§3.1 (Asymptotic lower bounds), final paragraph, p. 3346"
+   "state": "partial",
+   "at": "§3.1 (Asymptotic lower bounds), final paragraph, p. 3346",
+   "answer": "Only upper bounds on the expected number of optimality regions are proved, for random words of very unequal lengths (about |A|n and n) near the soft edge, and they are not expected to be sharp; for two random words of equal length the order (conjectured O(sqrt n)) is unknown.",
+   "by": [
+    {
+     "title": "Optimality Regions and Fluctuations for Bernoulli Last Passage Models",
+     "url": "https://doi.org/10.1007/s11040-018-9276-2",
+     "authors": "Nicos Georgiou, Janosch Ortmann",
+     "year": "2018",
+     "shows": "Proves upper bounds on the number and on the expected number of optimality regions for alignments of random words in rectangles of size about |A|n x n near the soft edge, and shows that O(sqrt n) is not the right order of the expectation there for exponents a < 3/4."
+    }
+   ]
   }
  ],
  "lean4-phylo-alignment/lember2009": [
@@ -7808,14 +7909,57 @@
    "text": "Determine the value of the Chvatal–Sankoff constant γ = lim E L_n / n, unknown even for i.i.d. Bernoulli sequences.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 1 (Introduction), p. 1193"
+   "state": "partial",
+   "at": "Section 1 (Introduction), p. 1193",
+   "answer": "The Chvatal-Sankoff constant is unknown; for two uniform binary sequences it lies between 0.792665992 and 0.826280.",
+   "by": [
+    {
+     "title": "Improved Lower Bounds on the Expected Length of Longest Common Subsequences",
+     "url": "https://doi.org/10.1109/ISIT63088.2025.11195592",
+     "authors": "Duncan Soiffer, Andrew Salls, Chase Miller, Daniel Reichman, Gábor Sárközy, George T. Heineman",
+     "year": "2025",
+     "shows": "Raises the rigorous lower bound for the binary Chvátal-Sankoff constant to 0.792665992 and improves lower bounds for larger alphabets and more strings."
+    },
+    {
+     "title": "Improved bounds on the average length of longest common subsequences",
+     "url": "https://doi.org/10.1145/1516512.1516519",
+     "authors": "George S. Lueker",
+     "year": "2009",
+     "shows": "Proves 0.788071 <= gamma_2 <= 0.826280 for two binary strings, the upper bound still being the best known."
+    }
+   ]
   },
   {
    "id": "lember2009.3",
    "text": "Determine the exact order of the fluctuations in standard last passage percolation and first passage percolation, open except for geometric or exponential weights (solved by Johansson).",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 1 (Introduction), last paragraph, p. 1194"
+   "state": "partial",
+   "at": "Section 1 (Introduction), last paragraph, p. 1194",
+   "answer": "Bounds far from the conjectured order (variance O(n / log n), fluctuations at least of order (log n)^{1/2}) are proved for first passage percolation with general weights, and the scaling relation chi = 2 xi - 1 holds if the exponents exist, but the exact order (conjectured n^{1/3} in two dimensions) is proved only for exactly solvable last passage models.",
+   "by": [
+    {
+     "title": "The universal relation between scaling exponents in first-passage percolation",
+     "url": "https://doi.org/10.4007/annals.2013.177.2.7",
+     "authors": "Sourav Chatterjee",
+     "year": "2013",
+     "shows": "Proves the KPZ scaling relation chi = 2 xi - 1 for first-passage percolation under the assumption that the exponents exist, without determining them."
+    },
+    {
+     "title": "Sublinear variance in first-passage percolation for general distributions",
+     "url": "https://doi.org/10.1007/s00440-014-0591-7",
+     "authors": "Michael Damron, Jack Hanson, Philippe Sosoe",
+     "year": "2015",
+     "shows": "Extends the Benjamini-Kalai-Schramm O(n / log n) variance upper bound to general edge-weight distributions."
+    },
+    {
+     "title": "Lower bounds for fluctuations in first-passage percolation for general distributions",
+     "url": "https://doi.org/10.1214/19-aihp1004",
+     "authors": "Michael Damron, Jack Hanson, Christian Houdré, Chen Xu",
+     "year": "2020",
+     "shows": "Proves fluctuation lower bounds of order (log n)^{1/2} for general edge weights, far from the conjectured n^{1/3}."
+    }
+   ]
   }
  ],
  "lean4-phylo-alignment/poy4": [
@@ -7951,7 +8095,18 @@
    "text": "Whether the SETH-based quadratic lower bound for DTWD, proved for an alphabet of size 5, also holds for a ternary alphabet, which would settle the complexity of DTWD with the 0/1 cost function modulo SETH.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section I (Introduction), p. 60"
+   "state": "solved",
+   "at": "Section I (Introduction), p. 60",
+   "answer": "Settled: DTW with 0/1 costs over a ternary alphabet has no strongly subquadratic algorithm unless SETH fails, while binary DTW is solvable in linear time (Kuszmaul 2021).",
+   "by": [
+    {
+     "title": "Dynamic Time Warping in Strongly Subquadratic Time: Algorithms for the Low-Distance Regime and Approximate Evaluation",
+     "url": "https://doi.org/10.4230/LIPIcs.ICALP.2019.80",
+     "authors": "William Kuszmaul",
+     "year": "2019",
+     "shows": "Reduces edit distance over {0,1} to DTW with an added null character and so proves the SETH-based quadratic lower bound for DTW over a three-letter alphabet with 0/1 costs, which together with the known subquadratic binary case settles the alphabet question."
+    }
+   ]
   },
   {
    "id": "abboud2015.2",
@@ -8079,7 +8234,25 @@
    "text": "Determine the exact values of the Chvátal-Sankoff constants γσ,d, the limits of the expected LCS length normalized by n for d random strings over an alphabet of size σ.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Abstract and Section I (Introduction), p. 1; restated in Section II, p. 2"
+   "state": "partial",
+   "at": "Abstract and Section I (Introduction), p. 1; restated in Section II, p. 2",
+   "answer": "The exact values are unknown; for binary alphabets gamma_{2,d} = 1/2 + Theta(1/sqrt d) as the number d of strings grows, and the lower bounds for two strings have been raised for several alphabet sizes.",
+   "by": [
+    {
+     "title": "Expected Length of the Longest Common Subsequence of Multiple Strings",
+     "url": "https://doi.org/10.1017/S000497272610104X",
+     "authors": "Ray Li, William Ren, Yiran Wen",
+     "year": "2026",
+     "shows": "Proves gamma_{2,d} = 1/2 + Theta(1/sqrt d) for d binary strings and near-optimal asymptotic bounds on gamma_{k,d} for d >= Omega(log k), without giving exact values."
+    },
+    {
+     "title": "Upper bounds on the average edit distance between two random strings",
+     "url": "https://arxiv.org/abs/2407.18113",
+     "authors": "Matthieu Rosenfeld",
+     "year": "2024",
+     "shows": "Using a new implementation of Lueker's technique, improves lower bounds on the two-string Chvátal-Sankoff constants for small alphabets other than 2 and 4."
+    }
+   ]
   }
  ],
  "lean4-phylo-alignment/ram-msa": [
@@ -8155,14 +8328,57 @@
    "text": "Determine why the statistical support of trees decreases after saturated and poorly aligned positions are removed from an alignment.",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Results and Discussion, Relative Support of the Maximum-Likelihood Tree in the Alignment of the Conserved Blocks, p. 550"
+   "state": "partial",
+   "at": "Results and Discussion, Relative Support of the Maximum-Likelihood Tree in the Alignment of the Conserved Blocks, p. 550",
+   "answer": "Later studies support the view that the higher support of untrimmed alignments partly reflects bias from divergent, guide-tree-dependent regions, but the relative weight of this bias and of lost informative sites has not been settled.",
+   "by": [
+    {
+     "title": "Improvement of Phylogenies after Removing Divergent and Ambiguously Aligned Blocks from Protein Sequence Alignments",
+     "url": "https://doi.org/10.1080/10635150701472164",
+     "authors": "Gerard Talavera, Jose Castresana",
+     "year": "2007",
+     "shows": "Shows on simulated and real protein alignments that trimmed alignments give more accurate topologies with lower bootstrap values, indicating that divergent regions give apparently better supported but more biased trees."
+    },
+    {
+     "title": "Measuring guide-tree dependency of inferred gaps in progressive aligners",
+     "url": "https://doi.org/10.1093/bioinformatics/btt095",
+     "authors": "Salvador Capella-Gutiérrez, Toni Gabaldón",
+     "year": "2013",
+     "shows": "Shows that most gaps inferred by progressive aligners are placed in patterns that follow the guide tree, supporting the guide-tree bias explanation proposed in the source."
+    }
+   ]
   },
   {
    "id": "castresana2000.4",
    "text": "Resolve the branching order at the base of the eukaryote tree, which these mitochondrial protein data leave uncertain, with more molecular data.",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Results and Discussion, Phylogenetic Reconstruction by Maximum Likelihood and Eukaryote Phylogeny, p. 549"
+   "state": "partial",
+   "at": "Results and Discussion, Phylogenetic Reconstruction by Maximum Likelihood and Eukaryote Phylogeny, p. 549",
+   "answer": "Phylogenomic data have resolved much of the deep structure of eukaryotes into supergroups and recent large mitochondrial datasets propose an excavate-related root, but the root position is still debated.",
+   "by": [
+    {
+     "title": "The New Tree of Eukaryotes",
+     "url": "https://doi.org/10.1016/j.tree.2019.08.008",
+     "authors": "Fabien Burki, Andrew J. Roger, Matthew W. Brown, Alastair G. B. Simpson",
+     "year": "2020",
+     "shows": "Reviews phylogenomic analyses that resolve eukaryotes into a small set of supergroups, while noting that the root and some deep relationships remain uncertain."
+    },
+    {
+     "title": "An excavate root for the eukaryote tree of life",
+     "url": "https://doi.org/10.1126/sciadv.ade4973",
+     "authors": "Caesar Al Jewari, Sandra L. Baldauf",
+     "year": "2023",
+     "shows": "Places the eukaryote root among excavate lineages using proteins of archaeal origin."
+    },
+    {
+     "title": "A robustly rooted tree of eukaryotes reveals their excavate ancestry",
+     "url": "https://doi.org/10.1038/s41586-025-08709-5",
+     "authors": "Kelsey Williamson, Laura Eme, Hector Baños, et al.",
+     "year": "2025",
+     "shows": "Estimates the root from a much larger mitochondrial protein dataset covering all supergroups, placing typical excavates on both sides of the root."
+    }
+   ]
   }
  ],
  "lean4-phylo-alignment/oxbench": [
@@ -8346,7 +8562,25 @@
    "text": "Identify long-branch taxa objectively, since ALISCORE does not detect randomized similarity of single sequences among sequences of high similarity.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Drawbacks, p. 32"
+   "state": "partial",
+   "at": "Drawbacks, p. 32",
+   "answer": "The same group's AliGROOVE detects single taxa with predominantly random similarity to the rest of the alignment, and TreSpEx's LB score gives a root-independent measure for singling out long-branched taxa; neither gives a test that settles which taxa cause long-branch artefacts.",
+   "by": [
+    {
+     "title": "AliGROOVE – visualization of heterogeneous sequence divergence within multiple sequence alignments and detection of inflated branch support",
+     "url": "https://doi.org/10.1186/1471-2105-15-294",
+     "authors": "Kück, Meid, Groß, Wägele, Misof",
+     "year": "2014",
+     "shows": "Extends the Monte Carlo approach to flag single taxa or subsets of taxa whose similarity to the others is predominantly random, and tags branches supported without real signal, the case ALISCORE misses."
+    },
+    {
+     "title": "TreSpEx—Detection of Misleading Signal in Phylogenetic Reconstructions Based on Tree Information",
+     "url": "https://doi.org/10.4137/EBO.S14239",
+     "authors": "Struck",
+     "year": "2014",
+     "shows": "Defines the root-independent LB score (percentage deviation of a taxon's mean patristic distance from the average) and uses it to single out long-branched taxa such as Myzostomidae and their attractor."
+    }
+   ]
   }
  ],
  "lean4-phylo-alignment/landan2009": [
@@ -8396,7 +8630,18 @@
    "text": "Investigate whether the groups of covarying positions close in sequence reported by many investigators are artefacts of systematic misalignment rather than genuine group covariation.",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Discussion, p. 8"
+   "state": "partial",
+   "at": "Discussion, p. 8",
+   "answer": "Local covariation between nearby residues does flag structurally confirmed misalignments in benchmark alignments, but it also arises in correctly aligned paralogs and active sites, so how much of the reported nearby group covariation is artefact has not been quantified.",
+   "by": [
+    {
+     "title": "Protein Sequence Alignment Analysis by Local Covariation: Coevolution Statistics Detect Benchmark Alignment Errors",
+     "url": "https://doi.org/10.1371/journal.pone.0037645",
+     "authors": "Dickson, Gloor",
+     "year": "2012",
+     "shows": "Shows that high covariation among residues close in sequence flags structurally confirmed shift misalignments in BAliBASE 3 (realignment removes it), but also that local covariation is not equivalent to misalignment, since correctly aligned paralogs and active sites show it too."
+    }
+   ]
   }
  ],
  "lean4-phylo-alignment/fastsp": [
@@ -8633,7 +8878,39 @@
    "text": "Which way of accounting for MSA uncertainty in downstream analyses (a single best alignment, filtering, column weighting, or weighting over alternative alignments) is best, including whether alignment columns should be filtered before tree search?",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Discussion, p. W12"
+   "state": "partial",
+   "at": "Discussion, p. W12",
+   "answer": "Large empirical and simulation studies show that automated filtering of alignment columns on average makes single-gene trees worse, that averaging over alternative alignments beats a single alignment or column weighting in simulations, and that the best filtering strength depends on the downstream task; no general ranking of the strategies is established.",
+   "by": [
+    {
+     "title": "Current Methods for Automated Filtering of Multiple Sequence Alignments Frequently Worsen Single-Gene Phylogenetic Inference",
+     "url": "https://doi.org/10.1093/sysbio/syv033",
+     "authors": "Tan, Muffato, Ledergerber, Herrero, Goldman, Gil, Dessimoz",
+     "year": "2015",
+     "shows": "On genome-wide empirical and simulated data, trees from filtered alignments are on average worse than from unfiltered ones, with light filtering (up to 20% of sites) having little effect."
+    },
+    {
+     "title": "Multiple Sequence Alignment Averaging Improves Phylogeny Reconstruction",
+     "url": "https://doi.org/10.1093/sysbio/syy036",
+     "authors": "Ashkenazy, Sela, Levy Karin, Landan, Pupko",
+     "year": "2019",
+     "shows": "In simulations, concatenating many alternative alignments (SuperMSA) gives more accurate trees than an unfiltered single alignment or a single alignment with reliability-weighted columns, and gives a criterion for when it pays off."
+    },
+    {
+     "title": "Identifying Clusters of High Confidence Homologies in Multiple Sequence Alignments",
+     "url": "https://doi.org/10.1093/molbev/msz142",
+     "authors": "Ali, Bogusz, Whelan",
+     "year": "2019",
+     "shows": "Partial filtering and 'divvying' of columns by homology clusters retain more true homologies than existing filters and, unlike them, alleviate alignment-induced long-branch attraction and reduce tree variation across alignments."
+    },
+    {
+     "title": "Improved gene tree inference from removing alignment errors both from focal genes and when training substitution models",
+     "url": "https://doi.org/10.1093/molbev/msag182",
+     "authors": "Wheeler, Chatur, Goodman, Edgar, Huttley, Masel",
+     "year": "2026",
+     "shows": "Finds that the best filtering depends on the task: stringent filtering helps most when training substitution models, gentle filtering (CLOAK) helps most for single-gene tree inference."
+    }
+   ]
   },
   {
    "id": "guidance2.4",
@@ -8852,7 +9129,25 @@
    "text": "Whether small data pipeline errors in alignments actually affect phylogenetic tree inference, a question on which the literature disagrees.",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Section 1 (Introduction), p. 2146"
+   "state": "partial",
+   "at": "Section 1 (Introduction), p. 2146",
+   "answer": "Later empirical studies find that removing alignment and pipeline errors usually leaves well-supported clades unchanged but can overturn some of them, and that gentle error removal improves single-gene trees; how much small errors matter in general is still debated.",
+   "by": [
+    {
+     "title": "Benefits of alignment quality-control processing steps and an Angiosperms353 phylogenomics pipeline applied to the Celastrales",
+     "url": "https://doi.org/10.1111/cla.12507",
+     "authors": "Simmons, Maurin, Bailey, Brewer, Roy, Lombardi, Forest, Baker",
+     "year": "2022",
+     "shows": "Tracking trees after successive quality-control steps, highly supported clades were usually robust to the errors removed, but some clades highly supported before manual masking were contradicted after it."
+    },
+    {
+     "title": "Improved gene tree inference from removing alignment errors both from focal genes and when training substitution models",
+     "url": "https://doi.org/10.1093/molbev/msag182",
+     "authors": "Wheeler, Chatur, Goodman, Edgar, Huttley, Masel",
+     "year": "2026",
+     "shows": "Finds that the best filtering depends on the task: stringent filtering helps most when training substitution models, gentle filtering (CLOAK) helps most for single-gene tree inference."
+    }
+   ]
   }
  ],
  "lean4-phylo-alignment/serok2026": [
@@ -8972,7 +9267,25 @@
    "text": "Does the asymptotically faster chaining algorithm of Myers and Miller (1995), running in O(m·log^k m) time, give a speedup in practice over the O(k·m²) graph-based chaining used in MGA's second phase?",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Section 'Algorithms and data structures', subsection 'Selecting an optimal set of multiMEMs', p. S317"
+   "state": "partial",
+   "at": "Section 'Algorithms and data structures', subsection 'Selecting an optimal set of multiMEMs', p. S317",
+   "answer": "The MGA authors replaced graph-based chaining, in MGA itself and in their later systems CHAINER and CoCoNUT, with an improved version of the Myers-Miller range-query algorithm. They describe it as almost linear in the number of fragments and so an advantage over quadratic graph-based chaining, an argument from running-time bounds; no head-to-head timing of either range-query algorithm against MGA's graph-based chaining was found.",
+   "by": [
+    {
+     "title": "Chaining algorithms for multiple genome comparison",
+     "url": "https://doi.org/10.1016/j.jda.2004.08.011",
+     "authors": "Abouelhoda, Ohlebusch",
+     "year": "2005",
+     "shows": "Improves the time of the Myers–Miller range-query chaining for k genomes by a factor log^2 n/log log n (L1 gap costs) and its space by log n, as the basis of the group's chaining software."
+    },
+    {
+     "title": "CoCoNUT: an efficient system for the comparison and analysis of genomes",
+     "url": "https://doi.org/10.1186/1471-2105-9-476",
+     "authors": "Abouelhoda, Kurtz, Ohlebusch",
+     "year": "2008",
+     "shows": "The successor system of the MGA authors chains fragments with computational-geometry (range-query) algorithms, described as almost linear in the number of fragments and a considerable advantage over quadratic graph-based chaining, handling bacterial genomes in minutes."
+    }
+   ]
   },
   {
    "id": "hohl2002.2",
@@ -9025,7 +9338,39 @@
    "text": "How can threaded blocksets, which can describe homology in genomic regions with complex rearrangements (inversions, duplications), be produced automatically, accurately and reliably, with software that does so efficiently for entire mammalian genomes?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Discussion, 'Open Problem', p. 714"
+   "state": "partial",
+   "at": "Discussion, 'Open Problem', p. 714",
+   "answer": "Automatic construction of blockset-like alignments with rearrangements and duplications exists (A-Bruijn aligner), and Enredo-Pecan, Cactus and Progressive Cactus now align whole mammalian and vertebrate genomes reference-free; accuracy on duplications remains limited (Alignathon), so the reliability part is not closed.",
+   "by": [
+    {
+     "title": "A novel method for multiple alignment of sequences with repeated and shuffled elements",
+     "url": "https://doi.org/10.1101/gr.2657504",
+     "authors": "Raphael, Zhi, Tang, Pevzner",
+     "year": "2004",
+     "shows": "Presents the A-Bruijn aligner as a solution to the problem of automatically generating threaded blocksets, handling duplications and shuffled order, demonstrated on chloroplast genomes and a human genomic region."
+    },
+    {
+     "title": "Enredo and Pecan: Genome-wide mammalian consistency-based multiple alignment with paralogs",
+     "url": "https://doi.org/10.1101/gr.076554.108",
+     "authors": "Paten, Herrero, Beal, Fitzgerald, Birney",
+     "year": "2008",
+     "shows": "Builds genome-wide mammalian multiple alignments that allow rearrangements and paralogs, and outperforms TBA on the Blanchette et al. simulations."
+    },
+    {
+     "title": "Cactus: Algorithms for genome multiple sequence alignment",
+     "url": "https://doi.org/10.1101/gr.123356.111",
+     "authors": "Paten, Earl, Nguyen, Diekhans, Zerbino, Haussler",
+     "year": "2011",
+     "shows": "Gives reference-free algorithms for genome alignment in the presence of rearrangement and copy-number change, outperforming TBA and other aligners on Evolver and Blanchette simulations."
+    },
+    {
+     "title": "Progressive Cactus is a multiple-genome aligner for the thousand-genome era",
+     "url": "https://doi.org/10.1038/s41586-020-2871-y",
+     "authors": "Armstrong, Hickey, Diekhans, Fiddes, Novak, Deran, et al.",
+     "year": "2020",
+     "shows": "Aligns hundreds of large vertebrate genomes (over 600 amniotes) reference-free, while keeping high alignment quality."
+    }
+   ]
   },
   {
    "id": "blanchette2004.2",
@@ -9211,7 +9556,39 @@
    "text": "Question the assumption that structurally correct alignments are the best MSAs for every biological signal: do better alignments always yield better phylogenetic trees, and how does MSA accuracy relate quantitatively to the biological relevance of models drawn from it?",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Main text, discussion of validation and benchmarking, p. 1407"
+   "state": "partial",
+   "at": "Main text, discussion of validation and benchmarking, p. 1407",
+   "answer": "Later work shows that alignments that are better by structural benchmarks do not always give better trees: tree-based tests, aligner classes and specific aligners such as PRANK rank differently for phylogeny than for structure, while for most other aligners structural and phylogenetic accuracy correlate. No general quantitative relation between alignment accuracy and the relevance of downstream models is established.",
+   "by": [
+    {
+     "title": "Phylogenetic assessment of alignments reveals neglected tree signal in gaps",
+     "url": "https://doi.org/10.1186/gb-2010-11-4-r37",
+     "authors": "Dessimoz, Gil",
+     "year": "2010",
+     "shows": "Tree-based tests of alignment accuracy on real data show that consistency-based aligners, favoured by structural benchmarks, do not give better trees, and that disagreement among aligners says little about tree accuracy."
+    },
+    {
+     "title": "Class of Multiple Sequence Alignment Algorithm Affects Genomic Analysis",
+     "url": "https://doi.org/10.1093/molbev/mss256",
+     "authors": "Blackburne, Whelan",
+     "year": "2013",
+     "shows": "On 200 chordate gene families, tree estimates, branch lengths and inferred adaptive evolution depend strongly on whether a similarity-based or an evolution-based aligner is used."
+    },
+    {
+     "title": "TCS: A New Multiple Sequence Alignment Reliability Measure to Estimate Alignment Accuracy and Improve Phylogenetic Tree Reconstruction",
+     "url": "https://doi.org/10.1093/molbev/msu117",
+     "authors": "Chang, Di Tommaso, Notredame",
+     "year": "2014",
+     "shows": "Finds PRANK among the best aligners for phylogenetic reconstruction yet among the worst on BAliBASE and PREFAB, a concrete case where structural accuracy and tree quality diverge."
+    },
+    {
+     "title": "Evaluating Statistical Multiple Sequence Alignment in Comparison to Other Alignment Methods on Protein Data Sets",
+     "url": "https://doi.org/10.1093/sysbio/syy068",
+     "authors": "Nute, Saleh, Warnow",
+     "year": "2019",
+     "shows": "BAli-Phy is most accurate on simulated data but has systematically lower recall against structural reference alignments, pointing to conflicts between structural and evolutionary alignment."
+    }
+   ]
   },
   {
    "id": "notredame2007.4",
@@ -9479,7 +9856,18 @@
    "text": "Could BLAST-style (or FASTA-style) heuristics be tuned to match HMMER3's sensitivity/specificity while being faster, i.e. How does the MSV heuristic compare rigorously with other acceleration heuristics?",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Discussion, p. 13 (also Results, Overview, p. 2)"
+   "state": "partial",
+   "at": "Discussion, p. 13 (also Results, Overview, p. 2)",
+   "answer": "A preprint replaces HMMER3's filters with a BLAST-style prefilter (k-mer seeds and ungapped extension) followed by a sparse Forward/Backward computation. Annotating about 2.4 billion metagenomic proteins against Pfam, it recovers nearly all of HMMER3's recall advantage over the fast heuristic search it builds on while running about 8.7 times faster than HMMER3, and many of the multi-domain hits that only HMMER3 finds look spurious. This comes close to HMMER3's sensitivity but is not shown to match it.",
+   "by": [
+    {
+     "title": "nail: software for high-speed, high-sensitivity protein sequence annotation",
+     "url": "https://doi.org/10.1101/2024.01.27.577580",
+     "authors": "Jack W. Roddy, David H. Rich, Travis J. Wheeler",
+     "year": "2024",
+     "shows": "Replaces HMMER3's filters with an MMseqs2 k-mer seed and ungapped-extension prefilter followed by sparse Forward/Backward, recovering nearly all of HMMER3's recall advantage over MMseqs2 at about 8.7 times HMMER3's speed, and attributes most of the remaining sensitivity gap to the k-mer seeding stage."
+    }
+   ]
   },
   {
    "id": "eddy2011.2",

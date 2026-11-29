@@ -37,7 +37,25 @@
    "text": "Conjecture: for every metric d the cone M(d) of its coherent components is simplicial, i.e. D has a unique coherent decomposition d = d₁ + ··· + d_k into linearly independent metrics in M(d) whose nonnegative combinations form M(d).",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5 (Coherent decomposition), end, p. 97"
+   "state": "solved",
+   "at": "Section 5 (Coherent decomposition), end, p. 97",
+   "answer": "The conjecture is false: for generic six-point metrics the cone of coherent components is the corresponding cone of the metric fan, and many of these cones have more extreme rays than the dimension, so the coherent decomposition into linearly independent components is not unique in general.",
+   "by": [
+    {
+     "title": "Classification of Six-Point Metrics",
+     "url": "https://doi.org/10.37236/1797",
+     "authors": "Bernd Sturmfels, Josephine Yu",
+     "year": "2004",
+     "shows": "Computes every maximal cone of the metric fan on six points (the cones of metrics inducing the same regular subdivision of the second hypersimplex, i.e. the cones M(d) of generic metrics d) and finds that only 197 of the 339 types are simplicial, some having up to 24 extreme rays in the 15-dimensional space, so M(d) is not simplicial for those six-point metrics."
+    },
+    {
+     "title": "Metric spaces in pure and applied mathematics",
+     "url": "https://doi.org/10.4171/dms/2/5",
+     "authors": "Andreas Dress, Katharina T. Huber, Vincent Moulton",
+     "year": "2001",
+     "shows": "States that the cone C(d) of coherent specializations of a metric d is simplicial under certain known conditions from split-decomposition theory but that this does not seem to hold in general for every metric d."
+    }
+   ]
   },
   {
    "id": "bandelt1992.3",
@@ -53,35 +71,125 @@
    "text": "Determine the complexity of deciding compatibility of qualitative characters when the number of states of each character is bounded.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Discussion), p. 113"
+   "state": "solved",
+   "at": "Section 6 (Discussion), p. 113",
+   "answer": "Compatibility of characters with a bounded number of states is solvable in polynomial time for each fixed bound, and in fact fixed-parameter tractable in the number of states; it is NP-complete only when the number of states is unbounded.",
+   "by": [
+    {
+     "title": "A Polynomial-Time Algorithm for the Perfect Phylogeny Problem When the Number of Character States Is Fixed",
+     "url": "https://doi.org/10.1137/S0097539793244587",
+     "authors": "Richa Agarwala, David Fernandez-Baca",
+     "year": "1994",
+     "shows": "Gives an O(2^{3r}(nk^3 + k^4)) algorithm deciding whether k characters with at most r states on n species are compatible, so the problem is polynomial for every fixed bound r on the number of states."
+    },
+    {
+     "title": "A Fast Algorithm for the Computation and Enumeration of Perfect Phylogenies",
+     "url": "https://doi.org/10.1137/S0097539794279067",
+     "authors": "Sampath Kannan, Tandy Warnow",
+     "year": "1997",
+     "shows": "Improves the bounded-state compatibility algorithm to O(2^{2r} k^2 n) time."
+    }
+   ]
   },
   {
    "id": "steel1992.2",
    "text": "If, as Kannan and Warnow conjecture, their approach extends to an O(r^(r−2) × |L|^2 × |C|) compatibility algorithm for characters with at most r states, is this order of complexity in r best possible?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Discussion), p. 113"
+   "state": "solved",
+   "at": "Section 6 (Discussion), p. 113",
+   "answer": "The order r^{r-2} is not best possible: algorithms with single-exponential dependence 2^{3r} and then 2^{2r} on the number of states exist. Whether some exponential dependence on r is necessary was not found settled.",
+   "by": [
+    {
+     "title": "A Polynomial-Time Algorithm for the Perfect Phylogeny Problem When the Number of Character States Is Fixed",
+     "url": "https://doi.org/10.1137/S0097539793244587",
+     "authors": "Richa Agarwala, David Fernandez-Baca",
+     "year": "1994",
+     "shows": "Recalls Kannan and Warnow's conjectured O(r^{r-2} n^2 m) algorithm and gives instead an algorithm whose dependence on r is 2^{3r}, which grows more slowly than r^{r-2}."
+    },
+    {
+     "title": "A Fast Algorithm for the Computation and Enumeration of Perfect Phylogenies",
+     "url": "https://doi.org/10.1137/S0097539794279067",
+     "authors": "Sampath Kannan, Tandy Warnow",
+     "year": "1997",
+     "shows": "Lowers the dependence on r to 2^{2r}, with an O(2^{2r} k^2 n) algorithm for k r-state characters on n species."
+    }
+   ]
   },
   {
    "id": "steel1992.3",
    "text": "Is there an efficient algorithm for deciding compatibility of a set of trees when the smallest label set L′ meeting every tree has size 2 (for example, resolved quartets of the form αx|x′β, αy|y′γ, βz|z′γ)?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Discussion), pp. 113–114"
+   "state": "solved",
+   "at": "Section 6 (Discussion), pp. 113–114",
+   "answer": "No efficient algorithm exists unless P = NP: tree compatibility is already NP-complete when a set of two labels meets every input tree, although it becomes polynomial if the two labels must lie close together in the parent tree.",
+   "by": [
+    {
+     "title": "The difficulty of constructing a leaf-labelled tree including or avoiding given subtrees",
+     "url": "https://doi.org/10.1016/S0166-218X(99)00160-2",
+     "authors": "Meei Pyng Ng, Mike Steel, Nicholas C. Wormald",
+     "year": "2000",
+     "shows": "Answers the question posed in Steel 1992 by proving that deciding whether a set of quartets is compatible is NP-complete even when there are two labels x and y such that every quartet contains x or y, and gives a polynomial algorithm when x and y are required to be at distance less than 4."
+    }
+   ]
   },
   {
    "id": "steel1992.4",
    "text": "Is there an efficient way to decide, given a binary tree T and a set C of consistent characters (or resolved quartets), whether T is the only tree consistent with C?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Discussion), p. 114"
+   "state": "solved",
+   "at": "Section 6 (Discussion), p. 114",
+   "answer": "There is no efficient way unless P = NP: deciding whether a binary tree is the only tree consistent with a given set of resolved quartets (and hence of partial binary characters) is coNP-complete.",
+   "by": [
+    {
+     "title": "The Complexity of Finding Multiple Solutions to Betweenness and Quartet Compatibility",
+     "url": "https://doi.org/10.1109/TCBB.2011.108",
+     "authors": "Maria Luisa Bonet, Simone Linz, Katherine St. John",
+     "year": "2012",
+     "shows": "Proves Quartet Compatibility ASP-complete, which implies that Steel's Quartet Challenge (given a set of quartets and a binary tree displaying them, is it the only such tree?) is coNP-complete."
+    },
+    {
+     "title": "Unique perfect phylogeny is intractable",
+     "url": "https://doi.org/10.1016/j.tcs.2012.12.048",
+     "authors": "Michel Habib, Juraj Stacho",
+     "year": "2013",
+     "shows": "Independently proves that deciding whether a given perfect phylogeny is the unique one for a set of quartet trees is coNP-complete, via unique minimal chordal sandwiches."
+    }
+   ]
   },
   {
    "id": "steel1992.5",
    "text": "Characterize when a sample of unrooted trees uniquely defines a parent tree; Colonius and Schulze conjectured that no simple characterization exists, which the paper leaves possible for unrooted trees while characterizing the rooted case (Theorem 3).",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5 (Defining Trees by Subtrees), p. 110"
+   "state": "partial",
+   "at": "Section 5 (Defining Trees by Subtrees), p. 110",
+   "answer": "Graph-theoretic characterizations of when unrooted trees or characters define a unique tree exist, but deciding it is coNP-complete already for quartets. This supports Colonius and Schulze's view that no simple characterization exists, without being a formal resolution of an informal conjecture.",
+   "by": [
+    {
+     "title": "The Complexity of Finding Multiple Solutions to Betweenness and Quartet Compatibility",
+     "url": "https://doi.org/10.1109/TCBB.2011.108",
+     "authors": "Maria Luisa Bonet, Simone Linz, Katherine St. John",
+     "year": "2012",
+     "shows": "Proves that deciding whether a set of quartets (unrooted trees on four leaves) is displayed by a unique tree is coNP-complete, so no polynomial-time checkable characterization of defining samples exists unless P = NP."
+    },
+    {
+     "title": "Unique perfect phylogeny is intractable",
+     "url": "https://doi.org/10.1016/j.tcs.2012.12.048",
+     "authors": "Michel Habib, Juraj Stacho",
+     "year": "2013",
+     "shows": "Independently proves the same uniqueness problem for quartet trees coNP-complete."
+    },
+    {
+     "title": "Unique Perfect Phylogeny Characterizations via Uniquely Representable Chordal Graphs",
+     "url": "https://arxiv.org/abs/1305.1375",
+     "authors": "Rob Gysel",
+     "year": "2013",
+     "shows": "Builds on Semple and Steel's characterization, through the partition intersection graph, of when a character set has a unique perfect phylogeny, and characterizes it for partial characters through uniquely representable minimal triangulations."
+    }
+   ]
   }
  ],
  "lean4-phylo-combinatorics/warnow1994": [
@@ -90,21 +198,75 @@
    "text": "Do the techniques of Kannan and Warnow, which test compatibility of quaternary characters without building the whole tree compatibility graph, extend to the general case or to characters with a bounded number of states?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 3 (Using tree-compatibility to solve the perfect phylogeny problem), p. 405"
+   "state": "partial",
+   "at": "Section 3 (Using tree-compatibility to solve the perfect phylogeny problem), p. 405",
+   "answer": "Bounded-state compatibility was solved efficiently without searching the whole tree compatibility graph, but by a different method. Whether Kannan and Warnow's quaternary case analysis itself extends was not found addressed.",
+   "by": [
+    {
+     "title": "A Polynomial-Time Algorithm for the Perfect Phylogeny Problem When the Number of Character States Is Fixed",
+     "url": "https://doi.org/10.1137/S0097539793244587",
+     "authors": "Richa Agarwala, David Fernandez-Baca",
+     "year": "1994",
+     "shows": "Decides compatibility of r-state characters in polynomial time for each fixed r by dynamic programming over character-compatible clusters, without building the tree compatibility graph, and leaves open whether it can match Kannan and Warnow's faster bounds for r at most 4."
+    },
+    {
+     "title": "A Fast Algorithm for the Computation and Enumeration of Perfect Phylogenies",
+     "url": "https://doi.org/10.1137/S0097539794279067",
+     "authors": "Sampath Kannan, Tandy Warnow",
+     "year": "1997",
+     "shows": "Gives an O(2^{2r} k^2 n) algorithm for r-state characters as a modification of the Agarwala-Fernandez-Baca algorithm rather than an extension of the quaternary case analysis."
+    }
+   ]
   },
   {
    "id": "warnow1994.2",
    "text": "Determine the complexity of the perfect phylogeny problem for r-state characters, in particular find techniques that avoid searching the entire tree compatibility graph (the paper's algorithm is not polynomial even for bounded r).",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 4 (Comments), p. 406"
+   "state": "solved",
+   "at": "Section 4 (Comments), p. 406",
+   "answer": "For r-state characters the perfect phylogeny problem is polynomial for each fixed r (fixed-parameter tractable in r, with running time 2^{O(r)} times a polynomial) and NP-complete when r is unbounded.",
+   "by": [
+    {
+     "title": "A Polynomial-Time Algorithm for the Perfect Phylogeny Problem When the Number of Character States Is Fixed",
+     "url": "https://doi.org/10.1137/S0097539793244587",
+     "authors": "Richa Agarwala, David Fernandez-Baca",
+     "year": "1994",
+     "shows": "Gives an O(2^{3r}(nk^3 + k^4)) algorithm for the perfect phylogeny problem with r-state characters, polynomial for every fixed r, in contrast with NP-completeness for unbounded r."
+    },
+    {
+     "title": "A Fast Algorithm for the Computation and Enumeration of Perfect Phylogenies",
+     "url": "https://doi.org/10.1137/S0097539794279067",
+     "authors": "Sampath Kannan, Tandy Warnow",
+     "year": "1997",
+     "shows": "Improves the running time to O(2^{2r} k^2 n) and shows how to represent, count and sample all perfect phylogenies."
+    }
+   ]
   },
   {
    "id": "warnow1994.3",
    "text": "Conjecture: compatibility of k r-state characters on n species can be decided in O(C_r n²k) time, where C_r is a constant depending only on r.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 4 (Comments), p. 406"
+   "state": "partial",
+   "at": "Section 4 (Comments), p. 406",
+   "answer": "Algorithms whose cost is a constant depending on r times a polynomial exist, with best bound O(2^{2r} k^2 n), but an O(C_r n^2 k) algorithm for all r was not found; the conjectured bound is known only for r at most 4.",
+   "by": [
+    {
+     "title": "A Fast Algorithm for the Computation and Enumeration of Perfect Phylogenies",
+     "url": "https://doi.org/10.1137/S0097539794279067",
+     "authors": "Sampath Kannan, Tandy Warnow",
+     "year": "1997",
+     "shows": "Gives an O(2^{2r} k^2 n) algorithm for k r-state characters on n species: a constant depending only on r times a low-degree polynomial, but quadratic in k and linear in n rather than the conjectured n^2 k."
+    },
+    {
+     "title": "A Polynomial-Time Algorithm for the Perfect Phylogeny Problem When the Number of Character States Is Fixed",
+     "url": "https://doi.org/10.1137/S0097539793244587",
+     "authors": "Richa Agarwala, David Fernandez-Baca",
+     "year": "1994",
+     "shows": "Gives the first algorithm of the form C_r times a polynomial, O(2^{3r}(nk^3 + k^4))."
+    }
+   ]
   }
  ],
  "lean4-phylo-combinatorics/leclerc1995": [
@@ -164,7 +326,25 @@
    "text": "For nucleotides with four states under JC69 on three species, under what conditions does a binary tree have a higher likelihood than the star tree, that is, where are the boundaries of the partition of the sample space and when is the star tree T0 the ML tree?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5(b) (The case of four character states), pp. 115–116"
+   "state": "partial",
+   "at": "Section 5(b) (The case of four character states), pp. 115–116",
+   "answer": "For the JC69 clock triple, the critical points of a binary tree's likelihood are the roots of an explicit degree-11 polynomial. When the site-pattern frequencies satisfy explicit linear inequalities (the pattern that supports the tree's cherry exceeds the others by a set margin), that tree's likelihood has a unique maximum with a positive internal branch, so the binary tree has a higher likelihood than the star tree. The exact boundaries of the sample-space partition, and when the star tree is the ML tree, are not determined.",
+   "by": [
+    {
+     "title": "Maximum Likelihood Jukes-Cantor Triplets: Analytic Solutions",
+     "url": "https://doi.org/10.1093/molbev/msj069",
+     "authors": "Benny Chor, Michael D. Hendy, Sagi Snir",
+     "year": "2006",
+     "shows": "For the JC69 rooted triple under a molecular clock, all critical points of the likelihood of a binary tree are the roots of one explicit degree-11 polynomial, so the ML branch lengths that Yang thought not analytically obtainable can be computed exactly; it does not write down the boundaries between the binary-tree and star-tree regions."
+    },
+    {
+     "title": "A computation of maximum likelihood for 4-states-triplets under Jukes-Cantor and MC: following Chor-Hendy-Snir model",
+     "url": "https://doi.org/10.5206/mt.v6i1.24152",
+     "authors": "Maria Emilia Alonso, Ernesto Casillas Alvarez",
+     "year": "2026",
+     "shows": "Proves that the likelihood of the JC69 clock triple has a unique maximum depending analytically on the data, under explicit inequalities on the data frequencies, as conjectured by Chor, Hendy and Snir."
+    }
+   ]
   },
   {
    "id": "yang2000.4",
@@ -210,21 +390,68 @@
    "text": "For m > 2, how can one test whether a given m-dissimilarity map comes from a tree, i.e. Find an explicit criterion analogous to the four-point condition (the obvious necessary condition is not adequate except for n = 5, m = 3)?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 2 (Reconstructing trees), end, p. 618 (also Section 1, p. 616)"
+   "state": "solved",
+   "at": "Section 2 (Reconstructing trees), end, p. 618 (also Section 1, p. 616)",
+   "answer": "A k-dissimilarity (k >= 3) comes from a tree with nonnegative edge weights exactly when its restriction to every 2k-element subset does, and 2k cannot be lowered. This gives a test whose running time is polynomial in the number of leaves for each fixed k, and for k = 3 an explicit 6-point condition.",
+   "by": [
+    {
+     "title": "Recognizing Treelike k-Dissimilarities",
+     "url": "https://doi.org/10.1007/s00357-012-9115-2",
+     "authors": "Sven Herrmann, Katharina T. Huber, Vincent Moulton, Andreas Spillner",
+     "year": "2012",
+     "shows": "Answers Pachter and Speyer's question: for k >= 3 a k-dissimilarity on X comes from a tree if and only if its restriction to every 2k-element subset does (2k is optimal), which gives a polynomial-time test, plus an explicit 6-point condition for k = 3."
+    },
+    {
+     "title": "Treelike Families of Multiweights",
+     "url": "https://doi.org/10.1007/s00357-018-9260-3",
+     "authors": "Agnese Baldisserri, Elena Rubei",
+     "year": "2018",
+     "shows": "Gives a further characterization of the families of real numbers indexed by k-subsets that are the k-weights of a weighted tree."
+    }
+   ]
   },
   {
    "id": "pachter2004-reconstructing.3",
    "text": "Does the space of m-leaf subtree weights lie in the tropical Grassmannian Trop I(m, n)?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 3 (The tropical analogy), Problem 3, p. 619"
+   "state": "solved",
+   "at": "Section 3 (The tropical analogy), Problem 3, p. 619",
+   "answer": "Yes: the space of m-leaf subtree weights lies in the tropical Grassmannian, proved independently by Giraldo and by Manon.",
+   "by": [
+    {
+     "title": "Dissimilarity Vectors of Trees are Contained in the Tropical Grassmannian",
+     "url": "https://doi.org/10.37236/455",
+     "authors": "Benjamin Iriarte Giraldo",
+     "year": "2010",
+     "shows": "Proves that the m-dissimilarity vectors of n-leaf trees lie in the tropical Grassmannian Gr_trop(m,n), answering Pachter and Speyer's question affirmatively."
+    },
+    {
+     "title": "Dissimilarity maps on trees and the representation theory of SL_m(C)",
+     "url": "https://doi.org/10.1007/s10801-010-0241-9",
+     "authors": "Christopher Manon",
+     "year": "2011",
+     "shows": "Gives an independent proof, via representation theory, that m-dissimilarity vectors of weighted trees are points of the tropical Grassmannian."
+    }
+   ]
   },
   {
    "id": "pachter2004-reconstructing.4",
    "text": "Is there a rational map G(2, n) → G(m, n) with image X such that Trop I(X) is the space of m-leaf subtree weights (a 'geometric lifting', known for m = 3 and not found for m > 3)?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 3 (The tropical analogy), Problem 4, p. 619"
+   "state": "solved",
+   "at": "Section 3 (The tropical analogy), Problem 4, p. 619",
+   "answer": "No: for m = 4 and n = 7 the space of dissimilarity vectors fails the tropical balancing condition, so it is not the tropicalization of any variety; with a weighted version of the dissimilarity map the answer becomes yes.",
+   "by": [
+    {
+     "title": "Point configurations, phylogenetic trees, and dissimilarity vectors",
+     "url": "https://doi.org/10.1073/pnas.2021244118",
+     "authors": "Alessio Caminata, Noah Giansiracusa, Han-Bom Moon, Luca Schaffler",
+     "year": "2021",
+     "shows": "Answers Pachter and Speyer's second tropical question negatively: the space of 4-dissimilarity vectors of 7-leaf trees is a polyhedral complex that cannot be balanced, so it is not the tropicalization of any variety, hence not of the image of a rational map Gr(2,n) to Gr(m,n); a weighted variant of the dissimilarity map does arise this way."
+    }
+   ]
   }
  ],
  "lean4-phylo-combinatorics/bryant2006": [
@@ -256,7 +483,18 @@
    "text": "Determine the asymptotic rate of growth of f(n), the minimum over pairs of unrooted binary trees on n leaves of the size of their largest agreement subset (known to lie between log(log(n)) and log(n)).",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "[NC3] How many species must two trees agree on?, p. 2"
+   "state": "solved",
+   "at": "[NC3] How many species must two trees agree on?, p. 2",
+   "answer": "Any two unrooted binary trees on n leaves agree on Omega(log n) leaves, which matches the O(log n) upper bound, so f(n) grows as Theta(log n).",
+   "by": [
+    {
+     "title": "On the extremal maximum agreement subtree problem",
+     "url": "https://doi.org/10.1016/j.dam.2020.07.007",
+     "authors": "Alexey Markin",
+     "year": "2020",
+     "shows": "Proves that any two unrooted binary trees on n leaves agree on Omega(log n) leaves, so with the known O(log n) upper bound f(n) = Theta(log n)."
+    }
+   ]
   },
   {
    "id": "steel2007-challenges.3",
@@ -277,7 +515,18 @@
    "text": "For two independent uniform (or Yule) random binary X-trees, establish an asymptotic lower bound f(n) ≥ cn^β, for some β > 0, on the expected size of their largest agreement subset.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "[SC2] How much do two random trees have in common?, p. 5"
+   "state": "solved",
+   "at": "[SC2] How much do two random trees have in common?, p. 5",
+   "answer": "The expected agreement subtree of two random binary trees is at least of order n^(1/8) under the uniform distribution and a larger power of n under the Yule-Harding distribution; the exact exponent remains open.",
+   "by": [
+    {
+     "title": "Bounds on the Expected Size of the Maximum Agreement Subtree",
+     "url": "https://doi.org/10.1137/140997750",
+     "authors": "Daniel Irving Bernstein, Lam Si Tung Ho, Colby Long, Mike Steel, Katherine St. John, Seth Sullivant",
+     "year": "2015",
+     "shows": "Proves polynomial lower bounds on the expected maximum agreement subtree size of two random binary trees: at least about 0.44 n^(1/8) under the uniform distribution and a larger power of n under the Yule-Harding distribution, answering the question positively."
+    }
+   ]
   },
   {
    "id": "steel2007-challenges.6",
@@ -298,7 +547,32 @@
    "text": "Find all phylogenetic invariants for the general Markov model of DNA site substitution on a 3-taxon tree (a set-theoretic characterization by Friedland is reported).",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "[SC5] Phylogenetic Invariants, pp. 6–7"
+   "state": "partial",
+   "at": "[SC5] Phylogenetic Invariants, pp. 6–7",
+   "answer": "Explicit polynomials of degrees 5, 6 and 9 cut out the variety of the general Markov model on the 3-taxon DNA tree, a set-theoretic description over the complex numbers. A generating set of its ideal, which would give all the invariants (the salmon conjecture), is still unknown.",
+   "by": [
+    {
+     "title": "On tensors of border rank l in C^{m x n x l}",
+     "url": "https://doi.org/10.1016/j.laa.2011.05.013",
+     "authors": "Shmuel Friedland",
+     "year": "2013",
+     "shows": "Characterizes the 4x4x4 tensors of border rank at most 4 by polynomial equations, the set-theoretic description that Steel's update reports."
+    },
+    {
+     "title": "A proof of the set-theoretic version of the salmon conjecture",
+     "url": "https://doi.org/10.1016/j.jalgebra.2012.01.017",
+     "authors": "Shmuel Friedland, Elizabeth Gross",
+     "year": "2012",
+     "shows": "Shows that the variety of 4x4x4 tensors of border rank at most 4 (the general Markov model on the 3-taxon tree for DNA) is the zero set of explicit polynomials of degrees 5, 6 and 9, which gives all invariants set-theoretically but not a generating set of the ideal."
+    },
+    {
+     "title": "Phylogenetic Invariants: From the General Markov to Equivariant Models",
+     "url": "https://doi.org/10.1137/24m1644821",
+     "authors": "Marta Casanellas, Jesús Fernández-Sánchez",
+     "year": "2025",
+     "shows": "States that even for the tripod a generating set of the ideal of the general Markov model remains unknown (the salmon conjecture)."
+    }
+   ]
   }
  ],
  "lean4-phylo-combinatorics/steel2010": [
@@ -307,7 +581,25 @@
    "text": "What is the computational complexity of determining whether an arbitrary collection of subsets of X is phylogenetically decisive, given that the four-way partitions to check are exponentially many?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 2.1 (Remarks), p. 84"
+   "state": "solved",
+   "at": "Section 2.1 (Remarks), p. 84",
+   "answer": "Checking whether a collection of taxon sets is phylogenetically decisive (for unrooted trees) is co-NP-complete, via the equivalence with no-rainbow 4-colouring of hypergraphs; it is fixed-parameter tractable in the number of loci.",
+   "by": [
+    {
+     "title": "Checking Phylogenetics Decisiveness in Theory and in Practice",
+     "url": "https://doi.org/10.1109/TCBB.2021.3128381",
+     "authors": "Ghazaleh Parvini, Katherine Braught, David Fernandez-Baca",
+     "year": "2022",
+     "shows": "Relates decisiveness to no-rainbow 4-colouring of hypergraphs and proves that checking whether a taxon coverage pattern is decisive is co-NP-complete; also gives an exact algorithm, an algorithm fixed-parameter tractable in the number of loci, and SAT/ILP formulations."
+    },
+    {
+     "title": "Perfect Taxon Sampling and Fixing Taxon Traceability: Introducing a Class of Phylogenetically Decisive Collections of Taxon Sets",
+     "url": "https://doi.org/10.1007/s11538-025-01457-7",
+     "authors": "Mareike Fischer, Janne Pott",
+     "year": "2025",
+     "shows": "Restates that Parvini, Braught and Fernandez-Baca settled the complexity question (co-NP-complete for unrooted trees, polynomial for rooted trees) and introduces a polynomially recognizable subclass of decisive collections."
+    }
+   ]
   },
   {
    "id": "steel2010.2",
@@ -430,7 +722,18 @@
    "text": "Is there a constant c such that f(n) < c^n, i.e. Any two binary X-trees on at least c^n leaves have an agreement subtree on n leaves (the conjecture of Kubicka, Kubicki and McMorris, to which the thesis gives the bound (3n)^n)?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "§4.1 Introduction, Conjecture 4.1.6, p. 54 (PDF p. 63); abstract"
+   "state": "solved",
+   "at": "§4.1 Introduction, Conjecture 4.1.6, p. 54 (PDF p. 63); abstract",
+   "answer": "Any two binary unrooted trees on n leaves share an agreement subtree on Theta(log n) leaves (at least about (1/48) log n), so f(n) grows only singly exponentially, as Kubicka, Kubicki and McMorris conjectured.",
+   "by": [
+    {
+     "title": "On the extremal maximum agreement subtree problem",
+     "url": "https://doi.org/10.1016/j.dam.2020.07.007",
+     "authors": "Alexey Markin",
+     "year": "2020",
+     "shows": "Proves mast(n) = Theta(log n): any two binary unrooted phylogenetic trees on n leaves agree on at least c log n leaves, which gives f(n) < c^n."
+    }
+   ]
   },
   {
    "id": "kleinman2012.5",
@@ -467,7 +770,18 @@
    "text": "Find an α-approximation algorithm for MaxRTC with α < 3 (the best known factor is 3, and a ratio near 1.2 has been suggested as possible).",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5 (Conclusion and Open Problems), item 3, p. 10"
+   "state": "partial",
+   "at": "Section 5 (Conclusion and Open Problems), item 3, p. 10",
+   "answer": "Assuming the Unique Games Conjecture, no polynomial-time algorithm for MaxRTC can beat ratio 3, so the sought alpha < 3 algorithm would refute UGC; unconditionally the question is still open.",
+   "by": [
+    {
+     "title": "Triplet Reconstruction and all other Phylogenetic CSPs are Approximation Resistant",
+     "url": "https://doi.org/10.1109/FOCS57990.2023.00024",
+     "authors": "Vaggos Chatziafratis, Konstantin Makarychev",
+     "year": "2023",
+     "shows": "Proves that, assuming the Unique Games Conjecture, no polynomial-time algorithm beats the 1/3 fraction of a random tree for Triplet Reconstruction (MaxRTC), so no alpha < 3 approximation exists unless UGC fails."
+    }
+   ]
   },
   {
    "id": "tazehkand2012.4",
@@ -483,7 +797,18 @@
    "text": "Can MinRS be solved exactly in O*(2^n) time? (The authors call this the major open problem.)",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Concluding remarks), p. 289"
+   "state": "partial",
+   "at": "Section 6 (Concluding remarks), p. 289",
+   "answer": "MinRS can be solved exactly in O(2.733^n) time; whether O*(2^n) is possible is still open.",
+   "by": [
+    {
+     "title": "Minimal Phylogenetic Supertrees and Local Consensus Trees",
+     "url": "https://doi.org/10.3934/medsci.2018.2.181",
+     "authors": "Jesper Jansson, Ramesh Rajaby, Wing-Kin Sung",
+     "year": "2018",
+     "shows": "Gives an exact O*((1+sqrt 3)^n) = O(2.733^n)-time algorithm for MinRS, the first single-exponential one, and restates O*(2^n) as the main open problem."
+    }
+   ]
   },
   {
    "id": "jansson2012-complexity.2",
@@ -497,7 +822,18 @@
    "text": "In practice, how often does BUILD fail to construct a minimally resolved tree: are such cases common or rare?",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Section 6 (Concluding remarks), p. 289"
+   "state": "partial",
+   "at": "Section 6 (Concluding remarks), p. 289",
+   "answer": "On random sets of related trees, BUILD's tree has the fewest internal nodes in most runs for small inputs, but less and less often as the numbers of leaves and of trees grow (in only about 30% of runs at 24 leaves with 8 or 16 trees, with on average up to 32% more internal nodes); no study covers other kinds of input.",
+   "by": [
+    {
+     "title": "Minimal Phylogenetic Supertrees and Local Consensus Trees",
+     "url": "https://doi.org/10.3934/medsci.2018.2.181",
+     "authors": "Jesper Jansson, Ramesh Rajaby, Wing-Kin Sung",
+     "year": "2018",
+     "shows": "Experiments on random sets of related trees show BUILD's local consensus tree is often not minimal (for k = 4, n = 12 suboptimal for MinILC in more than half the cases), though on average within about 8% of optimal."
+    }
+   ]
   },
   {
    "id": "jansson2012-complexity.4",
@@ -518,7 +854,18 @@
    "text": "What are the computational complexity and polynomial-time approximability of inferring a tree that is consistent with all rooted triplets of an input set and with as few additional rooted triplets as possible?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Concluding remarks), p. 290"
+   "state": "partial",
+   "at": "Section 6 (Concluding remarks), p. 290",
+   "answer": "Inferring a tree consistent with R that has the fewest rooted triplets is NP-hard and solvable in O*(4^n) time; its polynomial-time approximability is still open.",
+   "by": [
+    {
+     "title": "Minimal Phylogenetic Supertrees and Local Consensus Trees",
+     "url": "https://doi.org/10.3934/medsci.2018.2.181",
+     "authors": "Jesper Jansson, Ramesh Rajaby, Wing-Kin Sung",
+     "year": "2018",
+     "shows": "Defines this problem as MinIS, proves it NP-hard (also MinILC), and gives an exact O*(4^n)-time algorithm; approximability is not addressed."
+    }
+   ]
   }
  ],
  "lean4-phylo-combinatorics/dress2012": [
@@ -527,14 +874,50 @@
    "text": "Does there exist a triplet cover of a binary X-tree that is not a strong lasso for it?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "§8 Remarks and questions, Q1, p. 104"
+   "state": "solved",
+   "at": "§8 Remarks and questions, Q1, p. 104",
+   "answer": "No: every triplet cover of a binary X-tree is a strong lasso, determining both the tree and its edge lengths.",
+   "by": [
+    {
+     "title": "Combinatorial properties of triplet covers for binary trees",
+     "url": "https://doi.org/10.1016/j.aam.2018.04.002",
+     "authors": "Stefan Grünewald, Katharina T. Huber, Vincent Moulton, Mike Steel",
+     "year": "2018",
+     "shows": "Theorem 2.1: for any triplet cover of a binary phylogenetic X-tree with positive edge lengths, any X-tree with positive edge lengths inducing the same distances on the cover is isomorphic to it with the same lengths, so every triplet cover is a strong lasso."
+    }
+   ]
   },
   {
    "id": "dress2012.2",
    "text": "Can one characterize those covers of a binary X-tree T that are a tight edge-weight lasso or a strong lasso of T?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "§8 Remarks and questions, Q2, p. 104"
+   "state": "partial",
+   "at": "§8 Remarks and questions, Q2, p. 104",
+   "answer": "Tight edge-weight lassos are the bases of a matroid, minimum triplet covers are characterized via 2-trees, and all triplet covers are strong lassos, but no full characterization of covers that are tight edge-weight or strong lassos was found.",
+   "by": [
+    {
+     "title": "A matroid associated with a phylogenetic tree",
+     "url": "https://arxiv.org/abs/1307.7287",
+     "authors": "Andreas W. M. Dress, Katharina T. Huber, Mike Steel",
+     "year": "2014",
+     "shows": "Describes the matroid on cords of X whose bases are exactly the tight edge-weight lassos of an X-tree, including which pointed covers of a binary tree are bases, and shows minimal strong lassos do not form a matroid."
+    },
+    {
+     "title": "Minimum triplet covers of binary phylogenetic X-trees",
+     "url": "https://doi.org/10.1007/s00285-017-1117-6",
+     "authors": "Katharina T. Huber, Vincent Moulton, Mike Steel",
+     "year": "2017",
+     "shows": "Characterizes triplet covers of minimum size 2n-3 (which are tight edge-weight and strong lassos) as those whose cover graph is a 2-tree, and shows they are shellable."
+    },
+    {
+     "title": "Combinatorial properties of triplet covers for binary trees",
+     "url": "https://doi.org/10.1016/j.aam.2018.04.002",
+     "authors": "Stefan Grünewald, Katharina T. Huber, Vincent Moulton, Mike Steel",
+     "year": "2018",
+     "shows": "Shows every triplet cover is a strong lasso and describes the structure of minimal, sparse and shellable triplet covers."
+    }
+   ]
   },
   {
    "id": "dress2012.3",
@@ -557,7 +940,18 @@
    "text": "Is it possible to characterize, or at least understand, lassos for an X-tree T without knowing its structure (the child-edge graphs of its interior vertices), for instance through the graph Γ(ℒ) with vertex set X and edge set ℒ?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Sect. 9 (Conclusion), p. 464"
+   "state": "partial",
+   "at": "Sect. 9 (Conclusion), p. 464",
+   "answer": "Later work studies topological lassos of rooted trees through the graph Gamma(L) (block graphs, claw-free block graphs), but its characterization still uses the cluster structure of T; no characterization free of T's structure was found.",
+   "by": [
+    {
+     "title": "Distinguished Minimal Topological Lassos",
+     "url": "https://doi.org/10.1137/130927644",
+     "authors": "Katharina T. Huber, George Kettleborough",
+     "year": "2015",
+     "shows": "For rooted X-trees, studies the graph Gamma(L) of a topological lasso: if Gamma(L) of a minimal topological lasso is a block graph its blocks match the interior vertices, every minimal topological lasso can be turned into one whose graph is a claw-free block graph, and these are characterized via cluster marker maps of T."
+    }
+   ]
   },
   {
    "id": "huber2013.2",
@@ -573,7 +967,18 @@
    "text": "Is every triplet cover of a fully-resolved X-tree T also a topological (and thereby a strong) lasso for T?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Sect. 2.5 (Covers, triplet covers), p. 4"
+   "state": "solved",
+   "at": "Sect. 2.5 (Covers, triplet covers), p. 4",
+   "answer": "Yes: every triplet cover of a fully-resolved X-tree is a topological, and hence strong, lasso.",
+   "by": [
+    {
+     "title": "Combinatorial properties of triplet covers for binary trees",
+     "url": "https://doi.org/10.1016/j.aam.2018.04.002",
+     "authors": "Stefan Grünewald, Katharina T. Huber, Vincent Moulton, Mike Steel",
+     "year": "2018",
+     "shows": "Theorem 2.1 proves that every triplet cover of a binary (fully-resolved) phylogenetic X-tree determines the tree and its edge lengths among all X-trees, so it is a topological and hence strong lasso."
+    }
+   ]
   }
  ],
  "lean4-phylo-combinatorics/warnow2017": [
@@ -645,7 +1050,18 @@
    "text": "Is fully partitioned maximum likelihood (all numeric parameters estimated independently per locus) statistically consistent or inconsistent under the multi-species coalescent?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 10.3 (Using Standard Phylogeny Estimation Methods in the Presence of ILS), p. 239"
+   "state": "solved",
+   "at": "Section 10.3 (Using Standard Phylogeny Estimation Methods in the Presence of ILS), p. 239",
+   "answer": "Fully partitioned maximum likelihood is statistically inconsistent, even positively misleading, under the MSC when each locus has a bounded number of sites. Long-branch attraction drives it.",
+   "by": [
+    {
+     "title": "Long-branch attraction in species tree estimation: inconsistency of partitioned likelihood and topology-based summary methods",
+     "url": "https://doi.org/10.1093/sysbio/syy061",
+     "authors": "Sebastien Roch, Michael Nute, Tandy Warnow",
+     "year": "2019",
+     "shows": "Theorem 1: under MSC+CFN, fully partitioned maximum likelihood on loci with a bounded number of sites is not statistically consistent and is even positively misleading."
+    }
+   ]
   },
   {
    "id": "warnow2017.11",
@@ -666,21 +1082,68 @@
    "text": "Is SVDquartets a statistically consistent method for estimating quartet trees (only identifiability of the unrooted species tree has been proved)?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 10.5.3 (Site-based Methods), p. 251"
+   "state": "solved",
+   "at": "Section 10.5.3 (Site-based Methods), p. 251",
+   "answer": "SVDQuartets is statistically consistent for estimating quartet trees under the MSC, for both independent-site and multilocus data.",
+   "by": [
+    {
+     "title": "Consistency of SVDQuartets and Maximum Likelihood for Coalescent-based Species Tree Estimation",
+     "url": "https://doi.org/10.1093/sysbio/syaa039",
+     "authors": "Matthew Wascher, Laura Kubatko",
+     "year": "2021",
+     "shows": "Theorem 0.5 proves SVDQuartets is a statistically consistent estimator of the four-taxon (quartet) species tree for multilocus data with bounded locus lengths and for coalescent independent sites, with an error rate exponentially small in the number of loci."
+    }
+   ]
   },
   {
    "id": "warnow2017.14",
    "text": "Is unpartitioned maximum likelihood statistically consistent or inconsistent under the MSC in the fixed-length regime (only the number of loci grows)?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 10.5.5 (Fixed-Length Statistical Consistency), p. 253"
+   "state": "solved",
+   "at": "Section 10.5.5 (Fixed-Length Statistical Consistency), p. 253",
+   "answer": "Unpartitioned (concatenated) maximum likelihood is statistically inconsistent under the MSC in the fixed-length regime too. Roch and Steel's theorem already holds for every per-locus sequence length, constant ones included.",
+   "by": [
+    {
+     "title": "Likelihood-based tree reconstruction on a concatenation of aligned sequence data sets can be statistically inconsistent",
+     "url": "https://doi.org/10.1016/j.tpb.2014.12.005",
+     "authors": "Sebastien Roch, Mike Steel",
+     "year": "2015",
+     "shows": "Theorem 1 holds for every sequence-length function l = l(g), constant per-locus length included, so unpartitioned (concatenated) ML is inconsistent under the MSC in the fixed-length regime as well."
+    },
+    {
+     "title": "Long-branch attraction in species tree estimation: inconsistency of partitioned likelihood and topology-based summary methods",
+     "url": "https://doi.org/10.1093/sysbio/syy061",
+     "authors": "Sebastien Roch, Michael Nute, Tandy Warnow",
+     "year": "2019",
+     "shows": "States, in discussing loci with at most L sites, that under ILS unpartitioned maximum likelihood is inconsistent and can be positively misleading (Roch and Steel 2015)."
+    }
+   ]
   },
   {
    "id": "warnow2017.15",
    "text": "Are standard summary methods (e.g., MP-EST, ASTRAL, ASTRID) and other species tree methods fixed-length statistically consistent?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 10.5.5 (Fixed-Length Statistical Consistency), p. 253"
+   "state": "partial",
+   "at": "Section 10.5.5 (Fixed-Length Statistical Consistency), p. 253",
+   "answer": "Standard topology-based summary methods such as ASTRAL are not fixed-length consistent when given ML gene trees, and SVDQuartets is fixed-length consistent for four taxa. Methods outside these results, such as MP-EST on rooted gene trees, are not settled.",
+   "by": [
+    {
+     "title": "Long-branch attraction in species tree estimation: inconsistency of partitioned likelihood and topology-based summary methods",
+     "url": "https://doi.org/10.1093/sysbio/syy061",
+     "authors": "Sebastien Roch, Michael Nute, Tandy Warnow",
+     "year": "2019",
+     "shows": "Theorem 2: any 'reasonable' topology-based summary method (e.g. ASTRAL, BUCKy) applied to ML gene trees on loci of bounded length is not statistically consistent."
+    },
+    {
+     "title": "Consistency of SVDQuartets and Maximum Likelihood for Coalescent-based Species Tree Estimation",
+     "url": "https://doi.org/10.1093/sysbio/syaa039",
+     "authors": "Matthew Wascher, Laura Kubatko",
+     "year": "2021",
+     "shows": "Proves SVDQuartets fixed-length consistent for four taxa (multilocus data with bounded locus length)."
+    }
+   ]
   },
   {
    "id": "warnow2017.16",
@@ -1976,7 +2439,32 @@
    "text": "Solve the unconstrained case, that is determine the computational complexity of the Persistent Perfect Phylogeny (PPP) problem, the open problem of [21] that the edgeless-conflict-graph result answers only partially.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Conclusions, p. 9; Background, p. 2"
+   "state": "claimed",
+   "at": "Conclusions, p. 9; Background, p. 2",
+   "answer": "A preprint by the authors' group claims a polynomial-time algorithm for the general persistent phylogeny problem; only its maximal-characters part has been published, and a 2026 journal paper still describes the complexity of 1-Dollo phylogeny as open.",
+   "by": [
+    {
+     "title": "On Computing the Dollo-1 phylogeny in polynomial time",
+     "url": "https://arxiv.org/abs/1611.01017",
+     "authors": "Paola Bonizzoni, Gianluca Della Vedova, Mauricio Soto Gomez, Gabriella Trucco",
+     "year": "2025",
+     "shows": "Claims a polynomial-time algorithm for the Persistent Phylogeny (Dollo-1) problem in general: Part I solves skeleton graphs (maximal characters), Part II extends to general red-black graphs."
+    },
+    {
+     "title": "On recognizing graphs representing persistent perfect phylogenies",
+     "url": "https://doi.org/10.1007/s11047-025-10039-4",
+     "authors": "Paola Bonizzoni, Gianluca Della Vedova, Mauricio Soto Gomez, Gabriella Trucco",
+     "year": "2025",
+     "shows": "Proves in a peer-reviewed venue that Persistent Perfect Phylogeny is decidable in polynomial time on maximal graphs (no character's species set contained in another's), and states that the general case with non-maximal characters remains to be solved."
+    },
+    {
+     "title": "Dolphyin: a combinatorial algorithm for identifying 1-Dollo phylogenies in cancer",
+     "url": "https://doi.org/10.1186/s13015-026-00303-2",
+     "authors": "Daniel W. Feng, Mohammed El-Kebir",
+     "year": "2026",
+     "shows": "States that the hardness of 1-Dollo (persistent) phylogeny remains open and proves polynomial-time solvability of the linear 1-Dollo variant via the consecutive-ones property."
+    }
+   ]
   },
   {
    "id": "bonizzoni2014.3",
@@ -2029,7 +2517,18 @@
    "text": "For a given k ≥ 3 and n, give analytical lower and upper bounds on g_k(T), the number of convex characters in which each state appears on at least k taxa, over all trees T on n taxa.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "§6 Conclusion, p. 45"
+   "state": "solved",
+   "at": "§6 Conclusion, p. 45",
+   "answer": "Sharp analytical upper and lower bounds on g_k(T) for every k >= 3 are known: caterpillars maximize g_k and fully k-loaded trees minimize it, with the minimum growing as Theta(phi^(n/(k-1))).",
+   "by": [
+    {
+     "title": "Sharp Upper and Lower Bounds on a Restricted Class of Convex Characters",
+     "url": "https://doi.org/10.37236/10589",
+     "authors": "Steven Kelk, Ruben Meuwese",
+     "year": "2022",
+     "shows": "For every k >= 3 it identifies the trees attaining the maximum (caterpillars) and minimum (fully k-loaded trees) of g_k over all n-taxon trees and gives exact expressions and exponential growth rates for both bounds."
+    }
+   ]
   }
  ],
  "lean4-phylo-combinatorics/hujdurovic2018": [
@@ -2038,7 +2537,25 @@
    "text": "Is the Minimum Conflict-Free Row Split problem tractable on matrices in which no pair of conflicting columns is contained in both columns of a pair of conflicting columns? More generally, find further tractable instances by inspecting dependencies between column containment and conflictness.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 9 (Conclusion), p. 107"
+   "state": "solved",
+   "at": "Section 9 (Conclusion), p. 107",
+   "answer": "Unless P = NP the problem is not tractable on that class: the APX-hardness reduction of Hujdurović et al. (TALG 2018) builds matrices that satisfy the condition, since no two of their columns share two supersets (this consequence is read off the construction, not stated in the paper). Other tractable cases, such as bounded width, were found in 2025.",
+   "by": [
+    {
+     "title": "Perfect Phylogenies via Branchings in Acyclic Digraphs and a Generalization of Dilworth's Theorem",
+     "url": "https://doi.org/10.1145/3182178",
+     "authors": "Ademir Hujdurović, Edin Husić, Martin Milanič, Romeo Rizzi, Alexandru I. Tomescu",
+     "year": "2018",
+     "shows": "Proposition 4.2 proves MCRS APX-hard on height-2 matrices whose columns are E(G)+x, E(v)+x, E(v)+y, E(v)+x+y for a cubic graph G; in these matrices no two columns have two common supersets, so no pair of conflicting columns lies in both columns of a conflicting pair, and MCRS is therefore APX-hard (not polynomial unless P = NP) on the class asked about."
+    },
+    {
+     "title": "Perfect phylogenies via the Minimum Uncovering Branching Problem: Efficiently Solvable Cases",
+     "url": "https://doi.org/10.1109/tcbbio.2025.3580476",
+     "authors": "Narmina Baghirova, Esther Galby, Martin Milanič",
+     "year": "2025",
+     "shows": "Finds further tractable instances (bounded width, and width equal to the number of sinks) and notes that the TALG reduction makes the problem APX-hard when every vertex's out-neighbourhood in the containment digraph has width at most two."
+    }
+   ]
   },
   {
    "id": "hujdurovic2018.2",
@@ -2059,7 +2576,25 @@
    "text": "Determine the approximability or inapproximability of the optimization variants of the Minimum Conflict-Free Row Split and Minimum Distinct Conflict-Free Row Split problems.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 9 (Conclusion), p. 107"
+   "state": "partial",
+   "at": "Section 9 (Conclusion), p. 107",
+   "answer": "The distinct-rows variant is APX-complete; the row-split problem is APX-hard, but whether it admits a constant-factor approximation (is in APX) remains open.",
+   "by": [
+    {
+     "title": "Perfect Phylogenies via Branchings in Acyclic Digraphs and a Generalization of Dilworth's Theorem",
+     "url": "https://doi.org/10.1145/3182178",
+     "authors": "Ademir Hujdurović, Edin Husić, Martin Milanič, Romeo Rizzi, Alexandru I. Tomescu",
+     "year": "2018",
+     "shows": "Proves both MCRS and MDCRS APX-hard even on height-2 instances, gives a 2-approximation for MDCRS (so MDCRS is APX-complete), and gives height- and width-dependent approximations for MCRS, leaving open whether MCRS has a constant-factor approximation."
+    },
+    {
+     "title": "Perfect phylogenies via the Minimum Uncovering Branching Problem: Efficiently Solvable Cases",
+     "url": "https://doi.org/10.1109/tcbbio.2025.3580476",
+     "authors": "Narmina Baghirova, Esther Galby, Martin Milanič",
+     "year": "2025",
+     "shows": "Solves the problem exactly in polynomial time on bounded-width instances and lists the existence of a constant-factor approximation for the general problem as open."
+    }
+   ]
   }
  ],
  "lean4-phylo-combinatorics/pradhan2018": [
@@ -2068,7 +2603,18 @@
    "text": "Is #PPM, the problem of counting the solutions of a Perfect Phylogeny Mixture instance, #P-complete (to be shown by a parsimonious reduction from a known #P-complete problem)?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "§3.1 (Characterization of the Solution Space), footnote 1, p. 283; §5 (Discussion), p. 291"
+   "state": "solved",
+   "at": "§3.1 (Characterization of the Solution Space), footnote 1, p. 283; §5 (Discussion), p. 291",
+   "answer": "#PPM is #P-complete (Qi, Pradhan and El-Kebir 2019), and it is also hard to approximate within a constant factor.",
+   "by": [
+    {
+     "title": "Implications of non-uniqueness in phylogenetic deconvolution of bulk DNA samples of tumors",
+     "url": "https://doi.org/10.1186/s13015-019-0155-6",
+     "authors": "Yuanyuan Qi, Dikshant Pradhan, Mohammed El-Kebir",
+     "year": "2019",
+     "shows": "Proves that counting the solutions of a Perfect Phylogeny Mixture instance is #P-complete and hard to approximate within a constant factor, and that uniform sampling of solutions is hard."
+    }
+   ]
   },
   {
    "id": "pradhan2018.2",
@@ -2236,7 +2782,18 @@
    "text": "Give a polynomial kernel for the split-row problem (SR) with respect to the parameter ε(M), the minimum total cost.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Conclusion and future work), p. 2070"
+   "state": "solved",
+   "at": "Section 6 (Conclusion and future work), p. 2070",
+   "answer": "SR has a polynomial kernel in eps(M), with at most 3 eps(M) rows and 4 eps(M) - 1 columns; whether that bound is tight is open.",
+   "by": [
+    {
+     "title": "A Kernelization Algorithm for Finding a Perfect Phylogeny From Mixed Tumor Samples",
+     "url": "https://doi.org/10.1109/tcbbio.2025.3568630",
+     "authors": "Wen-Horng Sheu, Biing-Feng Wang",
+     "year": "2025",
+     "shows": "Gives a polynomial kernel for SR with at most 3 eps(M) rows and 4 eps(M) - 1 columns, computable in O(max(m^0.373 n^2, m n^1.373)) time."
+    }
+   ]
   },
   {
    "id": "sheu2023.2",
@@ -2989,7 +3546,25 @@
    "text": "What is the computational complexity of deciding whether a collection P of quartets (phylogenetic trees) is definitive?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 1 (Introduction), p. 2"
+   "state": "solved",
+   "at": "Section 1 (Introduction), p. 2",
+   "answer": "Deciding whether a set of quartets is definitive is intractable: when a tree displaying the set is given, deciding whether it is the only one is coNP-complete, so the general definitiveness test is coNP-hard.",
+   "by": [
+    {
+     "title": "Unique Perfect Phylogeny Is NP-Hard",
+     "url": "https://doi.org/10.1007/978-3-642-21458-5_13",
+     "authors": "Michel Habib, Juraj Stacho",
+     "year": "2011",
+     "shows": "Answers the question 'what is the complexity of deciding whether a collection of quartet trees uniquely describes a phylogenetic tree' by proving it NP-hard to decide, given a binary tree T and quartets Q, whether T is the only tree displaying Q."
+    },
+    {
+     "title": "The Complexity of Finding Multiple Solutions to Betweenness and Quartet Compatibility",
+     "url": "https://doi.org/10.1109/tcbb.2011.108",
+     "authors": "Maria Luisa Bonet, Simone Linz, Katherine St. John",
+     "year": "2012",
+     "shows": "Proves Quartet Compatibility ASP-complete, so Steel's Quartet Challenge (is the tree displaying a quartet set unique, i.e. is the set definitive for it) is coNP-complete."
+    }
+   ]
   },
   {
    "id": "grunewald2008.2",
@@ -3065,9 +3640,17 @@
    "text": "Can the lower bound 2n − 8 on the maximum size of a minimal definitive quartet set on n leaves be improved, that is, are there larger examples?",
    "kind": "theoretical",
    "tag": "problem",
-   "state": "claimed",
+   "state": "solved",
    "at": "§3 Questions, p. 2549",
+   "answer": "Yes: the maximum size of a minimal definitive quartet set on n leaves is at least quadratic in n (about n^2/4).",
    "by": [
+    {
+     "title": "Bounding the maximum size of a minimal definitive set of quartets",
+     "url": "https://doi.org/10.1016/j.ipl.2012.06.001",
+     "authors": "Max Dietrich, Catherine McCartin, Charles Semple",
+     "year": "2012",
+     "shows": "Constructs, for every n >= 4, a minimal definitive quartet set on n leaves of size sum_{i=1}^{n-3} ceil(i/2), which is Omega(n^2), improving Dowden's 2n - 8."
+    },
     {
      "title": "Large minimal definitive quartet sets on caterpillars",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/dowden2010.1-large-minimal-quartets",
@@ -3099,9 +3682,17 @@
    "text": "Find an upper bound on the maximum possible size of a minimal definitive quartet set on n leaves other than the trivial binomial coefficient (n choose 4).",
    "kind": "theoretical",
    "tag": "problem",
-   "state": "claimed",
+   "state": "solved",
    "at": "§3 Questions, p. 2549",
+   "answer": "A cubic upper bound is known, so the maximum lies between order n^2 and n^3; its exact order is not known.",
    "by": [
+    {
+     "title": "Bounding the maximum size of a minimal definitive set of quartets",
+     "url": "https://doi.org/10.1016/j.ipl.2012.06.001",
+     "authors": "Max Dietrich, Catherine McCartin, Charles Semple",
+     "year": "2012",
+     "shows": "Proves that every minimal definitive quartet set on n leaves has size at most sum_{i=1}^{n-3} i(i+2), which is less than n^3, replacing the trivial binomial(n,4) bound."
+    },
     {
      "title": "A quadratic bound on minimal definitive quartet sets",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/dowden2010.3-definitive-quartets",
@@ -3164,14 +3755,43 @@
    "text": "Establish a polynomial-time approximation ratio for general maximum quartet consistency (MQC) better than the trivial 1/3; the complexity of approximating MQC is a longstanding open problem that this paper resolves only for random consistent samples of size Ω(n^2 log n).",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 1 (Introduction), p. 1723; Section 4 (Discussion), p. 1735"
+   "state": "partial",
+   "at": "Section 1 (Introduction), p. 1723; Section 4 (Discussion), p. 1735",
+   "answer": "Under the Unique Games Conjecture, beating 1/3 for general MQC is impossible, so the hoped-for algorithm does not exist unless UGC fails; unconditionally the question is unsettled. For random samples, near-optimal approximation is now possible from Theta(n) quartets.",
+   "by": [
+    {
+     "title": "Triplet Reconstruction and all other Phylogenetic CSPs are Approximation Resistant",
+     "url": "https://doi.org/10.1109/FOCS57990.2023.00024",
+     "authors": "Vaggos Chatziafratis, Konstantin Makarychev",
+     "year": "2023",
+     "shows": "Proves that, assuming the Unique Games Conjecture, maximum quartet consistency is approximation resistant: no polynomial-time algorithm beats the random-tree ratio 1/3, even on instances where a (1 - epsilon) fraction of quartets can be satisfied."
+    },
+    {
+     "title": "Optimal Phylogenetic Reconstruction from Sampled Quartets",
+     "url": "https://doi.org/10.1145/3798129.3800885",
+     "authors": "Dionysis Arvanitakis, Vaggos Chatziafratis, Yiyuan Luo, Konstantin Makarychev",
+     "year": "2026",
+     "shows": "Gives a PTAS for maximum quartet consistency on random samples of only Theta(n) quartets, possibly noisy, improving the Omega(n^2 log n) sample size of this paper."
+    }
+   ]
   },
   {
    "id": "snir2011.2",
    "text": "Whether maximum quartet consistency should serve as a measure of reconstruction quality, given that the model tree is unknown in real data and that with sparse inputs an optimal tree is likely not unique.",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Section 4 (Discussion), p. 1735"
+   "state": "partial",
+   "at": "Section 4 (Discussion), p. 1735",
+   "answer": "For uniformly random noisy quartet samples, trees that nearly maximize quartet consistency are provably close to the model tree, which supports MQC as a reconstruction criterion in that model; the question for real data, where no model tree is known, remains a matter of judgement.",
+   "by": [
+    {
+     "title": "Optimal Phylogenetic Reconstruction from Sampled Quartets",
+     "url": "https://doi.org/10.1145/3798129.3800885",
+     "authors": "Dionysis Arvanitakis, Vaggos Chatziafratis, Yiyuan Luo, Konstantin Makarychev",
+     "year": "2026",
+     "shows": "Treats maximum quartet consistency as empirical risk minimization and proves a Theta(n) bound on the Natarajan dimension of trees, so that from Theta(n) random, possibly noisy, quartets a tree agreeing with nearly all samples is close to the model tree in quartet distance."
+    }
+   ]
   }
  ],
  "lean4-phylo-combinatorics/qmc-fast": [
@@ -3189,7 +3809,25 @@
    "text": "Obtain improved approximation algorithms for general maximum quartet consistency (MQC), whose best known ratio, even for consistent inputs, is the naive 1/3 and whose approximability has been open for many years.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 1 (Introduction), pp. 1466–1467; Section 5 (Further research and open problems), p. 1478"
+   "state": "partial",
+   "at": "Section 1 (Introduction), pp. 1466–1467; Section 5 (Further research and open problems), p. 1478",
+   "answer": "For general MQC, beating the ratio 1/3 is UG-hard even on inputs where all but an epsilon fraction of the quartets can be satisfied, so no better ratio exists there unless the Unique Games Conjecture fails. For perfectly consistent inputs, no better ratio and no matching hardness are known.",
+   "by": [
+    {
+     "title": "Triplet Reconstruction and all other Phylogenetic CSPs are Approximation Resistant",
+     "url": "https://doi.org/10.1109/FOCS57990.2023.00024",
+     "authors": "Vaggos Chatziafratis, Konstantin Makarychev",
+     "year": "2023",
+     "shows": "Proves that, assuming the Unique Games Conjecture, no polynomial-time algorithm beats ratio 1/3 for general maximum quartet consistency on almost-consistent instances."
+    },
+    {
+     "title": "Optimal Phylogenetic Reconstruction from Sampled Quartets",
+     "url": "https://doi.org/10.1145/3798129.3800885",
+     "authors": "Dionysis Arvanitakis, Vaggos Chatziafratis, Yiyuan Luo, Konstantin Makarychev",
+     "year": "2026",
+     "shows": "Gives a PTAS for sampled MQC from Theta(n) random quartets, consistent or noisy, extending the density range of the sampled algorithms."
+    }
+   ]
   },
   {
    "id": "snir2012.2",
@@ -3244,14 +3882,50 @@
    "text": "Bandelt and Dress's conjecture, restated and believed likely true by the authors: f(n)/\\binom{n}{4} tends to 2/3 as n tends to infinity, where f(n) is the largest number of quartets of a tree's full quartet set that some other tree on the same n taxa can violate.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5 (Maximum violation of compatible quartets), p. 1503"
+   "state": "claimed",
+   "at": "Section 5 (Maximum violation of compatible quartets), p. 1503",
+   "answer": "A 2026 preprint claims the full Bandelt-Dress conjecture; the best published results are the 0.69 upper bound and the caterpillar case.",
+   "by": [
+    {
+     "title": "The maximum quartet distance between phylogenetic trees",
+     "url": "https://arxiv.org/abs/2608.03542",
+     "authors": "Lior Pachter",
+     "year": "2026",
+     "shows": "Claims a proof that the maximum quartet distance between two trees on n leaves is (2/3 + o(1)) binomial(n,4), resolving the Bandelt-Dress conjecture by reducing arbitrary pairs of trees to caterpillars; the proof is accompanied by a Lean formalization."
+    },
+    {
+     "title": "On the Maximum Quartet Distance between Phylogenetic Trees",
+     "url": "https://doi.org/10.1137/15m1041754",
+     "authors": "Noga Alon, Humberto Naves, Benny Sudakov",
+     "year": "2016",
+     "shows": "Improves the upper bound to (0.69 + o(1)) binomial(n,4) with flag algebras and proves the conjectured 2/3 bound for pairs of caterpillars."
+    }
+   ]
   },
   {
    "id": "alon2014.2",
    "text": "Close the gap between the bounds (9/10)\\binom{n}{4}(1 + o(1)) ≥ f(n) > (2/3)\\binom{n}{4} of Theorem 5.1 on the maximum violation of a full compatible quartet set (quartet fit), which is needed to normalize the quartet fit measure.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Further research and open problems), last paragraph, p. 1506"
+   "state": "claimed",
+   "at": "Section 6 (Further research and open problems), last paragraph, p. 1506",
+   "answer": "The published gap is 2/3 to 0.69 (times binomial(n,4)); a 2026 preprint claims the asymptotic value 2/3, which would give the normalisation of the quartet fit measure.",
+   "by": [
+    {
+     "title": "The maximum quartet distance between phylogenetic trees",
+     "url": "https://arxiv.org/abs/2608.03542",
+     "authors": "Lior Pachter",
+     "year": "2026",
+     "shows": "Claims that the maximum quartet distance (the maximum violation of a full compatible quartet set) is (2/3 + o(1)) binomial(n,4), which would close the gap asymptotically."
+    },
+    {
+     "title": "On the Maximum Quartet Distance between Phylogenetic Trees",
+     "url": "https://doi.org/10.1137/15m1041754",
+     "authors": "Noga Alon, Humberto Naves, Benny Sudakov",
+     "year": "2016",
+     "shows": "Lowers the upper bound from (9/10 + o(1)) to (0.69 + o(1)) binomial(n,4)."
+    }
+   ]
   },
   {
    "id": "alon2014.3",
@@ -3274,7 +3948,18 @@
    "text": "Is there an algorithm for the general Maximum Quartet Consistency problem that does better than a random tree, which satisfies a third of the input quartets (the best known solution despite intensive efforts)?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Introduction, p. 233"
+   "state": "partial",
+   "at": "Introduction, p. 233",
+   "answer": "Assuming the Unique Games Conjecture the answer is no: the random tree is the best possible worst-case guarantee; without that assumption it remains unproven.",
+   "by": [
+    {
+     "title": "Triplet Reconstruction and all other Phylogenetic CSPs are Approximation Resistant",
+     "url": "https://doi.org/10.1109/FOCS57990.2023.00024",
+     "authors": "Vaggos Chatziafratis, Konstantin Makarychev",
+     "year": "2023",
+     "shows": "Proves that, assuming the Unique Games Conjecture, no polynomial-time algorithm for general maximum quartet consistency does asymptotically better than a random tree (ratio 1/3)."
+    }
+   ]
   },
   {
    "id": "wqmc.2",
@@ -4189,7 +4874,18 @@
    "text": "Investigate why the total cophenetic index and the quadratic Colless index show extremely similar power behaviour against the Yule null model.",
    "kind": "experimental",
    "tag": "problem",
-   "at": "§4(a) The most and least powerful TSS, p. 10"
+   "state": "partial",
+   "at": "§4(a) The most and least powerful TSS, p. 10",
+   "answer": "For every binary tree the quadratic Colless index equals twice the total cophenetic index plus the Sackin index minus n(n−1); since the Sackin index varies much less than the other two, the two statistics are nearly affine images of each other. This explanation is in a preprint and is not tied to power explicitly.",
+   "by": [
+    {
+     "title": "Basis statistics for phylogenetic tree shape: tree balance formulas beyond expectations",
+     "url": "https://arxiv.org/abs/2610.40894",
+     "authors": "Daniel J. Bauman, Noah A. Rosenberg",
+     "year": "2026",
+     "shows": "Proves the identity QC(T) = 2Φ(T) + S(T) − n(n−1) linking the quadratic Colless index, the total cophenetic index and the Sackin index on every binary tree, and computes under the Yule model that Φ and QC are correlated almost to 1 (n = 100), which accounts for their near-identical behaviour without a power analysis."
+    }
+   ]
   },
   {
    "id": "kersting2025.2",
@@ -4288,7 +4984,22 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 2, Question 2.4, p. 1738",
+   "answer": "The inducibility of A5 is pinned between 0.247071 and 0.2471566, but its exact value is still unknown.",
    "by": [
+    {
+     "title": "On the inducibility of small trees",
+     "url": "https://doi.org/10.23638/DMTCS-21-4-13",
+     "authors": "Audace A. V. Dossou-Olory, Stephan Wagner",
+     "year": "2019",
+     "shows": "Proves 0.247071 ≤ i(A5) ≤ 0.247450 by an explicit construction and a computer-assisted upper bound."
+    },
+    {
+     "title": "Getting to the root of the problem: sums of squares for limits of trees",
+     "url": "https://doi.org/10.1007/s10107-025-02305-1",
+     "authors": "Daniel Brosch, Diane Puges",
+     "year": "2025",
+     "shows": "Using flag algebras and semidefinite programming, lowers the upper bound to 0.2471566, cutting the gap to about 8.5·10^−5, and states the exact value is still unknown."
+    },
     {
      "title": "A spine variational formula for the inducibility of the five-leaf tree with a balanced quartet",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/dossouolory2019-inducibility.1-five-leaf-inducibility",
@@ -4317,7 +5028,18 @@
    "text": "For every binary tree B, is the maximum of γ(B, T) over trees T with n leaves equal to i(B) + O(1/n)?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 3, Conjecture 3.5, p. 1745"
+   "state": "solved",
+   "at": "Section 3, Conjecture 3.5, p. 1745",
+   "answer": "True: the maximum density of any binary tree B among trees with n leaves differs from its inducibility by at most |B|(|B|−1)/n.",
+   "by": [
+    {
+     "title": "Inducibility of d-ary trees",
+     "url": "https://doi.org/10.1016/j.disc.2019.111671",
+     "authors": "Éva Czabarka, Audace A. V. Dossou-Olory, László A. Székely, Stephan Wagner",
+     "year": "2020",
+     "shows": "Theorem 3 proves that for every d ≥ 2 and every d-ary tree D the maximum density over n-leaf d-ary trees equals I_d(D) + O(1/n), which for d = 2 is Conjecture 3.5; the error is at most |D|(|D|−1)/n."
+    }
+   ]
   }
  ],
  "lean4-phylo-combinatorics/vaniersel2018-leafreconstructibility": [
@@ -4326,21 +5048,54 @@
    "text": "Are all unrooted phylogenetic networks with 5 or more leaves leaf-reconstructible (expected to be a difficult conjecture, like other variants of the graph reconstruction conjecture)?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 10 (Discussion), p. 2065"
+   "state": "solved",
+   "at": "Section 10 (Discussion), p. 2065",
+   "answer": "False: for every number of leaves from 4 upward there are unrooted networks, binary ones included, that are not leaf-reconstructible.",
+   "by": [
+    {
+     "title": "Not all phylogenetic networks are leaf-reconstructible",
+     "url": "https://doi.org/10.1007/s00285-019-01405-9",
+     "authors": "Péter L. Erdős, Leo van Iersel, Mark Jones",
+     "year": "2019",
+     "shows": "Constructs, for every number of leaves r ≥ 4, two non-isomorphic unrooted networks with the same leaf-deleted deck, both non-binary and binary, disproving the conjecture."
+    }
+   ]
   },
   {
    "id": "vaniersel2018-leafreconstructibility.2",
    "text": "Are nondecomposable nonbinary phylogenetic networks leaf-reconstructible (nonbinary trees and all decomposable nonbinary networks being shown to be)?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 10 (Discussion), p. 2065"
+   "state": "solved",
+   "at": "Section 10 (Discussion), p. 2065",
+   "answer": "No: not all nondecomposable nonbinary networks are leaf-reconstructible; any counterexample with at least five leaves is necessarily nondecomposable, and such counterexamples exist.",
+   "by": [
+    {
+     "title": "Not all phylogenetic networks are leaf-reconstructible",
+     "url": "https://doi.org/10.1007/s00285-019-01405-9",
+     "authors": "Péter L. Erdős, Leo van Iersel, Mark Jones",
+     "year": "2019",
+     "shows": "Its non-binary networks M_even and M_odd (Section 3) are non-isomorphic with the same X-deck for every r ≥ 4; their only cut-edges are leaf edges, so they are nondecomposable nonbinary networks that are not leaf-reconstructible."
+    }
+   ]
   },
   {
    "id": "vaniersel2018-leafreconstructibility.3",
    "text": "If every nonbinary phylogenetic network with at least five leaves is leaf-reconstructible, is every graph reconstructible?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 10 (Discussion), p. 2065"
+   "state": "solved",
+   "at": "Section 10 (Discussion), p. 2065",
+   "answer": "The question is moot: its hypothesis, that every nonbinary network with at least five leaves is leaf-reconstructible, is false, so the implication holds only vacuously and gives no route to the graph reconstruction conjecture.",
+   "by": [
+    {
+     "title": "Not all phylogenetic networks are leaf-reconstructible",
+     "url": "https://doi.org/10.1007/s00285-019-01405-9",
+     "authors": "Péter L. Erdős, Leo van Iersel, Mark Jones",
+     "year": "2019",
+     "shows": "Shows that not every nonbinary phylogenetic network with at least five leaves is leaf-reconstructible, so the hypothesis of the question is false."
+    }
+   ]
   },
   {
    "id": "vaniersel2018-leafreconstructibility.4",
@@ -4423,7 +5178,15 @@
    "tag": "problem",
    "state": "partial",
    "at": "Conclusion, Question 1, p. 18",
+   "answer": "J(A5) lies between 0.247071 and 0.2471566; its exact value is unknown.",
    "by": [
+    {
+     "title": "Getting to the root of the problem: sums of squares for limits of trees",
+     "url": "https://doi.org/10.1007/s10107-025-02305-1",
+     "authors": "Daniel Brosch, Diane Puges",
+     "year": "2025",
+     "shows": "Lowers the upper bound on the inducibility of A5 from 0.247450 to 0.2471566 with flag-algebra sum-of-squares certificates, leaving the exact value open."
+    },
     {
      "title": "A spine variational formula for the inducibility of the five-leaf tree with a balanced quartet",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/dossouolory2019-inducibility.1-five-leaf-inducibility",
