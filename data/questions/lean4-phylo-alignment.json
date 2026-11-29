@@ -2456,7 +2456,25 @@
    "text": "Is there a clear difference in the patterns of evolutionary events (insertions, deletions) between neutral and functional non-coding sequences, and is it due to mechanistic reasons or to selection?",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Section 1 (Introduction), p. 289"
+   "state": "partial",
+   "at": "Section 1 (Introduction), p. 289",
+   "answer": "In Drosophila, regulatory modules carry fewer short deletions than their flanking sequence, while their insertions do not differ. Genome-wide polymorphism shows a deletion-biased mutational input that selection, acting more strongly against deletions, largely offsets. This points to selection rather than a different mutational mechanism, but no study settles the question in general.",
+   "by": [
+    {
+     "title": "Evolution of Regulatory Sequences in 12 Drosophila Species",
+     "url": "https://doi.org/10.1371/journal.pgen.1000330",
+     "authors": "Jaebum Kim, Xin He, Saurabh Sinha",
+     "year": "2009",
+     "shows": "Across 12 Drosophila species, cis-regulatory modules carry significantly fewer short deletions than background non-coding sequence while insertion counts do not differ, which the authors attribute to purifying selection on deletions."
+    },
+    {
+     "title": "Strong Mutational Bias Toward Deletions in the Drosophila melanogaster Genome Is Compensated by Selection",
+     "url": "https://doi.org/10.1093/gbe/evt021",
+     "authors": "Evgeny V. Leushkin, Georgii A. Bazykin, Alexey S. Kondrashov",
+     "year": "2013",
+     "shows": "Low-frequency polymorphisms show a similar deletion-biased mutational input in intergenic regions and short (near-neutral) introns, while selection against deletions and for insertions shapes the indel patterns that reach high frequency in constrained regions."
+    }
+   ]
   },
   {
    "id": "kim2007.2",
@@ -2792,7 +2810,18 @@
    "text": "Whether indel lengths truly follow a zeta (power-law) distribution, given that several processes with their own length distributions create indels and that the heavy zeta tail may hide a rare process producing large indels.",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Discussion, Zeta Power-Law Superiority, p. 478"
+   "state": "partial",
+   "at": "Discussion, Zeta Power-Law Superiority, p. 478",
+   "answer": "Model selection among Zipf, geometric and Poisson length distributions finds that the best fit varies among alignments. Zipf wins for most, geometric for others, and some Zipf choices come from very long gap blocks caused by missing data or annotation errors. Mixtures of indel-generating processes were not tested, so whether indel lengths truly follow a zeta distribution remains unsettled.",
+   "by": [
+    {
+     "title": "Statistical framework to determine indel-length distribution",
+     "url": "https://doi.org/10.1093/bioinformatics/btae043",
+     "authors": "Elya Wygoda, Gil Loewenthal, Asher Moshe, Michael Alburquerque, Itay Mayrose, Tal Pupko",
+     "year": "2024",
+     "shows": "Using approximate Bayesian model selection with reduced alignment bias and a new adequacy test, the best-fitting indel-length distribution varies among alignments, with a Zipf (zeta) distribution best for the vast majority."
+    }
+   ]
   },
   {
    "id": "cartwright2009.2",
@@ -3328,7 +3357,18 @@
    "text": "Does the near equality of deletion and insertion rates found for mammals also hold for other taxa?",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Endnote 5, p. 18"
+   "state": "partial",
+   "at": "Endnote 5, p. 18",
+   "answer": "A large study of protein alignments from bacteria, fungi, plants, insects and mammals, correcting for the bias of the aligner, prefers the model with equal insertion and deletion rates for about two thirds of the data sets. In the other third the rates differ: deletions are faster than insertions in about three quarters of these data sets and on average in every group (about twice as fast in Drosophilidae and Rodentia), while insertions are faster in 56% of such yeast data sets. Primates and rodents have the smallest share of data sets with differing rates.",
+   "by": [
+    {
+     "title": "A Probabilistic Model for Indel Evolution: Differentiating Insertions from Deletions",
+     "url": "https://doi.org/10.1093/molbev/msab266",
+     "authors": "Gil Loewenthal, Dana Rapoport, Oren Avram, Asher Moshe, Elya Wygoda, Alon Itzkovitch, Omer Israeli, Dana Azouri, Reed A. Cartwright, Itay Mayrose, Tal Pupko",
+     "year": "2021",
+     "shows": "Fitting a model with separate insertion and deletion rates by approximate Bayesian computation to many protein alignments from bacteria, fungi, plants, insects and mammals, it finds the average deletion rate above the average insertion rate in every group (about twice as high in Drosophilidae and Rodentia), with exceptions such as Saccharomycetaceae, where insertions outpaced deletions in 56% of the data sets."
+    }
+   ]
   },
   {
    "id": "ezawa2016-markov.3",
@@ -3467,7 +3507,18 @@
    "text": "Whether modelling indels one residue at a time, as PIP does, works as well as models that include longer indels.",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Discussion, pp. 6–7"
+   "state": "partial",
+   "at": "Discussion, pp. 6–7",
+   "answer": "For ancestral reconstruction, modelling indels one residue at a time under PIP was shown to preserve the long indels present in the input alignment; no study compares PIP-based alignment directly with an aligner built on a long-indel model.",
+   "by": [
+    {
+     "title": "Single-character insertion-deletion model preserves long indels in ancestral sequence reconstruction",
+     "url": "https://doi.org/10.1186/s12859-024-05986-1",
+     "authors": "Gholamhossein Jowkar, Julija Pecerska, Manuel Gil, Maria Anisimova",
+     "year": "2024",
+     "shows": "On mammalian protein orthologs and on INDELible simulations with long indels, ancestral sequences reconstructed under the single-residue Poisson Indel Process keep the gap-length distribution and most long indels of the input alignment."
+    }
+   ]
   },
   {
    "id": "maiolo2018.3",
@@ -3816,14 +3867,50 @@
    "text": "The significance score indicates the overall accuracy to be expected of a multiple alignment, but the problem remains of identifying which regions of the alignment are correct (the authors suggest applying the Argos method to their alignments).",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 4 (Applications and Conclusions), p. 336"
+   "state": "partial",
+   "at": "Section 4 (Applications and Conclusions), p. 336",
+   "answer": "Several published measures now score the reliability of individual columns or regions of a multiple alignment (TCS, GUIDANCE/GUIDANCE2, Heads-or-Tails, ZORRO) and are validated against structural reference alignments, but none identifies the correct regions with certainty.",
+   "by": [
+    {
+     "title": "TCS: A New Multiple Sequence Alignment Reliability Measure to Estimate Alignment Accuracy and Improve Phylogenetic Tree Reconstruction",
+     "url": "https://doi.org/10.1093/molbev/msu117",
+     "authors": "Jia-Ming Chang, Paolo Di Tommaso, Cedric Notredame",
+     "year": "2014",
+     "shows": "A local transitive-consistency score identifies the most reliable portions of a multiple alignment, as judged against BAliBASE and PREFAB structure-based reference alignments, and predicts structural accuracy better than Heads-or-Tails, GUIDANCE, Gblocks and trimAl."
+    },
+    {
+     "title": "GUIDANCE2: accurate detection of unreliable alignment regions accounting for the uncertainty of multiple parameters",
+     "url": "https://doi.org/10.1093/nar/gkv318",
+     "authors": "Itamar Sela, Haim Ashkenazy, Kazutaka Katoh, Tal Pupko",
+     "year": "2015",
+     "shows": "Scores the confidence of each column, residue and sequence of an alignment from its variation over guide-tree, gap-penalty and co-optimal perturbations, and detects unreliable regions measured against benchmark alignments."
+    }
+   ]
   },
   {
    "id": "barton1987.3",
    "text": "Without a more complete understanding of the relationship between sequence and three-dimensional structure, a scoring scheme that would correctly align weakly similar sequences (for example the A β-strands of immunoglobulin variable and constant domains) is difficult to envisage.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 4 (Applications and Conclusions), pp. 336–337"
+   "state": "partial",
+   "at": "Section 4 (Applications and Conclusions), pp. 336–337",
+   "answer": "Scoring schemes that use predicted secondary structure and homolog profiles, and learned context-dependent scores, align remote homologs far more accurately than residue substitution scores alone; whether they align the cited immunoglobulin strands correctly was not checked.",
+   "by": [
+    {
+     "title": "PROMALS: towards accurate multiple sequence alignments of distantly related proteins",
+     "url": "https://doi.org/10.1093/bioinformatics/btm017",
+     "authors": "Jimin Pei, Nick V. Grishin",
+     "year": "2007",
+     "shows": "A hidden Markov model that scores amino acids together with predicted secondary structure, using profiles of database homologs, aligns close to half the residues correctly for homologs below 10% identity, about three times more than traditional pairwise methods."
+    },
+    {
+     "title": "Deep embedding and alignment of protein sequences",
+     "url": "https://doi.org/10.1038/s41592-022-01700-2",
+     "authors": "Felipe Llinares-Lopez, Quentin Berthet, Mathieu Blondel, Olivier Teboul, Jean-Philippe Vert",
+     "year": "2023",
+     "shows": "A learned, context-dependent alignment scoring model trained on raw sequences and correct alignments improves alignment correctness on remote homologs by up to two- or threefold over existing methods."
+    }
+   ]
   },
   {
    "id": "barton1987.4",
@@ -3882,14 +3969,50 @@
    "text": "What is the performance of algorithm D (rigorous SP-optimal group-to-group alignment with linear gap costs) in bad cases, given that only its average performance, close to O(MNL²), is known?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Discussion, p. 369"
+   "state": "partial",
+   "at": "Discussion, p. 369",
+   "answer": "The problem that algorithm D solves exactly is NP-complete, so unless P = NP its running time in bad cases cannot be polynomial. An exact algorithm of the same kind has, without pruning, a worst case exponential in the number of sequences, and its dominance pruning is stronger than Gotoh's, but no explicit worst-case bound for algorithm D itself has been given.",
+   "by": [
+    {
+     "title": "Aligning Alignments Exactly",
+     "url": "https://doi.org/10.1145/974614.974626",
+     "authors": "John Kececioglu, Dean Starrett",
+     "year": "2004",
+     "shows": "Proves that aligning two alignments under the sum-of-pairs score with linear gap costs and exact gap counts is NP-complete, so that Gotoh's rigorous group-to-group procedure cannot run in polynomial time unless P = NP; gives an exact algorithm with an exponential worst case and shows its dominance pruning is stronger than Gotoh's pruning."
+    },
+    {
+     "title": "Alignment between Two Multiple Alignments",
+     "url": "https://doi.org/10.1007/3-540-44888-8_19",
+     "authors": "Bin Ma, Zhuozhi Wang, Kaizhong Zhang",
+     "year": "2003",
+     "shows": "Proves independently that optimally aligning two multiple alignments under the sum-of-pairs score with affine gap costs counted exactly is NP-complete."
+    }
+   ]
   },
   {
    "id": "gotoh1993.2",
    "text": "Can profile-based operations be tailored to the exact gap-counting rule of Figure 1, so that algorithms C and D avoid computation time growing with the product of the numbers of sequences in the two groups?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Discussion, p. 369"
+   "state": "partial",
+   "at": "Discussion, p. 369",
+   "answer": "Generalized profile operations were tailored to the exact gap-counting rule a year later, making the rigorous alignment much less dependent on the group sizes in practice; the NP-completeness of the exact problem shows that the dependence cannot be removed in the worst case unless P = NP.",
+   "by": [
+    {
+     "title": "Further improvement in methods of group-to-group sequence alignment with generalized profile operations",
+     "url": "https://doi.org/10.1093/bioinformatics/10.4.379",
+     "authors": "Osamu Gotoh",
+     "year": "1994",
+     "shows": "Gives generalized profile operations that achieve the same rigorous sum-of-pairs optimal group-to-group alignment with linear gap costs in time much less dependent on the group sizes: faster than the earlier algorithm once M x N exceeds about 6-10, and more than 100 times faster when M x N exceeds 2500."
+    },
+    {
+     "title": "Aligning Alignments Exactly",
+     "url": "https://doi.org/10.1145/974614.974626",
+     "authors": "John Kececioglu, Dean Starrett",
+     "year": "2004",
+     "shows": "Proves that aligning two alignments under the sum-of-pairs score with linear gap costs and exact gap counts is NP-complete, so that Gotoh's rigorous group-to-group procedure cannot run in polynomial time unless P = NP; gives an exact algorithm with an exponential worst case and shows its dominance pruning is stronger than Gotoh's pruning."
+    }
+   ]
   },
   {
    "id": "gotoh1993.3",
@@ -3912,7 +4035,25 @@
    "text": "Optimality of a multiple alignment is only judged against manual alignment; putting it on a systematic footing requires an objective function (a measure of multiple alignment quality) that exactly mirrors the information an expert uses to evaluate an alignment.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Results and Discussion, 'Finding the best alignment', p. 4678"
+   "state": "partial",
+   "at": "Results and Discussion, 'Finding the best alignment', p. 4678",
+   "answer": "Objective functions built to track alignment quality without a reference (norMD) and learned scores that correlate with distance to structural or simulated reference alignments better than the sum-of-pairs score have been published, but none is shown to mirror expert judgement exactly.",
+   "by": [
+    {
+     "title": "Towards a reliable objective function for multiple sequence alignments",
+     "url": "https://doi.org/10.1006/jmbi.2001.5187",
+     "authors": "Julie D. Thompson, Frederic Plewniak, Raymond Ripp, Jean-Claude Thierry, Olivier Poch",
+     "year": "2001",
+     "shows": "Introduces the norMD objective function, a normalized column-conservation score designed to measure multiple alignment quality without a reference, and assesses it against structure-based reference alignments."
+    },
+    {
+     "title": "A deep learning-based score to evaluate multiple sequence alignments",
+     "url": "https://doi.org/10.1093/molbev/msag173",
+     "authors": "Nimrod Serok, Ksenia Polonsky, Haim Ashkenazy, Itay Mayrose, Jeffrey L. Thorne, Tal Pupko",
+     "year": "2026",
+     "shows": "Shows that the alignment with the best sum-of-pairs score is often not the most accurate one, and learns scores from alignment features that correlate more strongly with distance to the reference alignment and rank alternative alignments better than the sum-of-pairs score."
+    }
+   ]
   },
   {
    "id": "clustalw.3",
