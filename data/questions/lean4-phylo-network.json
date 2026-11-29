@@ -1679,14 +1679,36 @@
    "text": "What is the computational complexity of determining whether two rooted phylogenetic networks are isomorphic (it is polynomial when all in- and outdegrees are bounded)?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6.14.4 (Comparing the topology of networks), p. 177"
+   "state": "solved",
+   "at": "Section 6.14.4 (Comparing the topology of networks), p. 177",
+   "answer": "Deciding whether two rooted phylogenetic networks are isomorphic is graph-isomorphism-complete: it is exactly as hard as general graph isomorphism, even for tree-sibling time-consistent networks. It becomes polynomial when degrees are bounded or the networks are semibinary tree-sibling time-consistent networks.",
+   "by": [
+    {
+     "title": "The Comparison of Tree-Sibling Time Consistent Phylogenetic Networks Is Graph Isomorphism-Complete",
+     "url": "https://doi.org/10.1155/2014/254279",
+     "authors": "Gabriel Cardona, Merce Llabres, Francesc Rossello, Gabriel Valiente",
+     "year": "2014",
+     "shows": "Proves that deciding isomorphism of tree-sibling time-consistent phylogenetic networks (a subclass of rooted phylogenetic networks) is polynomially equivalent to graph isomorphism, so isomorphism of rooted phylogenetic networks in general is GI-complete."
+    }
+   ]
   },
   {
    "id": "huson2010.5",
    "text": "For k > 2, does failure of the level-k network algorithm to find a level-k network representing a set of clusters always imply that no such network exists?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 8.5 (Level-k networks), p. 213"
+   "state": "solved",
+   "at": "Section 8.5 (Level-k networks), p. 213",
+   "answer": "No: for k = 3 the Cass algorithm can fail to find a level-k network even though one exists, so for k > 2 it is only a heuristic. The same paper proves that, for every fixed k, a different (impractical) algorithm decides in polynomial time whether a level-k network exists.",
+   "by": [
+    {
+     "title": "On the Elusiveness of Clusters",
+     "url": "https://doi.org/10.1109/TCBB.2011.128",
+     "authors": "Steven M. Kelk, Celine Scornavacca, Leo van Iersel",
+     "year": "2012",
+     "shows": "Gives an explicit cluster set (from four binary trees) that is represented by a simple level-3 network, and shows by exhausting all executions that Cass run with k = 3 finds no level-3 network and returns a level-4 one."
+    }
+   ]
   },
   {
    "id": "huson2010.6",
@@ -1700,7 +1722,18 @@
    "text": "Does a tree computed by the Aho algorithm for a set of rooted triples contain the minimum number of rooted triples?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 12.1 (Trees from rooted triples), p. 302"
+   "state": "solved",
+   "at": "Section 12.1 (Trees from rooted triples), p. 302",
+   "answer": "No: the Aho (BUILD) tree need not contain the fewest triplets. For R = {bc|a, bd|a, ef|a, eg|a} it returns (a,(b,c,d),(e,f,g)), which displays 24 triplets, while the tree (a,(b,c,d,e,f,g)) also displays R with only 15. Jansson et al. ask how hard it is to find a tree consistent with R that has as few extra triplets as possible.",
+   "by": [
+    {
+     "title": "The Complexity of Inferring a Minimally Resolved Phylogenetic Supertree",
+     "url": "https://doi.org/10.1137/100811489",
+     "authors": "Jesper Jansson, Richard S. Lemence, Andrzej Lingas",
+     "year": "2012",
+     "shows": "Answers the book's question (p. 302) in the negative: Bryant's example R = {bc|a, bd|a, ef|a, eg|a} shows that the tree output by BUILD (the Aho algorithm) can be consistent with more rooted triplets than necessary."
+    }
+   ]
   }
  ],
  "lean4-phylo-network/byrka2010": [
@@ -1716,14 +1749,36 @@
    "text": "Can better approximation factors than the trivial 1/3 be obtained for MAX-LEVEL-0 (maximum triplet consistency with a tree, relative to Opt(T)) using a different approach, a factor above 1/2 being a major breakthrough?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5 (The complexity of optimization), p. 75"
+   "state": "partial",
+   "at": "Section 5 (The complexity of optimization), p. 75",
+   "answer": "Assuming the Unique Games Conjecture, no polynomial-time algorithm beats the 1/3 of a random tree by any constant for MAX-LEVEL-0, so a factor above 1/2 is out of reach unless the conjecture fails (Chatziafratis and Makarychev). Without the conjecture the question is open, and no known algorithm beats 1/3 by a constant.",
+   "by": [
+    {
+     "title": "Triplet Reconstruction and all other Phylogenetic CSPs are Approximation Resistant",
+     "url": "https://doi.org/10.1109/FOCS57990.2023.00024",
+     "authors": "Vaggos Chatziafratis, Konstantin Makarychev",
+     "year": "2023",
+     "shows": "Proves, assuming the Unique Games Conjecture, that Triplet Reconstruction (maximum rooted triplets consistency, i.e. MAX-LEVEL-0) is approximation resistant: no polynomial-time algorithm beats the 1/3 of a random tree by any constant."
+    }
+   ]
   },
   {
    "id": "byrka2010.3",
    "text": "Is there a complexity-theoretic reason why approximation factors better than the worst-case optimal fraction p (obtained by using |T| as the upper bound) are not possible?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5 (The complexity of optimization), p. 75"
+   "state": "partial",
+   "at": "Section 5 (The complexity of optimization), p. 75",
+   "answer": "For MAX-LEVEL-0 there is such a reason under the Unique Games Conjecture: beating the worst-case fraction 1/3 by any constant is UG-hard (Chatziafratis and Makarychev). No hardness result of this kind is known for the fractions the paper attains for level-1 and level-2 networks.",
+   "by": [
+    {
+     "title": "Triplet Reconstruction and all other Phylogenetic CSPs are Approximation Resistant",
+     "url": "https://doi.org/10.1109/FOCS57990.2023.00024",
+     "authors": "Vaggos Chatziafratis, Konstantin Makarychev",
+     "year": "2023",
+     "shows": "Proves, under the Unique Games Conjecture, that every CSP over hierarchies including Triplet Reconstruction is approximation resistant, so for trees no polynomial-time algorithm beats the fraction 1/3 obtained against the trivial upper bound |T|."
+    }
+   ]
   }
  ],
  "lean4-phylo-network/lev1athan": [
@@ -1769,7 +1824,18 @@
    "text": "In a network with multiple hybrids, where several paths through the network yield identical valid coalescent histories, should all such paths contribute to the probability of observing a gene tree topology, or only one of them?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Results and Discussion, More Species, More Hybrids, and More Alleles, p. 148"
+   "state": "solved",
+   "at": "Results and Discussion, More Species, More Hybrids, and More Alleles, p. 148",
+   "answer": "All paths contribute. The gene tree probability sums over every way the lineages can pass through the hybrid nodes, each weighted by its inheritance probabilities, which gives a general formula for any number of hybridizations and alleles.",
+   "by": [
+    {
+     "title": "The Probability of a Gene Tree Topology within a Phylogenetic Network with Applications to Hybridization Detection",
+     "url": "https://doi.org/10.1371/journal.pgen.1002660",
+     "authors": "Yun Yu, James H. Degnan, Luay Nakhleh",
+     "year": "2012",
+     "shows": "Derives the general probability of a gene tree topology on a phylogenetic network: the network becomes a MUL-tree and the probability is summed over all valid allele mappings (each lineage's choice of parent at every hybrid node), weighted by the inheritance probabilities and with coalescent histories counted within each mapping."
+    }
+   ]
   },
   {
    "id": "yu2011-coalescent.4",
@@ -1785,28 +1851,86 @@
    "text": "What is the complexity of constructing a network with a minimum number of reticulations, without a bound on the level, consistent with a dense triplet set? For non-dense sets it is NP-hard, and it is unknown whether density makes it easier.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 1, p. 209; Section 6 (Conclusions and Open Questions), p. 234"
+   "state": "solved",
+   "at": "Section 1, p. 209; Section 6 (Conclusions and Open Questions), p. 234",
+   "answer": "Without a bound on the level the problem is NP-hard and APX-hard even for dense triplet sets. The triplets of two binary trees on the same taxa form a dense set whose minimum reticulation number equals the hybridization number of the trees (van Iersel and Kelk). For every fixed bound k on the level, a level-k network with the fewest reticulations is found in polynomial time (To and Habib).",
+   "by": [
+    {
+     "title": "Constructing a Minimum Phylogenetic Network from a Dense Triplet Set",
+     "url": "https://doi.org/10.1142/S0219720012500138",
+     "authors": "Michel Habib, Thu-Hien To",
+     "year": "2012",
+     "shows": "Shows that for every fixed k a level-k network with the minimum number of reticulations consistent with a dense triplet set can be built in polynomial time, which covers the case where an optimal network has bounded level."
+    },
+    {
+     "title": "Level-k Phylogenetic Networks Are Constructable from a Dense Triplet Set in Polynomial Time",
+     "url": "https://doi.org/10.1007/978-3-642-02441-2_25",
+     "authors": "Thu-Hien To, Michel Habib",
+     "year": "2009",
+     "shows": "Conference version: for fixed k, a level-k network with the minimum number of reticulations is found in polynomial time from a dense triplet set."
+    }
+   ]
   },
   {
    "id": "vaniersel2011.2",
    "text": "Can a minimum-level phylogenetic network consistent with a dense triplet set be constructed in polynomial time?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 1, p. 210; Section 6 (Conclusions and Open Questions), p. 234"
+   "state": "solved",
+   "at": "Section 1, p. 210; Section 6 (Conclusions and Open Questions), p. 234",
+   "answer": "No, unless P = NP: building a minimum-level network consistent with a dense triplet set is NP-hard and APX-hard. For the triplets of two binary trees on the same taxa, the minimum level equals that of a network displaying both trees (van Iersel and Kelk). When the minimum level is bounded by a constant, a minimum-level network is found in polynomial time (Habib and To).",
+   "by": [
+    {
+     "title": "Constructing a Minimum Phylogenetic Network from a Dense Triplet Set",
+     "url": "https://doi.org/10.1142/S0219720012500138",
+     "authors": "Michel Habib, Thu-Hien To",
+     "year": "2012",
+     "shows": "Corollary 1: if the minimum level of networks consistent with a dense triplet set is bounded, a minimum-level consistent network can be constructed in polynomial time (time O(|T|^{k+1} n^{floor(4k/3)+1}) for level k)."
+    }
+   ]
   },
   {
    "id": "vaniersel2011.3",
    "text": "What is the complexity of finding a level-3 (or higher-level) network consistent with a dense triplet set, let alone one with a minimum number of reticulations? It is not even known whether a level-3 network can be found in polynomial time.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 1, p. 210; Section 6 (Conclusions and Open Questions), p. 234"
+   "state": "solved",
+   "at": "Section 1, p. 210; Section 6 (Conclusions and Open Questions), p. 234",
+   "answer": "For every fixed level k, both finding a level-k network consistent with a dense triplet set and finding one with the fewest reticulations take polynomial time.",
+   "by": [
+    {
+     "title": "Level-k Phylogenetic Networks Are Constructable from a Dense Triplet Set in Polynomial Time",
+     "url": "https://doi.org/10.1007/978-3-642-02441-2_25",
+     "authors": "Thu-Hien To, Michel Habib",
+     "year": "2009",
+     "shows": "Proves that for every fixed k, given a dense triplet set, one can decide in polynomial time whether a consistent level-k network exists and construct one, and also one with the minimum number of reticulations."
+    },
+    {
+     "title": "Constructing a Minimum Phylogenetic Network from a Dense Triplet Set",
+     "url": "https://doi.org/10.1142/S0219720012500138",
+     "authors": "Michel Habib, Thu-Hien To",
+     "year": "2012",
+     "shows": "Journal version: for any fixed k, a level-k network with the minimum number of hybrid vertices consistent with a dense triplet set, if any exists, is found in time O(|T|^{k+1} n^{floor(4k/3)+1})."
+    }
+   ]
   },
   {
    "id": "vaniersel2011.4",
    "text": "Do the feasibility and reticulation-minimization variants of constructing level-k networks from dense triplet sets diverge in complexity for higher k?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Conclusions and Open Questions), p. 234"
+   "state": "solved",
+   "at": "Section 6 (Conclusions and Open Questions), p. 234",
+   "answer": "They do not diverge for fixed k: for every fixed k, both deciding whether a level-k network consistent with a dense triplet set exists and finding one with the fewest reticulations take polynomial time, with an exponent that grows with k. Habib and To could not show either problem fixed-parameter tractable in k and conjecture it is not.",
+   "by": [
+    {
+     "title": "Constructing a Minimum Phylogenetic Network from a Dense Triplet Set",
+     "url": "https://doi.org/10.1142/S0219720012500138",
+     "authors": "Michel Habib, Thu-Hien To",
+     "year": "2012",
+     "shows": "Shows that for every fixed k the reticulation-minimizing variant is polynomial-time solvable, like the feasibility variant, so the two do not diverge in polynomial-time solvability."
+    }
+   ]
   },
   {
    "id": "vaniersel2011.5",
@@ -1857,7 +1981,25 @@
    "text": "Under which conditions on the triplet set 𝒯 is there only one network consistent with 𝒯?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Conclusion and Perspectives), p. 1250013-29"
+   "state": "partial",
+   "at": "Section 6 (Conclusion and Perspectives), p. 1250013-29",
+   "answer": "Answers are known only for level-1 networks. The level-1 networks that no other level-1 network matches in triplet set are characterized (Gambette and Huber). Being the only level-1 network consistent with its triplets is a stronger property. It holds for 4-outwards saturated binary level-1 networks, and a simple level-1 network on n leaves is determined by 2n - 1 well-chosen triplets (Gambette, Huber and Kelk). No general condition on a triplet set that guarantees a unique consistent network is known.",
+   "by": [
+    {
+     "title": "On encodings of phylogenetic networks of bounded level",
+     "url": "https://doi.org/10.1007/s00285-011-0456-y",
+     "authors": "Philippe Gambette, Katharina T. Huber",
+     "year": "2012",
+     "shows": "Characterizes the level-1 networks that are encoded by (uniquely determined by) their triplet set."
+    },
+    {
+     "title": "On the challenge of reconstructing level-1 phylogenetic networks from triplets and clusters",
+     "url": "https://doi.org/10.1007/s00285-016-1068-3",
+     "authors": "Philippe Gambette, Katharina T. Huber, Steven Kelk",
+     "year": "2017",
+     "shows": "Shows that even a level-1 network is not always determined by all of its triplets, and identifies a large subclass of level-1 networks determined by their triplets, some even by proper subsets of them."
+    }
+   ]
   },
   {
    "id": "habib2012.5",
@@ -1873,14 +2015,43 @@
    "text": "Conjecture: every recoverable phylogenetic network N is encoded by its set of trinets Tr(N), i.e. Tr(N) = Tr(N') for recoverable N' implies N and N' are isomorphic (which would give a proper metric on recoverable networks).",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 8 (Discussion), p. 736"
+   "state": "solved",
+   "at": "Section 8 (Discussion), p. 736",
+   "answer": "The conjecture is false: on four or more leaves there are two non-isomorphic recoverable networks, binary ones included, that induce the same subnetwork on every proper subset of leaves and so have the same trinets (Huber, van Iersel, Moulton and Wu). Trinets do encode recoverable binary level-2 networks and binary tree-child and orchard networks.",
+   "by": [
+    {
+     "title": "How Much Information is Needed to Infer Reticulate Evolutionary Histories?",
+     "url": "https://doi.org/10.1093/sysbio/syu076",
+     "authors": "Katharina T. Huber, Leo van Iersel, Vincent Moulton, Taoyang Wu",
+     "year": "2015",
+     "shows": "For every leaf set of size at least 3, constructs two non-equivalent recoverable networks (non-binary, and binary in the appendix) that induce the same subnetwork on every proper subset of leaves, hence the same trinets, disproving the conjecture."
+    }
+   ]
   },
   {
    "id": "huber2012.2",
    "text": "As a first step towards the conjecture, show that recoverable level-2 networks are encoded by their trinets.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 8 (Discussion), p. 736"
+   "state": "partial",
+   "at": "Section 8 (Discussion), p. 736",
+   "answer": "Recoverable binary level-2 networks are encoded by their trinets. The non-binary level-2 case, which the authors expect to hold, has not been proved.",
+   "by": [
+    {
+     "title": "Trinets encode tree-child and level-2 phylogenetic networks",
+     "url": "https://doi.org/10.1007/s00285-013-0683-5",
+     "authors": "Leo van Iersel, Vincent Moulton",
+     "year": "2014",
+     "shows": "Proves that recoverable binary level-2 networks (and binary tree-child networks) are encoded by their trinets."
+    },
+    {
+     "title": "An algorithm for reconstructing level-2 phylogenetic networks from trinets",
+     "url": "https://doi.org/10.1016/j.ipl.2022.106300",
+     "authors": "Leo van Iersel, Sjors Kole, Vincent Moulton, Leonie Nipius",
+     "year": "2022",
+     "shows": "Gives a polynomial-time algorithm that reconstructs a binary level-2 network from its trinets."
+    }
+   ]
   },
   {
    "id": "huber2012.3",
@@ -1908,14 +2079,50 @@
    "text": "Is it NP-complete to decide whether an arbitrary set of 1-nested trinets encodes a 1-nested network?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 8 (Discussion), p. 735"
+   "state": "partial",
+   "at": "Section 8 (Discussion), p. 735",
+   "answer": "The existence version is settled for binary networks: deciding whether a non-dense set of trinets is displayed by some binary level-1 network is NP-hard (so NP-complete). Deciding whether such a set determines a unique 1-nested network, and the non-binary case, have not been settled.",
+   "by": [
+    {
+     "title": "Reconstructing Phylogenetic Level-1 Networks from Nondense Binet and Trinet Sets",
+     "url": "https://doi.org/10.1007/s00453-015-0069-8",
+     "authors": "Katharina T. Huber, Leo van Iersel, Vincent Moulton, Celine Scornavacca, Taoyang Wu",
+     "year": "2017",
+     "shows": "Proves that deciding whether a given (non-dense) set of binary trinets is displayed by some binary level-1 network is NP-hard, even with a single reticulation, and polynomial for binets or for trinets whose cycles have size three."
+    }
+   ]
   },
   {
    "id": "huber2012.7",
    "text": "Obtain encoding and construction results analogous to those for 1-nested networks for level-k networks (k ≥ 2) and k-nested networks.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 8 (Discussion), p. 735"
+   "state": "partial",
+   "at": "Section 8 (Discussion), p. 735",
+   "answer": "For level 2 there are encoding and reconstruction results (binary case), and level-3 networks are not in general encoded by their trinets. Analogous results for k-nested networks were not found.",
+   "by": [
+    {
+     "title": "Trinets encode tree-child and level-2 phylogenetic networks",
+     "url": "https://doi.org/10.1007/s00285-013-0683-5",
+     "authors": "Leo van Iersel, Vincent Moulton",
+     "year": "2014",
+     "shows": "Proves that recoverable binary level-2 and binary tree-child networks are encoded by their trinets."
+    },
+    {
+     "title": "An algorithm for reconstructing level-2 phylogenetic networks from trinets",
+     "url": "https://doi.org/10.1016/j.ipl.2022.106300",
+     "authors": "Leo van Iersel, Sjors Kole, Vincent Moulton, Leonie Nipius",
+     "year": "2022",
+     "shows": "Gives a polynomial-time algorithm that builds a binary level-2 network from trinets and correctly reconstructs it from all of its trinets, and shows two distinct level-3 networks with the same trinets, so level-k networks are encoded by their trinets only for k at most 2."
+    },
+    {
+     "title": "How Much Information is Needed to Infer Reticulate Evolutionary Histories?",
+     "url": "https://doi.org/10.1093/sysbio/syu076",
+     "authors": "Katharina T. Huber, Leo van Iersel, Vincent Moulton, Taoyang Wu",
+     "year": "2015",
+     "shows": "Shows that networks in general are not encoded by their trinets."
+    }
+   ]
   },
   {
    "id": "huber2012.8",
@@ -1936,7 +2143,18 @@
    "text": "When is a phylogenetic network uniquely determined by the set of all trees it displays?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 1 (Introduction), p. 715"
+   "state": "partial",
+   "at": "Section 1 (Introduction), p. 715",
+   "answer": "Some classes are determined by the trees they display. Regular networks are, by their tree topologies (Willson). So are level-1 networks without a biconnected component of four vertices, among level-1 networks (Gambette and Huber), and binary normal networks, even by their displayed caterpillars on three and four leaves (Linz and Semple). With branch lengths, a funnel-free network whose distinct paths between two nodes all differ in length is the only such network displaying its set of weighted trees (Pardi and Scornavacca). No general characterization is known.",
+   "by": [
+    {
+     "title": "Reconstructible Phylogenetic Networks: Do Not Distinguish the Indistinguishable",
+     "url": "https://doi.org/10.1371/journal.pcbi.1004135",
+     "authors": "Fabio Pardi, Celine Scornavacca",
+     "year": "2015",
+     "shows": "Defines canonical (funnel-free) forms and proves that every network has one and that, under the NELP property, the canonical network is the unique such network displaying its set of trees (Theorem 1, Corollary 2)."
+    }
+   ]
   }
  ],
  "lean4-phylo-network/kannan2012": [
@@ -3174,7 +3392,18 @@
    "text": "For a given orchard network, can the number of its complete cherry-reduction sequences be counted?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Conclusion), last paragraph, p. 39"
+   "state": "partial",
+   "at": "Section 6 (Conclusion), last paragraph, p. 39",
+   "answer": "The count is understood for tree-child networks, where it reduces to counting linear extensions of a poset and can be computed with an algorithm bounded by the level. No method or formula is known for orchard networks in general.",
+   "by": [
+    {
+     "title": "Counting Cherry Reduction Sequences in Phylogenetic Tree-Child Networks is Counting Linear Extensions",
+     "url": "https://doi.org/10.1007/s11538-024-01374-1",
+     "authors": "T. M. Coronado, J. C. Pons, G. Riera",
+     "year": "2024",
+     "shows": "For tree-child networks, a subclass of orchard networks, the number of complete cherry-reduction sequences equals the number of linear extensions of the order the network induces on its tree vertices, giving a counting algorithm whose complexity is bounded in terms of the level; the authors note the reduction fails for general orchard networks."
+    }
+   ]
   }
  ],
  "lean4-phylo-network/kelk2019": [
@@ -3190,7 +3419,18 @@
    "text": "Does the parsimony problem under restrictions (1)–(3) (level-1 binary network, three outgoing arcs per biconnected component, two states) admit a constant-factor approximation algorithm, or even a PTAS, when the alignment contains no indels?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5 (Conclusions and open problems), p. 542"
+   "state": "partial",
+   "at": "Section 5 (Conclusions and open problems), p. 542",
+   "answer": "A constant factor is reached: for gap-free alignments with any number of states, the parsimony score of any tree displayed by a binary level-1 network is at most twice the score of a most parsimonious displayed tree. Taking any displayed tree is therefore a polynomial-time 2-approximation, and a (k+1)-approximation for level-k networks. Whether a PTAS exists is not known.",
+   "by": [
+    {
+     "title": "Bounding the Softwired Parsimony Score of a Phylogenetic Network",
+     "url": "https://doi.org/10.1007/s11538-024-01350-9",
+     "authors": "J. Döcker, S. Linz, K. Wicke",
+     "year": "2024",
+     "shows": "Any tree displayed by a binary level-k network has parsimony score at most (k+1) times the softwired score for a gap-free alignment, also in the variant where all characters follow one displayed tree (Corollary 2.5), giving a polynomial 2-approximation for level-1 networks without restriction (ii) and for any number of states; the authors state that this answers the question of Kelk et al. affirmatively."
+    }
+   ]
   }
  ],
  "lean4-phylo-network/hendriksen2019": [
@@ -3256,9 +3496,17 @@
    "text": "Is a level-2 network reconstructible from its set of distances (the underlying set of its multisets of distances)?",
    "kind": "theoretical",
    "tag": "problem",
-   "state": "partial",
+   "state": "solved",
    "at": "Section 6 (Discussion), p. 28",
+   "answer": "Yes: two level-2 networks with the same shortest and the same longest path length between every pair of leaves are isomorphic, and both lengths can be read off the set of distances. The full proof covers networks in which no blob meets exactly two cut-edges. The extension to such blobs is sketched: they can be recognised from shortest distances once they hang off the rest of the network.",
    "by": [
+    {
+     "title": "Level-2 networks from shortest and longest distances",
+     "url": "https://doi.org/10.1016/j.dam.2021.09.026",
+     "authors": "K. T. Huber, L. van Iersel, R. Janssen, M. Jones, V. Moulton, Y. Murakami",
+     "year": "2022",
+     "shows": "Theorem 3 proves that level-2 networks are reconstructible from their shortest and longest inter-leaf distances (the discussion states it holds without the paper's cut-edge restriction); since a pair's set of distances contains its shortest and longest path lengths, two level-2 networks with the same sets of distances are isomorphic."
+    },
     {
      "title": "How much inter-taxon path-length information identifies a level-two network?",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/vaniersel2020.2-distinct-network-distances",
@@ -3275,7 +3523,15 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 6 (Discussion), p. 28",
+   "answer": "The characterisation is proved for level-2 networks without blobs incident to exactly two cut-edges: reconstructible from shortest distances exactly when no alt-path structure occurs. With such blobs allowed, the corresponding statement is still a conjecture.",
    "by": [
+    {
+     "title": "Level-2 networks from shortest and longest distances",
+     "url": "https://doi.org/10.1016/j.dam.2021.09.026",
+     "authors": "K. T. Huber, L. van Iersel, R. Janssen, M. Jones, V. Moulton, Y. Murakami",
+     "year": "2022",
+     "shows": "For level-2 networks in which every cut-edge induces a distinct split (no blobs with exactly two cut-edges), a network is reconstructible from its shortest distances if and only if it contains no alt-path structure (Corollary 4), and networks with a leaf on every generator side are reconstructible (Theorem 1); the case with such blobs is left as Conjecture 1."
+    },
     {
      "title": "Recovering two-attachment blobs from shortest inter-taxon distances in level-two networks",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/huber2022.3-macaron-suppression",
@@ -3290,7 +3546,18 @@
    "text": "For k ≥ 3, can the level-k networks that are reconstructible from their multisets of distances, or from their shortest distances, be characterised?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Discussion), p. 28"
+   "state": "partial",
+   "at": "Section 6 (Discussion), p. 28",
+   "answer": "A sufficient condition is known for every level: networks with a leaf on every side of their generator are determined by their shortest distances. No characterisation of the reconstructible level-k networks for k >= 3 is known, from shortest distances or from multisets of distances.",
+   "by": [
+    {
+     "title": "Level-2 networks from shortest and longest distances",
+     "url": "https://doi.org/10.1016/j.dam.2021.09.026",
+     "authors": "K. T. Huber, L. van Iersel, R. Janssen, M. Jones, V. Moulton, Y. Murakami",
+     "year": "2022",
+     "shows": "Theorem 1 proves that networks of any level with a leaf on every generator side are reconstructible from their shortest distances, a sufficient condition that covers level-k networks for k >= 3."
+    }
+   ]
   },
   {
    "id": "vaniersel2020.5",
@@ -3299,7 +3566,15 @@
    "tag": "problem",
    "state": "claimed",
    "at": "Section 6 (Discussion), p. 28",
+   "answer": "The level-2 reconstruction from multisets of distances has been implemented in a bachelor thesis, running in time polynomial in the size of the multisets but exponential in the number of leaves. No algorithm polynomial in the number of leaves is known.",
    "by": [
+    {
+     "title": "Level-2 networks from shortest and longest distances",
+     "url": "https://doi.org/10.1016/j.dam.2021.09.026",
+     "authors": "K. T. Huber, L. van Iersel, R. Janssen, M. Jones, V. Moulton, Y. Murakami",
+     "year": "2022",
+     "shows": "Its discussion reports that a bachelor thesis by R. Mol implemented the level-2 reconstruction from multisets of distances, with running time polynomial in the size of the multisets but exponential in the number of leaves, and asks whether shortest and longest distances could give an algorithm polynomial in the number of leaves."
+    },
     {
      "title": "What path multiplicities determine in an unrooted level-two phylogenetic network",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/vaniersel2020.5-path-multiplicity-reconstruction",
@@ -3379,14 +3654,36 @@
    "text": "Determine the largest value of k for which all recoverable level-k phylogenetic networks are encoded by their sets of trinets (the paper shows this value is at most 3).",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 1 (Introduction), p. 6; Section 5, p. 18"
+   "state": "solved",
+   "at": "Section 1 (Introduction), p. 6; Section 5, p. 18",
+   "answer": "The value is 2: recoverable binary level-2 networks are encoded by their trinets, and two distinct level-3 networks share the same trinets.",
+   "by": [
+    {
+     "title": "An algorithm for reconstructing level-2 phylogenetic networks from trinets",
+     "url": "https://doi.org/10.1016/j.ipl.2022.106300",
+     "authors": "L. van Iersel, S. Kole, V. Moulton, L. Nipius",
+     "year": "2022",
+     "shows": "Exhibits two distinct recoverable binary level-3 networks on four leaves with the same set of trinets, so combined with the known encoding of recoverable level-2 networks by trinets (van Iersel and Moulton 2014) the largest such k is 2."
+    }
+   ]
   },
   {
    "id": "semple2021.2",
    "text": "Is every recoverable level-3 network encoded by the set of trinets it exhibits?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Discussion), p. 19"
+   "state": "solved",
+   "at": "Section 6 (Discussion), p. 19",
+   "answer": "No: there are two distinct recoverable binary level-3 networks with the same trinets, and this symmetric configuration is essentially the only obstruction.",
+   "by": [
+    {
+     "title": "An algorithm for reconstructing level-2 phylogenetic networks from trinets",
+     "url": "https://doi.org/10.1016/j.ipl.2022.106300",
+     "authors": "L. van Iersel, S. Kole, V. Moulton, L. Nipius",
+     "year": "2022",
+     "shows": "Its Fig. 1 gives two distinct recoverable binary level-3 networks that exhibit the same set of trinets, answering the question in the negative."
+    }
+   ]
   },
   {
    "id": "semple2021.3",
@@ -5471,7 +5768,32 @@
    "text": "How to account for phylogenetic network complexity in model selection remains wide open; the information criteria AIC, AICc and BIC used here have shortcomings, and no method addresses it systematically.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Introduction, p. 2"
+   "state": "partial",
+   "at": "Introduction, p. 2",
+   "answer": "Systematic tools now exist (cross-validation, Bayesian priors on the number of reticulations, goodness-of-fit tests), but later authors still describe choosing network complexity as lacking a rigorous general solution.",
+   "by": [
+    {
+     "title": "Maximum likelihood inference of reticulate evolutionary histories",
+     "url": "https://doi.org/10.1073/pnas.1407950111",
+     "authors": "Yun Yu, Jianrong Dong, Kevin J. Liu, Luay Nakhleh",
+     "year": "2014",
+     "shows": "Controls network complexity with cross-validation as well as information criteria, and finds cross-validation better at selecting the number of hybridizations."
+    },
+    {
+     "title": "Bayesian Inference of Reticulate Phylogenies under the Multispecies Network Coalescent",
+     "url": "https://doi.org/10.1371/journal.pgen.1006006",
+     "authors": "Dingqiao Wen, Yun Yu, Luay Nakhleh",
+     "year": "2016",
+     "shows": "A reversible-jump Bayesian framework that infers the number of reticulations and penalizes model complexity through the prior (a Poisson prior on the number of reticulations)."
+    },
+    {
+     "title": "Assessing the fit of the multi-species network coalescent to multi-locus data",
+     "url": "https://doi.org/10.1093/bioinformatics/btaa863",
+     "authors": "Ruoyi Cai, Cécile Ané",
+     "year": "2021",
+     "shows": "A goodness-of-fit test for candidate networks, presented as one of the first rigorous tools to select network complexity for pseudo-likelihood methods, while noting that no rigorous general way to estimate the number of reticulations exists."
+    }
+   ]
   },
   {
    "id": "yu2012.2",
@@ -5485,7 +5807,25 @@
    "text": "Population subdivision and hybridization can both produce the asymmetric 3-taxon gene tree topology frequencies seen in the Drosophila data; the two models may imply different distributions of coalescence times that could distinguish them.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Discussion, Using coalescence times versus topologies to infer species networks, p. 9"
+   "state": "partial",
+   "at": "Discussion, Using coalescence times versus topologies to infer species networks, p. 9",
+   "answer": "For three populations, admixture and ancestral subdivision have been separated using data that reflect coalescence times (blockwise site patterns, frequency spectra, linkage), but this has not been carried out for the Drosophila data or within species-network inference generally.",
+   "by": [
+    {
+     "title": "Neandertal Admixture in Eurasia Confirmed by Maximum-Likelihood Analysis of Three Genomes",
+     "url": "https://doi.org/10.1534/genetics.114.162396",
+     "authors": "Konrad Lohse, Laurent A. F. Frantz",
+     "year": "2014",
+     "shows": "Derives likelihoods of mutational configurations in short sequence blocks (which carry the coalescence-time information) under admixture and under ancestral population structure for three genomes, and uses them to formally reject ancestral structure in favour of admixture."
+    },
+    {
+     "title": "Distinguishing Recent Admixture from Ancestral Population Structure",
+     "url": "https://doi.org/10.1093/gbe/evx018",
+     "authors": "Christoph Theunert, Montgomery Slatkin",
+     "year": "2017",
+     "shows": "Gives two methods (doubly conditioned frequency spectrum, and linkage disequilibrium) to tell recent admixture from ancestral subdivision as explanations of the same asymmetric similarity to an outgroup."
+    }
+   ]
   },
   {
    "id": "yu2012.4",
@@ -5529,14 +5869,50 @@
    "text": "Find normalized prior densities on species networks that are comparable across numbers of hybridization events (and hence numbers of node heights), as reversible-jump MCMC over the number of hybridizations requires; none are known.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Discussion, p. 477"
+   "state": "partial",
+   "at": "Discussion, p. 477",
+   "answer": "Normalized densities that vary the number of hybridizations exist for homoploid networks (birth-hybridization prior), and an approximate one including allopolyploidization is proposed in a preprint; none is yet established for the allopolyploid networks of AlloppNET.",
+   "by": [
+    {
+     "title": "Bayesian Inference of Species Networks from Multilocus Sequence Data",
+     "url": "https://doi.org/10.1093/molbev/msx307",
+     "authors": "Chi Zhang, Huw A. Ogilvie, Alexei J. Drummond, Tanja Stadler",
+     "year": "2018",
+     "shows": "Introduces a birth-hybridization process giving an explicit probability density for (homoploid) species networks with any number m of hybridization events, used as the prior in reversible-jump MCMC."
+    },
+    {
+     "title": "An explicit birth-death-reticulation model for studying the diversification of phylogenetic networks",
+     "url": "https://doi.org/10.64898/2026.09.11.750987",
+     "authors": "Michael R. May, Carl J. Rothfels",
+     "year": "2026",
+     "shows": "Derives an explicit, approximate probability density for networks under a birth-death-reticulation process that includes allopolyploidization, proposed as a prior for Bayesian network inference such as AlloppNET."
+    }
+   ]
   },
   {
    "id": "jones2013.4",
    "text": "What are appropriate priors for the MUL-tree (AlloppMUL) and for the species network (AlloppNET)?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Methods, model descriptions of AlloppMUL and AlloppNET, p. 470"
+   "state": "partial",
+   "at": "Methods, model descriptions of AlloppMUL and AlloppNET, p. 470",
+   "answer": "Process-based network priors have been proposed (birth-hybridization; birth-death-reticulation with allopolyploidy in a preprint), but what prior is appropriate for MUL-trees and allopolyploid networks remains unsettled.",
+   "by": [
+    {
+     "title": "Bayesian Inference of Species Networks from Multilocus Sequence Data",
+     "url": "https://doi.org/10.1093/molbev/msx307",
+     "authors": "Chi Zhang, Huw A. Ogilvie, Alexei J. Drummond, Tanja Stadler",
+     "year": "2018",
+     "shows": "Proposes a process-based (birth-hybridization) prior for species networks in place of ad hoc network priors."
+    },
+    {
+     "title": "An explicit birth-death-reticulation model for studying the diversification of phylogenetic networks",
+     "url": "https://doi.org/10.64898/2026.09.11.750987",
+     "authors": "Michael R. May, Carl J. Rothfels",
+     "year": "2026",
+     "shows": "Argues that the AlloppNET and SpeciesNetwork priors are arbitrary or unrealistic and proposes a birth-death-reticulation density, including allopolyploidization, as a biologically interpretable network prior."
+    }
+   ]
   },
   {
    "id": "jones2013.5",
@@ -5596,7 +5972,46 @@
    "text": "Study the identifiability of phylogenetic networks, in particular under the network model accounting for incomplete lineage sorting used here and from data other than gene tree topologies, since the true network may not be identifiable from rooted triples.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Conclusions, p. 8"
+   "state": "partial",
+   "at": "Conclusions, p. 8",
+   "answer": "Under the coalescent model with hybridization, much of a level-1 network's topology is identifiable from gene tree quartet frequencies, with failures tied to small cycles; level-1 ultrametric topologies are identifiable from sequences through logDet distances; and some galled tree-child classes of higher level are identifiable from quartet frequencies. Average pairwise distances, studied without incomplete lineage sorting, identify level-1 networks only up to a mixed representation. General networks remain open.",
+   "by": [
+    {
+     "title": "Identifying Species Network Features from Gene Tree Quartets Under the Coalescent Model",
+     "url": "https://doi.org/10.1007/s11538-018-0485-4",
+     "authors": "Hector Baños",
+     "year": "2019",
+     "shows": "Under the network multispecies coalescent, many topological features of level-1 networks (cycles of size at least 4, hybrid nodes in cycles of size at least 5) are identifiable from gene tree quartet distributions."
+    },
+    {
+     "title": "Identifiability of species network topologies from genomic sequences using the logDet distance",
+     "url": "https://doi.org/10.1007/s00285-022-01734-2",
+     "authors": "Elizabeth S. Allman, Hector Baños, John A. Rhodes",
+     "year": "2022",
+     "shows": "Level-1 ultrametric network topologies are identifiable directly from sequence data (logDet distances) under the network multispecies coalescent with GTR mixtures."
+    },
+    {
+     "title": "Identifiability of local and global features of phylogenetic networks from average distances",
+     "url": "https://doi.org/10.1007/s00285-022-01847-8",
+     "authors": "Jingcheng Xu, Cécile Ané",
+     "year": "2023",
+     "shows": "Characterizes which features are identifiable from average pairwise distances, proving the mixed representation of level-1 networks identifiable and the root and edges near reticulations not identifiable."
+    },
+    {
+     "title": "Identifiability of Level-1 Species Networks from Gene Tree Quartets",
+     "url": "https://doi.org/10.1007/s11538-024-01339-4",
+     "authors": "Elizabeth S. Allman, Hector Baños, Marina Garrote-Lopez, John A. Rhodes",
+     "year": "2024",
+     "shows": "Completes the level-1 picture from quartet concordance factors, for topology and numerical parameters, including the failures tied to 3-cycles."
+    },
+    {
+     "title": "Beyond Level-1: Identifiability of a Class of Galled Tree-Child Networks",
+     "url": "https://doi.org/10.1007/s11538-025-01545-8",
+     "authors": "Elizabeth S. Allman, Cécile Ané, Hector Baños, John A. Rhodes",
+     "year": "2025",
+     "shows": "Proves identifiability of large subclasses of galled tree-child semidirected networks of any level from quartet concordance factors under several gene tree models."
+    }
+   ]
   },
   {
    "id": "phylonet-mpl.2",
@@ -5672,7 +6087,25 @@
    "text": "Find normalized probability densities on allopolyploid species networks with a varying number of nodes (hybridizations), playing the role that birth–death densities play for species trees, so that Hastings ratios for reversible jumps can be computed without an unnormalized, experimentally tuned prior.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 2.2 (Network Prior), p. 4"
+   "state": "partial",
+   "at": "Section 2.2 (Network Prior), p. 4",
+   "answer": "A normalized density exists for homoploid networks, and a preprint gives an approximate density covering allopolyploidization; an exact density for AlloppNET's allopolyploid networks, usable for its reversible jumps, has not been established.",
+   "by": [
+    {
+     "title": "Bayesian Inference of Species Networks from Multilocus Sequence Data",
+     "url": "https://doi.org/10.1093/molbev/msx307",
+     "authors": "Chi Zhang, Huw A. Ogilvie, Alexei J. Drummond, Tanja Stadler",
+     "year": "2018",
+     "shows": "Gives a normalized birth-hybridization density on homoploid species networks with a varying number of hybridizations, usable in reversible-jump MCMC (a related form, not for allopolyploid networks)."
+    },
+    {
+     "title": "An explicit birth-death-reticulation model for studying the diversification of phylogenetic networks",
+     "url": "https://doi.org/10.64898/2026.09.11.750987",
+     "authors": "Michael R. May, Carl J. Rothfels",
+     "year": "2026",
+     "shows": "Derives an explicit but approximate density for networks under a birth-death-reticulation process that includes allopolyploidization, suggested as a replacement for the AlloppNET network prior; it is not implemented in AlloppNET."
+    }
+   ]
   },
   {
    "id": "jones2017-bayesian.2",
@@ -5771,7 +6204,25 @@
    "text": "To what extent is the Tree of Life not truly a tree reflecting strict vertical divergence but a phylogenetic network capturing horizontal gene flow, and what is the evolutionary role of gene flow?",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Abstract; Section 1 (Introduction), p. 243"
+   "state": "partial",
+   "at": "Abstract; Section 1 (Introduction), p. 243",
+   "answer": "Genome-scale studies now quantify gene flow within whole clades and find it common, but how far the Tree of Life as a whole departs from a tree remains a broad open question.",
+   "by": [
+    {
+     "title": "Widespread introgression across a phylogeny of 155 Drosophila genomes",
+     "url": "https://doi.org/10.1016/j.cub.2021.10.052",
+     "authors": "Anton Suvorov, Bernard Y. Kim, Jeremy Wang, Ellie E. Armstrong, David Peede, Emmanuel R. R. D'Agostino, Donald K. Price, Peter J. Waddell, Michael Lang, Virginie Courtier-Orgogozo, Jean R. David, Dmitri Petrov, Daniel R. Matute, Daniel R. Schrider, Aaron A. Comeault",
+     "year": "2022",
+     "shows": "Quantifies reticulation across an entire genus-scale phylogeny, finding introgression widespread among Drosophila lineages."
+    },
+    {
+     "title": "Phylogenomic approaches to detecting and characterizing introgression",
+     "url": "https://doi.org/10.1093/genetics/iyab173",
+     "authors": "Mark S. Hibbins, Matthew W. Hahn",
+     "year": "2022",
+     "shows": "Reviews the phylogenomic evidence that introgression occurs frequently across the tree of life and the methods and limits of measuring it."
+    }
+   ]
   },
   {
    "id": "fastnet.2",
@@ -5794,7 +6245,32 @@
    "text": "Develop identifiability results for the network multispecies coalescent that account for gene trees that do not evolve on trees displayed by the network.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Identifiability and Distinguishability, p. 792"
+   "state": "partial",
+   "at": "Identifiability and Distinguishability, p. 792",
+   "answer": "Identifiability results under the full coalescent-with-hybridization model, which allows gene trees not displayed by the network, now exist for level-1 and some galled tree-child networks; general networks remain open.",
+   "by": [
+    {
+     "title": "Identifying Species Network Features from Gene Tree Quartets Under the Coalescent Model",
+     "url": "https://doi.org/10.1007/s11538-018-0485-4",
+     "authors": "Hector Baños",
+     "year": "2019",
+     "shows": "Identifiability results for level-1 networks derived under the full network multispecies coalescent, where gene trees need not lie on displayed trees."
+    },
+    {
+     "title": "Identifiability of Level-1 Species Networks from Gene Tree Quartets",
+     "url": "https://doi.org/10.1007/s11538-024-01339-4",
+     "authors": "Elizabeth S. Allman, Hector Baños, Marina Garrote-Lopez, John A. Rhodes",
+     "year": "2024",
+     "shows": "Determines which level-1 topological features and numerical parameters are identifiable from quartet concordance factors under the network multispecies coalescent."
+    },
+    {
+     "title": "Beyond Level-1: Identifiability of a Class of Galled Tree-Child Networks",
+     "url": "https://doi.org/10.1007/s11538-025-01545-8",
+     "authors": "Elizabeth S. Allman, Cécile Ané, Hector Baños, John A. Rhodes",
+     "year": "2025",
+     "shows": "Extends identifiability under several gene tree models to large classes of galled tree-child networks of any level."
+    }
+   ]
   },
   {
    "id": "degnan2018.3",
@@ -5815,42 +6291,150 @@
    "text": "Examine the identifiability of networks from sequence data (site patterns), in addition to gene tree topologies.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Identifiability and Distinguishability, p. 794"
+   "state": "partial",
+   "at": "Identifiability and Distinguishability, p. 794",
+   "answer": "Identifiability from sequence data is proved for level-1 networks, both under Markov models over displayed trees (triangle-free networks, Jukes-Cantor and Kimura models) and under the network multispecies coalescent (ultrametric networks, through logDet distances). Beyond level-1, a preprint proves generic identifiability under Jukes-Cantor for triangle-free, strongly tree-child level-2 networks and for the tree of blobs of any network. General networks remain open.",
+   "by": [
+    {
+     "title": "Distinguishing level-1 phylogenetic networks on the basis of data generated by Markov processes",
+     "url": "https://doi.org/10.1007/s00285-021-01653-8",
+     "authors": "Elizabeth Gross, Leo van Iersel, Remie Janssen, Mark Jones, Colby Long, Yukihiro Murakami",
+     "year": "2021",
+     "shows": "Proves that the semi-directed topology of triangle-free level-1 networks, with any number of reticulations, is generically identifiable from site pattern distributions under the Jukes-Cantor, K2P and K3P models."
+    },
+    {
+     "title": "Identifiability of species network topologies from genomic sequences using the logDet distance",
+     "url": "https://doi.org/10.1007/s00285-022-01734-2",
+     "authors": "Elizabeth S. Allman, Hector Baños, John A. Rhodes",
+     "year": "2022",
+     "shows": "Level-1 ultrametric network topologies are identifiable from sequence data under the network multispecies coalescent combined with GTR substitution, without using gene trees."
+    },
+    {
+     "title": "Algebraic Invariants for Inferring 4-Leaf Semi-Directed Phylogenetic Networks",
+     "url": "https://doi.org/10.1093/sysbio/syaf071",
+     "authors": "Samuel Martin, Niels Holtgrefe, Vincent Moulton, Richard M. Leggett",
+     "year": "2025",
+     "shows": "Uses invariants of leaf-pattern probabilities to infer 4-leaf networks from nucleotide sequences: the undirected network is recovered from about 10 kbp, but the semi-directed network needs sequences approaching 10 Mbp."
+    }
+   ]
   },
   {
    "id": "degnan2018.6",
    "text": "Should branch lengths in the gene trees be used when inferring species networks, given that they can distinguish networks that topologies cannot but are harder to estimate accurately?",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Branch Lengths in the Networks and Gene Trees, p. 794"
+   "state": "partial",
+   "at": "Branch Lengths in the Networks and Gene Trees, p. 794",
+   "answer": "Later work shows what branch lengths add, both in theory and in practice, but whether the gain outweighs branch-length estimation error in network inference has not been settled.",
+   "by": [
+    {
+     "title": "The Timing and Direction of Introgression Under the Multispecies Network Coalescent",
+     "url": "https://doi.org/10.1534/genetics.118.301831",
+     "authors": "Mark S. Hibbins, Matthew W. Hahn",
+     "year": "2019",
+     "shows": "Shows that gene tree branch lengths distinguish timing and direction of introgression (and hybrid speciation) that gene tree topologies alone cannot."
+    },
+    {
+     "title": "Identifiability of local and global features of phylogenetic networks from average distances",
+     "url": "https://doi.org/10.1007/s00285-022-01847-8",
+     "authors": "Jingcheng Xu, Cécile Ané",
+     "year": "2023",
+     "shows": "Characterizes exactly which network features average pairwise (branch-length) distances identify and which they do not."
+    },
+    {
+     "title": "Detection of Ghost Introgression Requires Exploiting Topological and Branch Length Information",
+     "url": "https://doi.org/10.1093/sysbio/syad077",
+     "authors": "Xiao-Xu Pang, Da-Yong Zhang",
+     "year": "2024",
+     "shows": "Topology- or site-count-based methods fail to separate ghost introgression from introgression between sampled species, whereas full-likelihood use of branch lengths succeeds."
+    }
+   ]
   },
   {
    "id": "degnan2018.7",
    "text": "Is it actually better to use unrooted gene trees than rooted gene trees as input for inferring species trees or networks, and will the shift from rooted to unrooted methods seen for species trees continue for network inference?",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Rooted Versus Unrooted Networks, p. 795"
+   "state": "partial",
+   "at": "Rooted Versus Unrooted Networks, p. 795",
+   "answer": "For species trees, rooted-triplet input with algorithmic rooting has been compared empirically with unrooted quartet input; no comparable study or theory for network inference was found, though most newer network methods take unrooted gene trees.",
+   "by": [
+    {
+     "title": "Triplet-based species tree estimation: Sensitivity to gene tree rooting (or lack thereof)",
+     "url": "https://doi.org/10.1371/journal.pcbi.1014782",
+     "authors": "Tanjeem Azwad Zaman, Rabib Jahin Ibn Momin, Md Shamsuzzoha Bayzid",
+     "year": "2026",
+     "shows": "Compares rooted-triplet species tree estimation under many gene tree rooting strategies with the unrooted quartet method ASTRAL, finding it robust to rooting and in some conditions more accurate."
+    }
+   ]
   },
   {
    "id": "degnan2018.8",
    "text": "Can complete, rooted species networks be inferred from unrooted gene trees under some conditions?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Rooted Versus Unrooted Networks, p. 796"
+   "state": "partial",
+   "at": "Rooted Versus Unrooted Networks, p. 796",
+   "answer": "Quartets cannot locate the network root; a preprint shows unrooted quintet frequencies locate it for most 5-taxon level-1 networks, while general results for rooted networks from unrooted gene trees are still lacking.",
+   "by": [
+    {
+     "title": "Identifiability of Phylogenetic Networks and Quintet Concordance Factors",
+     "url": "https://arxiv.org/abs/2608.03544",
+     "authors": "Joseph Cummings, Maize Curiel, Bryan Currie, Bryson Kagy, Udani Ranasinghe, John A. Rhodes",
+     "year": "2026",
+     "shows": "For all 5-taxon rooted level-1 networks without 2-cycles, computations show that unrooted 5-taxon gene tree frequencies determine the root location in almost all cases, up to its position within a 3-cycle cluster."
+    }
+   ]
   },
   {
    "id": "degnan2018.9",
    "text": "Should trait evolution on networks be modeled on a tree or a network at the species level versus the gene level, for instance as traits evolving on combinations of trees due to a network structure?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Modeling Trait Evolution on Networks, p. 796"
+   "state": "partial",
+   "at": "Modeling Trait Evolution on Networks, p. 796",
+   "answer": "Both species-level network models and gene-level models of traits under the network coalescent now exist and have been compared in simulations, but which level is appropriate in general is not settled.",
+   "by": [
+    {
+     "title": "Phylogenetic Comparative Methods on Phylogenetic Networks with Reticulations",
+     "url": "https://doi.org/10.1093/sysbio/syy033",
+     "authors": "Paul Bastide, Claudia Solís-Lemus, Ricardo Kriebel, K. William Sparks, Cécile Ané",
+     "year": "2018",
+     "shows": "Develops trait evolution modeled at the species level on a network (weighted-average Brownian motion at hybrid nodes) with standard comparative tools."
+    },
+    {
+     "title": "The effects of introgression across thousands of quantitative traits revealed by gene expression in wild tomatoes",
+     "url": "https://doi.org/10.1371/journal.pgen.1009892",
+     "authors": "Mark S. Hibbins, Matthew W. Hahn",
+     "year": "2021",
+     "shows": "Models quantitative traits evolving on gene trees within the network multispecies coalescent and tests its predictions on expression data."
+    },
+    {
+     "title": "Trait evolution with incomplete lineage sorting and gene flow: the Gaussian Coalescent model",
+     "url": "https://doi.org/10.64898/2026.03.10.710880",
+     "authors": "Cécile Ané, Paul Bastide",
+     "year": "2026",
+     "shows": "Models traits controlled by loci whose gene trees vary within any network, and finds it much more accurate in simulations than species-level models that ignore incomplete lineage sorting."
+    }
+   ]
   },
   {
    "id": "degnan2018.10",
    "text": "Find a metric on networks suited to the network multispecies coalescent, under which the distance between two networks is not 0 when the networks are distinguishable (even if they display the same trees).",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Distances Between Networks, p. 796"
+   "state": "solved",
+   "at": "Distances Between Networks, p. 796",
+   "answer": "A model-based distance between networks, computed from the gene tree distributions they induce, is 0 only for networks that cannot be distinguished from gene tree topologies; computing it is practical only for few taxa.",
+   "by": [
+    {
+     "title": "Probabilistic Species Tree Distances: Implementing the Multispecies Coalescent to Compare Species Trees Within the Same Model-Based Framework Used to Estimate Them",
+     "url": "https://doi.org/10.1093/sysbio/syz031",
+     "authors": "Richard H. Adams, Todd A. Castoe",
+     "year": "2019",
+     "shows": "Defines distances between network coalescent models as Hellinger or Jensen-Shannon distances between their gene tree topology distributions; these are 0 exactly when the networks are indistinguishable. Demonstrated on the paper's own example of two networks displaying the same tree, whose distance is positive."
+    }
+   ]
   },
   {
    "id": "degnan2018.11",
@@ -6415,7 +6999,29 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 4.1 (Correcting for Automorphisms with Branch Lengths), p. 22",
+   "answer": "For a fixed number of reticulations, and in a preprint for up to o(√n) reticulations, almost all binary networks are tree-child. Tree-child networks have no non-trivial automorphisms, so the fraction of networks with symmetry tends to 0 as the number of leaves grows, as conjectured. These counting results predate the paper. They bound the networks that are not tree-child, a larger set than the networks with symmetry, and do not count networks with symmetry class by class or for more reticulations.",
    "by": [
+    {
+     "title": "Exact and Asymptotic Counts of Binary Phylogenetic Networks with a Few Reticulation Events",
+     "url": "https://doi.org/10.1177/15578666251400786",
+     "authors": "Hao Yu, Michael Fuchs, Guan-Ru Yu, Louxin Zhang",
+     "year": "2026",
+     "shows": "Proves that for any fixed number k of reticulations the number of binary networks on n taxa is asymptotic to 2^(k-1)√2/k! (2/e)^n n^(n+2k-1). This is the tree-child asymptotic, so non-tree-child networks, which include every network with a non-trivial automorphism, are a vanishing fraction as n grows."
+    },
+    {
+     "title": "Asymptotic Counting of Binary Phylogenetic Networks",
+     "url": "https://arxiv.org/abs/2605.23126",
+     "authors": "Hao Yu, Louxin Zhang",
+     "year": "2026",
+     "shows": "Extends the asymptotic equality between all binary networks and tree-child networks to k = o(√n) reticulations, so networks with symmetry also vanish in that regime."
+    },
+    {
+     "title": "Counting general phylogenetic networks",
+     "url": "https://arxiv.org/abs/2005.14547",
+     "authors": "Marefatollah Mansouri",
+     "year": "2022",
+     "shows": "For fixed k, shows that general networks with symmetric structure, which need special handling when passing from vertex-labelled to leaf-labelled counts, are asymptotically negligible as the number of leaves grows."
+    },
     {
      "title": "Internal symmetry in random phylogenetic networks of fixed level",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/vaniersel2026-metropolishastings.5-fixed-level-symmetry",
@@ -6477,7 +7083,46 @@
    "text": "How complex can a species network be for its inference from specific data types under the NMSC to be even theoretically possible (identifiability of general networks)?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Abstract; Sect. 1 Introduction, p. 2"
+   "state": "partial",
+   "at": "Abstract; Sect. 1 Introduction, p. 2",
+   "answer": "Identifiability now reaches beyond level-1: classes of galled tree-child networks of any level, features of outer-labeled planar galled level-2 networks, and blob circular orders. Explicit examples show some blob structures cannot be identified from common data types. There is still no general answer to how complex an identifiable network can be.",
+   "by": [
+    {
+     "title": "Identifiability of Level-1 Species Networks from Gene Tree Quartets",
+     "url": "https://doi.org/10.1007/s11538-024-01339-4",
+     "authors": "Elizabeth S. Allman, Hector Baños, Marina Garrote-Lopez, John A. Rhodes",
+     "year": "2024",
+     "shows": "Determines which topological features and numerical parameters of level-1 networks are identifiable from quartet CFs under the NMSC, and finds failures tied to 3-cycles."
+    },
+    {
+     "title": "Beyond Level-1: Identifiability of a Class of Galled Tree-Child Networks",
+     "url": "https://doi.org/10.1007/s11538-025-01545-8",
+     "authors": "Elizabeth S. Allman, Cécile Ané, Hector Baños, John A. Rhodes",
+     "year": "2025",
+     "shows": "Proves identifiability from quartet CFs of the topology of large classes of galled tree-child networks of any level, including non-planar ones."
+    },
+    {
+     "title": "Identifying circular orders for blobs in phylogenetic networks",
+     "url": "https://doi.org/10.1016/j.aam.2024.102804",
+     "authors": "John A. Rhodes, Hector Baños, Jingcheng Xu, Cécile Ané",
+     "year": "2025",
+     "shows": "Proves that the circular order of outer-labeled planar blobs of any level is identifiable from quartet CFs, average distances and logDet distances, and gives blobs with different internal structure that these data cannot distinguish."
+    },
+    {
+     "title": "Distinguishing Phylogenetic Level-2 Networks with Quartets and Inter-Taxon Quartet Distances",
+     "url": "https://doi.org/10.1007/s11538-025-01549-4",
+     "authors": "Niels Holtgrefe, Elizabeth S. Allman, Hector Baños, Leo van Iersel, Vincent Moulton, John A. Rhodes, Kristina Wicke",
+     "year": "2025",
+     "shows": "Characterizes which features of outer-labeled planar galled level-2 networks are distinguishable from their displayed quartets."
+    },
+    {
+     "title": "Identifiability of Phylogenetic Level-2 Networks under the Jukes-Cantor Model",
+     "url": "https://doi.org/10.1101/2025.04.18.649493",
+     "authors": "Aviva K. Englander, Martin Frohn, Elizabeth Gross, Niels Holtgrefe, Leo van Iersel, Mark Jones, Seth Sullivant",
+     "year": "2025",
+     "shows": "Proves generic identifiability under Jukes-Cantor of triangle-free, strongly tree-child level-2 semi-directed networks, and of the tree of blobs and circular orders for networks of any level."
+    }
+   ]
   },
   {
    "id": "allman2023.2",
@@ -6512,7 +7157,18 @@
    "text": "Are the lengths of edges between blobs (a metric tree of blobs) identifiable on networks larger than 4 taxa, and how can they be estimated effectively when an endpoint lies in a non-trivial blob?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Sect. 5 Main result, closing paragraph, p. 25"
+   "state": "partial",
+   "at": "Sect. 5 Main result, closing paragraph, p. 25",
+   "answer": "For level-1 networks, quartet CFs identify the lengths of cut edges joining blobs except pendant edges, edges next to 3-cycles and, with one sample per taxon, some edges below the hybrid node of a 4-cycle; with two or more samples per taxon only the edges next to 3-cycles stay unidentifiable. Beyond level-1 no identifiability of these lengths is known, and their estimation is not addressed.",
+   "by": [
+    {
+     "title": "Identifiability of Level-1 Species Networks from Gene Tree Quartets",
+     "url": "https://doi.org/10.1007/s11538-024-01339-4",
+     "authors": "Elizabeth S. Allman, Hector Baños, Marina Garrote-Lopez, John A. Rhodes",
+     "year": "2024",
+     "shows": "For level-1 networks (Theorem 30, Proposition 25), shows from quartet CFs that the lengths of cut edges adjacent to cycles of size at least 4 are identifiable, while the lengths of edges in and adjacent to 3-cycles, and pendant edges, are not."
+    }
+   ]
   }
  ],
  "lean4-phylo-network/tinnik": [
@@ -6521,21 +7177,82 @@
    "text": "What is the theoretical behavior, for networks more general than level-1, of estimating the tree of blobs by collapsing the blobs in the NANUQ splits graph to nodes?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Background, p. 3"
+   "state": "partial",
+   "at": "Background, p. 3",
+   "answer": "For outer-labeled planar galled level-2 networks with a single blob, the NANUQ distance, extended beyond level-1 as an average over displayed quartets, is circular decomposable, with the splits of the displayed trees as its support. For such networks with several blobs, where collapsing blobs of the splits graph would give the tree of blobs, this is only conjectured, and it is not shown for distances computed from concordance factors. NANUQ+ (2025) describes the splits-graph route as justified only for level-1.",
+   "by": [
+    {
+     "title": "Distinguishing Phylogenetic Level-2 Networks with Quartets and Inter-Taxon Quartet Distances",
+     "url": "https://doi.org/10.1007/s11538-025-01549-4",
+     "authors": "Niels Holtgrefe, Elizabeth S. Allman, Hector Baños, Leo van Iersel, Vincent Moulton, John A. Rhodes, Kristina Wicke",
+     "year": "2025",
+     "shows": "Theorem 4.7: for outer-labeled planar galled level-2 bloblets the NANUQ distance is circular decomposable, with support the splits of the displayed trees, so its splits graph is understood beyond level-1. The extension to whole level-2 networks, which would give the tree of blobs from NANUQ distances, is stated as a conjecture."
+    }
+   ]
   },
   {
    "id": "tinnik.2",
    "text": "Do the observations from the test-level simulations (that some parts of the tree of blobs are harder to detect than others, and that many gene trees are needed for accurate hybridization detection under more than low ILS) apply to other data types and inference frameworks?",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Simulations and Applications, Analysis I: Varying α, p. 14"
+   "state": "partial",
+   "at": "Simulations and Applications, Analysis I: Varying α, p. 14",
+   "answer": "Later tree-of-blobs methods built on the same quartet concordance factors and hypothesis tests also lose accuracy under high ILS, and with few gene trees. Whether some parts of the tree of blobs are harder to detect than others was not examined, and other data types and genuinely different inference frameworks, such as likelihood methods on sequences or SNPs, remain untested.",
+   "by": [
+    {
+     "title": "Statistical inference of the Tree of Blobs of a phylogenetic network from quartet concordance factors",
+     "url": "https://doi.org/10.64898/2026.05.28.728501",
+     "authors": "John A. Rhodes, Elizabeth S. Allman, Cécile Ané, Hector Baños",
+     "year": "2026",
+     "shows": "In simulations on a 30-taxon network with 4- and 7-blobs, the ECToBlob estimator of the tree of blobs recovers it almost perfectly under moderate ILS but degrades under high ILS or with few gene trees."
+    },
+    {
+     "title": "Quartet-based species tree methods enable fast and consistent tree of blobs reconstruction under the network multispecies coalescent",
+     "url": "https://doi.org/10.1101/2025.11.05.686850",
+     "authors": "Junyan Dai, Yunheng Han, Erin K. Molloy",
+     "year": "2026",
+     "shows": "In simulations on level-1 and level-2 networks, TOB-QMC's and TINNiK's tree-of-blobs errors rise with ILS level and network level."
+    }
+   ]
   },
   {
    "id": "tinnik.3",
    "text": "What are the theoretical limits to inferring complex blob structure from biological data, and when does practical identifiability hold for internal blob structure given noise, so that statistical inference of internal blob structure can be developed?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Conclusions, first two paragraphs, p. 20"
+   "state": "partial",
+   "at": "Conclusions, first two paragraphs, p. 20",
+   "answer": "Identifiability of internal blob structure is established for classes of galled tree-child networks of any level and for triangle-free, strongly tree-child level-2 networks under Jukes-Cantor; what displayed quartets can distinguish is characterized exactly for outer-labeled planar galled level-2 blobs; and triangle orientation is shown to be unidentifiable under Jukes-Cantor. Practical identifiability under noise has barely been studied, and there is no general theory.",
+   "by": [
+    {
+     "title": "Beyond Level-1: Identifiability of a Class of Galled Tree-Child Networks",
+     "url": "https://doi.org/10.1007/s11538-025-01545-8",
+     "authors": "Elizabeth S. Allman, Cécile Ané, Hector Baños, John A. Rhodes",
+     "year": "2025",
+     "shows": "Identifies the full blob topology for classes of galled tree-child networks of any level from quartet CFs, with stronger results from two samples per taxon."
+    },
+    {
+     "title": "Distinguishing Phylogenetic Level-2 Networks with Quartets and Inter-Taxon Quartet Distances",
+     "url": "https://doi.org/10.1007/s11538-025-01549-4",
+     "authors": "Niels Holtgrefe, Elizabeth S. Allman, Hector Baños, Leo van Iersel, Vincent Moulton, John A. Rhodes, Kristina Wicke",
+     "year": "2025",
+     "shows": "Characterizes exactly which features of outer-labeled planar galled level-2 blobs are distinguishable from displayed quartets."
+    },
+    {
+     "title": "Identifiability of Phylogenetic Level-2 Networks under the Jukes-Cantor Model",
+     "url": "https://doi.org/10.1101/2025.04.18.649493",
+     "authors": "Aviva K. Englander, Martin Frohn, Elizabeth Gross, Niels Holtgrefe, Leo van Iersel, Mark Jones, Seth Sullivant",
+     "year": "2025",
+     "shows": "Proves generic identifiability of triangle-free, strongly tree-child level-2 networks from sequence data under Jukes-Cantor."
+    },
+    {
+     "title": "Semialgebraic Conditions for Identifying Triangles in Phylogenetic Networks",
+     "url": "https://arxiv.org/abs/2606.26673",
+     "authors": "Bryan Currie, Aviva K. Englander, Jose A. Esparza-Lozano, Elizabeth Gross, Max Hill, Colby Long, Devon Olds, Kawika O'Connor, Udani Ranasinghe, Christin Sum",
+     "year": "2026",
+     "shows": "Gives a complete semialgebraic description of 3-leaf Jukes-Cantor network models with triangles, showing that triangle orientation is neither identical nor identifiable, and that its signal decays over time."
+    }
+   ]
   },
   {
    "id": "tinnik.4",
@@ -6579,14 +7296,64 @@
    "text": "Is the topology of a blob of unknown level identifiable (from biological data types under standard models)?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Abstract, p. 1"
+   "state": "partial",
+   "at": "Abstract, p. 1",
+   "answer": "Blob topology of arbitrary level is identifiable for classes of galled tree-child networks, and partly identifiable for outer-labeled planar galled level-2 blobs. The paper's own examples show it is not identifiable in general, and no characterization exists.",
+   "by": [
+    {
+     "title": "Beyond Level-1: Identifiability of a Class of Galled Tree-Child Networks",
+     "url": "https://doi.org/10.1007/s11538-025-01545-8",
+     "authors": "Elizabeth S. Allman, Cécile Ané, Hector Baños, John A. Rhodes",
+     "year": "2025",
+     "shows": "Proves the topology of blobs of arbitrary level is identifiable from quartet CFs for classes C4/C5 of galled tree-child networks, which need not be planar."
+    },
+    {
+     "title": "Distinguishing Phylogenetic Level-2 Networks with Quartets and Inter-Taxon Quartet Distances",
+     "url": "https://doi.org/10.1007/s11538-025-01549-4",
+     "authors": "Niels Holtgrefe, Elizabeth S. Allman, Hector Baños, Leo van Iersel, Vincent Moulton, John A. Rhodes, Kristina Wicke",
+     "year": "2025",
+     "shows": "Determines which parts of an outer-labeled planar galled level-2 blob are identifiable from displayed quartets."
+    },
+    {
+     "title": "Identifiability of Phylogenetic Level-2 Networks under the Jukes-Cantor Model",
+     "url": "https://doi.org/10.1101/2025.04.18.649493",
+     "authors": "Aviva K. Englander, Martin Frohn, Elizabeth Gross, Niels Holtgrefe, Leo van Iersel, Mark Jones, Seth Sullivant",
+     "year": "2025",
+     "shows": "Shows under Jukes-Cantor/K2P that networks displaying different quartets are distinguishable whatever their level, and that triangle-free, strongly tree-child level-2 networks are generically identifiable."
+    }
+   ]
   },
   {
    "id": "rhodes2025.2",
    "text": "Delineate large classes of networks for which stronger identifiability results apply, especially for robust inference from biological data.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 1 (Introduction), p. 3"
+   "state": "partial",
+   "at": "Section 1 (Introduction), p. 3",
+   "answer": "Several large classes with stronger identifiability are now known: galled tree-child classes of any level, level-2 networks under Jukes-Cantor, and level-1 everywhere on the parameter space. There is still no general delineation.",
+   "by": [
+    {
+     "title": "Beyond Level-1: Identifiability of a Class of Galled Tree-Child Networks",
+     "url": "https://doi.org/10.1007/s11538-025-01545-8",
+     "authors": "Elizabeth S. Allman, Cécile Ané, Hector Baños, John A. Rhodes",
+     "year": "2025",
+     "shows": "Identifies large classes of galled tree-child networks, of any level, whose topology and internal edge lengths are identifiable from quartet CFs under several gene tree models."
+    },
+    {
+     "title": "Identifiability of Phylogenetic Level-2 Networks under the Jukes-Cantor Model",
+     "url": "https://doi.org/10.1101/2025.04.18.649493",
+     "authors": "Aviva K. Englander, Martin Frohn, Elizabeth Gross, Niels Holtgrefe, Leo van Iersel, Mark Jones, Seth Sullivant",
+     "year": "2025",
+     "shows": "Gives generic identifiability under Jukes-Cantor for triangle-free, strongly tree-child level-2 networks, and stronger level-1 results, such as identifying the number of reticulations."
+    },
+    {
+     "title": "On Tree-Network Distinguishability and Full Identifiability of Phylogenetic Networks",
+     "url": "https://arxiv.org/abs/2607.12919",
+     "authors": "Jari Brits, Niels Holtgrefe, Leo van Iersel, Samuel Martin",
+     "year": "2026",
+     "shows": "Proves full identifiability of level-1 networks, modulo triangles, at every point of a biologically reasonable parameter space under JC, K2P and K3P."
+    }
+   ]
   },
   {
    "id": "rhodes2025.3",
@@ -6600,7 +7367,46 @@
    "text": "Study more deeply the classes of networks that are indistinguishable for different data types, so that alternative networks giving the same data distribution are better understood.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 1 (Introduction), p. 3"
+   "state": "partial",
+   "at": "Section 1 (Introduction), p. 3",
+   "answer": "Indistinguishable networks are described for outer-labeled planar galled level-2 networks from their displayed quartets, for networks against trees under Jukes-Cantor, and for triangle orientations on three leaves under Jukes-Cantor. Hardwired parsimony is shown unable in general to identify cycles of length 5 or more. No systematic theory across data types exists.",
+   "by": [
+    {
+     "title": "Distinguishing Phylogenetic Level-2 Networks with Quartets and Inter-Taxon Quartet Distances",
+     "url": "https://doi.org/10.1007/s11538-025-01549-4",
+     "authors": "Niels Holtgrefe, Elizabeth S. Allman, Hector Baños, Leo van Iersel, Vincent Moulton, John A. Rhodes, Kristina Wicke",
+     "year": "2025",
+     "shows": "Groups outer-labeled planar galled level-2 networks into classes indistinguishable from displayed quartets (canonical forms)."
+    },
+    {
+     "title": "On Tree-Network Distinguishability and Full Identifiability of Phylogenetic Networks",
+     "url": "https://arxiv.org/abs/2607.12919",
+     "authors": "Jari Brits, Niels Holtgrefe, Leo van Iersel, Samuel Martin",
+     "year": "2026",
+     "shows": "Proves under Jukes-Cantor that a network and a tree give the same leaf-pattern distribution only when the network is a tree with 2-blobs."
+    },
+    {
+     "title": "Semialgebraic Conditions for Identifying Triangles in Phylogenetic Networks",
+     "url": "https://arxiv.org/abs/2606.26673",
+     "authors": "Bryan Currie, Aviva K. Englander, Jose A. Esparza-Lozano, Elizabeth Gross, Max Hill, Colby Long, Devon Olds, Kawika O'Connor, Udani Ranasinghe, Christin Sum",
+     "year": "2026",
+     "shows": "Shows that 3-leaf Jukes-Cantor network models with differently oriented triangles are algebraically indistinguishable, yet the models are distinct and not identifiable."
+    },
+    {
+     "title": "An extension of the classic Buneman theorem from phylogenetic trees to networks",
+     "url": "https://arxiv.org/abs/2610.41725",
+     "authors": "Mirko Wilde, Mareike Fischer",
+     "year": "2026",
+     "shows": "Under hardwired parsimony, the tree of blobs is recoverable from A1-alignments, but cycles of length at least 5 cannot in general be identified."
+    },
+    {
+     "title": "Phylogenetic Network Models as Graphical Models",
+     "url": "https://doi.org/10.1007/s11538-026-01695-3",
+     "authors": "Seth Sullivant",
+     "year": "2026",
+     "shows": "Uses the graphical-model view of the displayed tree model to exhibit non-identifiability tied to reticulation edges and stacked reticulations."
+    }
+   ]
   },
   {
    "id": "rhodes2025.5",
@@ -6628,7 +7434,39 @@
    "text": "Which classes of networks can be identified from which data types, balancing computational feasibility with statistically valid inference when the network structure is not assumed simple, remains an open problem.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 7 (Identifiability limits beyond the circular order), p. 31"
+   "state": "partial",
+   "at": "Section 7 (Identifiability limits beyond the circular order), p. 31",
+   "answer": "The map of which classes are identifiable from which data types has grown: quartet CFs for galled tree-child classes, sequences for level-2, quintet CFs, parsimony. A general answer balanced with computational feasibility is still open.",
+   "by": [
+    {
+     "title": "Beyond Level-1: Identifiability of a Class of Galled Tree-Child Networks",
+     "url": "https://doi.org/10.1007/s11538-025-01545-8",
+     "authors": "Elizabeth S. Allman, Cécile Ané, Hector Baños, John A. Rhodes",
+     "year": "2025",
+     "shows": "Shows that galled tree-child classes of any level are identifiable from quartet CFs, with explicit conditions to check for other data types."
+    },
+    {
+     "title": "Identifiability of Phylogenetic Level-2 Networks under the Jukes-Cantor Model",
+     "url": "https://doi.org/10.1101/2025.04.18.649493",
+     "authors": "Aviva K. Englander, Martin Frohn, Elizabeth Gross, Niels Holtgrefe, Leo van Iersel, Mark Jones, Seth Sullivant",
+     "year": "2025",
+     "shows": "Establishes which level-2 networks, and which features of networks of any level, are identifiable from sequence data under Jukes-Cantor/K2P."
+    },
+    {
+     "title": "Identifiability of Phylogenetic Networks and Quintet Concordance Factors",
+     "url": "https://arxiv.org/abs/2608.03544",
+     "authors": "Joseph Cummings, Maize Curiel, Bryan Currie, Bryson Kagy, Udani Ranasinghe, John A. Rhodes",
+     "year": "2026",
+     "shows": "Shows that quintet CFs identify level-1 features that quartet CFs cannot."
+    },
+    {
+     "title": "An extension of the classic Buneman theorem from phylogenetic trees to networks",
+     "url": "https://arxiv.org/abs/2610.41725",
+     "authors": "Mirko Wilde, Mareike Fischer",
+     "year": "2026",
+     "shows": "Establishes what hardwired parsimony on A_k-alignments can and cannot identify: the tree of blobs, but not cycles of length at least 5."
+    }
+   ]
   },
   {
    "id": "rhodes2025.9",

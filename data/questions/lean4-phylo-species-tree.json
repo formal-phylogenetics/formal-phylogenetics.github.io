@@ -1161,7 +1161,18 @@
    "text": "Determine the sequence length requirement of maximum likelihood tree estimation, in particular whether polynomial-length sequences suffice for accuracy with high probability.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 1 (Introduction), p. 592"
+   "state": "partial",
+   "at": "Section 1 (Introduction), p. 592",
+   "answer": "Roch and Sly answered the polynomial question for maximum likelihood under symmetric substitution models with bounded branch lengths taken from a discretized set, and found logarithmic length suffices below the Kesten-Stigum threshold. General models such as GTR and continuous branch lengths are not covered.",
+   "by": [
+    {
+     "title": "Phase transition in the sample complexity of likelihood-based phylogeny inference",
+     "url": "https://doi.org/10.1007/s00440-017-0793-x",
+     "authors": "Sebastien Roch, Allan Sly",
+     "year": "2017",
+     "shows": "For the r-state symmetric (CFN-type) model on binary trees with bounded, discretized branch lengths, the sequence-length requirement of maximum likelihood is polynomial in n in general and O(log n) below the Kesten-Stigum threshold, improving the exponential Steel-Szekely bound."
+    }
+   ]
   },
   {
    "id": "bayzid2012.2",
@@ -1259,9 +1270,17 @@
    "text": "For a general (non-caterpillar) fixed gene tree T, identify the complete set of species trees S that attain the maximum deep coalescence cost dc(T, S).",
    "kind": "theoretical",
    "tag": "problem",
-   "state": "partial",
+   "state": "solved",
    "at": "Section 5.2 (Fixed Gene Trees), pp. 68–69",
+   "answer": "For a fixed gene tree with bijective labeling, the species trees with maximum deep coalescence cost are characterized completely: essentially caterpillars meeting the paper's normality conditions, with a single 4-taxon balanced exception.",
    "by": [
+    {
+     "title": "Gene Tree Diameter for Deep Coalescence",
+     "url": "https://doi.org/10.1109/tcbb.2014.2351795",
+     "authors": "Pawel Gorecki, Oliver Eulenstein",
+     "year": "2015",
+     "shows": "Theorem 2 characterizes exactly the species trees attaining the maximum deep coalescence cost of a fixed gene tree: those for which the gene tree is S-normal and the species tree is a caterpillar, plus one 4-leaf symmetric exception."
+    },
     {
      "title": "The spectrum of deep-coalescence diameters of rooted phylogenetic trees",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/than2013.1-deep-coalescence",
@@ -1276,9 +1295,24 @@
    "text": "Find a formula for the maximum deep coalescence cost m_t(T) of a fixed gene tree T in the general case (it is known for caterpillar gene trees, with a lower bound from Lemma 12).",
    "kind": "theoretical",
    "tag": "problem",
-   "state": "claimed",
+   "state": "solved",
    "at": "Section 6 (Discussion), p. 72",
+   "answer": "The maximum deep coalescence cost m_t(T) of a fixed gene tree can be computed in linear time for every gene tree, by evaluating a suitable caterpillar species tree; the result is an exact algorithm with structural conditions rather than a single closed-form expression.",
    "by": [
+    {
+     "title": "Gene Tree Diameter for Deep Coalescence",
+     "url": "https://doi.org/10.1109/tcbb.2014.2351795",
+     "authors": "Pawel Gorecki, Oliver Eulenstein",
+     "year": "2015",
+     "shows": "Gives a linear-time algorithm (Theorem 3) computing the maximum deep coalescence cost of a fixed gene tree over all species trees, stated as resolving the open problem of Than and Rosenberg."
+    },
+    {
+     "title": "Maximizing Deep Coalescence Cost",
+     "url": "https://doi.org/10.1109/tcbb.2013.144",
+     "authors": "Pawel Gorecki, Oliver Eulenstein",
+     "year": "2014",
+     "shows": "Characterizes and computes in linear time the maximum deep coalescence cost over leaf labelings for fixed gene and species tree shapes, the building block used for the gene tree diameter."
+    },
     {
      "title": "The spectrum of deep-coalescence diameters of rooted phylogenetic trees",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/than2013.1-deep-coalescence",
@@ -1464,7 +1498,18 @@
    "text": "Relax the assumption that mutation rates are equal across genes (identifiability issues may arise), and determine how best to take advantage of differing gene lengths beyond truncating all genes to the shortest.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 4 (Concluding remarks), item 2, p. 16 (PDF p. 17)"
+   "state": "partial",
+   "at": "Section 4 (Concluding remarks), item 2, p. 16 (PDF p. 17)",
+   "answer": "With i.i.d. random substitution rates across loci (gamma distributed for the 3-leaf case), even error-free gene trees require Omega(f^-2) loci to resolve a 3-leaf species tree. Topology-only methods already achieve this, so the advantage that branch lengths give when rates are equal disappears. Only 2- and 3-leaf trees are treated; larger trees, estimation from sequences and the use of differing gene lengths remain open.",
+   "by": [
+    {
+     "title": "Lower Bounds on the Sample Complexity of Species Tree Estimation when Substitution Rates Vary Across Loci",
+     "url": "https://doi.org/10.1007/s11538-025-01533-y",
+     "authors": "Max Hill, Sebastien Roch",
+     "year": "2025",
+     "shows": "Under the MSC with i.i.d. random substitution rates across loci, distinguishing pairwise distances or 3-leaf species trees differing by f requires Omega(f^-2) loci, a higher requirement than in the equal-rate case."
+    }
+   ]
   },
   {
    "id": "dasarathy2017.3",
@@ -1510,7 +1555,18 @@
    "text": "Can split probabilities of gene trees, the unrooted analogues of clade probabilities, identify the root of the species tree under the multispecies coalescent?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5 (USTAR and Splits), p. 340"
+   "state": "partial",
+   "at": "Section 5 (USTAR and Splits), p. 340",
+   "answer": "Split probabilities identify the root of the species tree for generic edge lengths on all trees with at least 5 taxa, except possibly the 6-taxon rooted trees with three 2-clades, which remain unresolved.",
+   "by": [
+    {
+     "title": "Split Probabilities and Species Tree Inference Under the Multispecies Coalescent Model",
+     "url": "https://doi.org/10.1007/s11538-017-0363-5",
+     "authors": "Elizabeth S. Allman, James H. Degnan, John A. Rhodes",
+     "year": "2018",
+     "shows": "Theorem 3: for generic edge lengths, split probabilities identify the rooted species tree topology for every species tree on 5 or more taxa, with the possible exception of 6-taxon rooted trees with three 2-clades."
+    }
+   ]
   },
   {
    "id": "allman2018-star.5",
@@ -1524,7 +1580,25 @@
    "text": "Give a theoretical justification for the USTAR variant (in ASTRID) that handles gene trees with missing taxa, including when taxa are missing in patterned rather than random ways.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (USTAR with Multiple Samples per Taxon), p. 342"
+   "state": "claimed",
+   "at": "Section 6 (USTAR with Multiple Samples per Taxon), p. 342",
+   "answer": "The answer is negative: ASTRID's handling of missing taxa (averaging internode distances over genes containing both taxa) is not statistically consistent even when taxa are deleted i.i.d. at random. The full proof is in a preprint, sketched in a published correction that withdraws an earlier consistency claim.",
+   "by": [
+    {
+     "title": "NJst and ASTRID are not statistically consistent under a random model of missing data",
+     "url": "https://arxiv.org/abs/2001.07844",
+     "authors": "John A. Rhodes, Michael G. Nute, Tandy Warnow",
+     "year": "2020",
+     "shows": "Constructs a 6-taxon species tree on which, under the MSC with i.i.d. taxon deletion, the expected internode distance matrix fits a different tree, so NJst and ASTRID converge to a wrong species tree."
+    },
+    {
+     "title": "Correction to: The performance of coalescent-based species tree estimation methods under models of missing data",
+     "url": "https://doi.org/10.1186/s12864-020-6540-1",
+     "authors": "Michael Nute, Jed Chou, Erin K. Molloy, Tandy Warnow",
+     "year": "2020",
+     "shows": "Withdraws the claimed consistency proof (Theorem 11 of Nute et al. 2018) for NJst and ASTRID under i.i.d. taxon deletion and sketches the Rhodes et al. counterexample showing they are positively misleading."
+    }
+   ]
   }
  ],
  "lean4-phylo-species-tree/allman2018-splits": [
@@ -4771,7 +4845,25 @@
    "text": "What can be said about the symmetrized xenology relation when it is known that there is exactly one horizontal transfer event on the gene-tree path between the two genes?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 7 (Concluding remarks), p. 1488"
+   "state": "solved",
+   "at": "Section 7 (Concluding remarks), p. 1488",
+   "answer": "The relation 'exactly one transfer on the path' is the single-1 relation of a 0/1-edge-labelled tree (Hellmuth, Hernandez-Rosales, Long & Stadler 2018, written for rare genomic events). Once leaves with no transfer between them are merged, its graph is a forest. Every forest arises this way. A connected one is explained by a unique minimally resolved tree, found in polynomial time. Long & Stadler 2020 restate this case and characterize the exactly-two case.",
+   "by": [
+    {
+     "title": "Inferring phylogenetic trees from the knowledge of rare evolutionary events",
+     "url": "https://doi.org/10.1007/s00285-017-1194-6",
+     "authors": "Hellmuth, Hernandez-Rosales, Long, Stadler",
+     "year": "2018",
+     "shows": "For a 0/1 edge-labelled tree, the relation 'exactly one 1-edge on the path between x and y' always has a forest as its graph, and a connected one is explained by a unique minimally resolved tree; antisymmetric and mixed variants are characterized too."
+    },
+    {
+     "title": "Exact-2-relation graphs",
+     "url": "https://doi.org/10.1016/j.dam.2020.05.015",
+     "authors": "Long, Stadler",
+     "year": "2020",
+     "shows": "Cites the source and states in the HGT setting that the graphs of pairs separated by exactly one event, nniPCG(T,lambda,1,1), are exactly the forests, and goes on to characterize the exactly-two case."
+    }
+   ]
   },
   {
    "id": "gei2017.4",
@@ -4882,7 +4974,18 @@
    "text": "What is the computational complexity of the colored version of cograph editing, that is, editing a properly colored graph to the nearest hc-cograph?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 9 (Discussion), p. 1491"
+   "state": "solved",
+   "at": "Section 9 (Discussion), p. 1491",
+   "answer": "Editing (and edge deletion) of a properly colored graph to the nearest hc-cograph is NP-complete, as is the uncolored cograph editing problem.",
+   "by": [
+    {
+     "title": "Complexity of modification problems for reciprocal best match graphs",
+     "url": "https://doi.org/10.1016/j.tcs.2019.12.033",
+     "authors": "Hellmuth, Geiss, Stadler",
+     "year": "2020",
+     "shows": "Proves that deciding whether a vertex-colored graph can be turned into a hierarchically colored cograph (equivalently a cograph RBMG) with at most k edge deletions, or with at most k edge edits, is NP-complete."
+    }
+   ]
   },
   {
    "id": "gei2019.6",

@@ -74,7 +74,18 @@
    "text": "Conjecture: when some pairs of full-length sequences are at large evolutionary distances, HMMs built by HMMER on the full taxon set are not sufficient to align query sequences accurately, which degrades placement accuracy.",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Section 5 (Discussion), p. 257"
+   "state": "partial",
+   "at": "Section 5 (Discussion), p. 257",
+   "answer": "Later work by the same group shows that a single HMM built on a diverse backbone aligns queries worse than an ensemble of HMMs on small subsets on several hard datasets, with neutral effects on others. No study isolates the effect on placement accuracy as a function of evolutionary distance.",
+   "by": [
+    {
+     "title": "Ultra-large alignments using phylogeny-aware profiles",
+     "url": "https://doi.org/10.1186/s13059-015-0688-z",
+     "authors": "Nguyen, Mirarab, Kumar, Warnow",
+     "year": "2015",
+     "shows": "Replacing the ensemble of HMMs built on subsets by a single HMM built on the whole backbone raises alignment SP-error on some datasets (HomFam 25.4% vs 23.0%) and can more than double tree error (CRW 16.5% vs 7.8%), with neutral effects on others; placement accuracy itself is not tested."
+    }
+   ]
   },
   {
    "id": "sepp.2",
@@ -143,7 +154,25 @@
    "text": "Determine the computational complexity class of the ADCL optimization problem.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Discussion, p. 831"
+   "state": "solved",
+   "at": "Discussion, p. 831",
+   "answer": "ADCL minimization is the p-median (k-medoids) problem on a tree with facilities restricted to leaves, so it can be solved exactly in polynomial time, O(kn^2), by Tamir's algorithm. PARNAS proves this for leaf-weighted ADCL. The same reduction covers a mass distribution made of finitely many placements once edges are subdivided at the placement points.",
+   "by": [
+    {
+     "title": "PARNAS: Objectively Selecting the Most Representative Taxa on a Phylogeny",
+     "url": "https://doi.org/10.1093/sysbio/syad028",
+     "authors": "Markin, Wagle, Grover, Vincent Baker, Eulenstein, Anderson",
+     "year": "2023",
+     "shows": "Identifies ADCL minimization (Matsen et al.'s Problem 1, with leaf weights) as the k-medoids problem on a tree and proves (Proposition 1) that it and a generalization with a coverage radius and prior representatives reduce to Tamir's generalized p-median on trees, so they are solvable exactly in polynomial time."
+    },
+    {
+     "title": "An O(pn^2) algorithm for the p-median and related problems on tree graphs",
+     "url": "https://doi.org/10.1016/0167-6377(96)00021-1",
+     "authors": "Tamir",
+     "year": "1996",
+     "shows": "Solves the generalized p-median problem on trees, with node-specific costs for facilities and nondecreasing client functions, in O(pn^2) time; this is the algorithm PARNAS reduces ADCL to."
+    }
+   ]
   },
   {
    "id": "matsen2013-closest-leaf.2",
@@ -178,7 +207,25 @@
    "text": "Determine the computational complexity of the exact k-medoids problem, which appears to be unknown beyond the brute-force upper bound.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Introduction, p. 826"
+   "state": "solved",
+   "at": "Introduction, p. 826",
+   "answer": "The complexity was settled before the paper was written: exact k-medoids (discrete k-median) is NP-hard (Kariv and Hakimi 1979) and W[2]-hard when parameterized by k, so brute force over k-subsets cannot be improved to an FPT algorithm unless FPT = W[2].",
+   "by": [
+    {
+     "title": "An Algorithmic Approach to Network Location Problems. II: The p-Medians",
+     "url": "https://doi.org/10.1137/0137041",
+     "authors": "Kariv, Hakimi",
+     "year": "1979",
+     "shows": "Proves the p-median problem (exact k-medoids with distances of a graph metric) NP-hard on general networks, and gives polynomial algorithms on trees."
+    },
+    {
+     "title": "Tight FPT Approximations for k-Median and k-Means",
+     "url": "https://arxiv.org/abs/1904.12334",
+     "authors": "Cohen-Addad, Gupta, Kumar, Lee, Li",
+     "year": "2019",
+     "shows": "States that exact k-median is solved by brute force in n^(k+O(1)) time and that the Guha-Khuller reduction makes finding the exact optimum W[2]-hard, so no f(k)poly(n) algorithm exists unless FPT = W[2]."
+    }
+   ]
   }
  ],
  "lean4-phylo-placement/epa-ng": [
@@ -386,7 +433,25 @@
    "text": "Understand why pplacer loses accuracy towards the upper end of its range of applicability and why it is limited to small backbone trees (the authors hypothesize numerical issues, and that an improved implementation of pplacer may bring large benefits).",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Section 6 (Conclusion), pp. 7–8"
+   "state": "partial",
+   "at": "Section 6 (Conclusion), pp. 7–8",
+   "answer": "Later work supports the hypothesis of numerical failure: pplacer produces negative-infinite log-likelihoods and loses accuracy on large placement trees, and the failure goes away when FastTree supplies the numeric parameters. The mechanism behind the failure is still unexplained.",
+   "by": [
+    {
+     "title": "SCAMPP: Scaling Alignment-Based Phylogenetic Placement to Large Trees",
+     "url": "https://doi.org/10.1109/TCBB.2022.3170386",
+     "authors": "Wedell, Cai, Warnow",
+     "year": "2023",
+     "shows": "Shows that pplacer's error rises sharply once its placement tree exceeds about 2000 leaves and that pplacer returns negative-infinite log-likelihoods on large backbone trees, and infers that its loss of accuracy on large trees is numerical."
+    },
+    {
+     "title": "SCAMPP+FastTree: improving scalability for likelihood-based phylogenetic placement",
+     "url": "https://doi.org/10.1093/bioadv/vbad008",
+     "authors": "Chu, Warnow",
+     "year": "2023",
+     "shows": "Shows that estimating the backbone numeric parameters with FastTree instead of RAxML lets pplacer run without negative-infinite likelihoods on much larger trees (e.g. 78k leaves) with similar accuracy, locating the size limit in the RAxML-parameterized numerics."
+    }
+   ]
   },
   {
    "id": "pplacer-dc.8",
@@ -916,7 +981,25 @@
    "text": "What is the correct definition of evolutionary and genomic distance in the presence of large structural variations (indels, duplications, losses), and how the Jaccard index should be translated into genomic distance in that setting.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Discussion, p. 14"
+   "state": "partial",
+   "at": "Discussion, p. 14",
+   "answer": "Models translate k-mer sharing into distances for genomes with repeats, and into substitution and indel rates under a model with small insertions and deletions. What genomic distance should mean under large duplications and losses remains unsettled.",
+   "by": [
+    {
+     "title": "ReSkmer: modeling repeats allows k-mer-based alignment-free methods to calculate population genomic distances",
+     "url": "https://doi.org/10.1186/s13059-026-04108-9",
+     "authors": "Charvel, Thomas, Alves Monteiro, Sarmashghi, Dunshea, Bafna, Mirarab",
+     "year": "2026",
+     "shows": "Derives the expected k-mer intersection between two repetitive genomes sampled at low coverage with errors, giving a translation from k-mer sharing to distance that accounts for repeats."
+    },
+    {
+     "title": "Estimation of substitution and indel rates via k-mer statistics",
+     "url": "https://doi.org/10.1186/s13015-026-00299-9",
+     "authors": "Hera, Medvedev, Koslicki, Blanca",
+     "year": "2026",
+     "shows": "Under a mutation model with substitutions, insertions and deletions, gives closed-form k-mer estimators of the three rates with concentration guarantees."
+    }
+   ]
   }
  ],
  "lean4-phylo-placement/app-spam": [
@@ -1457,7 +1540,25 @@
    "text": "Whether Arctic and Antarctic bacterial communities of the same environment type differ (as predicted by difficulties in dispersing psychrophilic bacteria across the equator) is not definitively resolved, and more sequences and more samples are needed to resolve it.",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Results, 'Geography plays a minor role in structuring communities compared to the environment type', p. 8233"
+   "state": "partial",
+   "at": "Results, 'Geography plays a minor role in structuring communities compared to the environment type', p. 8233",
+   "answer": "For seawater, larger sequencing studies find that Arctic and Antarctic bacterial communities differ and that dispersal between the poles is limited. The sea-ice and sediment comparisons the paper left unresolved are not settled by these studies.",
+   "by": [
+    {
+     "title": "Pole-to-pole biogeography of surface and deep marine bacterial communities",
+     "url": "https://doi.org/10.1073/pnas.1208160109",
+     "authors": "Ghiglione, Galand, Pommier, Pedros-Alio, Maas, Bakker, et al.",
+     "year": "2012",
+     "shows": "With standardized pyrosequencing of many polar samples, Southern and Arctic Ocean surface bacterioplankton communities differ clearly (78% and 70% of OTUs unique to each) and cluster separately across depths, seasons and coastal versus open waters, while deep communities differ less."
+    },
+    {
+     "title": "Marine bacteria exhibit a bipolar distribution",
+     "url": "https://doi.org/10.1073/pnas.1212424110",
+     "authors": "Sul, Oliver, Ducklow, Amaral-Zettler, Sogin",
+     "year": "2013",
+     "shows": "In a global marine dataset, taxa found only at both poles are significantly rarer than expected without dispersal limitation, the gap growing for distant but environmentally similar habitats."
+    }
+   ]
   }
  ],
  "lean4-phylo-placement/lozupone2007": [
@@ -1496,7 +1597,18 @@
    "text": "Determine the extent of lateral gene transfer in natural microbial communities, which decides whether arbitrary metagenomic protein sequences can be used for microbial diversity studies.",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Results and discussion, Future issues: Additional markers, p. R151.8"
+   "state": "partial",
+   "at": "Results and discussion, Future issues: Additional markers, p. R151.8",
+   "answer": "The extent of recent gene transfer in natural communities has been measured for some environments, such as the human microbiome, where it is extensive and driven by shared ecology. No general measure says which metagenomic proteins are safe to use for diversity studies.",
+   "by": [
+    {
+     "title": "Ecology drives a global network of gene exchange connecting the human microbiome",
+     "url": "https://doi.org/10.1038/nature10571",
+     "authors": "Smillie, Smith, Friedman, Cordero, David, Alm",
+     "year": "2011",
+     "shows": "Quantifies recent horizontal gene transfer among thousands of bacterial genomes, finding extensive exchange among bacteria that share an ecological niche (notably the human body), including between distantly related lineages."
+    }
+   ]
   },
   {
    "id": "amphora.4",
