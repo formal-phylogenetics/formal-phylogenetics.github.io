@@ -450,14 +450,50 @@
    "text": "Is any standard phylogeny estimation method guaranteed to be statistically consistent when gaps in the alignment are treated as missing data, for sequences evolving with substitutions and indels? (The chapter gives only a partial answer, via monotypic alignments under Jukes–Cantor maximum likelihood.)",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "§6.2.3.7, p. 109"
+   "state": "solved",
+   "at": "§6.2.3.7, p. 109",
+   "answer": "Yes: maximum likelihood treating gaps as missing data is consistent on the true alignment as long as every edge has some substitution and substitutions are independent of indels; when that independence fails, distance methods can be inconsistent.",
+   "by": [
+    {
+     "title": "Maximum Likelihood Phylogenetic Inference is Consistent on Multiple Sequence Alignments, with or without Gaps",
+     "url": "https://doi.org/10.1093/sysbio/syv089",
+     "authors": "Jakub Truszkowski, Nick Goldman",
+     "year": "2016",
+     "shows": "Proves that maximum likelihood on the true gapped alignment, treating gaps as missing data, is statistically consistent whenever every edge has a positive substitution rate and substitutions are independent of indels, under mild alignment assumptions met by the TKF91, long-indel and Poisson indel models; the no-substitution case is the only failure."
+    },
+    {
+     "title": "Twisted trees and inconsistency of tree estimation when gaps are treated as missing data - the impact of model mis-specification in distance corrections",
+     "url": "https://doi.org/10.1016/j.ympev.2015.07.027",
+     "authors": "Emily Jane McTavish, Mike Steel, Mark T. Holder",
+     "year": "2015",
+     "shows": "Shows that distance methods treating gaps as missing data can be inconsistent when the substitution and indel processes are not independent, marking the limit of the positive result."
+    }
+   ]
   },
   {
    "id": "warnow2013.3",
    "text": "How well do multiple sequence alignment methods work when some of the sequences are very fragmentary?",
    "kind": "experimental",
    "tag": "problem",
-   "at": "§6.2.4, p. 109"
+   "state": "solved",
+   "at": "§6.2.4, p. 109",
+   "answer": "Systematic benchmarks show that the standard alignment methods degrade markedly when many sequences are fragmentary, while methods that align the full-length sequences first and add fragments through ensembles of profile HMMs (UPP, WITCH, UPP2) stay accurate.",
+   "by": [
+    {
+     "title": "Ultra-large alignments using phylogeny-aware profiles",
+     "url": "https://doi.org/10.1186/s13059-015-0688-z",
+     "authors": "Nam-phuong D. Nguyen, Siavash Mirarab, Keerthana Kumar, Tandy Warnow",
+     "year": "2015",
+     "shows": "Benchmarks PASTA, MAFFT, Muscle, Clustal-Omega and UPP on simulated and biological data sets with 12.5-50% of sequences made fragmentary, finding that the standard methods lose much alignment and tree accuracy as fragmentation grows while UPP stays accurate."
+    },
+    {
+     "title": "WITCH: Improved Multiple Sequence Alignment Through Weighted Consensus Hidden Markov Model Alignment",
+     "url": "https://doi.org/10.1089/cmb.2021.0585",
+     "authors": "Chengze Shen, Minhyuk Park, Tandy Warnow",
+     "year": "2022",
+     "shows": "Further evaluates alignment methods on data sets with sequence length heterogeneity and gives a method more accurate than UPP and the leading methods there, with more accurate ML trees."
+    }
+   ]
   },
   {
    "id": "warnow2013.4",
@@ -471,7 +507,25 @@
    "text": "How do alignment-free tree estimation methods compare with the most accurate ways of computing large trees, such as Bayesian or maximum likelihood analyses on good alignments?",
    "kind": "experimental",
    "tag": "problem",
-   "at": "§6.4.1 (Comparison to Two-Phase Methods), p. 122"
+   "state": "partial",
+   "at": "§6.4.1 (Comparison to Two-Phase Methods), p. 122",
+   "answer": "Simulation studies have compared alignment-free trees with alignment-based ones and found each better under different conditions, and a community benchmark of alignment-free tools exists; no study settles how they compare with ML or Bayesian analyses of good alignments on large trees.",
+   "by": [
+    {
+     "title": "Inferring phylogenies of evolving sequences without multiple sequence alignment",
+     "url": "https://doi.org/10.1038/srep06504",
+     "authors": "Cheong Xin Chan, Guillaume Bernard, Olivier Poirion, James M. Hogan, Mark A. Ragan",
+     "year": "2014",
+     "shows": "On simulated nucleotide and protein data, compares D2-statistic alignment-free trees with a multiple-sequence-alignment approach, finding them more robust to rate heterogeneity, compositional bias, rearrangements and indels but more sensitive to recent divergence and sequence truncation."
+    },
+    {
+     "title": "Benchmarking of alignment-free sequence comparison methods",
+     "url": "https://doi.org/10.1186/s13059-019-1755-7",
+     "authors": "Andrzej Zielezinski et al.",
+     "year": "2019",
+     "shows": "Sets up a community benchmark of 74 alignment-free methods, including gene-tree and genome-based phylogeny tasks scored against reference trees."
+    }
+   ]
   },
   {
    "id": "warnow2013.6",
@@ -513,21 +567,54 @@
    "text": "What statistical guarantees (statistical consistency and sequence-length requirements) do phylogeny estimation methods have under models with long indels, both when the true alignment is given and when alignments must be estimated?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "§6.5.2.1, p. 127"
+   "state": "partial",
+   "at": "§6.5.2.1, p. 127",
+   "answer": "Maximum likelihood given the true alignment is consistent under long-indel models when substitutions are independent of indels; no sequence-length bounds under long indels, and no guarantees when the alignment must be estimated, were found (the known sequence-length results allow only single-character indels).",
+   "by": [
+    {
+     "title": "Maximum Likelihood Phylogenetic Inference is Consistent on Multiple Sequence Alignments, with or without Gaps",
+     "url": "https://doi.org/10.1093/sysbio/syv089",
+     "authors": "Jakub Truszkowski, Nick Goldman",
+     "year": "2016",
+     "shows": "Proves statistical consistency of maximum likelihood on the true gapped alignment under indel processes satisfying two mild assumptions, which the authors show hold for the long-indel model of Miklos, Lunter and Holmes as well as TKF91 and the Poisson indel process."
+    }
+   ]
   },
   {
    "id": "warnow2013.12",
    "text": "Is maximum likelihood an absolute fast converging method? Its best published upper bound on the sequence-length requirement is no better than that of neighbor joining, and is likely loose.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "§6.5.2.2, p. 127"
+   "state": "solved",
+   "at": "§6.5.2.2, p. 127",
+   "answer": "Yes, for the symmetric substitution models including Jukes-Cantor, with branch lengths taken on a fine grid within known bounds: maximum likelihood needs only polynomially long sequences, and logarithmically long ones when branches are short. Warnow's 2018 textbook records that ML is absolute fast converging.",
+   "by": [
+    {
+     "title": "Phase transition in the sample complexity of likelihood-based phylogeny inference",
+     "url": "https://doi.org/10.1007/s00440-017-0793-x",
+     "authors": "Sebastien Roch, Allan Sly",
+     "year": "2017",
+     "shows": "Proves that, under the r-state symmetric model on binary trees with branch lengths bounded in [f,g] (and discretized), the sequence-length requirement of maximum likelihood is polynomial in the number of leaves in general and logarithmic below the Kesten-Stigum threshold, so ML is absolute fast converging."
+    }
+   ]
   },
   {
    "id": "warnow2013.13",
    "text": "What are the sequence-length requirements of methods to recover some fixed percentage of the model tree bipartitions, or to estimate the model tree under models more complex than the General Markov model?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "§6.5.2.2, p. 127 (see also §6.5.1, p. 126)"
+   "state": "partial",
+   "at": "§6.5.2.2, p. 127 (see also §6.5.1, p. 126)",
+   "answer": "Sequence-length bounds are known for some models richer than the General Markov model, such as mixtures of trees and a two-state model with single-character insertions and deletions, where polylogarithmic length suffices when branches are short; bounds for recovering a fixed fraction of the bipartitions, and for long indels, were not found.",
+   "by": [
+    {
+     "title": "Optimal sequence length requirements for phylogenetic tree reconstruction with indels",
+     "url": "https://doi.org/10.1145/3313276.3316345",
+     "authors": "Arun Ganesh, Qiuyi (Richard) Zhang",
+     "year": "2019",
+     "shows": "Gives a distance-based algorithm that reconstructs the model tree from unaligned sequences with O(poly log n) length under a CFN model with constant single-character insertion and deletion probabilities, below the Kesten-Stigum threshold."
+    }
+   ]
   },
   {
    "id": "warnow2013.14",
@@ -548,7 +635,18 @@
    "text": "Can genome-scale events (rearrangements, duplications) and sequence evolution events be analyzed together for alignment and phylogeny estimation?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "§6.5.2.3, p. 127"
+   "state": "partial",
+   "at": "§6.5.2.3, p. 127",
+   "answer": "Gene duplication, transfer and loss are analysed jointly with sequence substitution in likelihood-based and Bayesian gene-tree inference; a joint treatment of rearrangements with sequence evolution for alignment and phylogeny was not found.",
+   "by": [
+    {
+     "title": "GeneRax: A Tool for Species-Tree-Aware Maximum Likelihood-Based Gene Family Tree Inference under Gene Duplication, Transfer, and Loss",
+     "url": "https://doi.org/10.1093/molbev/msaa141",
+     "authors": "Benoit Morel, Alexey M. Kozlov, Alexandros Stamatakis, Gergely J. Szollosi",
+     "year": "2020",
+     "shows": "Infers gene family trees by maximum likelihood under a joint model of sequence substitutions and gene duplication, transfer and loss along a species tree, with better accuracy than competing tools on simulations."
+    }
+   ]
   },
   {
    "id": "warnow2013.17",

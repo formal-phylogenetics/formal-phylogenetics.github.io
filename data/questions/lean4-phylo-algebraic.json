@@ -2969,28 +2969,114 @@
    "text": "Is a species network identifiable from the distribution of gene trees under the full likelihood of the multispecies network coalescent, as species trees are under the multispecies coalescent (only quartet-based pseudolikelihood identifiability is proven)?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Introduction, p. 2"
+   "state": "partial",
+   "at": "Introduction, p. 2",
+   "answer": "Quartet concordance factors are computed from the gene tree distribution, so everything they identify the full distribution identifies too: the topology of a binary level-1 network apart from 2-cycles and some hybrid placements in 3- and 4-cycles, the tree of blobs, the circular order around each outer-labeled planar blob, and classes of galled tree-child networks of any level. Whether the full gene tree distribution identifies more, such as 2-cycles or the hybrid node of a 3-cycle, has not been settled.",
+   "by": [
+    {
+     "title": "Identifiability of Level-1 Species Networks from Gene Tree Quartets",
+     "url": "https://doi.org/10.1007/s11538-024-01339-4",
+     "authors": "Elizabeth S. Allman, Hector Baños, Marina Garrote-Lopez, John A. Rhodes",
+     "year": "2024",
+     "shows": "Settles which topological features and numerical parameters of a binary level-1 network are identifiable from quartet concordance factors under the network coalescent, and notes that these results carry over to any data from which quartet counts can be computed, such as topological or metric gene trees."
+    },
+    {
+     "title": "Beyond Level-1: Identifiability of a Class of Galled Tree-Child Networks",
+     "url": "https://doi.org/10.1007/s11538-025-01545-8",
+     "authors": "Elizabeth S. Allman, Cécile Ané, Hector Baños, John A. Rhodes",
+     "year": "2025",
+     "shows": "Proves that large classes of galled tree-child semidirected networks of any level are identifiable from quartet concordance factors under several gene tree models, and hence from the gene tree distribution."
+    },
+    {
+     "title": "Identifying circular orders for blobs in phylogenetic networks",
+     "url": "https://doi.org/10.1016/j.aam.2024.102804",
+     "authors": "John A. Rhodes, Hector Baños, Jingcheng Xu, Cécile Ané",
+     "year": "2025",
+     "shows": "Proves that the tree of blobs and the circular order of every outer-labeled planar blob of a network of any level are identifiable from quartet concordance factors under coalescent gene tree models."
+    }
+   ]
   },
   {
    "id": "tiley2023.2",
    "text": "Understand the identifiability of the placement of the hybrid node in hybridization cycles larger (and smaller) than four nodes.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Discussion, Mathematical insights, p. 7"
+   "state": "solved",
+   "at": "Discussion, Mathematical insights, p. 7",
+   "answer": "From quartet concordance factors under the network coalescent, where the hybrid node can be placed in a level-1 network is settled for every cycle size: never for 2-cycles, only for some parameter values for 3-cycles, and always (generically) for cycles of five or more nodes.",
+   "by": [
+    {
+     "title": "Identifiability of Level-1 Species Networks from Gene Tree Quartets",
+     "url": "https://doi.org/10.1007/s11538-024-01339-4",
+     "authors": "Elizabeth S. Allman, Hector Baños, Marina Garrote-Lopez, John A. Rhodes",
+     "year": "2024",
+     "shows": "Theorem 19 gives the complete answer from quartet concordance factors for binary level-1 networks with generic parameters: 2-cycles are not identifiable, the hybrid node of a 3-cycle is identifiable on some positive-measure parameter sets and not on others (and never when it has a single descendant taxon in a (1,1,n-2) partition), the hybrid node of a 4-cycle is identifiable except for a (1,1,1,1) partition, and the hybrid node of any larger cycle is identifiable."
+    }
+   ]
   },
   {
    "id": "tiley2023.3",
    "text": "Question 1: for an n-taxon semi-directed level-1 network with one hybridization event producing a 3-node cycle, are the three rotations N1, N2, N3 (placements of the hybrid node in the cycle) generically identifiable?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Discussion, Mathematical insights, Question 1, p. 9"
+   "state": "solved",
+   "at": "Discussion, Mathematical insights, Question 1, p. 9",
+   "answer": "No: from quartet concordance factors the three rotations of a 3-cycle are not generically identifiable. On one set of parameters of positive measure the hybrid node can be located, and on another it cannot. When the hybrid node sits above a single taxon of a (1,1,n-2) partition, the network cannot be told apart from the rotation with the other single taxon below the hybrid node, nor from the network with the cycle contracted to a node.",
+   "by": [
+    {
+     "title": "Identifiability of Level-1 Species Networks from Gene Tree Quartets",
+     "url": "https://doi.org/10.1007/s11538-024-01339-4",
+     "authors": "Elizabeth S. Allman, Hector Baños, Marina Garrote-Lopez, John A. Rhodes",
+     "year": "2024",
+     "shows": "Shows that the three placements of the hybrid node in a 3-cycle have the same ideal of concordance-factor invariants (Corollary 13), gives an explicit pair of placements with identical concordance factors (Example 1), and proves that each placement is distinguishable on one positive-measure parameter set and indistinguishable on another (Theorem 10, Theorem 19), so the rotations are not generically identifiable."
+    },
+    {
+     "title": "Semialgebraic Conditions for Identifying Triangles in Phylogenetic Networks",
+     "url": "https://arxiv.org/abs/2606.26673",
+     "authors": "Bryan Currie, Aviva K. Englander, Jose A. Esparza-Lozano, Elizabeth Gross, Max Hill, Colby Long, Devon Olds, Kawika O'Connor, Udani Ranasinghe, Christin Sum",
+     "year": "2026",
+     "shows": "For sequence data under the Jukes-Cantor model, describes the three 3-leaf triangle network models semialgebraically and shows that their intersections and differences are full-dimensional, so the triangle orientation is neither identifiable nor generically identifiable there either."
+    }
+   ]
   },
   {
    "id": "tiley2023.4",
    "text": "Study the identifiability of semi-directed phylogenetic networks of level higher than one, to which all existing identifiability studies are restricted.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Discussion, Mathematical insights, p. 9"
+   "state": "partial",
+   "at": "Discussion, Mathematical insights, p. 9",
+   "answer": "Identifiability reaches beyond level 1 for some classes: galled tree-child networks of any level from concordance factors, outer-labeled planar galled level-2 networks up to a canonical form from displayed quartets, and strongly tree-child triangle-free level-2 networks under Jukes-Cantor (preprint). At every level the tree of blobs is identifiable, and so is the circular order around each outer-labeled planar blob. General networks of higher level are not covered.",
+   "by": [
+    {
+     "title": "Beyond Level-1: Identifiability of a Class of Galled Tree-Child Networks",
+     "url": "https://doi.org/10.1007/s11538-025-01545-8",
+     "authors": "Elizabeth S. Allman, Cécile Ané, Hector Baños, John A. Rhodes",
+     "year": "2025",
+     "shows": "Proves identifiability from quartet concordance factors for large classes of galled tree-child semidirected networks, including non-planar networks of any level."
+    },
+    {
+     "title": "Distinguishing Phylogenetic Level-2 Networks with Quartets and Inter-Taxon Quartet Distances",
+     "url": "https://doi.org/10.1007/s11538-025-01549-4",
+     "authors": "Niels Holtgrefe, Elizabeth S. Allman, Hector Baños, Leo van Iersel, Vincent Moulton, John A. Rhodes, Kristina Wicke",
+     "year": "2025",
+     "shows": "Characterizes exactly which features of outer-labeled planar galled level-2 semidirected networks are identifiable from displayed quartets, giving identifiability of a canonical form under any model where displayed quartets are identifiable."
+    },
+    {
+     "title": "Identifiability of Phylogenetic Level-2 Networks under the Jukes-Cantor Model",
+     "url": "https://doi.org/10.1101/2025.04.18.649493",
+     "authors": "Aviva K. Englander, Martin Frohn, Elizabeth Gross, Niels Holtgrefe, Leo van Iersel, Mark Jones, Seth Sullivant",
+     "year": "2025",
+     "shows": "Proves generic identifiability under the Jukes-Cantor model of binary semidirected level-2 networks that are triangle-free and strongly tree-child, and identifiability of the tree of blobs for networks of any level."
+    },
+    {
+     "title": "Identifying circular orders for blobs in phylogenetic networks",
+     "url": "https://doi.org/10.1016/j.aam.2024.102804",
+     "authors": "John A. Rhodes, Hector Baños, Jingcheng Xu, Cécile Ané",
+     "year": "2025",
+     "shows": "Proves that the circular order of each outer-labeled planar blob, of any level, is identifiable from several data types."
+    }
+   ]
   },
   {
    "id": "tiley2023.5",
@@ -3020,21 +3106,68 @@
    "text": "The tree of blobs is conjectured to be identifiable from many other data types, such as distance sets, the logdet distance and other distances.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 1 (Introduction), p. 4"
+   "state": "partial",
+   "at": "Section 1 (Introduction), p. 4",
+   "answer": "The tree of blobs is known to be identifiable from quartet concordance factors under the network coalescent, from Jukes-Cantor and Kimura 2-parameter sequence data (preprint), and from logDet distances on ultrametric networks with generic parameters, which give its rooted form. Distance sets, and logDet distances on networks that are not ultrametric, are not covered.",
+   "by": [
+    {
+     "title": "Identifying circular orders for blobs in phylogenetic networks",
+     "url": "https://doi.org/10.1016/j.aam.2024.102804",
+     "authors": "John A. Rhodes, Hector Baños, Jingcheng Xu, Cécile Ané",
+     "year": "2025",
+     "shows": "Corollary 6.12 proves that the reduced rooted tree of blobs of a binary ultrametric network with generic parameters is identifiable from logDet distances (under the displayed-tree and coalescent models, with a no-anomaly assumption for the independent-inheritance coalescent), and Proposition 6.2 proves the unrooted tree of blobs of binary outer-labeled planar networks identifiable from average distances under coalescent gene tree models."
+    },
+    {
+     "title": "The Tree of Blobs of a Species Network: Identifiability Under the Coalescent",
+     "url": "https://doi.org/10.1007/s00285-022-01838-9",
+     "authors": "Elizabeth S. Allman, Hector Baños, Jonathan D. Mitchell, John A. Rhodes",
+     "year": "2023",
+     "shows": "Proves that most features of the unrooted tree of blobs of any species network are identifiable from gene quartet concordance factors under the network coalescent."
+    },
+    {
+     "title": "Identifiability of Phylogenetic Level-2 Networks under the Jukes-Cantor Model",
+     "url": "https://doi.org/10.1101/2025.04.18.649493",
+     "authors": "Aviva K. Englander, Martin Frohn, Elizabeth Gross, Niels Holtgrefe, Leo van Iersel, Mark Jones, Seth Sullivant",
+     "year": "2025",
+     "shows": "Proves that the tree of blobs of any binary semidirected network is identifiable from site-pattern distributions under the Jukes-Cantor and Kimura 2-parameter models."
+    }
+   ]
   },
   {
    "id": "xu2023.4",
    "text": "Characterize the general properties a distance function must satisfy for the distance split tree derived from it to identify a relevant refinement of the network's tree of blobs.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 1 (Introduction), p. 4"
+   "state": "partial",
+   "at": "Section 1 (Introduction), p. 4",
+   "answer": "The distance split tree depends on a distance only through which quartet splits satisfy the four-point condition. A distance that satisfies it across every cut edge, and has a single largest sum of pairs on every four taxa spanning a 4-blob, gives the reduced tree of blobs. Average distances under several gene tree models have this property on binary outer-labeled planar networks. No general characterization of the distances that work has been given.",
+   "by": [
+    {
+     "title": "Identifying circular orders for blobs in phylogenetic networks",
+     "url": "https://doi.org/10.1016/j.aam.2024.102804",
+     "authors": "John A. Rhodes, Hector Baños, Jingcheng Xu, Cécile Ané",
+     "year": "2025",
+     "shows": "Shows that the distance split tree depends on a distance only through which quartet splits satisfy the four-point condition, and proves (Propositions 6.1 and 6.2) that any distance whose sums of pairs on a 4-taxon set with a 4-blob have a single largest entry yields the reduced tree of blobs for binary outer-labeled planar networks, verifying this for average distances under displayed-tree and coalescent gene tree models."
+    }
+   ]
   },
   {
    "id": "xu2023.5",
    "text": "Conjecture 9: for any metric semidirected network N, there is a semidirected network of level at most that of N with the same average distances whose tree of blobs is the distance split tree reconstructed from those distances.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 2.3 (Main results), Conjecture 9, p. 16"
+   "state": "partial",
+   "at": "Section 2.3 (Main results), Conjecture 9, p. 16",
+   "answer": "Beyond level 1, the conjecture holds for binary outer-labeled planar networks of any level with positive tree edge lengths: there the distance split tree is the network's own reduced tree of blobs, once 2-blobs are replaced by edges, which keeps average distances. It is open for networks that are not outer-labeled planar or not binary.",
+   "by": [
+    {
+     "title": "Identifying circular orders for blobs in phylogenetic networks",
+     "url": "https://doi.org/10.1016/j.aam.2024.102804",
+     "authors": "John A. Rhodes, Hector Baños, Jingcheng Xu, Cécile Ané",
+     "year": "2025",
+     "shows": "Proposition 6.2 proves that for binary outer-labeled planar networks of any level the distance split tree from average distances equals the reduced tree of blobs, which gives Conjecture 9 for that class (with 2-blobs replaced by edges, which keeps average distances)."
+    }
+   ]
   },
   {
    "id": "xu2023.6",
@@ -3089,14 +3222,50 @@
    "text": "Under the Jukes-Cantor model, does every strict level-k semi-directed trinet (k > 0) without trivial parameter values satisfy the trinet inequality q011 q101 q110 − q111^2 > 0, which the authors prove only for level 2, case by case, so that tree-like and network-like evolution can be told apart at every level?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 2.4, Conjecture 2.28, p. 21; announced in Section 1, p. 5"
+   "state": "claimed",
+   "at": "Section 2.4, Conjecture 2.28, p. 21; announced in Section 1, p. 5",
+   "answer": "A 2026 preprint proves the trinet inequality under Jukes-Cantor for trinets of every level that have a reticulated 3-blob (after suppressing 2-blobs), so every such trinet can be told apart from the 3-leaf star tree. It has not yet appeared in a journal.",
+   "by": [
+    {
+     "title": "On Tree-Network Distinguishability and Full Identifiability of Phylogenetic Networks",
+     "url": "https://arxiv.org/abs/2607.12919",
+     "authors": "Jari Brits, Niels Holtgrefe, Leo van Iersel, Samuel Martin",
+     "year": "2026",
+     "shows": "Lemma 5.5 proves under the Jukes-Cantor model, on parameters with non-trivial mixing, that the polynomial q_ACC q_CAC q_CCA - q_AAA q_TCG^2 is zero on 3-star trees and strictly positive on every trinet with a non-trivial 3-blob, of any level, and states that this positively answers the conjecture."
+    }
+   ]
   },
   {
    "id": "englander2025.2",
    "text": "Prove identifiability of level-2 and higher-level networks for classes broader than the strongly tree-child, triangle-free level-2 networks treated here (beyond level 2 this will likely need improved algebraic tools, since level-3 networks are not encoded by their quarnets and would require analysing many level-3 quinnets).",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 4 (Discussion), pp. 28–29"
+   "state": "partial",
+   "at": "Section 4 (Discussion), pp. 28–29",
+   "answer": "Some classes beyond strongly tree-child, triangle-free level-2 networks are covered: outer-labeled planar galled level-2 networks up to a canonical form under Jukes-Cantor and Kimura 2-parameter, and, in a preprint, a class of galled tree-child networks of any level under Jukes-Cantor. Level-3 networks are encoded by their quinnets, the combinatorial step needed beyond level 2. Identifiability for broad classes of level-2 and higher networks is open.",
+   "by": [
+    {
+     "title": "Distinguishing Phylogenetic Level-2 Networks with Quartets and Inter-Taxon Quartet Distances",
+     "url": "https://doi.org/10.1007/s11538-025-01549-4",
+     "authors": "Niels Holtgrefe, Elizabeth S. Allman, Hector Baños, Leo van Iersel, Vincent Moulton, John A. Rhodes, Kristina Wicke",
+     "year": "2025",
+     "shows": "Characterizes the canonical form of outer-labeled planar galled level-2 networks that displayed quartets determine; combined with the source's quartet distinguishability, this canonical form is identifiable under the Jukes-Cantor and K2P models for a class that need not be strongly tree-child."
+    },
+    {
+     "title": "On Tree-Network Distinguishability and Full Identifiability of Phylogenetic Networks",
+     "url": "https://arxiv.org/abs/2607.12919",
+     "authors": "Jari Brits, Niels Holtgrefe, Leo van Iersel, Samuel Martin",
+     "year": "2026",
+     "shows": "Notes that its level-k trinet inequality, with the source's quartet distinguishability, verifies the hypotheses of Allman et al. (2025) and so gives identifiability under Jukes-Cantor for a class of galled tree-child networks of arbitrary level."
+    },
+    {
+     "title": "Encoding level-3 semi-directed phylogenetic networks by quarnets and quinnets",
+     "url": "https://arxiv.org/abs/2610.07855",
+     "authors": "Niels Holtgrefe, Katharina T. Huber, Leo van Iersel, Vincent Moulton",
+     "year": "2026",
+     "shows": "Proves that level-3 semidirected networks are encoded by their quinnets and by their quarnets except for a single obstruction, the combinatorial step the source names as needed beyond level 2."
+    }
+   ]
   },
   {
    "id": "englander2025.3",
@@ -3205,7 +3374,25 @@
    "text": "Is exact mixed branch repulsion (a mixture of branch-length sets on one quartet topology giving exactly the site pattern frequencies of a tree of another topology) an issue for any nontrivial model on four states?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Final section (before the Acknowledgements), p. 771"
+   "state": "partial",
+   "at": "Final section (before the Acknowledgements), p. 771",
+   "answer": "Not for small mixtures: on four states, a mixture of two or three classes on one tree, under any continuous-time model and even with a different process in each class, never gives exactly the distribution of a tree of another topology whose internal branches have positive length. Under Jukes-Cantor and Kimura 2-parameter, no mixture on one binary tree does, whatever the number of classes. For mixtures of four or more classes under other four-state models the question is open, and parameter counts suggest such mixtures can mimic another tree.",
+   "by": [
+    {
+     "title": "When Do Phylogenetic Mixture Models Mimic Other Phylogenetic Models?",
+     "url": "https://doi.org/10.1093/sysbio/sys064",
+     "authors": "Elizabeth S. Allman, John A. Rhodes, Seth Sullivant",
+     "year": "2012",
+     "shows": "Theorem 1 proves that under the general continuous-time model on k states a mixture of k-1 classes on one tree never gives the distribution of a single tree of another topology (unless the first refines the second), so on 4 states no 2- or 3-class mixture with positive branch lengths can mimic another tree, and the 2-state examples cannot be carried over to DNA models."
+    },
+    {
+     "title": "Identifiability of Two-Tree Mixtures for Group-Based Models",
+     "url": "https://doi.org/10.1109/TCBB.2010.79",
+     "authors": "Elizabeth S. Allman, Sonja Petrović, John A. Rhodes, Seth Sullivant",
+     "year": "2011",
+     "shows": "Proves the tree parameters of two-tree mixtures identifiable under the Jukes-Cantor and K2P models, with generic identifiability results for K3P mixtures on one tree."
+    }
+   ]
   },
   {
    "id": "matsen2007.2",
@@ -3459,14 +3646,36 @@
    "text": "Conjecture 5.1: for any phylogenetic [n]-trees T1, …, Tr with n ≥ 3, any abelian group G and B ⊂ Aut(G), the join variety V_T1^(G,B) ∗ ··· ∗ V_Tr^(G,B) has the expected dimension (is nondefective), the bound n ≥ 2r + 5 of Theorem 1.1 reflecting only the proof technique; settling the cases n < 2r + 5 is expected to need different proof techniques.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5 (Improved Bounds for Special Cases), Conjecture 5.1, p. 332; closing paragraph of Section 5.2, p. 334"
+   "state": "partial",
+   "at": "Section 5 (Improved Bounds for Special Cases), Conjecture 5.1, p. 332; closing paragraph of Section 5.2, p. 334",
+   "answer": "The conjecture is open in general. Under JC, K2P and K3P it holds for mixtures of binary trees that all have a vertex splitting the leaves into the same three parts, when the two larger parts have at least k leaves each, there are at least 2k+1 leaves, and the number of trees is at most 2^(k-1)-k+1: a later identifiability theorem implies the expected dimension there (a consequence that paper does not state itself).",
+   "by": [
+    {
+     "title": "Identifiability of Large Phylogenetic Mixtures for Many Phylogenetic Model Structures",
+     "url": "https://doi.org/10.1007/s11538-026-01782-5",
+     "authors": "Bryson Kagy, Seth Sullivant",
+     "year": "2026",
+     "shows": "Proves that for the JC, K2P, K3P and strand symmetric models the tree and numerical parameters of r-class mixtures are generically identifiable whenever all r trees share a vertex inducing the same leaf tripartition A|B|C with #B >= k, n >= 2k+1 and r <= 2^(k-1)-k+1 (Lemmas 7.5, 7.8); generic identifiability of the numerical parameters forces the corresponding join variety to have the expected dimension, including cases with n < 2r+5 (e.g. r=3, n=9; r=5, n=9)."
+    }
+   ]
   },
   {
    "id": "banos2019-dimensions.2",
    "text": "Do the 3-tree secant varieties for 9-leaf trees and the 2-tree joins for pairs of 7-leaf trees have the expected dimension under the JC, K2P and K3P models, the cases the computations could not complete?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5.2 (Trees with Few Leaves), Propositions 5.4 and 5.5 and Remark 3, p. 334"
+   "state": "partial",
+   "at": "Section 5.2 (Trees with Few Leaves), Propositions 5.4 and 5.5 and Remark 3, p. 334",
+   "answer": "Some of the uncomputed cases now follow from a later identifiability theorem: 9-leaf trees with a 4|4|1 vertex for the third secant and 7-leaf pairs sharing a 3|3|1 vertex for the 2-tree join, under JC, K2P and K3P; the remaining trees and pairs have not been checked.",
+   "by": [
+    {
+     "title": "Identifiability of Large Phylogenetic Mixtures for Many Phylogenetic Model Structures",
+     "url": "https://doi.org/10.1007/s11538-026-01782-5",
+     "authors": "Bryson Kagy, Seth Sullivant",
+     "year": "2026",
+     "shows": "Its identifiability theorem (r <= 2^(k-1)-k+1, n >= 2k+1, shared tripartition with #B >= k) gives generic identifiability of the numerical parameters, hence the expected dimension, for JC, K2P and K3P third secants of 9-leaf trees having a vertex with leaf tripartition sizes 4,4,1 (r=3, k=4), and for joins of two 7-leaf trees sharing a vertex with tripartition sizes 3,3,1 (r=2, k=3)."
+    }
+   ]
   }
  ],
  "lean4-phylo-algebraic/yourdkhani2021": [
@@ -3650,7 +3859,25 @@
    "text": "Are current models of sequence evolution adequate?",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Introduction, first paragraph, p. 78"
+   "state": "partial",
+   "at": "Introduction, first paragraph, p. 78",
+   "answer": "Large surveys of empirical data find that the standard stationary, reversible and homogeneous models are rejected for a sizeable share of partitions and loci, and that the inferred tree often changes when those partitions are removed; so the answer is often no, though there is no general verdict.",
+   "by": [
+    {
+     "title": "The Prevalence and Impact of Model Violations in Phylogenetic Analysis",
+     "url": "https://doi.org/10.1093/gbe/evz193",
+     "authors": "Suha Naser-Khdour, Bui Quang Minh, Wenqi Zhang, Eric A. Stone, Robert Lanfear",
+     "year": "2019",
+     "shows": "Across 35 empirical partitioned data sets, about a quarter of partitions reject the stationarity, reversibility and homogeneity assumptions of standard models, and in a quarter of data sets the tree changes significantly when those partitions are removed."
+    },
+    {
+     "title": "Differences in Performance among Test Statistics for Assessing Phylogenomic Model Adequacy",
+     "url": "https://doi.org/10.1093/gbe/evy094",
+     "authors": "David A. Duchene, Sebastian Duchene, Simon Y. W. Ho",
+     "year": "2018",
+     "shows": "Calibrates posterior-predictive adequacy tests for substitution models and, on three phylogenomic data sets, finds frequent rejection of the standard models for loci whose topologies are imprecise and likely inaccurate."
+    }
+   ]
   },
   {
    "id": "holland2013.2",
