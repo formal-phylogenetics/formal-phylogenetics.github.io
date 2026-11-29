@@ -6442,7 +6442,18 @@
    "text": "Find an objective method to compare the fit of mixture models with that of partitioned models on a given alignment.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Discussion, p. 10"
+   "state": "partial",
+   "at": "Discussion, p. 10",
+   "answer": "Partition and mixture models can be compared on one alignment by a marginal AIC for the partition model, a conditional AIC for the mixture model, or a model with mixtures within partitions that nests both. Which to use depends on the goal, the conditional AIC depends on the partitioning scheme and so is awkward for models with different partitions, and subtracting the parameter count is not justified by theory in general, so the comparison is not settled.",
+   "by": [
+    {
+     "title": "Comparing Partition and Mixture Models with Akaike Information Criteria",
+     "url": "https://doi.org/10.1093/sysbio/syag013",
+     "authors": "Edward Susko, Robert Lanfear, Andrew J. Roger",
+     "year": "2026",
+     "shows": "Shows that AIC values of partition and mixture models are not comparable because partition models use conditional and mixture models marginal site probabilities, and proposes three general corrections (a marginal AIC for partition models, a conditional AIC for mixture models, and a mixtures-within-partitions model nesting both)."
+    }
+   ]
   }
  ],
  "lean4-phylo-gene-tree/ren2026": [
@@ -6520,7 +6531,32 @@
    "text": "Does Felsenstein's maximum likelihood method of topology estimation, whose likelihood changes functional form with the topology so that the usual regularity conditions fail, share all the asymptotic properties (especially efficiency) of maximum likelihood estimators of parameters?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Introduction, pp. 304–305"
+   "state": "partial",
+   "at": "Introduction, pp. 304–305",
+   "answer": "Consistency of ML tree estimation is established. Later work shows that the sequence length ML needs matches the information-theoretic lower bound up to constants for symmetric models, gives large-sample approximations to the probability that ML recovers the correct tree, and proves convergence rates for a regularized ML estimator. No result shows that ML topology estimation is asymptotically efficient in the classical sense.",
+   "by": [
+    {
+     "title": "Phase transition in the sample complexity of likelihood-based phylogeny inference",
+     "url": "https://doi.org/10.1007/s00440-017-0793-x",
+     "authors": "Sebastien Roch, Allan Sly",
+     "year": "2017",
+     "shows": "Proves that the sequence length maximum likelihood needs to recover the tree matches the information-theoretic lower bound up to constants for symmetric models (logarithmic in the number of tips below the Kesten-Stigum threshold), an optimality property of ML topology estimation."
+    },
+    {
+     "title": "Large Sample Approximations of Probabilities of Correct Evolutionary Tree Estimation and Biases of Maximum Likelihood Estimation",
+     "url": "https://doi.org/10.2202/1544-6115.1626",
+     "authors": "Edward Susko",
+     "year": "2011",
+     "shows": "Develops an asymptotic framework for the probability that ML recovers the correct topology when one split is poorly resolved, and finds that ML has a long-branch-repels bias."
+    },
+    {
+     "title": "Consistency and Convergence Rate of Phylogenetic Inference via Regularization",
+     "url": "https://doi.org/10.1214/17-aos1592",
+     "authors": "Vu Dinh, Lam Si Tung Ho, Marc A. Suchard, Frederick A. Matsen IV",
+     "year": "2018",
+     "shows": "Noting that standard theory does not apply to phylogenies, proves consistency and convergence rates for (penalized) maximum likelihood estimates of tree topology and branch lengths."
+    }
+   ]
   },
   {
    "id": "rannala1996.2",
@@ -6534,7 +6570,25 @@
    "text": "Is the insensitivity of the posterior probabilities of trees to the branching rate λ of the Yule prior due to the small number of species studied, or is it a general property of the method?",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Discussion, Prior Distribution of Phylogenies, p. 309"
+   "state": "partial",
+   "at": "Discussion, Prior Distribution of Phylogenies, p. 309",
+   "answer": "Later work by the same authors, using exponential priors on internal branch lengths rather than the birth-death prior, shows in simulation and on a large empirical data set that tree and clade posteriors are sensitive to the prior on internal branch lengths; in large data sets the sensitive range shrinks to priors that favour very short internal branches. No study revisits the effect of the Yule branching rate itself on tree posteriors with many species.",
+   "by": [
+    {
+     "title": "Branch-Length Prior Influences Bayesian Posterior Probability of Phylogeny",
+     "url": "https://doi.org/10.1080/10635150590945313",
+     "authors": "Ziheng Yang, Bruce Rannala",
+     "year": "2005",
+     "shows": "Through simulation and analyses of larger empirical data sets, shows that posterior probabilities of trees and clades are sensitive to the prior on internal branch lengths, with the sensitive range shrinking toward very small prior means in large data sets."
+    },
+    {
+     "title": "Fair-Balance Paradox, Star-tree Paradox, and Bayesian Phylogenetics",
+     "url": "https://doi.org/10.1093/molbev/msm081",
+     "authors": "Ziheng Yang",
+     "year": "2007",
+     "shows": "In the three-species case, finds the posterior tree probabilities to be very sensitive to the prior on the internal branch length."
+    }
+   ]
   },
   {
    "id": "rannala1996.4",
@@ -6670,14 +6724,85 @@
    "text": "Why do Bayesian posterior clade probabilities tend to exceed nonparametric bootstrap support values: does the bootstrap measure something qualitatively different, is it more robust, or do posterior probabilities lead to overconfidence?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Unsolved Problems, 'Bootstrap Values and Posterior Probabilities', p. 683"
+   "state": "partial",
+   "at": "Unsolved Problems, 'Bootstrap Values and Posterior Probabilities', p. 683",
+   "answer": "The two measures are known to answer different questions: under a correct model posterior probabilities are calibrated probabilities of correctness while the bootstrap is conservative, and under misspecification Bayesian support becomes polarized and overconfident, more so than the bootstrap. This is a substantial but partial account, built from simulations, heuristics and asymptotics in simple settings.",
+   "by": [
+    {
+     "title": "Frequentist Properties of Bayesian Posterior Probabilities of Phylogenetic Trees Under Simple and Complex Substitution Models",
+     "url": "https://doi.org/10.1080/10635150490522629",
+     "authors": "John P. Huelsenbeck, Bruce Rannala",
+     "year": "2004",
+     "shows": "Simulations show that the posterior probability of a tree is the probability it is correct when the model is correct, that bootstrap proportions do not have this meaning, and that posterior probabilities are more sensitive than the bootstrap to model misspecification."
+    },
+    {
+     "title": "Bayesian support is larger than bootstrap support in phylogenetic inference: a mathematical argument",
+     "url": "https://doi.org/10.1093/imammb/dqm008",
+     "authors": "Tom Britton, Bodil Svennblad, Per Erixon, Bengt Oxelman",
+     "year": "2007",
+     "shows": "Gives a heuristic mathematical argument, via marginal versus profile likelihoods, for why posterior probabilities systematically exceed bootstrap support."
+    },
+    {
+     "title": "On the Distributions of Bootstrap Support and Posterior Distributions for a Star Tree",
+     "url": "https://doi.org/10.1080/10635150802302468",
+     "authors": "Edward Susko",
+     "year": "2008",
+     "shows": "Derives the limiting distributions of bootstrap support and posterior probabilities for a four-taxon star tree, showing posterior probabilities are much more likely than bootstrap support to be large for a wrong resolution."
+    },
+    {
+     "title": "Bayesian selection of misspecified models is overconfident and may cause spurious posterior probabilities for phylogenetic trees",
+     "url": "https://doi.org/10.1073/pnas.1712673115",
+     "authors": "Ziheng Yang, Tianqi Zhu",
+     "year": "2018",
+     "shows": "Shows that when competing trees are equally wrong, Bayesian model selection becomes polarized in large data sets, a likely cause of spuriously high posterior probabilities."
+    },
+    {
+     "title": "The Asymptotic Behavior of Bootstrap Support Values in Molecular Phylogenetics",
+     "url": "https://doi.org/10.1093/sysbio/syaa100",
+     "authors": "Jun Huang, Yuting Liu, Tianqi Zhu, Ziheng Yang",
+     "year": "2020",
+     "shows": "Shows that bootstrap support for misspecified, equally wrong trees fluctuates without the polarized behaviour of posterior probabilities, explaining why the bootstrap is more conservative."
+    }
+   ]
   },
   {
    "id": "huelsenbeck2002-potential.3",
    "text": "Is Bayesian phylogenetic analysis more sensitive than other methods, such as maximum likelihood, to model misspecification?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Unsolved Problems, 'Bootstrap Values and Posterior Probabilities', p. 684"
+   "state": "partial",
+   "at": "Unsolved Problems, 'Bootstrap Values and Posterior Probabilities', p. 684",
+   "answer": "Several simulation and asymptotic studies find that Bayesian tree posteriors react more strongly than ML bootstrap support to an underspecified model: under severe model violation posteriors give elevated false-positive rates while the bootstrap stays conservative, and Bayesian inference has a long-branch-attraction bias that makes it less robust than ML to an incorrect model. The comparison rests on particular models and simulation settings.",
+   "by": [
+    {
+     "title": "Frequentist Properties of Bayesian Posterior Probabilities of Phylogenetic Trees Under Simple and Complex Substitution Models",
+     "url": "https://doi.org/10.1080/10635150490522629",
+     "authors": "John P. Huelsenbeck, Bruce Rannala",
+     "year": "2004",
+     "shows": "Simulations under under- and over-specified substitution models show the Bayesian method to be sensitive to underspecification, apparently more so than the ML nonparametric bootstrap."
+    },
+    {
+     "title": "Long-Branch Attraction Bias and Inconsistency in Bayesian Phylogenetics",
+     "url": "https://doi.org/10.1371/journal.pone.0007891",
+     "authors": "Bryan Kolaczkowski, Joseph W. Thornton",
+     "year": "2009",
+     "shows": "Shows by simulation, numerical and mathematical analysis that Bayesian inference has a long-branch-attraction bias absent from ML and is less robust than ML to the use of an incorrect model."
+    },
+    {
+     "title": "Survey of Branch Support Methods Demonstrates Accuracy, Power, and Robustness of Fast Likelihood-based Approximation Schemes",
+     "url": "https://doi.org/10.1093/sysbio/syr041",
+     "authors": "Maria Anisimova, Manuel Gil, Jean-François Dufayard, Christophe Dessimoz, Olivier Gascuel",
+     "year": "2011",
+     "shows": "Finds in simulations that under severe model violations Bayesian posteriors (like aLRT and aBayes) produce elevated false-positive rates, while the standard bootstrap stays conservative."
+    },
+    {
+     "title": "Bayesian selection of misspecified models is overconfident and may cause spurious posterior probabilities for phylogenetic trees",
+     "url": "https://doi.org/10.1073/pnas.1712673115",
+     "authors": "Ziheng Yang, Tianqi Zhu",
+     "year": "2018",
+     "shows": "Characterizes the asymptotic behaviour of Bayesian selection among misspecified models, which supports one of equally wrong trees with full force."
+    }
+   ]
   },
   {
    "id": "huelsenbeck2002-potential.4",
@@ -6705,7 +6830,39 @@
    "text": "How should the posterior probability distribution of trees be summarized, beyond majority-rule consensus trees, credible sets and the maximum posterior probability tree?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "A Bayesian Future, p. 685"
+   "state": "partial",
+   "at": "A Bayesian Future, p. 685",
+   "answer": "Many summaries are available: a decision-theoretic justification of the majority-rule consensus tree, Frechet means and medians in tree space, a mean for ranked trees, and credible sets built from conditional clade distributions. Recent work still describes statistics over tree space, including the basic summaries of a sample of trees, as largely unsolved, with no single conventional method.",
+   "by": [
+    {
+     "title": "A Justification for Reporting the Majority-Rule Consensus Tree in Bayesian Phylogenetics",
+     "url": "https://doi.org/10.1080/10635150802422308",
+     "authors": "Mark T. Holder, Jeet Sukumaran, Paul O. Lewis",
+     "year": "2008",
+     "shows": "Shows that the majority-rule consensus tree is the Bayes estimator under a loss that is linear in wrong and missing clades and penalizes wrong clades more."
+    },
+    {
+     "title": "Point estimates in phylogenetic reconstructions",
+     "url": "https://doi.org/10.1093/bioinformatics/btu461",
+     "authors": "Philipp Benner, Miroslav Bačák, Pierre-Yves Bourguignon",
+     "year": "2014",
+     "shows": "Defines and computes the posterior Fréchet mean, geometric median and variance in BHV tree space as summaries of a posterior sample."
+    },
+    {
+     "title": "Bayesian credible sets for phylogenetic tree topologies with applications to coverage analysis and cross-model comparison",
+     "url": "https://doi.org/10.1093/molbev/msag141",
+     "authors": "Jonathan Klawitter, Alexei J. Drummond",
+     "year": "2026",
+     "shows": "Builds credible sets of topologies from conditional clade distributions, usable for diffuse posteriors where sampled trees are unique."
+    },
+    {
+     "title": "Estimating the mean in the space of ranked phylogenetic trees",
+     "url": "https://doi.org/10.1093/bioinformatics/btae514",
+     "authors": "Lars Berling, Lena Collienne, Alex Gavryushkin",
+     "year": "2024",
+     "shows": "Proposes a mean for ranked trees while stating that statistics over tree space, including the most basic summaries, remain largely unsolved."
+    }
+   ]
   }
  ],
  "lean4-phylo-gene-tree/mrbayes3": [
@@ -6714,7 +6871,25 @@
    "text": "Is the computational cost of Bayesian MCMC analysis under a parameter-rich mixed (partitioned) model much worse than under a homogeneous model for the same data set, given that each generation is faster but each parameter is visited more rarely and mixing may be slower?",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Main text, discussion of mixed models after the partitioned Metropolis–Hastings ratio, p. 1573"
+   "state": "partial",
+   "at": "Main text, discussion of mixed models after the partitioned Metropolis–Hastings ratio, p. 1573",
+   "answer": "Empirical studies found that partitioned MrBayes analyses can mix far worse than expected, getting stuck at long trees for very long runs, though better moves and priors often fix it. No systematic comparison of the cost of mixed versus homogeneous models on the same data was found.",
+   "by": [
+    {
+     "title": "Cryptic Failure of Partitioned Bayesian Phylogenetic Analyses: Lost in the Land of Long Trees",
+     "url": "https://doi.org/10.1093/sysbio/syp080",
+     "authors": "David C. Marshall",
+     "year": "2010",
+     "shows": "Shows that partitioned (mixed-model) MrBayes analyses of routine data sets can become trapped in regions of unrealistically long trees and distorted rate multipliers, failing to reach stationarity in hundreds of millions of generations while passing standard convergence diagnostics."
+    },
+    {
+     "title": "When Trees Grow Too Long: Investigating the Causes of Highly Inaccurate Bayesian Branch-Length Estimates",
+     "url": "https://doi.org/10.1093/sysbio/syp081",
+     "authors": "Jeremy M. Brown, Shannon M. Hedtke, Alan R. Lemmon, Emily Moriarty Lemmon",
+     "year": "2010",
+     "shows": "Traces such long-tree estimates to poor MCMC mixing or posterior mass at long tree lengths, and shows that a tree-scaling move and overdispersed starts restore correct sampling."
+    }
+   ]
   }
  ],
  "lean4-phylo-gene-tree/huelsenbeck2004-bayesian": [
@@ -6746,7 +6921,25 @@
    "text": "Whether there exists a method of assessing phylogenetic reliability that both gives a direct measure of reliability and is robust to violation of model assumptions; neither the nonparametric bootstrap nor the Bayesian method is one.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Recommendations, p. 911"
+   "state": "partial",
+   "at": "Recommendations, p. 911",
+   "answer": "Bagged posteriors (BayesBag), which average posterior probabilities over bootstrap resamples of the data, are a proposed compromise: theory for model selection under misspecification and an analysis of one whale data set show them more stable across models and data than ordinary posteriors, while under a correct model they are only slightly more conservative. Their calibration as probabilities that a tree is correct has not been tested for phylogenies, and the bootstrap itself can strongly support wrong trees in large misspecified data sets.",
+   "by": [
+    {
+     "title": "Reproducible Model Selection Using Bagged Posteriors",
+     "url": "https://doi.org/10.1214/21-ba1301",
+     "authors": "Jonathan H. Huggins, Jeffrey W. Miller",
+     "year": "2022",
+     "shows": "Proposes BayesBag, averaging posterior model probabilities over bootstrapped data sets, and shows theoretically and on phylogenetic tree reconstruction that it is more stable and places mass on the best trees more reliably under misspecification, while staying only slightly conservative under a correct model."
+    },
+    {
+     "title": "The Asymptotic Behavior of Bootstrap Support Values in Molecular Phylogenetics",
+     "url": "https://doi.org/10.1093/sysbio/syaa100",
+     "authors": "Jun Huang, Yuting Liu, Tianqi Zhu, Ziheng Yang",
+     "year": "2020",
+     "shows": "Shows that bootstrap support, although less polarized than posterior probabilities, still fluctuates and can strongly support wrong trees in large misspecified data sets."
+    }
+   ]
   },
   {
    "id": "huelsenbeck2004-frequentist.3",
@@ -6808,7 +7001,32 @@
    "text": "What the limiting distribution f(P1, P2, P3) of the posterior probabilities of the three rooted trees is as the number of sites n → ∞, for data simulated under the star phylogeny.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Simulation Results, 'Distribution of Posterior Probabilities in Data Sets Simulated under the Star Phylogeny', p. 460"
+   "state": "solved",
+   "at": "Simulation Results, 'Distribution of Posterior Probabilities in Data Sets Simulated under the Star Phylogeny', p. 460",
+   "answer": "The limiting distribution of the posterior tree probabilities under a star tree is non-degenerate and has been characterized, for the three-species clock case of this paper and for the four-taxon unrooted case.",
+   "by": [
+    {
+     "title": "Fair-Balance Paradox, Star-tree Paradox, and Bayesian Phylogenetics",
+     "url": "https://doi.org/10.1093/molbev/msm081",
+     "authors": "Ziheng Yang",
+     "year": "2007",
+     "shows": "Uses a Laplace expansion to compute posterior probabilities of the three rooted trees for three species with binary characters under a clock for arbitrarily large data, and characterizes their limiting distribution as n grows: they do not converge to 1/3 but vary among data sets according to that distribution."
+    },
+    {
+     "title": "On the Distributions of Bootstrap Support and Posterior Distributions for a Star Tree",
+     "url": "https://doi.org/10.1080/10635150802302468",
+     "authors": "Edward Susko",
+     "year": "2008",
+     "shows": "Obtains the limiting distribution of posterior probabilities (and bootstrap support) analytically for the four-taxon star tree, showing it is the same for any prior in large samples."
+    },
+    {
+     "title": "The Bayesian “Star Paradox” Persists for Long Finite Sequences",
+     "url": "https://doi.org/10.1093/molbev/msm028",
+     "authors": "Mike Steel, Frederick A. Matsen",
+     "year": "2007",
+     "shows": "Proves for the three-taxon rooted star tree that the probability of strong support for a resolved tree stays bounded away from zero as sequence length grows, so f(P1,P2,P3) does not degenerate at (1/3,1/3,1/3)."
+    }
+   ]
   },
   {
    "id": "yang2005.2",
@@ -6824,28 +7042,128 @@
    "text": "Does Metropolis-coupled MCMC (as used in MrBayes) succeed in avoiding the bottlenecks created by mixtures of trees? Resolving this will require more delicate and detailed mathematical analysis.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Main text, p. 2209"
+   "state": "partial",
+   "at": "Main text, p. 2209",
+   "answer": "MC3 was shown in simulation to cross the bottleneck of the original two-tree mixture, and it improves mixing between peaks on real data. No mathematical analysis of MC3 on mixtures has been found.",
+   "by": [
+    {
+     "title": "Comment on \"Phylogenetic MCMC Algorithms Are Misleading on Mixtures of Trees\"",
+     "url": "https://doi.org/10.1126/science.1123622",
+     "authors": "Fredrik Ronquist, Bret Larget, John P. Huelsenbeck, Joseph B. Kadane, Donald Simon, Paul van der Mark",
+     "year": "2006",
+     "shows": "Shows empirically that Metropolis-coupled MCMC (with standard convergence diagnostics) converges quickly on the authors' two-tree mixture example."
+    },
+    {
+     "title": "Response to Comment on \"Phylogenetic MCMC Algorithms Are Misleading on Mixtures of Trees\"",
+     "url": "https://doi.org/10.1126/science.1124180",
+     "authors": "Elchanan Mossel, Eric Vigoda",
+     "year": "2006",
+     "shows": "Acknowledges that MC3 converges quickly on the example but notes there is no theoretical or systematic evidence on which mixtures MC3 handles efficiently."
+    },
+    {
+     "title": "Quantifying MCMC Exploration of Phylogenetic Tree Space",
+     "url": "https://doi.org/10.1093/sysbio/syv006",
+     "authors": "Chris Whidden, Frederick A. Matsen IV",
+     "year": "2015",
+     "shows": "Shows on real data sets that Metropolis coupling lets chains move frequently between topological peaks that single chains rarely cross."
+    }
+   ]
   },
   {
    "id": "mossel2005.2",
    "text": "The authors expect a more general class of mixtures on which Bayesian MCMC methods fail in more subtle ways, possibly converging quickly to a distribution other than the posterior on real-world data.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Main text, p. 2209"
+   "state": "partial",
+   "at": "Main text, p. 2209",
+   "answer": "Further classes of mixtures that defeat Bayesian MCMC under a homogeneous model are known: for mixtures of trees sharing a topology but differing in branch lengths, maximum likelihood favours a wrong topology and NNI-based chains mix exponentially slowly, and a mixture on one tree can exactly reproduce the data distribution of a tree of another topology, so the posterior itself concentrates on the wrong tree. These works do not show chains converging quickly to a distribution other than the posterior, and how often such failures occur in real data is unknown.",
+   "by": [
+    {
+     "title": "Phylogeny of Mixture Models: Robustness of Maximum Likelihood and Non-Identifiable Distributions",
+     "url": "https://doi.org/10.1089/cmb.2006.0126",
+     "authors": "Daniel Štefankovič, Eric Vigoda",
+     "year": "2007",
+     "shows": "Shows for mixtures of trees sharing one topology but differing in branch lengths that ML favours a wrong topology and that NNI-based MCMC converges exponentially slowly."
+    },
+    {
+     "title": "Phylogenetic Mixtures on a Single Tree Can Mimic a Tree of Another Topology",
+     "url": "https://doi.org/10.1080/10635150701627304",
+     "authors": "Frederick A. Matsen, Mike Steel",
+     "year": "2007",
+     "shows": "Shows that a mixture of branch lengths on a single tree can exactly reproduce the site-pattern distribution of a tree of another topology, so any homogeneous-model method, Bayesian MCMC included, would converge to the wrong tree."
+    },
+    {
+     "title": "Pitfalls of Heterogeneous Processes for Phylogenetic Reconstruction",
+     "url": "https://doi.org/10.1080/10635150701245388",
+     "authors": "Daniel Štefankovič, Eric Vigoda",
+     "year": "2007",
+     "shows": "Gives examples of same-topology mixtures where ML under a homogeneous model is inconsistent and identifies models with non-identifiable mixtures."
+    }
+   ]
   },
   {
    "id": "mossel2005.3",
    "text": "How can the homogeneity of genomic data (that it comes from a single tree rather than a mixture) be verified?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Main text, p. 2209"
+   "state": "partial",
+   "at": "Main text, p. 2209",
+   "answer": "Identifiability results show that, apart from special or locally overparameterized cases, a mixture with not too many components cannot reproduce the data distribution of a single tree of another topology, so homogeneity can in principle be decided from the data. For mixtures of large and sufficiently different trees, a clustering statistic recovers the number of components without knowing the trees. Outside that regime, tests for the presence of a mixture typically require knowing the phylogeny.",
+   "by": [
+    {
+     "title": "When Do Phylogenetic Mixture Models Mimic Other Phylogenetic Models?",
+     "url": "https://doi.org/10.1093/sysbio/sys064",
+     "authors": "Elizabeth S. Allman, John A. Rhodes, Seth Sullivant",
+     "year": "2012",
+     "shows": "Proves that a mixture with not too many components and finite non-zero branch lengths cannot mimic an unmixed model on a different tree, while locally overparameterized mixtures can."
+    },
+    {
+     "title": "Phylogenetic Mixtures: Concentration of Measure in the Large-Tree Limit",
+     "url": "https://doi.org/10.1214/11-aap837",
+     "authors": "Elchanan Mossel, Sebastien Roch",
+     "year": "2012",
+     "shows": "Gives a clustering statistic that discriminates between distinct phylogenies, showing that mixtures of large, sufficiently different trees are identifiable and can be separated from data; notes that existing tests for mixtures usually need the phylogeny."
+    },
+    {
+     "title": "Identifiability of Large Phylogenetic Mixture Models",
+     "url": "https://doi.org/10.1007/s11538-011-9672-2",
+     "authors": "John A. Rhodes, Seth Sullivant",
+     "year": "2012",
+     "shows": "Proves generic identifiability of mixtures with many components on a common large tree, and of some mixtures on different trees."
+    }
+   ]
   },
   {
    "id": "mossel2005.4",
    "text": "Which phylogenetic methods can efficiently deal with data generated from mixtures of trees?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Main text, p. 2209"
+   "state": "partial",
+   "at": "Main text, p. 2209",
+   "answer": "Provably efficient methods exist for special classes (mixtures of large distinct trees, same-topology mixtures with linear tests), and mixture models are used in practice. No general efficient method for arbitrary mixtures of trees is known.",
+   "by": [
+    {
+     "title": "Phylogenetic Mixtures: Concentration of Measure in the Large-Tree Limit",
+     "url": "https://doi.org/10.1214/11-aap837",
+     "authors": "Elchanan Mossel, Sebastien Roch",
+     "year": "2012",
+     "shows": "Gives a computationally efficient algorithm, with sequence-length requirements, that reconstructs the component trees of mixtures of large and sufficiently distinct trees."
+    },
+    {
+     "title": "Phylogeny of Mixture Models: Robustness of Maximum Likelihood and Non-Identifiable Distributions",
+     "url": "https://doi.org/10.1089/cmb.2006.0126",
+     "authors": "Daniel Štefankovič, Eric Vigoda",
+     "year": "2007",
+     "shows": "Proves a duality: for models parameterized by multilinear polynomials, either mixtures are non-identifiable or linear tests exist that recover the common topology of a same-topology mixture."
+    },
+    {
+     "title": "Generalized Mixture Models for Molecular Phylogenetic Estimation",
+     "url": "https://doi.org/10.1093/sysbio/syr093",
+     "authors": "Jason Evans, Jack Sullivan",
+     "year": "2012",
+     "shows": "Implements a reversible-jump MCMC mixture model that infers as many substitution-model classes as the data require."
+    }
+   ]
   }
  ],
  "lean4-phylo-gene-tree/lewis2005": [
@@ -6854,7 +7172,32 @@
    "text": "In phylogenetic inference that excludes polytomous topologies, the posterior probabilities of particular resolutions of a polytomous true topology become more unpredictable as sequence length increases, as the marginal posterior does in the coin-flipping analogue.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "The Nature of the Problem, p. 243"
+   "state": "solved",
+   "at": "The Nature of the Problem, p. 243",
+   "answer": "For the star tree on three taxa (rooted, under a clock) and on four taxa (unrooted), the posterior probabilities of the resolutions do not settle at equal values as sequences lengthen but keep a non-degenerate limiting distribution, so with probability bounded away from zero one resolution receives posterior probability near one. Kolaczkowski and Thornton's (2006) contrary conclusion from infinite-data computations does not carry over to long finite sequences.",
+   "by": [
+    {
+     "title": "The Bayesian “Star Paradox” Persists for Long Finite Sequences",
+     "url": "https://doi.org/10.1093/molbev/msm028",
+     "authors": "Mike Steel, Frederick A. Matsen",
+     "year": "2007",
+     "shows": "Proves for the three-taxon star tree that, under a broad class of priors, the probability that a resolved tree receives posterior support near one stays above a positive constant as the sequence length goes to infinity."
+    },
+    {
+     "title": "On the Distributions of Bootstrap Support and Posterior Distributions for a Star Tree",
+     "url": "https://doi.org/10.1080/10635150802302468",
+     "authors": "Edward Susko",
+     "year": "2008",
+     "shows": "Obtains the limiting distributions of posterior probabilities for the four-taxon star tree, confirming theoretically that a resolution often receives a very large posterior probability for arbitrarily long sequences."
+    },
+    {
+     "title": "Fair-Balance Paradox, Star-tree Paradox, and Bayesian Phylogenetics",
+     "url": "https://doi.org/10.1093/molbev/msm081",
+     "authors": "Ziheng Yang",
+     "year": "2007",
+     "shows": "Shows that as data size grows the posterior probabilities of the three resolutions do not approach 1/3 but follow a non-degenerate limiting distribution."
+    }
+   ]
   }
  ],
  "lean4-phylo-gene-tree/mossel2006": [
@@ -6863,7 +7206,18 @@
    "text": "Does exponentially slow mixing of the phylogenetic Markov chains hold for a much more general class of mixture distributions and for trees with more leaves than five? Beyond trivial extensions this is generally unknown.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 1.1, Remark 2, p. 2220"
+   "state": "partial",
+   "at": "Section 1.1, Remark 2, p. 2220",
+   "answer": "Torpid mixing is known for a second class of five-leaf mixtures (same topology, different branch lengths). Whether it holds for broad classes of mixtures and larger trees remains unknown.",
+   "by": [
+    {
+     "title": "Phylogeny of Mixture Models: Robustness of Maximum Likelihood and Non-Identifiable Distributions",
+     "url": "https://doi.org/10.1089/cmb.2006.0126",
+     "authors": "Daniel Štefankovič, Eric Vigoda",
+     "year": "2007",
+     "shows": "Extends exponentially slow mixing of NNI-based chains to five-leaf mixtures of two trees sharing the same topology but differing in branch lengths."
+    }
+   ]
   },
   {
    "id": "mossel2006.2",
@@ -6891,14 +7245,36 @@
    "text": "Prove a positive result: is there a class of trees for which fast convergence to the stationary distribution can be proved when the data are generated by a tree in this class?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 3 (Future directions), p. 2233"
+   "state": "solved",
+   "at": "Section 3 (Future directions), p. 2233",
+   "answer": "Yes: when all branch lengths of the generating tree are sufficiently short and there are enough characters, an SPR-based chain provably converges quickly.",
+   "by": [
+    {
+     "title": "Fast Convergence of Markov Chain Monte Carlo Algorithms for Phylogenetic Reconstruction with Homogeneous Data on Closely Related Species",
+     "url": "https://doi.org/10.1137/100790550",
+     "authors": "Daniel Štefankovič, Eric Vigoda",
+     "year": "2011",
+     "shows": "Proves that for data generated by any single tree whose branch lengths are all sufficiently short, with enough characters, the heat-bath SPR Markov chain mixes in at most 50n steps, a rapid-mixing result for a class of generating trees."
+    }
+   ]
   },
   {
    "id": "mossel2006.6",
    "text": "If the data are generated by a single tree, do the phylogenetic Markov chains always converge quickly to their stationary distribution?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 3 (Future directions), p. 2233"
+   "state": "partial",
+   "at": "Section 3 (Future directions), p. 2233",
+   "answer": "Fast convergence is proved for single-tree data when all branches are short. Whether chains always mix quickly for data from an arbitrary single tree remains open.",
+   "by": [
+    {
+     "title": "Fast Convergence of Markov Chain Monte Carlo Algorithms for Phylogenetic Reconstruction with Homogeneous Data on Closely Related Species",
+     "url": "https://doi.org/10.1137/100790550",
+     "authors": "Daniel Štefankovič, Eric Vigoda",
+     "year": "2011",
+     "shows": "Proves rapid mixing for single-tree data in the short-branch regime, and states as open whether some single generating tree makes all natural chains (NNI, SPR, TBR) mix slowly."
+    }
+   ]
   }
  ],
  "lean4-phylo-gene-tree/beast": [
@@ -10528,7 +10904,18 @@
    "text": "For the two-state symmetric model on Yule trees, determine whether the critical speciation-to-substitution ratio at which the accuracy of majority rule (and maximum likelihood) for the root decays to the trivial bound is the lowest possible value 4 or some value above 4 (as for maximum parsimony, whose transition is at 6).",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Concluding Comments, p. 432"
+   "state": "solved",
+   "at": "Concluding Comments, p. 432",
+   "answer": "The transition for majority rule is at the lowest possible ratio 4, not above it (Mossel and Steel, arXiv 1404.2681), so maximum likelihood also has its transition at 4; parsimony's transition stays at 6.",
+   "by": [
+    {
+     "title": "Majority rule has transition ratio 4 on Yule trees under a 2-state symmetric model",
+     "url": "https://doi.org/10.1016/j.jtbi.2014.07.029",
+     "authors": "Elchanan Mossel, Mike Steel",
+     "year": "2014",
+     "shows": "Majority rule on Yule trees under the two-state symmetric model is accurate (bounded away from 1/2) exactly when the speciation-to-substitution ratio exceeds 4, the lowest possible value; since no method works below 4 and maximum likelihood is at least as accurate as majority rule, the threshold for maximum likelihood is 4 as well."
+    }
+   ]
   },
   {
    "id": "gascuel2014.2",
@@ -10679,7 +11066,15 @@
    "tag": "problem",
    "state": "claimed",
    "at": "Section 5 (Conclusion and Discussion), p. 878",
+   "answer": "A preprint gives an exact three-leaf counterexample for the protein alphabet r = 20, so the conjectured extension to all r > 4 is false; whether the inequality holds for any other r ≥ 5 is not settled, and the preprint has not been refereed.",
    "by": [
+    {
+     "title": "A three-leaf counterexample for Fitch reconstruction under a molecular clock",
+     "url": "https://clopen.solutions/submissions/aim-paper-main-43/v1/",
+     "authors": "Kaiwen Jin",
+     "year": "2026",
+     "shows": "Gives a rooted binary ultrametric tree with three leaves and positive edge lengths on which, under the symmetric 20-state model with uniform tie-breaking, Fitch accuracy is 38829/400000, below the leaf conservation probability 39/400, so the inequality fails for r = 20 (an exact recomputation over all states confirms both values)."
+    },
     {
      "title": "Accuracy and safety radii for Fitch ancestral-state reconstruction",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/herbst2019.2-fitch-ancestral-reconstruction",
@@ -10739,7 +11134,15 @@
    "tag": "problem",
    "state": "claimed",
    "at": "Section 7 (Concluding comments), Conjecture 1, p. 1977",
+   "answer": "On ultrametric trees the coin-toss accuracy equals the conservation probability of a leaf (Theorem 2(iii) of the paper), so there the conjecture is the Li–Steel–Zhang inequality, and an unrefereed 2026 counterexample to that inequality for r = 20 refutes the conjecture for r = 20. On ultrametric trees it holds for r = 3 and r = 4 (Herbst and Fischer 2018); for r = 3 and r = 4 on other trees, and for every other r ≥ 5, it is open.",
    "by": [
+    {
+     "title": "A three-leaf counterexample for Fitch reconstruction under a molecular clock",
+     "url": "https://clopen.solutions/submissions/aim-paper-main-43/v1/",
+     "authors": "Kaiwen Jin",
+     "year": "2026",
+     "shows": "Its three-leaf ultrametric tree under the 20-state symmetric model has Fitch accuracy 38829/400000, while by Theorem 2(iii) of Herbst-Li-Steel the coin-toss method on an ultrametric tree has accuracy equal to the leaf conservation probability 39/400, so parsimony is strictly less accurate than coin tossing there (checked by exact computation)."
+    },
     {
      "title": "Accuracy and safety radii for Fitch ancestral-state reconstruction",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/herbst2019.2-fitch-ancestral-reconstruction",
@@ -11137,7 +11540,25 @@
    "text": "How can the similarity measure of each alignment-free method be transformed into units of accumulated mutations, and with what level of accuracy?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Discussion, subsection 'SlopeTree Distance Measure Is Closely Related to Accumulation of Mutations', p. 26"
+   "state": "partial",
+   "at": "Discussion, subsection 'SlopeTree Distance Measure Is Closely Related to Accumulation of Mutations', p. 26",
+   "answer": "Some word-match measures have model-based conversions into substitutions per site with measured accuracy ranges, among them the slope of k-mer match counts as a function of k (accurate up to about 0.5 substitutions per site) and filtered spaced-word matches (up to about 0.85); no transformation is known for every alignment-free measure.",
+   "by": [
+    {
+     "title": "Fast and accurate phylogeny reconstruction using filtered spaced-word matches",
+     "url": "https://doi.org/10.1093/bioinformatics/btw776",
+     "authors": "Chris-André Leimeister, Salma Sohrabi-Jahromi, Burkhard Morgenstern",
+     "year": "2017",
+     "shows": "Estimates substitutions per site from filtered spaced-word matches and measures how accurately several alignment-free tools recover them on simulated genomes (FSWM up to about 0.85, andi up to about 0.6 substitutions per position)."
+    },
+    {
+     "title": "The number of k-mer matches between two DNA sequences as a function of k and applications to estimate phylogenetic distances",
+     "url": "https://doi.org/10.1371/journal.pone.0228070",
+     "authors": "Sophie Röhling, Alexander Linne, Jendrik Schellhorn, Morteza Hosseini, Thomas Dencker, Burkhard Morgenstern",
+     "year": "2020",
+     "shows": "Proves that the Jukes-Cantor distance can be read off the slope of a function of the number of k-mer (or spaced-word) matches, turning this alignment-free count into substitutions per site, accurate up to about 0.5 substitutions per position."
+    }
+   ]
   },
   {
    "id": "bromberg2016.2",

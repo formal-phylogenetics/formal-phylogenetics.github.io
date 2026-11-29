@@ -5,7 +5,25 @@
    "text": "What is the best way of combining the information contained in numerous different gene trees for the same set of species?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Motivation, pp. 734–735"
+   "state": "partial",
+   "at": "Motivation, pp. 734–735",
+   "answer": "There are now statistically consistent ways to combine gene trees under the multispecies coalescent and computable means and medians in tree space, but no single best way of combining them is established.",
+   "by": [
+    {
+     "title": "ASTRAL: genome-scale coalescent-based species tree estimation",
+     "url": "https://doi.org/10.1093/bioinformatics/btu462",
+     "authors": "S. Mirarab, R. Reaz, Md. S. Bayzid, T. Zimmermann, M. S. Swenson, T. Warnow",
+     "year": "2014",
+     "shows": "Gives a method that combines many gene trees into a species tree and is statistically consistent under the multispecies coalescent."
+    },
+    {
+     "title": "Computing Medians and Means in Hadamard Spaces",
+     "url": "https://doi.org/10.1137/140953393",
+     "authors": "Miroslav Bačák",
+     "year": "2014",
+     "shows": "Gives provably convergent algorithms for the median and the Fréchet mean of a set of trees in the tree space of this paper, so trees from many genes can be averaged in that space."
+    }
+   ]
   },
   {
    "id": "billera2001.2",
@@ -37,14 +55,36 @@
    "text": "Is finding the geodesic path (and distance) between two phylogenetic trees in the Billera–Holmes–Vogtmann tree space NP-hard?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 1 (Introduction), p. 578"
+   "state": "solved",
+   "at": "Section 1 (Introduction), p. 578",
+   "answer": "Geodesics in tree space can be computed in polynomial time (Owen and Provan).",
+   "by": [
+    {
+     "title": "A Fast Algorithm for Computing Geodesic Distances in Tree Space",
+     "url": "https://doi.org/10.1109/TCBB.2010.3",
+     "authors": "Megan Owen, J. Scott Provan",
+     "year": "2011",
+     "shows": "Gives a polynomial-time algorithm for the geodesic and geodesic distance between two trees in Billera-Holmes-Vogtmann tree space, so the problem is not NP-hard unless P = NP."
+    }
+   ]
   },
   {
    "id": "kupczok2008.2",
    "text": "Find a closed formula, or a method avoiding a search over the whole tree space, for the median tree of a set of trees under the geodesic distance.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5 (Discussion), p. 589"
+   "state": "partial",
+   "at": "Section 5 (Discussion), p. 589",
+   "answer": "Median trees under the geodesic distance can be approximated by a provably convergent algorithm; no closed formula or exact finite algorithm is known.",
+   "by": [
+    {
+     "title": "Computing Medians and Means in Hadamard Spaces",
+     "url": "https://doi.org/10.1137/140953393",
+     "authors": "Miroslav Bačák",
+     "year": "2014",
+     "shows": "Proves that a splitting proximal point algorithm converges to the geometric median of finitely many points in a Hadamard space and applies it, with the Owen-Provan geodesic algorithm, to compute median trees in tree space without searching the whole space."
+    }
+   ]
   }
  ],
  "lean4-phylo-geometry/owen2011-fast": [
@@ -76,14 +116,43 @@
    "text": "How best to analyze sets of phylogenetic trees in a statistically rigorous manner, for example by providing confidence intervals for the generated trees.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 1 (Introduction), p. 1506"
+   "state": "partial",
+   "at": "Section 1 (Introduction), p. 1506",
+   "answer": "Confidence sets, central limit theorems and tests for Fréchet means of trees now exist; how best to analyse sets of trees remains open-ended.",
+   "by": [
+    {
+     "title": "Confidence Sets for Phylogenetic Trees",
+     "url": "https://doi.org/10.1080/01621459.2017.1395342",
+     "authors": "Amy Willis",
+     "year": "2019",
+     "shows": "Constructs confidence sets for the Fréchet mean of a distribution of trees in Billera-Holmes-Vogtmann tree space."
+    },
+    {
+     "title": "Central limit theorems for Fréchet means in the space of phylogenetic trees",
+     "url": "https://doi.org/10.1214/ejp.v18-2201",
+     "authors": "Dennis Barden, Huiling Le, Megan Owen",
+     "year": "2013",
+     "shows": "Derives the limiting distributions of sample Fréchet means of trees (for four leaves), the basis for asymptotic inference on sets of trees."
+    }
+   ]
   },
   {
    "id": "owen2011.2",
    "text": "Characterize when the general problem of finding the shortest path through R^n with obstacles is NP-hard, to which the linear time algorithm for the subspace V(R^n) is offered as a step.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Conclusion), p. 1528"
+   "state": "partial",
+   "at": "Section 6 (Conclusion), p. 1528",
+   "answer": "In any CAT(0) cubical complex, a class that contains this paper's subspace V(R^n), a path within any ε of the shortest one can be found in time polynomial in the size of the complex and log(1/ε), which widens the tractable class around this paper's special case; no characterization of when the general obstacle problem is NP-hard was found.",
+   "by": [
+    {
+     "title": "A Polynomial Time Algorithm to Compute Geodesics in CAT(0) Cubical Complexes",
+     "url": "https://doi.org/10.1007/s00454-019-00154-2",
+     "authors": "Koyo Hayashi",
+     "year": "2021",
+     "shows": "Gives a polynomial-time algorithm for shortest paths in any CAT(0) cubical complex, a class of orthant-type obstacle spaces containing the subspaces treated in this paper."
+    }
+   ]
   }
  ],
  "lean4-phylo-geometry/gavryushkin2016": [
@@ -1153,7 +1222,25 @@
    "text": "Describe the edge-product space E(X) up to homeomorphism, for instance by deciding whether its cell decomposition C_X is regular, which would make E(X) homeomorphic to the order complex of S(X) (known only for |X| ≤ 3, and for |X| ≤ 4 via recursive coatom orderings).",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Sect. 5 (Topology of the edge-product space), p. 722"
+   "state": "solved",
+   "at": "Sect. 5 (Topology of the edge-product space), p. 722",
+   "answer": "The cell decomposition of the edge-product space is regular (Gill, Linusson, Moulton and Steel 2008), so E(X) is homeomorphic to the order complex of the Tuffley poset; it is gallery-connected but not shellable once X has five or more elements.",
+   "by": [
+    {
+     "title": "A regular decomposition of the edge-product space of phylogenetic trees",
+     "url": "https://doi.org/10.1016/j.aam.2006.07.007",
+     "authors": "Gill, Linusson, Moulton, Steel",
+     "year": "2008",
+     "shows": "Proves that the cell decomposition C_X of E(X) is regular (via recursive coatom orderings of the intervals of the Tuffley poset), so E(X) is homeomorphic to the order complex of S(X) and its topology is encoded by the Tuffley poset."
+    },
+    {
+     "title": "The edge-product space of phylogenetic trees is not shellable",
+     "url": "https://doi.org/10.1016/j.aam.2021.102311",
+     "authors": "Stadnyk",
+     "year": "2022",
+     "shows": "Restates that Gill et al. proved E(X) a regular CW complex with face poset the Tuffley poset, and further shows E(X) is gallery-connected but not shellable for |X| >= 5."
+    }
+   ]
   }
  ],
  "lean4-phylo-geometry/garba2021": [
@@ -1179,7 +1266,18 @@
    "text": "Prove that wald space is a geodesic metric space for the two intrinsic information metrics (every pair of points joined by a distance-realizing path), not only a length space.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Sect. 6 (Discussion), p. 30"
+   "state": "partial",
+   "at": "Sect. 6 (Discussion), p. 30",
+   "answer": "Wald space is a geodesic metric space for the information metric of the Gaussian model (the affine-invariant metric on covariance matrices); no proof was found for the intrinsic metric induced by the discrete two-state model.",
+   "by": [
+    {
+     "title": "Foundations of the wald space for phylogenetic trees",
+     "url": "https://doi.org/10.1112/jlms.12893",
+     "authors": "Lueg, Garba, Nye, Huckemann",
+     "year": "2024",
+     "shows": "Theorem 4.2.1 proves that wald space with the metric induced by the affine-invariant (Gaussian Fisher information) metric on positive definite matrices is a geodesic metric space, and that it is a geodesic Riemann stratified space."
+    }
+   ]
   },
   {
    "id": "garba2021.3",
@@ -1348,7 +1446,18 @@
    "text": "For which values of ρ does the graph RNNI(ρ) have the cluster property, and how do those values compare with the values of ρ for which RNNI(ρ)-SP is efficient?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5 (Additional open problems), question (1), p. 17"
+   "state": "partial",
+   "at": "Section 5 (Additional open problems), question (1), p. 17",
+   "answer": "RNNI(1) has the cluster property, and RNNI(0), which is NNI, does not; for other values of rho the question is open.",
+   "by": [
+    {
+     "title": "Discrete coalescent trees",
+     "url": "https://doi.org/10.1007/s00285-021-01685-0",
+     "authors": "Collienne, Elmes, Fischer, Bryant, Gavryushkin",
+     "year": "2021",
+     "shows": "Theorem 2 proves that the RNNI graph, i.e. RNNI(1), has the cluster property (every shortest path between two trees sharing a cluster preserves it), and Corollary 1 extends this to DCTm."
+    }
+   ]
   },
   {
    "id": "collienne2021.3",
@@ -1810,7 +1919,18 @@
    "text": "Does computing the rooted triplet distance between two galled trees admit a quadratic-time algorithm?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5 (Concluding Remarks), p. 397"
+   "state": "solved",
+   "at": "Section 5 (Concluding Remarks), p. 397",
+   "answer": "Yes: the rooted triplet distance between two galled trees can be computed in O(n log n) time, by reducing to a constant number of tree instances.",
+   "by": [
+    {
+     "title": "An Efficient Algorithm for the Rooted Triplet Distance Between Galled Trees",
+     "url": "https://doi.org/10.1089/cmb.2019.0033",
+     "authors": "Jesper Jansson, Ramesh Rajaby, Wing-Kin Sung",
+     "year": "2019",
+     "shows": "Gives an O(n log n)-time algorithm for the rooted triplet distance between two galled trees, improving the O(n^2.687) bound and so answering the quadratic-time question affirmatively."
+    }
+   ]
   },
   {
    "id": "jansson2012-computing.2",
@@ -1870,7 +1990,18 @@
    "text": "Can the triplet and quartet distances be computed faster than the best known O(n log n) (triplet) and O(dn log n) (quartet) worst-case times, in particular in linear time?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 1 (Introduction), p. 1190; restated in Section 6 (Conclusions), p. 1207"
+   "state": "partial",
+   "at": "Section 1 (Introduction), p. 1190; restated in Section 6 (Conclusions), p. 1207",
+   "answer": "The quartet distance for trees of large degree can be computed faster than O(dn log n), and an almost-linear algorithm would require a breakthrough in counting 4-cycles; no linear-time algorithm for either distance, and no improvement on O(n log n) for triplets, is known.",
+   "by": [
+    {
+     "title": "Computing quartet distance is equivalent to counting 4-cycles",
+     "url": "https://doi.org/10.1145/3313276.3316390",
+     "authors": "Pawel Gawrychowski, Przemyslaw Uznanski",
+     "year": "2019",
+     "shows": "Shows that computing the quartet distance is equivalent up to polylog factors to counting 4-cycles in sparse graphs, giving O~(n d^0.77) and O(n^1.48) algorithms that beat O(dn log n) for large degree, and showing that near-linear time would imply an unexpectedly fast 4-cycle counting algorithm."
+    }
+   ]
   }
  ],
  "lean4-phylo-geometry/whidden2013": [
@@ -2031,7 +2162,25 @@
    "text": "Are LST operations sufficient to convert an arbitrary unrooted (or rooted) phylogenetic network into any other, or must additional (reversible, possibly level-preserving) operations be defined, and does excluding 3-cycle edges, links and chords suffice for reversible operations on general networks?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 8 (Discussion), p. 722"
+   "state": "partial",
+   "at": "Section 8 (Discussion), p. 722",
+   "answer": "For unrooted networks, local NNI-type moves plus triangle moves do connect all networks, and rooted networks are connected by rNNI plus vertical moves; these use generalized moves, and whether the LST operations with their exact exclusions of 3-cycle edges, links and chords suffice is not addressed.",
+   "by": [
+    {
+     "title": "Transforming phylogenetic networks: Moving beyond tree space",
+     "url": "https://doi.org/10.1016/j.jtbi.2016.05.030",
+     "authors": "Katharina T. Huber, Vincent Moulton, Taoyang Wu",
+     "year": "2016",
+     "shows": "Proves that a reversible generalized NNI operation together with triangle insertion/removal transforms any unrooted binary network into any other, and NNI alone connects networks of the same size."
+    },
+    {
+     "title": "Rearrangement moves on rooted phylogenetic networks",
+     "url": "https://doi.org/10.1371/journal.pcbi.1005611",
+     "authors": "Philippe Gambette, Leo van Iersel, Mark Jones, Manuel Lafond, Fabio Pardi, Celine Scornavacca",
+     "year": "2017",
+     "shows": "Defines rooted rNNI moves and proves that any two binary rooted networks with the same number of reticulations are connected by rNNI moves, with vertical moves connecting different numbers of reticulations."
+    }
+   ]
   },
   {
    "id": "huber2015-spaces.6",
@@ -2091,14 +2240,36 @@
    "text": "Is computing the MP distance NP-hard when both trees are binary? The authors strongly believe it is, but a hardness result for binary trees remains elusive.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5 (Discussion), p. 108"
+   "state": "solved",
+   "at": "Section 5 (Discussion), p. 108",
+   "answer": "Computing the MP distance is NP-hard already for two binary trees.",
+   "by": [
+    {
+     "title": "On the Complexity of Computing MP Distance Between Binary Phylogenetic Trees",
+     "url": "https://doi.org/10.1007/s00026-017-0361-1",
+     "authors": "Steven Kelk, Mareike Fischer",
+     "year": "2017",
+     "shows": "Proves that computing the maximum parsimony distance between two binary phylogenetic trees is NP-hard, also when the number of states is bounded."
+    }
+   ]
   },
   {
    "id": "fischer2016.2",
    "text": "What exactly is the relationship between the MP distance and the SPR distance (and the TBR distance and other phylogenetic measures), in theory and in practice?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5 (Discussion), p. 109"
+   "state": "partial",
+   "at": "Section 5 (Discussion), p. 109",
+   "answer": "MP distance is at most the TBR distance and at least a constant fraction of it; the conjectured sharp bound d_MP >= d_TBR/2 and the practical relationship remain open.",
+   "by": [
+    {
+     "title": "Maximum parsimony distance on phylogenetic trees: A linear kernel and constant factor approximation algorithm",
+     "url": "https://doi.org/10.1016/j.jcss.2020.10.003",
+     "authors": "Mark Jones, Steven Kelk, Leen Stougie",
+     "year": "2021",
+     "shows": "Proves d_TBR <= 2*560*d_MP, so the MP distance and the TBR distance are within a constant factor of each other."
+    }
+   ]
   },
   {
    "id": "fischer2016.3",
@@ -2121,7 +2292,18 @@
    "text": "Conjecture 1.1 (Bandelt and Dress), restated as open: the maximum quartet distance between two phylogenetic trees on n leaves is (2/3 + o(1)) binom(n,4); the paper proves it only for caterpillar trees.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 1 (Introduction), Conjecture 1.1, p. 719; Section 6 (Concluding remarks), p. 734"
+   "state": "claimed",
+   "at": "Section 1 (Introduction), Conjecture 1.1, p. 719; Section 6 (Concluding remarks), p. 734",
+   "answer": "A 2026 preprint claims to prove the Bandelt-Dress conjecture by reduction to the caterpillar case; it has not yet appeared in a peer-reviewed venue.",
+   "by": [
+    {
+     "title": "The maximum quartet distance between phylogenetic trees",
+     "url": "https://arxiv.org/abs/2608.03542",
+     "authors": "Lior Pachter",
+     "year": "2026",
+     "shows": "Claims a proof that the maximum quartet distance on n leaves is (2/3 + o(1)) binom(n,4), reducing arbitrary tree pairs to the caterpillar case proved by Alon, Naves and Sudakov."
+    }
+   ]
   },
   {
    "id": "alon2016.2",
@@ -2669,7 +2851,32 @@
    "text": "Do the new proximity measures for unrooted phylogenetic networks have analogues in the rooted setting, i.e. How do they lift to rooted networks?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Sect. 6.2, p. 113; Sect. 7 (Discussion), p. 114"
+   "state": "partial",
+   "at": "Sect. 6.2, p. 113; Sect. 7 (Discussion), p. 114",
+   "answer": "Rooted forms of the tier, level and NNI measures have been defined and studied: the base tier is computable in linear time, deciding whether the base level is at most k is NP-complete, and the rooted NNI measure lies between the leaf-addition and covering-subtree measures without equalling either. The paper gives the rooted edge-addition measure itself and shows it can exceed the leaf measure there; that edges can always be added, and the bounds l(N) <= e(N) <= 2l(N), remain its Conjecture 6.6. The spanning-tree measure m(N) counts the vertices outside a largest subtree with leaf set X, so its rooted form is the covering-subtree measure, computable in polynomial time, though no work connects the two.",
+   "by": [
+    {
+     "title": "Which Phylogenetic Networks are Level-k Networks with Additional Arcs? Structure and Algorithms",
+     "url": "https://arxiv.org/abs/2505.11947",
+     "authors": "Takatora Suzuki, Momoko Hayamizu",
+     "year": "2025",
+     "shows": "Defines support networks, base tier and base level for rooted networks, the rooted forms of Fischer and Francis's tier and level measures, gives a linear-time algorithm for the base tier, and shows that tier and level need not agree in the rooted case."
+    },
+    {
+     "title": "Recognizing Level-k-Based Phylogenetic Networks is NP-Complete",
+     "url": "https://doi.org/10.1007/s11538-026-01789-y",
+     "authors": "Takatora Suzuki",
+     "year": "2026",
+     "shows": "Proves that deciding whether a rooted network's base level is at most k is NP-complete for every fixed k >= 1."
+    },
+    {
+     "title": "The nearest neighbor interchange proximity measure for the tree-basedness of rooted binary phylogenetic networks",
+     "url": "https://arxiv.org/abs/2610.23426",
+     "authors": "Martin Frohn, Takatora Suzuki",
+     "year": "2026",
+     "shows": "Defines the rooted NNI proximity measure and proves that it differs from all known rooted proximity measures, with no approximation guarantees between them."
+    }
+   ]
   },
   {
    "id": "fischer2020-treebased.5",
@@ -3056,14 +3263,43 @@
    "text": "Do the results extend to the restricted-states distance d2_MP, in particular do the reduction rules of [23] preserve it and does an analogue of Lemma 5 hold for it?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5 (Conclusion), manuscript p. 24 (PDF p. 25)"
+   "state": "partial",
+   "at": "Section 5 (Conclusion), manuscript p. 24 (PDF p. 25)",
+   "answer": "The reduction rules do carry over to the bounded-state distance d^t_MP (including t = 2), giving an O(k log k) kernel; whether a linear kernel, the full analogue of the linear bound, holds for d^t_MP is left open by that paper.",
+   "by": [
+    {
+     "title": "A near-linear kernel for bounded-state parsimony distance",
+     "url": "https://doi.org/10.1016/j.jcss.2023.103477",
+     "authors": "Elise Deen, Leo van Iersel, Remie Janssen, Mark Jones, Yukihiro Murakami, Norbert Zeh",
+     "year": "2023",
+     "shows": "Proves that the cherry and chain reduction rules are safe for the t-state parsimony distance for every t, including two states, and that the reduced instance has O(k lg k) leaves, a log-weakened analogue of the linear bound."
+    }
+   ]
   },
   {
    "id": "jones2021.7",
    "text": "How much smaller can d2_MP be than d_MP, that is, how important are additional states for maximizing the parsimony distance, below the known sufficient number 7d_MP − 5 of states?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5 (Conclusion), manuscript p. 24 (PDF p. 25)"
+   "state": "partial",
+   "at": "Section 5 (Conclusion), manuscript p. 24 (PDF p. 25)",
+   "answer": "An optimal character convex on one of the trees with at most 2k states always exists (k = d_MP), and some tree pairs need k + 1 states among such convex characters; since d_MP <= d_TBR = O(d^2_MP lg n), d^2_MP is smaller than d_MP by at most a logarithmic factor. How much smaller d^2_MP can be is not settled.",
+   "by": [
+    {
+     "title": "A strengthened bound on the number of states required to characterize maximum parsimony distance",
+     "url": "https://doi.org/10.1016/j.tcs.2026.116057",
+     "authors": "Mareike Fischer, Steven Kelk, Sofia Vazquez Alferez",
+     "year": "2026",
+     "shows": "Proves that d_MP = k is always attained by a character convex on one tree with at most 2k states, improving 7k - 5, and that k + 1 states can be necessary for such convex characters."
+    },
+    {
+     "title": "A near-linear kernel for bounded-state parsimony distance",
+     "url": "https://doi.org/10.1016/j.jcss.2023.103477",
+     "authors": "Elise Deen, Leo van Iersel, Remie Janssen, Mark Jones, Yukihiro Murakami, Norbert Zeh",
+     "year": "2023",
+     "shows": "Proves d_TBR = O(d^t_MP lg n) for every t >= 2, so with d_MP <= d_TBR the two-state distance is smaller than d_MP by at most a logarithmic factor."
+    }
+   ]
   }
  ],
  "lean4-phylo-geometry/yakici2022": [
@@ -3116,7 +3352,18 @@
    "text": "What new branching rules would reduce the running time of the caterpillar branching algorithm below 2.49^k?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 7.2 (Future research), p. 32"
+   "state": "solved",
+   "at": "Section 7.2 (Future research), p. 32",
+   "answer": "A new branching rule, the split rule of the split-or-decompose technique, lowers the caterpillar uMAF branching algorithm from O*(2.49^k) to O*(2.4634^k).",
+   "by": [
+    {
+     "title": "Split-or-decompose: Improved FPT branching algorithms for maximum agreement forests",
+     "url": "https://doi.org/10.1016/j.jcss.2026.103800",
+     "authors": "David Mestel, Steven Chaplick, Steven Kelk, Ruben Meuwese",
+     "year": "2026",
+     "shows": "Lemma 11 strengthens the caterpillar branching algorithm with the new split branching rule and obtains running time O*(2.4634^k) for uMAF on two unrooted caterpillars, below 2.49^k."
+    }
+   ]
   },
   {
    "id": "kelk2023.5",
@@ -3273,7 +3520,18 @@
    "text": "How far can the branching factors of the split-or-decompose algorithms for rMAF and uMAF be reduced?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 7 (Future work), pp. 26-27"
+   "state": "partial",
+   "at": "Section 7 (Future work), pp. 26-27",
+   "answer": "For rooted MAF on two binary trees, a preprint embeds the split-or-decompose solver in a balanced divide-and-conquer framework and lowers the exponential base from 2.3391 to 1.7743, and to golden ratio + eps for every fixed eps > 0. The branching factors of the split-or-decompose rules themselves are unchanged. No improvement of the unrooted 2.846 bound was found. Whether the golden-ratio limit is inherent, and whether the method extends to unrooted, multifurcating or multiple-tree inputs, is left open.",
+   "by": [
+    {
+     "title": "Balanced Divide and Conquer for Rooted Maximum Agreement Forests",
+     "url": "https://arxiv.org/abs/2611.27160",
+     "authors": "Feng Shi, Yexin Peng, Xin Zeng, Jingyi Liu, Qilong Feng, Jianxin Wang",
+     "year": "2026",
+     "shows": "Using the split-or-decompose O*(2.3391^k) rMAF solver as a subroutine, a balanced divide-and-conquer framework lowers the rooted two-tree MAF running time to O*(1.7743^k) and, for every fixed epsilon > 0, to O*((phi+epsilon)^k) with phi the golden ratio."
+    }
+   ]
   },
   {
    "id": "mestel2024.2",
@@ -3414,7 +3672,18 @@
    "text": "Is there a quantitative relationship between the arc-deletion distance and the leaf-addition distance to orchard networks, possibly depending on structural restrictions such as binary or tree-based networks?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Discussion), p. 17"
+   "state": "partial",
+   "at": "Section 6 (Discussion), p. 17",
+   "answer": "A preprint shows that, on binary networks, neither the leaf-addition distance nor the arc-deletion distance to orchard networks bounds the other pointwise: there are networks with one added leaf against two arc deletions, and with two added leaves against one arc deletion. This holds for valid and for unrestricted arc deletion, and so for the source paper's measure, which lies between them. Under valid arc deletion (no deletion that creates parallel arcs), the distance can even be infinite when one leaf suffices. The source paper's measure allows such deletions, so that example does not apply to it. Whether either distance is bounded by a function of the other is not settled.",
+   "by": [
+    {
+     "title": "Proximity Measures for Classes of Phylogenetic Networks",
+     "url": "https://arxiv.org/abs/2607.11325",
+     "authors": "Leo van Iersel, Mark Jones, Esther Julien, Yangjing Long, Yukihiro Murakami",
+     "year": "2026",
+     "shows": "The leaf-addition and valid-arc-deletion distances to orchard networks are incomparable (networks with L=1, A*=2 and with L=2, A*=1, and a network with L=1 whose valid-arc-deletion distance is infinite), while for tree-based networks the leaf-addition distance never exceeds the valid-arc-deletion distance."
+    }
+   ]
   },
   {
    "id": "li2026.2",

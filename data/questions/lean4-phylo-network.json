@@ -236,7 +236,39 @@
    "text": "What network features and parameters are identifiable from data types other than quartet CFs (e.g. Topological or metric gene trees), as needed to justify inference methods based on them?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Sect. 6 Implications for Data Analysis, p. 34 (also Sect. 1, pp. 2–3)"
+   "state": "partial",
+   "at": "Sect. 6 Implications for Data Analysis, p. 34 (also Sect. 1, pp. 2–3)",
+   "answer": "Identifiability from data other than quartet CFs has advanced: blob circular orders from average distances and logDet distances, galled tree-child results that extend to metric gene trees, level-2 features from displayed quartets, and quintet CFs in a preprint. A general theory of parameter identifiability from topological or metric gene trees is still missing.",
+   "by": [
+    {
+     "title": "Identifying circular orders for blobs in phylogenetic networks",
+     "url": "https://doi.org/10.1016/j.aam.2024.102804",
+     "authors": "John A. Rhodes, Hector Baños, Jingcheng Xu, Cécile Ané",
+     "year": "2025",
+     "shows": "The circular order of outer-labeled planar blobs is identifiable from average genetic distances, quartet CFs and genomic logDet distances under several gene tree and sequence evolution models."
+    },
+    {
+     "title": "Beyond Level-1: Identifiability of a Class of Galled Tree-Child Networks",
+     "url": "https://doi.org/10.1007/s11538-025-01545-8",
+     "authors": "Elizabeth S. Allman, Cécile Ané, Hector Baños, John A. Rhodes",
+     "year": "2025",
+     "shows": "Gives explicit conditions implying identifiability of galled tree-child networks, verifies them for CFs and, for some classes, for metric gene trees under the displayed-tree model, giving a route to identifiability from other data types."
+    },
+    {
+     "title": "Distinguishing Phylogenetic Level-2 Networks with Quartets and Inter-Taxon Quartet Distances",
+     "url": "https://doi.org/10.1007/s11538-025-01549-4",
+     "authors": "Niels Holtgrefe, Elizabeth S. Allman, Hector Baños, Leo van Iersel, Vincent Moulton, John A. Rhodes, Kristina Wicke",
+     "year": "2025",
+     "shows": "Characterizes which features of outer-labeled planar galled level-2 networks are distinguishable from displayed quartets, with consequences for every data type and model under which displayed quartets can be distinguished."
+    },
+    {
+     "title": "Identifiability of phylogenetic networks and quintet concordance factors",
+     "url": "https://arxiv.org/abs/2608.03544",
+     "authors": "Joseph Cummings, Maize Curiel, Bryan Currie, Bryson Kagy, Udani Ranasinghe, John A. Rhodes",
+     "year": "2026",
+     "shows": "Quintet CFs of level-1 networks under the NMSC identify features (root location, some 3-cycle structure) that quartet CFs do not."
+    }
+   ]
   }
  ],
  "lean4-phylo-network/inphynet": [
@@ -2976,7 +3008,18 @@
    "text": "To what extent can the approach be generalized to other notions of network parsimony, or to non-parsimony models for scoring networks?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5 (Concluding remarks), second explicit question, p. 144"
+   "state": "partial",
+   "at": "Section 5 (Concluding remarks), second explicit question, p. 144",
+   "answer": "The approach has been carried over to parental parsimony, with a 2-approximation on binary, semi-simplex, tree-child networks, in a preprint; it has not been extended to hardwired parsimony (which has constant-factor approximations of its own through multiterminal cut) or to non-parsimony scores.",
+   "by": [
+    {
+     "title": "The parental parsimony problem on binary, tree-child phylogenetic networks",
+     "url": "https://doi.org/10.2139/ssrn.7070483",
+     "authors": "Martin Frohn",
+     "year": "2026",
+     "shows": "Extends the Frohn-Kelk primal-dual approximation for softwired parsimony to parental parsimony, giving a polynomial-time 2-approximation on binary, semi-simplex, tree-child networks (a class on which the problem stays NP-hard)."
+    }
+   ]
   },
   {
    "id": "frohn2025-2approximation.3",
@@ -3057,7 +3100,18 @@
    "text": "For which network classes N does ⊴_N = ⊴_N′ hold if and only if N and N′ are isomorphic (the networks are encoded by their LCA relations)?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 9, Limitation and Extension of Condition (X1) and (X2), p. 22"
+   "state": "partial",
+   "at": "Section 9, Limitation and Extension of Condition (X1) and (X2), p. 22",
+   "answer": "Many natural classes, among them trees, regular level-1 networks and several classes of normal networks, are encoded by their LCA relations, and the obstruction to encoding is exactly the information lost under 2-regularization; a necessary and sufficient condition for a class to be encoded is left open, and the results are in a preprint.",
+   "by": [
+    {
+     "title": "Encoding Phylogenetic Networks with Least Common Ancestor Constraints",
+     "url": "https://arxiv.org/abs/2606.16963",
+     "authors": "Marc Hellmuth, Anna Lindeberg, Vincent Moulton",
+     "year": "2026",
+     "shows": "Proves that the canonical DAG of the LCA relation is isomorphic to the 2-regularization of the DAG, so a class is encoded whenever 2-regularization loses nothing within it, and shows that trees, regular level-1 networks, shortcut-free 2-lca-relevant DAGs, regular networks with binary clustering systems or closed weak hierarchies, and several classes of normal networks are encoded."
+    }
+   ]
   },
   {
    "id": "lindeberg2026.4",
