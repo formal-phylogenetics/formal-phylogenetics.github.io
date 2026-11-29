@@ -4334,7 +4334,25 @@
    "text": "Following the hypothesis of Galtier and Daubin that random LGT only becomes a significant hurdle when its rate greatly exceeds the rate of diversification, can a number K of LGT events per gene as high as O(n) be tolerated, for instance by a recursive reconstruction approach starting from the leaves?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Discussion), p. 110"
+   "state": "solved",
+   "at": "Section 6 (Discussion), p. 110",
+   "answer": "Under the bounded-rates model, a sufficiently small constant LGT rate per unit time, that is Theta(n) expected LGT events per gene, can be tolerated: the species tree is recovered from O(log n) unrooted gene tree topologies by a polynomial-time algorithm that builds it recursively from the leaves, and a matching impossibility result above a large constant rate makes the threshold tight up to a constant.",
+   "by": [
+    {
+     "title": "Species Trees from Gene Trees Despite a High Rate of Lateral Genetic Transfer: A Tight Bound (Extended Abstract)",
+     "url": "https://doi.org/10.1137/1.9781611974331.ch110",
+     "authors": "Constantinos Daskalakis, Sebastien Roch",
+     "year": "2016",
+     "shows": "The species phylogeny is reconstructed from O(log n) gene trees even when each edge has a constant probability of carrying an LGT event (an expected Θ(n) LGT events per gene), by an algorithm that builds the tree recursively from the leaves, with a matching negative bound up to constants."
+    },
+    {
+     "title": "Species Trees are Recoverable from Unrooted Gene Tree Topologies Under a Constant Rate of Horizontal Gene Transfer",
+     "url": "https://arxiv.org/abs/1508.01962",
+     "authors": "Constantinos Daskalakis, Sebastien Roch",
+     "year": "2015",
+     "shows": "Full version with proofs: polynomial-time recursive reconstruction from unrooted gene tree topologies under a constant HGT rate, closing the gap left by Roch and Snir up to a constant."
+    }
+   ]
   },
   {
    "id": "roch2013.2",
@@ -4378,7 +4396,25 @@
    "text": "Do Minimum Leaf Removal and Minimum Species Removal (both APX-hard) admit constant-factor approximation algorithms?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Conclusion), p. 65"
+   "state": "solved",
+   "at": "Section 6 (Conclusion), p. 65",
+   "answer": "The answer is negative: both problems are hard to approximate within a logarithmic factor in the number of species, which rules out constant-factor approximation unless P = NP.",
+   "by": [
+    {
+     "title": "Correcting gene tree by removal and modification: Tractability and approximability",
+     "url": "https://doi.org/10.1016/j.jda.2015.03.005",
+     "authors": "Stefano Beretta, Mauro Castelli, Riccardo Dondi",
+     "year": "2015",
+     "shows": "Minimum Leaf Removal and Minimum Label (species) Removal are not approximable within a factor b log m for some constant b > 0, m the number of leaves of the species tree, so neither admits a constant-factor approximation unless P = NP."
+    },
+    {
+     "title": "Gene Tree Correction by Leaf Removal and Modification: Tractability and Approximability",
+     "url": "https://doi.org/10.1007/978-3-319-08019-2_5",
+     "authors": "Stefano Beretta, Riccardo Dondi",
+     "year": "2014",
+     "shows": "Conference version proving the b log m inapproximability of Minimum Leaf Removal."
+    }
+   ]
   },
   {
    "id": "dondi2014.2",
@@ -4401,9 +4437,17 @@
    "text": "Determine the precise mathematical properties and an efficient computation of the deep coalescence diameter of a gene tree alone (maximum over all species trees); the authors announce, for a paper in preparation, that it is attained by a caterpillar species tree satisfying Theorem 1, except for the balanced four-leaf gene tree.",
    "kind": "theoretical",
    "tag": "problem",
-   "state": "claimed",
+   "state": "solved",
    "at": "Section 6 (Conclusions), p. 242",
+   "answer": "For bijective leaf labelings, the deep coalescence diameter of a gene tree is computable in linear time, and the species trees attaining it are classified: caterpillars satisfying the conditions of the 2014 paper's Theorem 1, with the balanced four-leaf gene tree as the only case where a non-caterpillar also attains it.",
    "by": [
+    {
+     "title": "Gene Tree Diameter for Deep Coalescence",
+     "url": "https://doi.org/10.1109/tcbb.2014.2351795",
+     "authors": "Paweł Górecki, Oliver Eulenstein",
+     "year": "2015",
+     "shows": "Gives a linear-time algorithm for the deep coalescence diameter of a gene tree under bijective labelings and a complete classification of the species trees attaining it: caterpillars satisfying stated conditions, with exactly one non-caterpillar exception."
+    },
     {
      "title": "The spectrum of deep-coalescence diameters of rooted phylogenetic trees",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/than2013.1-deep-coalescence",
@@ -4434,9 +4478,17 @@
    "text": "Give a general characterization of the maximum deep coalescence cost for a fixed gene tree over all species trees (the authors' earlier open problem, restated as open).",
    "kind": "theoretical",
    "tag": "problem",
-   "state": "claimed",
+   "state": "solved",
    "at": "Section 1 (Introduction), p. 1",
+   "answer": "The maximum deep coalescence cost of a fixed gene tree over all species trees, with matching labels, is characterized: it is attained by caterpillar species trees satisfying explicit conditions, with one exception, and is computable in linear time.",
    "by": [
+    {
+     "title": "Gene Tree Diameter for Deep Coalescence",
+     "url": "https://doi.org/10.1109/tcbb.2014.2351795",
+     "authors": "Paweł Górecki, Oliver Eulenstein",
+     "year": "2015",
+     "shows": "Resolves the open problem of Than and Rosenberg by computing the maximum deep coalescence cost of a fixed gene tree over all species trees in linear time and classifying exactly which species trees attain it."
+    },
     {
      "title": "The spectrum of deep-coalescence diameters of rooted phylogenetic trees",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/than2013.1-deep-coalescence",
@@ -4497,7 +4549,18 @@
    "text": "Characterize the deep coalescence diameters of gene trees when leaf labelings are not constrained to be bijective, since in practice several leaf-genes can be sampled from the same leaf-species.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 7 (Conclusions), p. 164"
+   "state": "solved",
+   "at": "Section 7 (Conclusions), p. 164",
+   "answer": "With unconstrained labelings the gene tree diameter is infinite for every gene tree with more than one leaf; with the species tree size fixed at k it equals (k-1)n - (k-2)c for a gene tree with n leaves and c cherries, and the gene tree and species tree pairs attaining it are classified.",
+   "by": [
+    {
+     "title": "Unconstrained Diameters for Deep Coalescence",
+     "url": "https://doi.org/10.1109/tcbb.2016.2520937",
+     "authors": "Paweł Górecki, Jarosław Paszek, Oliver Eulenstein",
+     "year": "2017",
+     "shows": "For unconstrained (non-bijective) leaf labelings, proves the gene tree diameter is generally infinite, and for the diameter with species tree size bounded by a constant gives an exact linear-time formula, a complete classification of the trees attaining it, and its mean and variance."
+    }
+   ]
   }
  ],
  "lean4-phylo-species-tree/davidson2015": [
@@ -4562,7 +4625,25 @@
    "text": "What is the computational complexity of the Maximum Quartet Support Species Tree problem when all input gene trees are complete (contain all species)?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Methods (Maximum Quartet Support Species Tree Problem), p. 8"
+   "state": "solved",
+   "at": "Methods (Maximum Quartet Support Species Tree Problem), p. 8",
+   "answer": "Maximum Quartet Support Species Tree is NP-hard even when every gene tree contains all species.",
+   "by": [
+    {
+     "title": "On the Weighted Quartet Consensus problem",
+     "url": "https://doi.org/10.1016/j.tcs.2018.10.005",
+     "authors": "Manuel Lafond, Celine Scornavacca",
+     "year": "2019",
+     "shows": "Proves NP-hard the Weighted Quartet Consensus problem, which asks for a binary tree sharing the most quartets with input trees all on the same leaf set (MQSST with complete gene trees), even for binary input trees, and gives a 1/2-approximation."
+    },
+    {
+     "title": "On the Weighted Quartet Consensus problem",
+     "url": "https://arxiv.org/abs/1610.00505",
+     "authors": "Manuel Lafond, Celine Scornavacca",
+     "year": "2017",
+     "shows": "Open version with the reduction from Cyclic Ordering and the remark that ASTRAL is a 2-approximation for the minimization version."
+    }
+   ]
   }
  ],
  "lean4-phylo-species-tree/daskalakis2015": [
@@ -4571,7 +4652,25 @@
    "text": "Is the HGT model identifiable (can the species phylogeny be reconstructed at all, even from infinitely many gene trees) when the HGT rate exceeds a large enough constant, the regime of the impossibility result?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 2.3 (An impossibility result), p. 7"
+   "state": "claimed",
+   "at": "Section 2.3 (An impossibility result), p. 7",
+   "answer": "Shuqi Yu's 2023 PhD thesis (University of Wisconsin-Madison) is reported, by its abstract and by Kubatko, Linz and Wicke (2026), who cite its Corollary 3.2.1, to show that the species tree topology is identifiable from the gene tree distribution under the random LGT model for species trees of any size, including at a large constant transfer rate. No journal version was found, and the thesis text could not be retrieved to check the proof or whether it uses the unrooted gene tree topologies of the problem.",
+   "by": [
+    {
+     "title": "Some inference problems on networks with applications",
+     "url": "https://asset.library.wisc.edu/1711.dl/LVMZB3MV4CUGM9B/R/file-995bb.pdf",
+     "authors": "Shuqi Yu",
+     "year": "2023",
+     "shows": "According to its abstract, gives an algorithmic proof that the phylogenetic tree is identifiable when lateral gene transfer events occur at a constantly large transfer rate."
+    },
+    {
+     "title": "Revisiting a random model of lateral gene transfer in phylogenetics",
+     "url": "https://arxiv.org/abs/2607.14653",
+     "authors": "Laura Kubatko, Simone Linz, Kristina Wicke",
+     "year": "2026",
+     "shows": "Proves generic identifiability of the species tree topology from gene tree topologies under the standard LGT model for three taxa and cites Yu's thesis (Corollary 3.2.1) for the same conclusion on species trees of arbitrary size."
+    }
+   ]
   }
  ],
  "lean4-phylo-species-tree/eccetera": [
@@ -4707,7 +4806,18 @@
    "text": "Establish additional constraints to determine whether an event-labeled gene tree has at least one species tree with a time-consistent (restricted) reconciliation map, and if so construct such a species tree.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Conclusion and open problems, item 6, p. 14"
+   "state": "solved",
+   "at": "Conclusion and open problems, item 6, p. 14",
+   "answer": "Whether some species tree admits a time-consistent reconciliation map with a given event-labeled gene tree can be decided, and such a tree built, in cubic time.",
+   "by": [
+    {
+     "title": "Reconstruction of time-consistent species trees",
+     "url": "https://doi.org/10.1186/s13015-020-00175-0",
+     "authors": "Manuel Lafond, Marc Hellmuth",
+     "year": "2020",
+     "shows": "Gives an O(n^3) algorithm that decides whether an event-labeled gene tree with speciations, duplications and HGT admits a species tree with a time-consistent reconciliation map and, if so, constructs a binary such species tree."
+    }
+   ]
   },
   {
    "id": "hellmuth2017.7",
@@ -5343,7 +5453,39 @@
    "text": "Study the statistical consistency of ASTRAL-multi and related methods under other causes of gene tree heterogeneity than the simple GDL model.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5 (Discussion and Conclusion), p. 462"
+   "state": "partial",
+   "at": "Section 5 (Discussion and Conclusion), p. 462",
+   "answer": "ASTRAL-one and ASTRAL-multi are proved statistically consistent under DLCoal, where duplication, loss and incomplete lineage sorting act together, and ASTRAL-one has sample-complexity bounds there. A 2024 paper states the same for ASTRAL-DISCO when gene trees are correctly rooted and tagged. Its argument assumes that each tree left by the decomposition holds the copies of one locus evolving under the coalescent, which need not hold once copies of different loci mix through incomplete lineage sorting. Consistency of ASTRAL-Pro under DLCoal is a conjecture. Consistency of these methods under models with gene transfer has not been shown.",
+   "by": [
+    {
+     "title": "Quartet-based inference is statistically consistent under the unified duplication-loss-coalescence model",
+     "url": "https://doi.org/10.1093/bioinformatics/btab414",
+     "authors": "Alexey Markin, Oliver Eulenstein",
+     "year": "2021",
+     "shows": "Proves that ASTRAL-multi, ASTRAL-one and the quartet-based approach are statistically consistent under DLCoal, so gene tree heterogeneity from GDL and ILS together."
+    },
+    {
+     "title": "Species tree estimation under joint modeling of coalescence and duplication: sample complexity of quartet methods",
+     "url": "https://doi.org/10.1214/22-AAP1799",
+     "authors": "Max Hill, Brandon Legried, Sebastien Roch",
+     "year": "2022",
+     "shows": "Proves identifiability and consistency of ASTRAL-one and ASTRAL-multi under DLCoal and gives sample-complexity bounds."
+    },
+    {
+     "title": "wQFM-DISCO: DISCO-enabled wQFM improves phylogenomic analyses despite the presence of paralogs",
+     "url": "https://doi.org/10.1093/bioadv/vbae189",
+     "authors": "Sheikh Azizul Hakim, MD Rownok Zahan Ratul, Md. Shamsuzzoha Bayzid",
+     "year": "2024",
+     "shows": "States and proves (Theorem 3) that ASTRAL-DISCO is statistically consistent under DLCoal when the gene trees are correctly rooted and tagged."
+    },
+    {
+     "title": "On correctness of gene tree tagging under a unified model of gene duplication, loss, and coalescence",
+     "url": "https://doi.org/10.64898/2026.01.20.700722",
+     "authors": "Rachel A. Parsons, Yunzhuo Liu, Parth Dua, Alexey Markin, Erin K. Molloy",
+     "year": "2026",
+     "shows": "Gives partial proofs toward consistency of ASTRAL-Pro under DLCoal with correct tagging and shows why the usual exchangeability argument fails; the question is left open."
+    }
+   ]
   },
   {
    "id": "legried2021.3",
@@ -5484,7 +5626,25 @@
    "text": "Conjecture: SpeciesRax may have an advantage over ASTRAL-Pro under high HGT and under conditions with no HGT but small numbers of genes and species.",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Discussion (Previous Studies), p. 626"
+   "state": "partial",
+   "at": "Discussion (Previous Studies), p. 626",
+   "answer": "Benchmarks support the high-HGT half of the conjecture. On simulated microbial data with duplication, transfer and loss, SpeciesRax is substantially more accurate than ASTRAL-Pro 2 at medium and high rates and when gene families are few. ASTRAL-Pro 2 catches up with many gene families at low or medium rates. The half about no HGT with few genes and few species is untested. A benchmark with duplication and loss only, using 250 or more gene trees, finds SpeciesRax generally less accurate than ASTRAL-Pro.",
+   "by": [
+    {
+     "title": "A systematic assessment of phylogenomic approaches for microbial species tree reconstruction",
+     "url": "https://doi.org/10.24072/pcjournal.579",
+     "authors": "Samson Weiner, Yutian Feng, J. Peter Gogarten, Mukul S. Bansal",
+     "year": "2025",
+     "shows": "On simulated microbial data with duplication, transfer and loss, SpeciesRax substantially outperforms ASTRAL-Pro 2 at medium and high DTL rates and when few gene families are given, while ASTRAL-Pro 2 catches up with 1000 gene families at low or medium rates."
+    },
+    {
+     "title": "DupLoss-2: Improved Phylogenomic Species Tree Inference under Gene Duplication and Loss",
+     "url": "https://doi.org/10.1093/sysbio/syaf073",
+     "authors": "Rachel A. Parsons, Mukul S. Bansal",
+     "year": "2026",
+     "shows": "On duplication-loss data without transfer (10 to 500 taxa, 250 to 1000 gene trees), SpeciesRax with default settings is generally less accurate than ASTRAL-Pro and ASTRAL-Pro 2, which does not support the no-HGT half of the conjecture."
+    }
+   ]
   },
   {
    "id": "disco.7",
@@ -6241,7 +6401,18 @@
    "text": "Is the practical impact of terraces on species tree inference from gene trees as dramatic as it is for many large but sparse multiple sequence alignments?",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Discussion, p. 17"
+   "state": "partial",
+   "at": "Discussion, p. 17",
+   "answer": "Species-tree terraces are common and large in summary-method inference. Trees from ASTRAL, wQFM, FastRFS and ASTEROID sit on terraces of thousands of equally scored trees in simulations and of about 94 million trees on a 92-species dataset, with trees of very different accuracy inside each terrace. No direct comparison with the terraces of sparse concatenated alignments has been made.",
+   "by": [
+    {
+     "title": "Terraces in species tree inference from gene trees",
+     "url": "https://doi.org/10.1186/s12862-024-02309-z",
+     "authors": "Mursalin Habib, Kowshic Roy, Saem Hasan, Atif Hasan Rahman, Md. Shamsuzzoha Bayzid",
+     "year": "2024",
+     "shows": "Simulated and empirical analyses find species-tree terraces under the quartet score to be common and very large (millions to quintillions of trees as gene trees with missing taxa are dropped), creating ambiguity for ASTRAL, wQFM and other summary methods."
+    }
+   ]
   }
  ],
  "lean4-phylo-species-tree/peng2022": [
@@ -6396,7 +6567,25 @@
    "text": "What is the impact on species tree inference and tests of simultaneously violating the assumptions of free recombination among loci and no recombination within a locus?",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Discussion, p. 13"
+   "state": "partial",
+   "at": "Discussion, p. 13",
+   "answer": "In whole-chromosome simulations on a fixed four-species topology, with loci sampled about 200 kb apart, recombination within loci and weak linkage between them have mild effects on StarBEAST2 and SNAPP estimates of divergence times and population sizes, except for long loci at high recombination rates. Separately, linkage among recombination-free loci lowers ASTRAL's effective number of genes. Their joint effect on species-tree topology and on likelihood-based tests of species-tree hypotheses has not been studied.",
+   "by": [
+    {
+     "title": "Comparing inference under the multispecies coalescent with and without recombination",
+     "url": "https://doi.org/10.1016/j.ympev.2023.107724",
+     "authors": "Zhi Yan, Huw A. Ogilvie, Luay Nakhleh",
+     "year": "2023",
+     "shows": "Whole-chromosome simulations with recombination (so both intralocus recombination and linkage among sampled loci) show a mild effect on StarBEAST2 and SNAPP estimates of divergence times and population sizes, but large errors for diCal2."
+    },
+    {
+     "title": "The effect of gene tree dependence on summary methods for species tree inference",
+     "url": "https://doi.org/10.24072/pcjournal.694",
+     "authors": "Wanting He, Celine Scornavacca, Yao-ban Chan",
+     "year": "2026",
+     "shows": "Simulating linked gene trees under the coalescent with recombination, it finds that a fixed amount of dependence among loci reduces ASTRAL's effective number of genes by a constant factor."
+    }
+   ]
   },
   {
    "id": "adams2023.6",
@@ -6454,7 +6643,25 @@
    "text": "Explain why the overestimation bias of methods that ignore the coalescent (concatenation, FastME on average patristic distances) affects terminal branches more than internal branches.",
    "kind": "experimental",
    "tag": "problem",
-   "at": "4 Discussion, p. i192"
+   "state": "partial",
+   "at": "4 Discussion, p. i192",
+   "answer": "Later papers by the same group explain it by the gap between gene and species divergence. A terminal gene-tree branch always includes extra time in the ancestral population, so methods that ignore the coalescent lengthen terminal branches. Internal gene-tree branches can be longer, shorter or absent, so their errors partly cancel across internal branches. The explanation is qualitative and is not derived for concatenation or distance-based estimators.",
+   "by": [
+    {
+     "title": "Coalescent-Based Branch Length Estimation Improves Dating of Species Trees",
+     "url": "https://doi.org/10.1093/sysbio/syag038",
+     "authors": "Yasamin Tabatabaee, Santiago Claramunt, Siavash Mirarab",
+     "year": "2026",
+     "shows": "Attributes the pattern to the gene/species divergence gap: terminal gene-tree branches are always longer than the species-tree branch, whereas internal gene-tree branches may be longer, shorter or absent, so ignoring the gap biases terminal branches systematically."
+    },
+    {
+     "title": "Species Tree Branch Length Estimation despite Incomplete Lineage Sorting, Duplication, and Loss",
+     "url": "https://doi.org/10.1093/gbe/evaf200",
+     "authors": "Yasamin Tabatabaee, Chao Zhang, Shayesteh Arasti, Siavash Mirarab",
+     "year": "2025",
+     "shows": "Confirms on simulated and biological data that concatenation overestimates terminal, especially short terminal, branches far more than internal ones, describing this as expected by theory."
+    }
+   ]
   }
  ],
  "lean4-phylo-species-tree/qr-star": [
