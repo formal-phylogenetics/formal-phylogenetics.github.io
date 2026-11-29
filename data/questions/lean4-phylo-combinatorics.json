@@ -6319,7 +6319,18 @@
    "text": "Can general level-k networks be characterized by their clustering systems?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 'Summary', second paragraph, p. 350"
+   "state": "claimed",
+   "at": "Section 'Summary', second paragraph, p. 350",
+   "answer": "A preprint characterizes the clustering systems of level-k networks for every k by a condition read off the blocks of the Hasse diagram of C; it is not peer reviewed, and the complexity of computing the block parameter is left open.",
+   "by": [
+    {
+     "title": "Minimum Network Level Forced by Hardwired Cluster Data",
+     "url": "https://arxiv.org/abs/2605.21945",
+     "authors": "Shilong Dai, Yangjing Long",
+     "year": "2026",
+     "shows": "Proves that the minimum level of a rooted network whose clustering system is exactly C equals the maximum over non-trivial blocks B of the Hasse diagram of C of a set-cover parameter mu(B), so C is the clustering system of a level-k network if and only if mu(B) <= k for every such block (Theorem 8, Corollary 9)."
+    }
+   ]
   },
   {
    "id": "hellmuth2023.4",
@@ -6349,14 +6360,43 @@
    "text": "Are the problems of deciding whether an undirected binary phylogenetic network has a binary tree-child orientation, or a binary stack-free orientation, solvable in polynomial time? The paper shows both are fixed-parameter tractable in the level, and the authors expect both to be NP-complete.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Discussion), p. 26"
+   "state": "partial",
+   "at": "Section 6 (Discussion), p. 26",
+   "answer": "Deciding a binary tree-child orientation is NP-complete, as the authors expected; no complexity result has been found for binary stack-free orientation, which is still only known to be fixed-parameter tractable in the level.",
+   "by": [
+    {
+     "title": "A class of unrooted phylogenetic networks inspired by the properties of rooted tree-child networks",
+     "url": "https://doi.org/10.1016/j.dam.2026.10.022",
+     "authors": "Leo van Iersel, Mark Jones, Simone Linz, Norbert Zeh",
+     "year": "2026",
+     "shows": "Proves that deciding whether an unrooted binary phylogenetic network has a tree-child orientation is NP-complete (Theorem 4), confirming the authors' expectation for the tree-child half of the question."
+    },
+    {
+     "title": "On the existence of funneled orientations for classes of rooted phylogenetic networks",
+     "url": "https://doi.org/10.1016/j.tcs.2024.114908",
+     "authors": "Janosch Döcker, Simone Linz",
+     "year": "2025",
+     "shows": "Proves NP-completeness of deciding a funneled tree-child orientation for unrooted networks with vertices of degree 3 or 5, a non-binary precursor of the binary result."
+    }
+   ]
   },
   {
    "id": "huber2023-orienting.3",
    "text": "Can one decide in polynomial time whether a given undirected nonbinary phylogenetic network has a funneled orientation, i.e. One in which each reticulation has exactly one outgoing arc?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Discussion), p. 26"
+   "state": "solved",
+   "at": "Section 6 (Discussion), p. 26",
+   "answer": "Deciding whether a non-binary undirected phylogenetic network has a funneled orientation is NP-complete, already for networks of maximum degree 5; for maximum degree 3 it is linear-time (Bulteau, Weller and Zhang, HAL preprint hal-04085424).",
+   "by": [
+    {
+     "title": "On the existence of funneled orientations for classes of rooted phylogenetic networks",
+     "url": "https://doi.org/10.1016/j.tcs.2024.114908",
+     "authors": "Janosch Döcker, Simone Linz",
+     "year": "2025",
+     "shows": "Proves that deciding whether an unrooted phylogenetic network whose non-leaf vertices all have degree 5 has a funneled orientation (root subdividing an edge, as in the source) is NP-complete (Theorem 4.2), and likewise with the root at an existing vertex (Corollary 4.3), so no polynomial-time algorithm exists unless P = NP."
+    }
+   ]
   },
   {
    "id": "huber2023-orienting.4",
