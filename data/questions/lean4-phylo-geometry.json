@@ -1768,7 +1768,25 @@
    "text": "How can the crossover distance between two given trees be determined, other than by constructing a chain of trees from one to the other and proving (tediously) that it is of minimum length?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 2 (Crossovers), closing discussion, p. 118"
+   "state": "partial",
+   "at": "Section 2 (Crossovers), closing discussion, p. 118",
+   "answer": "The crossover distance is the NNI distance; computing it exactly is NP-complete, and polynomial-time methods are known only to approximate it within a logarithmic factor.",
+   "by": [
+    {
+     "title": "On computing the nearest neighbor interchange distance",
+     "url": "https://doi.org/10.1090/dimacs/055/09",
+     "authors": "DasGupta, He, Jiang, Li, Tromp, Zhang",
+     "year": "2000",
+     "shows": "Proves that computing the nearest neighbour interchange distance (Robinson's crossover distance) is NP-complete for labelled and for unlabelled trees, so no efficient general method is expected unless P = NP."
+    },
+    {
+     "title": "On the nearest neighbour interchange distance between evolutionary trees",
+     "url": "https://doi.org/10.1006/jtbi.1996.0188",
+     "authors": "Li, Tromp, Zhang",
+     "year": "1996",
+     "shows": "Gives a polynomial-time algorithm that finds a transformation within an O(log n) factor of the crossover (NNI) distance."
+    }
+   ]
   },
   {
    "id": "robinson1971.3",
@@ -1784,14 +1802,64 @@
    "text": "Determine the numbers of phylogenetic trees obtainable from a given tree by single α- and α⁻¹-operations and by combinations of them, which are needed for the probability that two phylogenetic trees are at most a given distance apart.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 4 (An Example), p. 146"
+   "state": "partial",
+   "at": "Section 4 (An Example), p. 146",
+   "answer": "For binary trees with labelled leaves, the number of trees at each Robinson-Foulds distance from a given tree can be computed in polynomial time; the general trees of the 1981 paper, which may carry labels on interior vertices and have any degree, are not covered by the work found.",
+   "by": [
+    {
+     "title": "Computing the distribution of a tree metric",
+     "url": "https://doi.org/10.1109/TCBB.2009.32",
+     "authors": "Bryant, Steel",
+     "year": "2009",
+     "shows": "Gives a polynomial-time algorithm for the number of binary trees at each Robinson-Foulds distance from a given binary tree, and a Poisson approximation of this distribution."
+    },
+    {
+     "title": "Computing the distribution of the Robinson-Foulds distance",
+     "url": "https://doi.org/10.1016/j.compbiolchem.2020.107284",
+     "authors": "Hayati, Chindelevitch",
+     "year": "2020",
+     "shows": "Speeds up the computation of the Robinson-Foulds distance distribution around a given tree from O(n^5) to O(n^3 log n)."
+    },
+    {
+     "title": "Neighborhoods of phylogenetic trees: exact and asymptotic counts",
+     "url": "https://doi.org/10.1137/15M1035070",
+     "authors": "de Jong, McLeod, Steel",
+     "year": "2016",
+     "shows": "Gives exact and asymptotic counts of the trees at small distance from a given tree, including for the Robinson-Foulds metric."
+    }
+   ]
   },
   {
    "id": "robinson1981.2",
    "text": "Be able to say when the agreement between two phylogenetic trees, measured by the distance, is significant at a given probability level.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5 (Conclusion), p. 146"
+   "state": "partial",
+   "at": "Section 5 (Conclusion), p. 146",
+   "answer": "Under a null model of random binary trees, the significance of the agreement between two trees can be read off the known distribution of the Robinson-Foulds distance; the general trees with labelled interior vertices of the 1981 paper are not covered.",
+   "by": [
+    {
+     "title": "Distribution of the symmetric difference metric on phylogenetic trees",
+     "url": "https://doi.org/10.1137/0401050",
+     "authors": "Steel",
+     "year": "1988",
+     "shows": "Studies the distribution of the Robinson-Foulds (symmetric difference) distance between random binary trees, the null distribution needed for a significance test."
+    },
+    {
+     "title": "Distributions of tree comparison metrics—some new results",
+     "url": "https://doi.org/10.1093/sysbio/42.2.126",
+     "authors": "Steel, Penny",
+     "year": "1993",
+     "shows": "Gives distributions of tree comparison metrics, the partition (Robinson-Foulds) metric among them, for random trees, against which an observed agreement can be judged."
+    },
+    {
+     "title": "Computing the distribution of a tree metric",
+     "url": "https://doi.org/10.1109/TCBB.2009.32",
+     "authors": "Bryant, Steel",
+     "year": "2009",
+     "shows": "Computes exactly, in polynomial time, the distribution of the Robinson-Foulds distance from a given binary tree to a uniformly random binary tree, which gives exact p-values for observed agreement."
+    }
+   ]
   }
  ],
  "lean4-phylo-geometry/hein1996": [
@@ -1809,14 +1877,43 @@
    "text": "Is the NNI distance between two trees computable in polynomial time, or is computing it NP-complete, for labeled and for unlabeled trees?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Computing the nni-distance, p. 465; Conclusion, p. 467"
+   "state": "solved",
+   "at": "Computing the nni-distance, p. 465; Conclusion, p. 467",
+   "answer": "Computing the NNI distance is NP-complete, for labelled and for unlabelled trees.",
+   "by": [
+    {
+     "title": "On computing the nearest neighbor interchange distance",
+     "url": "https://doi.org/10.1090/dimacs/055/09",
+     "authors": "DasGupta, He, Jiang, Li, Tromp, Zhang",
+     "year": "2000",
+     "shows": "Proves that computing the NNI distance between two labelled trees is NP-complete, and that it is also NP-complete for unlabelled trees."
+    }
+   ]
   },
   {
    "id": "li1996.2",
    "text": "Can the discontinuity shown in Lemma 3 (the shape of a shortest NNI path depends on whether two subtrees lie within a certain linear distance) be exploited to prove that computing the NNI distance is NP-complete?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Computing the nni-distance, p. 466"
+   "state": "solved",
+   "at": "Computing the nni-distance, p. 466",
+   "answer": "The phenomenon that a shortest NNI path may have to break a shared split was the basis of the NP-completeness proof of DasGupta et al.",
+   "by": [
+    {
+     "title": "On computing the nearest neighbor interchange distance",
+     "url": "https://doi.org/10.1090/dimacs/055/09",
+     "authors": "DasGupta, He, Jiang, Li, Tromp, Zhang",
+     "year": "2000",
+     "shows": "Proves NP-completeness of the NNI distance."
+    },
+    {
+     "title": "Computing nearest neighbour interchange distances between ranked phylogenetic trees",
+     "url": "https://doi.org/10.1007/s00285-021-01567-5",
+     "authors": "Collienne, Gavryushkin",
+     "year": "2021",
+     "shows": "States that the idea DasGupta et al. used to prove NP-hardness of the NNI distance stems from the Li-Tromp-Zhang result that shortest NNI paths need not preserve shared clusters."
+    }
+   ]
   },
   {
    "id": "li1996.3",
@@ -1841,21 +1938,61 @@
    "text": "Conjecture 3.5: replacing a chain of pendant subtrees common to both trees by three correctly oriented new leaves (Rule 2) preserves the SPR distance between two unrooted binary trees.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 3.1.2 (Conjecture 3.5), p. 13"
+   "state": "claimed",
+   "at": "Section 3.1.2 (Conjecture 3.5), p. 13",
+   "answer": "A proof that chain reduction preserves the unrooted SPR distance exists only as an arXiv preprint; earlier published work shortened chains to lengths depending on the distance.",
+   "by": [
+    {
+     "title": "Chain reduction preserves the unrooted subtree prune-and-regraft distance",
+     "url": "https://arxiv.org/abs/1611.02351",
+     "authors": "Whidden, Matsen",
+     "year": "2016",
+     "shows": "Claims a proof that replacing a common chain by a chain of three leaves preserves the unrooted SPR distance, which is Allen and Steel's Conjecture 3.5; the published companion paper (Whidden and Matsen, TCBB 2019) relies on it."
+    },
+    {
+     "title": "On the complexity of uSPR distance",
+     "url": "https://doi.org/10.1109/TCBB.2008.132",
+     "authors": "Bonet, St. John",
+     "year": "2010",
+     "shows": "Makes partial progress on the chain-reduction conjecture, improving the bounds of Hickey et al. on how far chains can be shortened."
+    }
+   ]
   },
   {
    "id": "allen2001.2",
    "text": "The Parameterized SPR-Distance Problem (whether one unrooted binary tree can be turned into another by at most k SPR operations) is conjectured to be fixed-parameter tractable, which would follow from Conjecture 3.5 by the argument of Theorem 3.8.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 1 (Introduction), p. 2; Section 3.1.3, after Theorem 3.8, p. 15"
+   "state": "solved",
+   "at": "Section 1 (Introduction), p. 2; Section 3.1.3, after Theorem 3.8, p. 15",
+   "answer": "The parameterized unrooted SPR distance problem is fixed-parameter tractable.",
+   "by": [
+    {
+     "title": "On the complexity of uSPR distance",
+     "url": "https://doi.org/10.1109/TCBB.2008.132",
+     "authors": "Bonet, St. John",
+     "year": "2010",
+     "shows": "Proves that the unrooted SPR distance is fixed-parameter tractable with respect to the distance."
+    }
+   ]
   },
   {
    "id": "allen2001.3",
    "text": "What is the computational complexity of computing the SPR distance between two unrooted binary trees (the authors suspect it is NP-hard, since the earlier proof rests on an incorrect lemma)?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 3 (Complexity of Computing Distances Between Evolutionary Trees), pp. 9–10"
+   "state": "solved",
+   "at": "Section 3 (Complexity of Computing Distances Between Evolutionary Trees), pp. 9–10",
+   "answer": "Computing the SPR distance between two unrooted binary trees is NP-hard.",
+   "by": [
+    {
+     "title": "SPR distance computation for unrooted trees",
+     "url": "https://doi.org/10.4137/ebo.s419",
+     "authors": "Hickey, Dehne, Rau-Chaplin, Blouin",
+     "year": "2008",
+     "shows": "Proves that computing the unrooted SPR distance is NP-hard."
+    }
+   ]
   }
  ],
  "lean4-phylo-geometry/nakhleh2003": [
@@ -1873,7 +2010,18 @@
    "text": "Determine the computational complexity of MASN restricted to two level-f phylogenetic networks when f is unbounded.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5 (Final remarks), p. 146"
+   "state": "solved",
+   "at": "Section 5 (Final remarks), p. 146",
+   "answer": "MASN is NP-hard already for two phylogenetic networks, whose level must then be unbounded, since bounded level is polynomial; for two nested networks it can be solved efficiently.",
+   "by": [
+    {
+     "title": "The maximum agreement of two nested phylogenetic networks",
+     "url": "https://doi.org/10.1007/978-3-540-30551-4_51",
+     "authors": "Jansson, Sung",
+     "year": "2004",
+     "shows": "Proves that MASN is NP-hard already for two phylogenetic networks (whose level is then unbounded), and solves it in polynomial time for two nested networks."
+    }
+   ]
   },
   {
    "id": "choy2004.2",
@@ -1919,7 +2067,32 @@
    "text": "Can the result (constant-ratio approximation, MAXSNP-completeness of MAF on k trees) be extended to bounded-degree trees? Preliminary research suggests it can.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 4 (Conclusion), p. 244"
+   "state": "claimed",
+   "at": "Section 4 (Conclusion), p. 244",
+   "answer": "Constant-ratio approximations are published for two trees of bounded or arbitrary degree; for more than two non-binary trees only a preprint claims one, and the same authors' 2018 journal paper still says no approximation algorithm is known for multiple multifurcating trees.",
+   "by": [
+    {
+     "title": "Algorithms for maximum agreement forest of multiple general trees",
+     "url": "https://arxiv.org/abs/1411.0062",
+     "authors": "Shi, Chen, Feng, Ding, Wang",
+     "year": "2014",
+     "shows": "Claims a 3-approximation for MAF on any number of rooted trees of arbitrary degree and a 4-approximation for unrooted ones, which would extend the constant-ratio result to bounded-degree trees."
+    },
+    {
+     "title": "The maximum agreement forest problem: Approximation algorithms and computational experiments",
+     "url": "https://doi.org/10.1016/j.tcs.2006.12.011",
+     "authors": "Rodrigues, Sagot, Wakabayashi",
+     "year": "2007",
+     "shows": "Gives a (d+1)-approximation for MAF on two rooted trees of maximum out-degree d, a constant ratio for bounded-degree pairs of trees."
+    },
+    {
+     "title": "Parameterized and approximation algorithms for maximum agreement forest in multifurcating trees",
+     "url": "https://doi.org/10.1016/j.tcs.2014.10.031",
+     "authors": "Chen, Fan, Sze",
+     "year": "2015",
+     "shows": "Gives a 3-approximation for MAF on two unrooted trees of arbitrary degree."
+    }
+   ]
   }
  ],
  "lean4-phylo-geometry/bordewich2005": [
@@ -1928,21 +2101,61 @@
    "text": "What is the computational complexity of computing the (unrooted) subtree prune and regraft (uSPR) distance between two binary phylogenetic X-trees? The authors expect it to be NP-hard.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 1 (Introduction), p. 412"
+   "state": "solved",
+   "at": "Section 1 (Introduction), p. 412",
+   "answer": "Computing the uSPR distance between two binary phylogenetic trees is NP-hard.",
+   "by": [
+    {
+     "title": "SPR distance computation for unrooted trees",
+     "url": "https://doi.org/10.4137/ebo.s419",
+     "authors": "Hickey, Dehne, Rau-Chaplin, Blouin",
+     "year": "2008",
+     "shows": "Proves that computing the unrooted SPR distance is NP-hard."
+    }
+   ]
   },
   {
    "id": "bordewich2005.2",
    "text": "Is computing the uSPR distance between two binary phylogenetic X-trees fixed parameter tractable when parameterised by the uSPR distance, as the NNI and TBR distances are?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 3 (Fixed Parameter Tractability), p. 415"
+   "state": "solved",
+   "at": "Section 3 (Fixed Parameter Tractability), p. 415",
+   "answer": "Computing the uSPR distance is fixed-parameter tractable in the distance.",
+   "by": [
+    {
+     "title": "On the complexity of uSPR distance",
+     "url": "https://doi.org/10.1109/TCBB.2008.132",
+     "authors": "Bonet, St. John",
+     "year": "2010",
+     "shows": "Proves that the uSPR distance is fixed-parameter tractable when parameterised by the distance."
+    }
+   ]
   },
   {
    "id": "bordewich2005.3",
    "text": "Does the chain reduction rule of Allen and Steel (Rule 2: replace any chain of pendant subtrees common to both trees by three new leaves) preserve the uSPR distance?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 3 (Fixed Parameter Tractability), p. 415"
+   "state": "claimed",
+   "at": "Section 3 (Fixed Parameter Tractability), p. 415",
+   "answer": "The chain-reduction conjecture for uSPR is proved only in an arXiv preprint, which the published TCBB 2019 paper of the same authors cites for its linear kernel.",
+   "by": [
+    {
+     "title": "Chain reduction preserves the unrooted subtree prune-and-regraft distance",
+     "url": "https://arxiv.org/abs/1611.02351",
+     "authors": "Whidden, Matsen",
+     "year": "2016",
+     "shows": "Claims a proof that Allen and Steel's chain reduction (replacing a common chain by three leaves) preserves the uSPR distance, giving a linear kernel."
+    },
+    {
+     "title": "On the complexity of uSPR distance",
+     "url": "https://doi.org/10.1109/TCBB.2008.132",
+     "authors": "Bonet, St. John",
+     "year": "2010",
+     "shows": "Makes partial progress on the chain-reduction conjecture, improving earlier lower bounds of Hickey et al."
+    }
+   ]
   }
  ],
  "lean4-phylo-geometry/cardona2008-distance": [
@@ -1967,14 +2180,50 @@
    "text": "Characterize the sets of sequences whose evolution can be explained by a tree-child phylogenetic network, give an algorithm to reconstruct such a network, and determine the computational complexity of these problems.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 7 (Conclusion), p. 567"
+   "state": "partial",
+   "at": "Section 7 (Conclusion), p. 567",
+   "answer": "Reconstruction from sequences is known for normal networks under a restricted model and extra hypotheses; no characterization of the sequence sets explainable by a tree-child network, and no complexity result for the general problem, was found.",
+   "by": [
+    {
+     "title": "Reconstruction of certain phylogenetic networks from the genomes at their leaves",
+     "url": "https://doi.org/10.1016/j.jtbi.2008.02.015",
+     "authors": "Willson",
+     "year": "2008",
+     "shows": "For binary characters with back-mutations only at hybrid vertices, reconstructs in polynomial time normal networks (a subclass of tree-child networks) from the genomes at their leaves, under extra time-consistency and separation hypotheses."
+    }
+   ]
   },
   {
    "id": "cardona2009-comparison.2",
    "text": "Can the mu-distance and the alignment method be extended to time-consistent tree-sibling phylogenetic networks, for which no true distance is known?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 7 (Conclusion), p. 567"
+   "state": "partial",
+   "at": "Section 7 (Conclusion), p. 567",
+   "answer": "The μ-distance extends to semi-binary tree-sibling time-consistent networks; without semi-binarity, comparing these networks is as hard as graph isomorphism, so a polynomial-time metric on the whole class is unlikely.",
+   "by": [
+    {
+     "title": "A distance metric for a class of tree-sibling phylogenetic networks",
+     "url": "https://doi.org/10.1093/bioinformatics/btn231",
+     "authors": "Cardona, Llabrés, Rosselló, Valiente",
+     "year": "2008",
+     "shows": "Shows that the μ-representation characterizes semi-binary tree-sibling time-consistent networks, so the μ-distance is a polynomial-time metric on that class."
+    },
+    {
+     "title": "The comparison of tree-sibling time consistent phylogenetic networks is graph isomorphism-complete",
+     "url": "https://doi.org/10.1155/2014/254279",
+     "authors": "Cardona, Llabrés, Rosselló, Valiente",
+     "year": "2014",
+     "shows": "Proves that isomorphism of general tree-sibling time-consistent networks is polynomially equivalent to graph isomorphism, so a polynomial-time metric on the whole class is unlikely."
+    },
+    {
+     "title": "Two results on distances for phylogenetic networks",
+     "url": "https://doi.org/10.1007/978-3-642-13214-8_12",
+     "authors": "Cardona, Llabrés, Rosselló",
+     "year": "2010",
+     "shows": "Shows that Nakhleh's metric for reduced networks is a metric on semi-binary tree-sibling networks."
+    }
+   ]
   }
  ],
  "lean4-phylo-geometry/cardona2009-metrics1": [
@@ -3247,35 +3496,111 @@
    "text": "Conjecture: outer planarity is sufficient for Kalmanson; if a weighted phylogenetic network can be drawn in the plane with its leaves on the exterior, its resistance distance is Kalmanson.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Sect. 5.4 (Outer Planarity), p. 15"
+   "state": "solved",
+   "at": "Sect. 5.4 (Outer Planarity), p. 15",
+   "answer": "Proved: every outer planar (circular planar) network has Kalmanson resistance distance.",
+   "by": [
+    {
+     "title": "Circular planar electrical networks, split systems, and phylogenetic networks",
+     "url": "https://doi.org/10.1137/22m1473844",
+     "authors": "Stefan Forcey",
+     "year": "2023",
+     "shows": "Theorem 4.2 proves that the resistance matrix of every connected circular planar network (drawn in the plane with its terminals on the exterior) obeys the Kalmanson condition, and the paper states that this settles the conjecture of Forcey and Scalzo."
+    },
+    {
+     "title": "Electrical networks and data analysis in phylogenetics",
+     "url": "https://arxiv.org/abs/2501.01383",
+     "authors": "V. Gorbounov, A. Kazakov",
+     "year": "2025",
+     "shows": "Theorem 3.9 rederives the Kalmanson inequalities for the effective resistances of circular planar electrical networks from the positivity of an embedding into the non-negative Grassmannian."
+    }
+   ]
   },
   {
    "id": "forcey2020-networks.5",
    "text": "Conjecture: every faithfully phylogenetic Kalmanson distance vector d is the resistance distance dRN of some weighted phylogenetic network N.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Sect. 5.5 (Faithfully Phylogenetic Kalmanson Distance Vectors), p. 16"
+   "state": "solved",
+   "at": "Sect. 5.5 (Faithfully Phylogenetic Kalmanson Distance Vectors), p. 16",
+   "answer": "Disproved already on four leaves. When the two crossing splits outweigh the trivial ones, for instance trivial splits of weight 1 and crossing splits of weight 2, the metric is Kalmanson and faithfully phylogenetic. The response matrix it determines then has a negative conductance, so no network, planar or not, has it as resistance distance. The Kalmanson metrics that are resistance distances of circular planar networks are characterized by a positivity condition.",
+   "by": [
+    {
+     "title": "Circular planar electrical networks, split systems, and phylogenetic networks",
+     "url": "https://doi.org/10.1137/22m1473844",
+     "authors": "Stefan Forcey",
+     "year": "2023",
+     "shows": "Shows how to test whether a Kalmanson metric comes from a circular planar network (recover the response matrix and check its circular minors) and that the resistance split systems of 1-nested networks obey extra weight relations (Theorem 4.8)."
+    },
+    {
+     "title": "Electrical networks and data analysis in phylogenetics",
+     "url": "https://arxiv.org/abs/2501.01383",
+     "authors": "V. Gorbounov, A. Kazakov",
+     "year": "2025",
+     "shows": "Theorems 3.19 and 3.20 characterize exactly which Kalmanson metrics are effective resistance matrices of connected circular planar networks (a positivity condition on Plücker coordinates, equivalently on the circular minors of the associated matrix), and Remark 3.23 leaves the non-planar realization open."
+    },
+    {
+     "title": "Compactifications of phylogenetic systems and species of electrical networks",
+     "url": "https://arxiv.org/abs/2408.03431",
+     "authors": "Satyan L. Devadoss, Stefan Forcey",
+     "year": "2024",
+     "shows": "For four terminals, only weighted full split systems with ac >= ef and bd >= ef arise from circular planar networks, so some faithfully phylogenetic Kalmanson metrics have no circular planar resistance realization."
+    }
+   ]
   },
   {
    "id": "forcey2020-networks.6",
    "text": "Conjecture: 2-nested phylogenetic networks have Kalmanson resistance distance.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Sect. 5.6 (2-Nested Kalmanson Networks), p. 16"
+   "state": "solved",
+   "at": "Sect. 5.6 (2-Nested Kalmanson Networks), p. 16",
+   "answer": "2-nested networks (1-nested networks with chords added inside cycles) are circular planar, so their resistance distance is Kalmanson by Forcey's theorem.",
+   "by": [
+    {
+     "title": "Circular planar electrical networks, split systems, and phylogenetic networks",
+     "url": "https://doi.org/10.1137/22m1473844",
+     "authors": "Stefan Forcey",
+     "year": "2023",
+     "shows": "Theorem 4.2 proves that every circular planar network has Kalmanson resistance distance, and the paper notes that 2-nested networks in the sense of Gambette et al. are circular planar."
+    }
+   ]
   },
   {
    "id": "forcey2020-networks.7",
    "text": "Conjecture: for every weighted 2-nested network there is a weighted 1-nested network with the same resistance distance.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Sect. 5.7 (Indistinguishable Weightings and Invariants), p. 16"
+   "state": "solved",
+   "at": "Sect. 5.7 (Indistinguishable Weightings and Invariants), p. 16",
+   "answer": "Disproved: some weighted 2-nested networks have resistance distances that no weighted 1-nested network has.",
+   "by": [
+    {
+     "title": "Circular planar electrical networks, split systems, and phylogenetic networks",
+     "url": "https://doi.org/10.1137/22m1473844",
+     "authors": "Stefan Forcey",
+     "year": "2023",
+     "shows": "Theorem 4.8 gives an obstruction on split weights for split systems of 1-nested networks, and Figure 8 exhibits a weighted 2-nested network whose resistance split system violates it, disproving the conjecture."
+    }
+   ]
   },
   {
    "id": "forcey2020-networks.8",
    "text": "Conjecture: the exterior shape of a network is an invariant of resistance distance; outer planar networks N, N′ with dRN = dRN′ satisfy L(Rw(N)) = L(Rw(N′)).",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Sect. 5.7 (Indistinguishable Weightings and Invariants), p. 16"
+   "state": "solved",
+   "at": "Sect. 5.7 (Indistinguishable Weightings and Invariants), p. 16",
+   "answer": "Once outer planar networks are known to have Kalmanson resistance distance, Rw(N), and hence its exterior L(Rw(N)), depends only on the resistance distance, which is the conjectured invariance.",
+   "by": [
+    {
+     "title": "Circular planar electrical networks, split systems, and phylogenetic networks",
+     "url": "https://doi.org/10.1137/22m1473844",
+     "authors": "Stefan Forcey",
+     "year": "2023",
+     "shows": "Theorem 4.2 makes the weighted circular split network Rw(N) of every circular planar network well defined from its resistance matrix, and Section 4 states that equivalent circular planar networks have Rw(N) = Rw(N'); Theorem 4.5 adds that bridges and cut-vertices of N appear in Rw(N)."
+    }
+   ]
   },
   {
    "id": "forcey2020-networks.9",
@@ -3400,7 +3725,18 @@
    "text": "Do the results on the connectedness of the space of tree-based networks under NNI lift to rooted tree-based networks and rooted NNI moves?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Sect. 5 (Discussion), p. 16"
+   "state": "solved",
+   "at": "Sect. 5 (Discussion), p. 16",
+   "answer": "The connectedness result lifts to the rooted setting: rooted tree-based networks with a given number of reticulations are connected under rooted NNI moves; diameter bounds were not lifted.",
+   "by": [
+    {
+     "title": "Rooted NNI moves and distance-1 tail moves on tree-based phylogenetic networks",
+     "url": "https://doi.org/10.1016/j.dam.2021.02.016",
+     "authors": "Péter L. Erdős, Andrew Francis, Tamás Róbert Mezei",
+     "year": "2021",
+     "shows": "Theorem 4.2 proves that the space of rooted tree-based networks is connected under rooted NNI moves (tier by tier, through burl-rooted trees), the rooted analogue of Fischer and Francis's connectedness result; Theorem 4.3 gives the same for distance-1 tail moves."
+    }
+   ]
   }
  ],
  "lean4-phylo-geometry/jansson2021": [

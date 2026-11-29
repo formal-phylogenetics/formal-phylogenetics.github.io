@@ -1945,7 +1945,18 @@
    "text": "What is the computational complexity of computing the exact parsimony score (sum of substitution costs over all edges) of a given network? The authors suspect it is NP-hard.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Discussion and conclusion, p. 9"
+   "state": "solved",
+   "at": "Discussion and conclusion, p. 9",
+   "answer": "The hardwired (all-edges) parsimony score of a given network can be computed in polynomial time for binary characters but is NP-hard (and APX-hard) for characters with three or more states, though it is FPT in the score and constant-factor approximable. The hardness reduction produces general phylogenetic networks, not specifically the time-consistent networks of the source paper.",
+   "by": [
+    {
+     "title": "On Computing the Maximum Parsimony Score of a Phylogenetic Network",
+     "url": "https://doi.org/10.1137/140959948",
+     "authors": "Mareike Fischer, Leo van Iersel, Steven Kelk, Celine Scornavacca",
+     "year": "2015",
+     "shows": "Via a link to Multiterminal Cut, computing the hardwired parsimony score (introduced by Kannan and Wheeler, whose NP-hardness conjecture the paper cites) is polynomial for 2-state characters and NP-hard and APX-hard for p >= 3 states, on rooted as well as unrooted networks."
+    }
+   ]
   },
   {
    "id": "kannan2012.2",
@@ -1968,7 +1979,18 @@
    "text": "Is there a \"reasonable\" (practically implementable) polynomial-time algorithm for constructing phylogenetic networks of bounded reticulation number (or level) that represent a given set of clusters, in particular for general cluster sets obtained from possibly nonbinary trees?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 8 (Conclusion and Open Problems), p. 533"
+   "state": "partial",
+   "at": "Section 8 (Conclusion and Open Problems), p. 533",
+   "answer": "The polynomial-time algorithms for fixed level and for fixed reticulation number are improved to fixed-parameter tractable ones, f(k) poly(n). Their dependence on the parameter is astronomically large, so they are of theoretical interest only. No practically implementable algorithm for general cluster sets is known.",
+   "by": [
+    {
+     "title": "Constructing Minimal Phylogenetic Networks from Softwired Clusters is Fixed Parameter Tractable",
+     "url": "https://doi.org/10.1007/s00453-012-9708-5",
+     "authors": "Steven Kelk, Celine Scornavacca",
+     "year": "2014",
+     "shows": "Deciding whether a set of clusters is represented in the softwired sense by a network of level at most k, or of reticulation number at most k, is fixed parameter tractable (f(k) poly(n)), which gives polynomial-time algorithms for bounded reticulation number as well as bounded level, but the authors note the parameter-dependent part of the running time is massively exponential and not practical."
+    }
+   ]
   },
   {
    "id": "kelk2012.2",
@@ -2035,7 +2057,18 @@
    "text": "Can a simple unrooted level-1 network be reconstructed (in polynomial time) from a dense quartet set? The problem resembles NON-BETWEENNESS with a dense set of constraints, whose complexity is also unknown.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 7.3 (Simple unrooted level-1 networks), p. 19; Section 8 (Open Problems), p. 20"
+   "state": "solved",
+   "at": "Section 7.3 (Simple unrooted level-1 networks), p. 19; Section 8 (Open Problems), p. 20",
+   "answer": "A level-1 (including simple level-1) network consistent with a dense quartet set can be found in polynomial time, or inconsistency certified.",
+   "by": [
+    {
+     "title": "Reconstructing a Phylogenetic Level-1 Network from Quartets",
+     "url": "https://doi.org/10.1007/s11538-014-0022-z",
+     "authors": "Judith Keijsper, Rudi Pendavingh",
+     "year": "2014",
+     "shows": "An O(n^6) algorithm, by linear algebra over GF(2), that for any dense quartet set either constructs a level-1 network consistent with it (equivalently a consistent cyclic ordering for the simple case) or returns an O(n^2)-sized certificate of inconsistency, answering affirmatively the question of Gambette, Berry and Paul."
+    }
+   ]
   },
   {
    "id": "gambette2012-quartets.3",
@@ -2097,7 +2130,25 @@
    "text": "Are all recoverable rooted phylogenetic networks encoded by their trinets? By the decomposition theorems it suffices to answer this for simple networks.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 1, p. 1709; Section 6 (Discussion), p. 1725"
+   "state": "solved",
+   "at": "Section 1, p. 1709; Section 6 (Discussion), p. 1725",
+   "answer": "No: there are distinct recoverable binary networks with the same set of trinets, so trinets do not encode all recoverable networks.",
+   "by": [
+    {
+     "title": "How Much Information is Needed to Infer Reticulate Evolutionary Histories?",
+     "url": "https://doi.org/10.1093/sysbio/syu076",
+     "authors": "Katharina T. Huber, Leo van Iersel, Vincent Moulton, Taoyang Wu",
+     "year": "2015",
+     "shows": "For every leaf set of size at least 3 there are two non-equivalent recoverable binary networks that induce the same subnetworks on every proper subset of leaves, hence the same trinets, so recoverable networks are not in general encoded by their trinets."
+    },
+    {
+     "title": "Trinets encode orchard phylogenetic networks",
+     "url": "https://doi.org/10.1007/s00285-021-01654-7",
+     "authors": "Charles Semple, Gerry Toft",
+     "year": "2021",
+     "shows": "Presents the Huber et al. examples as counterexamples to the conjecture that recoverable networks are encoded by their trinets and adds a pair of recoverable level-4 networks with the same trinets."
+    }
+   ]
   },
   {
    "id": "vaniersel2014.2",
@@ -2118,21 +2169,68 @@
    "text": "Extend the level-2 proof to show that recoverable higher-level networks are encoded by their trinets, or find a counterexample; for k ≥ 4 a new technique is needed since some level-k networks have no crucial trinets.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Discussion), p. 1725"
+   "state": "solved",
+   "at": "Section 6 (Discussion), p. 1725",
+   "answer": "The level-2 result does not extend: some recoverable binary level-3 and level-4 networks are not encoded by their trinets, so trinets encode all recoverable binary level-k networks exactly when k <= 2.",
+   "by": [
+    {
+     "title": "Trinets encode orchard phylogenetic networks",
+     "url": "https://doi.org/10.1007/s00285-021-01654-7",
+     "authors": "Charles Semple, Gerry Toft",
+     "year": "2021",
+     "shows": "Two non-isomorphic recoverable level-4 networks exhibit the same set of trinets, so recoverable level-4 networks are not encoded by their trinets."
+    },
+    {
+     "title": "An algorithm for reconstructing level-2 phylogenetic networks from trinets",
+     "url": "https://doi.org/10.1016/j.ipl.2022.106300",
+     "authors": "Leo van Iersel, Sjors Kole, Vincent Moulton, Leonie Nipius",
+     "year": "2022",
+     "shows": "Two distinct recoverable binary level-3 networks on four leaves contain the same trinets, so level-k networks are encoded by their trinets only for k <= 2."
+    }
+   ]
   },
   {
    "id": "vaniersel2014.5",
    "text": "Extend the proof that tree-child networks are encoded by their trinets to slightly more general classes, such as reticulation-visible networks.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Discussion), p. 1725"
+   "state": "solved",
+   "at": "Section 6 (Discussion), p. 1725",
+   "answer": "The tree-child result extends to binary orchard networks, a broader class with unbounded level, which are encoded by their trinets. It does not extend to reticulation-visible networks. In the known pairs of distinct recoverable binary networks with the same trinets (one of level 3 on four leaves, one of level 4 on five leaves), every reticulation is the parent of a leaf, so both networks of each pair are reticulation-visible.",
+   "by": [
+    {
+     "title": "Trinets encode orchard phylogenetic networks",
+     "url": "https://doi.org/10.1007/s00285-021-01654-7",
+     "authors": "Charles Semple, Gerry Toft",
+     "year": "2021",
+     "shows": "Binary orchard networks, a class that strictly contains tree-child networks and has unbounded level, are encoded by their trinets."
+    }
+   ]
   },
   {
    "id": "vaniersel2014.6",
    "text": "Can a recoverable level-2 or tree-child network be reconstructed from its set of trinets in polynomial time?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Discussion), p. 1726"
+   "state": "solved",
+   "at": "Section 6 (Discussion), p. 1726",
+   "answer": "Yes for both classes: recoverable binary level-2 networks and tree-child networks can be reconstructed from their trinets in polynomial time.",
+   "by": [
+    {
+     "title": "Trinets encode orchard phylogenetic networks",
+     "url": "https://doi.org/10.1007/s00285-021-01654-7",
+     "authors": "Charles Semple, Gerry Toft",
+     "year": "2021",
+     "shows": "An orchard network can be reconstructed from its trinets in O(|V|^6) time, which for tree-child networks (whose vertex count is linear in the number of leaves) answers the question of van Iersel and Moulton affirmatively."
+    },
+    {
+     "title": "An algorithm for reconstructing level-2 phylogenetic networks from trinets",
+     "url": "https://doi.org/10.1016/j.ipl.2022.106300",
+     "authors": "Leo van Iersel, Sjors Kole, Vincent Moulton, Leonie Nipius",
+     "year": "2022",
+     "shows": "An O(t n + n^4)-time algorithm that correctly reconstructs a recoverable binary level-2 network from its set of trinets."
+    }
+   ]
   },
   {
    "id": "vaniersel2014.7",
@@ -2164,7 +2262,32 @@
    "text": "Can the ideas of the article, in particular generators, give a theoretical route to a fixed parameter tractable algorithm for combining an arbitrary set of nonbinary trees into a phylogenetic network with a minimum number of reticulations (a unified generator technique for the tree model, even for many input trees)?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5 (Conclusions and Open Problems), p. 913; also Section 1.2, p. 889"
+   "state": "partial",
+   "at": "Section 5 (Conclusions and Open Problems), p. 913; also Section 1.2, p. 889",
+   "answer": "Generator-based methods give FPT algorithms for many binary trees, and for nonbinary trees when the number of trees or their maximum degree is bounded, and polynomial time for fixed reticulation number in general; full FPT for an arbitrary set of nonbinary trees with only the reticulation number as parameter remains open.",
+   "by": [
+    {
+     "title": "Kernelizations for the hybridization number problem on multiple nonbinary trees",
+     "url": "https://doi.org/10.1016/j.jcss.2016.03.006",
+     "authors": "Leo van Iersel, Steven Kelk, Celine Scornavacca",
+     "year": "2016",
+     "shows": "Using reticulation generators, gives kernels of size 4k(5k)^t and 20k^2(Delta+ - 1), so Hybridization Number on nonbinary trees is FPT when the number of trees t or the maximum outdegree is also a parameter, plus an n^f(k) t algorithm; whether it is FPT in k alone is stated to remain open."
+    },
+    {
+     "title": "Towards the fixed parameter tractability of constructing minimal phylogenetic networks from arbitrary sets of nonbinary trees",
+     "url": "https://arxiv.org/abs/1207.7034",
+     "authors": "Steven Kelk, Celine Scornavacca",
+     "year": "2012",
+     "shows": "Via generators, shows FPT in the reticulation number when the number of trees or the maximum degree is bounded by a function of r, and an O(m^f(r)) algorithm in general."
+    },
+    {
+     "title": "A quadratic kernel for computing the hybridization number of multiple trees",
+     "url": "https://doi.org/10.1016/j.ipl.2013.02.010",
+     "authors": "Leo van Iersel, Simone Linz",
+     "year": "2013",
+     "shows": "Hybridization Number is FPT for an arbitrarily large set of binary trees."
+    }
+   ]
   },
   {
    "id": "kelk2014.2",
@@ -2217,7 +2340,25 @@
    "text": "How should the closure of a set of quartets under the level-1 inference rules (whose second rule is a disjunction) be defined, and can it be computed in polynomial time, as dyadic closure can for trees?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5.3 (Quartet Inference), p. 2540"
+   "state": "partial",
+   "at": "Section 5.3 (Quartet Inference), p. 2540",
+   "answer": "No closure has been defined for plain quartet sets under the disjunctive level-1 rules. The difficulty has been avoided by working with richer 4-leaf data, quarnets for undirected level-1 networks and quartet profiles for semi-directed ones, for which closures computable in polynomial time exist.",
+   "by": [
+    {
+     "title": "Quarnet Inference Rules for Level-1 Networks",
+     "url": "https://doi.org/10.1007/s11538-018-0450-2",
+     "authors": "Katharina T. Huber, Vincent Moulton, Charles Semple, Taoyang Wu",
+     "year": "2018",
+     "shows": "Replaces quartets by quarnets (4-leaf level-1 networks), giving inference rules (CL1)-(CL3) with no disjunction whose closure is computable in polynomial time (O(n^5)) and characterises when a minimally dense set of quarnets is displayed by a binary level-1 network; the paper presents this as a way around the problem Keijsper and Pendavingh raised."
+    },
+    {
+     "title": "Bounds on the Sequence Length Sufficient to Reconstruct Binary Level-1 Phylogenetic Networks Under the CFN Model",
+     "url": "https://doi.org/10.1007/s00026-026-00830-0",
+     "authors": "Martin Frohn, Niels Holtgrefe, Leo van Iersel, Mark Jones, Steven Kelk",
+     "year": "2026",
+     "shows": "Defines dyadic inference rules and a dyadic closure for quartet profiles (the one or two quartet trees a semi-directed level-1 network induces on each 4-set), computable in O(n^5), and proves that a linear-size set of representative quartet profiles has the full set as its closure."
+    }
+   ]
   }
  ],
  "lean4-phylo-network/yu2015": [
@@ -2251,7 +2392,25 @@
    "text": "Characterize the conditions under which a network cannot be uniquely recovered from all of its induced subnetworks.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Discussion, p. 108"
+   "state": "partial",
+   "at": "Discussion, p. 108",
+   "answer": "There is no characterisation of the networks that are not recovered from their induced subnetworks. Known results only give sufficient conditions for recovery (tree-child, level-2 and orchard rooted networks; decomposable or low-level unrooted networks), while the only counterexamples remain highly complex constructions.",
+   "by": [
+    {
+     "title": "Trinets encode orchard phylogenetic networks",
+     "url": "https://doi.org/10.1007/s00285-021-01654-7",
+     "authors": "Charles Semple, Gerry Toft",
+     "year": "2021",
+     "shows": "Proves that rooted binary orchard networks, which contain the tree-child networks and can have any level, are encoded by their trinets and hence by their induced subnetworks, widening the known region where the phenomenon cannot occur."
+    },
+    {
+     "title": "Leaf-Reconstructibility of Phylogenetic Networks",
+     "url": "https://doi.org/10.1137/17m1111930",
+     "authors": "Leo van Iersel, Vincent Moulton",
+     "year": "2018",
+     "shows": "In the unrooted setting, proves that trees, binary networks with a nontrivial cut-edge and binary level-4 networks with at least five leaves are reconstructible from their leaf-deleted subnetworks."
+    }
+   ]
   },
   {
    "id": "huber2015.2",
@@ -2272,21 +2431,89 @@
    "text": "Determine which types of networks are encoded by their induced subnets (and develop construction methods for those classes).",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Discussion, p. 109"
+   "state": "partial",
+   "at": "Discussion, p. 109",
+   "answer": "Several classes are now known to be encoded by small induced subnetworks, with construction algorithms: orchard and level-2 rooted networks from trinets, semi-directed level-2 networks from quarnets, and several unrooted classes from leaf-deleted subnetworks. A complete description of the encoded networks is still missing.",
+   "by": [
+    {
+     "title": "Trinets encode orchard phylogenetic networks",
+     "url": "https://doi.org/10.1007/s00285-021-01654-7",
+     "authors": "Charles Semple, Gerry Toft",
+     "year": "2021",
+     "shows": "Shows that rooted binary orchard networks are encoded by their trinets and gives a polynomial-time algorithm building such a network from its trinets."
+    },
+    {
+     "title": "An Algorithm for Reconstructing Level-2 Phylogenetic Networks from Trinets",
+     "url": "https://doi.org/10.1016/j.ipl.2022.106300",
+     "authors": "Leo van Iersel, Sjors Kole, Vincent Moulton, Leonie Nipius",
+     "year": "2022",
+     "shows": "Shows that level-3 rooted networks are not always encoded by their trinets (so level-k networks are trinet-encoded only for k <= 2) and gives an O(|T||X| + |X|^4) algorithm that rebuilds a level-2 network from its trinets."
+    },
+    {
+     "title": "When Are Quarnets Sufficient to Reconstruct Semi-directed Phylogenetic Networks?",
+     "url": "https://doi.org/10.1007/s11538-025-01510-5",
+     "authors": "Katharina T. Huber, Leo van Iersel, Mark Jones, Vincent Moulton, Leonie Veenema-Nipius",
+     "year": "2025",
+     "shows": "Proves that semi-directed binary level-2 networks are encoded by their quarnets and that level-3 ones are not."
+    },
+    {
+     "title": "Leaf-Reconstructibility of Phylogenetic Networks",
+     "url": "https://doi.org/10.1137/17m1111930",
+     "authors": "Leo van Iersel, Vincent Moulton",
+     "year": "2018",
+     "shows": "For unrooted networks, proves leaf-reconstructibility for trees, decomposable binary networks and binary level-4 networks, and that level-3 networks are determined by their quarnets."
+    }
+   ]
   },
   {
    "id": "huber2015.5",
    "text": "Are networks of reasonably low level relative to the size of their leaf set (e.g. Level linear in |X|) encoded by their subnets, given that the counterexamples have level exponential in |X|?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Discussion, p. 109"
+   "state": "partial",
+   "at": "Discussion, p. 109",
+   "answer": "For unrooted binary networks the answer is yes up to a linear bound: van Iersel and Moulton (2018) show that every such network of level k with |X| >= max{6k-5, 5} is leaf-reconstructible (decomposable networks by Thm 4.3, simple ones by Cor. 5.2), so level up to about |X|/6 suffices. Erdős, van Iersel and Jones (2019), whose binary counterexamples have cycle rank exponential in |X|, ask whether counterexamples exist with |E|-|V| bounded by a linear function of |X|. For rooted networks, positive results cover level-2 and orchard networks only, and whether rooted networks of level linear in |X| are encoded is open.",
+   "by": [
+    {
+     "title": "Leaf-Reconstructibility of Phylogenetic Networks",
+     "url": "https://doi.org/10.1137/17m1111930",
+     "authors": "Leo van Iersel, Vincent Moulton",
+     "year": "2018",
+     "shows": "In the unrooted setting, proves that all binary level-4 networks with at least five leaves, and for each fixed k almost all binary level-k networks, are reconstructible from their leaf-deleted subnetworks."
+    }
+   ]
   },
   {
    "id": "huber2015.6",
    "text": "Can some network parameters, such as the number of reticulation vertices, be determined or approximated from the induced subnets (or even the displayed trees) when the network itself is not encoded?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Discussion, p. 109"
+   "state": "partial",
+   "at": "Discussion, p. 109",
+   "answer": "Some parameters are known to be recoverable from subnetworks: reticulation number and level for unrooted binary networks, the reticulation number of rooted level-1 networks from binets, and the blob tree of semi-directed networks from quarnets. For rooted networks in general, whether the number of reticulations is determined by the induced subnetworks has not been settled.",
+   "by": [
+    {
+     "title": "Leaf-Reconstructibility of Phylogenetic Networks",
+     "url": "https://doi.org/10.1137/17m1111930",
+     "authors": "Leo van Iersel, Vincent Moulton",
+     "year": "2018",
+     "shows": "Proposition 3.1: for every unrooted binary network, the number of edges, number of vertices, reticulation number and level are determined by its leaf-deleted subnetworks, whether or not the network itself is."
+    },
+    {
+     "title": "Binets: Fundamental Building Blocks for Phylogenetic Networks",
+     "url": "https://doi.org/10.1007/s11538-017-0275-4",
+     "authors": "Leo van Iersel, Vincent Moulton, Eveline de Swart, Taoyang Wu",
+     "year": "2017",
+     "shows": "Proves that two rooted binary level-1 networks with the same binets (2-leaf subnetworks) have the same number of reticulations, although binets do not determine the topology."
+    },
+    {
+     "title": "When Are Quarnets Sufficient to Reconstruct Semi-directed Phylogenetic Networks?",
+     "url": "https://doi.org/10.1007/s11538-025-01510-5",
+     "authors": "Katharina T. Huber, Leo van Iersel, Mark Jones, Vincent Moulton, Leonie Veenema-Nipius",
+     "year": "2025",
+     "shows": "Proves that the blob tree of any semi-directed binary network is encoded by its quarnets, even when the network is not."
+    }
+   ]
   },
   {
    "id": "huber2015.7",
@@ -2300,7 +2527,18 @@
    "text": "What is the probability that a randomly selected phylogenetic network is encoded by its induced subnets (by analogy with random graphs, which are reconstructible with probability tending to 1)?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Discussion, p. 109"
+   "state": "partial",
+   "at": "Discussion, p. 109",
+   "answer": "For each fixed k, almost all unrooted binary level-k networks are leaf-reconstructible (van Iersel and Moulton 2018). Some rooted classes, such as level-2 and orchard networks, are always encoded by their trinets. Whether a uniformly random network of unrestricted level, rooted or unrooted, is encoded with probability tending to 1 is open; van Iersel and Moulton ask it again for unrooted networks.",
+   "by": [
+    {
+     "title": "Leaf-Reconstructibility of Phylogenetic Networks",
+     "url": "https://doi.org/10.1137/17m1111930",
+     "authors": "Leo van Iersel, Vincent Moulton",
+     "year": "2018",
+     "shows": "Corollary 5.4: for each fixed k, almost all unrooted binary level-k networks (uniform random) are leaf-reconstructible."
+    }
+   ]
   },
   {
    "id": "huber2015.9",
@@ -2314,7 +2552,25 @@
    "text": "Given a set of networks, can one decide efficiently whether they are the induced subnets of some network?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Discussion, p. 109"
+   "state": "partial",
+   "at": "Discussion, p. 109",
+   "answer": "Complexity is known only for 2- and 3-leaf inputs. Deciding whether some network displays a given set of binets is at least as hard as graph isomorphism (van Iersel et al. 2017), so the general problem is too, while level-1 binets can be tested in polynomial time against all binary networks. With binary level-1 networks as targets, the problem is polynomial for binets and NP-hard for trinets, with an O(3^|X| poly(|X|)) algorithm (Huber et al. 2017). The exact complexity for arbitrary sets of networks is open.",
+   "by": [
+    {
+     "title": "Reconstructing Phylogenetic Level-1 Networks from Nondense Binet and Trinet Sets",
+     "url": "https://doi.org/10.1007/s00453-015-0069-8",
+     "authors": "Katharina T. Huber, Leo van Iersel, Vincent Moulton, Celine Scornavacca, Taoyang Wu",
+     "year": "2017",
+     "shows": "For binary level-1 networks, deciding whether a given set of binets or trinets is displayed by some network is polynomial for binets, NP-hard for trinets, polynomial when trinet cycles have size three, and solvable in O(3^|X| poly(|X|)) time in general."
+    },
+    {
+     "title": "Binets: Fundamental Building Blocks for Phylogenetic Networks",
+     "url": "https://doi.org/10.1007/s11538-017-0275-4",
+     "authors": "Leo van Iersel, Vincent Moulton, Eveline de Swart, Taoyang Wu",
+     "year": "2017",
+     "shows": "Shows that deciding whether an arbitrary set of binets is displayed by some network is at least as hard as graph isomorphism, while for level-1 binets it is decidable in polynomial time whether some binary network displays them."
+    }
+   ]
   },
   {
    "id": "huber2015.11",
@@ -2337,7 +2593,18 @@
    "text": "Determine the (in)approximability and fixed-parameter tractability of computing the softwired parsimony score of a character on a rooted network that is simultaneously binary and tree-child.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 7 (Conclusions and open problems), p. 582; also the remark after Theorem 4.8, Section 4, pp. 576-577"
+   "state": "partial",
+   "at": "Section 7 (Conclusions and open problems), p. 582; also the remark after Theorem 4.8, Section 4, pp. 576-577",
+   "answer": "On binary tree-child networks the softwired parsimony score of a character is NP-hard (Fischer et al.) and 2-approximable in polynomial time (Frohn and Kelk). Whether it is APX-hard or admits a PTAS remains open, as does fixed-parameter tractability in the parsimony score (FPT in the level holds for all networks).",
+   "by": [
+    {
+     "title": "A 2-approximation algorithm for the softwired parsimony problem on binary, tree-child phylogenetic networks",
+     "url": "https://doi.org/10.1007/s10479-024-06452-0",
+     "authors": "Martin Frohn, Steven Kelk",
+     "year": "2025",
+     "shows": "Gives a polynomial-time primal-dual extension of Fitch's algorithm with approximation factor 2 for the softwired parsimony score of a character on binary tree-child networks and shows the factor is tight for the algorithm; whether the problem is APX-hard is stated as unknown."
+    }
+   ]
   },
   {
    "id": "fischer2015.2",
@@ -2408,7 +2675,15 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 5 (Discussion and further questions), question 1, p. 17",
+   "answer": "The answer is yes when T1 is a caterpillar and T2 is one of the trees displayed by a caterpillar network on T1. Whether every pair of binary trees admits such a network is open.",
    "by": [
+    {
+     "title": "Tree-metrizable HGT networks",
+     "url": "https://doi.org/10.1016/j.mbs.2019.108283",
+     "authors": "Michael Hendriksen, Andrew Francis",
+     "year": "2019",
+     "shows": "Proves (Theorem 5.4) that a caterpillar HGT network, whose backbone is a caterpillar tree with nested transfer arcs, is tree-metrizable on every one of its display trees, so for T1 a caterpillar and T2 any of those display trees the answer is yes; it also grafts trees to build T-metrizable networks of any height."
+    },
     {
      "title": "How many horizontal transfers can a tree distance hide?",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/hendriksen2019.1-hgt-distance-realization",
@@ -2511,7 +2786,32 @@
    "text": "For a binary phylogenetic network with positive edge weights, when do the up-down path lengths between taxa, measured as sums of edge lengths rather than numbers of edges, determine the network up to isomorphism?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Sect. 7 (Open problems), Question 7, p. 303"
+   "state": "partial",
+   "at": "Sect. 7 (Open problems), Question 7, p. 303",
+   "answer": "Weighted path lengths determine the network, up to re-weighting at the root and at reticulations, in these cases: ultrametric tree-child networks from their sets of distances (also up to the direction of immediate reticulations); tree-child networks with an outgroup and equal reticulation in-edge weights from their multisets of distances; equidistant normal networks from shortest distances; and normal networks with equal in-edge weights from shortest distances plus maximum outgroup distances. Uniqueness holds within each class only. A criterion for arbitrary positive weights is not known.",
+   "by": [
+    {
+     "title": "An algorithm for reconstructing ultrametric tree-child networks from inter-taxa distances",
+     "url": "https://doi.org/10.1016/j.dam.2016.05.011",
+     "authors": "Magnus Bordewich, Nihan Tokac",
+     "year": "2016",
+     "shows": "Shows that an ultrametric edge-weighted tree-child network is the unique ultrametric tree-child network (up to moving weight at reticulations and the direction of immediate reticulations) displaying its set-distance matrix, and finds it in polynomial time (NetworkUPGMA)."
+    },
+    {
+     "title": "Constructing Tree-Child Networks from Distance Matrices",
+     "url": "https://doi.org/10.1007/s00453-017-0320-6",
+     "authors": "Magnus Bordewich, Charles Semple, Nihan Tokac",
+     "year": "2018",
+     "shows": "Shows that an edge-weighted tree-child network with an outgroup, whose two reticulation in-edges have equal weight, is essentially determined by its multiset of path-length distances and can be rebuilt in polynomial time."
+    },
+    {
+     "title": "Recovering normal networks from shortest inter-taxa distance information",
+     "url": "https://doi.org/10.1007/s00285-018-1218-x",
+     "authors": "Magnus Bordewich, Katharina T. Huber, Vincent Moulton, Charles Semple",
+     "year": "2018",
+     "shows": "Shows that edge-weighted normal networks, under an equidistant weighting or equal reticulation in-edge weights (with an outgroup and the maximum distances), are determined up to equivalence within their class by their shortest inter-taxa distances, with cubic-time reconstruction."
+    }
+   ]
   }
  ],
  "lean4-phylo-network/trilonet": [
@@ -3548,7 +3848,18 @@
    "text": "Can the running time of the semi-directed level-1 network reconstruction algorithm be reduced from O(n²) to O(n log n)?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Discussion), p. 18"
+   "state": "partial",
+   "at": "Section 6 (Discussion), p. 18",
+   "answer": "Once the tree of blobs is known, the reticulation and circular order of every blob with at least five incident edges can be recovered from quarnets in O(n log n) time. Whether the whole network, tree of blobs included, can be built in O(n log n) time is still open.",
+   "by": [
+    {
+     "title": "Is Level-1 Blob Reconstruction Under the Network Multispecies Coalescent Easy?",
+     "url": "https://doi.org/10.4230/LIPIcs.WABI.2026.1",
+     "authors": "Junyan Dai, Erin K. Molloy",
+     "year": "2026",
+     "shows": "With an oracle for quarnets and the tree of blobs given, NetCS finds the hybrid and the circular order of every level-1 blob in O(n log n) time with O(n log n) quarnet queries (Corollary 1 and Section 3.4), which is faster than the O(n^2) of Frohn et al. for that part, but it does not build the tree of blobs in O(n log n) time."
+    }
+   ]
   },
   {
    "id": "frohn2025.3",
@@ -3657,7 +3968,18 @@
    "text": "Conjecture: the class of all semi-directed binary simple level-3 networks, except the networks N1 and N2 of Figure 2 and those obtained from them by inserting leaves beside a and b, is encoded by quarnets; more broadly, find a maximal subclass of level-3 (or higher) networks encoded by quarnets.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 7 (Discussion), pp. 29–30"
+   "state": "claimed",
+   "at": "Section 7 (Discussion), pp. 29–30",
+   "answer": "A 2026 preprint claims that the example of Huber et al. is the only obstruction: quarnets fix a level-3 network up to reversing the leaf order on one side of a particular kind of blob, and 5-leaf subnetworks fix it completely. It has not yet been peer reviewed.",
+   "by": [
+    {
+     "title": "Encoding level-3 semi-directed phylogenetic networks by quarnets and quinnets",
+     "url": "https://arxiv.org/abs/2610.07855",
+     "authors": "Niels Holtgrefe, Katharina T. Huber, Leo van Iersel, Vincent Moulton",
+     "year": "2026",
+     "shows": "Theorem 4.5 claims that binary level-3 semi-directed networks are determined by their quarnets except for reversing the leaves along the top side of blobs whose generator is of type 14 (the family generalising N1 and N2 of Figure 2 of Huber et al., with leaves inserted on the side of a and b), and that all of them are determined by their 5-leaf subnetworks."
+    }
+   ]
   },
   {
    "id": "huber2025.7",
