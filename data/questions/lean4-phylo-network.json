@@ -2042,7 +2042,17 @@
    "text": "How far does Theorem 5(b) extend: for any two binary phylogenetic X-trees T1 and T2, is there an HGT network N with T_N = T1 whose average distance d_N (with the independence-model mixing distribution) is representable on T2?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5 (Discussion and further questions), question 1, p. 17"
+   "state": "partial",
+   "at": "Section 5 (Discussion and further questions), question 1, p. 17",
+   "by": [
+    {
+     "title": "How many horizontal transfers can a tree distance hide?",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/hendriksen2019.1-hgt-distance-realization",
+     "year": "2026",
+     "shows": "When T1 is a caterpillar, any binary tree T2 on n >= 4 taxa works. Every ultrametric metric on T2 is realized, under the independence model, by an HGT network whose backbone is the caterpillar in any insertion order. The case of non-caterpillar T1 is left open.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "francis2015-treelike.2",
@@ -2485,7 +2495,17 @@
    "text": "Since tree-metrizable HGT networks on n leaves with n − 1 non-trivial reticulation arcs exist, can even more complexity be concealed: are there tree-metrizable HGT networks with more reticulation arcs?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 7 (Discussion and future questions), p. 10"
+   "state": "claimed",
+   "at": "Section 7 (Discussion and future questions), p. 10",
+   "by": [
+    {
+     "title": "How many horizontal transfers can a tree distance hide?",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/hendriksen2019.1-hgt-distance-realization",
+     "year": "2026",
+     "shows": "Yes. Every positive additive tree metric on n >= 4 taxa is the average distance of a binary time-consistent HGT network on a caterpillar backbone, with binom(n,2)-2 nontrivial transfers between distinct pairs of pendant edges. Repeated transfers make the number of nontrivial transfers unbounded at a fixed metric.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "hendriksen2019.2",
@@ -2515,21 +2535,51 @@
    "text": "Study reconstructibility of networks from other, more realistic distance matrices that are easier to obtain from sequence data than multisets of distances, such as tree-average distances and sets of distances.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 6 (Discussion), p. 28"
+   "state": "partial",
+   "at": "Section 6 (Discussion), p. 28",
+   "by": [
+    {
+     "title": "How much inter-taxon path-length information identifies a level-two network?",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/vaniersel2020.2-distinct-network-distances",
+     "year": "2026",
+     "shows": "For other distance data: endpoint reports with error below half an edge (radii summing below one) still identify the network, and radius one half is sharp on two three-taxon networks. The longest-distance matrix alone is shared by 4^m pairwise non-isomorphic networks on m+2 taxa.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "vaniersel2020.2",
    "text": "Is a level-2 network reconstructible from its set of distances (the underlying set of its multisets of distances)?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Discussion), p. 28"
+   "state": "partial",
+   "at": "Section 6 (Discussion), p. 28",
+   "by": [
+    {
+     "title": "How much inter-taxon path-length information identifies a level-two network?",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/vaniersel2020.2-distinct-network-distances",
+     "year": "2026",
+     "shows": "For binary level-two networks in which every bridge induces its own leaf split, the sets of distinct path lengths determine the network: their minima and maxima are the shortest and longest distances, which identify such networks by Huber et al.'s Theorem 3. Networks with two-attachment blobs, which van Iersel et al.'s class admits, are left to Huber et al.'s informal Section 6 remark.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "vaniersel2020.3",
    "text": "Is there a characterisation of the level-2 networks that are reconstructible from their shortest distances? The authors conjecture that if every level-2 blob has at least two sides with enough incident cut-edges that, on reduction to pendant blobs, they are not of the form (k, 0, 0, 0), then the network is reconstructible from its shortest distances.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Discussion), p. 28"
+   "state": "partial",
+   "at": "Section 6 (Discussion), p. 28",
+   "by": [
+    {
+     "title": "Recovering two-attachment blobs from shortest inter-taxon distances in level-two networks",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/huber2022.3-macaron-suppression",
+     "year": "2026",
+     "shows": "Binary level-at-most-two networks, two-attachment blobs included, are reconstructible from shortest distances exactly when the network obtained by suppressing those blobs has no alt-path structure. The conjectured sufficient condition on blob sides is not examined.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "vaniersel2020.4",
@@ -2543,7 +2593,17 @@
    "text": "Can the recursive reconstruction algorithm implicit in the proofs of Theorems 4.2 and 5.1 (identify a cherry or pendant blob, reduce it, adjust the distance matrix, recurse) run in polynomial time?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Discussion), p. 28"
+   "state": "claimed",
+   "at": "Section 6 (Discussion), p. 28",
+   "by": [
+    {
+     "title": "What path multiplicities determine in an unrooted level-two phylogenetic network",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/vaniersel2020.5-path-multiplicity-reconstruction",
+     "year": "2026",
+     "shows": "Level-one networks are reconstructed from shortest distances in O(n^3) time by a bridge-split search followed by reduction of terminal pieces. Binary level-two networks, two-attachment blobs included, are reconstructed from path-length multisets in O(n^3+L) time for L path occurrences, and in time polynomial in the bit size of binary-encoded histograms.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "vaniersel2020.6",
@@ -2557,7 +2617,17 @@
    "text": "Do the results generalize to edge-weighted networks; in particular, if optimality is measured by multisets of distances, is there a unique optimal edge-weighted level-2 network?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Discussion), p. 29"
+   "state": "partial",
+   "at": "Section 6 (Discussion), p. 29",
+   "by": [
+    {
+     "title": "Recovering positive weighted phylogenetic cacti from inter-leaf path lengths",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/huber2022.4-weighted-cactus-reconstruction",
+     "year": "2026",
+     "shows": "For edge-weighted level-one networks, shortest distances no longer suffice (four-cycle example), but path-length multisets determine positive weighted cacti whose cycles have at least four ports. Triangles can fail even with multisets.",
+     "draft": true
+    }
+   ]
   }
  ],
  "lean4-phylo-network/treeasy": [
@@ -2628,28 +2698,68 @@
    "text": "Can an algorithm reconstructing a level-2 network from its sl-distance matrix (shortest and longest inter-leaf distances) run in time polynomial in the number of leaves, unlike the multiset-of-distances algorithm of Mol?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Discussion), p. 160"
+   "state": "claimed",
+   "at": "Section 6 (Discussion), p. 160",
+   "by": [
+    {
+     "title": "Reconstructing unrooted level-two phylogenetic networks from extremal leaf distances in cubic time",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/huber2022.1-level-two-distance-reconstruction",
+     "year": "2026",
+     "shows": "A reduced binary level-at-most-two network is reconstructed from its shortest and longest leaf distances in O(n^3) time and O(n^2) space, and matrix pairs with no realization are rejected.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "huber2022.2",
    "text": "How large is the speed-up, theoretically and in practice, of an sl-distance-matrix reconstruction algorithm over one that updates multisets of distances?",
    "kind": "experimental",
    "tag": "direction",
-   "at": "Section 6 (Discussion), p. 160"
+   "state": "partial",
+   "at": "Section 6 (Discussion), p. 160",
+   "by": [
+    {
+     "title": "How much time do extremal path lengths save in level-two network reconstruction?",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/huber2022.2-extremal-distance-benchmark",
+     "year": "2026",
+     "shows": "Holding the topology search fixed, expanded path-length occurrences cost 3.73 times as much overall as extrema on a reduced eight-blob chain (69.3 times in the update phase). Frequency histograms cost about 1.05 times, and a 48-leaf theta showed no gain. Separately, t serial diamonds carry exactly 4^t occurrences against t+1 distinct lengths.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "huber2022.3",
    "text": "Conjecture 1: when blobs incident to exactly two cut-edges (macarons) are allowed, a level-2 network is reconstructible from its shortest distance matrix if and only if, after suppressing macarons and degree-2 vertices, it contains no alt-path structure.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Discussion), Conjecture 1, p. 160"
+   "state": "claimed",
+   "at": "Section 6 (Discussion), Conjecture 1, p. 160",
+   "by": [
+    {
+     "title": "Recovering two-attachment blobs from shortest inter-taxon distances in level-two networks",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/huber2022.3-macaron-suppression",
+     "year": "2026",
+     "shows": "Conjecture 1 holds. Shortest distances determine the bridge tree, the number of two-attachment blobs on every bridge split and the suppressed network's distances. Suppression is therefore a bijection of realization classes, and a network is reconstructible exactly when its suppressed network has no alt-path structure.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "huber2022.4",
    "text": "Obtain reconstructibility results for weighted unrooted networks, which will require additional conditions since cherries and chains can no longer be characterized by distances.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 6 (Discussion), final paragraph, p. 160"
+   "state": "partial",
+   "at": "Section 6 (Discussion), final paragraph, p. 160",
+   "by": [
+    {
+     "title": "Recovering positive weighted phylogenetic cacti from inter-leaf path lengths",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/huber2022.4-weighted-cactus-reconstruction",
+     "year": "2026",
+     "shows": "Positive weighted binary cacti whose cycles all have at least four ports are determined by their pairwise path-length multisets, and sunlets with at least four leaves by their shortest and longest distances. An open family of weighted triangles has two realizations even when every path length is given.",
+     "draft": true
+    }
+   ]
   }
  ],
  "lean4-phylo-network/yan2022": [
@@ -5496,7 +5606,17 @@
    "text": "Are there more efficient ways of computing |Aut(N)| that exploit the structure of phylogenetic networks: is a quadratic or linear time algorithm attainable, can the µ-vectors of the nodes be used more effectively, and does the problem become easier for classes such as tree-based networks?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 3.2.1 (Counting Non-Trivial Automorphisms), p. 19; Section 4.2 (Conclusions and Open Questions), p. 22"
+   "state": "partial",
+   "at": "Section 3.2.1 (Counting Non-Trivial Automorphisms), p. 19; Section 4.2 (Conclusions and Open Questions), p. 22",
+   "by": [
+    {
+     "title": "Counting leaf-fixing automorphisms of binary phylogenetic networks by blobs and support trees",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/vaniersel2026-metropolishastings.1-network-symmetry-counting",
+     "year": "2026",
+     "shows": "The leaf-fixing automorphism order of a binary network takes O(2^k n) time and linear space when every blob has at most k reticulations, so it is linear at fixed level. Using mu-vectors as invariant colors can only lower the exponent. On any network the group order divides the number s of embedded support trees, and odd s certifies rigidity in linear time at any level. On a tree-based network the exact count takes O((s+1)n) time. A worst-case linear or quadratic bound for all networks is left open.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "vaniersel2026-metropolishastings.2",
@@ -5510,7 +5630,17 @@
    "text": "How should “uniform” prior distributions for Bayesian network sampling be defined, given that a topology with non-trivial automorphisms has a branch-length space |Aut(N)| times as small: should all network topologies be equally likely, or each network including branch lengths?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 4.1 (Correcting for Automorphisms with Branch Lengths), p. 22"
+   "state": "claimed",
+   "at": "Section 4.1 (Correcting for Automorphisms with Branch Lengths), p. 22",
+   "by": [
+    {
+     "title": "Uniform priors on phylogenetic network topologies and their branch lengths",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/vaniersel2026-metropolishastings.3-symmetric-length-priors",
+     "year": "2026",
+     "shows": "A uniform prior on topologies and a constant density on distinct metric networks are different specifications. A selector (weighted Burnside) formula relates them: the second gives each topology mass proportional to its one-representative mass Z_T, which equals V_T/|Aut(T)| when lengths are almost surely free. The draft gives the per-copy densities that a sampler with labelled internal vertices needs, an exact rejection sampler, and the expansion |Aut|·Z = 1 + t c^3 + u c^4 + O(c^5), where c is the probability that two lengths collide.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "vaniersel2026-metropolishastings.4",
@@ -5524,7 +5654,17 @@
    "text": "Study the number of networks with non-trivial automorphisms in different network classes as the numbers of leaves and reticulations vary; the authors conjecture that such networks vanish quickly with increasing number of leaves.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 4.1 (Correcting for Automorphisms with Branch Lengths), p. 22"
+   "state": "partial",
+   "at": "Section 4.1 (Correcting for Automorphisms with Branch Lengths), p. 22",
+   "by": [
+    {
+     "title": "Internal symmetry in random phylogenetic networks of fixed level",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/vaniersel2026-metropolishastings.5-fixed-level-symmetry",
+     "year": "2026",
+     "shows": "Take uniform level-at-most-L networks on n labelled leaves with at least two exits per block. For fixed L>=2 the probability of rigidity is asymptotic to C_L q_L^n with q_L<1, so nontrivial automorphisms become typical. log2|Aut| has linear mean and variance and a Gaussian limit, at level two the group is (C_2)^M with M counting crossed cherries, and q_2=0.95874... . Every network of level at most one is rigid.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "vaniersel2026-metropolishastings.6",
@@ -5545,7 +5685,17 @@
    "text": "What is the complexity of Graph Isomorphism (and hence of counting automorphisms) restricted to semi-directed networks? The authors conjecture it is GI-hard, by reduction from directed networks.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 4.2 (Conclusions and Open Questions), p. 23"
+   "state": "claimed",
+   "at": "Section 4.2 (Conclusions and Open Questions), p. 23",
+   "by": [
+    {
+     "title": "Isomorphism of two-leaf semidirected phylogenetic networks is GI-complete",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/vaniersel2026-metropolishastings.8-semidirected-isomorphism",
+     "year": "2026",
+     "shows": "Isomorphism of semidirected phylogenetic networks is GI-complete. It is hard already on two leaves, for networks with stack-free rootings of height at most six in which only two reticulations have indegree above two. Counting their automorphisms is GI-hard under polynomial-time Turing reductions.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "vaniersel2026-metropolishastings.9",

@@ -185,7 +185,17 @@
    "text": "Does NJst, like ASTRAL, require O(f^{-2}) gene trees, as the simulations suggest? The authors conjecture so and hope future work will prove or disprove it.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 4.3 (Discussion of Simulation Results), p. 1743 (PDF p. 6)"
+   "state": "claimed",
+   "at": "Section 4.3 (Discussion of Simulation Results), p. 1743 (PDF p. 6)",
+   "by": [
+    {
+     "title": "Short internal branches and the number of loci required by neighbor joining on mean internode distances",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/shekhar2018.1-njst-short-branch",
+     "year": "2026",
+     "shows": "Under the multispecies coalescent, with complete error-free gene trees and every NJ tie rule, NJst recovers the species tree with probability at least 1-delta from 2(n-3)^2(1-e^{-f})^{-2}log(n(n-1)/delta) gene trees. For fixed n that is O(f^{-2}log(1/delta)), and order f^{-2}log(1/delta) gene trees are also necessary.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "shekhar2018.2",
@@ -199,7 +209,17 @@
    "text": "What is the best possible sample complexity for inferring species trees from gene tree topologies, and is O(f^{-2}) optimal?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 4.4 (Practical Implications), p. 1743 (PDF p. 6)"
+   "state": "partial",
+   "at": "Section 4.4 (Practical Implications), p. 1743 (PDF p. 6)",
+   "by": [
+    {
+     "title": "Short internal branches and the number of loci required by neighbor joining on mean internode distances",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/shekhar2018.1-njst-short-branch",
+     "year": "2026",
+     "shows": "For every fixed n >= 4, 0<f<=1/4 and 0<delta<1/4, any deterministic estimator from gene tree topologies with error at most delta on every binary species tree of minimum internal branch f needs at least log(1/(4 delta))/(4f^2) gene trees, so O(f^{-2}) is optimal in f. The optimal dependence on n is not determined.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "shekhar2018.4",
@@ -213,7 +233,17 @@
    "text": "Examine thoroughly which species tree shapes (and branch length patterns) make ASTRAL and NJst perform well, beyond the conjectural explanations via quartet dependence.",
    "kind": "experimental",
    "tag": "direction",
-   "at": "Section 4.3 (Discussion of Simulation Results), pp. 1742–1743 (PDF pp. 5–6)"
+   "state": "partial",
+   "at": "Section 4.3 (Discussion of Simulation Results), pp. 1742–1743 (PDF pp. 5–6)",
+   "by": [
+    {
+     "title": "Short internal branches and the number of loci required by neighbor joining on mean internode distances",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/shekhar2018.1-njst-short-branch",
+     "year": "2026",
+     "shows": "NJst's sufficient number of gene trees can be bounded in terms of the sibling-clade sizes along each taxon's ancestral path. This gives O(g^{-2}log^4 n log(n/delta)) on species trees of logarithmic height, compared with the quadratic taxon factor in general. It is only a shape-dependent upper bound.",
+     "draft": true
+    }
+   ]
   }
  ],
  "lean4-phylo-species-tree/astral-mp": [
@@ -1212,21 +1242,51 @@
    "text": "For gene trees with the same number of leaves, does λ(T) < λ(T′) (equivalently, T having more cherries than T′) imply m_t(T) ≤ m_t(T′), where m_t is the maximum deep coalescence cost of a fixed gene tree over all species trees and λ(T) = n(n−1)/2 − i(n−i) its lower bound from Lemma 12?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5.2 (Fixed Gene Trees), p. 69"
+   "state": "claimed",
+   "at": "Section 5.2 (Fixed Gene Trees), p. 69",
+   "by": [
+    {
+     "title": "The spectrum of deep-coalescence diameters of rooted phylogenetic trees",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/than2013.1-deep-coalescence",
+     "year": "2026",
+     "shows": "The conjecture is false: on ten taxa a gene tree with three cherries has maximum deep-coalescence cost 33, while one with two cherries has 32. For each fixed c > d >= 2 such reversals occur for all large n, and the largest reversal is asymptotic to 4/27 of binom(n-1,2).",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "than2013.2",
    "text": "For a general (non-caterpillar) fixed gene tree T, identify the complete set of species trees S that attain the maximum deep coalescence cost dc(T, S).",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5.2 (Fixed Gene Trees), pp. 68–69"
+   "state": "partial",
+   "at": "Section 5.2 (Fixed Gene Trees), pp. 68–69",
+   "by": [
+    {
+     "title": "The spectrum of deep-coalescence diameters of rooted phylogenetic trees",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/than2013.1-deep-coalescence",
+     "year": "2026",
+     "shows": "For every gene tree, a species caterpillar whose leaf order comes from a nested leaf-deletion order along maximum-height paths attains the maximum deep-coalescence cost. The complete set of maximizing species trees is not characterized.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "than2013.3",
    "text": "Find a formula for the maximum deep coalescence cost m_t(T) of a fixed gene tree T in the general case (it is known for caterpillar gene trees, with a lower bound from Lemma 12).",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Discussion), p. 72"
+   "state": "claimed",
+   "at": "Section 6 (Discussion), p. 72",
+   "by": [
+    {
+     "title": "The spectrum of deep-coalescence diameters of rooted phylogenetic trees",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/than2013.1-deep-coalescence",
+     "year": "2026",
+     "shows": "For every rooted binary gene tree, the maximum deep-coalescence cost over species trees is binom(n-1,2) minus the sum over heights h of binom(k_h,2), where k_h is the number of internal vertices of height h. It is computable in linear time.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "than2013.4",
@@ -4267,7 +4327,17 @@
    "text": "Determine the precise mathematical properties and an efficient computation of the deep coalescence diameter of a gene tree alone (maximum over all species trees); the authors announce, for a paper in preparation, that it is attained by a caterpillar species tree satisfying Theorem 1, except for the balanced four-leaf gene tree.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Conclusions), p. 242"
+   "state": "claimed",
+   "at": "Section 6 (Conclusions), p. 242",
+   "by": [
+    {
+     "title": "The spectrum of deep-coalescence diameters of rooted phylogenetic trees",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/than2013.1-deep-coalescence",
+     "year": "2026",
+     "shows": "The deep-coalescence diameter of a gene tree is binom(n-1,2) minus the sum of binom(k_h,2) over internal-vertex height classes. It is attained by a species caterpillar and computed in linear time. Its exact range given the leaf and cherry counts follows from a characterization of realizable height profiles.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "gorecki2014.2",
@@ -4290,7 +4360,17 @@
    "text": "Give a general characterization of the maximum deep coalescence cost for a fixed gene tree over all species trees (the authors' earlier open problem, restated as open).",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 1 (Introduction), p. 1"
+   "state": "claimed",
+   "at": "Section 1 (Introduction), p. 1",
+   "by": [
+    {
+     "title": "The spectrum of deep-coalescence diameters of rooted phylogenetic trees",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/than2013.1-deep-coalescence",
+     "year": "2026",
+     "shows": "The maximum deep-coalescence cost of a fixed gene tree over all species trees equals binom(n-1,2) minus the sum over heights of binom(k_h,2), where k_h counts internal vertices of height h.",
+     "draft": true
+    }
+   ]
   }
  ],
  "lean4-phylo-species-tree/wu2014": [

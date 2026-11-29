@@ -3587,14 +3587,76 @@
    "text": "Determine further conditions on the model and on the distribution of rates across sites under which the tree T is uniquely determined by its sequence spectrum.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "'Evolution of Sites', open problem after the proof of Theorem 3, p. 160; announced in the Introduction, p. 154"
+   "state": "partial",
+   "at": "'Evolution of Sites', open problem after the proof of Theorem 3, p. 160; announced in the Introduction, p. 154",
+   "by": [
+    {
+     "title": "Identifying covarion trees with arbitrarily many hidden classes",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/allman2006.1-covarion-identifiability",
+     "year": "2026",
+     "shows": "A further sufficient condition: if site rates take at most c distinct values (any weights, an invariant atom allowed), then at every positive-off-diagonal reversible generator, two-state ones included, the tree is determined by its sequence spectrum for generic branch lengths. This needs at least 6(1+ceil(log2 c))+1 taxa.",
+     "draft": true
+    },
+    {
+     "title": "Four taxa identify reversible DNA evolution with gamma rates and invariant sites",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/allman2008-gamma.1-f81-gamma-invariant",
+     "year": "2026",
+     "shows": "Under four-state reversible models with a shared gamma rate and an unknown invariant fraction, any quartet determines the tree for every parameter value. Under equal-input models on at least four states and TN93-type models, quartet split scores determine the topology for an arbitrary unknown rate distribution with positive probability of change.",
+     "draft": true
+    },
+    {
+     "title": "Identifying gamma rate variation from three taxa without a molecular clock",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/allman2008-gamma.3-pairwise-rate-calibration",
+     "year": "2026",
+     "shows": "Suppose the rate law lies in a known family of smooth charts of dimension d, such as gamma, inverse Gaussian or Yang gamma (with or without an unknown invariant fraction), or at most K free rates. Then pair tables, and hence the sequence spectrum, determine the tree for almost every branch length at every reversible generator on trees with at least d+4 taxa. With a fixed gamma convention and a known invariant fraction, the tree is determined for every branch length.",
+     "draft": true
+    },
+    {
+     "title": "Identifying discrete site rates and an unrooted phylogeny from pairwise sequence distributions",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/allman2008-gamma.3-pairwise-rate-calibration/finite-rate-pairwise",
+     "year": "2026",
+     "shows": "Suppose the rate law ranges over a definable family of dimension d: Yang or continuous gamma with or without invariant sites, or at most K free rates with an optional zero atom. Then pairwise distributions determine the tree for almost every branch length at every reversible generator on trees with more than d+3 taxa. When the generator has two decay rates, more than d+1 edges suffice.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "steel1994-reconstructing.2",
    "text": "Is T uniquely determined by its sequence spectrum under the generalized Cavender–Farris model, or more general models, when an unknown set of sites is invariant (μ_i = 0) while the rates μ_i of the remaining sites have a known distribution?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "'Evolution of Sites', open problem after the proof of Theorem 3, p. 160"
+   "state": "partial",
+   "at": "'Evolution of Sites', open problem after the proof of Theorem 3, p. 160",
+   "by": [
+    {
+     "title": "Identifying covarion trees with arbitrarily many hidden classes",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/allman2006.1-covarion-identifiability",
+     "year": "2026",
+     "shows": "With an invariant class and any finitely supported distribution of the variable rates, the tree is identifiable for generic branch lengths on large enough trees. This holds at every positive-off-diagonal reversible generator, including two-state ones.",
+     "draft": true
+    },
+    {
+     "title": "Four taxa identify reversible DNA evolution with gamma rates and invariant sites",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/allman2008-gamma.1-f81-gamma-invariant",
+     "year": "2026",
+     "shows": "For four-state reversible models, and for equal-input models on at least four states, with gamma variable rates and an unknown invariant fraction, a quartet determines the tree for every parameter value. Under TN93-type models (and equal input on at least four states), quartet split scores determine the topology for any rate distribution with positive probability of change. The two-state model is not covered.",
+     "draft": true
+    },
+    {
+     "title": "Identifying gamma rate variation from three taxa without a molecular clock",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/allman2008-gamma.3-pairwise-rate-calibration",
+     "year": "2026",
+     "shows": "For gamma (or inverse Gaussian or Yang-gamma) variable rates with an unknown invariant fraction, pair tables determine the tree for almost every branch length on trees with at least six taxa, at any reversible generator including the two-state Cavender-Farris model. With at least three states, a quartet's triplet marginals suffice.",
+     "draft": true
+    },
+    {
+     "title": "Identifying discrete site rates and an unrooted phylogeny from pairwise sequence distributions",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/allman2008-gamma.3-pairwise-rate-calibration/finite-rate-pairwise",
+     "year": "2026",
+     "shows": "For rate laws with at most K positive atoms plus an unknown zero atom, pairwise distributions determine the tree for almost every branch length on 2K+3 taxa. This holds for any reversible generator, including two-state ones.",
+     "draft": true
+    }
+   ]
   }
  ],
  "lean4-phylo-gene-tree/gu1995": [
@@ -3700,14 +3762,34 @@
    "text": "Develop statistical tests that distinguish the covarion model from rates-across-sites models given sufficiently long sequences, preferably tests that do not depend on model restrictions such as the separability condition of Equation (9).",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 5 (Conclusion), p. 90"
+   "state": "partial",
+   "at": "Section 5 (Conclusion), p. 90",
+   "by": [
+    {
+     "title": "Identifying gamma rate variation from three taxa without a molecular clock",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/allman2008-gamma.3-pairwise-rate-calibration",
+     "year": "2026",
+     "shows": "On every positive tripod, a single centered three-taxon moment has a strictly larger expectation under switching than under the pair-matched rates-across-sites law. This is a population-level statistic that separates the two models; no calibrated test is built.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "tuffley1998.2",
    "text": "When the covarion model and a rates-across-sites model give identical results if the full joint probability matrix is considered: Theorem 6 characterizes equality for all distances, but models violating it may still agree on certain trees, so the paper gives only a partial answer.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 1 (Introduction), p. 66; Section 3.4, p. 73"
+   "state": "partial",
+   "at": "Section 1 (Introduction), p. 66; Section 3.4, p. 73",
+   "by": [
+    {
+     "title": "Identifying gamma rate variation from three taxa without a molecular clock",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/allman2008-gamma.3-pairwise-rate-calibration",
+     "year": "2026",
+     "shows": "Under equal input with at least three states, or two states with unequal frequencies, a switching clock and its pair-matched static rate law never share a three-taxon distribution. For symmetric binary data all triplet laws agree, and the four-sign quartet moment agrees at exactly one internal length.",
+     "draft": true
+    }
+   ]
   }
  ],
  "lean4-phylo-gene-tree/steel2000-invariable": [
@@ -6340,7 +6422,17 @@
    "text": "Can searching for other embedding configurations in the pre-image of the current decoded tree (e.g. Swapping the locations of two cherries) let the optimization escape geometrically frustrated local optima and continue towards the global optimum?",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 3.2 (Local optima by geometric frustration), p. 5; restated in Section 4 (Conclusions), p. 7"
+   "state": "partial",
+   "at": "Section 3.2 (Local optima by geometric frustration), p. 5; restated in Section 4 (Conclusions), p. 7",
+   "by": [
+    {
+     "title": "Which hyperbolic embeddings give the same neighbor-joining tree?",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/macaulay2023.4-hyperbolic-decoder-fibres",
+     "year": "2026",
+     "shows": "The pre-image under hard neighbor joining of a topology or a weighted tree in hyperbolic space of any dimension is an explicitly computable semialgebraic set in exponentiated pair distances. For a weighted tree in dimension at least n-1 it has local dimension (n-2)(n-3)/2, so it is larger than the orbit of ambient isometries. A four-taxon family in H^3 with the same five positive edge lengths contains representatives where no small isotropic move changes the topology and others where such a move changes it with positive probability. Nothing is proved about likelihood optima or about escaping them.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "dodonaphy.2",
@@ -6549,6 +6641,109 @@
    "at": "Discussion, subsection \"Efficiency of cross-model and cross-tree algorithms\", p. 10"
   }
  ],
+ "lean4-phylo-gene-tree/macaulay2023": [
+  {
+   "id": "macaulay2023.1",
+   "text": "When the internal nodes of a tree are also embedded, how can they be connected into a consistent bifurcating tree, to gain degrees of freedom for exploring tree space?",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, 'Tree considerations', p. 15"
+  },
+  {
+   "id": "macaulay2023.2",
+   "text": "Decode rooted time trees from the taxon embeddings (for example with UPGMA or WPGMA), which requires ultrametric distances that hyperbolic space does not guarantee, so as to permit molecular clock models.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, 'Tree considerations', p. 15"
+  },
+  {
+   "id": "macaulay2023.3",
+   "text": "Go beyond JC69 by incorporating substitution models with free parameters, such as GTR, which the embedding does not directly encode, possibly by sampling them as in regular MCMC.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, Future research, 'Beyond JC69', p. 15"
+  },
+  {
+   "id": "macaulay2023.4",
+   "text": "Could isometric configurations of the same tree in hyperbolic space produce different neighbourhoods in tree space, and could exploiting them improve MCMC mixing?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "state": "partial",
+   "at": "Discussion, Future research, 'Embedding isometries', p. 16",
+   "by": [
+    {
+     "title": "Which hyperbolic embeddings give the same neighbor-joining tree?",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/macaulay2023.4-hyperbolic-decoder-fibres",
+     "year": "2026",
+     "shows": "Configurations related by an ambient isometry give the same next-tree probabilities under equivariant proposals, but the neighbor-joining fibre of a weighted tree is larger than its isometry orbit and contains configurations at a topology-change boundary; whether this improves mixing is not addressed.",
+     "draft": true
+    }
+   ]
+  },
+  {
+   "id": "macaulay2023.5",
+   "text": "Incorporate additional information about the taxa, such as environment, morphology and gene expression, into the hyperbolic embeddings.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, Future research, 'Local tree moves', p. 16"
+  },
+  {
+   "id": "macaulay2023.6",
+   "text": "Explore proposal distributions other than the projected (or wrapped) multivariate Normal to better match the posterior and make the MCMC chains more efficient.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, Future research, 'Local tree moves', p. 16"
+  },
+  {
+   "id": "macaulay2023.7",
+   "text": "Relate the tree moves induced by perturbing embedding locations to the classical topology moves NNI and SPR, to improve methods that propose trees such as MCMC.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, Future research, 'Local tree moves', p. 16"
+  },
+  {
+   "id": "macaulay2023.8",
+   "text": "Place a new taxon into a posterior distribution of trees in constant time by embedding it from its genetic distances to a subset of embedded taxa, for online phylogenetics.",
+   "kind": "experimental",
+   "tag": "direction",
+   "state": "partial",
+   "at": "Discussion, Future research, 'Adding taxa to an existing phylogeny', pp. 16–17",
+   "by": [
+    {
+     "title": "What a fixed panel of taxa determines about a new placement",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/macaulay2023.8-landmark-placement",
+     "year": "2026",
+     "shows": "Distances to d+1 taxa determine a query in a fixed d-dimensional hyperbolic embedding exactly when their hyperboloid vectors span the ambient space, with a deterministic error radius for the constant-time update.",
+     "draft": true
+    }
+   ]
+  },
+  {
+   "id": "macaulay2023.9",
+   "text": "Develop gradient-based phylogenetic inference (Hamiltonian Monte Carlo, variational inference) in the embedding space through a differentiable, soft relaxation of neighbour joining.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "state": "solved",
+   "at": "Discussion, Future research, 'Differentiable embeddings', p. 17",
+   "answer": "Macaulay and Fourment built soft-NJ, a differentiable neighbour joining, and used it for gradient-based maximum likelihood and variational Bayesian inference over hyperbolic embeddings.",
+   "by": [
+    {
+     "title": "Differentiable phylogenetics via hyperbolic embeddings with Dodonaphy",
+     "url": "https://doi.org/10.1093/bioadv/vbae082",
+     "authors": "Matthew Macaulay, Mathieu Fourment",
+     "year": "2024",
+     "shows": "soft-NJ, a differentiable neighbour joining, enables gradient-based maximum likelihood and variational Bayesian phylogenetics in hyperbolic space."
+    },
+    {
+     "title": "Gradients of finite-temperature neighbor joining at topology changes",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/macaulay2023.9-differentiable-neighbor-joining",
+     "year": "2026",
+     "shows": "For neighbor joining that draws each cherry with a Gibbs probability, an unbiased single-history gradient estimator holds for any differentiable tree score, and its behaviour at ties is computed as the temperature falls.",
+     "draft": true
+    }
+   ]
+  }
+ ],
  "lean4-phylo-gene-tree/farris1970": [
   {
    "id": "farris1970.1",
@@ -6649,7 +6844,24 @@
    "text": "For leaf colorations with r ≥ 2 colors on the fully bifurcating tree T_k of height k, does the minimum number f_k of leaves that must be colored 0 to force the Fitch root set X_ρ = {0} satisfy f_k = f_{k−p} + f_{k−p−1} when r = 2p and f_k = 2f_{k−p} when r = 2p − 1?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 2 (Results), after the proof of Theorem 2, p. 373"
+   "state": "claimed",
+   "at": "Section 2 (Results), after the proof of Theorem 2, p. 373",
+   "by": [
+    {
+     "title": "How few tips can determine a Fitch root state?",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/herbst2017.2-fitch-extremal",
+     "year": "2026",
+     "shows": "For odd alphabets of size 2p−1, the minimum at height kp+j is ⌈2^k(1+j/p)⌉, so the doubling conjecture fails infinitely often unless p is a power of two, in which case it holds eventually. For even alphabets only the values through height 2p are determined.",
+     "draft": true
+    },
+    {
+     "title": "When Fitch root-support counts stabilize and how tree shape changes the minimum",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/steel1995.1-fitch-minimum-support",
+     "year": "2026",
+     "shows": "The even recurrence f(h) = f(h−p)+f(h−p−1) holds at every height after a computable transient, certified by a run of 2p agreements, but fails at height 2p+2 for every p ≥ 5. The odd doubling recurrence holds eventually exactly when p is a power of two.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "steel1995.2",
@@ -7134,7 +7346,17 @@
    "text": "Under a molecular clock and a symmetric substitution model with more than two states, maximum parsimony on all taxa reconstructs the root state at least as accurately as a single taxon does (the conjecture of Li, Steel and Zhang beyond the two-state case).",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 2 (Discussion), p. 293"
+   "state": "claimed",
+   "at": "Section 2 (Discussion), p. 293",
+   "by": [
+    {
+     "title": "Accuracy and safety radii for Fitch ancestral-state reconstruction",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/herbst2019.2-fitch-ancestral-reconstruction",
+     "year": "2026",
+     "shows": "The expected extension fails. Under a clock and the symmetric model, all-taxa Fitch is at least as accurate as a single taxon for three, four and five states. A three-leaf clock tree reverses the inequality for every alphabet of nine or more states. Six to eight states are open beyond eight leaves.",
+     "draft": true
+    }
+   ]
   }
  ],
  "lean4-phylo-gene-tree/giga": [
@@ -8210,7 +8432,17 @@
    "text": "For any ultrametric phylogenetic tree and a symmetric model, Fitch parsimony using all terminal taxa is at least as accurate for reconstructing the root state as using any particular single terminal taxon.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Discussion, p. 652"
+   "state": "claimed",
+   "at": "Discussion, p. 652",
+   "by": [
+    {
+     "title": "Accuracy and safety radii for Fitch ancestral-state reconstruction",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/herbst2019.2-fitch-ancestral-reconstruction",
+     "year": "2026",
+     "shows": "The conjecture is false. Under the symmetric model on clock trees, Fitch on all taxa is at least as accurate as any single taxon for up to five states. A three-leaf clock tree is a strict counterexample for every alphabet of nine or more states. Six to eight states remain open beyond eight leaves.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "li2008.2",
@@ -8376,28 +8608,124 @@
    "text": "For an even alphabet size r = 2p ≥ 10, can the minimum number f_{k,r} of leaves in state a needed for MP to return {a} at the root of the fully bifurcating tree of height k equal 3 for some height p + 1 < k ≤ r?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 2.4 (Results for all Even Numbers of Character States), remark after Lemma 2, p. 2883"
+   "state": "claimed",
+   "at": "Section 2.4 (Results for all Even Numbers of Character States), remark after Lemma 2, p. 2883",
+   "by": [
+    {
+     "title": "How few tips can determine a Fitch root state?",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/herbst2017.2-fitch-extremal",
+     "year": "2026",
+     "shows": "For an even alphabet of size 2p, the minimum is three exactly at heights p < h ≤ ⌊(3p+1)/2⌋, which includes p+2 for every p ≥ 5.",
+     "draft": true
+    },
+    {
+     "title": "When Fitch root-support counts stabilize and how tree shape changes the minimum",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/steel1995.1-fitch-minimum-support",
+     "year": "2026",
+     "shows": "For an even alphabet of size 2p, the minimum is three exactly at heights p < h ≤ ⌊(3p+1)/2⌋, so for p ≥ 5 it is three at heights p+1, p+2 and p+3.",
+     "draft": true
+    },
+    {
+     "title": "How tall can a Fitch tree be on a fixed budget of supporting tips?",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/herbst2017.1-fitch-support-budgets",
+     "year": "2026",
+     "shows": "For an even alphabet of size 2p, three supporting tips are necessary and sufficient exactly at heights p < h ≤ ⌊(3p+1)/2⌋, so height p+2 works for every p ≥ 5.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "herbst2017.2",
    "text": "For odd alphabet sizes r other than 3, when does the Steel–Charleston recursion f_{k,r} = 2·f_{k−p,r} (r = 2p − 1) hold, i.e. How should f_{k,r} be computed and from which initial conditions?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 2.3, end (p. 2882), and Section 3 (Conclusion and Discussion), p. 2884"
+   "state": "claimed",
+   "at": "Section 2.3, end (p. 2882), and Section 3 (Conclusion and Discussion), p. 2884",
+   "by": [
+    {
+     "title": "How few tips can determine a Fitch root state?",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/herbst2017.2-fitch-extremal",
+     "year": "2026",
+     "shows": "For an odd alphabet of size 2p−1, the minimum at height kp+j is ⌈2^k(1+j/p)⌉. Doubling fails at h exactly when the fractional part of 2^k j/p lies in (0,1/2], so it holds eventually exactly when p is a power of two.",
+     "draft": true
+    },
+    {
+     "title": "When Fitch root-support counts stabilize and how tree shape changes the minimum",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/steel1995.1-fitch-minimum-support",
+     "year": "2026",
+     "shows": "The odd-alphabet minimum is ⌈2^k(1+s/p)⌉ at height kp+s, given by a clipped scalar recurrence from f(0) = 1. On a residue class, doubling holds eventually exactly when p/gcd(p,s) is a power of two, and at every large height exactly when p is a power of two.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "herbst2017.3",
    "text": "Do all rooted binary trees with 2^k leaves need at most f_{k,r} leaves in state a for MP to give the unambiguous root estimate {a}, so that the fully bifurcating tree gives an upper bound for every tree of that size?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 3 (Conclusion and Discussion), p. 2884"
+   "state": "claimed",
+   "at": "Section 3 (Conclusion and Discussion), p. 2884",
+   "by": [
+    {
+     "title": "When Fitch root-support counts stabilize and how tree shape changes the minimum",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/steel1995.1-fitch-minimum-support",
+     "year": "2026",
+     "shows": "No. For three states, an explicit 64-leaf tree needs nine copies while the perfect tree needs eight, and repeated double-doubling of that tree makes the gap at least 2^k on 2^(6+2k) leaves.",
+     "draft": true
+    },
+    {
+     "title": "The extremal tip support of a Fitch root state over all binary tree topologies",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/steel1995.1-fitch-minimum-support/arbitrary-tree-fitch-support",
+     "year": "2026",
+     "shows": "Every tree with fewer than 2^⌊r/2⌋+2^⌈r/2⌉ leaves needs at most two copies, so the perfect-tree bound holds at 2^k leaves below that order. For even r, the perfect tree is the unique worst topology at 2^(r/2+1) leaves.",
+     "draft": true
+    },
+    {
+     "title": "The worst binary Fitch root-support count at dyadic leaf numbers",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/steel1995.1-fitch-minimum-support/dyadic-fitch-extrema",
+     "year": "2026",
+     "shows": "For binary characters, every rooted tree with 2^j leaves needs at most F_{j+2} copies, the perfect tree's count, and the perfect tree is the unique topology attaining it.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "herbst2017.4",
    "text": "What are the exact minimum numbers of leaves in state a needed for an unambiguous MP root estimate {a} on other tree shapes and other tree sizes?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 3 (Conclusion and Discussion), pp. 2884–2885"
+   "state": "partial",
+   "at": "Section 3 (Conclusion and Discussion), pp. 2884–2885",
+   "by": [
+    {
+     "title": "How few tips can determine a Fitch root state?",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/herbst2017.2-fitch-extremal",
+     "year": "2026",
+     "shows": "On any rooted binary tree, an O(nr²) inverse algorithm computes the least number (or least weighted cost) of focal tips producing any prescribed root set, together with an attaining coloring.",
+     "draft": true
+    },
+    {
+     "title": "When Fitch root-support counts stabilize and how tree shape changes the minimum",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/steel1995.1-fitch-minimum-support",
+     "year": "2026",
+     "shows": "On any rooted binary tree with nonnegative tip weights, the exact minimum focal support is computed by an r-coordinate recursion in O(r²n) operations. The worst case over n-leaf topologies grows as Θ_r(n^α).",
+     "draft": true
+    },
+    {
+     "title": "The extremal tip support of a Fitch root state over all binary tree topologies",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/steel1995.1-fitch-minimum-support/arbitrary-tree-fitch-support",
+     "year": "2026",
+     "shows": "A capped-profile recursion gives the exact minimum support on any fixed rooted binary tree. Its table gives the exact maximum over all n-leaf topologies in time polynomial in n uniformly in r, with an extremal tree and an optimal coloring.",
+     "draft": true
+    },
+    {
+     "title": "The worst binary Fitch root-support count at dyadic leaf numbers",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/steel1995.1-fitch-minimum-support/dyadic-fitch-extrema",
+     "year": "2026",
+     "shows": "For binary characters, the tree (P_j, P_{j+1}) on 3·2^j leaves needs exactly 2F_{j+2} copies, and every n-leaf tree needs at most the Fibonacci interpolation (1−θ)F_{j+2}+θF_{j+3}, where n = (1+θ)2^j.",
+     "draft": true
+    }
+   ]
   }
  ],
  "lean4-phylo-gene-tree/herbst2018": [
@@ -8406,14 +8734,34 @@
    "text": "Does the Li–Steel–Zhang conjecture extend to the symmetric N_r model for r > 4 (e.g. R = 20 for proteins), i.e. On every rooted binary ultrametric tree is the Fitch reconstruction accuracy using all taxa at least the conservation probability of any single leaf? The authors conjecture that it does.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5 (Conclusion and Discussion), p. 878"
+   "state": "claimed",
+   "at": "Section 5 (Conclusion and Discussion), p. 878",
+   "by": [
+    {
+     "title": "Accuracy and safety radii for Fitch ancestral-state reconstruction",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/herbst2019.2-fitch-ancestral-reconstruction",
+     "year": "2026",
+     "shows": "The Li–Steel–Zhang inequality holds for five states on every ultrametric tree but fails for every r ≥ 9, including r = 20, on a three-leaf clock tree. For six to eight states no counterexample exists with at most eight leaves.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "herbst2018.2",
    "text": "Carry out an explicit analysis of the same reconstruction-accuracy question for other substitution models, such as the Kimura 2-parameter model.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5 (Conclusion and Discussion), p. 878"
+   "state": "partial",
+   "at": "Section 5 (Conclusion and Discussion), p. 878",
+   "by": [
+    {
+     "title": "Accuracy and safety radii for Fitch ancestral-state reconstruction",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/herbst2019.2-fitch-ancestral-reconstruction",
+     "year": "2026",
+     "shows": "For any substitution process given by Poisson opportunities with arbitrary edge-specific matrices (Kimura 2-parameter included), Fitch accuracy minus fair-coin accuracy equals e^{-tL} t D_a up to an explicit second-order error. Fitch therefore strictly beats the coin at sufficiently low rates whenever D_a > 0. Under a clock with a common process this means it strictly beats every single leaf.",
+     "draft": true
+    }
+   ]
   }
  ],
  "lean4-phylo-gene-tree/herbst2019": [
@@ -8422,14 +8770,41 @@
    "text": "What is the smallest θ for which some constant t exists such that p_h(n, θ) = Σ_k n_k θ^k < t forces the Fitch set at the root to be exactly the true root state, for all heights h and substitution spectra n? The paper shows θ = 1/√2 suffices and θ cannot be below the reciprocal of the golden ratio.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6, Remark after Theorem 6, p. 1976"
+   "state": "claimed",
+   "at": "Section 6, Remark after Theorem 6, p. 1976",
+   "by": [
+    {
+     "title": "Accuracy and safety radii for Fitch ancestral-state reconstruction",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/herbst2019.2-fitch-ancestral-reconstruction",
+     "year": "2026",
+     "shows": "The smallest admissible base is (√5−1)/2. For every q at or above it, a depth-weighted substitution cost below q forces the root Fitch set to be the true state alone, on any binary tree. Below it, the true state can be excluded at arbitrarily small cost.",
+     "draft": true
+    },
+    {
+     "title": "Depth-dependent substitution budgets for Fitch ancestral reconstruction",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/herbst2019.1-fitch-depth-discounts",
+     "year": "2026",
+     "shows": "A depth schedule w_d admits a positive uniform budget forcing a unique correct Fitch root exactly when inf_d w_d/g^d > 0, with g = (√5−1)/2. For w_d = q^d this gives the smallest geometric base g.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "herbst2019.2",
    "text": "Under the symmetric N_r model with r > 2, is the reconstruction accuracy of maximum parsimony on every rooted binary tree at least that of the coin-toss method (Conjecture 1, equivalently Inequality (20)); the case r = 2 is Theorem 4.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 7 (Concluding comments), Conjecture 1, p. 1977"
+   "state": "claimed",
+   "at": "Section 7 (Concluding comments), Conjecture 1, p. 1977",
+   "by": [
+    {
+     "title": "Accuracy and safety radii for Fitch ancestral-state reconstruction",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/herbst2019.2-fitch-ancestral-reconstruction",
+     "year": "2026",
+     "shows": "Under the N_r model, Fitch with uniform tie-breaking is at least as accurate as the coin-toss method on every rooted binary tree exactly when 2 ≤ r ≤ 5. The three-leaf tree with retentions (3/4, 1/4, 1/5) gives a strict counterexample for every r ≥ 6.",
+     "draft": true
+    }
+   ]
   }
  ],
  "lean4-phylo-gene-tree/roch2021": [
@@ -8603,6 +8978,39 @@
    "kind": "theoretical",
    "tag": "direction",
    "at": "Section 8 (Discussion), paragraph 'Open problems', p. 19"
+  }
+ ],
+ "lean4-phylo-gene-tree/patro2012": [
+  {
+   "id": "patro2012.1",
+   "text": "Is Problem 1 (Minimum Flips: given a duplication forest F and an extant network G, find a valid history constructing G with a minimum number of flip edges) NP-hard, or does it admit a polynomial-time algorithm for all instances?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "state": "claimed",
+   "at": "Methods, 'Parsimonious reconstruction of a network history', p. 4",
+   "by": [
+    {
+     "title": "The complexity of time-consistent ancestral interaction reconstruction",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/patro2012.1-minimum-flips",
+     "year": "2026",
+     "shows": "Minimum Flips is NP-complete, already at maximum observed degree four with bipartite observations and on a single duplication tree; it is polynomial at degree three, and on forests with one duplication per family the optimum is a sum of local costs plus a minimum feedback arc set.",
+     "draft": true
+    }
+   ]
+  },
+  {
+   "id": "patro2012.2",
+   "text": "Explore topological properties of the reconstructed ancestral networks, such as modularity and degree distribution, and analyze how these properties may have changed over time.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Conclusion, p. 10"
+  },
+  {
+   "id": "patro2012.3",
+   "text": "Extend the evolutionary history framework and its inference algorithm to handle de novo gene birth events, which the framework does not model.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Conclusion, p. 10; the omission is stated in Methods, 'A framework for representing network histories', p. 2"
   }
  ],
  "lean4-phylo-gene-tree/tang2003": [

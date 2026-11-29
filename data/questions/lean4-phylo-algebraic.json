@@ -14,28 +14,121 @@
    "text": "Find a statistical test of whether the parameters of the multinomial distribution of pattern frequencies satisfy the quadratic equations and inequalities (6)-(8), which would amount to a test of the tree topology.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 8 (Some Questions), p. 70; also Section 5, p. 65, and Section 1, p. 60"
+   "state": "partial",
+   "at": "Section 8 (Some Questions), p. 70; also Section 5, p. 65, and Section 1, p. 60",
+   "answer": "A general test of hypotheses given by polynomial equalities and inequalities, valid near singularities and boundaries, is published, and a preprint applies it to exactly the quartet constraints of the two-state symmetric model (quadratic invariants plus the internal-edge inequality); its calibration and power on such data are still being worked out, so a settled test of the topology is not yet established.",
+   "by": [
+    {
+     "title": "Testing many constraints in possibly irregular models using incomplete U-statistics",
+     "url": "https://doi.org/10.1093/jrsssb/qkae022",
+     "authors": "Nils Sturma, Mathias Drton, Dennis Leung",
+     "year": "2024",
+     "shows": "Gives a test of a null hypothesis defined by polynomial equality and inequality constraints that controls type I error even at singular and boundary points, applicable when the constraints are polynomials in U-estimable parameters such as pattern probabilities."
+    },
+    {
+     "title": "Methodological considerations for semialgebraic hypothesis testing with incomplete U-statistics",
+     "url": "https://arxiv.org/abs/2507.13531",
+     "authors": "David Barnhill, Marina Garrote-Lopez, Elizabeth Gross, Max Hill, Bryson Kagy, John A. Rhodes, Joy Z. Zhang",
+     "year": "2025",
+     "shows": "Applies that test to the Cavender-Farris-Neyman model on 4-leaf trees, testing each quartet topology through its quadratic topology invariants and the quadratic inequality expressing a nonnegative internal edge, and studies its behaviour by simulation."
+    }
+   ]
   },
   {
    "id": "cavender1987.2",
    "text": "Can the quadratic inequalities that discriminate among the topologies be generalized to larger numbers of species?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 8 (Some Questions), p. 70"
+   "state": "solved",
+   "at": "Section 8 (Some Questions), p. 70",
+   "answer": "Yes: for the two-state symmetric model the topology inequalities extend to trees with any number of species; positivity of the Hadamard tree spectrum on edges, or equivalently explicit monomial inequalities in Fourier coordinates, together with the invariants characterize the distributions coming from each tree.",
+   "by": [
+    {
+     "title": "Fourier Transform Inequalities for Phylogenetic Trees",
+     "url": "https://doi.org/10.1109/TCBB.2008.68",
+     "authors": "Frederick A. Matsen",
+     "year": "2009",
+     "shows": "Gives finite lists of inequalities of the form 'monomial <= 1' in Fourier coordinates which, with the phylogenetic invariants, exactly describe the pattern distributions of group-based models (the two-state symmetric model among them) on trees with any number of leaves."
+    },
+    {
+     "title": "Spectral Analysis of Phylogenetic Data",
+     "url": "https://doi.org/10.1007/BF02638451",
+     "authors": "Michael D. Hendy, David Penny",
+     "year": "1993",
+     "shows": "Through the Hadamard conjugation, a two-state symmetric pattern spectrum on any number of taxa comes from a tree exactly when its tree spectrum is positive on the tree's edges and zero on all other splits; the authors relate these relations to the Cavender-Felsenstein invariants."
+    },
+    {
+     "title": "Implicit inequality constraints in a binary tree model",
+     "url": "https://doi.org/10.1214/11-EJS640",
+     "authors": "Piotr Zwiernik, Jim Q. Smith",
+     "year": "2011",
+     "shows": "Gives the full description, by polynomial equations and inequalities, of the binary latent tree (2-state general Markov) model on any tree."
+    }
+   ]
   },
   {
    "id": "cavender1987.3",
    "text": "Can counterparts of the quadratic invariants and inequalities be found for models with larger numbers of states, or with unequal probabilities of change in different characters?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 8 (Some Questions), p. 70"
+   "state": "partial",
+   "at": "Section 8 (Some Questions), p. 70",
+   "answer": "Counterparts exist for more states: inequalities completing the invariants are known for group-based models such as Kimura's and for the k-state general Markov model with nonsingular parameters. For rates varying across characters, trees are identifiable only under assumptions on the rate distribution, and with an arbitrary unknown distribution simple models give the same spectrum on every tree, so no general counterpart exists there.",
+   "by": [
+    {
+     "title": "Fourier Transform Inequalities for Phylogenetic Trees",
+     "url": "https://doi.org/10.1109/TCBB.2008.68",
+     "authors": "Frederick A. Matsen",
+     "year": "2009",
+     "shows": "Gives finite lists of inequalities of the form 'monomial <= 1' in Fourier coordinates which, with the phylogenetic invariants, exactly describe the pattern distributions of group-based models (the two-state symmetric model among them) on trees with any number of leaves."
+    },
+    {
+     "title": "A Semialgebraic Description of the General Markov Model on Phylogenetic Trees",
+     "url": "https://doi.org/10.1137/120901568",
+     "authors": "Elizabeth S. Allman, John A. Rhodes, Amelia Taylor",
+     "year": "2014",
+     "shows": "Gives explicit equalities and inequalities (hyperdeterminant analogues and positive semidefiniteness of derived quadratic forms) that characterize the distributions arising from stochastic nonsingular parameters of the k-state general Markov model on any tree, and the full image for k = 2 on the 3-leaf tree."
+    },
+    {
+     "title": "Reconstructing Trees When Sequence Sites Evolve at Variable Rates",
+     "url": "https://doi.org/10.1089/cmb.1994.1.153",
+     "authors": "Mike A. Steel, Laszlo A. Szekely, Michael D. Hendy",
+     "year": "1994",
+     "shows": "With suitable restrictions on the distribution of rates across sites the tree is identified by its pattern spectrum, but if the rate distribution is unknown and arbitrary, every tree can produce the same spectrum under simple models."
+    }
+   ]
   },
   {
    "id": "cavender1987.4",
    "text": "Give a general form, analogous to the relations of Table 1, for the further functions of the expected pattern frequencies that are constrained by the tree topology (the invariants L1, L2, L3 are found case by case).",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Invariants), p. 66"
+   "state": "solved",
+   "at": "Section 6 (Invariants), p. 66",
+   "answer": "The topology-constrained functions have a general form: in Fourier (Hadamard) coordinates the invariants of the two-state symmetric model on any tree are explicit binomials, and the whole ideal is generated by explicit quadrics (2x2 minors of flattenings); for the general Markov model they are rank conditions on edge flattenings, with the 2-state ideal known for every tree.",
+   "by": [
+    {
+     "title": "Fourier Calculus on Evolutionary Trees",
+     "url": "https://doi.org/10.1006/aama.1993.1011",
+     "authors": "Laszlo A. Szekely, Mike A. Steel, Peter L. Erdos",
+     "year": "1993",
+     "shows": "Defines, for group-based models on any tree (the two-state symmetric model included), canonical invariants of the expected pattern frequencies obtained from the Fourier (Hadamard) transform."
+    },
+    {
+     "title": "Toric Ideals of Phylogenetic Invariants",
+     "url": "https://doi.org/10.1089/cmb.2005.12.204",
+     "authors": "Bernd Sturmfels, Seth Sullivant",
+     "year": "2005",
+     "shows": "In Fourier coordinates the ideal of invariants of a group-based model is toric; for any binary tree it gives explicit generating sets that are Groebner bases (degree 2 for the binary Jukes-Cantor model, degrees 1-4 for Kimura 2-parameter, 2-4 for Kimura 3-parameter), and shows that the canonical invariants of Szekely et al. form a lattice basis whose number equals the codimension of the model."
+    },
+    {
+     "title": "Phylogenetic ideals and varieties for the general Markov model",
+     "url": "https://doi.org/10.1016/j.aam.2006.10.002",
+     "authors": "Elizabeth S. Allman, John A. Rhodes",
+     "year": "2008",
+     "shows": "Determines the full ideal of invariants of the 2-state general Markov model on any trivalent tree, and for k states builds explicit polynomials defining the variety of any n-taxon tree set-theoretically from a defining set for the 3-leaf tree."
+    }
+   ]
   }
  ],
  "lean4-phylo-algebraic/hendy1989": [
@@ -44,7 +137,32 @@
    "text": "Quantify, for all cases, the 'long edges attract' problem by which juxtaposed long and short edges make parsimony converge to an incorrect tree.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 'Additional Taxa Joining Long Edges', last paragraph, p. 307"
+   "state": "partial",
+   "at": "Section 'Additional Taxa Joining Long Edges', last paragraph, p. 307",
+   "answer": "The exact region where parsimony is inconsistent is derived for four taxa with arbitrary branch probabilities and any number of character states, and for five taxa with a clock, and a decomposition gives the conditions for any given larger tree; there is no description covering all cases, and long branches turn out not to be a reliable predictor.",
+   "by": [
+    {
+     "title": "General Inconsistency Conditions for Maximum Parsimony: Effects of Branch Lengths and Increasing Numbers of Taxa",
+     "url": "https://doi.org/10.1093/sysbio/45.3.363",
+     "authors": "Junhyong Kim",
+     "year": "1996",
+     "shows": "Gives a decomposition equation that determines when parsimony is inconsistent on trees with many taxa, and shows that long branches are a poor predictor of inconsistency and that equal branch lengths can also cause it."
+    },
+    {
+     "title": "Inconsistency of Maximum Parsimony Revisited",
+     "url": "https://doi.org/10.1080/10635150490445788",
+     "authors": "Susanne Schulmeister",
+     "year": "2004",
+     "shows": "Derives the inconsistency condition of maximum parsimony for the most general four-taxon model, with five independent branch change probabilities and k-state characters."
+    },
+    {
+     "title": "Inconsistency of the Maximum-Parsimony Method: The Case of Five Taxa with a Molecular Clock",
+     "url": "https://doi.org/10.1093/sysbio/42.2.113",
+     "authors": "Andrey Zharkikh, Wen-Hsiung Li",
+     "year": "1993",
+     "shows": "Analyses the conditions under which parsimony is inconsistent for five taxa with a molecular clock (symmetric trees with short internal and long external branches)."
+    }
+   ]
   },
   {
    "id": "hendy1989.2",
@@ -74,7 +192,18 @@
    "text": "Determine the number of independent linear invariants of a given tree without deriving them all; for sequentially branching trees the paper finds n_k = 4(n_{k−1} + 2) for k ≥ 5, but for nonsequentially branching trees no simple relationship is found, though n_k seems larger than for the sequentially branching tree.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 'The Number of Independent Invariants of Large Trees', p. 223"
+   "state": "partial",
+   "at": "Section 'The Number of Independent Invariants of Large Trees', p. 223",
+   "answer": "For the Jukes-Cantor model the number of independent linear invariants of any binary tree is known in closed form and does not depend on the tree's shape; for the balanced transversion model of the source paper no general count was found.",
+   "by": [
+    {
+     "title": "Classifying and Counting Linear Phylogenetic Invariants for the Jukes-Cantor Model",
+     "url": "https://doi.org/10.1089/cmb.1995.2.39",
+     "authors": "Mike A. Steel, Yun-Xin Fu",
+     "year": "1995",
+     "shows": "For the Jukes-Cantor model, classifies the linear invariants of any tree, gives a basis, and proves that a binary tree with n leaves has 4^n - F_{2n-2} independent linear invariants (F the Fibonacci numbers), whatever its shape."
+    }
+   ]
   },
   {
    "id": "fu1992-construction.2",
@@ -113,14 +242,43 @@
    "text": "Conjecture: for G = Z_2^m, the polynomial invariants δ'_ρ, together with the polynomial R_0 − 1 = Σ_σ x_σ − 1, are algebraically independent.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5 (Invariants), p. 211"
+   "state": "partial",
+   "at": "Section 5 (Invariants), p. 211",
+   "answer": "The polynomial canonical invariants are binomials in Fourier coordinates whose exponent vectors are distinct rows of the Hadamard matrix, and their number equals the codimension of the model; algebraic independence, together with R0 - 1, follows from this by the Jacobian criterion, but no paper found states and proves the conjecture as such.",
+   "by": [
+    {
+     "title": "Toric Ideals of Phylogenetic Invariants",
+     "url": "https://doi.org/10.1089/cmb.2005.12.204",
+     "authors": "Bernd Sturmfels, Seth Sullivant",
+     "year": "2005",
+     "shows": "In Fourier coordinates the ideal of invariants of a group-based model is toric; for any binary tree it gives explicit generating sets that are Groebner bases (degree 2 for the binary Jukes-Cantor model, degrees 1-4 for Kimura 2-parameter, 2-4 for Kimura 3-parameter), and shows that the canonical invariants of Szekely et al. form a lattice basis whose number equals the codimension of the model."
+    }
+   ]
   },
   {
    "id": "szekely1993.2",
    "text": "The conjecture of Evans and Speed, restated as open: the number of algebraically independent invariants and the number of free parameters from an informal parameter count add up to the number of variables x_σ; the authors propose their invariants as the candidates and expect a positive result to need algebraic geometry.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5 (Invariants), pp. 211–212"
+   "state": "solved",
+   "at": "Section 5 (Invariants), pp. 211–212",
+   "answer": "The Evans-Speed conjecture was proved by Evans and Zhou: for the Kimura models the number of algebraically independent invariants equals the number of variables minus the parameter count; the canonical invariants of group-based models number exactly the codimension of the model.",
+   "by": [
+    {
+     "title": "Constructing and Counting Phylogenetic Invariants",
+     "url": "https://doi.org/10.1089/cmb.1998.5.713",
+     "authors": "Steven N. Evans, Xiaowen Zhou",
+     "year": "1998",
+     "shows": "Verifies the Evans-Speed conjecture that the size of a minimal generating set of algebraically independent invariants of the Kimura 3-parameter, 2-parameter and Jukes-Cantor models is given by the degrees-of-freedom count (4^m - 3n for the Kimura 3-parameter model with arbitrary root distribution on a tree with m leaves and n vertices), with an algorithm to construct it."
+    },
+    {
+     "title": "Toric Ideals of Phylogenetic Invariants",
+     "url": "https://doi.org/10.1089/cmb.2005.12.204",
+     "authors": "Bernd Sturmfels, Seth Sullivant",
+     "year": "2005",
+     "shows": "In Fourier coordinates the ideal of invariants of a group-based model is toric; for any binary tree it gives explicit generating sets that are Groebner bases (degree 2 for the binary Jukes-Cantor model, degrees 1-4 for Kimura 2-parameter, 2-4 for Kimura 3-parameter), and shows that the canonical invariants of Szekely et al. form a lattice basis whose number equals the codimension of the model."
+    }
+   ]
   },
   {
    "id": "szekely1993.3",
@@ -136,7 +294,18 @@
    "text": "Does the number of algebraically independent invariants of these group-based models always equal the number of degrees of freedom given by an informal parameter count (as in all the two-, three- and four-taxon examples)?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 1 (Introduction), p. 356; the counts are checked in Section 7, pp. 370–376"
+   "state": "solved",
+   "at": "Section 1 (Introduction), p. 356; the counts are checked in Section 7, pp. 370–376",
+   "answer": "Proved: Evans and Zhou verified that the size of a minimal generating set of algebraically independent invariants equals the degrees-of-freedom count for the Kimura 3-parameter, 2-parameter and Jukes-Cantor models on any tree (4^m - 3n for the 3-parameter model with arbitrary root distribution).",
+   "by": [
+    {
+     "title": "Constructing and Counting Phylogenetic Invariants",
+     "url": "https://doi.org/10.1089/cmb.1998.5.713",
+     "authors": "Steven N. Evans, Xiaowen Zhou",
+     "year": "1998",
+     "shows": "Verifies the Evans-Speed conjecture that the size of a minimal generating set of algebraically independent invariants of the Kimura 3-parameter, 2-parameter and Jukes-Cantor models is given by the degrees-of-freedom count (4^m - 3n for the Kimura 3-parameter model with arbitrary root distribution on a tree with m leaves and n vertices), with an algorithm to construct it."
+    }
+   ]
   }
  ],
  "lean4-phylo-algebraic/navidi1993": [
@@ -184,14 +353,50 @@
    "text": "For a given tree and evolutionary model, how many invariants are there, are invariants necessarily polynomial, and can a full set of algebraically independent invariants be built from polynomials alone?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 3 (The Nature and Number of Invariants), p. 149"
+   "state": "partial",
+   "at": "Section 3 (The Nature and Number of Invariants), p. 149",
+   "answer": "In the algebraic framework the number of independent invariants is the codimension of the phylogenetic variety, now computed for every equivariant model on any tree, and that many polynomial invariants define the model locally (near points of no evolution); for the Kimura models a polynomial set of the expected size exists. The question remains unaddressed for the non-equivariant models of the source paper.",
+   "by": [
+    {
+     "title": "Constructing and Counting Phylogenetic Invariants",
+     "url": "https://doi.org/10.1089/cmb.1998.5.713",
+     "authors": "Steven N. Evans, Xiaowen Zhou",
+     "year": "1998",
+     "shows": "Verifies the Evans-Speed conjecture that the size of a minimal generating set of algebraically independent invariants of the Kimura 3-parameter, 2-parameter and Jukes-Cantor models is given by the degrees-of-freedom count (4^m - 3n for the Kimura 3-parameter model with arbitrary root distribution on a tree with m leaves and n vertices), with an algorithm to construct it."
+    },
+    {
+     "title": "Local equations for equivariant evolutionary models",
+     "url": "https://doi.org/10.1016/j.aim.2017.05.003",
+     "authors": "Marta Casanellas, Jesus Fernandez-Sanchez, Mateusz Michalek",
+     "year": "2017",
+     "shows": "For every equivariant model on any tree, computes the codimension of the phylogenetic variety, proves it is smooth at general points of no evolution, and gives explicit polynomial equations, as many as the codimension, that define it near those points."
+    }
+   ]
   },
   {
    "id": "ferretti1995.2",
    "text": "For the Kimura two-parameter model on four-leaf unrooted trees, find the remaining algebraic relations (quadratic in the frequencies times L1, L2, or of higher order) that would reduce the 33 invariants found to the 25 expected; the computation was beyond reach.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5.1.2 (Results), p. 153"
+   "state": "partial",
+   "at": "Section 5.1.2 (Results), p. 153",
+   "answer": "The full ideal of the Kimura 2-parameter model on any tree, including the quartet, is known with an explicit Groebner basis, and local complete intersections of codimension size are known; the specific relations reducing the authors' 33 invariants to 25 were not computed, and such codimension-size sets are known not to define the model globally.",
+   "by": [
+    {
+     "title": "Toric Ideals of Phylogenetic Invariants",
+     "url": "https://doi.org/10.1089/cmb.2005.12.204",
+     "authors": "Bernd Sturmfels, Seth Sullivant",
+     "year": "2005",
+     "shows": "In Fourier coordinates the ideal of invariants of a group-based model is toric; for any binary tree it gives explicit generating sets that are Groebner bases (degree 2 for the binary Jukes-Cantor model, degrees 1-4 for Kimura 2-parameter, 2-4 for Kimura 3-parameter), and shows that the canonical invariants of Szekely et al. form a lattice basis whose number equals the codimension of the model."
+    },
+    {
+     "title": "Local equations for equivariant evolutionary models",
+     "url": "https://doi.org/10.1016/j.aim.2017.05.003",
+     "authors": "Marta Casanellas, Jesus Fernandez-Sanchez, Mateusz Michalek",
+     "year": "2017",
+     "shows": "For every equivariant model on any tree, computes the codimension of the phylogenetic variety, proves it is smooth at general points of no evolution, and gives explicit polynomial equations, as many as the codimension, that define it near those points."
+    }
+   ]
   },
   {
    "id": "ferretti1995.3",
@@ -212,7 +417,25 @@
    "text": "Does it suffice to consider only polynomial invariants that are globally valid in parameter space (so that rank(D) is constant and the method provably finds all invariants)?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 8 (Conclusion), p. 159"
+   "state": "partial",
+   "at": "Section 8 (Conclusion), p. 159",
+   "answer": "Polynomial invariants are now defined as the prime ideal of the model's Zariski closure, and a polynomial vanishing on the model over any open set of parameters vanishes on all of it, so locally found polynomial invariants are globally valid; the dimension of the variety (hence the generic rank) is computed for equivariant models. A published comparison with non-polynomial (analytic) invariants was not found in readable form.",
+   "by": [
+    {
+     "title": "Phylogenetic invariants for the general Markov model of sequence mutation",
+     "url": "https://doi.org/10.1016/j.mbs.2003.08.004",
+     "authors": "Elizabeth S. Allman, John A. Rhodes",
+     "year": "2003",
+     "shows": "Treats invariants as the prime ideal of the Zariski closure of the model and uses that any polynomial vanishing on the model for an open set of parameters lies in that ideal, so a polynomial invariant found on one region of parameter space holds on all of it."
+    },
+    {
+     "title": "Local equations for equivariant evolutionary models",
+     "url": "https://doi.org/10.1016/j.aim.2017.05.003",
+     "authors": "Marta Casanellas, Jesus Fernandez-Sanchez, Mateusz Michalek",
+     "year": "2017",
+     "shows": "For every equivariant model on any tree, computes the codimension of the phylogenetic variety, proves it is smooth at general points of no evolution, and gives explicit polynomial equations, as many as the codimension, that define it near those points."
+    }
+   ]
   },
   {
    "id": "ferretti1995.6",
@@ -226,7 +449,32 @@
    "text": "Find a complete set of invariants for the most general model S_PD, in which S consists of all stochastic 4 × 4 matrices with positive determinant (the 'ultimate' model).",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 8 (Conclusion), p. 160; also Section 1, p. 148, and Section 6, p. 156"
+   "state": "partial",
+   "at": "Section 8 (Conclusion), p. 160; also Section 1, p. 148, and Section 6, p. 156",
+   "answer": "For the general Markov model (whose Zariski closure is that of S_PD), the invariants of any tree reduce to those of the 3-leaf tree; the full ideal is known for 2 and 3 states, and for 4 states explicit polynomials of degrees 5, 6 and 9 define the variety set-theoretically, but generators of the full ideal (the salmon problem) remain unknown.",
+   "by": [
+    {
+     "title": "Phylogenetic ideals and varieties for the general Markov model",
+     "url": "https://doi.org/10.1016/j.aam.2006.10.002",
+     "authors": "Elizabeth S. Allman, John A. Rhodes",
+     "year": "2008",
+     "shows": "Determines the full ideal of invariants of the 2-state general Markov model on any trivalent tree, and for k states builds explicit polynomials defining the variety of any n-taxon tree set-theoretically from a defining set for the 3-leaf tree."
+    },
+    {
+     "title": "On the ideals of equivariant tree models",
+     "url": "https://doi.org/10.1007/s00208-008-0320-6",
+     "authors": "Jan Draisma, Jochen Kuttler",
+     "year": "2009",
+     "shows": "Shows that the full ideal of an equivariant tree model (general Markov model included) on any tree is determined by the ideals for star trees and is generated by the ideals of its flattenings at vertices."
+    },
+    {
+     "title": "A proof of the set-theoretic version of the salmon conjecture",
+     "url": "https://doi.org/10.1016/j.jalgebra.2012.01.017",
+     "authors": "Shmuel Friedland, Elizabeth Gross",
+     "year": "2012",
+     "shows": "Proves that the 4x4x4 tensors of border rank at most 4 (the 3-leaf variety of the 4-state general Markov model) are the zero set of explicit polynomials of degrees 5, 6 and 9; whether these generate the ideal is still open."
+    }
+   ]
   },
   {
    "id": "ferretti1995.8",
@@ -242,21 +490,75 @@
    "text": "When and why do i.i.d. Models allowing a continuous distribution of site rates (e.g., Γ or inverse Gaussian) approximate covarion evolution, and why do they often fit data better than other models so far considered?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Abstract, p. 33; Discussion, The Role of Covarion Evolution, p. 47"
+   "state": "partial",
+   "at": "Abstract, p. 33; Discussion, The Role of Covarion Evolution, p. 47",
+   "answer": "For a covarion model with sites switching on and off (sites independent), pairwise comparisons cannot distinguish it from a suitably chosen rates-across-sites model, the full pattern distributions coincide under stated conditions, and the two differ once there are at least four monophyletic groups; why gamma models often fit covarion-like data better is not explained in general.",
+   "by": [
+    {
+     "title": "Modeling the covarion hypothesis of nucleotide substitution",
+     "url": "https://doi.org/10.1016/S0025-5564(97)00081-3",
+     "authors": "Chris Tuffley, Mike Steel",
+     "year": "1998",
+     "shows": "For a covarion model in which sites switch on and off (sites kept independent), shows that it gives the same results as a suitably chosen rates-across-sites model when sequences are compared in pairs, gives conditions for the full joint pattern distributions to coincide, and shows the two can be told apart with at least four monophyletic groups."
+    }
+   ]
   },
   {
    "id": "waddell1997-hadamard.2",
    "text": "Decide whether an invariant-sites model, a unimodal or a multimodal distribution of rates across sites better describes the overall pattern of stabilizing selection in a stretch of DNA (Fitch and Markowitz's question, which the authors expect their methods to help answer).",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Discussion, p. 47"
+   "state": "partial",
+   "at": "Discussion, p. 47",
+   "answer": "Methods test the fit of gamma and other rate distributions against flexible discrete estimates; on protein data the gamma often fits, though its usual discrete approximation with few categories underestimates the fastest rates, and multimodal gamma mixtures fit most data sets tested better than a single gamma, but no general answer among invariant-sites, unimodal and multimodal models has been established.",
+   "by": [
+    {
+     "title": "Estimation of Rates-Across-Sites Distributions in Phylogenetic Substitution Models",
+     "url": "https://doi.org/10.1080/10635150390235395",
+     "authors": "Edward Susko, Chris Field, Christian Blouin, Andrew J. Roger",
+     "year": "2003",
+     "shows": "Estimates the rates-across-sites distribution with many discrete categories and gives likelihood-ratio and bootstrap tests of parametric families; on protein data the gamma model often fits but small discrete gammas underestimate the largest rates."
+    },
+    {
+     "title": "A Gamma mixture model better accounts for among site rate heterogeneity",
+     "url": "https://doi.org/10.1093/bioinformatics/bti1125",
+     "authors": "Itay Mayrose, Nir Friedman, Tal Pupko",
+     "year": "2005",
+     "shows": "A mixture of gamma distributions, allowing multimodal rate distributions, fits 9 of 10 protein data sets significantly better than a single gamma."
+    }
+   ]
   },
   {
    "id": "waddell1997-hadamard.3",
    "text": "Investigate the causes of unequal site rates: the actual selective coefficients, how constant they are through time, and whether they interact with processes at particular sites or are constrained by selection on the whole molecule.",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Discussion, The Role of Covarion Evolution, p. 47"
+   "state": "partial",
+   "at": "Discussion, The Role of Covarion Evolution, p. 47",
+   "answer": "Site-rate variation in proteins is now largely attributed to structural constraints such as solvent exposure and packing, distributions of sitewise selection coefficients have been estimated from phylogenetic data, and site rates are known to change through time (heterotachy); a full account of the causes is still lacking (models explain at most about 60% of the variance).",
+   "by": [
+    {
+     "title": "Causes of evolutionary rate variation among protein sites",
+     "url": "https://doi.org/10.1038/nrg.2015.18",
+     "authors": "Julian Echave, Stephanie J. Spielman, Claus O. Wilke",
+     "year": "2016",
+     "shows": "Reviews the evidence that rate differences among protein sites follow mainly from structural constraints (rates rising from the buried, tightly packed interior to the exposed surface), with current models explaining at most about 60% of the variance of site rates."
+    },
+    {
+     "title": "Estimating the Distribution of Selection Coefficients from Phylogenetic Data Using Sitewise Mutation-Selection Models",
+     "url": "https://doi.org/10.1534/genetics.111.136432",
+     "authors": "Asif U. Tamuri, Mario dos Reis, Richard A. Goldstein",
+     "year": "2012",
+     "shows": "Estimates the distribution of selection coefficients across sites from phylogenetic data with a sitewise mutation-selection model, finding a bimodal distribution for new mutations in mammalian mitochondrial and influenza proteins."
+    },
+    {
+     "title": "Heterotachy, an Important Process of Protein Evolution",
+     "url": "https://doi.org/10.1093/oxfordjournals.molbev.a003973",
+     "authors": "Philippe Lopez, Didier Casane, Herve Philippe",
+     "year": "2002",
+     "shows": "Shows that the substitution rate of a site varies through time across lineages (heterotachy), addressing how constant site-specific constraints are over time."
+    }
+   ]
   },
   {
    "id": "waddell1997-hadamard.4",
@@ -300,7 +602,18 @@
    "text": "Is computing the transposition distance between two permutations NP-complete (a problem of Bafna and Pevzner that the authors report as unconfirmed)?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 1.1 (Genomic distances: hard, medium and easy), p. 303"
+   "state": "solved",
+   "at": "Section 1.1 (Genomic distances: hard, medium and easy), p. 303",
+   "answer": "Settled: computing the transposition distance (Sorting by Transpositions) is NP-hard, and its decision version is NP-complete.",
+   "by": [
+    {
+     "title": "Sorting by Transpositions Is Difficult",
+     "url": "https://doi.org/10.1137/110851390",
+     "authors": "Laurent Bulteau, Guillaume Fertin, Irena Rusu",
+     "year": "2012",
+     "shows": "Proves that computing the transposition distance between two permutations (Sorting by Transpositions) is NP-hard, by reduction from SAT; the decision version is in NP, so it is NP-complete."
+    }
+   ]
   }
  ],
  "lean4-phylo-algebraic/allman2003": [
@@ -309,7 +622,32 @@
    "text": "For each tree topology, give explicitly the ideal of phylogenetic invariants of the general Markov model, that is, an explicit finite list of its generators (the authors cannot prove that their invariants are all of them).",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 2 (Phylogenetic models and invariants), p. 120; see also Section 1, p. 116"
+   "state": "partial",
+   "at": "Section 2 (Phylogenetic models and invariants), p. 120; see also Section 1, p. 116",
+   "answer": "The ideal of any tree is generated by flattening ideals built from those of star trees, so everything reduces to the 3-leaf tree; the full ideal is explicit for 2 and 3 states, and for 4 states only set-theoretic defining polynomials are known, the ideal generators (salmon problem) remaining open.",
+   "by": [
+    {
+     "title": "Phylogenetic ideals and varieties for the general Markov model",
+     "url": "https://doi.org/10.1016/j.aam.2006.10.002",
+     "authors": "Elizabeth S. Allman, John A. Rhodes",
+     "year": "2008",
+     "shows": "Determines the full ideal of invariants of the 2-state general Markov model on any trivalent tree, and for k states builds explicit polynomials defining the variety of any n-taxon tree set-theoretically from a defining set for the 3-leaf tree."
+    },
+    {
+     "title": "On the ideals of equivariant tree models",
+     "url": "https://doi.org/10.1007/s00208-008-0320-6",
+     "authors": "Jan Draisma, Jochen Kuttler",
+     "year": "2009",
+     "shows": "Shows that the full ideal of an equivariant tree model (general Markov model included) on any tree is determined by the ideals for star trees and is generated by the ideals of its flattenings at vertices."
+    },
+    {
+     "title": "A proof of the set-theoretic version of the salmon conjecture",
+     "url": "https://doi.org/10.1016/j.jalgebra.2012.01.017",
+     "authors": "Shmuel Friedland, Elizabeth Gross",
+     "year": "2012",
+     "shows": "Proves that the 4x4x4 tensors of border rank at most 4 (the 3-leaf variety of the 4-state general Markov model) are the zero set of explicit polynomials of degrees 5, 6 and 9; whether these generate the ideal is still open."
+    }
+   ]
   },
   {
    "id": "allman2003.2",
@@ -323,21 +661,68 @@
    "text": "Can Corollary 6 (the 3-taxon strong set of commutation invariants off the common singular locus, proved for κ ≤ 4) be extended by a different proof to more than four states?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Remark 4, end of Section 6, p. 131"
+   "state": "partial",
+   "at": "Remark 4, end of Section 6, p. 131",
+   "answer": "This points to a negative answer for 5 states: a tensor that is generic in all three directions and satisfies Strassen's commutation equations (the degree-(k+1) commutation invariants) but has border rank 6 lies off the common singular locus yet outside the 5-state 3-leaf variety. No paper states the conclusion in terms of Corollary 6.",
+   "by": [
+    {
+     "title": "Abelian tensors",
+     "url": "https://doi.org/10.1016/j.matpur.2016.11.004",
+     "authors": "J. M. Landsberg, Mateusz Michalek",
+     "year": "2017",
+     "shows": "Gives a concise 5x5x5 tensor that is generic in all three directions and satisfies Strassen's commutation equations but has border rank 6, and shows that on such tensors the Strassen equations of the three directions have the same zero set."
+    }
+   ]
   },
   {
    "id": "allman2003.4",
    "text": "Prove an n-taxon analogue of the 3-taxon strong-set results of Section 6 for the commutation invariants.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 8, opening paragraph, p. 136"
+   "state": "partial",
+   "at": "Section 8, opening paragraph, p. 136",
+   "answer": "For any number of taxa, explicit polynomials defining the general Markov variety set-theoretically are built from a defining set for the 3-leaf tree; they are known for 2 and 3 states and, with the set-theoretic salmon theorem, for 4 states. These are flattening-based sets rather than an n-taxon version of the commutation-invariant results themselves.",
+   "by": [
+    {
+     "title": "Phylogenetic ideals and varieties for the general Markov model",
+     "url": "https://doi.org/10.1016/j.aam.2006.10.002",
+     "authors": "Elizabeth S. Allman, John A. Rhodes",
+     "year": "2008",
+     "shows": "Determines the full ideal of invariants of the 2-state general Markov model on any trivalent tree, and for k states builds explicit polynomials defining the variety of any n-taxon tree set-theoretically from a defining set for the 3-leaf tree."
+    },
+    {
+     "title": "A proof of the set-theoretic version of the salmon conjecture",
+     "url": "https://doi.org/10.1016/j.jalgebra.2012.01.017",
+     "authors": "Shmuel Friedland, Elizabeth Gross",
+     "year": "2012",
+     "shows": "Proves that the 4x4x4 tensors of border rank at most 4 (the 3-leaf variety of the 4-state general Markov model) are the zero set of explicit polynomials of degrees 5, 6 and 9; whether these generate the ideal is still open."
+    }
+   ]
   },
   {
    "id": "allman2003.5",
    "text": "Which additional inequality conditions, beyond the vanishing of invariants and non-negativity, distinguish the pattern-frequency arrays that arise from stochastic parameters of the general Markov model?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 9 (Some cautionary examples), last paragraph, p. 142"
+   "state": "partial",
+   "at": "Section 9 (Some cautionary examples), last paragraph, p. 142",
+   "answer": "Explicit inequalities are known that, with the invariants, characterize the distributions from stochastic parameters: completely for 2 states, and for k states when the parameters are nonsingular; the image of singular parameters for 3 or more states is not described.",
+   "by": [
+    {
+     "title": "A Semialgebraic Description of the General Markov Model on Phylogenetic Trees",
+     "url": "https://doi.org/10.1137/120901568",
+     "authors": "Elizabeth S. Allman, John A. Rhodes, Amelia Taylor",
+     "year": "2014",
+     "shows": "Gives explicit equalities and inequalities (hyperdeterminant analogues and positive semidefiniteness of derived quadratic forms) that characterize the distributions arising from stochastic nonsingular parameters of the k-state general Markov model on any tree, and the full image for k = 2 on the 3-leaf tree."
+    },
+    {
+     "title": "Implicit inequality constraints in a binary tree model",
+     "url": "https://doi.org/10.1214/11-EJS640",
+     "authors": "Piotr Zwiernik, Jim Q. Smith",
+     "year": "2011",
+     "shows": "Gives the full description, by polynomial equations and inequalities, of the binary latent tree (2-state general Markov) model on any tree."
+    }
+   ]
   }
  ],
  "lean4-phylo-algebraic/bashford2003": [
@@ -1044,14 +1429,48 @@
    "text": "Is the tree topology identifiable for the Tuffley–Steel covarion model with κ = 2 observable states (the method proves generic identifiability only for κ ≥ 3)?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5, discussion after Corollary 7 and preceding Corollary 8, p. 1111"
+   "state": "partial",
+   "at": "Section 5, discussion after Corollary 7 and preceding Corollary 8, p. 1111",
+   "by": [
+    {
+     "title": "Identifying covarion trees with arbitrarily many hidden classes",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/allman2006.1-covarion-identifiability",
+     "year": "2026",
+     "shows": "With two observed states and two hidden classes, including an inactive (off) class, the unrooted binary tree and all parameters are generically identifiable on trees with at least 13 taxa. This also holds at every irreducible generator with distinct class processes when only the branch lengths are generic. Quartets and other trees below 13 taxa are not covered.",
+     "draft": true
+    },
+    {
+     "title": "Identifying gamma rate variation from three taxa without a molecular clock",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/allman2008-gamma.3-pairwise-rate-calibration",
+     "year": "2026",
+     "shows": "For the Tuffley-Steel on/off covarion model over any base alphabet, two states included, pair tables determine both switching rates for almost every branch length on any binary tree with at least six taxa. Complete pair tables then give the unrooted tree.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "allman2006.2",
    "text": "Prove generic identifiability of tree topology for Galtier's 4-base SSRV covarion model with m = 4 rate classes (the case used in its software) and with more classes, beyond the m < 4 covered here.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5, after Corollary 8, p. 1112"
+   "state": "partial",
+   "at": "Section 5, after Corollary 8, p. 1112",
+   "by": [
+    {
+     "title": "Identifying covarion trees with arbitrarily many hidden classes",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/allman2006.1-covarion-identifiability",
+     "year": "2026",
+     "shows": "For four DNA bases and any number c of rate classes, the tree of the scaled covarion family is generically identifiable on binary trees with at least 6s-5 taxa (13 for c=4). At every fixed scaled generator with distinct multipliers, Galtier's SSRV included, generic branch lengths suffice on at least 6c+1 taxa (25 for c=4). Smaller trees are not covered.",
+     "draft": true
+    },
+    {
+     "title": "Identifying gamma rate variation from three taxa without a molecular clock",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/allman2008-gamma.3-pairwise-rate-calibration",
+     "year": "2026",
+     "shows": "When all sites switch among Yang gamma rate classes, as in Galtier's SSRV with any class count, pair tables on six taxa determine the switching rate and rate distribution for almost every branch length. Complete pairs then determine the tree.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "allman2006.3",
@@ -1067,28 +1486,110 @@
    "text": "Is the GTR + Γ + I model identifiable (tree topology and numerical parameters)? The authors conjecture identifiability for generic parameters and make no guess for all parameters.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 7 (Open problems), first paragraph, p. 244"
+   "state": "claimed",
+   "at": "Section 7 (Open problems), first paragraph, p. 244",
+   "by": [
+    {
+     "title": "Four taxa identify reversible DNA evolution with gamma rates and invariant sites",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/allman2008-gamma.1-f81-gamma-invariant",
+     "year": "2026",
+     "shows": "Four-state stationary GTR with continuous gamma rates and invariant sites is identifiable for every parameter value, tree and all numerical parameters. One quartet marginal plus one same-base pair probability per remaining pair suffices, and three taxa do not.",
+     "draft": true
+    },
+    {
+     "title": "Identifying gamma rate variation from three taxa without a molecular clock",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/allman2008-gamma.3-pairwise-rate-calibration",
+     "year": "2026",
+     "shows": "GTR with continuous gamma rates and invariant sites is identifiable, tree and parameters, for every generator and almost every branch length on four or more taxa, and three taxa are insufficient.",
+     "draft": true
+    },
+    {
+     "title": "Identifying discrete site rates and an unrooted phylogeny from pairwise sequence distributions",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/allman2008-gamma.3-pairwise-rate-calibration/finite-rate-pairwise",
+     "year": "2026",
+     "shows": "GTR+Gamma+I, continuous or discretized, is identifiable from pairwise distributions for every generator and rate law and almost every branch length. This holds on binary trees with at least four taxa when the generator has two decay rates (the generic case), and on at least six taxa for any generator.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "allman2008-gamma.2",
    "text": "Is Rogers' claim true that the four-state GTR + Γ + I model, with unknown mixing and Γ shape parameters, is identifiable from the joint distributions of pairs of taxa, at least for generic parameters? The authors suspect so but could not establish it by his methods.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 1 (Introduction), p. 230; Appendix A.1, p. 246"
+   "state": "claimed",
+   "at": "Section 1 (Introduction), p. 230; Appendix A.1, p. 246",
+   "by": [
+    {
+     "title": "Identifying gamma rate variation from three taxa without a molecular clock",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/allman2008-gamma.3-pairwise-rate-calibration",
+     "year": "2026",
+     "shows": "From pair tables alone, a gamma rate law with an unknown invariant fraction is identified for almost every branch length on six taxa, for every generator including equal-input ones.",
+     "draft": true
+    },
+    {
+     "title": "Identifying discrete site rates and an unrooted phylogeny from pairwise sequence distributions",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/allman2008-gamma.3-pairwise-rate-calibration/finite-rate-pairwise",
+     "year": "2026",
+     "shows": "With continuous gamma and invariant sites included, pairwise distributions identify the four-state GTR+Gamma+I model for almost every branch length. This holds on binary trees with four or more taxa when the generator has two distinct decay rates, and on six or more taxa for any generator.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "allman2008-gamma.3",
    "text": "Prove identifiability of the discretized-Γ variants of GTR + Γ and GTR + Γ + I used in software, for generic or for all parameters, possibly depending on the number of rate classes and other details of the discretization.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 7 (Open problems), second paragraph, p. 244"
+   "state": "claimed",
+   "at": "Section 7 (Open problems), second paragraph, p. 244",
+   "by": [
+    {
+     "title": "Identifying covarion trees with arbitrarily many hidden classes",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/allman2006.1-covarion-identifiability",
+     "year": "2026",
+     "shows": "Under Yang's bin-mean discrete gamma, with or without invariant sites, the tree, generator, gamma shape and invariant proportion are identifiable for generic branch lengths at every positive-off-diagonal reversible generator. This needs at least 6m0+1 taxa, which is 25 for four bins plus invariant sites.",
+     "draft": true
+    },
+    {
+     "title": "Identifying gamma rate variation from three taxa without a molecular clock",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/allman2008-gamma.3-pairwise-rate-calibration",
+     "year": "2026",
+     "shows": "Discretized gamma (conditional-mean or median bins, any count) is identified from three tips for every branch length when the invariant fraction is known. With the invariant fraction and the category count unknown, it is identified from a quartet's triplet marginals for almost every branch length.",
+     "draft": true
+    },
+    {
+     "title": "Identifying discrete site rates and an unrooted phylogeny from pairwise sequence distributions",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/allman2008-gamma.3-pairwise-rate-calibration/finite-rate-pairwise",
+     "year": "2026",
+     "shows": "Discretized GTR+Gamma and GTR+Gamma+I under Yang's conditional-mean bins, with an unknown and unbounded category count, are identifiable from pairwise distributions for every generator and rate law and almost every branch length. Six taxa suffice in general, and four on binary trees when the generator has two distinct decay rates (five and three without invariant sites).",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "allman2008-gamma.4",
    "text": "Establish identifiability for models with other kinds of heterogeneity, such as covarion-like models and general mixtures, about which almost nothing is known.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 7 (Open problems), last paragraph, p. 244"
+   "state": "partial",
+   "at": "Section 7 (Open problems), last paragraph, p. 244",
+   "by": [
+    {
+     "title": "Identifying covarion trees with arbitrarily many hidden classes",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/allman2006.1-covarion-identifiability",
+     "year": "2026",
+     "shows": "Covarion models with any finite number of hidden classes and any alphabet size have generically identifiable trees and parameters once the tree has logarithmically many taxa in the class count.",
+     "draft": true
+    },
+    {
+     "title": "Identifying gamma rate variation from three taxa without a molecular clock",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/allman2008-gamma.3-pairwise-rate-calibration",
+     "year": "2026",
+     "shows": "Covarion-like models (on/off, multistage and redraw clocks with permanent rate variation) have identifiable switching parameters, rate law and tree from pair tables for almost every branch length.",
+     "draft": true
+    }
+   ]
   }
  ],
  "lean4-phylo-algebraic/allman2008": [
@@ -1118,7 +1619,17 @@
    "text": "Establish identifiability for the rate-variation models in common use (such as GTR with across-site rate variation, GTR + I + Γ), including identifiability of the rate distribution itself.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 1 (Introduction), p. 19"
+   "state": "partial",
+   "at": "Section 1 (Introduction), p. 19",
+   "by": [
+    {
+     "title": "Four taxa identify reversible DNA evolution with gamma rates and invariant sites",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/allman2008-gamma.1-f81-gamma-invariant",
+     "year": "2026",
+     "shows": "Continuous GTR+Gamma+I, including its rate distribution (gamma shape and invariant fraction), is identifiable for all parameter values. Discretized-gamma versions are not treated.",
+     "draft": true
+    }
+   ]
   }
  ],
  "lean4-phylo-algebraic/steel2009": [
@@ -1127,7 +1638,17 @@
    "text": "Does Theorem 3.1 (pairwise sequence comparisons cannot distinguish trees when the gamma shape parameter is unknown) remain true when the equal input model is replaced by the GTR model with any fixed, given rate matrix R? The author thinks this quite likely.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 4 (Concluding comments), p. 472"
+   "state": "claimed",
+   "at": "Section 4 (Concluding comments), p. 472",
+   "by": [
+    {
+     "title": "Identifying gamma rate variation from three taxa without a molecular clock",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/allman2008-gamma.3-pairwise-rate-calibration",
+     "year": "2026",
+     "shows": "Fix a generator with two distinct decay rates. One pair table then determines the gamma shape at every distance, so the pairwise collisions of the equal-input case do not occur for any other fixed reversible generator.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "steel2009.2",
@@ -1141,7 +1662,17 @@
    "text": "Develop statistically consistent but fast modifications of distance-based tree reconstruction methods such as neighbor joining that use triple-wise (3-way) sequence comparisons, which suffice to identify the gamma shape parameter.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 4 (Concluding comments), p. 472"
+   "state": "claimed",
+   "at": "Section 4 (Concluding comments), p. 472",
+   "by": [
+    {
+     "title": "Identifying gamma rate variation from three taxa without a molecular clock",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/allman2008-gamma.3-pairwise-rate-calibration",
+     "year": "2026",
+     "shows": "A distance method that solves one monotone triple-moment equation for the gamma shape, corrects all pair distances and applies neighbor joining is strongly consistent. It runs in O(n^2 N + n^3) time.",
+     "draft": true
+    }
+   ]
   }
  ],
  "lean4-phylo-algebraic/allman2009-identifiability": [
@@ -1187,14 +1718,41 @@
    "text": "Establish the identifiability of models that combine covarion features with across-site rate variation (such as a discrete Γ distribution), which practitioners use but which has not been established rigorously.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 1 (Introduction), p. 77"
+   "state": "partial",
+   "at": "Section 1 (Introduction), p. 77",
+   "by": [
+    {
+     "title": "Identifying covarion trees with arbitrarily many hidden classes",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/allman2006.1-covarion-identifiability",
+     "year": "2026",
+     "shows": "Two combined models are identifiable at every fixed generator for generic branch lengths on at least 6c+1 taxa. One is pure switching among distinct rate multiples of one base generator (SSRV-type, c classes). The other is a Galtier-type mixture in which a fraction of sites switch among d rates while the rest keep static rates (c=2d). In both, the tree, rates, weights and switching fraction are recovered.",
+     "draft": true
+    },
+    {
+     "title": "Identifying gamma rate variation from three taxa without a molecular clock",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/allman2008-gamma.3-pairwise-rate-calibration",
+     "year": "2026",
+     "shows": "Two kinds of combined model are identifiable from pair tables on seven taxa for almost every branch length. One is on/off switching with permanent gamma, lognormal, Weibull or Yang-gamma site rates. The other is a Galtier-type model in which a fraction of sites redraw gamma rates.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "allman2009-covarion.2",
    "text": "Are the numerical parameters of the general covarion model Cov generically identifiable when the number of classes equals the number of observable states (c = κ), for instance using joint distributions at several leaves or extra generic conditions?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 7 (Identifying the covarion rate matrix R), Remark 2 and following paragraph, pp. 86–87"
+   "state": "claimed",
+   "at": "Section 7 (Identifying the covarion rate matrix R), Remark 2 and following paragraph, pp. 86–87",
+   "by": [
+    {
+     "title": "Identifying covarion trees with arbitrarily many hidden classes",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/allman2006.1-covarion-identifiability",
+     "year": "2026",
+     "shows": "When there are as many hidden classes as observed states, the general covarion model's generator, stationary law and branch lengths are generically identifiable up to class permutation on any known binary tree with at least seven taxa, using marginals on at most five taxa.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "allman2009-covarion.3",
@@ -1208,7 +1766,17 @@
    "text": "Establish rigorously the identifiability of the GTR + Γ + I model, which is in widespread use but whose published proof has gaps.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 1 (Introduction), p. 76"
+   "state": "claimed",
+   "at": "Section 1 (Introduction), p. 76",
+   "by": [
+    {
+     "title": "Identifying gamma rate variation from three taxa without a molecular clock",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/allman2008-gamma.3-pairwise-rate-calibration",
+     "year": "2026",
+     "shows": "GTR+Gamma+I is identifiable for every generator and almost every branch length from the triplet marginals of four taxa.",
+     "draft": true
+    }
+   ]
   }
  ],
  "lean4-phylo-algebraic/allman2010": [
@@ -1247,28 +1815,110 @@
    "text": "Is the GTR + Γ + I model with a discretized gamma rate distribution (k equally probable intervals, as used in phylogenetic software) generically identifiable?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Appendix, Discretized Gamma Distribution, p. 718; also main text, p. 714"
+   "state": "claimed",
+   "at": "Appendix, Discretized Gamma Distribution, p. 718; also main text, p. 714",
+   "by": [
+    {
+     "title": "Identifying covarion trees with arbitrarily many hidden classes",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/allman2006.1-covarion-identifiability",
+     "year": "2026",
+     "shows": "GTR with equiprobable bin-mean discrete gamma and invariant sites is identifiable, including the shape and invariant proportion, for generic branch lengths. This needs at least 25 taxa for four bins, or 13 when the generator has simple spectrum and a nowhere-zero eigenbasis.",
+     "draft": true
+    },
+    {
+     "title": "Identifying gamma rate variation from three taxa without a molecular clock",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/allman2008-gamma.3-pairwise-rate-calibration",
+     "year": "2026",
+     "shows": "GTR with equiprobable discrete gamma and invariant sites is identifiable for almost every branch length at every fixed generator from three triplet marginals of a quartet, even when the category count is unknown.",
+     "draft": true
+    },
+    {
+     "title": "Identifying discrete site rates and an unrooted phylogeny from pairwise sequence distributions",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/allman2008-gamma.3-pairwise-rate-calibration/finite-rate-pairwise",
+     "year": "2026",
+     "shows": "GTR with equiprobable conditional-mean discrete gamma and invariant sites is generically identifiable from pairwise distributions, including the shape, invariant fraction and category count. This needs six taxa for every generator, or four for a generator with two distinct decay rates.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "chai2011.2",
    "text": "For an F81 rate matrix with gamma rates and invariable sites, can the four three-taxon equations of a four-taxon tree have multiple solutions for the shape parameter and proportion of invariable sites, or are these parameters identifiable at least for generic branch lengths (the authors hypothesize they are, and prove it only on one side of the line α = a)?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Appendix, The F81 Exceptional Case, pp. 717–718"
+   "state": "claimed",
+   "at": "Appendix, The F81 Exceptional Case, pp. 717–718",
+   "by": [
+    {
+     "title": "Four taxa identify reversible DNA evolution with gamma rates and invariant sites",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/allman2008-gamma.1-f81-gamma-invariant",
+     "year": "2026",
+     "shows": "Under F81 with gamma rates and invariant sites, the shape and invariant fraction are identified at every branch length from the full four-taxon pattern distribution. The proof uses four-leaf connectivity probabilities, not the four three-taxon equations alone.",
+     "draft": true
+    },
+    {
+     "title": "Identifying gamma rate variation from three taxa without a molecular clock",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/allman2008-gamma.3-pairwise-rate-calibration",
+     "year": "2026",
+     "shows": "For F81 with gamma rates and invariant sites, the three-taxon moment equations on any three of a quartet's four triples have a unique solution for the shape and invariant fraction for almost every branch length. A single tripod admits open ambiguity.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "chai2011.3",
    "text": "Are the exceptional (non-generic) cases of the pairwise result, F81 rate matrices or trees with too few distinct interspecies distances for the number of distinct nonzero eigenvalues, identifiable from the joint distributions of three or more taxa?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Introduction, pp. 713–714"
+   "state": "claimed",
+   "at": "Introduction, pp. 713–714",
+   "by": [
+    {
+     "title": "Four taxa identify reversible DNA evolution with gamma rates and invariant sites",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/allman2008-gamma.1-f81-gamma-invariant",
+     "year": "2026",
+     "shows": "Both exceptional cases are identified from a single four-taxon joint distribution: equal-input generators, and quartets with only two distance levels or a star. Three-taxon distributions can coincide at different parameters.",
+     "draft": true
+    },
+    {
+     "title": "Identifying gamma rate variation from three taxa without a molecular clock",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/allman2008-gamma.3-pairwise-rate-calibration",
+     "year": "2026",
+     "shows": "Equal-input generators are identified from a quartet's triplet marginals for almost every branch length, and from three tips at every length when the invariant fraction is known. Trees with too few distinct distances are not covered.",
+     "draft": true
+    },
+    {
+     "title": "Identifying discrete site rates and an unrooted phylogeny from pairwise sequence distributions",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/allman2008-gamma.3-pairwise-rate-calibration/finite-rate-pairwise",
+     "year": "2026",
+     "shows": "The equal-input case, with a single decay rate, is identified from pairwise distributions alone on six or more taxa for almost every branch length. Trees with too few distinct distances are not covered.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "chai2011.4",
    "text": "Develop a least squares approach, derived from the identifiability equations, for estimating the gamma shape parameter and the proportion of invariable sites from finite pairwise data, for use in distance-based methods.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "The Ideas Behind Our Proof, p. 715"
+   "state": "claimed",
+   "at": "The Ideas Behind Our Proof, p. 715",
+   "by": [
+    {
+     "title": "Identifying discrete site rates and an unrooted phylogeny from pairwise sequence distributions",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/allman2008-gamma.3-pairwise-rate-calibration/finite-rate-pairwise",
+     "year": "2026",
+     "shows": "A least-squares estimator over the gamma shape and invariant fraction is strongly consistent; its residuals come from inverse-spectral proportionality and four-point conditions on pairwise tables, and neighbor joining follows. Selection among the continuous and discretized gamma models is consistent as well.",
+     "draft": true
+    },
+    {
+     "title": "Identifying gamma rate variation from three taxa without a molecular clock",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/allman2008-gamma.3-pairwise-rate-calibration",
+     "year": "2026",
+     "shows": "A pairwise estimator fits the gamma shape, the invariant fraction and the discretization by minimizing squared four-point residuals of corrected distances on anchor quartets over a compact box, then applies neighbor joining. It is strongly consistent when the truth lies in the box. Its residuals come from the draft's four-point identifiability equations, not from Chai's eigenvalue equations.",
+     "draft": true
+    }
+   ]
   }
  ],
  "lean4-phylo-algebraic/ponciano2012": [
@@ -1344,14 +1994,62 @@
    "text": "Is the GTR+Γ model with a discrete gamma distribution of two rate classes (mean 1) and no invariant sites identifiable?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Abstract, p. 109; introduction, p. 110; left unfinished in Part 3, p. 118"
+   "state": "claimed",
+   "at": "Abstract, p. 109; introduction, p. 110; left unfinished in Part 3, p. 118",
+   "by": [
+    {
+     "title": "Identifying covarion trees with arbitrarily many hidden classes",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/allman2006.1-covarion-identifiability",
+     "year": "2026",
+     "shows": "Two-bin discrete gamma without invariant sites is identifiable for generic branch lengths at every positive-off-diagonal reversible generator on trees with at least 13 taxa, or 7 when the tree is known.",
+     "draft": true
+    },
+    {
+     "title": "Identifying gamma rate variation from three taxa without a molecular clock",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/allman2008-gamma.3-pairwise-rate-calibration",
+     "year": "2026",
+     "shows": "Two-bin mean-one discrete gamma without invariant sites is identifiable for every branch length from three tips, for any irreducible reversible generator on at least three states.",
+     "draft": true
+    },
+    {
+     "title": "Identifying discrete site rates and an unrooted phylogeny from pairwise sequence distributions",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/allman2008-gamma.3-pairwise-rate-calibration/finite-rate-pairwise",
+     "year": "2026",
+     "shows": "Discrete gamma with two positive categories and no invariant sites is identifiable from pairwise distributions for almost every branch length. Three taxa suffice when the generator has two distinct decay rates, and five otherwise.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "mcgahan2016.2",
    "text": "Extend the two-rate-class analysis to discrete gamma distributions with more rate classes, such as the four used by software packages.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Introduction, p. 110"
+   "state": "claimed",
+   "at": "Introduction, p. 110",
+   "by": [
+    {
+     "title": "Identifying covarion trees with arbitrarily many hidden classes",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/allman2006.1-covarion-identifiability",
+     "year": "2026",
+     "shows": "Bin-mean discrete gamma with any number of categories, including four, is identifiable for generic branch lengths on trees whose required size grows logarithmically with the number of categories.",
+     "draft": true
+    },
+    {
+     "title": "Identifying gamma rate variation from three taxa without a molecular clock",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/allman2008-gamma.3-pairwise-rate-calibration",
+     "year": "2026",
+     "shows": "Any number of discrete gamma bins, including four, is identifiable from three tips when the invariant fraction is known. When the bin count and invariant fraction are unknown it is identifiable from four taxa for almost every branch length.",
+     "draft": true
+    },
+    {
+     "title": "Identifying discrete site rates and an unrooted phylogeny from pairwise sequence distributions",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/allman2008-gamma.3-pairwise-rate-calibration/finite-rate-pairwise",
+     "year": "2026",
+     "shows": "Pairwise identifiability holds for every category count, including four, and the count itself is identified.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "mcgahan2016.3",
@@ -2132,7 +2830,17 @@
    "text": "Are the parameters, including the tree topology, of the F81+Γ+I model identifiable, the special case left open by the proof of Chai and Housworth (2011) for GTR+Γ(+I)?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Mixture Models and Identifiability, p. 2"
+   "state": "claimed",
+   "at": "Mixture Models and Identifiability, p. 2",
+   "by": [
+    {
+     "title": "Four taxa identify reversible DNA evolution with gamma rates and invariant sites",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/allman2008-gamma.1-f81-gamma-invariant",
+     "year": "2026",
+     "shows": "F81+Gamma+I is identifiable from quartet marginals for every parameter value, including topology, edge lengths, frequencies, shape and invariant fraction, even against stationary GTR competitors.",
+     "draft": true
+    }
+   ]
   }
  ],
  "lean4-phylo-algebraic/long2015": [

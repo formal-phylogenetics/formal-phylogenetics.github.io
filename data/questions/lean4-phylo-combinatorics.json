@@ -338,6 +338,37 @@
    "kind": "theoretical",
    "tag": "problem",
    "at": "Results and Discussion, Future work, p. 11"
+  },
+  {
+   "id": "sanderson2010.4",
+   "text": "Under random taxon coverage, how many loci are needed for the coverage to be decisive for all trees, not just for one tree? Such bounds are needed when gene-tree discordance (lineage sorting) is rampant, since several trees must then be recovered.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "state": "claimed",
+   "at": "Results and Discussion, Implications in the context of gene tree discordance, p. 10",
+   "by": [
+    {
+     "title": "The last covered triple determines phylogenetic decisiveness",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/sanderson2010.4-decisive-locus-threshold",
+     "year": "2026",
+     "shows": "When each taxon is observed at each locus independently with probability p, the first locus at which every triple is covered r times is, with probability tending to one, the first at which every two trees differ on r observed subtrees; for fixed p, about 3 log n / −log(1−p³) loci distinguish all trees.",
+     "draft": true
+    },
+    {
+     "title": "Within-locus edge contraction and gene-tree discordance in sharp tree-recovery windows",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/sanderson2010.4-decisive-locus-threshold/discordance-and-collapse",
+     "year": "2026",
+     "shows": "With branches collapsed within loci or gene trees discordant, sharp laws hold for unique recovery under independent edge retention and for discordant pendant triplets on a specified backbone, including a family of multispecies coalescent trees with long separating branches; general backbones remain open.",
+     "draft": true
+    },
+    {
+     "title": "Sharp sampling laws for phylogenetic decisiveness under correlated taxon coverage",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/sanderson2010.4-decisive-locus-threshold/correlated-decisiveness",
+     "year": "2026",
+     "shows": "When taxon losses are correlated, through persistent discovery or a locus quality shared across species, the probability that the coverage distinguishes all trees follows explicit sharp laws.",
+     "draft": true
+    }
+   ]
   }
  ],
  "lean4-phylo-combinatorics/guillemot2011": [
@@ -756,21 +787,58 @@
    "text": "Investigate the structure of the cover graph of minimal (not necessarily minimum) triplet covers.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Sect. 7 (Conclusion and open problems), p. 1839, paragraph after Example 2 and Fig. 4"
+   "state": "partial",
+   "at": "Sect. 7 (Conclusion and open problems), p. 1839, paragraph after Example 2 and Fig. 4",
+   "by": [
+    {
+     "title": "Which graphs are inclusion-minimal triplet covers?",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/huber2017-minimum.1-minimal-triplet-cover-graphs",
+     "year": "2026",
+     "shows": "A recurrence over leaf subsets decides whether a graph is the cover graph of an inclusion-minimal triplet cover of some binary tree (proved in Lean) and counts the trees that realize it. The recurrence tracks the edges that all transversal triangles at a split share. Graphs with exactly n-2 triangles are characterized by a Hall-type condition on families of triangles, deduced from the Dress-Steel median theorem.",
+     "draft": true
+    },
+    {
+     "title": "When can a sparse triplet cover have no first shelling step?",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/huber2017-minimum.3-triplet-cover-shellability",
+     "year": "2026",
+     "shows": "A sparse triplet cover whose supporting triangles pairwise share no cord exists on n >= 4 leaves exactly when n >= 14. At every such order a caterpillar realizes it with 3(n-2) cords, each essential, so the cover is inclusion-minimal and its cover graph is a linear triple system unlike the 2-trees of minimum covers.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "huber2017-minimum.2",
    "text": "Is there a formula for counting the minimum triplet covers of a given phylogenetic X-tree, as there is for labelled 2-trees?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Sect. 7 (Conclusion and open problems), p. 1839, item (i)"
+   "state": "partial",
+   "at": "Sect. 7 (Conclusion and open problems), p. 1839, item (i)",
+   "by": [
+    {
+     "title": "Counting minimum triplet covers of a specified phylogenetic tree",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/huber2017-minimum.2-minimum-triplet-covers",
+     "year": "2026",
+     "shows": "The number of minimum triplet covers of a given binary tree equals a signed inclusion-exclusion sum over choices of supporting triples at each internal vertex (proved in Lean). It also satisfies a tripod recurrence over leaf subsets that takes O(3^n poly(n)) operations (proved by hand). The draft gives no closed formula like Moon's count of labelled 2-trees, and the count depends on the tree's shape: 160 and 180 for the two six-leaf shapes.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "huber2017-minimum.3",
    "text": "How far does the shellability of minimum triplet covers extend; in particular, is every triplet cover shellable?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Sect. 7 (Conclusion and open problems), p. 1839, item (ii)"
+   "state": "claimed",
+   "at": "Sect. 7 (Conclusion and open problems), p. 1839, item (ii)",
+   "by": [
+    {
+     "title": "When can a sparse triplet cover have no first shelling step?",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/huber2017-minimum.3-triplet-cover-shellability",
+     "year": "2026",
+     "shows": "Not every triplet cover is shellable. For every n >= 14 an explicit caterpillar has a sparse, inclusion-minimal triplet cover with 3(n-2) cords on which no shelling step can even start. No sparse cover on 4 to 13 leaves stalls completely in this way.",
+     "draft": true
+    }
+   ]
   }
  ],
  "lean4-phylo-combinatorics/grunewald2018": [
@@ -1185,21 +1253,58 @@
    "text": "Find further classes of collections of taxon sets that are guaranteed to be phylogenetically decisive and can be recognized in polynomial time, and investigate in more depth how they, and fixing taxon traceability, differ from phylogenetic decisiveness.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 4 (Discussion and outlook), p. 35–36 (second paragraph, p. 35)"
+   "state": "claimed",
+   "at": "Section 4 (Discussion and outlook), p. 35–36 (second paragraph, p. 35)",
+   "by": [
+    {
+     "title": "The largest decisive quartet collection that fixing taxa fail to complete",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/fischer2025-perfect.3-fixing-taxon-extremum",
+     "year": "2026",
+     "shows": "For every n, fixing taxon traceability coincides with decisiveness on collections missing fewer than 3n − 13 quadruples, and for n >= 6 some decisive collections missing exactly 3n − 13 are not fixing taxon traceable.",
+     "draft": true
+    },
+    {
+     "title": "Local quartet implications for certifying unrooted phylogenetic decisiveness",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/fischer2025-perfect.1-decisiveness-certificates",
+     "year": "2026",
+     "shows": "Bounded-width local quartet inference gives polynomial-time sufficient classes C_w for decisiveness. C_5 is exactly fixing taxon traceability, and C_5 ⊊ C_6 ⊊ C_7 ⊊ C_8, with a separating example on every number of taxa at least the larger width. Full width is exact. On six taxa, C_6 recognizes all 3,424 decisive families, 492 of which fixing taxon traceability misses.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "fischer2025-perfect.2",
    "text": "What is the tight lower bound on the minimal number k̃(n) of quadruples in a phylogenetically decisive collection of taxon sets on n taxa? Theorem 3.20 gives (1/4)·C(n,3) + 2 ≤ k̃(n) ≤ C(n−1,3) − 1, and the authors suspect the upper end is closer to the truth.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 4 (Discussion and outlook), p. 35–36"
+   "state": "partial",
+   "at": "Section 4 (Discussion and outlook), p. 35–36",
+   "by": [
+    {
+     "title": "Minimum decisive quartet coverage on four through thirteen taxa",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/fischer2025-perfect.2-minimum-decisive-quartets",
+     "year": "2026",
+     "shows": "The minimum number of covered quadruples in a decisive collection is 1, 4, 9, 14, 25, 36, 53, 75, 99, 130 for n = 4 to 13. For every n it is at least ceil((n/4)·ceil((n−1)(n−3)/3)), which is about n^3/12, roughly twice the lower bound of Theorem 3.20. This bound is attained for n = 4, 5, 7 and 9 to 13, but not at n = 6 or n = 8.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "fischer2025-perfect.3",
    "text": "Conjecture 1: for n ≥ 6, every collection of taxon sets on {1,…,n} that is phylogenetically decisive but not fixing taxon traceable induces at most C(n,4) − 3n + 13 quadruples, i.e. The construction of Theorem 3.22 is extremal.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 3.6.1, Remark 7 and Conjecture 1, p. 30; also p. 27 and Section 4, p. 36"
+   "state": "claimed",
+   "at": "Section 3.6.1, Remark 7 and Conjecture 1, p. 30; also p. 27 and Section 4, p. 36",
+   "by": [
+    {
+     "title": "The largest decisive quartet collection that fixing taxa fail to complete",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/fischer2025-perfect.3-fixing-taxon-extremum",
+     "year": "2026",
+     "shows": "For n >= 6, every decisive collection that is not fixing taxon traceable covers at most C(n,4) − 3n + 13 quadruples, so the construction of Theorem 3.22 is extremal.",
+     "draft": true
+    }
+   ]
   }
  ],
  "lean4-phylo-combinatorics/gusfield1991": [
@@ -1955,7 +2060,17 @@
    "text": "Decrease the base of the exponent in the running time O(k·3ⁿ) of the exact dynamic-programming algorithm for the maximum weighted quartet tree.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 7 (Discussion), p. 388"
+   "state": "partial",
+   "at": "Section 7 (Discussion), p. 388",
+   "by": [
+    {
+     "title": "Exact quartet optimization on sparse vote lists",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/chor2001.1-quartet-subset-algorithms",
+     "year": "2026",
+     "shows": "Exact weighted quartet optimization runs in O(m+3^n) operations in general. The base drops below three for linear-size unit-vote lists, and to 3^{n-k}2^k given an independent set of k taxa in the crossed-resolution graph.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "bendor1998.7",
@@ -1971,7 +2086,17 @@
    "text": "Is bi-rooted quartet consistency, with the two roots x and y prescribed to lie at a fixed distance k, solvable in polynomial time for every fixed k (as the authors presume), or is it NP-complete for k ≥ 4, the value 3 being special as the diameter of a quartet?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 1 (Introduction and definitions), p. 228"
+   "state": "claimed",
+   "at": "Section 1 (Introduction and definitions), p. 228",
+   "by": [
+    {
+     "title": "How close can two reference taxa be in a compatible quartet supertree?",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/ng2000.1-birooted-quartets",
+     "year": "2026",
+     "shows": "Bi-rooted quartet consistency with the two reference taxa at prescribed distance exactly k, or at most k, is NP-complete for every fixed k ≥ 4. This holds even when each quartet contains exactly one reference taxon and a displaying binary tree is supplied, so the authors' presumption of tractability fails and the threshold is between 3 and 4.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "ng2000.2",
@@ -2063,21 +2188,72 @@
    "text": "Can exact maximum quartet consistency (m quartets on n species, best exact algorithm O(m3^n)) be solved with a smaller exponent, e.g. 2^n instead of 3^n?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 26, “Interesting problems”, item 1, p. 21"
+   "state": "partial",
+   "at": "Section 26, “Interesting problems”, item 1, p. 21",
+   "by": [
+    {
+     "title": "Exact quartet optimization on sparse vote lists",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/chor2001.1-quartet-subset-algorithms",
+     "year": "2026",
+     "shows": "Exact maximum quartet consistency takes O(m+3^n) operations on arbitrary signed lists. Lists of at most cn unit votes are solved exactly in O*((3(2/3)^{1/(1+8c)})^n) time, a base below three. An independent set of k taxa in the crossed-resolution graph gives O*(3^{n-k}2^k poly(W)) time for integer weights. A smaller base for all lists remains open.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "chor2001.2",
    "text": "Is there a different parameterized approach to maximum quartet consistency that can handle a fixed proportion cm of quartet errors (rather than all but k quartets on a full list)?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 26, “Interesting problems”, item 2, p. 21"
+   "state": "partial",
+   "at": "Section 26, “Interesting problems”, item 2, p. 21",
+   "by": [
+    {
+     "title": "Fixed error fractions in quartet reconstruction",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/chor2001.2-fixed-error-quartets",
+     "year": "2026",
+     "shows": "On sparse lists, weighted quartet optimization is fixed-parameter tractable in the primal or incidence treewidth of the taxon interaction graph, for any fraction of errors. The fraction alone does not help: for every fixed rational 1/3<rho<1, attaining rho*m agreements is NP-complete on partial lists whose votes all contain the same two taxa. Full lists, where the width is n-1, are not covered.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "chor2001.3",
    "text": "Is there an FPT algorithm for finding a tree satisfying k + (m/3) of the m quartets, m/3 being what a random tree satisfies?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 26, “Interesting problems”, item 3, p. 21"
+   "state": "claimed",
+   "at": "Section 26, “Interesting problems”, item 3, p. 21",
+   "by": [
+    {
+     "title": "Quartet consistency above the random-tree baseline",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/chor2001.3-quartet-above-average",
+     "year": "2026",
+     "shows": "For nonnegative integer-weighted quartet lists, deciding whether some tree reaches W/3+k, and returning such a tree, takes 2^{O(k)}|I|^{O(1)} time. The algorithm first kernelizes to fewer than 192k taxa and O(k^2) votes.",
+     "draft": true
+    },
+    {
+     "title": "A quadratic excess bound for complete quartet profiles",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/gramm2003-consensus.13-complete-quartet-above-average",
+     "year": "2026",
+     "shows": "For complete inputs with one vote per four-set, finding a tree that satisfies m/3+k quartets is fixed-parameter tractable in k, with 2^{O(sqrt k)}|I|^{O(1)} time.",
+     "draft": true
+    },
+    {
+     "title": "Bounds on the universal excess in quartet agreement",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/chor2001.3-quartet-above-average/quartet-excess-bounds",
+     "year": "2026",
+     "shows": "Every integer-weighted quartet list on n active taxa has a tree scoring at least n/147 above the random-tree expectation, and no universal constant exceeds 1/15; this lowers the taxon cutoff of the above-average decision.",
+     "draft": true
+    },
+    {
+     "title": "Quadratically many normalized quartet votes below an above-average target",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/chor2001.3-quartet-above-average/quartet-kernel-sharpness",
+     "year": "2026",
+     "shows": "The quadratic bound on the normalized residual votes of the above-average kernel is sharp: infeasible instances with order k² unit votes exist.",
+     "draft": true
+    }
+   ]
   }
  ],
  "lean4-phylo-combinatorics/gramm2003-fixedparameter": [
@@ -2121,7 +2297,24 @@
    "text": "Find other parameterizations that also handle Sparse MQI, e.g. Deciding whether (m/3) + k of m given quartet topologies can be satisfied, and parameters inherent to the problem that allow efficient solutions when a fixed fraction c·m (0 < c < 1) of the quartets are errors.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 8 (Conclusion), p. 739"
+   "state": "partial",
+   "at": "Section 8 (Conclusion), p. 739",
+   "by": [
+    {
+     "title": "Fixed error fractions in quartet reconstruction",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/chor2001.2-fixed-error-quartets",
+     "year": "2026",
+     "shows": "Primal or incidence treewidth of the taxon interaction graph is a parameter that solves sparse weighted quartet instances exactly, with any fraction c*m of the quartets in error, in 2^{O(w log w)}|I|^{O(1)} time.",
+     "draft": true
+    },
+    {
+     "title": "Quartet consistency above the random-tree baseline",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/chor2001.3-quartet-above-average",
+     "year": "2026",
+     "shows": "On arbitrary sparse lists, deciding whether (m/3)+k quartets can be satisfied is fixed-parameter tractable in k, with 2^{O(k)}|I|^{O(1)} time.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "gramm2003-fixedparameter.7",
@@ -2214,14 +2407,48 @@
    "text": "Are there parameters other than the number of erroneous quartet topologies for which MQI admits fixed-parameter algorithms, and do they yield fixed-parameter algorithms for Sparse MQI?",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 6.7, Question 4, p. 106"
+   "state": "claimed",
+   "at": "Section 6.7, Question 4, p. 106",
+   "by": [
+    {
+     "title": "Fixed error fractions in quartet reconstruction",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/chor2001.2-fixed-error-quartets",
+     "year": "2026",
+     "shows": "Quartet optimization on arbitrary sparse lists is fixed-parameter tractable in primal or incidence treewidth of the taxon interaction graph, a parameter other than the number of errors.",
+     "draft": true
+    },
+    {
+     "title": "Quartet consistency above the random-tree baseline",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/chor2001.3-quartet-above-average",
+     "year": "2026",
+     "shows": "The excess k over m/3 is a parameter, other than the number of errors, for which quartet consistency on arbitrary sparse weighted lists is fixed-parameter tractable.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "gramm2003-consensus.13",
    "text": "Given a complete set of m quartet topologies (some tree always satisfies m/3 of them), is it fixed-parameter tractable in k to decide whether (m/3)+k of them can be satisfied (a question posed by Chor)?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6.7, Question 5, pp. 106–107"
+   "state": "claimed",
+   "at": "Section 6.7, Question 5, pp. 106–107",
+   "by": [
+    {
+     "title": "Quartet consistency above the random-tree baseline",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/chor2001.3-quartet-above-average",
+     "year": "2026",
+     "shows": "With exactly one vote on every four-set, deciding whether m/3+k quartets can be satisfied takes 2^{O(sqrt k)}|I|^{O(1)} time.",
+     "draft": true
+    },
+    {
+     "title": "A quadratic excess bound for complete quartet profiles",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/gramm2003-consensus.13-complete-quartet-above-average",
+     "year": "2026",
+     "shows": "Every complete quartet profile has a tree displaying at least m/3+floor(n/4)^2/96 votes. The above-average decision therefore kernelizes to O(sqrt k) taxa and takes 2^{O(sqrt k)}|I|^{O(1)} time.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "gramm2003-consensus.14",
@@ -2396,7 +2623,24 @@
    "text": "Find, implement and analyze data reduction techniques, possibly leading to problem kernels, for problems in computational biology.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 10.2.1, p. 175"
+   "state": "partial",
+   "at": "Section 10.2.1, p. 175",
+   "by": [
+    {
+     "title": "Quartet consistency above the random-tree baseline",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/chor2001.3-quartet-above-average",
+     "year": "2026",
+     "shows": "A polynomial-time data reduction for above-average quartet consistency is proved and implemented. It either returns a tree reaching W/3+k or leaves an equivalent instance on fewer than 192k taxa with O(k^2) total weight, a problem kernel for this computational-biology problem.",
+     "draft": true
+    },
+    {
+     "title": "A quadratic excess bound for complete quartet profiles",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/gramm2003-consensus.13-complete-quartet-above-average",
+     "year": "2026",
+     "shows": "For complete quartet profiles, a polynomial-time reduction either answers yes or keeps at most 4*floor(sqrt(96k-1))+3 taxa, a problem kernel for the above-average decision.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "gramm2003-consensus.39",
@@ -2520,21 +2764,51 @@
    "text": "Can the lower bound 2n − 8 on the maximum size of a minimal definitive quartet set on n leaves be improved, that is, are there larger examples?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "§3 Questions, p. 2549"
+   "state": "claimed",
+   "at": "§3 Questions, p. 2549",
+   "by": [
+    {
+     "title": "Large minimal definitive quartet sets on caterpillars",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/dowden2010.1-large-minimal-quartets",
+     "year": "2026",
+     "shows": "Joining two minimal definitive caterpillar systems along a rectangle of quartets, with one corner removed and an endpoint quartet added, gives C(a+b) >= C(a)+C(b)+(a-1)(b-1). So n-leaf caterpillars have minimal definitive quartet sets with at least floor((n-2)^2/4)+n-6 members for n >= 6, and with exactly binom(n,2)-(h+1)n+2^(h+1)-1 members, h = floor(log2 n), for every n >= 3. Both exceed 2n-8 for every n >= 7.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "dowden2010.2",
    "text": "Can caterpillar trees always be relied upon to provide the extremal cases, that is, the largest minimal definitive quartet sets?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "§3 Questions, p. 2549"
+   "state": "partial",
+   "at": "§3 Questions, p. 2549",
+   "by": [
+    {
+     "title": "Large minimal definitive quartet sets on caterpillars",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/dowden2010.1-large-minimal-quartets",
+     "year": "2026",
+     "shows": "Caterpillars are extremal up to lower-order terms: C(n) >= binom(n,2)-O(n log n), and with the companion bound M(n) <= binom(n-2,2) this gives M(n)-C(n) = O(n log n), so C(n)/n^2 and M(n)/n^2 both tend to 1/2. An exhaustive computer enumeration shows that caterpillars attain M(n) for every n <= 8. Whether C(n) = M(n) for all n remains open.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "dowden2010.3",
    "text": "Find an upper bound on the maximum possible size of a minimal definitive quartet set on n leaves other than the trivial binomial coefficient (n choose 4).",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "§3 Questions, p. 2549"
+   "state": "claimed",
+   "at": "§3 Questions, p. 2549",
+   "by": [
+    {
+     "title": "A quadratic bound on minimal definitive quartet sets",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/dowden2010.3-definitive-quartets",
+     "year": "2026",
+     "shows": "Every compatible irredundant quartet set on n >= 4 leaves, and so every minimal definitive quartet set, has at most binom(n-2,2) members. This improves the trivial binom(n,4). The proof is a rank argument. Each quartet gives a four-point linear functional, and the deletion witnesses make these functionals independent. The 2n-3 edge cuts of the common tree are independent vectors in their joint kernel. The draft also shows that a minimal incompatible set has at most binom(n-2,2)+1 members.",
+     "draft": true
+    }
+   ]
   }
  ],
  "lean4-phylo-combinatorics/cho2010": [
@@ -2745,7 +3019,17 @@
    "text": "What is the complexity of the variant of Weighted Quartet Consensus in which the output tree need not be binary and unresolved quartets cost an arbitrary penalty p (hardness is shown only for high enough p)?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 7 (Conclusion), p. 16"
+   "state": "claimed",
+   "at": "Section 7 (Conclusion), p. 16",
+   "by": [
+    {
+     "title": "Every positive rational unresolved-quartet penalty makes exact consensus NP-complete",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/lafond2019.3-unresolved-quartet-penalty",
+     "year": "2026",
+     "shows": "Quartet consensus of complete binary input trees, where the output may be multifurcating and an unresolved output quartet costs p while a wrong resolution costs one, is NP-complete for every fixed rational p>0 and trivial at p=0 (the star is optimal). For p>=1/2 hardness holds already with four input trees (three via the cited three-voter Kemeny hardness), and with two inputs the problem is polynomial in that range.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "lafond2019.4",
@@ -2856,7 +3140,17 @@
    "text": "Give quantitative bounds relating the density η5(Q) of unresolved quintets (five-sets whose restriction is not tree-induced) to the distance of Q from the tree-like systems, which would analyze the simple tester that samples independent quintets.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 7 (Concluding Remarks and Future Work), third paragraph, p. 23"
+   "state": "claimed",
+   "at": "Section 7 (Concluding Remarks and Future Work), third paragraph, p. 23",
+   "by": [
+    {
+     "title": "The density of inconsistent quintets in complete quartet systems",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/lin2026-strong.3-quartet-test-soundness",
+     "year": "2026",
+     "shows": "For a complete quartet system at normalized distance d from the nearest binary tree, the bad-quintet density b satisfies 80(d/444)^4 <= b <= 5d, and the factor 5 is sharp. A caterpillar-based family has b/d^2 -> 15/4, so no lower bound c d^p with p<2 holds. As a result, independent uniform quintet sampling detects epsilon-far systems with O(epsilon^-4 log(1/alpha)) quintets.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "lin2026-strong.4",
@@ -3008,7 +3302,17 @@
    "text": "Find an explicit formula for the number of minimal Colless tree shapes with n leaves (OEIS A307689), and determine whether the apparent fractal structure of its graph is real and how it relates to the Blancmange-type structure of the minimum Colless index c_n.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 4.2 (Counting minimal Colless trees), p. 2022; Section 5 (Discussion), p. 2034"
+   "state": "partial",
+   "at": "Section 4.2 (Counting minimal Colless trees), p. 2022; Section 5 (Discussion), p. 2034",
+   "by": [
+    {
+     "title": "Counting minimum-Colless tree shapes by dyadic offset",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/fischer2023-balance.21-colless-minimizer-count",
+     "year": "2026",
+     "shows": "The minimal Colless shape count (A307689) at 2^h+s leaves is a polynomial in h of exact degree s−1 with coefficients depending only on s. It is mirror-symmetric within each dyadic interval and strictly increasing in h at each fixed offset s ≥ 2. Its relation to the Blancmange structure of the minimum value is not determined.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "coronado2020.3",
@@ -3031,14 +3335,34 @@
    "text": "How is the Sackin index related to other tree balance indices, beyond the known fact that Sackin minimal binary trees contain all Colless minimal and total cophenetic minimal trees?",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 5 (Discussion), p. 538"
+   "state": "partial",
+   "at": "Section 5 (Discussion), p. 538",
+   "by": [
+    {
+     "title": "Which additive leaf-depth scores have the Sackin minimizers?",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/fischer2021.2-sackin-depth-indices",
+     "year": "2026",
+     "shows": "For indices that sum a real cost f(d) over leaf depths, every Sackin minimizer is optimal at every size exactly when 2f(d+1)-f(d) is nondecreasing for d>=1, and the minimizer sets coincide exactly when it is strictly increasing. This covers geometric depth penalties, Renyi entropies of fair-split masses and the B2 index. Pairwise or clade-dependent indices such as Colless and total cophenetic are not covered.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "fischer2021.3",
    "text": "What are the implications of the numbers of Sackin-extremal trees for evolutionary models and the probability distributions they induce on tree space?",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 5 (Discussion), p. 538"
+   "state": "partial",
+   "at": "Section 5 (Discussion), p. 538",
+   "by": [
+    {
+     "title": "The probability of minimum Sackin imbalance under PDA and Yule–Harding sampling",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/fischer2021.3-sackin-extremal-probabilities",
+     "year": "2026",
+     "shows": "For n=2^k+t taxa, the probability of a Sackin-minimal tree is binom(2^k,t)/Cat_{n-1} under PDA. Under Yule-Harding it is given by an explicit daughter-clade convolution Z_k(t). The Sackin maximum (caterpillar) has probabilities 2^{n-2}/Cat_{n-1} and 2^{n-2}/(n-1)!. For t/2^k -> alpha, the per-slot exponential rate of the minimum probability is H(alpha)-(1+alpha)log 4 under PDA and a continuous concave function, computable to any accuracy, under Yule-Harding. Other evolutionary models are not treated.",
+     "draft": true
+    }
+   ]
   }
  ],
  "lean4-phylo-combinatorics/bartoszek2021": [
@@ -3047,7 +3371,24 @@
    "text": "What are the expected value and the variance of the original Colless index under the uniform model of bifurcating phylogenetic trees? The authors restate them as still unknown.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 1 (Introduction), p. 2; Section 5 (Conclusions), p. 5"
+   "state": "claimed",
+   "at": "Section 1 (Introduction), p. 2; Section 5 (Conclusions), p. 5",
+   "by": [
+    {
+     "title": "Exact moments of the Colless index under the uniform phylogenetic tree model",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/fischer2023-balance.22-pda-colless",
+     "year": "2026",
+     "shows": "The expected value of the original Colless index under the uniform model is a single finite binomial sum (Theorem 2.2). Its variance is an explicit finite sum of nonnegative terms over ordered child sizes (Theorem 3.1).",
+     "draft": true
+    },
+    {
+     "title": "Conditional Colless variance on a partially resolved phylogeny",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/fischer2023-balance.23-conditional-colless",
+     "year": "2026",
+     "shows": "For the star hierarchy, Theorem 1 gives the expected value and the variance of the original Colless index under the uniform model as explicit finite sums.",
+     "draft": true
+    }
+   ]
   }
  ],
  "lean4-phylo-combinatorics/fischer2023-balance": [
@@ -3063,7 +3404,17 @@
    "text": "Obtain statistical properties of (im)balance indices under Aldous' general β-splitting model, or under other families of probabilistic tree models, beyond the Yule and uniform models.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 28.2 (Directions for future research), p. 373"
+   "state": "partial",
+   "at": "Section 28.2 (Directions for future research), p. 373",
+   "by": [
+    {
+     "title": "Conditional Colless variance on a partially resolved phylogeny",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/fischer2023-balance.23-conditional-colless",
+     "year": "2026",
+     "shows": "For the Colless index under the uniform law on binary refinements of a fixed rooted hierarchy, the draft gives the exact mean and variance. The variance is zero exactly when every polytomy has three child clades of equal size, and at any vertex of degree d ≥ 4 it is at least (W−b)^2/(2(2d−3)(2d−5)).",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "fischer2023-balance.3",
@@ -3196,35 +3547,99 @@
    "text": "Find a closed formula for the number of rooted binary trees (tree shapes) with n leaves that minimize the Colless index; only a recursion is known.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Chapter 12 (Colless index) fact sheet, p. 135"
+   "state": "partial",
+   "at": "Chapter 12 (Colless index) fact sheet, p. 135",
+   "by": [
+    {
+     "title": "Counting minimum-Colless tree shapes by dyadic offset",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/fischer2023-balance.21-colless-minimizer-count",
+     "year": "2026",
+     "shows": "The number of Colless-minimizing tree shapes with 2^h+s leaves is Σ_{j<s} C(h,j)·b_{s,j}, a polynomial in h of exact degree s−1. The nonnegative integer coefficients b_{s,j} depend only on s, are positive exactly for ⌈log2 s⌉ ≤ j ≤ s−1, and come from iterating a fixed polynomial substitution s−1 times or from a signed count of bit words. Also M(2^h+s) = M(2^{h+1}−s).",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "fischer2023-balance.22",
    "text": "Find a closed formula for the expected value of the Colless index of a phylogenetic tree with n leaves under the uniform model; only a recursion and the asymptotics are known.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Chapter 12 (Colless index) fact sheet, p. 136"
+   "state": "claimed",
+   "at": "Chapter 12 (Colless index) fact sheet, p. 136",
+   "by": [
+    {
+     "title": "Exact moments of the Colless index under the uniform phylogenetic tree model",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/fischer2023-balance.22-pda-colless",
+     "year": "2026",
+     "shows": "Under the uniform (PDA) model, E C_n = (4^N − Σ_{j=0}^{N} C(2(N−j),N−j)·C(2⌊j/2⌋,⌊j/2⌋)·C(2⌈j/2⌉,⌈j/2⌉))/K_N with N = n−1 and K_N the N-th Catalan number. Corollary 2.3 writes the correction sum as two terminating 4F3 values.",
+     "draft": true
+    },
+    {
+     "title": "Conditional Colless variance on a partially resolved phylogeny",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/fischer2023-balance.23-conditional-colless",
+     "year": "2026",
+     "shows": "For the star hierarchy with unit weights, Theorem 1 gives E C_n = (1/N_n) Σ_{R⊆[n],|R|≥2} N_{n−|R|+1} Σ_{{A,B}∈P(R)} N_{|A|}N_{|B|}·||A|−|B||, a finite non-recursive sum of double-factorial products with N_m = (2m−3)!!.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "fischer2023-balance.23",
    "text": "Find a closed formula for the variance of the Colless index of a phylogenetic tree with n leaves under the uniform model; only a recursion and the asymptotics are known.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Chapter 12 (Colless index) fact sheet, p. 136–137"
+   "state": "claimed",
+   "at": "Chapter 12 (Colless index) fact sheet, p. 136–137",
+   "by": [
+    {
+     "title": "Exact moments of the Colless index under the uniform phylogenetic tree model",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/fischer2023-balance.22-pda-colless",
+     "year": "2026",
+     "shows": "Under the uniform model, Var C_n = (1/K_N) Σ_{a+b<N} C(2(N−1−a−b),N−1−a−b)·K_a·K_b·e(a,b)^2 with e(a,b) = |a−b| + m_a + m_b − m_{a+b+1}. Here the m_j are the closed binomial-sum means of Theorem 2.2.",
+     "draft": true
+    },
+    {
+     "title": "Conditional Colless variance on a partially resolved phylogeny",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/fischer2023-balance.23-conditional-colless",
+     "year": "2026",
+     "shows": "Taking the star hierarchy (all n taxa as unit-weight children of one vertex) in Theorem 1 gives the uniform-model Colless variance as an explicit finite sum of nonnegative subset terms. Grouped by size, it agrees with the binomial-sum variance formula restated in the paragraph on the unconditional question.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "fischer2023-balance.24",
    "text": "Find a closed formula for the number of rooted binary trees minimizing the corrected Colless index; only a recursion is known.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Chapter 13 (Corrected Colless index) fact sheet, p. 145"
+   "state": "partial",
+   "at": "Chapter 13 (Corrected Colless index) fact sheet, p. 145",
+   "by": [
+    {
+     "title": "Counting minimum-Colless tree shapes by dyadic offset",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/fischer2023-balance.21-colless-minimizer-count",
+     "year": "2026",
+     "shows": "For n ≥ 3 the corrected Colless index is 2C/((n−1)(n−2)), a positive multiple of the Colless index, so its minimizers are the Colless minimizers. By the draft's theorem their number at 2^h+s leaves is Σ_{j<s} C(h,j)·b_{s,j}, a polynomial in h of exact degree s−1 whose coefficients come from a fixed polynomial substitution rather than in closed form.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "fischer2023-balance.25",
    "text": "Find closed formulas for the expected value and the variance of the corrected Colless index under the uniform model; only recursions and the limits are known.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Chapter 13 (Corrected Colless index) fact sheet, p. 146–147"
+   "state": "claimed",
+   "at": "Chapter 13 (Corrected Colless index) fact sheet, p. 146–147",
+   "by": [
+    {
+     "title": "Exact moments of the Colless index under the uniform phylogenetic tree model",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/fischer2023-balance.22-pda-colless",
+     "year": "2026",
+     "shows": "For n ≥ 3, the uniform-model mean and variance of the corrected Colless index are the closed Colless mean of Theorem 2.2 times 2/((n−1)(n−2)) and the variance of Theorem 3.1 times the square of that factor.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "fischer2023-balance.26",
@@ -3570,7 +3985,17 @@
    "text": "Determine the inducibility i(A^5_2) of the five-leaf binary tree A^5_2 (Fig. 6, right); computations for n ≤ 100 suggest it is close to 1/4.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 2, Question 2.4, p. 1738"
+   "state": "partial",
+   "at": "Section 2, Question 2.4, p. 1738",
+   "by": [
+    {
+     "title": "A spine variational formula for the inducibility of the five-leaf tree with a balanced quartet",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/dossouolory2019-inducibility.1-five-leaf-inducibility",
+     "year": "2026",
+     "shows": "The inducibility of the five-leaf tree formed by a leaf and a balanced quartet lies strictly between 0.24715502760578219 and 0.24715504013, so it equals 0.2471550 to seven decimal places, with certified enclosures converging to it. The exact value remains open.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "czabarka2017.2",
@@ -3695,7 +4120,17 @@
    "text": "What is the precise value of the inducibility J(A5) = I2(A5) of the 5-leaf binary tree A5 whose branches are a single leaf and the complete binary tree of height 2?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Conclusion, Question 1, p. 18"
+   "state": "partial",
+   "at": "Conclusion, Question 1, p. 18",
+   "by": [
+    {
+     "title": "A spine variational formula for the inducibility of the five-leaf tree with a balanced quartet",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/dossouolory2019-inducibility.1-five-leaf-inducibility",
+     "year": "2026",
+     "shows": "The inducibility of A5 lies strictly between 0.24715502760578219 and 0.24715504013, so it equals 0.2471550 to seven decimal places. A rational dynamic program gives certified enclosures of width at most 9720/(16807m) that converge to it. The exact value is not determined.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "dossouolory2019-inducibility.2",
@@ -3709,14 +4144,34 @@
    "text": "Are the constructions that give the lower bounds (for A5, the trees S(n1, n2, n3, n4) built from four even binary trees) asymptotically optimal, so that the lower bounds are exact?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 1, p. 5; Section 2, p. 6; Conclusion, p. 18"
+   "state": "claimed",
+   "at": "Section 1, p. 5; Section 2, p. 6; Conclusion, p. 18",
+   "by": [
+    {
+     "title": "A spine variational formula for the inducibility of the five-leaf tree with a balanced quartet",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/dossouolory2019-inducibility.1-five-leaf-inducibility",
+     "year": "2026",
+     "shows": "Every finite spine of balanced side branches with positive real masses, including every four-block S(n1,...,n4) limit and its algebraic optimizer, has density strictly below the inducibility of A5, because splitting the first side branch in ratio 1:7 strictly increases the score. So the A5 lower-bound construction is not asymptotically optimal and its bound is not exact. The ternary Q4 construction is not treated.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "dossouolory2019-inducibility.4",
    "text": "Characterise, at least approximately, the trees T that attain the maxima of the densities γ(A5, T) and γ(Q4, T).",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Conclusion, p. 18"
+   "state": "partial",
+   "at": "Conclusion, p. 18",
+   "by": [
+    {
+     "title": "A spine variational formula for the inducibility of the five-leaf tree with a balanced quartet",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/dossouolory2019-inducibility.1-five-leaf-inducibility",
+     "year": "2026",
+     "shows": "For A5, every host's density is bounded, up to a vanishing correction, by that of a spine whose side branches are balanced. Replacing any clade of at most six sevenths of the total mass by a balanced one cannot lower the score, and no finite spine is optimal. Q4 is not treated.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "dossouolory2019-inducibility.5",
@@ -3783,7 +4238,17 @@
    "text": "Is it true that for every n there exists an n-universal rooted binary tree of minimum size in which every leaf has distance at most n − 1 from the root?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 4 (Computational results), Problem 28, p. 13"
+   "state": "partial",
+   "at": "Section 4 (Computational results), Problem 28, p. 13",
+   "by": [
+    {
+     "title": "Minimum height in universal rooted phylogenetic tree shapes",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/clifton2023.1-universal-tree-height",
+     "year": "2026",
+     "shows": "The answer is yes at orders 12 and 13: u(12) = 28 and every 28-leaf 12-universal host has height 11, and u(13) = 30 is attained by a host of height 12. Problem 28 for general n remains open.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "clifton2023.2",
@@ -3799,7 +4264,17 @@
    "text": "Improve the lower and upper bounds on the minimum deck size R(n) and minimum multideck size R^(m)(n) needed to determine every n-leaf rooted binary tree.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5 (Open problems), Problem 5.1, p. 18"
+   "state": "partial",
+   "at": "Section 5 (Open problems), Problem 5.1, p. 18",
+   "by": [
+    {
+     "title": "Reconstructing rooted binary tree shapes from the topology of leaf samples",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/clifton2025.1-tree-deck-reconstruction",
+     "year": "2026",
+     "shows": "For n ≥ 4, R(n) ≥ ⌊(2n+5)/3⌋ and (5/4)√(2n) − 1 < R_m(n) ≤ ⌊(2n+4)/3⌋. This improves the ordinary lower bound (from 2⌈n/4⌉+1) and both multideck bounds (from logarithmic and from n−1), and both numbers are exact for 4 ≤ n ≤ 16. The ordinary upper bound R(n) ≤ n−1 is not improved.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "clifton2025.2",
@@ -3813,14 +4288,41 @@
    "text": "Improve the asymptotic lower and upper bounds, Ω(5^(n/4)) and O(1.8648^n), on S(n), the maximum number of non-isomorphic leaf-induced subtrees of an n-leaf rooted binary tree.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5 (Open problems), Problem 5.2, p. 18"
+   "state": "claimed",
+   "at": "Section 5 (Open problems), Problem 5.2, p. 18",
+   "by": [
+    {
+     "title": "The exponential growth constant for leaf-induced shapes of a rooted binary tree",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/clifton2025.3-leaf-induced-growth",
+     "year": "2026",
+     "shows": "The maximum number of distinct leaf-induced shapes of an n-leaf rooted binary tree is S(n) = Θ(65^{n/10}), with S(n)+1 ≤ (32/49)·65^{n/10} for n ≥ 10. This improves both Ω(5^{n/4}) and O(1.8648^n) and fixes the exponential base at 65^{1/10}.",
+     "draft": true
+    },
+    {
+     "title": "Rational leading constants for extremal leaf-induced tree shapes",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/clifton2025.3-leaf-induced-growth/residue-constants",
+     "year": "2026",
+     "shows": "An exact period recurrence (Theorem 2) gives explicit residue-class lower bounds lim S(10t+j)/65^t ≥ r_j, for example r_0 = 293/520 and r_9 = 181/8. This is an Ω(65^{n/10}) lower bound on S(n) with explicit constants. Each limit c_j also lies in Z[1/2,1/5,1/13] (Theorem 3), which rests on the q185 bounded-core theorem. The upper bound is only cited from the q185 draft.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "clifton2025.4",
    "text": "For a fixed n and each j < n − 1 with u(j) > n, determine the maximum cardinality of the j-deck of an n-leaf rooted binary tree, and which trees achieve it.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5 (Open problems), Problem 5.3, p. 18"
+   "state": "partial",
+   "at": "Section 5 (Open problems), Problem 5.3, p. 18",
+   "by": [
+    {
+     "title": "The exponential growth constant for leaf-induced shapes of a rooted binary tree",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/clifton2025.3-leaf-induced-growth",
+     "year": "2026",
+     "shows": "The maximum k-deck size M(n,k) satisfies 2^d·C(t,d) ≤ M(n,n−d) ≤ C(m+d−1,d), and it is asymptotic to (2n/3)^d/d! for d = o(√n). It has an exponential rate h(α) at every sampling fraction, maximized only at 212/325, and M(n,⌊αn⌋) = Θ(e^{n h(α)}/√n) near that fraction, where maximizing hosts have bounded core. Exact finite maxima and their maximizers are not determined.",
+     "draft": true
+    }
+   ]
   }
  ],
  "lean4-phylo-combinatorics/gusfield2004-fine": [
@@ -4657,14 +5159,34 @@
    "text": "How many rankings does a given tree-child network have? The formula for ranked binary trees relies on their recursive structure, which tree-child networks lack.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 1.2 (Ranked tree-child networks), p. 656"
+   "state": "claimed",
+   "at": "Section 1.2 (Ranked tree-child networks), p. 656",
+   "by": [
+    {
+     "title": "Counting rankings of binary tree-child networks is #P-complete",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/bienvenu2022.2-tree-child-ranking-counts",
+     "year": "2026",
+     "shows": "Counting the rankings of a given binary tree-child network is #P-complete under polynomial-time Turing reductions, even for rankable, normal, one-component networks. A parsimonious reduction from incidence-poset linear extensions gives hardness for semi-binary networks of height four. So no efficient general counting formula exists unless FP=#P.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "bienvenu2022.3",
    "text": "Conjecture 1: in a uniform RTCN with ℓ leaves, the number of lineages in the ancestry of a leaf at step ⌊ℓ − M√ℓ⌋, divided by √ℓ, converges in distribution to a positive random variable W_M (which, by Proposition 4/20, would give a deterministic scaling limit with random parameter for the rescaled process).",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 1.4 (Main results), Conjecture 1, p. 660; restated in Section 6.3 (The stochastic phase), p. 685"
+   "state": "claimed",
+   "at": "Section 1.4 (Main results), Conjecture 1, p. 660; restated in Section 6.3 (The stochastic phase), p. 685",
+   "by": [
+    {
+     "title": "The ancestral lineage profile of a uniform leaf in a ranked tree-child network",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/bienvenu2022.3-ancestral-lineage-limit",
+     "year": "2026",
+     "shows": "In a uniform ranked tree-child network with l leaves, the number of ancestral lineages of a uniform leaf at step floor(l - M sqrt l), divided by sqrt l, converges in distribution to W_M = ME/(M^2+E) with E ~ Exp(1). So W_M is positive and lies in (0,M). Through the source's Proposition 6.7, the rescaled time-indexed profile converges on compact windows to sE/(s^2+E) with one E, and the peak height and location converge jointly to (sqrt E/2, sqrt E).",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "bienvenu2022.4",
@@ -4945,7 +5467,17 @@
    "text": "Is the forest-based recognition problem fixed-parameter tractable when parameterized by the level of the network (the hard instances constructed have arbitrarily high level)?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 7 (Discussion), first listed problem, p. 23"
+   "state": "claimed",
+   "at": "Section 7 (Discussion), first listed problem, p. 23",
+   "by": [
+    {
+     "title": "Recognizing forest-based networks of bounded level",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/lafond2024.1-forest-based-level",
+     "year": "2026",
+     "shows": "Forest-based recognition (existence of a leaf induced path partition) is fixed-parameter tractable in the level k, the maximum number of reticulation vertices in a biconnected component. It runs in 2^{O((k+1)log(k+2))}(n+m) time on any finite simple DAG, through a width-(k+1) tree decomposition (delete each block's reticulations) and a (k+2)-coloring certificate for leaf induced path partitions.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "lafond2024.2",
@@ -5286,7 +5818,17 @@
    "text": "Determine the covering number of general non-binary trees; in particular, for star trees, where c(n) = n − 2 was verified computationally for 4 ≤ n ≤ 7, does the equality hold for larger n, or equivalently is c(n + 1) = c(n) for some n ≥ 4?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "§7 Discussion, Open problems, p. 18"
+   "state": "partial",
+   "at": "§7 Discussion, Open problems, p. 18",
+   "by": [
+    {
+     "title": "Covering induced phylogenies by shortest cherry-picking sequences",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/kollmann2026.1-cherry-picking-covers",
+     "year": "2026",
+     "shows": "For any requested family of restrictions on any multifurcating tree, a greedy polynomial test decides whether one shortest sequence reduces them all, and an exponential subset recurrence gives the exact ordinary covering number. Every complete cover of an n-leaf tree needs at least (9-sqrt(33))n/6-1 sequences. A computer-assisted proof shows the eight-leaf star needs exactly 6 = n-2 sequences, and refining a tree never lowers its covering number. The star equality for n >= 9 stays open.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "kollmann2026.2",

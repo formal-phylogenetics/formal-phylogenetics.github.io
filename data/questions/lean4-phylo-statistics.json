@@ -1013,7 +1013,31 @@
    "text": "Are the parameters of the I + Γ rate heterogeneity distribution (and hence the model) identifiable when the substitution rate matrix Q has only one or two distinct nonzero eigenvalues, as in the Jukes–Cantor and Kimura two-parameter models?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 'Identifiability of the Stationary GTR Model with Rate Heterogeneity', pp. 718–719"
+   "state": "claimed",
+   "at": "Section 'Identifiability of the Stationary GTR Model with Rate Heterogeneity', pp. 718–719",
+   "by": [
+    {
+     "title": "Four taxa identify reversible DNA evolution with gamma rates and invariant sites",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/allman2008-gamma.1-f81-gamma-invariant",
+     "year": "2026",
+     "shows": "The invariant fraction, the gamma shape and the whole model are identifiable from any quartet when the generator has one or two distinct nonzero eigenvalues, as in Jukes-Cantor and Kimura two-parameter.",
+     "draft": true
+    },
+    {
+     "title": "Identifying gamma rate variation from three taxa without a molecular clock",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/allman2008-gamma.3-pairwise-rate-calibration",
+     "year": "2026",
+     "shows": "For every generator, including those with one or two distinct nonzero eigenvalues, the gamma shape and invariant fraction are identified from a quartet's triplet marginals for almost every branch length.",
+     "draft": true
+    },
+    {
+     "title": "Identifying discrete site rates and an unrooted phylogeny from pairwise sequence distributions",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/allman2008-gamma.3-pairwise-rate-calibration/finite-rate-pairwise",
+     "year": "2026",
+     "shows": "With a single nonzero decay rate, as in Jukes-Cantor, the I+Gamma parameters are identified from pairs on six taxa for almost every branch length. With two distinct decay rates, as in Kimura two-parameter, four taxa suffice.",
+     "draft": true
+    }
+   ]
   }
  ],
  "lean4-phylo-statistics/hendy2003": [
@@ -2188,7 +2212,17 @@
    "text": "What is the maximum number of species trees (with distinct topologies on the same taxa) that can form a wicked forest for n > 5 taxa?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 2 (Notation and definitions), paragraph after Definition 5, p. 19"
+   "state": "partial",
+   "at": "Section 2 (Notation and definitions), paragraph after Definition 5, p. 19",
+   "by": [
+    {
+     "title": "How large can a wicked forest be?",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/degnan2015.1-wicked-forests",
+     "year": "2026",
+     "shows": "The maximum wicked-forest size is M(6) = 3 and M(7) = 7, and 15 ≤ M(8) ≤ 432. In general log M(n) = ½ n log n + O(n), with the same order for unrooted gene-tree observations. The exact maximum for n ≥ 8 is not determined.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "degnan2015.2",
@@ -2202,7 +2236,17 @@
    "text": "For a given species tree topology, which gene tree topologies can be anomalous gene trees (for some branch lengths)?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5 (Future work on AGTs), first paragraph, p. 23"
+   "state": "partial",
+   "at": "Section 5 (Future work on AGTs), first paragraph, p. 23",
+   "by": [
+    {
+     "title": "How large can a wicked forest be?",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/degnan2015.1-wicked-forests",
+     "year": "2026",
+     "shows": "For any rooted species tree T and any positive branch lengths, a gene-tree topology G of the same shape is strictly less probable than T if it can be aligned with T so that each cherry shares a taxon, since P_S(T) − P_S(G) ≥ ∏(1−e^{−t_e}) > 0. So such G are never anomalous gene trees for T. This rules out a class of topologies without characterizing all AGTs.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "degnan2015.4",
@@ -2497,7 +2541,17 @@
    "text": "What tight upper bounds hold on the sample complexity (number of gene trees needed) of internode distance-based species tree methods such as NJst and ASTRID under the multispecies coalescent?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Sect. 5 (Conclusion), p. 204"
+   "state": "partial",
+   "at": "Sect. 5 (Conclusion), p. 204",
+   "by": [
+    {
+     "title": "Short internal branches and the number of loci required by neighbor joining on mean internode distances",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/shekhar2018.1-njst-short-branch",
+     "year": "2026",
+     "shows": "NJst needs at most 2(n-3)^2(1-e^{-f})^{-2}log(n(n-1)/delta) error-free gene trees, or O(g^{-2}log^4 n log(n/delta)) on shallow species trees. The f-dependence is tight for fixed n by a matching f^{-2} lower bound, but a tight dependence on n is not obtained.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "roch2018.2",
@@ -2772,7 +2826,17 @@
    "text": "Which integers can equal the number of coalescent histories for some pair of caterpillar gene tree G and caterpillar species tree S with n leaves? Only values t ⩽ C_{n−1} occur, and the NNI results exclude the open interval (C_{n−1} − C_{⌊(n−1)/2⌋}C_{⌈(n−1)/2⌉}, C_{n−1}).",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Discussion), p. 32"
+   "state": "partial",
+   "at": "Section 6 (Discussion), p. 32",
+   "by": [
+    {
+     "title": "Which numbers of coalescent histories occur for pairs of caterpillars?",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/himwich2020.1-caterpillar-history-spectrum",
+     "year": "2026",
+     "shows": "Every positive integer t is the number of coalescent histories of some caterpillar gene tree and caterpillar species tree. On n taxa, t occurs exactly when n >= nu(t), where nu(t) <= t+1 is the least taxon count of a fitting Ferrers diagram with exactly t subdiagrams. All nu(t) for t <= T, with witness trees, are computable in O(T^{7/2} polylog T) bit operations. No closed description of the attainable set at a fixed n is given.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "himwich2020.2",

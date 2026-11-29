@@ -6802,7 +6802,17 @@
    "text": "Obtain better bounds on the number of optimality regions of parametric multiple and phylogenetic alignment, which the authors expect to need a deeper understanding of the combinatorial structure of each problem rather than a tighter analysis within their integer parametric framework.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 1 (Introduction), pp. 272–273"
+   "state": "partial",
+   "at": "Section 1 (Introduction), pp. 272–273",
+   "by": [
+    {
+     "title": "How many alignment summaries can be optimal?",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/vinzant2009.1-parametric-alignment",
+     "year": "2026",
+     "shows": "For sum-of-pairs alignment of any fixed number k of distinct rows, the number of optimality regions is Θ(n^{d(d−1)/(d+1)}) in n. For example it is Θ(n^{3/2}) with mismatch, gap-position and gap-run costs, against the paper's O(n^{5/3}p^{5/3}). The same holds for fixed nonnegative pair weights. Phylogenetic (tree) alignment and the joint dependence on k and n are not treated.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "fernandezbaca2004.2",
@@ -6956,7 +6966,17 @@
    "text": "Are the current upper bounds O(n^{d(d−1)/(d+1)}) on the number of optimality regions for scoring with d > 2 parameters also tight, or do better upper bounds exist?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "§3.1 (Asymptotic lower bounds), final paragraph, p. 3346"
+   "state": "claimed",
+   "at": "§3.1 (Asymptotic lower bounds), final paragraph, p. 3346",
+   "by": [
+    {
+     "title": "How many alignment summaries can be optimal?",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/vinzant2009.1-parametric-alignment",
+     "year": "2026",
+     "shows": "For every d ≥ 2 there are scoring models with d parameters, over an alphabet of d+1 letters (Theorem 4) or d letters (Theorem 9), and also affine-gap DNA and rational symmetric-matrix families, for which one pair of length-n sequences has Θ(n^{d(d−1)/(d+1)}) distinct strictly optimal summaries, even in an arbitrarily small fixed window. So the lattice upper bound is tight.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "vinzant2009.2",

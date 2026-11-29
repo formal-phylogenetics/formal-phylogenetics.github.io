@@ -570,7 +570,39 @@
    "text": "How should principal components be defined and computed in tree-space?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 1 (Introduction, Background and Related Work), p. 75; also the abstract"
+   "state": "partial",
+   "at": "Section 1 (Introduction, Background and Related Work), p. 75; also the abstract",
+   "answer": "Several definitions of principal components in tree space have been proposed: principal geodesics, loci of weighted Fréchet means, and tropical principal polytopes or Stiefel tropical linear spaces. None has become standard. Most are computed by heuristic or stochastic search. Exact computation exists only in special or costly forms, such as the best-fit tropical hyperplane of e points or a mixed-integer program for best-fit tropical polytopes.",
+   "by": [
+    {
+     "title": "An Algorithm for Constructing Principal Geodesics in Phylogenetic Treespace",
+     "url": "https://doi.org/10.1109/TCBB.2014.2309599",
+     "authors": "Tom M. W. Nye",
+     "year": "2014",
+     "shows": "Defines the first principal component as a principal geodesic minimising the sum of squared projected distances and gives a stochastic search for it, which may stop at local optima."
+    },
+    {
+     "title": "Principal Component Analysis and the Locus of the Fréchet Mean in the Space of Phylogenetic Trees",
+     "url": "https://doi.org/10.1093/biomet/asx047",
+     "authors": "Tom M. W. Nye, Xiaoxian Tang, Grady Weyenberg, Ruriko Yoshida",
+     "year": "2017",
+     "shows": "Proposes the locus of the weighted Fréchet mean of k+1 vertex trees as a k-th principal component in BHV space, proves it has dimension k, and gives approximate projection and fitting algorithms."
+    },
+    {
+     "title": "Tropical Principal Component Analysis and Its Application to Phylogenetics",
+     "url": "https://doi.org/10.1007/s11538-018-0493-4",
+     "authors": "Ruriko Yoshida, Leon Zhang, Xu Zhang",
+     "year": "2019",
+     "shows": "Defines principal components under the tropical metric as best-fit Stiefel tropical linear spaces or tropical polytopes, with an exact best-fit hyperplane for e points and approximate algorithms otherwise."
+    },
+    {
+     "title": "Tropical Principal Component Analysis on the Space of Phylogenetic Trees",
+     "url": "https://doi.org/10.1093/bioinformatics/btaa564",
+     "authors": "Robert Page, Ruriko Yoshida, Leon Zhang",
+     "year": "2020",
+     "shows": "Adapts tropical principal polytopes to the space of ultrametric trees and estimates them by MCMC."
+    }
+   ]
   },
   {
    "id": "feragen2013.2",
@@ -681,7 +713,32 @@
    "text": "Give a complete description of the tropical Grassmannian 𝒢_{d,n} in the general case d ≥ 3 and n − d ≥ 3, beyond the computed case 𝒢_{3,6}.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 3 (Results on the tropical Grassmannian), p. 394"
+   "state": "partial",
+   "at": "Section 3 (Results on the tropical Grassmannian), p. 394",
+   "answer": "The tropical Grassmannian is now computed for G(3,7) and G(3,8), and its positive part is described for all d and n, but there is still no complete description for general d ≥ 3 and n − d ≥ 3.",
+   "by": [
+    {
+     "title": "How to Draw Tropical Planes",
+     "url": "https://doi.org/10.37236/72",
+     "authors": "Sven Herrmann, Anders Jensen, Michael Joswig, Bernd Sturmfels",
+     "year": "2009",
+     "shows": "Computes the tropical Grassmannian G(3,n) and the Dressian explicitly for n ≤ 7, which includes G(3,7)."
+    },
+    {
+     "title": "Massively parallel computation of tropical varieties, their positive part, and tropical Grassmannians",
+     "url": "https://doi.org/10.1016/j.jsc.2023.102224",
+     "authors": "Dominik Bendle, Janko Böhm, Yue Ren, Benjamin Schröter",
+     "year": "2024",
+     "shows": "Computes the tropical Grassmannian TGr0(3,8) and its positive part, and compares it with the Dressian Dr(3,8)."
+    },
+    {
+     "title": "The positive Dressian equals the positive tropical Grassmannian",
+     "url": "https://doi.org/10.1090/btran/67",
+     "authors": "David Speyer, Lauren Williams",
+     "year": "2021",
+     "shows": "Describes the positive part of the tropical Grassmannian for all d and n by the three-term Plücker relations, which makes it equal to the positive Dressian."
+    }
+   ]
   }
  ],
  "lean4-phylo-geometry/lin2018": [
@@ -697,14 +754,50 @@
    "text": "What is the time complexity, in m and n, of computing the set of tropical Fermat–Weber points of a sample of m points in R^n/R1, and is there a polynomial-time algorithm for the vertices of its polytope?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Computing the Fermat–Weber points under the tropical metric), Question 28, p. 1244"
+   "state": "partial",
+   "at": "Section 6 (Computing the Fermat–Weber points under the tropical metric), Question 28, p. 1244",
+   "answer": "The Fermat–Weber set can now be computed in strongly polynomial time as a polytrope (its facet inequalities and tropical vertices). Listing its ordinary vertices, which for a polytrope can be exponentially many in n, is not addressed.",
+   "by": [
+    {
+     "title": "Tropical Fermat–Weber Polytropes",
+     "url": "https://doi.org/10.1007/s00454-026-00864-4",
+     "authors": "John Sabol, David Barnhill, Ruriko Yoshida, Keiji Miura",
+     "year": "2026",
+     "shows": "Shows that the set of tropical Fermat–Weber points is a polytrope given by the optimal node potentials of a min-cost flow problem, so one solution of the flow problem plus all-pairs shortest paths yields its tropical vertices in strongly polynomial time."
+    },
+    {
+     "title": "Tropical medians by transportation",
+     "url": "https://doi.org/10.1007/s10107-023-01996-8",
+     "authors": "Andrei Comăneci, Michael Joswig",
+     "year": "2024",
+     "shows": "Notes that, by L-convexity, a facet description of the symmetric tropical Fermat–Weber set comes from solving n(n−1) linear programs, and proves strongly polynomial algorithms for the asymmetric analogue."
+    }
+   ]
   },
   {
    "id": "lin2018.3",
    "text": "What are the facets of the polytope of all tropical Fermat–Weber points of a given sample, and how many are there, i.e., what is the minimal set of inequalities defining it?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Computing the Fermat–Weber points under the tropical metric), Question 29, p. 1244"
+   "state": "solved",
+   "at": "Section 6 (Computing the Fermat–Weber points under the tropical metric), Question 29, p. 1244",
+   "answer": "The polytope of tropical Fermat–Weber points is a polytrope: every facet has the form x_i − x_j ≤ c, there are at most n(n−1) of them, and the minimal inequality description can be computed from a min-cost flow solution.",
+   "by": [
+    {
+     "title": "Tropical Fermat–Weber Polytropes",
+     "url": "https://doi.org/10.1007/s00454-026-00864-4",
+     "authors": "John Sabol, David Barnhill, Ruriko Yoshida, Keiji Miura",
+     "year": "2026",
+     "shows": "Proves that the set of tropical Fermat–Weber points is a polytrope, a cell of the bi-tropical covector decomposition of the sample, whose defining inequalities x_i − x_j ≤ c_ij come from the Kleene star of the optimal residual network, so it has at most n(n−1) facets."
+    },
+    {
+     "title": "Tropical medians by transportation",
+     "url": "https://doi.org/10.1007/s10107-023-01996-8",
+     "authors": "Andrei Comăneci, Michael Joswig",
+     "year": "2024",
+     "shows": "Observes that the symmetric tropical Fermat–Weber set is L-convex, so its facets have normals e_k − e_l and are found by n(n−1) linear programs, and computes such facet descriptions for up to ten trees on ten leaves."
+    }
+   ]
   },
   {
    "id": "lin2018.4",
@@ -741,7 +834,25 @@
    "text": "How can one construct a best-fit Stiefel tropical linear space of a given dimension in general (beyond the exact solution for the best-fit tropical hyperplane of e points)?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Sect. 7 Discussion, p. 596"
+   "state": "partial",
+   "at": "Sect. 7 Discussion, p. 596",
+   "answer": "Apart from the exact best-fit tropical hyperplane of e points, best-fit Stiefel tropical linear spaces are characterised only in special cases. These are samples from Gaussian mixtures in the small-variance limit, and hyperplanes fitted under the worst-case (L∞) error instead of the sum of distances. The general sum-of-distances problem in a given dimension is solved only approximately.",
+   "by": [
+    {
+     "title": "Plücker coordinates of the best-fit Stiefel tropical linear space to a mixture of Gaussian distributions",
+     "url": "https://doi.org/10.1007/s41884-023-00098-w",
+     "authors": "Keiji Miura, Ruriko Yoshida",
+     "year": "2023",
+     "shows": "Characterises the best-fit Stiefel tropical linear space for samples from a Gaussian or a mixture of Gaussians as the variances go to zero, where it is determined uniquely."
+    },
+    {
+     "title": "Tropical Linear Regression and Mean Payoff Games: Or, How to Measure the Distance to Equilibria",
+     "url": "https://doi.org/10.1137/21M1428297",
+     "authors": "Marianne Akian, Stéphane Gaubert, Yang Qi, Omar Saadi",
+     "year": "2023",
+     "shows": "Solves the best tropical hyperplane approximation of a point set under the worst-case (Chebyshev) error by strong duality, and shows it is polynomial-time equivalent to mean payoff games."
+    }
+   ]
   },
   {
    "id": "yoshida2019.5",
@@ -801,7 +912,25 @@
    "text": "Does the symmetric tropical distance function on the space of equidistant trees give rise to a regular consensus method, as the asymmetric tropical distance does?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 1 (Introduction), p. 814; Section 5.2, p. 832; Section 5.3, p. 835; Section 6 (Conclusion), p. 836"
+   "state": "partial",
+   "at": "Section 1 (Introduction), p. 814; Section 5.2, p. 832; Section 5.3, p. 835; Section 6 (Conclusion), p. 836",
+   "answer": "Ways to pick symmetric tropical Fermat–Weber points that are trees are now known (regularisation, projection onto the ultrametrics), but nobody has defined a consensus method from them and proved it regular (unanimous, anonymous, neutral).",
+   "by": [
+    {
+     "title": "Tropical convexity in location problems",
+     "url": "https://doi.org/10.1007/s00186-024-00869-w",
+     "authors": "Andrei Comăneci",
+     "year": "2024",
+     "shows": "Shows that a small regularisation of the symmetric tropical Fermat–Weber problem has all its minima among the symmetric Fermat–Weber points and inside the tropical convex hull of the input trees, and proposes this as the way to define a consensus method from the symmetric distance."
+    },
+    {
+     "title": "Tropical Fermat–Weber Points over Spaces of M-Ultrametrics",
+     "url": "https://doi.org/10.1007/s10013-026-00799-6",
+     "authors": "Shelby Cox, John Sabol, Roan Talbut, Ruriko Yoshida",
+     "year": "2026",
+     "shows": "Proves that for ultrametric data the symmetric Fermat–Weber set meets the space of ultrametrics exactly in its image under the nonexpansive projection onto that space, so it always contains a tree."
+    }
+   ]
   },
   {
    "id": "comaneci2024.2",
@@ -898,21 +1027,103 @@
    "text": "How does the geometry of phylogenetic estimation for one number of taxa relate to that for another number of taxa (the dimension grows as a product, suggesting a tensor product space structure whose details remain to be worked out)?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Summary, p. 74"
+   "state": "partial",
+   "at": "Summary, p. 74",
+   "answer": "Algebraic statistics has made the tensor-product structure Kim foresaw precise: the model variety of a tree is built from those of its small star subtrees and flattenings. A broader account of how estimation geometry changes with the number of taxa has not been given.",
+   "by": [
+    {
+     "title": "Toric Ideals of Phylogenetic Invariants",
+     "url": "https://doi.org/10.1089/cmb.2005.12.204",
+     "authors": "Bernd Sturmfels, Seth Sullivant",
+     "year": "2005",
+     "shows": "Treats pattern probabilities as tensors and shows that the invariants of a group-based model on any tree are obtained by gluing those of the star trees at its interior nodes."
+    },
+    {
+     "title": "Phylogenetic ideals and varieties for the general Markov model",
+     "url": "https://doi.org/10.1016/j.aam.2006.10.002",
+     "authors": "Elizabeth S. Allman, John A. Rhodes",
+     "year": "2008",
+     "shows": "Reduces the phylogenetic ideal of the general Markov model on any tree to edge flattenings and the ideal of the 3-leaf tree."
+    },
+    {
+     "title": "On the ideals of equivariant tree models",
+     "url": "https://doi.org/10.1007/s00208-008-0320-6",
+     "authors": "Jan Draisma, Jochen Kuttler",
+     "year": "2009",
+     "shows": "Shows that the equations of an equivariant tree model on any tree are determined by those of the model on star trees (claws)."
+    }
+   ]
   },
   {
    "id": "kim2000.2",
    "text": "Can two different tree topologies yield exactly the same character-pattern probabilities when no internal edge has length zero, that is, do tree model manifolds intersect nontrivially in the character simplex (the question to which, the author says, many questions on estimability and consistency reduce; the paper cites Chang (1996) for a separable class and Steel et al. (1994) for mixtures)?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Geometry of Model Manifolds, p. 64; Consistency and Separation of Tree Topologies, p. 71"
+   "state": "partial",
+   "at": "Geometry of Model Manifolds, p. 64; Consistency and Separation of Tree Topologies, p. 71",
+   "answer": "The answer depends on the model. For single-tree Markov models whose transition matrices are nonsingular and, on internal edges, not permutations, different topologies always give different distributions. For covarion models and mixtures with few classes they differ for generic parameters. For some mixtures they can coincide exactly, even for a two-class mixture on one quartet under the two-state symmetric model. No general criterion covers all models.",
+   "by": [
+    {
+     "title": "The Identifiability of Tree Topology for Phylogenetic Models, Including Covarion and Mixture Models",
+     "url": "https://doi.org/10.1089/cmb.2006.13.1101",
+     "authors": "Elizabeth S. Allman, John A. Rhodes",
+     "year": "2006",
+     "shows": "Proves generic identifiability of tree topology for a range of models, including covarion and some mixture models, so their tree model manifolds do not coincide."
+    },
+    {
+     "title": "Phylogenetic Mixtures on a Single Tree Can Mimic a Tree of Another Topology",
+     "url": "https://doi.org/10.1080/10635150701627304",
+     "authors": "Frederick A. Matsen, Mike Steel",
+     "year": "2007",
+     "shows": "Shows that under the two-state symmetric (CFN) model a mixture of two sets of branch lengths on one quartet topology can give exactly the pattern distribution of an unmixed tree of another topology, a nontrivial intersection of the kind Kim asked about."
+    },
+    {
+     "title": "Identifiability of Large Phylogenetic Mixture Models",
+     "url": "https://doi.org/10.1007/s11538-011-9672-2",
+     "authors": "John A. Rhodes, Seth Sullivant",
+     "year": "2012",
+     "shows": "Proves generic identifiability of tree topology and parameters for mixtures with a number of classes bounded in terms of the number of taxa and states."
+    }
+   ]
   },
   {
    "id": "kim2000.3",
    "text": "How many polynomial equations (phylogenetic invariants) are required to describe a tree model manifold implicitly, beyond the codimension lower bound, and do the elimination-ideal invariants describe it exactly, which the author says must be examined model by model?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Phylogenetic Invariants, p. 67"
+   "state": "partial",
+   "at": "Phylogenetic Invariants, p. 67",
+   "answer": "Codimension-many equations suffice locally: at the biologically meaningful points of the Kimura 3-parameter model, and on a neighbourhood of the general no-evolution points for every equivariant model. Invariants describe only the Zariski closure. An exact description of the model also needs inequalities, which are known for group-based models and for the general Markov model with mildly restricted parameters. Generators of the full ideal are still unknown for some models, such as the general Markov model.",
+   "by": [
+    {
+     "title": "Geometry of the Kimura 3-parameter model",
+     "url": "https://doi.org/10.1016/j.aam.2007.09.003",
+     "authors": "Marta Casanellas, Jesús Fernández-Sánchez",
+     "year": "2008",
+     "shows": "Proves that biologically meaningful points of the Kimura 3-parameter variety are smooth and gives an algorithm for a minimal generating set of the localized ideal there, a local complete intersection with as many equations as the codimension."
+    },
+    {
+     "title": "Local equations for equivariant evolutionary models",
+     "url": "https://doi.org/10.1016/j.aim.2017.05.003",
+     "authors": "Marta Casanellas, Jesús Fernández-Sánchez, Mateusz Michałek",
+     "year": "2017",
+     "shows": "For any tree and any equivariant model, gives explicit low-degree equations, a local complete intersection, that define the phylogenetic variety on a Zariski-open neighbourhood of the no-evolution points."
+    },
+    {
+     "title": "Fourier Transform Inequalities for Phylogenetic Trees",
+     "url": "https://doi.org/10.1109/TCBB.2008.68",
+     "authors": "Frederick A. Matsen",
+     "year": "2009",
+     "shows": "Shows that phylogenetic invariants alone do not cut out the model (a quartet distribution with a negative internal edge satisfies all known equations) and gives complete sets of edge-parameter inequalities for group-based models."
+    },
+    {
+     "title": "A Semialgebraic Description of the General Markov Model on Phylogenetic Trees",
+     "url": "https://doi.org/10.1137/120901568",
+     "authors": "Elizabeth S. Allman, John A. Rhodes, Amelia Taylor",
+     "year": "2014",
+     "shows": "Characterises the distributions arising from the general Markov model on a tree, with nonsingular parameters, by polynomial equalities together with inequalities."
+    }
+   ]
   }
  ],
  "lean4-phylo-geometry/moulton2004": [
@@ -951,7 +1162,17 @@
    "text": "Explain why parts of the subspace of wald space containing trees with infinitely long edges appear repulsive and are avoided by geodesics, for instance through curvature calculations at such points.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Sect. 6 (Discussion), p. 30"
+   "state": "partial",
+   "at": "Sect. 6 (Discussion), p. 30",
+   "by": [
+    {
+     "title": "Three-taxon wald geodesics avoid complete disconnection",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/lueg2024.3-wald-geodesics-at-disconnection",
+     "year": "2026",
+     "shows": "Under the affine-invariant (Gaussian-model) information metric with three taxa, minimizing geodesics avoid the forest with all edges infinitely long in their interior, because two admissible chords through an equicorrelated star tree are strictly shorter than any path through it. The same holds for more taxa when both approaching branches contain ultrametric forests at small common radii. Other forests with infinitely long edges, and the two-state model, are not treated.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "garba2021.2",
@@ -1016,21 +1237,51 @@
    "text": "Is the disconnected forest F∞ repulsive, in the sense that the only geodesics passing through it have an end point there?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Discussion), conjecture (3), p. 43"
+   "state": "partial",
+   "at": "Section 6 (Discussion), conjecture (3), p. 43",
+   "by": [
+    {
+     "title": "Three-taxon wald geodesics avoid complete disconnection",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/lueg2024.3-wald-geodesics-at-disconnection",
+     "year": "2026",
+     "shows": "For three taxa (and trivially for one or two), a nonconstant minimizing geodesic in wald space meets the fully disconnected forest only at an endpoint. For more taxa the same holds when both branches approaching it contain ultrametric forests at arbitrarily small common radii. The unrestricted case for four or more taxa is left open.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "lueg2024.4",
    "text": "Is wald space a truncated topological cone, and how is this to be formulated precisely?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Discussion), p. 42, and open problem (4), p. 43"
+   "state": "claimed",
+   "at": "Section 6 (Discussion), p. 42, and open problem (4), p. 43",
+   "by": [
+    {
+     "title": "A compact link for wald space",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/lueg2024.4-wald-topological-cone",
+     "year": "2026",
+     "shows": "For every taxon set of size at least two, wald space is homeomorphic to the open cone ([0,1) x K_a)/({0} x K_a) over the compact link K_a of forests whose largest correlation is a. The vertex is the disconnected forest, and the radial curves scale all edge lengths by a common factor and stay in their grove. Each slice B_a of the paper's product statistic is homeomorphic to the link. Affine continuation of a covariance ray past its forest can fail.",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "lueg2024.5",
    "text": "Does Whitney condition (B) hold at the grove boundaries of wald space?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 3.3, after Theorem 3.3.5, p. 32; Section 6 (Discussion), p. 42, and open problem (5), p. 43"
+   "state": "claimed",
+   "at": "Section 3.3, after Theorem 3.3.5, p. 32; Section 6 (Discussion), p. 42, and open problem (5), p. 43",
+   "by": [
+    {
+     "title": "Whitney regularity at grove boundaries in wald space",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/lueg2024.5-wald-whitney-regularity",
+     "year": "2026",
+     "shows": "Every incident pair of wald groves satisfies Whitney condition (B) in the symmetric-matrix embedding, including simultaneous edge contractions and component separations at arbitrary relative rates. Hence the stratification of wald space by grove dimension is Whitney (B).",
+     "draft": true
+    }
+   ]
   },
   {
    "id": "lueg2024.6",
