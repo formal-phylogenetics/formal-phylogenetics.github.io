@@ -2080,21 +2080,75 @@
    "text": "Generalize the data-requirement analysis of METAL (Theorem 4) to the case where the mutation rate of each population/branch is allowed to change across gene trees, rather than being constant across them.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 3 (Main Results), after Theorem 4, p. 426"
+   "state": "partial",
+   "at": "Section 3 (Main Results), after Theorem 4, p. 426",
+   "answer": "With mutation rates varying across genes, METAL's guarantee does not extend to species trees without a molecular clock. Genes evolving at one of two rates on a non-ultrametric four-taxon tree already make the expected concatenated distances favour a wrong quartet, so METAL is inconsistent there. On ultrametric species trees the log-det distance, which equals METAL's distance for Jukes-Cantor data, still gives a consistent method. At least of order f^-2 loci are needed when rates are gamma-distributed (proved for 3-leaf trees from error-free gene trees), but no upper bound on the number of loci METAL needs with varying rates has been given.",
+   "by": [
+    {
+     "title": "Lower Bounds on the Sample Complexity of Species Tree Estimation when Substitution Rates Vary Across Loci",
+     "url": "https://doi.org/10.1007/s11538-025-01533-y",
+     "authors": "Max Hill, Sebastien Roch",
+     "year": "2025",
+     "shows": "Under the multispecies coalescent with i.i.d. random substitution rates per gene, proves that distinguishing pairwise distances differing by f needs on the order of f^-2 loci, and that with gamma-distributed rates reconstructing a 3-leaf species tree from error-free gene trees needs on the order of f^-2 gene trees, a bound matched by known O(f^-2) upper bounds."
+    },
+    {
+     "title": "Species Tree Inference from Genomic Sequences Using the Log-Det Distance",
+     "url": "https://doi.org/10.1137/18M1194134",
+     "authors": "Elizabeth S. Allman, Colby Long, John A. Rhodes",
+     "year": "2019",
+     "shows": "Proves that a log-det distance method consistently infers the species tree topology when loci evolve under different time-reversible substitution processes on an ultrametric species tree, without a data-requirement bound."
+    }
+   ]
   },
   {
    "id": "metal.2",
    "text": "What is the precise tradeoff between the number of genes m and the sequence length k for reliable recovery of the species tree, and in particular can an algorithm recover it with m ∈ o(f^−2) when k is moderate, say O(f^−1)?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 4 (Discussion), question (A), p. 426"
+   "state": "partial",
+   "at": "Section 4 (Discussion), question (A), p. 426",
+   "answer": "The in-particular question is answered yes: of order f^(-3/2) genes of length f^-1 suffice. The precise trade-off m = Θ(1/(f^2 √k)) is settled only for methods that use pairwise sequence distances; whether other methods can do better in the intermediate regime is open (Hill and Roch 2025 say it is only suspected that no method can).",
+   "by": [
+    {
+     "title": "Distance-based species tree estimation under the coalescent: Information-theoretic trade-off between number of loci and sequence length",
+     "url": "https://doi.org/10.1214/16-AAP1273",
+     "authors": "Elchanan Mossel, Sebastien Roch",
+     "year": "2017",
+     "shows": "For distance-based methods, proves the tight trade-off m = Θ(1/(f^2 √k)) in the regime k = f^(-2+2κ), with a matching efficient quantile test under a molecular clock, so that m = O(f^(-3/2)) = o(f^-2) genes suffice when k is of order f^-1."
+    },
+    {
+     "title": "A stochastic Farris transform for genetic data under the multispecies coalescent with applications to data requirements",
+     "url": "https://doi.org/10.1007/s00285-022-01731-5",
+     "authors": "Gautam Dasarathy, Elchanan Mossel, Robert Nowak, Sebastien Roch",
+     "year": "2022",
+     "shows": "Extends the upper bound m ≳ 1/f ∨ 1/(√k f^2) to species trees without a molecular clock, with rates and population sizes varying across branches, by a reduction to the clock case."
+    }
+   ]
   },
   {
    "id": "metal.3",
    "text": "Is there a single procedure that attains all points (values of m and k) of the tradeoff, rather than GLASS meeting the lower bounds for large k and METAL for small k?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 4 (Discussion), question (B), p. 426"
+   "state": "partial",
+   "at": "Section 4 (Discussion), question (B), p. 426",
+   "answer": "One procedure, the quantile test applied after a stochastic Farris transform when there is no clock, attains the distance-based trade-off m of order 1/(f^2 sqrt k) at every intermediate sequence length and the m of order 1/f bound for long genes. Its guarantees require k to grow at least like a power of 1/f, so they do not cover genes of bounded length, where METAL is the optimal method. Whether the procedure is optimal among all methods depends on the trade-off for arbitrary methods, which is not settled.",
+   "by": [
+    {
+     "title": "Distance-based species tree estimation under the coalescent: Information-theoretic trade-off between number of loci and sequence length",
+     "url": "https://doi.org/10.1214/16-AAP1273",
+     "authors": "Elchanan Mossel, Sebastien Roch",
+     "year": "2017",
+     "shows": "Shows that a single test comparing a quantile of order 1/√k of the per-gene distances interpolates between the mean test (optimal for k = O(1)) and the minimum test of GLASS (optimal for large k) and attains the distance-based lower bound at every intermediate k, under a molecular clock."
+    },
+    {
+     "title": "A stochastic Farris transform for genetic data under the multispecies coalescent with applications to data requirements",
+     "url": "https://doi.org/10.1007/s00285-022-01731-5",
+     "authors": "Gautam Dasarathy, Elchanan Mossel, Robert Nowak, Sebastien Roch",
+     "year": "2022",
+     "shows": "Gives one algorithm (stochastic Farris transform followed by the quantile triplet test) that recovers rooted triples with m ≳ 1/f ∨ 1/(√k f^2) genes for any k = f^-C, without a molecular clock."
+    }
+   ]
   }
  ],
  "lean4-phylo-species-tree/chifman2015": [
@@ -2103,7 +2157,25 @@
    "text": "Under the coalescent model with a time-reversible substitution process, discrete-gamma rate variation and invariable sites, are the root of the species tree, its other parameters (branch lengths, effective population sizes) and the substitution-model parameters identifiable?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 8 (Conclusions), p. 46"
+   "state": "partial",
+   "at": "Section 8 (Conclusions), p. 46",
+   "answer": "On a clock-like species tree the root is identifiable: under the coalescent with any mixture of time-reversible substitution classes, including discrete-gamma rate variation, the pairwise log-det distances satisfy the three-point condition for the rooted species tree. Branch lengths (speciation times) are identifiable for three- and four-taxon clock trees under JC69 when the population size parameter is known. Identifiability of branch lengths under GTR with gamma rate variation and invariable sites, of the population sizes and of the substitution-model parameters remains open.",
+   "by": [
+    {
+     "title": "Identifiability of speciation times under the multispecies coalescent",
+     "url": "https://doi.org/10.1016/j.jtbi.2024.111927",
+     "authors": "Laura Kubatko, Alexander Leonard, Julia Chifman",
+     "year": "2024",
+     "shows": "Proves that the speciation times (branch lengths) of fixed three- and four-taxon species trees satisfying the molecular clock are identifiable from site pattern probabilities under the multispecies coalescent with JC69, assuming the population size parameter is known."
+    },
+    {
+     "title": "A stochastic Farris transform for genetic data under the multispecies coalescent with applications to data requirements",
+     "url": "https://doi.org/10.1007/s00285-022-01731-5",
+     "authors": "Gautam Dasarathy, Elchanan Mossel, Robert Nowak, Sebastien Roch",
+     "year": "2022",
+     "shows": "Proves that for any species tree with at least three species the rooted topology is identifiable from the distribution of unrooted weighted gene trees without a molecular clock, and gives an algorithm recovering rooted triples from sequence data under the coalescent with Jukes-Cantor substitutions."
+    }
+   ]
   },
   {
    "id": "chifman2015.2",
@@ -2135,7 +2207,25 @@
    "text": "Is the symmetry of the stationary distribution of polymorphic states under an interchange of nucleotides implied by, and only by, a reversible mutation model?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 4 (Conclusions), p. 369"
+   "state": "solved",
+   "at": "Section 4 (Conclusions), p. 369",
+   "answer": "With mutations only from monomorphic states, the stationary frequencies of polymorphic states are symmetric under interchanging the two nucleotides exactly when the mutation rate matrix is reversible; a non-reversible flux part makes them asymmetric.",
+   "by": [
+    {
+     "title": "An approximate stationary solution for multi-allele neutral diffusion with low mutation rates",
+     "url": "https://arxiv.org/abs/1607.00104",
+     "authors": "Conrad J. Burden, Yurong Tang",
+     "year": "2016",
+     "shows": "For neutral evolution with low mutation rates and an arbitrary mutation rate matrix, written as a reversible part plus probability fluxes around closed paths, derives the stationary allele-frequency densities on the edges of the simplex and shows that their asymmetry comes only from the non-reversible flux part, so they are symmetric on every edge exactly when the mutation matrix is reversible."
+    },
+    {
+     "title": "An alternative derivation of the stationary distribution of the multivariate neutral Wright-Fisher model for low mutation rates with a view to mutation rate estimation from site frequency data",
+     "url": "https://doi.org/10.1016/j.tpb.2016.12.001",
+     "authors": "Dominik Schrempf, Asger Hobolth",
+     "year": "2017",
+     "shows": "Derives the same stationary distribution in the discrete boundary-mutation Moran model (the state space of PoMo) for a general mutation rate matrix split into a time-reversible part and a flux part, and fits reversible and non-reversible versions to great-ape site frequency data."
+    }
+   ]
   },
   {
    "id": "schrempf2016.2",
@@ -2272,7 +2362,18 @@
    "text": "Extend the identifiability and SVDQuartets argument to multilocus data in which sites within a gene share a gene tree and genes vary in length, which the authors say requires a more careful argument.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 4 (Conclusions), p. 428"
+   "state": "solved",
+   "at": "Section 4 (Conclusions), p. 428",
+   "answer": "SVDQuartets, and the identifiability argument behind it, carries over to multilocus data in which the sites of a gene share a gene tree and genes have different, bounded lengths. The site pattern frequencies estimated from such data are consistent for the single-site distribution, and the method is consistent with an error probability that decays exponentially in the number of loci.",
+   "by": [
+    {
+     "title": "Consistency of SVDQuartets and Maximum Likelihood for Coalescent-Based Species Tree Estimation",
+     "url": "https://doi.org/10.1093/sysbio/syaa039",
+     "authors": "Matthew Wascher, Laura Kubatko",
+     "year": "2021",
+     "shows": "Proves that SVDQuartets is statistically consistent for multilocus data in which the sites of each gene share a gene tree and genes have different lengths n_i (bounded), with an exponential error bound, and states that the result applies to the models of Long and Kubatko (2019) with varying population sizes and no molecular clock, whose rank conditions the proof uses."
+    }
+   ]
   },
   {
    "id": "long2019.2",
@@ -2318,7 +2419,18 @@
    "text": "Examine the conditions under which ASTRAL remains statistically consistent in challenging regions of tree space such as the anomaly zone when poorly supported gene-tree branches are collapsed, including the limiting case of single, highly accurate bipartitions such as retroelement insertions.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Methods, ASTRAL_BP, p. 152"
+   "state": "partial",
+   "at": "Methods, ASTRAL_BP, p. 152",
+   "answer": "For retroelement insertions treated as single-bipartition gene trees, ASTRAL is a statistically consistent estimator of the unrooted species tree everywhere in tree space, the anomaly zone included, when insertions follow a neutral infinite-sites model with a constant expected number of new insertions per generation. No conditions have been established under which ASTRAL remains consistent when poorly supported branches of sequence-based gene trees are collapsed.",
+   "by": [
+    {
+     "title": "Theoretical and Practical Considerations when using Retroelement Insertions to Estimate Species Trees in the Anomaly Zone",
+     "url": "https://doi.org/10.1093/sysbio/syab086",
+     "authors": "Erin K. Molloy, John Gatesy, Mark S. Springer",
+     "year": "2022",
+     "shows": "Proves that ASTRAL_BP and SDPquartets are statistically consistent estimators of the unrooted species tree under the coalescent, including in the anomaly zone, when retroelement insertions follow a neutral infinite-sites model with a constant insertion rate."
+    }
+   ]
   },
   {
    "id": "springer2020.2",

@@ -3452,7 +3452,25 @@
    "text": "Which multilocus species tree methods are statistically consistent when the length of each locus is fixed (bounded), in general, beyond the few methods (e.g. METAL, SVDquartets, clock-based summary methods) proved so far?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Conclusion, pp. 17–18"
+   "state": "partial",
+   "at": "Conclusion, pp. 17–18",
+   "answer": "SVDQuartets is proved consistent on four-taxon trees for multilocus data with bounded locus length, and maximum likelihood on four-taxon trees for single-site loci under JC69. There is no general account of which multilocus methods are consistent when locus length is bounded, and no proof for maximum likelihood on longer loci.",
+   "by": [
+    {
+     "title": "Consistency of SVDQuartets and Maximum Likelihood for Coalescent-Based Species Tree Estimation",
+     "url": "https://doi.org/10.1093/sysbio/syaa039",
+     "authors": "Matthew Wascher, Laura Kubatko",
+     "year": "2021",
+     "shows": "For four taxa, SVDQuartets is statistically consistent for multilocus data of any locus length, and maximum likelihood is consistent for coalescent independent sites (loci of length one) under JC69; the general multilocus case for ML is left open."
+    },
+    {
+     "title": "A stochastic Farris transform for genetic data under the multispecies coalescent with applications to data requirements",
+     "url": "https://doi.org/10.1007/s00285-022-01731-5",
+     "authors": "Gautam Dasarathy, Elchanan Mossel, Robert Nowak, Sebastien Roch",
+     "year": "2022",
+     "shows": "A distance-based method recovers the species tree from loci of any fixed length k, with a data requirement trade-off between number of loci and k, without the molecular clock and constant population size assumptions."
+    }
+   ]
   },
   {
    "id": "roch2019.2",
@@ -3602,7 +3620,18 @@
    "text": "Study the identifiability of introgression models, in particular for full-likelihood methods applied to multilocus sequence alignments with multiple sequences per species, on which little research has been done.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 'Multispecies coalescent with migration or introgression', subsection 'Unidentifiability, low information content and challenges of identifying the mode of gene flow', p. 14"
+   "state": "partial",
+   "at": "Section 'Multispecies coalescent with migration or introgression', subsection 'Unidentifiability, low information content and challenges of identifying the mode of gene flow', p. 14",
+   "answer": "Rules are given for the label-switching unidentifiability of bidirectional-introgression models under full likelihood, derived from the distribution of gene trees with coalescent times. Their transfer to sequence data rests on an unproved conjecture, and a general identifiability theory for introgression models on multilocus sequences with multiple sequences per species is lacking.",
+   "by": [
+    {
+     "title": "Estimation of Cross-Species Introgression Rates Using Genomic Data Despite Model Unidentifiability",
+     "url": "https://doi.org/10.1093/molbev/msac083",
+     "authors": "Ziheng Yang, Tomáš Flouri",
+     "year": "2022",
+     "shows": "Characterizes the label-switching unidentifiability of arbitrary bidirectional-introgression models under full likelihood on multilocus sequences, assuming the Flouri et al. conjecture that identifiability from sequences equals identifiability from gene trees with coalescent times."
+    }
+   ]
   },
   {
    "id": "jiao2021.2",
@@ -3616,7 +3645,18 @@
    "text": "Study the identifiability of bidirectional-introgression models in which the introgression involves non-sister species, and of models with multiple introgression events.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 'Multispecies coalescent with migration or introgression', subsection 'Unidentifiability, low information content and challenges of identifying the mode of gene flow', p. 15"
+   "state": "partial",
+   "at": "Section 'Multispecies coalescent with migration or introgression', subsection 'Unidentifiability, low information content and challenges of identifying the mode of gene flow', p. 15",
+   "answer": "Rules are given for the label-switching unidentifiability of bidirectional-introgression models with non-sister and multiple events: each event between sister species creates within-model unidentifiability and each between non-sister species creates cross-model unidentifiability, giving 2^k unidentifiable towers for k events. The rules exhibit parameter sets with the same distribution of gene trees with coalescent times; that the models are otherwise identifiable, from gene trees or from sequences, is not proved.",
+   "by": [
+    {
+     "title": "Estimation of Cross-Species Introgression Rates Using Genomic Data Despite Model Unidentifiability",
+     "url": "https://doi.org/10.1093/molbev/msac083",
+     "authors": "Ziheng Yang, Tomáš Flouri",
+     "year": "2022",
+     "shows": "Gives rules for models with any number of bidirectional introgression events: each event between sister species creates within-model unidentifiability and each between non-sister species creates cross-model unidentifiability, giving 2^k unidentifiable towers for k events."
+    }
+   ]
   },
   {
    "id": "jiao2021.4",
