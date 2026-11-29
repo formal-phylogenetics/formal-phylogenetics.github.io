@@ -38,14 +38,13 @@ others named in the footer) are references for that curation, credited, not mirr
 - The page reads the collection's registry (`collection/repos.toml` in lean4-phylogenetics) and
   each hub's catalog (`catalog/papers.toml`) from GitHub at each visit, so a new entry appears as
   soon as it is pushed; it falls back on `data/catalogue.json` when GitHub cannot be reached.
-- Everything else it shows (citations, works and their bylines, people, institutions, profiles)
-  comes from files in `data/`, exported from the collection's curated library of papers, which is
-  private; the open questions come from the catalogue of research questions in the public
-  random-notes repository, whose drafts they link. The page queries no service when it is visited.
+- Everything else it shows (citations, works and their bylines, people, institutions, profiles,
+  the questions the papers pose) comes from files in `data/`, exported from the collection's
+  curated library of papers, which is private. The page queries no service when it is visited.
 - The views: a timeline of citations, a co-authorship graph and an
   author-venue graph, lists by hub, author, venue and institution, the open questions the papers
-  pose, a search with fields, and a panel for each entry, author, venue, publisher, institution and
-  country.
+  pose, a page at a time, with all the questions of a pinned paper, a search with fields, and a
+  panel for each entry, author, venue, publisher, institution and country.
 
 ## Capabilities and Constraints
 
@@ -74,7 +73,7 @@ others named in the footer) are references for that curation, credited, not mirr
 ## Evidence on Hand
 
 - The data in `data/` (`catalogue.json`, `citations.json`, `works.json`, `abstracts/`,
-  `people.json`, `profiles.json`, `questions.json`) and the hubs' catalogs on GitHub.
+  `people.json`, `profiles.json`, `questions.json`, `questions/`) and the hubs' catalogs on GitHub.
 - `assets/share.png` (the image shown when the page is shared), `assets/icon.svg` and
   `assets/apple-touch-icon.png`.
 - No usage figures, testimonials or endorsements exist; none may be invented.

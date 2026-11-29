@@ -808,6 +808,12 @@ a:hover {
   border-color: var(--ink);
   color: var(--paper);
 }
+/* how many, after the name of what the button goes to */
+.btn-n {
+  margin-left: 6px;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
 /* where the entry sits in its catalog, beside its buttons */
 .p-where {
   margin-left: var(--s2);
@@ -1607,8 +1613,7 @@ a:hover {
   gap: 6px var(--s5);
   padding: var(--s2) 0;
 }
-.family h4,
-.q-fam > h3 {
+.family h4 {
   margin: 0;
   padding-top: 5px;
   font:
@@ -2060,8 +2065,8 @@ svg[hidden] {
   contain-intrinsic-size: auto 46px;
 }
 
-/* the pages of the authors, above the list and below it: where the reader is, and the pages near
-   it in the track of the switches */
+/* the pages of a long list (the authors, the open questions), above it and below it: where the
+   reader is, and the pages near it in the track of the switches */
 .pager {
   display: flex;
   flex-wrap: wrap;
@@ -2150,10 +2155,9 @@ svg[hidden] {
   }
 }
 
-/* The open questions: a row for each hub, opening to its families; in each, the papers that pose
-   the questions, each question hung on its number, with its status, where the paper poses it, and
-   what has been reported since. A draft that takes questions up follows them, set in to their
-   text. */
+/* The open questions: the open problems of the papers, a page at a time, under their hubs and
+   families; each paper with its questions, each question with where the paper poses it. A pinned
+   paper shows all its questions, its open problems and then the further work it proposes. */
 .qs {
   margin-top: var(--s7);
   padding-top: var(--s5);
@@ -2178,22 +2182,13 @@ svg[hidden] {
   border-radius: 1px;
   background: var(--ink-4);
 }
-.q-head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--s5);
-  margin-top: var(--s4);
-}
-.q-fold {
-  margin-top: -6px;
-}
 .q-about {
-  max-width: 31rem;
-  margin: 0;
+  max-width: 38rem;
+  margin: var(--s4) 0 0;
   font-size: 0.86rem;
   line-height: 1.5;
   color: var(--ink-2);
+  text-wrap: pretty;
 }
 /* the switches, a label before each */
 .q-filters {
@@ -2202,17 +2197,19 @@ svg[hidden] {
   align-items: center;
   gap: var(--s2) var(--s5);
   margin-top: var(--s4);
+  scroll-margin-top: var(--s4);
 }
 .q-filter {
   display: flex;
   align-items: center;
   gap: var(--s2);
-}
-.q-seg {
-  justify-self: start;
+  min-width: 0;
   max-width: 100%;
-  overflow-x: auto;
-  scrollbar-width: none;
+}
+/* where a switch does not fit on its line, its segments wrap inside its track */
+.q-seg {
+  flex-wrap: wrap;
+  max-width: 100%;
 }
 .q-filter > span {
   font-size: 0.7rem;
@@ -2232,14 +2229,45 @@ svg[hidden] {
 .q-seg button[aria-pressed="true"] .q-n {
   color: var(--ink-2);
 }
-.q-main > .q-wait {
-  margin-top: var(--s4);
+/* a hub's switch carries its colour, as its row does */
+.q-seg button.hub-c::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: var(--c);
+  vertical-align: 0.05em;
 }
-.q-main > .q-none {
-  margin-top: var(--s4);
+/* the pinned paper, by its name, cut short where the name is long */
+.q-pname {
+  display: inline-block;
+  max-width: 16em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: bottom;
+}
+.q-main > .q-wait,
+.q-body > .empty {
+  margin-top: var(--s5);
+}
+.q-body > .pager.above {
+  margin-top: var(--s5);
+}
+/* the papers of a hub on the page, under the hub's name */
+.q-hub {
+  margin-top: var(--s5);
+}
+.q-hub + .q-hub {
+  margin-top: var(--s6);
+}
+.q-hub > .h-name {
+  margin: 0;
+  padding: 0 var(--s2);
 }
 .q-fam {
-  padding: var(--s3) 0;
+  padding: var(--s3) 0 0;
 }
 .q-srcs {
   display: flex;
@@ -2274,10 +2302,9 @@ a.q-title:hover {
   color: var(--ink-3);
 }
 /* the parts of a line, a faint dot between them, which ends the line where the line wraps */
-.q-by > span + span::before,
-.q-meta > span + span::before {
-  content: "· ";
-  margin-left: 0.4em;
+.q-by > span:has(+ span)::after,
+.q-meta > span:has(+ span)::after {
+  content: "\00a0· ";
   word-spacing: 0.14em;
   color: var(--ink-4);
 }
@@ -2289,23 +2316,28 @@ a.q-title:hover {
   vertical-align: middle;
 }
 .q-by a,
-.q-meta a,
-.q-note a {
+.q-meta a {
   color: var(--ink-2);
   text-decoration-color: var(--ink-4);
 }
 .q-by a:hover,
-.q-meta a:hover,
-.q-note a:hover {
+.q-meta a:hover {
   color: var(--ink);
   text-decoration-color: currentColor;
 }
-/* a draft follows the questions it takes up, set in to their text */
-.q-src.draft {
-  margin-left: 3.6rem;
+/* the parts of a pinned paper's questions, each under its name and count */
+.q-part {
+  display: flex;
+  align-items: baseline;
+  margin: var(--s4) 0 0;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
 }
-.q-src.draft .q-title {
-  font-size: 0.9rem;
+.q-part .q-n {
+  letter-spacing: 0;
 }
 .q-list {
   display: flex;
@@ -2316,47 +2348,24 @@ a.q-title:hover {
   padding: 0;
   list-style: none;
 }
-.q-src.draft .q-list {
-  margin-left: -3.6rem;
+.q-part + .q-list {
+  margin-top: var(--s2);
 }
-/* a question hung on its number; its status, place and note under it, or beside it where the page
-   is wide */
+/* a question, and under it where the paper poses it, or beside it where the page is wide */
 .q-item {
   display: grid;
-  grid-template-columns: 3.6rem minmax(0, 33rem);
-  grid-template-areas:
-    "id text"
-    ". side";
+  grid-template-columns: minmax(0, 33rem);
   margin: -6px -8px;
   padding: 6px 8px;
   border-radius: 6px;
   scroll-margin-top: 30vh;
 }
-.q-id {
-  grid-area: id;
-  align-self: start;
-  justify-self: start;
-  padding-top: 0.16rem;
-  font-size: 0.74rem;
-  line-height: 1.4;
-  color: var(--ink-3);
-  text-decoration: none;
-}
-.q-id:hover {
-  color: var(--ink);
-  text-decoration: underline;
-}
 .q-text {
-  grid-area: text;
   margin: 0;
   font-size: 0.92rem;
   line-height: 1.5;
   color: var(--ink);
   text-wrap: pretty;
-}
-.q-side {
-  grid-area: side;
-  min-width: 0;
 }
 .q-meta {
   margin: 3px 0 0;
@@ -2364,29 +2373,20 @@ a.q-title:hover {
   line-height: 1.45;
   color: var(--ink-3);
 }
+.q-meta a.q-id {
+  color: var(--ink-3);
+  text-decoration: none;
+}
+.q-meta a.q-id:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
 .q-state {
   font-weight: 600;
   color: var(--ink);
 }
-.q-note {
-  max-width: 29rem;
-  margin: 5px 0 0;
-  font-size: 0.84rem;
-  line-height: 1.5;
-  color: var(--ink-2);
-  text-wrap: pretty;
-}
-.q-links {
-  white-space: nowrap;
-}
-.q-links > a + a {
-  margin-left: 0.6em;
-}
-.q-raises {
-  white-space: normal;
-}
-/* the status: an open question in ink; a partial or claimed one a step lighter; a solved one
-   lighter again, its question with it */
+/* a status other than open: partial or claimed a step lighter; solved lighter again, its question
+   with it */
 .q-item.s-partial .q-state,
 .q-item.s-claimed .q-state {
   color: var(--ink-2);
@@ -2410,31 +2410,12 @@ a.q-title:hover {
 
 @media (min-width: 1180px) {
   .q-item {
-    grid-template-columns: 3.6rem minmax(0, 33rem) var(--s6) minmax(0, 30rem);
-    grid-template-areas: "id text . side";
+    grid-template-columns: minmax(0, 33rem) minmax(0, 26rem);
+    column-gap: var(--s6);
   }
-  .q-side {
+  .q-meta {
+    margin-top: 0;
     padding-top: 0.12rem;
   }
-  .q-side > .q-meta {
-    margin-top: 0;
-  }
 }
-@media (max-width: 760px) {
-  .q-item {
-    grid-template-columns: 3.1rem minmax(0, 1fr);
-  }
-  .q-src.draft {
-    margin-left: 3.1rem;
-  }
-  .q-src.draft .q-list {
-    margin-left: -3.1rem;
-  }
-}
-/* where the switches do not fit on one line, their segments wrap inside their track */
-@media (max-width: 560px) {
-  .q-seg {
-    flex-wrap: wrap;
-    overflow: visible;
-  }
-}
+

@@ -21,12 +21,12 @@ Then come the panel of the pinned entry, author, venue, publisher or link; the s
 hubs, which open to their families, of the authors, a page at a time, of the publishers, which open to their
 venues (a conference is a venue under Conference, a preprint server one under Preprint), or of the
 countries, which open to their institutions and these to their authors. Last come the open
-questions the papers pose, a row for each hub, which opens to its families: each question under
-the paper that poses it, with its status, where the paper poses it and what has been reported
-since, and a draft of random-notes that takes questions up after them, with the questions it poses
-itself. Switches narrow the questions by status (open; partial; claimed, in a draft or a preprint;
-solved) and by kind
-(theoretical, experimental), and a question's number is its address.
+problems the papers pose, a page at a time, under their hubs and families, each under the paper
+that poses it, with where the paper poses it; a page never splits a paper's questions. Switches
+narrow them by hub and by kind (theoretical, experimental). A pinned paper shows all the questions
+it poses, its open problems and then the further work it proposes, and its panel goes to them; a
+switch shows all papers again. A question's id is its address, and the address of a paper's
+further work pins the paper.
 A method is named by its name and year, a theory paper by its authors and year. Colour is the hub, shape the kind of paper (round for a method, square for theory), fill the
 status, and size whether it is starred: a starred paper, on the shorter route through the field,
 is drawn larger, first in its year, and named over its row where the name has room, as a map names
@@ -43,8 +43,9 @@ title, authors, year, venue and the institutions of its byline; fields narrow it
 `field:word` or `field:"several words"`: `author`, `institution`, `country`, `venue`, `publisher`,
 `year` (a year, or a span such as `1999-2004`, `2010-` or `-1990`), `hub`, `kind`, `status`,
 `title`, and `is:starred`, which keeps the starred entries and which the switch beside the search
-writes. Among the open questions, the words match a question, its status, its note and its
-paper, and the fields `author`, `venue`, `title`, `year` and `is:starred` read the paper that poses it. An author with an institution or a country finds the papers whose byline places that author
+writes. Among the open questions, the words match a question, where it is posed and its paper,
+and the fields `author`, `venue`, `title`, `year`, `status` and `is:starred` read the paper that
+poses it. An author with an institution or a country finds the papers whose byline places that author
 there. The advanced form beside the search writes the same fields.
 
 The panel of an author gives the institutions their papers in the collection place them at, with
@@ -62,14 +63,15 @@ themselves, with the registries named at the foot of the page as references.
 
 The page reads the registry of the collection (`collection/repos.toml` in lean4-phylogenetics) and
 the catalog of each hub (`catalog/papers.toml`) from GitHub each time it opens, so a hub, family or
-entry appears as soon as it is pushed. The citations and the abstracts are not read at each visit:
-they are stored in `citations.json`, `works.json` and `abstracts/`, written from the collection's library of
-papers, which is private. The citations come from the papers' own reference lists, in every version
+entry appears as soon as it is pushed. The citations, the abstracts and the questions are not read
+at each visit: they are stored in `citations.json`, `works.json`, `abstracts/`, `questions.json` and
+`questions/`, written from the collection's library of papers, which is private. The citations come from the papers' own reference lists, in every version
 the library holds (the list the publisher deposited with [Crossref](https://www.crossref.org), the
 full text in PubMed Central, the PDF, the arXiv source), checked one by one where they differ from
 what [OpenAlex](https://openalex.org), Crossref and [Semantic Scholar](https://www.semanticscholar.org)
 claim. The authors, venue and abstract of each entry come from Crossref, OpenAlex, Semantic Scholar
 and [Europe PMC](https://europepmc.org), or, where none gives the abstract, from the paper itself.
+The questions are read from the papers themselves, each where the paper poses it.
 
 - `index.html`, `style.css`, `app.js`: the page, with no build step; `app.js` draws into `#app`, so
   another site can show the catalogue with its own `index.html` that loads `style.css` and `app.js`
@@ -85,8 +87,9 @@ and [Europe PMC](https://europepmc.org), or, where none gives the abstract, from
   abstracts of each hub's entries, read when one of them is shown; `people.json`, the authors, the venues with their
   publishers, the institutions with the authors and the papers their bylines place there, and the
   co-authorship with its layout; `profiles.json`, read when a panel shows one,
-  the profiles of the authors and the venues; `questions.json`, the open questions, written from the catalogue of research questions in
-  [random-notes](https://github.com/vltanh/random-notes/blob/main/formal-phylogenetics/catalogue.xlsx);
+  the profiles of the authors and the venues; `questions.json`, the open problems the papers pose,
+  under their hubs, families and papers; `questions/<hub>.json`, all the questions each paper of a
+  hub poses, its open problems and the further work it proposes, read when one of them is pinned;
 - `assets/`: `tree.svg`, the drawing of the cover: a phylogeny as a fan, its tips spread evenly
   over two unequal sides in the warm and the cool hues of the palette, swept along each side, with its animation (the
   tree grows out from its root, each lineage at its own rate, the tips' buds open as they are

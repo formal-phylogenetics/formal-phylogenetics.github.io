@@ -265,10 +265,10 @@ beside the cover; below it the stage (timeline or graphs) and the panel of the
 pinned item, then the search bar with its tabs, then the lists. Spacing follows a 4px base scale
 (s1–s7: 4, 8, 12, 16, 24, 32, 48px): tight inside a group, one step more between groups, more
 above a section label than below it. Text inside wide containers keeps a readable width (a byline
-at most 62rem, a question at most 33rem, its status and note beside it where the page is wide), so
+at most 62rem, a question at most 33rem, where the paper poses it beside it where the page is wide), so
 years and counts stay near the names they belong to; the rows of the lists run the width of the
 page, each lit across on hover so its count reads with its name.
-Breakpoints at 1180px (a question's status and note beside it or under it), 1100px (the panel
+Breakpoints at 1180px (where a question is posed beside it or under it), 1100px (the panel
 beside or below the stage), 899px and 760px (the bar and lists wrap), and 560px (bylines stack,
 the location line drops under the buttons).
 
@@ -344,8 +344,8 @@ mean nothing else anywhere on the site.
 - **Segmented switches:** the view and list tabs sit in a track tinted 5% ink with 8px corners;
   segments are 28px high, muted text, and the selected one is Card Paper with ink text and the
   1px tab shadow.
-- **Pager:** the authors come a page at a time, with a bar above the list and one below it: the
-  range shown ("1–50 of … authors") in Ink Muted on the left, and on the right the pages in the
+- **Pager:** the authors and the open questions come a page at a time, with a bar above the list
+  and one below it: the range shown ("1–50 of … authors") in Ink Muted on the left, and on the right the pages in the
   same track as the switches, the current one selected as a tab is: the first page, the last,
   those around the current one and a "…" for each gap, always as many buttons, between chevrons for
   the previous and the next page.
@@ -361,6 +361,20 @@ and dimmed with its paper. A paper pointed at shows its citations at once; a pap
 them out from itself (0.5s). On arrival the papers and their names come in from the left under one
 edge that crosses every row (1.4s), and the citations fade in behind them; a change of the years
 lets the papers glide (0.38s) while the citations and the names step aside.
+
+### Open questions
+The open problems of the papers, about twenty to a page and never a paper split between pages,
+under their hubs (the hub's name in Literata after its dot, as a hub's row has it) and their
+families (a muted label in a column of their own, as in the list of the hubs). Each paper is its
+citation, its title in Literata with a link to it, its authors as a reference shortens them, venue
+and year, and its entry tag; under it its questions, each at most 33rem, and where the paper poses
+it, linked, with "experimental" and the question's id, beside the question where the page is wide
+and under it elsewhere, the parts separated by a faint "·" that ends the line where it wraps. The
+switches above narrow them by hub, each hub's segment led by its dot, and by kind, each with its
+count. A pinned paper takes their place: a switch names it beside "All papers", and its questions
+come under two Labels, "Open problems" and "Further work", each with its count; the panel's
+"Questions" button, its count beside its name, goes to them. The question an address names is
+marked with a tint that settles.
 
 ### Byline (signature)
 An entry's authors as a reference prints them: names in a semibold column, beside each the

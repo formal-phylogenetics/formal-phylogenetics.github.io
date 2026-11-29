@@ -531,16 +531,21 @@ export async function main() {
         '<p class="empty q-wait">The questions could not be read.</p>';
       return;
     }
-    questions = questionsView(qsEl, data, m, () => {
-      q.value = "";
-      filter();
+    questions = questionsView(qsEl, data, m, {
+      onReveal() {
+        q.value = "";
+        filter();
+      },
+      // the tags of a page of questions joined to their entries, those of the page before parted
+      onDraw(root) {
+        untag(root, true);
+        tagUp(root);
+      },
+      onPin: (e) => ui.select(e),
     });
-    for (const t of qsEl.querySelectorAll("a.tag[data-key]")) {
-      const e = ui.byKey.get(t.dataset.key);
-      if (e) (e.tags ||= []).push(t);
-    }
+    ui.questions = questions;
     questions.search(query);
-    ui.mark(ui.hovered || ui.selected);
+    questions.pin(ui.selected);
     if (askedFor) questions.reveal(askedFor, false);
     askedFor = null;
   });
@@ -637,7 +642,14 @@ export async function main() {
     }
     ui.markTags(tags);
   };
-  const untag = (root) => {
+  // gone: the tags that have left the page, rather than those in root
+  const untag = (root, gone = false) => {
+    if (gone) {
+      for (const e of m.entries)
+        if (e.tags && e.tags.some((t) => !t.isConnected))
+          e.tags = e.tags.filter((t) => t.isConnected);
+      return;
+    }
     for (const t of root.querySelectorAll("a.tag[data-key]")) {
       const e = ui.byKey.get(t.dataset.key);
       if (e && e.tags) e.tags = e.tags.filter((x) => x !== t);
@@ -706,7 +718,16 @@ export async function main() {
     authorsAt.drawn = drawn;
     untag(sec);
     const bar = (at) =>
-      pages > 1 ? pagerHtml("authors", page, pages, found.length, PAGE, at) : "";
+      pages > 1
+        ? pagerHtml(
+            "authors",
+            page,
+            pages,
+            found.length,
+            [page * PAGE + 1, page * PAGE + rows.length],
+            at,
+          )
+        : "";
     sec.innerHTML = `${bar("above")}${rows
       .map(({ a, show, open }) =>
         personRow(a, show, open || openedAuthors.has(a.i)),
@@ -803,6 +824,7 @@ export async function main() {
     selectGroup(g);
     pinAll();
     markLists(g);
+    if (ui.questions) ui.questions.pin(ui.selected);
   };
   ui.pickGroup = (g) => ui.selectGroup(sameGroup(ui.group, g) ? null : g);
   const select = ui.select;
@@ -810,6 +832,7 @@ export async function main() {
     select(e, from);
     pinAll();
     if (e) markLists(null);
+    if (ui.questions) ui.questions.pin(e);
     if (from === "panel") topOfPanel();
   };
   // a pick inside the panel changes it in place: its top comes back into view when it was passed
@@ -1163,11 +1186,11 @@ export async function main() {
     );
   }
 
-  // a selection in the address is restored: an entry, or an open question
+  // a selection in the address is restored: an entry, or a question
   const fromAddress = () => {
     const key = decodeURIComponent(location.hash.slice(1));
     if (ui.byKey.has(key)) ui.select(ui.byKey.get(key), "hash");
-    else if (/^Q\d/.test(key)) {
+    else if (key && key !== "questions") {
       if (questions) questions.reveal(key);
       else askedFor = key;
     }

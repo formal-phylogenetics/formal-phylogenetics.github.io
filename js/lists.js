@@ -72,10 +72,9 @@ export function personRow(a, show = null, open = false) {
 
 // The pages of a long list: where the reader is, and a button for the first page, the last, and
 // those around the one shown, always as many, so that the buttons stay where they are from page to
-// page. The page is counted from 0; at is "above" or "below" the list.
-export function pagerHtml(what, page, pages, total, size, at) {
-  const first = page * size + 1;
-  const last = Math.min(total, first + size - 1);
+// page. The page is counted from 0, the first and last of what it shows from 1; at is "above" or
+// "below" the list.
+export function pagerHtml(what, page, pages, total, [first, last], at) {
   const n = (x) => x.toLocaleString("en");
   const slots =
     pages <= 7

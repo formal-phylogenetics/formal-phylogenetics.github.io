@@ -1,6 +1,7 @@
 import {
   ARROW,
   CROSS,
+  DOWN,
   STATUS,
   countryName,
   esc,
@@ -14,6 +15,7 @@ import { readProfiles, readWork } from "./data.js";
 import { fieldText } from "./query.js";
 import { tagHtml } from "./lists.js";
 import { linkEntries } from "./people.js";
+import { questionsOf } from "./questions.js";
 
 export const chipOf = (kind, x, n) =>
   `<button type="button" class="p-chip${n == null ? " bare" : ""}" data-go="${kind}:${x.i}"${x.short && x.short !== x.name ? ` title="${esc(x.name)}"` : ""}><span>${esc(x.short || x.name)}</span>${n != null ? `<span class="c-n">${n}</span>` : ""}</button>`;
@@ -269,6 +271,7 @@ export function renderPanel(ui) {
     <div class="p-links">
       ${e.repoUrl ? `<a class="btn primary" href="${esc(e.repoUrl)}" target="_blank" rel="noopener">Formalization${ARROW}</a>` : ""}
       ${e.paperUrl ? `<a class="btn" href="${esc(e.paperUrl)}" target="_blank" rel="noopener">Paper${ARROW}</a>` : ""}
+      <a class="btn p-qs" href="#questions" hidden>Questions<span class="btn-n"></span>${DOWN}</a>
       <span class="p-where">${esc(short(e.hub.name))} › ${esc(e.family.title)}</span>
     </div>
     <div class="p-sec p-auth" id="p-authors" hidden></div>
@@ -276,6 +279,18 @@ export function renderPanel(ui) {
     ${rel("Cited by", ready ? ui.citedBy.get(e) || [] : null, "in")}
     <details class="p-abs" id="p-abs" hidden><summary>Abstract</summary><p class="p-abstract" id="p-abstract"></p></details>`;
   p.querySelector(".p-close").addEventListener("click", () => ui.select(null));
+  // the questions the paper poses, shown in the section of the open questions
+  const qs = p.querySelector(".p-qs");
+  qs.addEventListener("click", (ev) => {
+    if (!ui.questions) return;
+    ev.preventDefault();
+    ui.questions.showPinned();
+  });
+  questionsOf(e).then((list) => {
+    if (ui.selected !== e || !list || !list.length) return;
+    qs.querySelector(".btn-n").textContent = list.length;
+    qs.hidden = false;
+  });
   for (const b of p.querySelectorAll(".p-more")) {
     b.addEventListener("click", () => {
       const list =
