@@ -5,6 +5,7 @@ export const ROOT = "lean4-phylogenetics";
 export const RAW = (repo, path) =>
   `https://raw.githubusercontent.com/${ORG}/${repo}/main/${path}`;
 
+// the reader of TOML; index.html preloads the same address
 export const TOML = "https://cdn.jsdelivr.net/npm/smol-toml@1.9.1/+esm";
 
 export const SVGNS = "http://www.w3.org/2000/svg";

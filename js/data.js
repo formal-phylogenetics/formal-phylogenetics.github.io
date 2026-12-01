@@ -12,11 +12,14 @@ import {
   fold,
 } from "./base.js";
 
-export async function loadLive() {
+export async function loadLive(signal) {
   // the reader of TOML and the registry are fetched together; the catalogs follow the registry
   const text = async (repo, path) => {
-    const r = await fetch(RAW(repo, path), { cache: "no-cache" });
-    if (!r.ok) throw new Error(`${repo}/${path}: ${r.status}`);
+    const r = await fetch(RAW(repo, path), { cache: "no-cache", signal });
+    if (!r.ok)
+      throw Object.assign(new Error(`${repo}/${path}: ${r.status}`), {
+        status: r.status,
+      });
     return r.text();
   };
   const [{ parse }, root] = await Promise.all([
@@ -26,8 +29,15 @@ export async function loadLive() {
   const read = async (repo, path) => parse(await text(repo, path));
   const registry = parse(root);
   const hubs = (registry.repo || []).filter((r) => r.role === "hub");
+  // a hub with no catalog yet is shown without one; a catalog GitHub refuses or cannot send fails
+  // the reading, so that the snapshot is shown whole rather than the collection in part
   const cats = await Promise.all(
-    hubs.map((h) => read(h.name, "catalog/papers.toml").catch(() => null)),
+    hubs.map((h) =>
+      read(h.name, "catalog/papers.toml").catch((err) => {
+        if (err.status === 404) return null;
+        throw err;
+      }),
+    ),
   );
   const catalogs = {};
   hubs.forEach((h, i) => {
@@ -40,10 +50,52 @@ export async function loadLive() {
   return { hubs, catalogs, source: "live" };
 }
 
-export async function loadSnapshot() {
-  const r = await fetch(HERE("data/catalogue.json"), FRESH);
+export async function loadSnapshot(signal) {
+  const r = await fetch(HERE("data/catalogue.json"), { ...FRESH, signal });
   if (!r.ok) throw new Error("no snapshot");
   return { ...(await r.json()), source: "snapshot" };
+}
+
+// The catalogs, read once: from GitHub, and from the snapshot stored with the site when GitHub
+// fails or has not answered after PATIENCE. Then both are being read, the first to come is used,
+// and the other is let go, so that a line on which GitHub stalls still shows the collection.
+const PATIENCE = 4000;
+let catalogsRead = null;
+
+export function readCatalogs() {
+  catalogsRead ||= new Promise((resolve, reject) => {
+    const live = new AbortController();
+    const stored = new AbortController();
+    let asked = false;
+    let failed = 0;
+    // with both sources failed there is nothing to show
+    const fail = (err) => {
+      failed += 1;
+      if (failed === 2) reject(err);
+    };
+    const snapshot = () => {
+      if (asked) return;
+      asked = true;
+      loadSnapshot(stored.signal).then((data) => {
+        live.abort();
+        resolve(data);
+      }, fail);
+    };
+    const timer = setTimeout(snapshot, PATIENCE);
+    loadLive(live.signal).then(
+      (data) => {
+        clearTimeout(timer);
+        stored.abort();
+        resolve(data);
+      },
+      (err) => {
+        clearTimeout(timer);
+        fail(err);
+        snapshot();
+      },
+    );
+  });
+  return catalogsRead;
 }
 
 export function citeName(p) {
@@ -140,10 +192,16 @@ export function model(data) {
 
 // The citations and the works, stored with the site: the citations from the papers' own reference
 // lists, the works from their records. A visit asks no service.
-export async function readCitations() {
-  const r = await fetch(HERE("data/citations.json"), FRESH);
-  if (!r.ok) throw new Error("no citations");
-  return (await r.json()).edges;
+let citationsFile = null;
+
+export function readCitations() {
+  citationsFile ||= fetch(HERE("data/citations.json"), FRESH).then(
+    async (r) => {
+      if (!r.ok) throw new Error("no citations");
+      return (await r.json()).edges;
+    },
+  );
+  return citationsFile;
 }
 
 export let worksFile = null;

@@ -37,7 +37,8 @@ others named in the footer) are references for that curation, credited, not mirr
 
 - The page reads the collection's registry (`collection/repos.toml` in lean4-phylogenetics) and
   each hub's catalog (`catalog/papers.toml`) from GitHub at each visit, so a new entry appears as
-  soon as it is pushed; it falls back on `data/catalogue.json` when GitHub cannot be reached.
+  soon as it is pushed; it falls back on `data/catalogue.json` when GitHub cannot be reached,
+  refuses a catalog or has not answered after a few seconds.
 - Everything else it shows (citations, works and their bylines, people, institutions, profiles,
   the questions the papers pose) comes from files in `data/`, exported from the collection's
   curated library of papers, which is private. The page queries no service when it is visited.

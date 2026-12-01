@@ -686,8 +686,10 @@ export function createNetwork(svg, canvas, upper, ui, people, kind) {
       ? { kind: "link", a: t.a.d, b: t.b.d, name: title(t), entries: t.entries }
       : t.d || t;
   let over = null;
+  // a mouse or a pen points; a finger does not, so that a scroll that starts on the graph marks
+  // nothing, and a tap pins
   svg.addEventListener("pointermove", (ev) => {
-    if (!mine()) return;
+    if (!mine() || ev.pointerType === "touch") return;
     const t = targetAt(ev);
     const want = t || own(pinned);
     if (t !== over) {
@@ -709,8 +711,8 @@ export function createNetwork(svg, canvas, upper, ui, people, kind) {
       mark(want);
     if (t) placeAt(ev.clientX, ev.clientY);
   });
-  svg.addEventListener("pointerleave", () => {
-    if (!mine()) return;
+  svg.addEventListener("pointerleave", (ev) => {
+    if (!mine() || ev.pointerType === "touch") return;
     over = null;
     mark(own(pinned));
     card.el.hidden = true;

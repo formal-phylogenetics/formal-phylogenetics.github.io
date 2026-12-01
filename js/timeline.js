@@ -3,16 +3,24 @@ import { placeAt } from "./card.js";
 import { linkPainter } from "./links.js";
 
 export function wireTimeline(svg, ui) {
-  svg.addEventListener("pointermove", (ev) => {
+  const entryAt = (ev) => {
     const k = ev.target.dataset && ev.target.dataset.key;
-    const e = k ? ui.byKey.get(k) : null;
-    ui.hover(e, () => placeAt(ev.clientX, ev.clientY));
+    return k ? ui.byKey.get(k) : null;
+  };
+  // a mouse or a pen points at an entry; a finger does not, so that a scroll that starts on an entry
+  // marks nothing, and a tap pins
+  svg.addEventListener("pointermove", (ev) => {
+    if (ev.pointerType === "touch") return;
+    ui.hover(entryAt(ev), () => placeAt(ev.clientX, ev.clientY));
   });
-  svg.addEventListener("pointerleave", () => ui.hover(null));
+  svg.addEventListener("pointerleave", (ev) => {
+    if (ev.pointerType !== "touch") ui.hover(null);
+  });
   svg.addEventListener("click", (ev) => {
-    if (!ui.hovered) return;
+    const e = entryAt(ev);
+    if (!e) return;
     ev.preventDefault();
-    ui.pick(ui.hovered, "view");
+    ui.pick(e, "view");
   });
 }
 
@@ -683,6 +691,8 @@ export function createTimeline(els, m, links) {
       // the edge sets out from the left of the years, past the names of the rows
       svg.style.setProperty("--plot-left", `${dims().L}px`);
       flag("pending", true);
+      // in view: 0.12 of the timeline, or a quarter of the screen where the timeline is so tall
+      // that a short screen never holds that much of it
       const io = new IntersectionObserver(
         (seen) => {
           if (!seen.some((x) => x.isIntersecting)) return;
@@ -691,7 +701,7 @@ export function createTimeline(els, m, links) {
           flag("enter", true);
           setTimeout(() => flag("enter", false), 2200);
         },
-        { threshold: 0.12 },
+        { threshold: Math.min(0.12, (0.25 * innerHeight) / Math.max(1, H)) },
       );
       io.observe(svg);
     },

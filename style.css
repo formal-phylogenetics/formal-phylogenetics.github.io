@@ -255,9 +255,9 @@ a:hover {
   margin: 0 auto;
   padding: 0 40px;
 }
-/* until the page is drawn, it holds a screen, so that the foot starts below it rather than jumping
-   down when the page comes */
-#app:empty {
+/* the page holds a screen from the start, so that the foot starts below it rather than jumping down
+   when the explorer comes under the hero */
+#app {
   min-height: 100vh;
 }
 .top {
@@ -376,7 +376,7 @@ a:hover {
 }
 .meta dt {
   padding-top: 0.18em;
-  font-size: 0.68rem;
+  font-size: 0.7rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -1847,7 +1847,7 @@ a.tag:hover {
   flex-wrap: wrap;
   gap: var(--s3) var(--s5);
   /* one row of figures, held before they are counted */
-  min-height: calc(1.3rem * 1.15 + 0.68rem * 1.55);
+  min-height: calc(1.3rem * 1.15 + 0.7rem * 1.55);
   margin: var(--s4) 0 0;
 }
 .stats > div {
@@ -1855,7 +1855,7 @@ a.tag:hover {
   flex-direction: column-reverse;
 }
 .stats dt {
-  font-size: 0.68rem;
+  font-size: 0.7rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ink-3);

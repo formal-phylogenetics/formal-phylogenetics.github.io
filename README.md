@@ -38,7 +38,8 @@ paper prints them, each with the institutions the paper gives them and their cou
 citation line with its venue, volume, pages, year and publisher, each name a link to its own panel;
 and what it cites and what cites
 it, marked everywhere, with links to its formalization and its paper, and the address keeps it; a
-click on the pinned entry, on nothing, or Escape unpins it. The header switches between light and dark.
+click on the pinned entry, on nothing, or Escape unpins it. On a touch screen a tap pins an entry, and
+a finger that scrolls over a view marks nothing. The header switches between light and dark.
 
 The search dims what does not match, in the views and in the lists. Its words match an entry's name,
 title, authors, year, venue and the institutions of its byline; fields narrow it, each written
@@ -65,7 +66,11 @@ themselves, with the registries named at the foot of the page as references.
 
 The page reads the registry of the collection (`collection/repos.toml` in lean4-phylogenetics) and
 the catalog of each hub (`catalog/papers.toml`) from GitHub each time it opens, so a hub, family or
-entry appears as soon as it is pushed. The citations, the abstracts and the questions are not read
+entry appears as soon as it is pushed. When GitHub fails, refuses a catalog or has not answered after
+a few seconds, the page shows `data/catalogue.json`, the catalogs as the library last wrote them, and
+says so. The catalogs and the citations are read first, for the lists of the hubs and the timeline;
+the people are read once the timeline is drawn, or as soon as a graph, a list of them, the search or
+a pinned entry needs them. The citations, the abstracts and the questions are not read
 at each visit: they are stored in `citations.json`, `works.json`, `abstracts/` and `questions/`,
 written from the collection's library of papers, which is private. The citations come from the papers' own reference lists, in every version
 the library holds (the list the publisher deposited with [Crossref](https://www.crossref.org), the
@@ -77,14 +82,16 @@ The questions are read from the papers themselves, each where the paper poses it
 
 - `index.html`, `style.css`, `app.js`: the page, with no build step; `app.js` draws into `#app`, so
   another site can show the catalogue with its own `index.html` that loads `style.css` and `app.js`
-  from here;
+  from here. `index.html` holds the hero as `app.js` draws it (`shell` in `js/page.js`), so that the
+  name and the credits show before the scripts have come; the two are kept alike. It asks for the
+  catalogs and the citations as soon as `js/data.js` has come, ahead of the other modules;
 - `js/`: the modules of `app.js`: `base.js` (the constants and small helpers), `data.js` (reading
   the catalogs and the data), `timeline.js`, `card.js` (the card of an entry),
   `people.js` (the authors, venues, publishers and institutions), `network.js` (the graphs of the
   people), `panel.js`, `lists.js` (the rows of the lists), `questions.js` (the open questions),
   `query.js` (the search) and `page.js` (the page and its wiring);
 - `data/`: the data, written from the library: `catalogue.json`, the catalogs the page falls back on
-  when GitHub cannot be reached; `citations.json`, the citations between the entries; `works.json`,
+  when GitHub cannot be reached in time; `citations.json`, the citations between the entries; `works.json`,
   the authors, venue, volume and pages and byline of each entry; `abstracts/<hub>.json`, the
   abstracts of each hub's entries, read when one of them is shown; `people.json`, the authors, the venues with their
   publishers, the institutions with the authors and the papers their bylines place there, and the

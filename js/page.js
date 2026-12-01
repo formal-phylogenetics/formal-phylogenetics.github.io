@@ -11,9 +11,8 @@ import {
 } from "./base.js";
 import { card, hideCard, placeBy, showCard } from "./card.js";
 import {
-  loadLive,
-  loadSnapshot,
   model,
+  readCatalogs,
   readCitations,
   readPeople,
   readWorks,
@@ -32,8 +31,9 @@ import { compileQuery, fieldText, parseQuery, yearSpan } from "./query.js";
 import { questionsView } from "./questions.js";
 import { createTimeline, wireTimeline } from "./timeline.js";
 
-export function shell(app) {
-  app.innerHTML = `
+// The hero: the name, the figures of the collection, the credits and the cover. index.html writes the
+// same hero into #app, so that it shows before the scripts have come; the two are kept alike.
+const HERO = `
     <section class="hero">
       <div class="intro">
         <h1>Formal Phylogenetics</h1>
@@ -46,7 +46,14 @@ export function shell(app) {
         </dl>
       </div>
       <figure class="cover" id="cover"><svg id="fan" viewBox="0 0 760 372" aria-hidden="true"></svg></figure>
-    </section>
+    </section>`;
+
+// The page, drawn into #app: the hero, unless the host page already holds it, and the explorer.
+export function shell(app) {
+  if (!app.querySelector(".hero")) app.innerHTML = HERO;
+  app.insertAdjacentHTML(
+    "beforeend",
+    `
     <div class="explorer">
       <div class="work">
       <section class="timeline" aria-label="The entries along time, and the citations between them">
@@ -122,7 +129,8 @@ export function shell(app) {
         <h2 class="q-heading" id="q-heading">Open questions</h2>
         <div class="q-main"><p class="empty q-wait">Reading the questions…</p></div>
       </section>
-    </div>`;
+    </div>`,
+  );
 }
 
 // The theme: the system's, until the reader chooses; the choice is kept as vltanh.me keeps it.
@@ -377,10 +385,12 @@ async function drawCover(figure) {
 }
 
 export async function main() {
-  // the citations and the people are read while the catalogs are: none waits on another
+  // the catalogs and the citations are read together: neither waits on the other. The people, whom
+  // the first screen does not show, are read after them (askPeople)
+  const catalogsRead = readCatalogs();
+  catalogsRead.catch(() => {});
   const citationsRead = readCitations();
   citationsRead.catch(() => {});
-  readPeople();
   const app = document.getElementById("app");
   shell(app);
   drawCover(document.getElementById("cover")).catch(() => {});
@@ -422,15 +432,11 @@ export async function main() {
   els.note.textContent = "Reading the catalogs…";
   let data;
   try {
-    data = await loadLive();
+    data = await catalogsRead;
   } catch (err) {
-    try {
-      data = await loadSnapshot();
-    } catch (err2) {
-      els.note.textContent = "The catalogs could not be read from GitHub.";
-      els.stage.classList.remove("loading");
-      return;
-    }
+    els.note.textContent = "The catalogs could not be read from GitHub.";
+    els.stage.classList.remove("loading");
+    return;
   }
   const m = model(data);
   els.hubs.innerHTML = m.groups
@@ -501,7 +507,8 @@ export async function main() {
       els.stage.classList.remove("loading");
       els.note.textContent = "The citations could not be read.";
       if (ui.selected) renderPanel(ui);
-    });
+    })
+    .finally(() => askPeople());
 
   // the figures under the title, the graphs of the people, and the lists of the authors and the
   // venues, once people.json is read
@@ -578,6 +585,7 @@ export async function main() {
       return;
     }
     keyNet.innerHTML = KEYS[v];
+    askPeople();
     if (!people) {
       els.note.textContent = peopleFailed
         ? "The authors could not be read."
@@ -758,6 +766,7 @@ export async function main() {
   });
   const showList = (which) => {
     list = which;
+    if (which !== "hubs") askPeople();
     build(which);
     for (const b of document.querySelectorAll(".lists [data-list]"))
       b.setAttribute("aria-selected", String(b.dataset.list === which));
@@ -813,6 +822,7 @@ export async function main() {
   ui.pickGroup = (g) => ui.selectGroup(sameGroup(ui.group, g) ? null : g);
   const select = ui.select;
   ui.select = (e, from) => {
+    if (e) askPeople();
     select(e, from);
     pinAll();
     if (e) markLists(null);
@@ -864,7 +874,7 @@ export async function main() {
   });
   for (const s of [sections.authors, sections.venues, sections.institutions])
     s.addEventListener("click", go);
-  readPeople().then((data) => {
+  const onPeople = (data) => {
     if (data && Array.isArray(data.authors) && Array.isArray(data.venues)) {
       counts = {
         authors: data.authors.length,
@@ -885,9 +895,6 @@ export async function main() {
       return;
     }
     ui.model = people;
-    const idle = window.requestIdleCallback || ((f) => setTimeout(f, 300));
-    for (const which of ["venues", "institutions"])
-      idle(() => build(which), { timeout: 4000 });
     // the search also reads each entry's venue and the institutions of its byline
     for (const e of m.entries) {
       const v = people.venueOf.get(e);
@@ -905,7 +912,16 @@ export async function main() {
     if (els.note.textContent === "Reading the authors…")
       els.note.textContent = calm;
     if (q.value.trim()) filter();
-  });
+  };
+  // the people are read once the timeline is drawn, so that on a slow line the catalogs and the
+  // citations come first, or as soon as something needs them: a graph, a list of them, the search,
+  // the panel of a pinned entry
+  let peopleAsked = false;
+  const askPeople = () => {
+    if (peopleAsked) return;
+    peopleAsked = true;
+    readPeople().then(onPeople);
+  };
 
   // the search (query.js): it dims what does not match, in the views and in the lists. Words
   // match an entry's name, title, authors, year, venue and institutions; fields narrow by each
@@ -1030,6 +1046,7 @@ export async function main() {
   // the search reads, once it is first used
   let widened = null;
   const widen = () => {
+    askPeople();
     widened ??= readWorks().then((all) => {
       for (const h of m.hubs)
         for (const e of h.entries) {
