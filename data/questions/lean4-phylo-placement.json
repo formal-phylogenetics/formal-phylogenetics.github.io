@@ -32,10 +32,38 @@
  "lean4-phylo-placement/pplacer": [
   {
    "id": "pplacer.1",
-   "text": "Extend the edge-confidence calculations (likelihood weight ratios, posterior probabilities and EDPL) by integrating the marginal likelihoods over the potential attachment positions on the edges of interest, a calculation the authors have not pursued.",
+   "text": "Extend EDPL from the optimal attachment point on each edge to positional uncertainty along edges by integrating the placement distribution over potential attachment positions.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Methods (likelihood weight ratio, posterior probability and EDPL), p. 13"
+   "state": "solved",
+   "at": "Methods (likelihood weight ratio, posterior probability and EDPL), p. 13",
+   "answer": "Verified literature answer to the positional-integration proposal: Evans and Matsen (2012), Section 1.2 and Equation 6, define the spread-placement posterior and expected pair-distance identity; a root-Dirac specialization gives continuous EDPL. Our exact edge-wise mean/Gini correction, sharp bounds and arbitrary-representative certificate remain a Claimed extension. Certified inference and quadrature are separate tasks, not additional original requirements.",
+   "by": [
+    {
+     "title": "The Phylogenetic Kantorovich–Rubinstein Metric for Environmental Sequence Samples",
+     "url": "https://doi.org/10.1111/j.1467-9868.2011.01018.x",
+     "authors": "Evans, Matsen",
+     "year": "2012",
+     "relation": "resolution",
+     "check": "unchecked"
+    },
+    {
+     "title": "Exact continuous placement uncertainty for piecewise-uniform posteriors",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/pplacer.1-continuous-edpl",
+     "shows": "Literal real double integrals in a finite cut-coordinate model give exact continuous EDPL for uniform segments and vertex atoms, midpoint correction, sharp error bounds and attainment. Graph parsing, likelihood inference, histogram approximation and the Python traversal are outside the formalization.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    },
+    {
+     "title": "Continuous placement uncertainty for arbitrary edge distributions",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/pplacer.1-continuous-edpl/arbitrary-edge-distributions",
+     "shows": "Actual product-measure integrals for arbitrary Borel probability laws on bounded edge intervals. Exact mean-point EDPL plus squared-mass Gini corrections, sharp certificates determined by edge masses and means, interval extremizers, the h/2 mesh-size certificate, and displacement bounds for arbitrary representatives. The tree model is an explicit affine-edge coefficient representation. The complete pinned build and all fifteen target audits pass; both Lean and NanoDa independently accept the solution. The whole-library audit checks 66 declarations.",
+     "draft": true,
+     "relation": "extension",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "pplacer.2",
@@ -79,11 +107,13 @@
    "answer": "Later work by the same group shows that a single HMM built on a diverse backbone aligns queries worse than an ensemble of HMMs on small subsets on several hard datasets, with neutral effects on others. No study isolates the effect on placement accuracy as a function of evolutionary distance.",
    "by": [
     {
-     "title": "Ultra-large alignments using phylogeny-aware profiles",
+     "title": "Ultra-Large Alignments Using Phylogeny-Aware Profiles",
      "url": "https://doi.org/10.1186/s13059-015-0688-z",
-     "authors": "Nguyen, Mirarab, Kumar, Warnow",
+     "authors": "Nguyen et al.",
      "year": "2015",
-     "shows": "Replacing the ensemble of HMMs built on subsets by a single HMM built on the whole backbone raises alignment SP-error on some datasets (HomFam 25.4% vs 23.0%) and can more than double tree error (CRW 16.5% vs 7.8%), with neutral effects on others; placement accuracy itself is not tested."
+     "shows": "Replacing the ensemble of HMMs built on subsets by a single HMM built on the whole backbone raises alignment SP-error on some datasets (HomFam 25.4% vs 23.0%) and can more than double tree error (CRW 16.5% vs 7.8%), with neutral effects on others; placement accuracy itself is not tested.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     }
    ]
   },
@@ -131,7 +161,18 @@
    "text": "Account in the local search for the dependencies between ancestral-sequence reconstruction errors, which the implementation ignores, using techniques from the authors' earlier tree-reconstruction work.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "§3.4 Local search, p. 315"
+   "state": "partial",
+   "at": "§3.4 Local search, p. 315",
+   "by": [
+    {
+     "title": "Dependence in ancestral placement scores",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/lshplace.2-dependence-correction",
+     "shows": "Source from PR #435. See the package for its research claims and scope.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "lshplace.3",
@@ -163,14 +204,18 @@
      "url": "https://doi.org/10.1093/sysbio/syad028",
      "authors": "Markin, Wagle, Grover, Vincent Baker, Eulenstein, Anderson",
      "year": "2023",
-     "shows": "Identifies ADCL minimization (Matsen et al.'s Problem 1, with leaf weights) as the k-medoids problem on a tree and proves (Proposition 1) that it and a generalization with a coverage radius and prior representatives reduce to Tamir's generalized p-median on trees, so they are solvable exactly in polynomial time."
+     "shows": "Identifies ADCL minimization (Matsen et al.'s Problem 1, with leaf weights) as the k-medoids problem on a tree and proves (Proposition 1) that it and a generalization with a coverage radius and prior representatives reduce to Tamir's generalized p-median on trees, so they are solvable exactly in polynomial time.",
+     "relation": "resolution",
+     "check": "unchecked"
     },
     {
      "title": "An O(pn^2) algorithm for the p-median and related problems on tree graphs",
      "url": "https://doi.org/10.1016/0167-6377(96)00021-1",
      "authors": "Tamir",
      "year": "1996",
-     "shows": "Solves the generalized p-median problem on trees, with node-specific costs for facilities and nondecreasing client functions, in O(pn^2) time; this is the algorithm PARNAS reduces ADCL to."
+     "shows": "Solves the generalized p-median problem on trees, with node-specific costs for facilities and nondecreasing client functions, in O(pn^2) time; this is the algorithm PARNAS reduces ADCL to.",
+     "relation": "resolution",
+     "check": "unchecked"
     }
    ]
   },
@@ -179,14 +224,45 @@
    "text": "Develop improved algorithms for minimizing ADCL that exploit the special geometric structure of the problem, for large-scale use: trying only a subset of exchanges in each PAM step, smarter reassignment of mass, and better use of the optimality intervals for a more efficient exact algorithm.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Discussion, p. 831"
+   "state": "partial",
+   "at": "Discussion, p. 831",
+   "by": [
+    {
+     "title": "Partial — complete ADCL swap scores on weighted trees",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/matsen2013-closest-leaf.2-tree-swap-scores",
+     "shows": "Source from PR #429. See the package for its research claims and scope.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "matsen2013-closest-leaf.3",
    "text": "Understand when the PAM heuristic becomes stuck in local optima, starting from situations such as those of Figure 4.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Discussion, p. 831"
+   "state": "partial",
+   "at": "Discussion, p. 831",
+   "answer": "The accompanying draft proves that every one-swap local optimum is global for nonnegative finite placement demand on arbitrary finite ultrametric dendrograms, including interior attachment locations. Clipped ultrametrics give an exact nearest-leaf and laminar-coverage representation, with a quantitative epsilon-stopping certificate and uniform scoring-error bound. It is a direct application of established laminar discrete-concavity theory. Nonclock trees, continuous demand measures, and a complete trap characterization remain outside the verified scope.",
+   "by": [
+    {
+     "title": "Maximal exchange barriers for ADCL on weighted stars",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/matsen2013-closest-leaf.3-ultrametric-pam/arbitrary-exchange-traps",
+     "shows": "For every integer k at least two, an explicit positive-integer weighted star on 2k leaves has a k-leaf selection whose only improving selection is the disjoint unique global optimum. Every nontrivial exchange of fewer than k leaves increases unnormalized ADCL cost by at least two. The source proves the star metric, actual selected-set cardinalities, attained nearest-leaf minima, both complete cost profiles, and the universal escape theorem. The pinned Lean build and audit of all fifteen Solution targets passed. Comparator and NanoDa remain pending. The general classification of arbitrary tree instances remains open.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    },
+    {
+     "title": "Certified stopping bounds for PAM on ultrametric reference trees",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/matsen2013-closest-leaf.3-ultrametric-pam",
+     "shows": "On arbitrary finite height-monotone binary dendrograms, finite placement demand is represented by anchor leaves and heights. Lean proves anchor invariance, attained nearest-leaf minima, the clipped-ultrametric reduction, nonnegative laminar coverage, exchange and quantitative PAM stopping bounds, including scoring errors. Nonclock trees, continuous demand measures and a separate graph parser are outside scope.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "matsen2013-closest-leaf.4",
@@ -216,14 +292,18 @@
      "url": "https://doi.org/10.1137/0137041",
      "authors": "Kariv, Hakimi",
      "year": "1979",
-     "shows": "Proves the p-median problem (exact k-medoids with distances of a graph metric) NP-hard on general networks, and gives polynomial algorithms on trees."
+     "shows": "Proves the p-median problem (exact k-medoids with distances of a graph metric) NP-hard on general networks, and gives polynomial algorithms on trees.",
+     "relation": "resolution",
+     "check": "unchecked"
     },
     {
      "title": "Tight FPT Approximations for k-Median and k-Means",
      "url": "https://arxiv.org/abs/1904.12334",
      "authors": "Cohen-Addad, Gupta, Kumar, Lee, Li",
      "year": "2019",
-     "shows": "States that exact k-median is solved by brute force in n^(k+O(1)) time and that the Guha-Khuller reduction makes finding the exact optimum W[2]-hard, so no f(k)poly(n) algorithm exists unless FPT = W[2]."
+     "shows": "States that exact k-median is solved by brute force in n^(k+O(1)) time and that the Guha-Khuller reduction makes finding the exact optimum W[2]-hard, so no f(k)poly(n) algorithm exists unless FPT = W[2].",
+     "relation": "resolution",
+     "check": "unchecked"
     }
    ]
   }
@@ -321,7 +401,7 @@
   },
   {
    "id": "misa.5",
-   "text": "Explore alternative formulations in which the model of the mixture distances is treated as uncertain rather than as hard constraints, e.g. By adding the model residual to the objective, which requires a principled way to combine it with the additivity penalty.",
+   "text": "Explore alternative formulations in which the model of the mixture distances is treated as uncertain rather than as hard constraints, e.g. by adding the model residual to the objective, which requires a principled way to combine it with the additivity penalty.",
    "kind": "theoretical",
    "tag": "direction",
    "at": "Section 5.2 Shortcomings and future work, p. i342"
@@ -338,7 +418,18 @@
    "text": "Under the model, are the constituent distances unique given the observed distances of the mixture to a set of references (they are not for one or two references)?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5.2 Shortcomings and future work, p. i342"
+   "state": "partial",
+   "at": "Section 5.2 Shortcomings and future work, p. i342",
+   "by": [
+    {
+     "title": "Identifying hidden cherries in MISA from six reference distances",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/misa.7-hidden-cherry-identifiability",
+     "shows": "Source from PR #165. See the package for its research claims and scope.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "misa.8",
@@ -379,7 +470,7 @@
   },
   {
    "id": "barbera2021.4",
-   "text": "Improve execution times under memory constraints through memory-saving-specific changes to the parallelization strategy and through different (e.g. Adaptive or machine-learning based) CLV replacement strategies.",
+   "text": "Improve execution times under memory constraints through memory-saving-specific changes to the parallelization strategy and through different (e.g. adaptive or machine-learning based) CLV replacement strategies.",
    "kind": "theoretical",
    "tag": "direction",
    "at": "Section VI, Conclusion and Future Work, p. 226"
@@ -442,14 +533,18 @@
      "url": "https://doi.org/10.1109/TCBB.2022.3170386",
      "authors": "Wedell, Cai, Warnow",
      "year": "2023",
-     "shows": "Shows that pplacer's error rises sharply once its placement tree exceeds about 2000 leaves and that pplacer returns negative-infinite log-likelihoods on large backbone trees, and infers that its loss of accuracy on large trees is numerical."
+     "shows": "Shows that pplacer's error rises sharply once its placement tree exceeds about 2000 leaves and that pplacer returns negative-infinite log-likelihoods on large backbone trees, and infers that its loss of accuracy on large trees is numerical.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     },
     {
-     "title": "SCAMPP+FastTree: improving scalability for likelihood-based phylogenetic placement",
+     "title": "SCAMPP+FastTree: Improving Scalability for Likelihood-Based Phylogenetic Placement",
      "url": "https://doi.org/10.1093/bioadv/vbad008",
      "authors": "Chu, Warnow",
      "year": "2023",
-     "shows": "Shows that estimating the backbone numeric parameters with FastTree instead of RAxML lets pplacer run without negative-infinite likelihoods on much larger trees (e.g. 78k leaves) with similar accuracy, locating the size limit in the RAxML-parameterized numerics."
+     "shows": "Shows that estimating the backbone numeric parameters with FastTree instead of RAxML lets pplacer run without negative-infinite likelihoods on much larger trees (e.g. 78k leaves) with similar accuracy, locating the size limit in the RAxML-parameterized numerics.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     }
    ]
   },
@@ -504,7 +599,18 @@
    "text": "Parametric sampling of placement support should account for the dependence among a query's distances to the backbone taxa (their paths share branches), by sampling the whole distance vector from a joint distribution whose covariance might be approximated from the best placement.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "§4 Conclusions, p. 15"
+   "state": "partial",
+   "at": "§4 Conclusions, p. 15",
+   "by": [
+    {
+     "title": "Joint covariance sampling for phylogenetic placement",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/hasan2022.1-joint-support",
+     "shows": "Source from PR #442. See the package for its research claims and scope.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "hasan2022.2",
@@ -538,21 +644,21 @@
   },
   {
    "id": "apples-2.2",
-   "text": "Can the highly inaccurate placements of APPLES-2 be identified, e.g. By turning the observed signals (high MLSE, zero pendant and distal branch lengths) into a predictive value of placement error?",
+   "text": "Can the highly inaccurate placements of APPLES-2 be identified, e.g. by turning the observed signals (high MLSE, zero pendant and distal branch lengths) into a predictive value of placement error?",
    "kind": "experimental",
    "tag": "direction",
    "at": "Section 4, Discussion, p. 1224"
   },
   {
    "id": "apples-2.3",
-   "text": "Further improve accuracy, e.g. By choosing centroid sequences for backbone partitions via ancestral state reconstruction instead of consensus, at higher computational cost.",
+   "text": "Further improve accuracy, e.g. by choosing centroid sequences for backbone partitions via ancestral state reconstruction instead of consensus, at higher computational cost.",
    "kind": "theoretical",
    "tag": "direction",
    "at": "Section 4, Discussion, p. 1224"
   },
   {
    "id": "apples-2.4",
-   "text": "Given fully assembled genomes, should all genes or a subsample be used, and can weighting genes (or sites within genes) differently, e.g. With weights learned by machine learning, improve placement accuracy?",
+   "text": "Given fully assembled genomes, should all genes or a subsample be used, and can weighting genes (or sites within genes) differently, e.g. with weights learned by machine learning, improve placement accuracy?",
    "kind": "experimental",
    "tag": "direction",
    "at": "Section 4, Discussion, p. 1225"
@@ -909,7 +1015,18 @@
    "text": "Improve accuracy on longer reads by taking into account the positions in the reference alignment from which the phylo-kmers originated, enforcing positional consistency or collinearity of k-mer matches.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 4.2 (Accuracy limitations and future work), pp. 3310–3311"
+   "state": "partial",
+   "at": "Section 4.2 (Accuracy limitations and future work), pp. 3310–3311",
+   "by": [
+    {
+     "title": "Positional information and overlap-aware phylo-k-mer chaining",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/rappas.3-collinear-phylo-kmers",
+     "shows": "Source from PR #363. See the package for its research claims and scope.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "rappas.4",
@@ -957,7 +1074,7 @@
   },
   {
    "id": "skmer.5",
-   "text": "Whether Skmer can be extended to environmental DNA analyses, i.e. To queries consisting of genome skims of multi-taxa samples, which requires decomposing a mixed genome skim into its constituent species.",
+   "text": "Whether Skmer can be extended to environmental DNA analyses, i.e. to queries consisting of genome skims of multi-taxa samples, which requires decomposing a mixed genome skim into its constituent species.",
    "kind": "theoretical",
    "tag": "direction",
    "at": "Discussion, p. 14 (also Background, p. 2)"
@@ -990,14 +1107,18 @@
      "url": "https://doi.org/10.1186/s13059-026-04108-9",
      "authors": "Charvel, Thomas, Alves Monteiro, Sarmashghi, Dunshea, Bafna, Mirarab",
      "year": "2026",
-     "shows": "Derives the expected k-mer intersection between two repetitive genomes sampled at low coverage with errors, giving a translation from k-mer sharing to distance that accounts for repeats."
+     "shows": "Derives the expected k-mer intersection between two repetitive genomes sampled at low coverage with errors, giving a translation from k-mer sharing to distance that accounts for repeats.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     },
     {
      "title": "Estimation of substitution and indel rates via k-mer statistics",
      "url": "https://doi.org/10.1186/s13015-026-00299-9",
      "authors": "Hera, Medvedev, Koslicki, Blanca",
      "year": "2026",
-     "shows": "Under a mutation model with substitutions, insertions and deletions, gives closed-form k-mer estimators of the three rates with concentration guarantees."
+     "shows": "Under a mutation model with substitutions, insertions and deletions, gives closed-form k-mer estimators of the three rates with concentration guarantees.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     }
    ]
   }
@@ -1008,7 +1129,18 @@
    "text": "Combine the two sources of information used by the placement heuristics, the number of spaced-word matches and the estimated phylogenetic distances, into one placement method that could also express placement uncertainty, like the likelihood-weight ratios of ML-based methods.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "§4 Discussion, final paragraph, p. 8 (the lack of placement uncertainty is raised on p. 7)"
+   "state": "partial",
+   "at": "§4 Discussion, final paragraph, p. 8 (the lack of placement uncertainty is raised on p. 7)",
+   "by": [
+    {
+     "title": "Joint spaced-word evidence and finite-model placement uncertainty",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/app-spam.1-joint-evidence",
+     "shows": "Source from PR #474. See the package for its research claims and scope.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "app-spam.2",
@@ -1021,7 +1153,7 @@
  "lean4-phylo-placement/balaban2022": [
   {
    "id": "balaban2022.1",
-   "text": "Are TK4 distances accurate on data simulated under the GTR+Γ model, i.e. With rate heterogeneity across sites?",
+   "text": "Are TK4 distances accurate on data simulated under the GTR+Γ model, i.e. with rate heterogeneity across sites?",
    "kind": "experimental",
    "tag": "direction",
    "at": "Section 4, Discussion, p. 9"
@@ -1031,7 +1163,35 @@
    "text": "Can a measure of rate variation across sites be incorporated into the TK4 distance formula?",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 4, Discussion, p. 9"
+   "state": "claimed",
+   "at": "Section 4, Discussion, p. 9",
+   "answer": "The four population NSB summaries and composition recover the reversible joint distribution, so the classical known-shape Gamma correction applies. An unknown finite shape is uniquely identified by one pair under unequal composition, positive even decay, and positive distinct odd decays. Exact balanced and reducible counterexamples delimit the claim.",
+   "by": [
+    {
+     "title": "A general additive distance with time-reversibility and rate variation among nucleotide sites.",
+     "url": "https://doi.org/10.1073/pnas.93.10.4671",
+     "authors": "X Gu, W H Li",
+     "year": "1996",
+     "relation": "resolution",
+     "check": "unchecked"
+    },
+    {
+     "title": "General time-reversible distances with unequal rates across sites: mixing gamma and inverse Gaussian distributions with invariant sites",
+     "url": "https://doi.org/10.1006/mpev.1997.0452",
+     "authors": "Waddell, Steel",
+     "year": "1997",
+     "relation": "resolution",
+     "check": "unchecked"
+    },
+    {
+     "title": "Gamma variation and identifiability for NSB TK4",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/balaban2022.2-rate-variation-identifiability",
+     "shows": "The 43 targets verify the population algebra, Gamma spectral inverse and shape identifiability. The CTMC spectral representation, Gamma-density integral and Python refinement are outside the formalization. Gu–Li and Waddell–Steel supply the known-law correction.",
+     "draft": true,
+     "relation": "extension",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "balaban2022.3",
@@ -1059,7 +1219,19 @@
    "text": "Can all four Jaccard indices be computed without actually replacing letters, using hash functions that do not distinguish letters?",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 4, Discussion, p. 10"
+   "state": "claimed",
+   "at": "Section 4, Discussion, p. 10",
+   "answer": "An exact rolling-radix algorithm computes all four quotient Jaccards over both strands.",
+   "by": [
+    {
+     "title": "Four exact NSB Jaccards from an unmodified input stream",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/balaban2022.6-streaming-quotient-hashes",
+     "shows": "Claimed exact source-specific algorithmic completion of balaban2022.6. Arbitrary finite word sets and lists; four letter quotients; both strands before quotienting; exact statistics, mergeability, radix updates and complement descent. Lean proofs are kernel-checked.",
+     "draft": true,
+     "relation": "resolution",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "balaban2022.7",
@@ -1112,14 +1284,38 @@
    "text": "Adapt the Chained Windows technique at every recursion level of the divide-and-conquer algorithm, so that only a single call DC(j, h, ε) is made for each valid pair (j, h), with ε the minimum over all sub-windows from which it could be executed.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section III-C (Divide-and-Conquer With Chained Windows), p. 2894"
+   "state": "claimed",
+   "at": "Section III-C (Divide-and-Conquer With Chained Windows), p. 2894",
+   "answer": "A normalized minimum-threshold schedule computes each reachable divide-and-conquer interval once and returns the exact local word union at every level. The 2mH(k) bound counts interval evaluations, with practical runtime and retained memory depending on the workload.",
+   "by": [
+    {
+     "title": "All-level chained windows for exact phylo-k-mer enumeration",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/romashchenko2023.1-all-level-chained-windows",
+     "shows": "Claimed solution of romashchenko2023.1: normalize probability columns, propagate the minimum root-window demand through the exact midpoint interval graph, and enumerate each interval once. The proof identifies every cache with the union of original recursion-context lists and returns the original strict-threshold maximum-score database. The finite graph bound is 2*m*H(k), with H the ceiling-halving ladder length. All 54 Lean targets passed the default-kernel Comparator and axiom audit.",
+     "draft": true,
+     "relation": "resolution",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "romashchenko2023.2",
    "text": "Find an algorithm that, instead of computing the phylo-k-mers of a tree node v from scratch, updates the list computed for a nearby node u by exploiting the proximity of their probability matrices P^u and P^v.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section V (Conclusion and Future Work), p. 2896"
+   "state": "claimed",
+   "at": "Section V (Conclusion and Future Work), p. 2896",
+   "answer": "An exact update reuses an indexed nearby anchor, screens previously rejected prefixes, recovers new support, and maintains the maximum score across affected windows. Arbitrarily small perturbations can produce exponentially many new keys.",
+   "by": [
+    {
+     "title": "Certified nearby-matrix phylo-k-mer updates",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/romashchenko2023.2-certified-nearby-updates",
+     "shows": "Claimed algorithmic solution of romashchenko2023.2 using a fixed anchor's per-window occurrences and sorted rejected-prefix frontier. Likelihood ratio bounds screen common-support entrants; a suffix dynamic program enumerates newly positive support. Includes exact maximum aggregation, finite entrant-search bounds and an exponential perturbation obstruction. All 48 Lean targets passed the default-kernel Comparator and axiom audit.",
+     "draft": true,
+     "relation": "resolution",
+     "check": "unchecked"
+    }
+   ]
   }
  ],
  "lean4-phylo-placement/epik": [
@@ -1128,7 +1324,19 @@
    "text": "Develop an algorithm that assesses k-mer informativeness (mutual information) directly during phylo-k-mer computation, rather than only once all branch-specific scores of a k-mer are available.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 5 Discussion, p. 7"
+   "state": "claimed",
+   "at": "Section 5 Discussion, p. 7",
+   "answer": "Exact prefix score bounds and a convex-information envelope permit online ranking of phylogenetic k-mers. The implementation matches exhaustive enumeration under the pinned score convention. Lean checks the conditional pruning logic and finite product bounds.",
+   "by": [
+    {
+     "title": "epik.1 — certified online mutual-information filtering",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/epik.1-online-information-filtering",
+     "shows": "epik.1: source-specific algorithmic claim, with kernel-checked conditional Lean proofs. Exact prefix probability-product bounds and generic certified pruning are formalized, but logarithmic MI convexity and best-first refinement remain outside the Lean boundary.",
+     "draft": true,
+     "relation": "resolution",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "epik.2",
@@ -1288,7 +1496,18 @@
    "text": "Quantify and represent the placement uncertainty imposed by the sequential incorporation of several samples, beyond the single-sample branch parsimony score (BPS).",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Results, 'Quantifying uncertainty in sample placement', pp. 812–813"
+   "state": "partial",
+   "at": "Results, 'Quantifying uncertainty in sample placement', pp. 812–813",
+   "by": [
+    {
+     "title": "Proper marginals cannot determine joint parsimony rankings",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/usher.2-joint-summary-obstruction",
+     "shows": "Source from PR #378. See the package for its research claims and scope.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "usher.3",
@@ -1324,7 +1543,7 @@
  "lean4-phylo-placement/zaharias2022": [
   {
    "id": "zaharias2022.1",
-   "text": "Better understand how to use RAxML-NG and IQ-TREE 2 to estimate ultra-large trees without requiring very large amounts of memory or time (e.g. Whether RAxML-NG would produce good trees from a different starting tree).",
+   "text": "Better understand how to use RAxML-NG and IQ-TREE 2 to estimate ultra-large trees without requiring very large amounts of memory or time (e.g. whether RAxML-NG would produce good trees from a different starting tree).",
    "kind": "experimental",
    "tag": "direction",
    "at": "Section 3 (Recent advances in maximum-likelihood tree estimation), pp. 3–4"
@@ -1366,7 +1585,7 @@
   },
   {
    "id": "zaharias2022.7",
-   "text": "Efficiently and accurately estimate numeric parameters (e.g. Branch lengths) and evaluate branch support in a large tree.",
+   "text": "Efficiently and accurately estimate numeric parameters (e.g. branch lengths) and evaluate branch support in a large tree.",
    "kind": "theoretical",
    "tag": "direction",
    "at": "Section 6 (Concluding remarks), pp. 7–8"
@@ -1406,7 +1625,18 @@
    "text": "Represent insertions efficiently in the MAPLE format and extend the algorithm and substitution model to account for indel events.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Discussion, p. 751"
+   "state": "partial",
+   "at": "Discussion, p. 751",
+   "by": [
+    {
+     "title": "Exact sparse insertion likelihoods on a fixed phylogeny",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/maple.3-sparse-insertion-likelihood",
+     "shows": "Source from PR #348. See the package for its research claims and scope.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "maple.4",
@@ -1480,7 +1710,18 @@
    "text": "Use SPRTA to build a phylogenetic network from a backbone maximum-likelihood tree extended with additional branches of lower but substantial support, so as to summarize vast numbers of possible phylogenetic trees.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Discussion, p. 478"
+   "state": "partial",
+   "at": "Discussion, p. 478",
+   "by": [
+    {
+     "title": "Fixed and free attachment points for SPRTA network summaries",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/sprta.2-acyclic-augmentation",
+     "shows": "Source from PR #391. See the package for its research claims and scope.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "sprta.3",
@@ -1549,14 +1790,18 @@
      "url": "https://doi.org/10.1073/pnas.1208160109",
      "authors": "Ghiglione, Galand, Pommier, Pedros-Alio, Maas, Bakker, et al.",
      "year": "2012",
-     "shows": "With standardized pyrosequencing of many polar samples, Southern and Arctic Ocean surface bacterioplankton communities differ clearly (78% and 70% of OTUs unique to each) and cluster separately across depths, seasons and coastal versus open waters, while deep communities differ less."
+     "shows": "With standardized pyrosequencing of many polar samples, Southern and Arctic Ocean surface bacterioplankton communities differ clearly (78% and 70% of OTUs unique to each) and cluster separately across depths, seasons and coastal versus open waters, while deep communities differ less.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     },
     {
      "title": "Marine bacteria exhibit a bipolar distribution",
      "url": "https://doi.org/10.1073/pnas.1212424110",
      "authors": "Sul, Oliver, Ducklow, Amaral-Zettler, Sogin",
      "year": "2013",
-     "shows": "In a global marine dataset, taxa found only at both poles are significantly rarer than expected without dispersal limitation, the gap growing for distant but environmentally similar habitats."
+     "shows": "In a global marine dataset, taxa found only at both poles are significantly rarer than expected without dispersal limitation, the gap growing for distant but environmentally similar habitats.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     }
    ]
   }
@@ -1606,7 +1851,9 @@
      "url": "https://doi.org/10.1038/nature10571",
      "authors": "Smillie, Smith, Friedman, Cordero, David, Alm",
      "year": "2011",
-     "shows": "Quantifies recent horizontal gene transfer among thousands of bacterial genomes, finding extensive exchange among bacteria that share an ecological niche (notably the human body), including between distantly related lineages."
+     "shows": "Quantifies recent horizontal gene transfer among thousands of bacterial genomes, finding extensive exchange among bacteria that share an ecological niche (notably the human body), including between distantly related lineages.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     }
    ]
   },
@@ -1656,21 +1903,55 @@
    "text": "How to normalize (scale) Kantorovich–Rubinstein distances computed on two very different reference trees so that similar scaled values convey a readily interpretable indication of similar differences between the pairs of samples.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 2 (Phylogenetic Kantorovich–Rubinstein metric), p. 577"
+   "state": "partial",
+   "at": "Section 2 (Phylogenetic Kantorovich–Rubinstein metric), p. 577",
+   "answer": "Verified a sharp ratio for two fixed equal-size finite empirical samples: divide by the largest tree KR distance over balanced reallocations of that pool. The finite maximum is exact by tree knapsack. Sharpness, subdivision and unused-edge invariance, and PARTITION hardness under compressed counts are verified within the stated model. Comparability as a population effect size, unequal samples and continuous spread placements remain open.",
+   "by": [
+    {
+     "title": "Sharp conditional normalization for phylogenetic KR distances",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/evans2012.1-conditional-kr-normalization",
+     "shows": "For equal-size finite empirical samples, normalize the tree KR cut score by its greatest attainable value over reallocations of the fixed pool. Prove the actual tree-knapsack recurrence, sharpness and uniqueness of the denominator, a reference-only path-scale obstruction, and exact PARTITION correspondences on stars and amplified cut systems that include strictly positive binary trees. The finite-pool results are verified in Lean and give a partial answer to the broader question evans2012.1.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "evans2012.2",
    "text": "What is the rate of convergence in the tail asymptotic for the limiting Gaussian functional (the linear combination of independent chi-squared variables), which appears to require detailed knowledge of the spectrum of the matrix M.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 3.1 (Gaussian approximation), p. 580"
+   "state": "partial",
+   "at": "Section 3.1 (Gaussian approximation), p. 580",
+   "by": [
+    {
+     "title": "Partial: a tail-rate literature audit and spectral-gap obstruction",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/evans2012.2-tail-rate-audit",
+     "shows": "Source from PR #352. See the package for its research claims and scope.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "evans2012.3",
    "text": "Partition the tree into subsets in a principal components fashion for a single data set, using the sign of the product of the first k eigenfunctions of the covariance kernel.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 6 (Conclusion), p. 590"
+   "state": "partial",
+   "at": "Section 6 (Conclusion), p. 590",
+   "by": [
+    {
+     "title": "Intrinsic spectral partitions of phylogenetic placement data",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/evans2012.3-intrinsic-spectral-partitions",
+     "shows": "Source from PR #395. See the package for its research claims and scope.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "evans2012.4",
@@ -1695,20 +1976,24 @@
      "url": "https://doi.org/10.1093/bioinformatics/bty113",
      "authors": "Robert C. Edgar",
      "year": "2018",
-     "shows": "Measures how well OTUs from five clustering algorithms correspond to species on 16S sequences from finished genomes, and finds the conventional 97% threshold far from optimal, with best thresholds near 99% for full-length 16S and 100% for the V4 region."
+     "shows": "Measures how well OTUs from five clustering algorithms correspond to species on 16S sequences from finished genomes, and finds the conventional 97% threshold far from optimal, with best thresholds near 99% for full-length 16S and 100% for the V4 region.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     },
     {
      "title": "Divergence thresholds and divergent biodiversity estimates: can metabarcoding reliably describe zooplankton communities?",
      "url": "https://doi.org/10.1002/ece3.1485",
      "authors": "Emily A. Brown, Frederic J. J. Chain, Teresa J. Crease, Hugh J. MacIsaac, Melania E. Cristescu",
      "year": "2015",
-     "shows": "On mock zooplankton communities, OTU counts at a 3% divergence threshold matched species richness in 59-84% of cases with one individual per species and only 31-63% with several individuals per species."
+     "shows": "On mock zooplankton communities, OTU counts at a 3% divergence threshold matched species richness in 59-84% of cases with one individual per species and only 31-63% with several individuals per species.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     }
    ]
   },
   {
    "id": "zhang2013.2",
-   "text": "Validate the putative species delimited by PTP by integrating additional data (morphological characters, multigene sequence data) within an integrative taxonomy framework, e.g. Using PTP delimitations as initial hypotheses for multilocus coalescent methods such as BP&P.",
+   "text": "Validate the putative species delimited by PTP by integrating additional data (morphological characters, multigene sequence data) within an integrative taxonomy framework, e.g. using PTP delimitations as initial hypotheses for multilocus coalescent methods such as BP&P.",
    "kind": "experimental",
    "tag": "direction",
    "at": "Section 5 (Discussion), p. 2875"
@@ -1725,7 +2010,19 @@
    "text": "Design and evaluate heuristic search strategies for finding the maximum likelihood species delimitation (in PTP, and likewise in GMYC), whose search space grows significantly with additional PTP classes.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 5 (Discussion), p. 2875"
+   "state": "partial",
+   "at": "Section 5 (Discussion), p. 2875",
+   "answer": "Exact quadratic optimization is established for the original two-global-rate PTP model on a fixed rooted binary tree. Multirate PTP and GMYC remain open.",
+   "by": [
+    {
+     "title": "Exact optimization of the original PTP model",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/zhang2013.4-ptp-optimization",
+     "shows": "21 Solution targets and 173 declarations passed local Lean axiom checks. The operation model and Python implementation refinement are handled in the paper. PR #64 remains open.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    }
+   ]
   }
  ],
  "lean4-phylo-placement/mccoy2013": [
@@ -1736,14 +2033,40 @@
    "tag": "problem",
    "state": "partial",
    "at": "Results (Vaginal microbiome), p. 8",
-   "answer": "Rarefaction formulas now exist for the phylogenetic Hill numbers built on phylogenetic entropy and quadratic entropy, two of the other abundance-weighted measures. No published work computes the expectation of BWPD-theta under rarefaction.",
+   "answer": "Rarefaction formulas now exist for the phylogenetic Hill numbers built on phylogenetic entropy and quadratic entropy, two of the other abundance-weighted measures. No published work computes the expectation of BWPD-theta under rarefaction. The accompanying draft derives exact finite hypergeometric sums for BWPD-theta and arbitrary edge-additive split-count scores from uniform labelled-read subsets. It also gives concave-score depth monotonicity, a sharp exponent-one unbiasedness threshold, and a counterexample to universal bias reduction with the exponent. The finite transform is classical; compact fractional-moment formulas and probabilistic placement generation remain outside its scope.",
    "by": [
+    {
+     "title": "Exact covariance under phylogenetic rarefaction",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/mccoy2013.1-bwpd-rarefaction/covariance",
+     "shows": "All ten pinned Lean Solution targets passed for covariance and variance with fixed observed placements and laminar cuts. Source from PR #62.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    },
+    {
+     "title": "Exact rarefaction moments and unbiasedness of balance-weighted phylogenetic diversity",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/mccoy2013.1-bwpd-rarefaction/variants/pr-67",
+     "shows": "Supplement to PR #7 fixed-placement means and PR #62 second moments. The variant gives an exact reusable balance-tail transform, threshold probabilities and endpoint bridge for BWPD and edge-additive scores. Uncertain placement and general nonadditive scores remain open.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    },
+    {
+     "title": "Exact rarefaction of balance-weighted phylogenetic diversity",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/mccoy2013.1-bwpd-rarefaction",
+     "shows": "Exact fixed-size-subset expectation for arbitrary split-count scores; unbiased averages, concave-score downward bias and depth monotonicity; sharp exponent-one unbiasedness criterion, including zero-length edges. The finite sum is classical and the numerical implementation is independently checked, not extracted from Lean.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    },
     {
      "title": "Rarefaction and Extrapolation: Making Fair Comparison of Abundance-Sensitive Phylogenetic Diversity among Multiple Assemblages",
      "url": "https://doi.org/10.1093/sysbio/syw073",
      "authors": "T. C. Hsieh, Anne Chao",
      "year": "2017",
-     "shows": "Derives theoretical formulas and estimators for rarefaction and extrapolation of abundance-sensitive phylogenetic diversity of orders 1 and 2 (transformations of phylogenetic entropy and of quadratic entropy), with bootstrap confidence intervals; BWPD-theta is not treated."
+     "shows": "Derives theoretical formulas and estimators for rarefaction and extrapolation of abundance-sensitive phylogenetic diversity of orders 1 and 2 (transformations of phylogenetic entropy and of quadratic entropy), with bootstrap confidence intervals; BWPD-theta is not treated.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     }
    ]
   },
@@ -1775,7 +2098,17 @@
    "text": "Develop 'length PCA', an alternate formulation using mass differences on either side of each point of the reference tree, which incorporates edge lengths and is not perturbed by taxon sampling levels as edge PCA is.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Discussion (Generalization and limitations), p. 10"
+   "state": "solved",
+   "at": "Discussion (Generalization and limitations), p. 10",
+   "answer": "Implemented by the authors as guppy lpca. The official documentation states that length PCA incorporates the placement-tree structure and is invariant to edge subdivision. The documentation calls the feature experimental; this entry records the existing method, not a claim that its empirical validation is complete.",
+   "by": [
+    {
+     "title": "guppy lpca, pplacer documentation",
+     "url": "https://matsen.github.io/pplacer/generated_rst/guppy_lpca.html",
+     "relation": "resolution",
+     "check": "unchecked"
+    }
+   ]
   }
  ],
  "lean4-phylo-placement/nipperess2013": [
@@ -1789,18 +2122,38 @@
    "answer": "Rarefaction curves for abundance-weighted phylogenetic diversity of orders 1 and 2 are defined from the exact expected phylogenetic entropy and expected quadratic entropy of a rarefied sample. The expected value of qD itself, the nonlinear case the paper singles out, is not derived, and no analytic variance is given; uncertainty is handled by a bootstrap.",
    "by": [
     {
+     "title": "Exact rarefaction moments of realized order-one phylogenetic diversity",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/nipperess2013.1-nonlinear-hill-rarefaction/variants/nipperess2013.1-nonlinear-rarefaction",
+     "shows": "Source from PR #138. See the package for its research claims and scope.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    },
+    {
+     "title": "Exact nonlinear phylogenetic Hill rarefaction",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/nipperess2013.1-nonlinear-hill-rarefaction",
+     "shows": "Source from PR #161. See the package for its research claims and scope.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    },
+    {
      "title": "Rarefaction and Extrapolation: Making Fair Comparison of Abundance-Sensitive Phylogenetic Diversity among Multiple Assemblages",
      "url": "https://doi.org/10.1093/sysbio/syw073",
      "authors": "T. C. Hsieh, Anne Chao",
      "year": "2017",
-     "shows": "Extends rarefaction and extrapolation from Faith's PD to the abundance-sensitive phylogenetic diversity of Chao et al. (orders q = 1 and 2), giving theoretical formulas and estimators; uncertainty is handled by a bootstrap rather than an analytic variance."
+     "shows": "Extends rarefaction and extrapolation from Faith's PD to the abundance-sensitive phylogenetic diversity of Chao et al. (orders q = 1 and 2), giving theoretical formulas and estimators; uncertainty is handled by a bootstrap rather than an analytic variance.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     },
     {
-     "title": "Rarefaction and extrapolation of phylogenetic diversity",
+     "title": "Rarefaction and Extrapolation of Phylogenetic Diversity",
      "url": "https://doi.org/10.1111/2041-210X.12247",
-     "authors": "Anne Chao, Chun-Huo Chiu, T. C. Hsieh, Thomas Davis, David A. Nipperess, Daniel P. Faith",
+     "authors": "Chao et al.",
      "year": "2015",
-     "shows": "Extends the Nipperess-Matsen rarefaction of Faith's PD to extrapolation and coverage-based standardization, and announces the extension to the order-q measures as work in progress."
+     "shows": "Extends the Nipperess-Matsen rarefaction of Faith's PD to extrapolation and coverage-based standardization, and announces the extension to the order-q measures as work in progress.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     }
    ]
   },
@@ -1809,21 +2162,70 @@
    "text": "Study the sensitivity of the PD rarefaction curve to tree shape and to the distribution of individuals among species.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Discussion, p. 571"
+   "state": "partial",
+   "at": "Discussion, p. 571",
+   "by": [
+    {
+     "title": "What a PD rarefaction curve identifies",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/nipperess2013.2-rarefaction-spectrum",
+     "shows": "Source from PR #160. See the package for its research claims and scope.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "nipperess2013.3",
    "text": "Extend the rarefaction formulae for PD to the coverage-based framework of Chao & Jost (2012).",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Discussion, p. 571"
+   "state": "claimed",
+   "at": "Discussion, p. 571",
+   "by": [
+    {
+     "title": "Exact conditional rooted and unrooted PD moments on the Chao–Jost coverage axis",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/nipperess2013.3-coverage-moments",
+     "shows": "With sampling categories attached to all reference marks, the expected-coverage axis allows exact rarefaction means and variances for rooted and unrooted phylogenetic diversity, including interior marks. Randomization between adjacent sample sizes interpolates the moments at intermediate coverage targets.",
+     "draft": true,
+     "relation": "resolution",
+     "check": "unchecked"
+    },
+    {
+     "title": "Coverage‐based rarefaction and extrapolation: standardizing samples by completeness rather than size",
+     "url": "https://doi.org/10.1890/11-1952.1",
+     "authors": "Anne Chao, Lou Jost",
+     "year": "2012",
+     "relation": "partial_answer",
+     "check": "unchecked"
+    },
+    {
+     "title": "Rarefaction and Extrapolation of Phylogenetic Diversity",
+     "url": "https://doi.org/10.1111/2041-210X.12247",
+     "authors": "Chao et al.",
+     "year": "2015",
+     "relation": "partial_answer",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "nipperess2013.4",
    "text": "Extend the rarefaction formulae for PD to the 'unconditional variance' formulation of Colwell et al. (2012).",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Discussion, p. 571"
+   "state": "partial",
+   "at": "Discussion, p. 571",
+   "by": [
+    {
+     "title": "Unconditional PD rarefaction covariance",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/nipperess2013.4-unconditional-rarefaction",
+     "shows": "Source from PR #383. See the package for its research claims and scope.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    }
+   ]
   }
  ],
  "lean4-phylo-placement/obrien2014": [
@@ -1843,14 +2245,14 @@
   },
   {
    "id": "obrien2014.3",
-   "text": "Conjecture: including the joint states of multiple SNPs from a single organism (paired-end or longer reads, i.e. Linkage information) in the model will permit better inference and more elaborate population models, though finding MCMC approaches that mix efficiently over the enlarged parameter space is a methodological challenge.",
+   "text": "Conjecture: including the joint states of multiple SNPs from a single organism (paired-end or longer reads, i.e. linkage information) in the model will permit better inference and more elaborate population models, though finding MCMC approaches that mix efficiently over the enlarged parameter space is a methodological challenge.",
    "kind": "theoretical",
    "tag": "direction",
    "at": "Discussion, p. 936; announced in the Introduction, p. 926"
   },
   {
    "id": "obrien2014.4",
-   "text": "Weaken the assumption that pools are independent, for example by a Gaussian Markov random field prior on the pool distribution determined by the graph of the sampling procedure (e.g. Sampling times).",
+   "text": "Weaken the assumption that pools are independent, for example by a Gaussian Markov random field prior on the pool distribution determined by the graph of the sampling procedure (e.g. sampling times).",
    "kind": "theoretical",
    "tag": "direction",
    "at": "Discussion, p. 936"
@@ -1894,7 +2296,7 @@
   },
   {
    "id": "phylosift.6",
-   "text": "Construct, by large-scale statistical inference (e.g. On more than 1000 microbial genomes), phylogenetic networks that account for duplication, transfer and loss histories, so that all genes can be co-analyzed rather than each gene independently, increasing the sensitivity and power of the statistical tests.",
+   "text": "Construct, by large-scale statistical inference (e.g. on more than 1000 microbial genomes), phylogenetic networks that account for duplication, transfer and loss histories, so that all genes can be co-analyzed rather than each gene independently, increasing the sensitivity and power of the statistical tests.",
    "kind": "theoretical",
    "tag": "direction",
    "at": "Discussion, pp. 22–23"
@@ -1911,11 +2313,13 @@
    "answer": "In the successor pipeline TIPP3, aligning reads with an ensemble of HMMs instead of BLAST gives only a small gain in accuracy, while the BLAST-based variant often keeps a large lead over other profilers on reads with sequencing error or from novel genomes. The HMM step thus accounts for only part of the robustness; local alignment is not tested on its own, and marker-gene filtering and reference size also matter.",
    "by": [
     {
-     "title": "TIPP3 and TIPP3-fast: Improved abundance profiling in metagenomics",
+     "title": "TIPP3 and TIPP3-fast: Improved Abundance Profiling in Metagenomics",
      "url": "https://doi.org/10.1371/journal.pcbi.1012593",
-     "authors": "Chengze Shen, Eleanor Wedell, Mihai Pop, Tandy Warnow",
+     "authors": "Shen et al.",
      "year": "2025",
-     "shows": "In pipeline variants that swap the alignment and placement steps (training data with known and novel genomes, Illumina and PacBio reads), the choice of alignment method makes the largest difference, with ensemble-of-HMMs alignment (WITCH) more accurate than BLAST; TIPP3-fast, which uses BLAST and a faster placement method, is less accurate in the conditions with sequencing error or novel genomes."
+     "shows": "In pipeline variants that swap the alignment and placement steps (training data with known and novel genomes, Illumina and PacBio reads), the choice of alignment method makes the largest difference, with ensemble-of-HMMs alignment (WITCH) more accurate than BLAST; TIPP3-fast, which uses BLAST and a faster placement method, is less accurate in the conditions with sequencing error or novel genomes.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     }
    ]
   },
@@ -1931,7 +2335,18 @@
    "text": "Develop more sophisticated techniques to combine the abundance distributions estimated for each marker gene, instead of pooling all reads for all markers into one set.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 5 (Discussion), p. 3554"
+   "state": "partial",
+   "at": "Section 5 (Discussion), p. 3554",
+   "by": [
+    {
+     "title": "Robust aggregation of incomplete marker profiles",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/tipp.3-robust-marker-aggregation",
+     "shows": "Source from PR #121. See the package for its research claims and scope.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    }
+   ]
   }
  ],
  "lean4-phylo-placement/chao2015": [
@@ -1990,7 +2405,7 @@
   },
   {
    "id": "wang2017.3",
-   "text": "Incorporate the branch lengths of the phylogeny, not only its topology (e.g. By weighting each internal node's log-likelihood component by a biologically meaningful summary of its child branch lengths, or by a new model with new inference algorithms), while keeping robustness against tree misspecification.",
+   "text": "Incorporate the branch lengths of the phylogeny, not only its topology (e.g. by weighting each internal node's log-likelihood component by a biologically meaningful summary of its child branch lengths, or by a new model with new inference algorithms), while keeping robustness against tree misspecification.",
    "kind": "theoretical",
    "tag": "direction",
    "at": "Section 7 (Discussion), pp. 8–9"
@@ -2050,7 +2465,7 @@
  "lean4-phylo-placement/washburne2017": [
   {
    "id": "washburne2017.1",
-   "text": "Employ phylofactorization with other objective functions, e.g. Weighting edges by distance from the tips to identify basal lineages, or increasing with edge length to reflect that the probability of a trait arising grows with elapsed time.",
+   "text": "Employ phylofactorization with other objective functions, e.g. weighting edges by distance from the tips to identify basal lineages, or increasing with edge length to reflect that the probability of a trait arising grows with elapsed time.",
    "kind": "theoretical",
    "tag": "direction",
    "at": "Discussion, 'Future work', p. 18"
@@ -2081,7 +2496,18 @@
    "text": "Allow simultaneous rather than sequential (greedy) inference of ILR basis elements, since the greedy set of factors may explain less variation than an alternative set; possibly by running many replicates of a stochastic greedy algorithm.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Discussion, 'Future work', p. 19"
+   "state": "partial",
+   "at": "Discussion, 'Future work', p. 19",
+   "by": [
+    {
+     "title": "Simultaneous phylofactorization: exact variance reduction and a hardness boundary",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/washburne2017.5-simultaneous-factors",
+     "shows": "Source from PR #149. See the package for its research claims and scope.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "washburne2017.6",
@@ -2315,11 +2741,13 @@
    "answer": "In the successor pipeline TIPP3, alignment followed by phylogenetic placement often keeps a large accuracy lead on novel genomes over other profilers, including k-mer methods given the same marker-gene reads, and replacing likelihood placement by distance-based or alignment-free placement lowers accuracy. Aligning with an ensemble of HMMs instead of BLAST adds little. Distant homology detection is not tested directly, and reference size and marker-gene choice also matter.",
    "by": [
     {
-     "title": "TIPP3 and TIPP3-fast: Improved abundance profiling in metagenomics",
+     "title": "TIPP3 and TIPP3-fast: Improved Abundance Profiling in Metagenomics",
      "url": "https://doi.org/10.1371/journal.pcbi.1012593",
-     "authors": "Chengze Shen, Eleanor Wedell, Mihai Pop, Tandy Warnow",
+     "authors": "Shen et al.",
      "year": "2025",
-     "shows": "Replacing the ensemble-of-HMMs alignment (WITCH) by BLAST, or the likelihood placement by faster placement methods, reduces accuracy, mostly in the hard conditions (novel genomes, sequencing error); the authors attribute the accuracy advantage also to marker-gene filtering and to larger reference packages."
+     "shows": "Replacing the ensemble-of-HMMs alignment (WITCH) by BLAST, or the likelihood placement by faster placement methods, reduces accuracy, mostly in the hard conditions (novel genomes, sequencing error); the authors attribute the accuracy advantage also to marker-gene filtering and to larger reference packages.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     }
    ]
   },

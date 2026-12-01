@@ -10,18 +10,22 @@
    "answer": "There are now statistically consistent ways to combine gene trees under the multispecies coalescent and computable means and medians in tree space, but no single best way of combining them is established.",
    "by": [
     {
-     "title": "ASTRAL: genome-scale coalescent-based species tree estimation",
+     "title": "ASTRAL: Genome-Scale Coalescent-Based Species Tree Estimation",
      "url": "https://doi.org/10.1093/bioinformatics/btu462",
-     "authors": "S. Mirarab, R. Reaz, Md. S. Bayzid, T. Zimmermann, M. S. Swenson, T. Warnow",
+     "authors": "Mirarab et al.",
      "year": "2014",
-     "shows": "Gives a method that combines many gene trees into a species tree and is statistically consistent under the multispecies coalescent."
+     "shows": "Gives a method that combines many gene trees into a species tree and is statistically consistent under the multispecies coalescent.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     },
     {
      "title": "Computing Medians and Means in Hadamard Spaces",
      "url": "https://doi.org/10.1137/140953393",
-     "authors": "Miroslav Bačák",
+     "authors": "Bačák",
      "year": "2014",
-     "shows": "Gives provably convergent algorithms for the median and the Fréchet mean of a set of trees in the tree space of this paper, so trees from many genes can be averaged in that space."
+     "shows": "Gives provably convergent algorithms for the median and the Fréchet mean of a set of trees in the tree space of this paper, so trees from many genes can be averaged in that space.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     }
    ]
   },
@@ -30,14 +34,38 @@
    "text": "Compare the consensus rules used to average trees (majority rule, strict consensus, Bayesian combination) in the geometric setting of tree space.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Motivation, p. 737"
+   "state": "partial",
+   "at": "Motivation, p. 737",
+   "answer": "The package gives an exact BHV Fréchet mean formula when every observed split-conflict component is complete multipartite. Arbitrary conflicts and the wider comparison with strict, majority, and Bayesian consensus remain open.",
+   "by": [
+    {
+     "title": "Exact BHV geometric consensus on multipartite split-conflict components",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/billera2001.2-consensus-cliques",
+     "shows": "Partial answer to billera2001.2: closed-form global BHV means for arbitrary-size samples whose observed conflict components are complete multipartite. Rational clique specialization, exact algebraic page norms, recognition, and robustness. Geometric realization in the manuscript and 28 locally verified Lean targets.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "billera2001.3",
    "text": "Map a probability measure onto tree space so as to obtain isocontours that determine confidence regions around an estimated tree.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Motivation, p. 738; Section 4.4, Remark (2), p. 761"
+   "state": "partial",
+   "at": "Motivation, p. 738; Section 4.4, Remark (2), p. 761",
+   "answer": "The draft gives exact confidence and topology certificates for iid BHV trees on a prescribed complete-multipartite split universe with known population radial bounds. All 22 Lean targets passed. The probability and metric realization are in the manuscript.",
+   "by": [
+    {
+     "title": "Finite-sample confidence regions for multipartite BHV means",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/billera2001.3-finite-sample-confidence",
+     "shows": "Partial solution to billera2001.3 under a prespecified complete-multipartite split universe and known population radial bounds. All 22 Lean targets for deterministic page-switch, margin, radius and contamination certificates passed the pinned build and standard axiom audit. The stochastic and metric arguments are in the paper.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    }
+   ]
   }
  ],
  "lean4-phylo-geometry/amenta2007": [
@@ -46,7 +74,27 @@
    "text": "Find tighter bounds on the Billera–Holmes–Vogtmann geodesic distance than the linear-time lower and upper bounds (within a factor √2), while keeping an efficient running time.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 7 (Conclusion and future work), p. 65"
+   "state": "partial",
+   "at": "Section 7 (Conclusion and future work), p. 65",
+   "answer": "Owen and Provan (2011) give exact polynomial-time BHV geodesic computation. This does not establish a uniformly improved linear-time worst-case approximation. A separate convex-optimization extension is outside the submitted Lean scope. Lean verifies allocation and partial-flow bounds from the stated chain model, their dual certificates and the finite gap example. The manuscript gives remaining algorithmic details.",
+   "by": [
+    {
+     "title": "Certified geodesic bounds from incomplete incompatibility flows",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/amenta2007.1-certified-geodesic-bounds",
+     "shows": "An explicit Euclidean map gives lower certificates for the intrinsic metric of finite nonnegative compatibility orthant spaces. The proof starts from compatible orthant segments and an infimum of finite path lengths; it does not assume the desired metric inequality. Two energy allocations on incompatible axis pairs, subject to row and column capacities, yield the squared lower bound baseline + 2 sum sqrt(x_ij) sqrt(y_ij). A specialization to incomplete normalized flows gives an exact squared interval-width identity, monotonicity, a sharp missing-flow coefficient, and a safe relative stopping test. The pinned Lean build and axiom audit passed.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    },
+    {
+     "title": "A Fast Algorithm for Computing Geodesic Distances in Tree Space",
+     "url": "https://doi.org/10.1109/TCBB.2010.3",
+     "authors": "Owen, Provan",
+     "year": "2011",
+     "relation": "partial_answer",
+     "check": "unchecked"
+    }
+   ]
   }
  ],
  "lean4-phylo-geometry/kupczok2008": [
@@ -62,9 +110,11 @@
     {
      "title": "A Fast Algorithm for Computing Geodesic Distances in Tree Space",
      "url": "https://doi.org/10.1109/TCBB.2010.3",
-     "authors": "Megan Owen, J. Scott Provan",
+     "authors": "Owen, Provan",
      "year": "2011",
-     "shows": "Gives a polynomial-time algorithm for the geodesic and geodesic distance between two trees in Billera-Holmes-Vogtmann tree space, so the problem is not NP-hard unless P = NP."
+     "shows": "Gives a polynomial-time algorithm for the geodesic and geodesic distance between two trees in Billera-Holmes-Vogtmann tree space, so the problem is not NP-hard unless P = NP.",
+     "relation": "resolution",
+     "check": "unchecked"
     }
    ]
   },
@@ -73,16 +123,26 @@
    "text": "Find a closed formula, or a method avoiding a search over the whole tree space, for the median tree of a set of trees under the geodesic distance.",
    "kind": "theoretical",
    "tag": "problem",
-   "state": "partial",
+   "state": "claimed",
    "at": "Section 5 (Discussion), p. 589",
-   "answer": "Median trees under the geodesic distance can be approximated by a provably convergent algorithm; no closed formula or exact finite algorithm is known.",
+   "answer": "An exact finite method uses clipping to the input split box, one polynomial-size global mixed-integer conic formulation and rational-input real algebraic optimization. Topology enumeration is implicit; no polynomial-time guarantee or closed radical formula is claimed. The earlier convergent approximation remains credited literature. The complete exact-method result is unpublished and claimed.",
    "by": [
+    {
+     "title": "An exact global conic formulation for BHV medians",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/kupczok2008.2-book-median-reduction",
+     "shows": "Status: Claimed. Full-scope exact-method answer to kupczok2008.2: a polynomial-size global mixed-integer SOCP for arbitrary fixed-leaf-set BHV samples, a finite exact real-algebraic backend, exact global certificates, and a retained two-program orthant-book acceleration. No polynomial runtime or exact floating-point optimizer is claimed.",
+     "draft": true,
+     "relation": "resolution",
+     "check": "unchecked"
+    },
     {
      "title": "Computing Medians and Means in Hadamard Spaces",
      "url": "https://doi.org/10.1137/140953393",
-     "authors": "Miroslav Bačák",
+     "authors": "Bačák",
      "year": "2014",
-     "shows": "Proves that a splitting proximal point algorithm converges to the geometric median of finitely many points in a Hadamard space and applies it, with the Owen-Provan geodesic algorithm, to compute median trees in tree space without searching the whole space."
+     "shows": "Proves that a splitting proximal point algorithm converges to the geometric median of finitely many points in a Hadamard space and applies it, with the Owen-Provan geodesic algorithm, to compute median trees in tree space without searching the whole space.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     }
    ]
   }
@@ -93,7 +153,42 @@
    "text": "Use the geodesic framework to compute centroids of sets of trees as points of minimum sum of squared distances, which could give a more direct and efficient way of computing centroids than the iterative midpoint construction of Billera et al.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 5 (Conclusion), p. 12"
+   "state": "partial",
+   "at": "Section 5 (Conclusion), p. 12",
+   "answer": "Later work gives convergent and fixed-orthant BHV mean algorithms. A vertex cover of size k in the input-split incompatibility graph reduces global optimization to at most 2^k polynomial-size SOCPs. General unparameterized exact polynomial complexity remains unresolved. Lean verifies the timed-path construction, support conditions, conic upper bound and finite centroid certificates for the stated orthants. The manuscript specifies the remaining optimization and algorithmic steps.",
+   "by": [
+    {
+     "title": "A conic formulation and vertex-cover reduction for BHV Frechet means",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/owen2011-fast.1-orthant-socp-centroids",
+     "shows": "Verified Lean proofs for a zero-safe conic upper distance certificate, proper-support conversion, coordinate-deletion contraction, and a cover of all input-supported trees by at most 2^k closed orthants. The exact epigraph converse explicitly takes a classical geodesic support witness and its published distance formula.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    },
+    {
+     "title": "Computing Medians and Means in Hadamard Spaces",
+     "url": "https://doi.org/10.1137/140953393",
+     "authors": "Bačák",
+     "year": "2014",
+     "relation": "partial_answer",
+     "check": "unchecked"
+    },
+    {
+     "title": "Polyhedral Computational Geometry for Averaging Metric Phylogenetic Trees",
+     "url": "https://doi.org/10.1016/j.aam.2015.04.002",
+     "authors": "Miller, Owen, Provan",
+     "year": "2015",
+     "relation": "partial_answer",
+     "check": "unchecked"
+    },
+    {
+     "title": "Relative optimality conditions and algorithms for treespace Frechet means",
+     "url": "https://doi.org/10.1137/15M1050914",
+     "year": "2018",
+     "relation": "partial_answer",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "owen2011-fast.2",
@@ -123,16 +218,20 @@
     {
      "title": "Confidence Sets for Phylogenetic Trees",
      "url": "https://doi.org/10.1080/01621459.2017.1395342",
-     "authors": "Amy Willis",
+     "authors": "Willis",
      "year": "2019",
-     "shows": "Constructs confidence sets for the Fréchet mean of a distribution of trees in Billera-Holmes-Vogtmann tree space."
+     "shows": "Constructs confidence sets for the Fréchet mean of a distribution of trees in Billera-Holmes-Vogtmann tree space.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     },
     {
-     "title": "Central limit theorems for Fréchet means in the space of phylogenetic trees",
-     "url": "https://doi.org/10.1214/ejp.v18-2201",
-     "authors": "Dennis Barden, Huiling Le, Megan Owen",
+     "title": "Central Limit Theorems for Fréchet Means in the Space of Phylogenetic Trees",
+     "url": "https://doi.org/10.1214/EJP.v18-2201",
+     "authors": "Barden, Le, Owen",
      "year": "2013",
-     "shows": "Derives the limiting distributions of sample Fréchet means of trees (for four leaves), the basis for asymptotic inference on sets of trees."
+     "shows": "Derives the limiting distributions of sample Fréchet means of trees (for four leaves), the basis for asymptotic inference on sets of trees.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     }
    ]
   },
@@ -150,7 +249,9 @@
      "url": "https://doi.org/10.1007/s00454-019-00154-2",
      "authors": "Koyo Hayashi",
      "year": "2021",
-     "shows": "Gives a polynomial-time algorithm for shortest paths in any CAT(0) cubical complex, a class of orthant-type obstacle spaces containing the subspaces treated in this paper."
+     "shows": "Gives a polynomial-time algorithm for shortest paths in any CAT(0) cubical complex, a class of orthant-type obstacle spaces containing the subspaces treated in this paper.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     }
    ]
   }
@@ -168,7 +269,18 @@
    "text": "What parameterisation should be used for coalescent models and for birth-death models, and must they differ; as a first step, are the coalescent and birth-death priors continuous in tau-space and t-space, and can the distance between two trees be a simple function of their prior probabilities?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6, Problem 15, p. 208"
+   "state": "partial",
+   "at": "Section 6, Problem 15, p. 208",
+   "by": [
+    {
+     "title": "Continuous time-tree priors with prescribed topology probabilities",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/gavryushkin2016.2-prior-continuity",
+     "shows": "Source from PR #293. See the package for its research claims and scope.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "gavryushkin2016.3",
@@ -182,7 +294,18 @@
    "text": "Is there an efficient (in any sense) algorithm for computing shortest paths between trees in t-space, a question also important for CAT(0) simplicial complexes in general?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6, Problem 16, p. 208"
+   "state": "partial",
+   "at": "Section 6, Problem 16, p. 208",
+   "by": [
+    {
+     "title": "Exact Euclidean time-tree geodesics from spectral flag certificates",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/gavryushkin2016.4-apartment-geodesics",
+     "shows": "Source from PR #307. See the package for its research claims and scope.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "gavryushkin2016.5",
@@ -196,21 +319,54 @@
    "text": "For the uniform measure mu_n of pairs of trees on n taxa whose geodesic is a cone path, what is its value in BHV space, tau-space and t-space, does the sequence converge, and what is its limit and its meaning?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6, Problem 17, p. 208"
+   "state": "partial",
+   "at": "Section 6, Problem 17, p. 208",
+   "by": [
+    {
+     "title": "Partial: cone geodesics tend to probability one in τ-space",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/gavryushkin2016.6-tau-cone-limit",
+     "shows": "Source from PR #316. See the package for its research claims and scope.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "gavryushkin2016.7",
    "text": "Extend t-space and its results from ultrametric trees to all time-trees and to sampled ancestor trees, and settle the efficiency of computation there.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 1, p. 198; Section 6, pp. 207-208"
+   "state": "partial",
+   "at": "Section 1, p. 198; Section 6, pp. 207-208",
+   "by": [
+    {
+     "title": "Dated time trees: exact product geometry and nearest projections",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/gavryushkin2016.7-dated-projection",
+     "shows": "Source from PR #455. See the package for its research claims and scope.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "gavryushkin2016.8",
-   "text": "Investigate in more detail why t-space geodesics often follow NNI-paths but not necessarily shortest NNI-paths (e.g. Between caterpillar trees).",
+   "text": "Investigate in more detail why t-space geodesics often follow NNI-paths but not necessarily shortest NNI-paths (e.g. between caterpillar trees).",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 5.2, p. 207"
+   "state": "partial",
+   "at": "Section 5.2, p. 207",
+   "by": [
+    {
+     "title": "Partial: a robust linear gap between t-geodesic itineraries and ordinary NNI",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/gavryushkin2016.8-geodesic-nni-gap",
+     "shows": "Source from PR #465. See the package for its research claims and scope.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "gavryushkin2016.9",
@@ -233,21 +389,104 @@
    "text": "Are geodesic triangles in orthant spaces always closed?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 3 (Geodesic triangles), Problem 9, p. 2022"
+   "state": "partial",
+   "at": "Section 3 (Geodesic triangles), Problem 9, p. 2022",
+   "answer": "The draft proves closedness and compactness for the entire geodesic hull of any finite sample in an arbitrary-dimensional Euclidean open book R^d times a k-ray star. Each page hull has an exact finite generator description using original samples and pairwise spine crossings. Lean verifies the exact page hulls of finite samples in Euclidean open books and the associated finite membership and closure certificates.",
+   "by": [
+    {
+     "title": "Finite geodesic hulls in open books of arbitrary dimension",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/lin2017.1-open-book-hulls",
+     "shows": "An exact finite generator formula for the geodesic convex hull of any finite sample in R^d times a k-ray star, with arbitrary d and k. The common spine is generated by original spine points and pairwise cross-page sample crossings. The project proves finite iteration bounds, a quadratic generator count, LP membership, and compactness. It addresses a restricted subclass of lin2017.1-3, not general orthant-space closure.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    },
+    {
+     "title": "Maximum likelihood estimation of log-concave densities on tree space",
+     "url": "https://doi.org/10.1007/s11222-024-10400-0",
+     "authors": "Takazawa, Sei",
+     "year": "2024",
+     "relation": "partial_answer",
+     "check": "unchecked"
+    },
+    {
+     "title": "Shortest paths and convex hulls in 2D complexes with non-positive curvature",
+     "url": "https://doi.org/10.1016/j.comgeo.2020.101626",
+     "year": "2020",
+     "relation": "partial_answer",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "lin2017.2",
    "text": "If geodesic triangles are always closed, is each geodesic polytope T a polyhedral complex with cells T_σ = T ∩ O_σ?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 3 (Geodesic triangles), after Problem 9, p. 2022"
+   "state": "partial",
+   "at": "Section 3 (Geodesic triangles), after Problem 9, p. 2022",
+   "answer": "For every finite sample in R^d times a k-ray star, the draft identifies each page cell as a finite ordinary convex hull and the common spine as a shared face, yielding a compact polyhedral complex in arbitrary dimension. This restricted-class characterization does not settle general orthant spaces; Lean is source-reviewed and uncompiled.",
+   "by": [
+    {
+     "title": "Finite geodesic hulls in open books of arbitrary dimension",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/lin2017.1-open-book-hulls",
+     "shows": "An exact finite generator formula for the geodesic convex hull of any finite sample in R^d times a k-ray star, with arbitrary d and k. The common spine is generated by original spine points and pairwise cross-page sample crossings. The project proves finite iteration bounds, a quadratic generator count, LP membership, and compactness. It addresses a restricted subclass of lin2017.1-3, not general orthant-space closure.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    },
+    {
+     "title": "Maximum likelihood estimation of log-concave densities on tree space",
+     "url": "https://doi.org/10.1007/s11222-024-10400-0",
+     "authors": "Takazawa, Sei",
+     "year": "2024",
+     "relation": "partial_answer",
+     "check": "unchecked"
+    },
+    {
+     "title": "Sticky Central Limit Theorems on Open Books",
+     "url": "https://doi.org/10.1214/12-AAP899",
+     "authors": "Hotz et al.",
+     "year": "2013",
+     "relation": "partial_answer",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "lin2017.3",
    "text": "Does the iterated computation of geodesics of Lemma 8, which approximates geodesic polytopes, converge?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 3 (Geodesic triangles), after Lemma 8, p. 2022"
+   "state": "partial",
+   "at": "Section 3 (Geodesic triangles), after Lemma 8, p. 2022",
+   "answer": "In every Euclidean open book R^d times a k-ray star, the iterated union of all geodesics from an m-point sample reaches the exact hull after at most min(d+3,1+m+m^2) rounds. This is finite termination for one branching factor, not a general orthant-space convergence theorem. The Lean draft is source-reviewed and uncompiled.",
+   "by": [
+    {
+     "title": "Finite geodesic hulls in open books of arbitrary dimension",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/lin2017.1-open-book-hulls",
+     "shows": "An exact finite generator formula for the geodesic convex hull of any finite sample in R^d times a k-ray star, with arbitrary d and k. The common spine is generated by original spine points and pairwise cross-page sample crossings. The project proves finite iteration bounds, a quadratic generator count, LP membership, and compactness. It addresses a restricted subclass of lin2017.1-3, not general orthant-space closure.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    },
+    {
+     "title": "Maximum likelihood estimation of log-concave densities on tree space",
+     "url": "https://doi.org/10.1007/s11222-024-10400-0",
+     "authors": "Takazawa, Sei",
+     "year": "2024",
+     "relation": "partial_answer",
+     "check": "unchecked"
+    },
+    {
+     "title": "Sticky Central Limit Theorems on Open Books",
+     "url": "https://doi.org/10.1214/12-AAP899",
+     "authors": "Hotz et al.",
+     "year": "2013",
+     "relation": "partial_answer",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "lin2017.4",
@@ -261,13 +500,24 @@
    "text": "Develop the numerical computation of tropical regression planes (optimization problem (21) over the Dressian or tropical Grassmannian), using the blue rule as a subroutine, as a tropical analogue of principal component analysis in tree space.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 6 (Toward tropical statistics), after Example 29, p. 2036"
+   "state": "partial",
+   "at": "Section 6 (Toward tropical statistics), after Example 29, p. 2036",
+   "by": [
+    {
+     "title": "Hitting Set inside sum-distance tropical hyperplane regression",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/lin2017.5-hyperplane-hardness",
+     "shows": "Source from PR #180. See the package for its research claims and scope.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    }
+   ]
   }
  ],
  "lean4-phylo-geometry/sturm2003": [
   {
    "id": "sturm2003.1",
-   "text": "Find a way, other than the inductive mean value S_n, of defining mean values of i.i.d. Random variables in a global NPC space that converges to a point characterized extrinsically (such as the minimizer of z ↦ E d²(z, Y₁)); none is known to the author.",
+   "text": "Find a way, other than the inductive mean value S_n, of defining mean values of i.i.d. random variables in a global NPC space that converges to a point characterized extrinsically (such as the minimizer of z ↦ E d²(z, Y₁)); none is known to the author.",
    "kind": "theoretical",
    "tag": "problem",
    "state": "partial",
@@ -279,14 +529,18 @@
      "url": "https://doi.org/10.1007/s00526-015-0837-y",
      "authors": "Ohta, Pálfia",
      "year": "2015",
-     "shows": "Proves that the resolvent iteration S_{k+1} = J_{λ_k}^{f_k}(S_k) for i.i.d. convex functions f_k converges almost surely to the minimizer of the expected function for any step sizes λ_k → 0 with Σλ_k = ∞, so with f_k = d²(·,Y_k) it gives schemes other than Sturm's S_n that converge to the barycenter (bounded support)."
+     "shows": "Proves that the resolvent iteration S_{k+1} = J_{λ_k}^{f_k}(S_k) for i.i.d. convex functions f_k converges almost surely to the minimizer of the expected function for any step sizes λ_k → 0 with Σλ_k = ∞, so with f_k = d²(·,Y_k) it gives schemes other than Sturm's S_n that converge to the barycenter (bounded support).",
+     "relation": "partial_answer",
+     "check": "unchecked"
     },
     {
      "title": "Law of large numbers for weighted inductive means in a Hadamard space",
      "url": "https://doi.org/10.1002/mana.201600504",
      "authors": "Choi, Heo, Ji",
      "year": "2017",
-     "shows": "Proves a law of large numbers in Hadamard spaces for weighted inductive means, a weighted generalisation of Sturm's S_n."
+     "shows": "Proves a law of large numbers in Hadamard spaces for weighted inductive means, a weighted generalisation of Sturm's S_n.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     }
    ]
   }
@@ -315,14 +569,18 @@
      "url": "https://doi.org/10.1214/EJP.v20-3887",
      "authors": "Huckemann, Mattingly, Miller, Nolen",
      "year": "2015",
-     "shows": "Derives the limit law of barycenters on a planar cone of angle larger than 2π (a point of concentrated negative curvature), with fully sticky, partly sticky and nonsticky cases, and proposes a topological definition of stickiness for general metric spaces."
+     "shows": "Derives the limit law of barycenters on a planar cone of angle larger than 2π (a point of concentrated negative curvature), with fully sticky, partly sticky and nonsticky cases, and proposes a topological definition of stickiness for general metric spaces.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     },
     {
      "title": "Sticky flavors",
      "url": "https://doi.org/10.1007/s10463-026-01008-4",
      "authors": "Lammers, Van, Huckemann",
      "year": "2026",
-     "shows": "Relates several notions of stickiness of Fréchet means on CAT(κ) spaces, proving their equivalence there, and rules stickiness out on sufficiently regular spaces such as manifolds with curvature bounds."
+     "shows": "Relates several notions of stickiness of Fréchet means on CAT(κ) spaces, proving their equivalence there, and rules stickiness out on sufficiently regular spaces such as manifolds with curvature bounds.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     }
    ]
   },
@@ -349,14 +607,18 @@
      "url": "https://doi.org/10.1007/s11263-005-3222-z",
      "authors": "Pennec, Fillard, Ayache",
      "year": "2006",
-     "shows": "Gives the exponential and logarithm maps of the affine-invariant metric on symmetric positive definite matrices in closed form, so the geodesic from A to B is A^{1/2}(A^{-1/2}BA^{-1/2})^t A^{1/2}, computable with a few eigendecompositions."
+     "shows": "Gives the exponential and logarithm maps of the affine-invariant metric on symmetric positive definite matrices in closed form, so the geodesic from A to B is A^{1/2}(A^{-1/2}BA^{-1/2})^t A^{1/2}, computable with a few eigendecompositions.",
+     "relation": "resolution",
+     "check": "unchecked"
     },
     {
      "title": "Matrix geometric means based on shuffled inductive sequences",
      "url": "https://doi.org/10.1016/j.laa.2017.05.036",
      "authors": "Massart, Hendrickx, Absil",
      "year": "2018",
-     "shows": "Computes Karcher means of positive definite matrices with inductive sequences of weighted geometric means A #_t B, the closed-form geodesic points, following Bačák's and Sturm's schemes."
+     "shows": "Computes Karcher means of positive definite matrices with inductive sequences of weighted geometric means A #_t B, the closed-form geodesic points, following Bačák's and Sturm's schemes.",
+     "relation": "resolution",
+     "check": "unchecked"
     }
    ]
   },
@@ -374,14 +636,18 @@
      "url": "https://arxiv.org/abs/2609.06455",
      "authors": "Goodwin",
      "year": "2026",
-     "shows": "Constructs, from a Euclidean cone over an inductively built CAT(1) metric graph, a Hadamard space in which the closed convex hull of three points is not compact."
+     "shows": "Constructs, from a Euclidean cone over an inductively built CAT(1) metric graph, a Hadamard space in which the closed convex hull of three points is not compact.",
+     "relation": "resolution",
+     "check": "unchecked"
     },
     {
      "title": "Non-compact convex hulls in CAT(0) spaces revisited",
      "url": "https://arxiv.org/abs/2609.12189",
      "authors": "Lytchak",
      "year": "2026",
-     "shows": "Gives a simplified self-contained construction of a two-dimensional CAT(0) Euclidean cone where the convex hull of three points contains a neighbourhood of the tip, so its closure is not compact."
+     "shows": "Gives a simplified self-contained construction of a two-dimensional CAT(0) Euclidean cone where the convex hull of three points contains a neighbourhood of the tip, so its closure is not compact.",
+     "relation": "resolution",
+     "check": "unchecked"
     }
    ]
   }
@@ -401,14 +667,46 @@
    "text": "Can the hypersurfaces bounding vistal cells in global NPC cubical complexes have components of arbitrarily high degree?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 3, Example 3.2, p. 64"
+   "state": "claimed",
+   "at": "Section 3, Example 3.2, p. 64",
+   "answer": "Vistal cell boundary components can have arbitrarily high algebraic degree. The manuscript constructs global CAT(0) cubical corridors with nested-radical boundaries whose component degrees grow as powers of two.",
+   "by": [
+    {
+     "title": "Exponential degree of vistal boundaries",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/miller2015.1-vistal-degree",
+     "shows": "Claimed full resolution of miller2015.1. A fixed rational source in a CAT(0) complex of d maximal unit cubes, of maximum dimension d, has a genuine vistal boundary with irreducible height degree 2^(d-2), for every d at least 3. Compiled Lean certificates cover the concrete cube attachments, radial folds and reverse path, exact edge minimum, and actual rational-function/AdjoinRoot field tower.",
+     "draft": true,
+     "relation": "resolution",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "miller2015.2",
    "text": "Use the stopping parameters K, N and ε of Sturm's algorithm, with Sturm's result, to set confidence intervals on the distance between the approximate and the true mean tree, a more sophisticated statistical analysis not undertaken in the paper.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 2.2, Remark 2.6, p. 63"
+   "state": "claimed",
+   "at": "Section 2.2, Remark 2.6, p. 63",
+   "answer": "A direct application of Brunel–Serres’s published concentration gives an anytime confidence radius for the original stability-window stop. The package also gives a sharp deterministic error certificate for the finite-input mean using the realized aggregation gap and a coupling cost.",
+   "by": [
+    {
+     "title": "Concentration of empirical barycenters in metric spaces",
+     "url": "https://proceedings.mlr.press/v237/brunel24a/brunel24a.pdf",
+     "authors": "Victor-Emmanuel Brunel, Jordan Serres",
+     "year": "2024",
+     "relation": "resolution",
+     "check": "unchecked"
+    },
+    {
+     "title": "Sharp pathwise error certificates for finite Fréchet means",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/miller2015.2-certified-stopping",
+     "shows": "A locally verified Lean development for a sharp deterministic stopping certificate for finite weighted Fréchet means in CAT(0) geometry. A recursive quadratic credit and any explicit finite coupling yield the radius (w + sqrt(w^2 + 2g))/2. The development includes weighted merge trees, the actual sequential recursion, exact tolerance tests, outward bounds, and realizing sharp tripod and line examples with optimal transport.",
+     "draft": true,
+     "relation": "extension",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "miller2015.3",
@@ -431,21 +729,27 @@
      "url": "https://doi.org/10.1112/plms.12149",
      "authors": "Barden, Le",
      "year": "2018",
-     "shows": "Theorem 3 gives necessary and sufficient conditions, through directional limits of the logarithm map, for a point in a stratum of any positive co-dimension of an orthant space (including BHV tree space) to be the Fréchet mean."
+     "shows": "Theorem 3 gives necessary and sufficient conditions, through directional limits of the logarithm map, for a point in a stratum of any positive co-dimension of an orthant space (including BHV tree space) to be the Fréchet mean.",
+     "relation": "resolution",
+     "check": "unchecked"
     },
     {
      "title": "Relative Optimality Conditions and Algorithms for Treespace Fréchet Means",
      "url": "https://doi.org/10.1137/15M1050914",
      "authors": "Skwerer, Provan, Marron",
      "year": "2018",
-     "shows": "Decomposes directional derivatives of the Fréchet function along geodesics and proves recursive necessary and sufficient optimality conditions (Theorem 4.5) for a boundary point to minimize it over an orthant, with an algorithm to verify them where the gradient does not exist."
+     "shows": "Decomposes directional derivatives of the Fréchet function along geodesics and proves recursive necessary and sufficient optimality conditions (Theorem 4.5) for a boundary point to minimize it over an orthant, with an algorithm to verify them where the gradient does not exist.",
+     "relation": "resolution",
+     "check": "unchecked"
     },
     {
      "title": "Properties for the Fréchet mean in Billera-Holmes-Vogtmann treespace",
      "url": "https://doi.org/10.1016/j.aam.2020.102072",
      "authors": "Anaya, Anipchenko-Ulaj, Ashfaq, Chiu, Kaiser, Ohsawa, Owen, Pavlechko, St. John, Suleria, Thompson, Yap",
      "year": "2020",
-     "shows": "Gives necessary and sufficient conditions, as inequalities on edge weights, for an edge to be in the Fréchet mean, which locate the orthant containing the mean."
+     "shows": "Gives necessary and sufficient conditions, as inequalities on edge weights, for an edge to be in the Fréchet mean, which locate the orthant containing the mean.",
+     "relation": "resolution",
+     "check": "unchecked"
     }
    ]
   },
@@ -461,7 +765,18 @@
    "text": "Is the topology of the species tree always a refinement of the topology of the Fréchet mean of the gene trees, i.e., does stickiness only collapse edges of the mean without adding extraneous ones?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5, Example 5.5, p. 85"
+   "state": "partial",
+   "at": "Section 5, Example 5.5, p. 85",
+   "by": [
+    {
+     "title": "Symmetry forces refinement of gene-tree means",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/miller2015.6-symmetric-mean-refinement",
+     "shows": "Source from PR #147. See the package for its research claims and scope.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "miller2015.7",
@@ -514,14 +829,18 @@
      "url": "https://doi.org/10.1112/plms.12149",
      "authors": "Barden, Le",
      "year": "2018",
-     "shows": "Theorem 4 identifies, under regularity assumptions and assuming the rescaled sample means converge in distribution, the limit law on parts of the tangent cone when the true Fréchet mean lies in a stratum of any positive co-dimension, including co-dimension two or more."
+     "shows": "Theorem 4 identifies, under regularity assumptions and assuming the rescaled sample means converge in distribution, the limit law on parts of the tangent cone when the true Fréchet mean lies in a stratum of any positive co-dimension, including co-dimension two or more.",
+     "relation": "resolution",
+     "check": "unchecked"
     },
     {
      "title": "A central limit theorem for random tangent fields on stratified spaces",
      "url": "https://arxiv.org/abs/2311.09454",
      "authors": "Mattingly, Miller, Tran",
      "year": "2023",
-     "shows": "Proves that random tangent fields encoding the variation of empirical Fréchet means on stratified spaces of curvature bounded above converge to a Gaussian field, as groundwork for CLTs for the means themselves."
+     "shows": "Proves that random tangent fields encoding the variation of empirical Fréchet means on stratified spaces of curvature bounded above converge to a Gaussian field, as groundwork for CLTs for the means themselves.",
+     "relation": "resolution",
+     "check": "unchecked"
     }
    ]
   }
@@ -546,7 +865,18 @@
    "text": "Conjecture: the uncertainty in each estimated tree used as a data point can be incorporated into the confidence-set procedure through the statistical framework of meta-analysis.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 7.2 (Extension to Incorporate Tree Uncertainty), p. 242"
+   "state": "partial",
+   "at": "Section 7.2 (Extension to Incorporate Tree Uncertainty), p. 242",
+   "by": [
+    {
+     "title": "Sharp uncertainty bounds for pooling phylogenetic trees near polytomies",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/willis2019.3-uncertainty-pooling",
+     "shows": "Source from PR #225. See the package for its research claims and scope.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "willis2019.4",
@@ -592,7 +922,9 @@
      "url": "https://doi.org/10.1214/26-ejs2501",
      "authors": "Takazawa, Sei",
      "year": "2026",
-     "shows": "Proves existence of the log-concave projection and continuity of the projection map in CAT(0) orthant spaces (including BHV tree space), so the log-concave MLE converges in total variation to the log-concave projection of the true density, which equals the density when it is log-concave (Theorem 3.5, Corollary 3.6)."
+     "shows": "Proves existence of the log-concave projection and continuity of the projection map in CAT(0) orthant spaces (including BHV tree space), so the log-concave MLE converges in total variation to the log-concave projection of the true density, which equals the density when it is log-concave (Theorem 3.5, Corollary 3.6).",
+     "relation": "resolution",
+     "check": "unchecked"
     }
    ]
   },
@@ -601,7 +933,18 @@
    "text": "Introduce different shape constraints on densities on tree space to include other types of densities or to lessen the computational load, for instance densities that bend at the boundary beyond the one-dimensional case.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 6 (Conclusion), p. 13"
+   "state": "partial",
+   "at": "Section 6 (Conclusion), p. 13",
+   "by": [
+    {
+     "title": "Partial — Bent log-concavity on finite stars",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/takazawa2022.5-bent-logconcave-mle",
+     "shows": "Source from PR #427. See the package for its research claims and scope.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "takazawa2022.6",
@@ -682,14 +1025,38 @@
    "text": "The authors conjecture that for flat (balanced) trees the number of possible orderings of a tree, at least 2^(n−1) in general, may be factorial in size.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Methods, subsection Orderings, p. 11"
+   "state": "claimed",
+   "at": "Methods, subsection Orderings, p. 11",
+   "answer": "A draft proves the exact compatible tip-ordering count C(T) = 2^(n-1)(n-1)! / product_v(n_v-1) for every rooted binary tree, by an injective terminal-birth map into actual tip permutations. For complete balanced trees on n = 2^h tips it proves n!/2^(n-1) <= C(T) <= n!, establishing factorial-scale growth. The classical history hook-length formula is explicitly credited; the general software encoder and sampler probability model are outside the Lean scope.",
+   "by": [
+    {
+     "title": "Counting compatible Phylo2Vec orderings by a hook-length formula",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/penn2023.5-compatible-orderings",
+     "shows": "An exact count for compatible terminal-attachment permutations of every rooted binary tree with distinguishable tips, with explicit factorial-scale bounds for complete balanced trees and a proved injective correspondence from recursive birth descriptions to actual tip permutations.",
+     "draft": true,
+     "relation": "resolution",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "penn2023.6",
    "text": "Reduce further the cost of computing the continuous objective and its gradient (an expectation over all ordered trees, O(n^5) for the full Jacobian), which remains well above that of the FastME greedy approach.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Methods, subsection Computational Complexity, p. 14"
+   "state": "claimed",
+   "at": "Methods, subsection Computational Complexity, p. 14",
+   "answer": "An exact reversible adjoint for the GradME scalar objective returns all coordinate partials in cubic arithmetic and quadratic storage. The original code already used reverse-mode differentiation. The new result removes the intermediate-matrix history for both rooting conventions.",
+   "by": [
+    {
+     "title": "Claimed: reversible cubic differentiation of GradME",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/penn2023.6-reversible-gradient",
+     "shows": "Claimed explicit GradME value and full-gradient evaluator with cubic scalar arithmetic and quadratic storage, valid on all stochastic row boundaries. Cubic reverse-AD time is prior work; the contribution is the concrete inverse, adjoint, and storage proof. All 30 Lean targets passed the pinned build and local Comparator.",
+     "draft": true,
+     "relation": "resolution",
+     "check": "unchecked"
+    }
+   ]
   }
  ],
  "lean4-phylo-geometry/woodman2025": [
@@ -742,7 +1109,19 @@
    "text": "Construct higher-dimensional approximations to tree data, analogous to second and third principal components, which requires a theory of two-dimensional subsets (surfaces) of tree-space containing the geodesic between any two of their points.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 6 (Conclusion), p. 2737"
+   "state": "partial",
+   "at": "Section 6 (Conclusion), p. 2737",
+   "answer": "Products of metric spiders admit exact nested Fréchet-centered coordinate flats of each rank, with a finite-sample stability bound away from a partly sticky boundary. The unrestricted BHV higher-dimensional problem remains open.",
+   "by": [
+    {
+     "title": "Exact nested PCA on products of metric spiders",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/nye2011.2-coordinate-flats",
+     "shows": "Partial answer to nye2011.2: moment-reduced mean-centered product-flat PCA, nestedness and partly sticky boundary witness. All 24 Lean targets passed local verification.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "nye2011.3",
@@ -756,7 +1135,18 @@
    "text": "Study distributions on tree-space arising from population-genetic effects on gene phylogenies in the context of tree-space geometry, and possibly obtain the sampling theory of principal lines under PCA for them.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 6 (Conclusion), p. 2737"
+   "state": "partial",
+   "at": "Section 6 (Conclusion), p. 2737",
+   "by": [
+    {
+     "title": "Coalescent sampling laws for principal lines",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/nye2011.4-coalescent-principal-lines",
+     "shows": "Source from PR #467. See the package for its research claims and scope.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    }
+   ]
   }
  ],
  "lean4-phylo-geometry/feragen2013": [
@@ -772,30 +1162,38 @@
     {
      "title": "An Algorithm for Constructing Principal Geodesics in Phylogenetic Treespace",
      "url": "https://doi.org/10.1109/TCBB.2014.2309599",
-     "authors": "Tom M. W. Nye",
+     "authors": "Nye",
      "year": "2014",
-     "shows": "Defines the first principal component as a principal geodesic minimising the sum of squared projected distances and gives a stochastic search for it, which may stop at local optima."
+     "shows": "Defines the first principal component as a principal geodesic minimising the sum of squared projected distances and gives a stochastic search for it, which may stop at local optima.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     },
     {
      "title": "Principal Component Analysis and the Locus of the Fréchet Mean in the Space of Phylogenetic Trees",
      "url": "https://doi.org/10.1093/biomet/asx047",
-     "authors": "Tom M. W. Nye, Xiaoxian Tang, Grady Weyenberg, Ruriko Yoshida",
+     "authors": "Nye et al.",
      "year": "2017",
-     "shows": "Proposes the locus of the weighted Fréchet mean of k+1 vertex trees as a k-th principal component in BHV space, proves it has dimension k, and gives approximate projection and fitting algorithms."
+     "shows": "Proposes the locus of the weighted Fréchet mean of k+1 vertex trees as a k-th principal component in BHV space, proves it has dimension k, and gives approximate projection and fitting algorithms.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     },
     {
      "title": "Tropical Principal Component Analysis and Its Application to Phylogenetics",
      "url": "https://doi.org/10.1007/s11538-018-0493-4",
-     "authors": "Ruriko Yoshida, Leon Zhang, Xu Zhang",
+     "authors": "Yoshida, Zhang, Zhang",
      "year": "2019",
-     "shows": "Defines principal components under the tropical metric as best-fit Stiefel tropical linear spaces or tropical polytopes, with an exact best-fit hyperplane for e points and approximate algorithms otherwise."
+     "shows": "Defines principal components under the tropical metric as best-fit Stiefel tropical linear spaces or tropical polytopes, with an exact best-fit hyperplane for e points and approximate algorithms otherwise.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     },
     {
      "title": "Tropical Principal Component Analysis on the Space of Phylogenetic Trees",
      "url": "https://doi.org/10.1093/bioinformatics/btaa564",
-     "authors": "Robert Page, Ruriko Yoshida, Leon Zhang",
+     "authors": "Page, Yoshida, Zhang",
      "year": "2020",
-     "shows": "Adapts tropical principal polytopes to the space of ultrametric trees and estimates them by MCMC."
+     "shows": "Adapts tropical principal polytopes to the space of ultrametric trees and estimates them by MCMC.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     }
    ]
   },
@@ -804,14 +1202,36 @@
    "text": "Find the optimal geodesic segment PC1, the minimiser over pairs of endpoint trees of the sum of squared distances of the data to their projections onto the geodesic joining them (eq. 2).",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 3.2 (Analysis of Variance: Tree-Space PCA), p. 79"
+   "state": "partial",
+   "at": "Section 3.2 (Analysis of Variance: Tree-Space PCA), p. 79",
+   "by": [
+    {
+     "title": "Exact free-endpoint PCA in two-dimensional open books",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/feragen2013.2-open-book-pca",
+     "shows": "Source from PR #246. See the package for its research claims and scope.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "feragen2013.3",
    "text": "Find exact algorithms for the tree-space statistics defined in the paper, such as PCA and LDA, and develop further how tree-space statistics should ideally be defined.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5 (Discussion and Conclusion), p. 84"
+   "state": "partial",
+   "at": "Section 5 (Discussion and Conclusion), p. 84",
+   "by": [
+    {
+     "title": "Exact PCA and discriminant segments in polyhedral tree spaces",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/feragen2013.3-exact-segment-lda",
+     "shows": "Source from PR #371. See the package for its research claims and scope.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "feragen2013.4",
@@ -848,7 +1268,19 @@
    "text": "Develop a probabilistic model and a fuller theory of distributions on treespace to replace the least squares formulation of principal geodesic analysis.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 4.2 (Further Research), p. 314"
+   "state": "partial",
+   "at": "Section 4.2 (Further Research), p. 314",
+   "answer": "The manuscript gives a normalized likelihood model on finite metric spiders and independent products, with exact orientation and location characterizations. A corresponding model for general phylogenetic treespace remains open.",
+   "by": [
+    {
+     "title": "A normalized probabilistic model for principal geodesics in branching tree space",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/nye2014.3-probabilistic-principal-geodesics",
+     "shows": "Partial answer to nye2014.3. The manuscript gives a normalized finite metric-spider likelihood and independent-product rank selection. Lean verifies 31 algebraic and conditional targets.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    }
+   ]
   }
  ],
  "lean4-phylo-geometry/nye2017": [
@@ -857,14 +1289,37 @@
    "text": "Characterize convex hulls in tree space geometrically; several fundamental questions about them remain unanswered (for instance their dimension, which for three points can be arbitrarily high as the number of leaves grows).",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 2·3 (Convex hulls), p. 908"
+   "state": "partial",
+   "at": "Section 2·3 (Convex hulls), p. 908",
+   "by": [
+    {
+     "title": "Partial: finite hulls in two-dimensional orthant spaces and open books",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/nye2017.1-open-book-convex-hulls",
+     "shows": "Source from PR #372. See the package for its research claims and scope.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "nye2017.2",
    "text": "Adapt the algorithms for computing the Fréchet mean in tree space and for projecting onto its locus to allow negative weights, which would make a nested principal component analysis possible in tree space.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 6 (Discussion), p. 920"
+   "state": "partial",
+   "at": "Section 6 (Discussion), p. 920",
+   "answer": "Draft classifies all signed squared-distance minimizers on metric stars for every sign of total weight and gives an exact O(m+q) arithmetic algorithm. A tripod family has no continuous minimizer selector; every positive-total-weight vector with a negative coefficient admits data with two distinct means. Lean verifies the metric-star statements. General signed-weight BHV optimization and nested PCA remain open.",
+   "by": [
+    {
+     "title": "Signed Frechet means on metric stars: exact minimizers and a continuity obstruction",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/nye2017.2-signed-star-means",
+     "shows": "Complete signed objective classification on metric-star representatives with a verified pseudometric, and negative-weight uniqueness/continuity obstructions. Python implements the resulting exact arithmetic algorithm. General BHV optimization and nested PCA, the separation quotient, and runtime verification remain outside the formalized scope.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "nye2017.3",
@@ -885,7 +1340,18 @@
    "text": "Obtain analytical results about uncertainty of principal components in tree space, such as proving validity of the bootstrap procedure or establishing confidence regions, which needs asymptotic theory on the space of configurations of the vertices V.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Discussion), p. 921"
+   "state": "partial",
+   "at": "Section 6 (Discussion), p. 921",
+   "by": [
+    {
+     "title": "Finite-sample confidence sets for principal loci in BHV tree space",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/nye2017.5-spider-pca-uncertainty",
+     "shows": "Source from PR #373. See the package for its research claims and scope.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "nye2017.6",
@@ -899,7 +1365,19 @@
    "text": "Prove convergence of the geometric projection algorithm (Algorithm 3) and study its properties, including its use on any geodesic metric space such as Riemannian manifolds.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Discussion), p. 921"
+   "state": "partial",
+   "at": "Section 6 (Discussion), p. 921",
+   "answer": "Verified partial correctness/approximation obstruction: an explicit permitted geometric-projection orbit converges to a point with squared error at least R²+1 while the exact mean-locus optimum is 4. This does not resolve the literal general convergence question; arbitrary geodesic-space convergence remains open.",
+   "by": [
+    {
+     "title": "Arbitrarily inaccurate limits of the geometric projection algorithm",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/nye2017.7-geometric-projection-counterexample",
+     "shows": "An exact counterexample family for Algorithm 3 of Nye, Tang, Weyenberg and Yoshida (2017). In the three-page Euclidean open book, an interval of valid perimeter initializations follows an explicit trajectory to a wrong limit, with squared error R^2+1 against optimum 4, for every R >= 2. The coordinate geodesic, the actual greedy selection, the nonnegative-weight Frechet mean locus, its exact optimum, and the unbounded approximation ratio are covered by 15 checked Lean targets.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    }
+   ]
   }
  ],
  "lean4-phylo-geometry/speyer2004": [
@@ -917,21 +1395,27 @@
      "url": "https://doi.org/10.37236/72",
      "authors": "Sven Herrmann, Anders Jensen, Michael Joswig, Bernd Sturmfels",
      "year": "2009",
-     "shows": "Computes the tropical Grassmannian G(3,n) and the Dressian explicitly for n ≤ 7, which includes G(3,7)."
+     "shows": "Computes the tropical Grassmannian G(3,n) and the Dressian explicitly for n ≤ 7, which includes G(3,7).",
+     "relation": "partial_answer",
+     "check": "unchecked"
     },
     {
      "title": "Massively parallel computation of tropical varieties, their positive part, and tropical Grassmannians",
      "url": "https://doi.org/10.1016/j.jsc.2023.102224",
      "authors": "Dominik Bendle, Janko Böhm, Yue Ren, Benjamin Schröter",
      "year": "2024",
-     "shows": "Computes the tropical Grassmannian TGr0(3,8) and its positive part, and compares it with the Dressian Dr(3,8)."
+     "shows": "Computes the tropical Grassmannian TGr0(3,8) and its positive part, and compares it with the Dressian Dr(3,8).",
+     "relation": "partial_answer",
+     "check": "unchecked"
     },
     {
      "title": "The positive Dressian equals the positive tropical Grassmannian",
      "url": "https://doi.org/10.1090/btran/67",
      "authors": "David Speyer, Lauren Williams",
      "year": "2021",
-     "shows": "Describes the positive part of the tropical Grassmannian for all d and n by the three-term Plücker relations, which makes it equal to the positive Dressian."
+     "shows": "Describes the positive part of the tropical Grassmannian for all d and n by the three-term Plücker relations, which makes it equal to the positive Dressian.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     }
    ]
   }
@@ -939,10 +1423,22 @@
  "lean4-phylo-geometry/lin2018": [
   {
    "id": "lin2018.1",
-   "text": "If a sample in the space U_N of equidistant trees has a unique tropical Fermat–Weber point, is that point always the all-one metric 1?",
+   "text": "For an essential sample of equidistant trees in U_N, if the intersection of its ambient tropical Fermat–Weber set with U_N is a singleton, must that tree be the all-one (star) metric modulo constants?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 4 (Fermat–Weber points within treespaces), Conjecture 23, p. 1243"
+   "state": "claimed",
+   "at": "Section 4 (Fermat–Weber points within treespaces), Conjecture 23, p. 1243",
+   "answer": "Draft disproves the universal conjecture while retaining essentiality: every positive ultrametric with at least three distance levels is the unique ambient median of an essential sample with the same distance order. Includes an explicit four-taxon counterexample, a global objective-gap theorem, and perturbation stability. Lean and sandboxed Comparator/NanoDa verification pass.",
+   "by": [
+    {
+     "title": "Nonstar unique tropical medians of essential ultrametric samples",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/lin2018.1-essential-ultrametric-medians",
+     "shows": "Universal star-only conjecture disproved with essential samples and stronger ambient uniqueness. Lean verifies arbitrary finite partitions, ultrametric preservation, the explicit four-taxon counterexample, and perturbation stability; equality modulo constants and all hypotheses are explicit.",
+     "draft": true,
+     "relation": "resolution",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "lin2018.2",
@@ -951,21 +1447,33 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 6 (Computing the Fermat–Weber points under the tropical metric), Question 28, p. 1244",
-   "answer": "The Fermat–Weber set can now be computed in strongly polynomial time as a polytrope (its facet inequalities and tropical vertices). Listing its ordinary vertices, which for a polytrope can be exponentially many in n, is not addressed.",
+   "answer": "The full Fermat-Weber set already has a strongly polynomial facet/tropical-vertex construction. Opposite binary caterpillar inputs attain it with k=binomial(n,2)-2. The same sharp polytope is realized by distinct metric binary-tree observations for every positive even sample size. An exact output-sensitive enumerator is supplied. General larger-sample ordinary-vertex classification remains open. Lean verifies the ordinary tropical-vertex classification for the symmetric two-site case, including the exact finite count and metric and extremality certificates.",
    "by": [
+    {
+     "title": "Sharp ordinary-vertex counts for tropical two-site medians, realized by fully resolved phylogenetic trees",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/lin2018.2-two-site-vertices",
+     "shows": "Complete ordinary-vertex classification for symmetric two-site tropical Fermat-Weber polytopes; sharp k*2^k+2 bound with exact equality criterion; explicit opposite binary caterpillar realization with k=choose(n,2)-2; the same median polytope for every even sample size with projectively distinct positive binary tree observations with verified Lean proofs.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    },
     {
      "title": "Tropical Fermat–Weber Polytropes",
      "url": "https://doi.org/10.1007/s00454-026-00864-4",
      "authors": "John Sabol, David Barnhill, Ruriko Yoshida, Keiji Miura",
      "year": "2026",
-     "shows": "Shows that the set of tropical Fermat–Weber points is a polytrope given by the optimal node potentials of a min-cost flow problem, so one solution of the flow problem plus all-pairs shortest paths yields its tropical vertices in strongly polynomial time."
+     "shows": "Shows that the set of tropical Fermat–Weber points is a polytrope given by the optimal node potentials of a min-cost flow problem, so one solution of the flow problem plus all-pairs shortest paths yields its tropical vertices in strongly polynomial time.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     },
     {
-     "title": "Tropical medians by transportation",
+     "title": "Tropical Medians by Transportation",
      "url": "https://doi.org/10.1007/s10107-023-01996-8",
-     "authors": "Andrei Comăneci, Michael Joswig",
+     "authors": "Comăneci, Joswig",
      "year": "2024",
-     "shows": "Notes that, by L-convexity, a facet description of the symmetric tropical Fermat–Weber set comes from solving n(n−1) linear programs, and proves strongly polynomial algorithms for the asymmetric analogue."
+     "shows": "Notes that, by L-convexity, a facet description of the symmetric tropical Fermat–Weber set comes from solving n(n−1) linear programs, and proves strongly polynomial algorithms for the asymmetric analogue.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     }
    ]
   },
@@ -983,14 +1491,18 @@
      "url": "https://doi.org/10.1007/s00454-026-00864-4",
      "authors": "John Sabol, David Barnhill, Ruriko Yoshida, Keiji Miura",
      "year": "2026",
-     "shows": "Proves that the set of tropical Fermat–Weber points is a polytrope, a cell of the bi-tropical covector decomposition of the sample, whose defining inequalities x_i − x_j ≤ c_ij come from the Kleene star of the optimal residual network, so it has at most n(n−1) facets."
+     "shows": "Proves that the set of tropical Fermat–Weber points is a polytrope, a cell of the bi-tropical covector decomposition of the sample, whose defining inequalities x_i − x_j ≤ c_ij come from the Kleene star of the optimal residual network, so it has at most n(n−1) facets.",
+     "relation": "resolution",
+     "check": "unchecked"
     },
     {
-     "title": "Tropical medians by transportation",
+     "title": "Tropical Medians by Transportation",
      "url": "https://doi.org/10.1007/s10107-023-01996-8",
-     "authors": "Andrei Comăneci, Michael Joswig",
+     "authors": "Comăneci, Joswig",
      "year": "2024",
-     "shows": "Observes that the symmetric tropical Fermat–Weber set is L-convex, so its facets have normals e_k − e_l and are found by n(n−1) linear programs, and computes such facet descriptions for up to ten trees on ten leaves."
+     "shows": "Observes that the symmetric tropical Fermat–Weber set is L-convex, so its facets have normals e_k − e_l and are found by n(n−1) linear programs, and computes such facet descriptions for up to ten trees on ten leaves.",
+     "relation": "resolution",
+     "check": "unchecked"
     }
    ]
   },
@@ -1008,7 +1520,27 @@
    "text": "Under what conditions is the Stiefel tropical linear space defined by points of a tropical linear space L_p itself contained in L_p, which would extend the methods to ultrametrics?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Sect. 3 (after Lemma 7), p. 584; restated in Sect. 7 Discussion, p. 596"
+   "state": "partial",
+   "at": "Sect. 3 (after Lemma 7), p. 584; restated in Sect. 7 Discussion, p. 596",
+   "answer": "The obstruction holds for every finite Plucker vector of rank at least three and uses an explicit finite witness. General ambient tropical linear spaces and extended-real inputs are not settled. Lean verifies the finite rank-two Stiefel containment criterion in ultrametric space, the higher-rank witnesses and circuit certificates in the stated scope.",
+   "by": [
+    {
+     "title": "A rank barrier and a complete line criterion for Stiefel PCA of ultrametrics",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/yoshida2019.1-stiefel-containment",
+     "shows": "Draft proofs of a complete finite-data ultrametric containment classification. Rank-one Stiefel spaces are their input point. A rank-two Stiefel space of two ultrametrics is contained exactly when the input trees share no strictly resolved rooted triplet. Every finite rank-at-least-three tropical Plucker vector has an explicit positive point violating any selected ultrametric triangle. Rank means maximal-minor size, not tropical matrix rank.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    },
+    {
+     "title": "Stiefel tropical linear spaces",
+     "url": "https://doi.org/10.1016/j.jcta.2015.06.001",
+     "authors": "Alex Fink, Felipe Rincón",
+     "year": "2015",
+     "relation": "partial_answer",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "yoshida2019.2",
@@ -1022,30 +1554,53 @@
    "text": "Can the approximative algorithms for second-order tropical PCA be improved by sampling methods other than uniform sampling, such as Metropolis–Hastings or Gibbs sampling?",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Sect. 7 Discussion, p. 596"
+   "state": "partial",
+   "at": "Sect. 7 Discussion, p. 596",
+   "by": [
+    {
+     "title": "Sampling-domain barriers and certified fitting for tropical principal polytopes",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/yoshida2019.3-certified-sampling",
+     "shows": "Source from PR #230. See the package for its research claims and scope.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "yoshida2019.4",
    "text": "How can one construct a best-fit Stiefel tropical linear space of a given dimension in general (beyond the exact solution for the best-fit tropical hyperplane of e points)?",
    "kind": "theoretical",
    "tag": "problem",
-   "state": "partial",
+   "state": "claimed",
    "at": "Sect. 7 Discussion, p. 596",
-   "answer": "Apart from the exact best-fit tropical hyperplane of e points, best-fit Stiefel tropical linear spaces are characterised only in special cases. These are samples from Gaussian mixtures in the small-variance limit, and hyperplanes fitted under the worst-case (L∞) error instead of the sum of distances. The general sum-of-distances problem in a given dimension is solved only approximately.",
+   "answer": "An exact global assignment-based construction fits Stiefel tropical linear spaces of every prescribed rank to finite observations under the sum-distance objective, including rank-valid presentations with negative-infinity entries. Finite presentations attain the optimum, rationally for rational data. Exhaustive matching choices give an uncapped exact algorithm. The cited published results cover special regimes and a different worst-case loss.",
    "by": [
+    {
+     "title": "Exact Stiefel regression through assignment certificates",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/yoshida2019.4-assignment-regression",
+     "shows": "Original 35 library theorem headers and definitions are preserved. Seven malformed generated interfaces were restored from the full original signatures. Indicator completeness assumes the named AssignmentDuality proposition. LP attainment, bit complexity, literal-minor grouping and nested infimum transfer are justified in the manuscript. Complementary hardness in PR #180 is outside this verification.",
+     "draft": true,
+     "relation": "resolution",
+     "check": "unchecked"
+    },
     {
      "title": "Plücker coordinates of the best-fit Stiefel tropical linear space to a mixture of Gaussian distributions",
      "url": "https://doi.org/10.1007/s41884-023-00098-w",
      "authors": "Keiji Miura, Ruriko Yoshida",
      "year": "2023",
-     "shows": "Characterises the best-fit Stiefel tropical linear space for samples from a Gaussian or a mixture of Gaussians as the variances go to zero, where it is determined uniquely."
+     "shows": "Characterises the best-fit Stiefel tropical linear space for samples from a Gaussian or a mixture of Gaussians as the variances go to zero, where it is determined uniquely.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     },
     {
      "title": "Tropical Linear Regression and Mean Payoff Games: Or, How to Measure the Distance to Equilibria",
      "url": "https://doi.org/10.1137/21M1428297",
      "authors": "Marianne Akian, Stéphane Gaubert, Yang Qi, Omar Saadi",
      "year": "2023",
-     "shows": "Solves the best tropical hyperplane approximation of a point set under the worst-case (Chebyshev) error by strong duality, and shows it is polynomial-time equivalent to mean payoff games."
+     "shows": "Solves the best tropical hyperplane approximation of a point set under the worst-case (Chebyshev) error by strong duality, and shows it is polynomial-time equivalent to mean payoff games.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     }
    ]
   },
@@ -1054,7 +1609,26 @@
    "text": "Is there a more efficient way to compute projections onto tropical linear spaces than enumerating all fixed-size subsets?",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Sect. 7 Discussion, p. 596"
+   "state": "solved",
+   "at": "Sect. 7 Discussion, p. 596",
+   "answer": "This is a prior-work solution: Corel, Gerard-Levelt membranes, Theorem 2 and Section 5, computes tropical projection using an optimal valuated-matroid basis and its fundamental exchanges rather than all fixed-size subsets. Miura and Yoshida (2023), Remark 7, explicitly identify this faster algorithm. Costs of obtaining/evaluating the basis depend on the representation; no new algorithm or proof is claimed here.",
+   "by": [
+    {
+     "title": "Gerard-Levelt membranes",
+     "url": "https://doi.org/10.1007/s10801-012-0387-8",
+     "year": "2013",
+     "relation": "resolution",
+     "check": "unchecked"
+    },
+    {
+     "title": "Plücker coordinates of the best-fit Stiefel tropical linear space to a mixture of Gaussian distributions",
+     "url": "https://doi.org/10.1007/s41884-023-00098-w",
+     "authors": "Keiji Miura, Ruriko Yoshida",
+     "year": "2023",
+     "relation": "resolution",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "yoshida2019.6",
@@ -1070,7 +1644,19 @@
    "text": "Conjecture 3.6: for a sample of ultrametric trees there exists a tropical Fermat–Weber point in U_m contained in the (t − 1)th-order tropical principal polytope of the dataset for 1 ≤ t ≤ (e − 1); straightforward for m = 3, open for larger m or specific t and n.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 3, Conjecture 3.6, p. 4593"
+   "state": "claimed",
+   "at": "Section 3, Conjecture 3.6, p. 4593",
+   "answer": "PR #90 refutes the existential claim in Conjecture 3.6 at t = 2 for every taxon count at least four. Five positive binary ultrametrics of one topology have a unique tropical Fermat–Weber point outside every optimal principal segment. The exact projection loss doubles when the segment must contain the median.",
+   "by": [
+    {
+     "title": "Optimal tropical principal segments can exclude the unique median",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/page2020.1-pca-median-obstruction",
+     "shows": "A parametric counterexample to Page-Yoshida-Zhang Conjecture 3.6. Five distinct positive binary ultrametrics of one topology have a unique ambient Fermat-Weber tree excluded by every optimal tropical principal segment. Exact loss h versus 2h with median containment. Fixed-coordinate lifting gives every taxon count at least four. All 18 Challenge targets passed Lake and Lean's default-kernel Comparator.",
+     "draft": true,
+     "relation": "resolution",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "page2020.2",
@@ -1098,7 +1684,18 @@
    "text": "Gain a better understanding of tropical tree space and of the mapping of the space to tree topologies, to enable further application of tropical PCA to phylogenetics.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 7 (Discussion), p. 4598"
+   "state": "partial",
+   "at": "Section 7 (Discussion), p. 4598",
+   "by": [
+    {
+     "title": "Clades and complete topologies in tropical tree polytopes",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/page2020.5-tropical-clade-closure",
+     "shows": "Source from PR #192. See the package for its research claims and scope.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    }
+   ]
   }
  ],
  "lean4-phylo-geometry/comaneci2024": [
@@ -1107,23 +1704,35 @@
    "text": "Does the symmetric tropical distance function on the space of equidistant trees give rise to a regular consensus method, as the asymmetric tropical distance does?",
    "kind": "theoretical",
    "tag": "problem",
-   "state": "partial",
+   "state": "claimed",
    "at": "Section 1 (Introduction), p. 814; Section 5.2, p. 832; Section 5.3, p. 835; Section 6 (Conclusion), p. 836",
-   "answer": "Ways to pick symmetric tropical Fermat–Weber points that are trees are now known (regularisation, projection onto the ultrametrics), but nobody has defined a consensus method from them and proved it regular (unanimous, anonymous, neutral).",
+   "answer": "A draft constructs a canonical regular symmetric tropical consensus rule for arbitrary finite nonempty samples of equidistant trees on at least two taxa. It selects the greatest max-zero normalized global Fermat-Weber optimum in the sample tropical hull, proves unanimity, anonymity, neutrality, projective well-definedness and Pareto/co-Pareto comparisons, and gives two LPs followed by a max-min projection. Lean verifies the new selector and exact LP specification; prior projection and polytrope results are credited.",
    "by": [
+    {
+     "title": "Regular consensus from the symmetric tropical Fermat-Weber problem",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/comaneci2024.1-symmetric-tropical-consensus",
+     "shows": "For arbitrary finite nonempty coordinate and sample types, Lean proves the greatest normalized hull optimum, full regularity, projective well-definedness, unanimous coordinate comparisons, ultrametric output and the exact two-LP specification with attainment. The standard tree/ultrametric interpretation, general LP complexity theorem, and independently certified Python implementation are stated external boundaries.",
+     "draft": true,
+     "relation": "resolution",
+     "check": "unchecked"
+    },
     {
      "title": "Tropical convexity in location problems",
      "url": "https://doi.org/10.1007/s00186-024-00869-w",
      "authors": "Andrei Comăneci",
      "year": "2024",
-     "shows": "Shows that a small regularisation of the symmetric tropical Fermat–Weber problem has all its minima among the symmetric Fermat–Weber points and inside the tropical convex hull of the input trees, and proposes this as the way to define a consensus method from the symmetric distance."
+     "shows": "Shows that a small regularisation of the symmetric tropical Fermat–Weber problem has all its minima among the symmetric Fermat–Weber points and inside the tropical convex hull of the input trees, and proposes this as the way to define a consensus method from the symmetric distance.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     },
     {
      "title": "Tropical Fermat–Weber Points over Spaces of M-Ultrametrics",
      "url": "https://doi.org/10.1007/s10013-026-00799-6",
      "authors": "Shelby Cox, John Sabol, Roan Talbut, Ruriko Yoshida",
      "year": "2026",
-     "shows": "Proves that for ultrametric data the symmetric Fermat–Weber set meets the space of ultrametrics exactly in its image under the nonexpansive projection onto that space, so it always contains a tree."
+     "shows": "Proves that for ultrametric data the symmetric Fermat–Weber set meets the space of ultrametrics exactly in its image under the nonexpansive projection onto that space, so it always contains a tree.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     }
    ]
   },
@@ -1148,7 +1757,18 @@
    "text": "Develop biologically meaningful sampling strategies in tropical space, since uniform draws in the open Grassmannian produce highly unbalanced trees unlike Yule or coalescent models.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 4 (Conclusions), p. 28"
+   "state": "partial",
+   "at": "Section 4 (Conclusions), p. 28",
+   "by": [
+    {
+     "title": "Sharp costs of correcting Haar tree proposals to the Yule law",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/bhatt2026.2-haar-correction",
+     "shows": "Source from PR #332. See the package for its research claims and scope.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "bhatt2026.3",
@@ -1162,14 +1782,36 @@
    "text": "Explore the use of tropical optimization techniques in phylogenetic inference.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 4 (Conclusions), p. 28"
+   "state": "partial",
+   "at": "Section 4 (Conclusions), p. 28",
+   "by": [
+    {
+     "title": "Exact proportional least-squares search along tropical tree segments",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/bhatt2026.4-certified-line-search",
+     "shows": "Source from PR #291. See the package for its research claims and scope.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "bhatt2026.5",
    "text": "What is the biological interpretation of the tropical metric on tree space, which remains less clear than that of the BHV, SPR or RF distances?",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 4 (Conclusions), p. 28"
+   "state": "partial",
+   "at": "Section 4 (Conclusions), p. 28",
+   "by": [
+    {
+     "title": "Evolutionary correlations and tropical tree distance",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/bhatt2026.5-evolutionary-distortion",
+     "shows": "Source from PR #233. See the package for its research claims and scope.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    }
+   ]
   }
  ],
  "lean4-phylo-geometry/monod2026": [
@@ -1192,21 +1834,55 @@
    "text": "Reinterpret existing statistical methods in terms of the tropical metric, so that a wider array of exact analyses becomes available to phylogenetic research.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Sect. 6 (Discussion, Future Work), p. 28 of the online-first PDF"
+   "state": "partial",
+   "at": "Sect. 6 (Discussion, Future Work), p. 28 of the online-first PDF",
+   "by": [
+    {
+     "title": "Partial: tropical radial kernels and energy statistics",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/monod2026.3-kernel-obstructions",
+     "shows": "Source from PR #411. See the package for its research claims and scope.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "monod2026.4",
    "text": "Find explicit parametric probability distributions on palm tree space with which to reinterpret classical probability-based statistical approaches on sets of phylogenetic trees, for example via the central limit theorem.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Sect. 6 (Discussion, Future Work), p. 28 of the online-first PDF"
+   "state": "partial",
+   "at": "Sect. 6 (Discussion, Future Work), p. 28 of the online-first PDF",
+   "by": [
+    {
+     "title": "monod2026.4 — Exact radial tree distributions and center-dependent normalization",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/monod2026.4-radial-distributions",
+     "shows": "Source from PR #275. See the package for its research claims and scope.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "monod2026.5",
    "text": "Formally define and compute tropical Fréchet means and determine the extent of their stickiness.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Sect. 6 (Discussion, Future Work), p. 28 of the online-first PDF"
+   "state": "partial",
+   "at": "Sect. 6 (Discussion, Future Work), p. 28 of the online-first PDF",
+   "answer": "Global star means are proved for exchangeable ultrametric laws of finite second moment and an explicit robust class of finite clock-tree samples. General nonexchangeable laws and nonclock perturbations remain open.",
+   "by": [
+    {
+     "title": "Global star means for exchangeable ultrametric laws",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/monod2026.5-sticky-star-means",
+     "shows": "38 public and 38 Solution declarations passed local axiom checks. Lean proves finite support, orbit averaging and population integrability and uniqueness. PR #232 remains open.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "monod2026.6",
@@ -1229,23 +1905,29 @@
     {
      "title": "Toric Ideals of Phylogenetic Invariants",
      "url": "https://doi.org/10.1089/cmb.2005.12.204",
-     "authors": "Bernd Sturmfels, Seth Sullivant",
+     "authors": "Sturmfels, Sullivant",
      "year": "2005",
-     "shows": "Treats pattern probabilities as tensors and shows that the invariants of a group-based model on any tree are obtained by gluing those of the star trees at its interior nodes."
+     "shows": "Treats pattern probabilities as tensors and shows that the invariants of a group-based model on any tree are obtained by gluing those of the star trees at its interior nodes.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     },
     {
-     "title": "Phylogenetic ideals and varieties for the general Markov model",
+     "title": "Phylogenetic Ideals and Varieties for the General Markov Model",
      "url": "https://doi.org/10.1016/j.aam.2006.10.002",
-     "authors": "Elizabeth S. Allman, John A. Rhodes",
+     "authors": "Allman, Rhodes",
      "year": "2008",
-     "shows": "Reduces the phylogenetic ideal of the general Markov model on any tree to edge flattenings and the ideal of the 3-leaf tree."
+     "shows": "Reduces the phylogenetic ideal of the general Markov model on any tree to edge flattenings and the ideal of the 3-leaf tree.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     },
     {
      "title": "On the ideals of equivariant tree models",
      "url": "https://doi.org/10.1007/s00208-008-0320-6",
      "authors": "Jan Draisma, Jochen Kuttler",
      "year": "2009",
-     "shows": "Shows that the equations of an equivariant tree model on any tree are determined by those of the model on star trees (claws)."
+     "shows": "Shows that the equations of an equivariant tree model on any tree are determined by those of the model on star trees (claws).",
+     "relation": "partial_answer",
+     "check": "unchecked"
     }
    ]
   },
@@ -1261,23 +1943,29 @@
     {
      "title": "The Identifiability of Tree Topology for Phylogenetic Models, Including Covarion and Mixture Models",
      "url": "https://doi.org/10.1089/cmb.2006.13.1101",
-     "authors": "Elizabeth S. Allman, John A. Rhodes",
+     "authors": "Allman, Rhodes",
      "year": "2006",
-     "shows": "Proves generic identifiability of tree topology for a range of models, including covarion and some mixture models, so their tree model manifolds do not coincide."
+     "shows": "Proves generic identifiability of tree topology for a range of models, including covarion and some mixture models, so their tree model manifolds do not coincide.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     },
     {
      "title": "Phylogenetic Mixtures on a Single Tree Can Mimic a Tree of Another Topology",
      "url": "https://doi.org/10.1080/10635150701627304",
-     "authors": "Frederick A. Matsen, Mike Steel",
+     "authors": "Matsen, Steel",
      "year": "2007",
-     "shows": "Shows that under the two-state symmetric (CFN) model a mixture of two sets of branch lengths on one quartet topology can give exactly the pattern distribution of an unmixed tree of another topology, a nontrivial intersection of the kind Kim asked about."
+     "shows": "Shows that under the two-state symmetric (CFN) model a mixture of two sets of branch lengths on one quartet topology can give exactly the pattern distribution of an unmixed tree of another topology, a nontrivial intersection of the kind Kim asked about.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     },
     {
      "title": "Identifiability of Large Phylogenetic Mixture Models",
      "url": "https://doi.org/10.1007/s11538-011-9672-2",
-     "authors": "John A. Rhodes, Seth Sullivant",
+     "authors": "Rhodes, Sullivant",
      "year": "2012",
-     "shows": "Proves generic identifiability of tree topology and parameters for mixtures with a number of classes bounded in terms of the number of taxa and states."
+     "shows": "Proves generic identifiability of tree topology and parameters for mixtures with a number of classes bounded in terms of the number of taxa and states.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     }
    ]
   },
@@ -1295,28 +1983,36 @@
      "url": "https://doi.org/10.1016/j.aam.2007.09.003",
      "authors": "Marta Casanellas, Jesús Fernández-Sánchez",
      "year": "2008",
-     "shows": "Proves that biologically meaningful points of the Kimura 3-parameter variety are smooth and gives an algorithm for a minimal generating set of the localized ideal there, a local complete intersection with as many equations as the codimension."
+     "shows": "Proves that biologically meaningful points of the Kimura 3-parameter variety are smooth and gives an algorithm for a minimal generating set of the localized ideal there, a local complete intersection with as many equations as the codimension.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     },
     {
      "title": "Local equations for equivariant evolutionary models",
      "url": "https://doi.org/10.1016/j.aim.2017.05.003",
      "authors": "Marta Casanellas, Jesús Fernández-Sánchez, Mateusz Michałek",
      "year": "2017",
-     "shows": "For any tree and any equivariant model, gives explicit low-degree equations, a local complete intersection, that define the phylogenetic variety on a Zariski-open neighbourhood of the no-evolution points."
+     "shows": "For any tree and any equivariant model, gives explicit low-degree equations, a local complete intersection, that define the phylogenetic variety on a Zariski-open neighbourhood of the no-evolution points.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     },
     {
      "title": "Fourier Transform Inequalities for Phylogenetic Trees",
      "url": "https://doi.org/10.1109/TCBB.2008.68",
      "authors": "Frederick A. Matsen",
      "year": "2009",
-     "shows": "Shows that phylogenetic invariants alone do not cut out the model (a quartet distribution with a negative internal edge satisfies all known equations) and gives complete sets of edge-parameter inequalities for group-based models."
+     "shows": "Shows that phylogenetic invariants alone do not cut out the model (a quartet distribution with a negative internal edge satisfies all known equations) and gives complete sets of edge-parameter inequalities for group-based models.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     },
     {
      "title": "A Semialgebraic Description of the General Markov Model on Phylogenetic Trees",
      "url": "https://doi.org/10.1137/120901568",
-     "authors": "Elizabeth S. Allman, John A. Rhodes, Amelia Taylor",
+     "authors": "Allman, Rhodes, Taylor",
      "year": "2014",
-     "shows": "Characterises the distributions arising from the general Markov model on a tree, with nonsingular parameters, by polynomial equalities together with inequalities."
+     "shows": "Characterises the distributions arising from the general Markov model on a tree, with nonsingular parameters, by polynomial equalities together with inequalities.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     }
    ]
   }
@@ -1327,21 +2023,63 @@
    "text": "Study further the connection between the edge-product space E(X) and tree-indexed Markov processes, E(X) being homeomorphic to the quotient of edge-weighted trees that induce the same Markov process at the leaves for a fixed rate matrix.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Sect. 1 (Introduction), p. 711"
+   "state": "partial",
+   "at": "Sect. 1 (Introduction), p. 711",
+   "by": [
+    {
+     "title": "Balanced cycle reconstruction in evolutionary probability spaces",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/moulton2004.1-balanced-cycle-reconstruction",
+     "shows": "Source from PR #361. See the package for its research claims and scope.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "moulton2004.2",
    "text": "Is there a good characterization of when an arbitrary subset of the Tuffley poset S(X) has a lower bound?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Sect. 4 (Structural properties of the Tuffley poset), p. 720"
+   "state": "claimed",
+   "at": "Sect. 4 (Structural properties of the Tuffley poset), p. 720",
+   "answer": "A draft gives a forced-merger closure criterion for arbitrary families of semilabelled forests in the original split-system model. The criterion yields a polynomial-time decision algorithm for finite explicit input, a canonical finest component partition, witnesses and obstruction certificates, and order independence. Lean verifies every numbered mathematical result; graph/split equivalence and the executable implementation are stated external boundaries.",
+   "by": [
+    {
+     "title": "Common lower bounds of semilabelled forests: a polynomial-time characterization of the Tuffley poset",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/moulton2004.2-tuffley-lower-bounds",
+     "shows": "For arbitrary finite taxa and any indexed family of semilabelled forests, Lean proves the forced-merger criterion, finite stabilization, canonical witness, finest component partition, obstruction and order independence in the source split-system model. The graph/split correspondence, Python implementation and operation-count analysis are explicitly outside kernel verification.",
+     "draft": true,
+     "relation": "resolution",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "moulton2004.3",
    "text": "Determine further structural properties of the Tuffley poset, including its Möbius function and the characterizations of when a pair of its elements has an upper or a lower bound.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Sect. 4 (Structural properties of the Tuffley poset), p. 720"
+   "state": "partial",
+   "at": "Sect. 4 (Structural properties of the Tuffley poset), p. 720",
+   "answer": "Gill, Linusson, Moulton and Steel (2008) give the Mobius function through shellability. Moulton and Steel (2004), Proposition 4.3, already identify rank-zero common upper bounds with character compatibility and state NP-completeness. A general two-forest criterion remains conjectural. Lean verifies the partial-split reduction, the sparse rank-zero reduction, and a common-upper-bound criterion for the stated uniform forest model.",
+   "by": [
+    {
+     "title": "Common upper bounds of semilabelled forests: sparse constraints and canonical joins",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/moulton2004.3-forest-upper-constraints",
+     "shows": "Complete Lean proof drafts of an explicit reduction from arbitrary Tuffley-forest upper-bound existence to partial-split compatibility and then to rank-zero forests with at most two nonsingleton blocks. For nonempty families sharing a component partition, proves the compatibility criterion and a canonical upper forest lying below every common upper bound. No Lean compilation or kernel verification has been performed. The unrestricted pair criterion remains conjectural.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    },
+    {
+     "title": "A regular decomposition of the edge-product space of phylogenetic trees",
+     "url": "https://liu.diva-portal.org/smash/get/diva2%3A214014/FULLTEXT01.pdf",
+     "year": "2008",
+     "relation": "partial_answer",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "moulton2004.4",
@@ -1357,14 +2095,18 @@
      "url": "https://doi.org/10.1016/j.aam.2006.07.007",
      "authors": "Gill, Linusson, Moulton, Steel",
      "year": "2008",
-     "shows": "Proves that the cell decomposition C_X of E(X) is regular (via recursive coatom orderings of the intervals of the Tuffley poset), so E(X) is homeomorphic to the order complex of S(X) and its topology is encoded by the Tuffley poset."
+     "shows": "Proves that the cell decomposition C_X of E(X) is regular (via recursive coatom orderings of the intervals of the Tuffley poset), so E(X) is homeomorphic to the order complex of S(X) and its topology is encoded by the Tuffley poset.",
+     "relation": "resolution",
+     "check": "unchecked"
     },
     {
      "title": "The edge-product space of phylogenetic trees is not shellable",
      "url": "https://doi.org/10.1016/j.aam.2021.102311",
      "authors": "Stadnyk",
      "year": "2022",
-     "shows": "Restates that Gill et al. proved E(X) a regular CW complex with face poset the Tuffley poset, and further shows E(X) is gallery-connected but not shellable for |X| >= 5."
+     "shows": "Restates that Gill et al. proved E(X) a regular CW complex with face poset the Tuffley poset, and further shows E(X) is gallery-connected but not shellable for |X| >= 5.",
+     "relation": "resolution",
+     "check": "unchecked"
     }
    ]
   }
@@ -1380,10 +2122,11 @@
    "by": [
     {
      "title": "Three-taxon wald geodesics avoid complete disconnection",
-     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/lueg2024.3-wald-geodesics-at-disconnection",
-     "year": "2026",
-     "shows": "Under the affine-invariant (Gaussian-model) information metric with three taxa, minimizing geodesics avoid the forest with all edges infinitely long in their interior, because two admissible chords through an equicorrelated star tree are strictly shorter than any path through it. The same holds for more taxa when both approaching branches contain ultrametric forests at small common radii. Other forests with infinitely long edges, and the two-state model, are not treated.",
-     "draft": true
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/lueg2024.3-wald-geodesics-at-disconnection",
+     "shows": "For three taxa a minimizing wald geodesic cannot pass through the completely disconnected forest in its interior. Lean proves the spectral/trace estimates and the exclusion using the published ambient lower bound and admissible-curve length upper bound for the intrinsic metric. A hierarchical approach gives a sufficient criterion for any N. A four-taxon star defeats this chord construction. The unrestricted N≥4 conjecture remains open.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
     }
    ]
   },
@@ -1397,11 +2140,21 @@
    "answer": "Wald space is a geodesic metric space for the information metric of the Gaussian model (the affine-invariant metric on covariance matrices); no proof was found for the intrinsic metric induced by the discrete two-state model.",
    "by": [
     {
-     "title": "Foundations of the wald space for phylogenetic trees",
+     "title": "Quantitative leaf-noise regularization",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/garba2021.2-discrete-geodesics",
+     "shows": "Source from PR #384. See the package for its research claims and scope.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    },
+    {
+     "title": "Foundations of the Wald Space for Phylogenetic Trees",
      "url": "https://doi.org/10.1112/jlms.12893",
-     "authors": "Lueg, Garba, Nye, Huckemann",
+     "authors": "Lueg et al.",
      "year": "2024",
-     "shows": "Theorem 4.2.1 proves that wald space with the metric induced by the affine-invariant (Gaussian Fisher information) metric on positive definite matrices is a geodesic metric space, and that it is a geodesic Riemann stratified space."
+     "shows": "Theorem 4.2.1 proves that wald space with the metric induced by the affine-invariant (Gaussian Fisher information) metric on positive definite matrices is a geodesic metric space, and that it is a geodesic Riemann stratified space.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     }
    ]
   },
@@ -1410,7 +2163,18 @@
    "text": "Establish convergence properties of the symmetrized algorithm that constructs information geodesics in wald space through the embedding in the space of covariance matrices.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Sect. 6 (Discussion), p. 30"
+   "state": "partial",
+   "at": "Sect. 6 (Discussion), p. 30",
+   "by": [
+    {
+     "title": "Symmetrized projection pursuit: a uniform local obstruction",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/garba2021.3-symmetrized-convergence",
+     "shows": "Source from PR #380. See the package for its research claims and scope.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "garba2021.4",
@@ -1431,7 +2195,18 @@
    "text": "Investigate the properties of the extrinsic mean tree obtained by projecting the unique intrinsic Fréchet mean in the space of covariance matrices back into wald space.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Sect. 6 (Discussion), p. 30"
+   "state": "partial",
+   "at": "Sect. 6 (Discussion), p. 30",
+   "by": [
+    {
+     "title": "Nonunique projected means from two resolved quartet trees",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/garba2021.6-projected-means",
+     "shows": "Source from PR #374. See the package for its research claims and scope.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "garba2021.7",
@@ -1466,10 +2241,11 @@
    "by": [
     {
      "title": "Three-taxon wald geodesics avoid complete disconnection",
-     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/lueg2024.3-wald-geodesics-at-disconnection",
-     "year": "2026",
-     "shows": "For three taxa (and trivially for one or two), a nonconstant minimizing geodesic in wald space meets the fully disconnected forest only at an endpoint. For more taxa the same holds when both branches approaching it contain ultrametric forests at arbitrarily small common radii. The unrestricted case for four or more taxa is left open.",
-     "draft": true
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/lueg2024.3-wald-geodesics-at-disconnection",
+     "shows": "For three taxa a minimizing wald geodesic cannot pass through the completely disconnected forest in its interior. Lean proves the spectral/trace estimates and the exclusion using the published ambient lower bound and admissible-curve length upper bound for the intrinsic metric. A hierarchical approach gives a sufficient criterion for any N. A four-taxon star defeats this chord construction. The unrestricted N≥4 conjecture remains open.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
     }
    ]
   },
@@ -1483,10 +2259,11 @@
    "by": [
     {
      "title": "A compact link for wald space",
-     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/lueg2024.4-wald-topological-cone",
-     "year": "2026",
-     "shows": "For every taxon set of size at least two, wald space is homeomorphic to the open cone ([0,1) x K_a)/({0} x K_a) over the compact link K_a of forests whose largest correlation is a. The vertex is the disconnected forest, and the radial curves scale all edge lengths by a common factor and stay in their grove. Each slice B_a of the paper's product statistic is homeomorphic to the link. Affine continuation of a covariance ray past its forest can fail.",
-     "draft": true
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/lueg2024.4-wald-topological-cone",
+     "shows": "Wald space on N≥2 labels is a half-open truncated topological cone over any compact positive maximum-correlation section. All product-level sections suggested in the source are homeomorphic to that link. Positive power rays multiply edge lengths; affine outward continuation can fail on a three-label path. Lean proves these statements in the four-point covariance model, identified with forests by the published tree-metric theorem.",
+     "draft": true,
+     "relation": "resolution",
+     "check": "unchecked"
     }
    ]
   },
@@ -1500,10 +2277,11 @@
    "by": [
     {
      "title": "Whitney regularity at grove boundaries in wald space",
-     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/lueg2024.5-wald-whitney-regularity",
-     "year": "2026",
-     "shows": "Every incident pair of wald groves satisfies Whitney condition (B) in the symmetric-matrix embedding, including simultaneous edge contractions and component separations at arbitrary relative rates. Hence the stratification of wald space by grove dimension is Whitney (B).",
-     "draft": true
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/lueg2024.5-wald-whitney-regularity",
+     "shows": "Every incident pair of wald groves satisfies Whitney condition (B), including mixed edge contractions and component separations, for arbitrary finite labelled forests. Lean constructs tangent approximants for moving secants using the log-linear edge-product space and checks the source's convergent-frame definition. The published frontier incidence condition is the subset-of-closure hypothesis on the two groves.",
+     "draft": true,
+     "relation": "resolution",
+     "check": "unchecked"
     }
    ]
   },
@@ -1519,7 +2297,19 @@
    "text": "Do wald space groves feature both positive and negative sectional curvatures, both becoming unbounded on approaching the vantage point F∞?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5.2, Conjecture 5.2.2(i), p. 40"
+   "state": "partial",
+   "at": "Section 5.2, Conjecture 5.2.2(i), p. 40",
+   "answer": "The three-taxon example in Lueg et al. Example 5.2.1 admits a smooth local extension at the fully disconnected forest. Its sectional curvatures converge uniformly over all tangent planes to 1/8 in the source normalization, disproving the claimed blow-up in that example and the universal reading of Conjecture 5.2.2(i). Larger groves and the separate Alexandrov-curvature question remain open.",
+   "by": [
+    {
+     "title": "Bounded curvature at complete disconnection",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/lueg2024.7-bounded-three-taxon-curvature",
+     "shows": "An explicit uniform all-plane limit of 1/8 at the disconnected forest for the induced affine-invariant metric, exact symmetric-path curvature extrema, and separated boundary-grove metrics. All 16 targets passed the pinned build and the Lean and NanoDa Comparator checks.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "lueg2024.8",
@@ -1542,7 +2332,18 @@
    "text": "Extend results such as Proposition 5.6 and Lemma 5.7 to arbitrary distances, which requires relaxations that include orthants adjacent to those in the support of E_T (relaxations exceeding the boundaries of the supporting orthants).",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 6, item (2), p. 718; also Section 1, p. 694"
+   "state": "partial",
+   "at": "Section 6, item (2), p. 718; also Section 1, p. 694",
+   "by": [
+    {
+     "title": "Sharp global stability of leaf pruning",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/grindstaff2019.2-sharp-global-pruning",
+     "shows": "Source from PR #356. See the package for its research claims and scope.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "grindstaff2019.3",
@@ -1577,11 +2378,21 @@
    "answer": "RNNI(1) has the cluster property, and RNNI(0), which is NNI, does not; for other values of rho the question is open.",
    "by": [
     {
-     "title": "Discrete coalescent trees",
+     "title": "Every rank weight above one destroys the cluster property",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/collienne2021.2-weighted-cluster-obstruction",
+     "shows": "Source from PR #354. See the package for its research claims and scope.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    },
+    {
+     "title": "Discrete Coalescent Trees",
      "url": "https://doi.org/10.1007/s00285-021-01685-0",
-     "authors": "Collienne, Elmes, Fischer, Bryant, Gavryushkin",
+     "authors": "Collienne et al.",
      "year": "2021",
-     "shows": "Theorem 2 proves that the RNNI graph, i.e. RNNI(1), has the cluster property (every shortest path between two trees sharing a cluster preserves it), and Corollary 1 extends this to DCTm."
+     "shows": "Theorem 2 proves that the RNNI graph, i.e. RNNI(1), has the cluster property (every shortest path between two trees sharing a cluster preserves it), and Corollary 1 extends this to DCTm.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     }
    ]
   },
@@ -1603,17 +2414,41 @@
  "lean4-phylo-geometry/collienne2021-discrete": [
   {
    "id": "collienne2021-discrete.1",
-   "text": "Can distances between caterpillar trees in DCTm be computed in time O(√n log n), as the paper achieves for caterpillar trees in RNNI?",
+   "text": "Can distances between caterpillar trees in DCTm be computed in time O(n√log n), as the paper achieves for caterpillar trees in RNNI?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 4.2 (Caterpillar trees), p. 14"
+   "state": "claimed",
+   "at": "Section 4.2 (Caterpillar trees), p. 14",
+   "answer": "The exact discrete-coalescent distance between labelled caterpillars is computed in O(n√log n) word-RAM time using the published inversion algorithm. The supplied Fenwick implementation takes O(n log n). The formula covers all valid event times and height ceilings.",
+   "by": [
+    {
+     "title": "Complete caterpillar distances in discrete coalescent tree space",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/collienne2021-discrete.1-caterpillar-distance",
+     "shows": "The 303 targets prove the rank, path, schedule and metric formula with explicit source-schedule and subdivision interfaces. The manuscript proves correspondence with the published FindPath+ clock moves and the affine subdivision. The exact checker compared 52,896 graph distances.",
+     "draft": true,
+     "relation": "resolution",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "collienne2021-discrete.2",
    "text": "Is there an algorithm that computes the distance between any two trees in DCTm with better running time than FindPath+ (O(mn)), for instance via an invariant that determines the distance without computing a shortest path?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5 (Conclusion and future research questions), p. 23; also Section 4.3, p. 22"
+   "state": "claimed",
+   "at": "Section 5 (Conclusion and future research questions), p. 23; also Section 4.3, p. 22",
+   "answer": "An exact O(n²) word-operation scalar distance algorithm for arbitrary DCT_m input trees removes the height dependence, using a stable whole-gap formula and at most 2(n−1)² witness blocks. Collienne2021 thesis p78 already suggests combining consecutive length moves and is credited as background. The uniform bound remains an unpublished claim.",
+   "by": [
+    {
+     "title": "Exact discrete coalescent distances without iterating over time",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/collienne2021-discrete.2-compressed-distances",
+     "shows": "Unpublished claimed complete answer: exact O(n²) word-operation scalar distance for arbitrary DCT_m trees, with linear working storage and at most 2(n−1)² witness blocks. All 111 original targets pass the pinned build, target audit and independent Lean/NanoDa comparison. Source shortestness/prefix results and instruction-level runtime remain explicit background/manuscript boundaries.",
+     "draft": true,
+     "relation": "resolution",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "collienne2021-discrete.3",
@@ -1634,7 +2469,18 @@
    "text": "Find a way to discretise time-trees so that DCTm distances can be used to approximate distances between time-trees in t-space, given that the choice of discretisation drives the complexity of computing shortest paths.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 5 (Conclusion and future research questions), p. 24"
+   "state": "partial",
+   "at": "Section 5 (Conclusion and future research questions), p. 24",
+   "by": [
+    {
+     "title": "The limit of discrete coalescent distances",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/collienne2021-discrete.5-l1-discretization",
+     "shows": "Source from PR #244. See the package for its research claims and scope.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    }
+   ]
   }
  ],
  "lean4-phylo-geometry/berling2024": [
@@ -1761,7 +2607,18 @@
    "text": "Extend the computation of the probability that two randomly chosen trees are at most s crossovers apart beyond s ≤ 3: the exact method should still be feasible for s = 4, but for larger s Monte Carlo methods appear necessary (and the upper bounds given for w_s are rough).",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 2 (Crossovers), closing discussion, p. 118"
+   "state": "partial",
+   "at": "Section 2 (Crossovers), closing discussion, p. 118",
+   "by": [
+    {
+     "title": "Exact NNI neighborhoods through radius five",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/robinson1971.1-radius-five-neighborhoods",
+     "shows": "Source from PR #399. See the package for its research claims and scope.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "robinson1971.2",
@@ -1777,14 +2634,18 @@
      "url": "https://doi.org/10.1090/dimacs/055/09",
      "authors": "DasGupta, He, Jiang, Li, Tromp, Zhang",
      "year": "2000",
-     "shows": "Proves that computing the nearest neighbour interchange distance (Robinson's crossover distance) is NP-complete for labelled and for unlabelled trees, so no efficient general method is expected unless P = NP."
+     "shows": "Proves that computing the nearest neighbour interchange distance (Robinson's crossover distance) is NP-complete for labelled and for unlabelled trees, so no efficient general method is expected unless P = NP.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     },
     {
-     "title": "On the nearest neighbour interchange distance between evolutionary trees",
+     "title": "On the Nearest Neighbour Interchange Distance Between Evolutionary Trees",
      "url": "https://doi.org/10.1006/jtbi.1996.0188",
      "authors": "Li, Tromp, Zhang",
      "year": "1996",
-     "shows": "Gives a polynomial-time algorithm that finds a transformation within an O(log n) factor of the crossover (NNI) distance."
+     "shows": "Gives a polynomial-time algorithm that finds a transformation within an O(log n) factor of the crossover (NNI) distance.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     }
    ]
   },
@@ -1802,30 +2663,51 @@
    "text": "Determine the numbers of phylogenetic trees obtainable from a given tree by single α- and α⁻¹-operations and by combinations of them, which are needed for the probability that two phylogenetic trees are at most a given distance apart.",
    "kind": "theoretical",
    "tag": "problem",
-   "state": "partial",
+   "state": "claimed",
    "at": "Section 4 (An Example), p. 146",
-   "answer": "For binary trees with labelled leaves, the number of trees at each Robinson-Foulds distance from a given tree can be computed in polynomial time; the general trees of the 1981 paper, which may carry labels on interior vertices and have any degree, are not covered by the work found.",
+   "answer": "The exact split product and polynomial-time dynamic program give the full distance distribution in the original model, including labelled internal vertices, coincident taxa and unresolved trees. They recover the single-contraction and single-decontraction counts. Hendy–Little–Penny and Steel already gave recurrences for arbitrary-resolution leaf-only trees.",
    "by": [
+    {
+     "title": "Exact RF distributions for the original general tree model",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/robinson1981.1-general-rf-distribution",
+     "shows": "Claimed answer to robinson1981.1. The full original Robinson-Foulds tree space, permitting internal and multiple vertex labels, is an isometric product of the ordinary all-resolution leaf-tree space and a Boolean cube. An explicit weighted-core dynamic program evaluates the classical all-resolution contraction polynomial in polynomial time. The nonbinary leaf-only recurrence is prior work of Hendy, Little and Penny. The 13 formal targets passed the pinned Lean build, independent local Comparator and axiom inspection.",
+     "draft": true,
+     "relation": "resolution",
+     "check": "unchecked"
+    },
     {
      "title": "Computing the distribution of a tree metric",
      "url": "https://doi.org/10.1109/TCBB.2009.32",
      "authors": "Bryant, Steel",
      "year": "2009",
-     "shows": "Gives a polynomial-time algorithm for the number of binary trees at each Robinson-Foulds distance from a given binary tree, and a Poisson approximation of this distribution."
+     "shows": "Gives a polynomial-time algorithm for the number of binary trees at each Robinson-Foulds distance from a given binary tree, and a Poisson approximation of this distribution.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     },
     {
      "title": "Computing the distribution of the Robinson-Foulds distance",
      "url": "https://doi.org/10.1016/j.compbiolchem.2020.107284",
      "authors": "Hayati, Chindelevitch",
      "year": "2020",
-     "shows": "Speeds up the computation of the Robinson-Foulds distance distribution around a given tree from O(n^5) to O(n^3 log n)."
+     "shows": "Speeds up the computation of the Robinson-Foulds distance distribution around a given tree from O(n^5) to O(n^3 log n).",
+     "relation": "partial_answer",
+     "check": "unchecked"
     },
     {
      "title": "Neighborhoods of phylogenetic trees: exact and asymptotic counts",
      "url": "https://doi.org/10.1137/15M1035070",
      "authors": "de Jong, McLeod, Steel",
      "year": "2016",
-     "shows": "Gives exact and asymptotic counts of the trees at small distance from a given tree, including for the Robinson-Foulds metric."
+     "shows": "Gives exact and asymptotic counts of the trees at small distance from a given tree, including for the Robinson-Foulds metric.",
+     "relation": "partial_answer",
+     "check": "unchecked"
+    },
+    {
+     "title": "The distribution of the symmetric difference metric on phylogenetic trees",
+     "url": "https://www.math.canterbury.ac.nz/~m.steel/Non_UC/files/research/sym-dif.pdf",
+     "year": "1988",
+     "relation": "partial_answer",
+     "check": "unchecked"
     }
    ]
   },
@@ -1843,21 +2725,27 @@
      "url": "https://doi.org/10.1137/0401050",
      "authors": "Steel",
      "year": "1988",
-     "shows": "Studies the distribution of the Robinson-Foulds (symmetric difference) distance between random binary trees, the null distribution needed for a significance test."
+     "shows": "Studies the distribution of the Robinson-Foulds (symmetric difference) distance between random binary trees, the null distribution needed for a significance test.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     },
     {
      "title": "Distributions of tree comparison metrics—some new results",
      "url": "https://doi.org/10.1093/sysbio/42.2.126",
      "authors": "Steel, Penny",
      "year": "1993",
-     "shows": "Gives distributions of tree comparison metrics, the partition (Robinson-Foulds) metric among them, for random trees, against which an observed agreement can be judged."
+     "shows": "Gives distributions of tree comparison metrics, the partition (Robinson-Foulds) metric among them, for random trees, against which an observed agreement can be judged.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     },
     {
      "title": "Computing the distribution of a tree metric",
      "url": "https://doi.org/10.1109/TCBB.2009.32",
      "authors": "Bryant, Steel",
      "year": "2009",
-     "shows": "Computes exactly, in polynomial time, the distribution of the Robinson-Foulds distance from a given binary tree to a uniformly random binary tree, which gives exact p-values for observed agreement."
+     "shows": "Computes exactly, in polynomial time, the distribution of the Robinson-Foulds distance from a given binary tree to a uniformly random binary tree, which gives exact p-values for observed agreement.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     }
    ]
   }
@@ -1886,7 +2774,9 @@
      "url": "https://doi.org/10.1090/dimacs/055/09",
      "authors": "DasGupta, He, Jiang, Li, Tromp, Zhang",
      "year": "2000",
-     "shows": "Proves that computing the NNI distance between two labelled trees is NP-complete, and that it is also NP-complete for unlabelled trees."
+     "shows": "Proves that computing the NNI distance between two labelled trees is NP-complete, and that it is also NP-complete for unlabelled trees.",
+     "relation": "resolution",
+     "check": "unchecked"
     }
    ]
   },
@@ -1904,14 +2794,18 @@
      "url": "https://doi.org/10.1090/dimacs/055/09",
      "authors": "DasGupta, He, Jiang, Li, Tromp, Zhang",
      "year": "2000",
-     "shows": "Proves NP-completeness of the NNI distance."
+     "shows": "Proves NP-completeness of the NNI distance.",
+     "relation": "resolution",
+     "check": "unchecked"
     },
     {
-     "title": "Computing nearest neighbour interchange distances between ranked phylogenetic trees",
+     "title": "Computing Nearest Neighbour Interchange Distances Between Ranked Phylogenetic Trees",
      "url": "https://doi.org/10.1007/s00285-021-01567-5",
      "authors": "Collienne, Gavryushkin",
      "year": "2021",
-     "shows": "States that the idea DasGupta et al. used to prove NP-hardness of the NNI distance stems from the Li-Tromp-Zhang result that shortest NNI paths need not preserve shared clusters."
+     "shows": "States that the idea DasGupta et al. used to prove NP-hardness of the NNI distance stems from the Li-Tromp-Zhang result that shortest NNI paths need not preserve shared clusters.",
+     "relation": "resolution",
+     "check": "unchecked"
     }
    ]
   },
@@ -1947,14 +2841,18 @@
      "url": "https://arxiv.org/abs/1611.02351",
      "authors": "Whidden, Matsen",
      "year": "2016",
-     "shows": "Claims a proof that replacing a common chain by a chain of three leaves preserves the unrooted SPR distance, which is Allen and Steel's Conjecture 3.5; the published companion paper (Whidden and Matsen, TCBB 2019) relies on it."
+     "shows": "Claims a proof that replacing a common chain by a chain of three leaves preserves the unrooted SPR distance, which is Allen and Steel's Conjecture 3.5; the published companion paper (Whidden and Matsen, TCBB 2019) relies on it.",
+     "relation": "resolution",
+     "check": "unchecked"
     },
     {
      "title": "On the complexity of uSPR distance",
      "url": "https://doi.org/10.1109/TCBB.2008.132",
      "authors": "Bonet, St. John",
      "year": "2010",
-     "shows": "Makes partial progress on the chain-reduction conjecture, improving the bounds of Hickey et al. on how far chains can be shortened."
+     "shows": "Makes partial progress on the chain-reduction conjecture, improving the bounds of Hickey et al. on how far chains can be shortened.",
+     "relation": "resolution",
+     "check": "unchecked"
     }
    ]
   },
@@ -1972,7 +2870,9 @@
      "url": "https://doi.org/10.1109/TCBB.2008.132",
      "authors": "Bonet, St. John",
      "year": "2010",
-     "shows": "Proves that the unrooted SPR distance is fixed-parameter tractable with respect to the distance."
+     "shows": "Proves that the unrooted SPR distance is fixed-parameter tractable with respect to the distance.",
+     "relation": "resolution",
+     "check": "unchecked"
     }
    ]
   },
@@ -1990,7 +2890,9 @@
      "url": "https://doi.org/10.4137/ebo.s419",
      "authors": "Hickey, Dehne, Rau-Chaplin, Blouin",
      "year": "2008",
-     "shows": "Proves that computing the unrooted SPR distance is NP-hard."
+     "shows": "Proves that computing the unrooted SPR distance is NP-hard.",
+     "relation": "resolution",
+     "check": "unchecked"
     }
    ]
   }
@@ -2019,7 +2921,9 @@
      "url": "https://doi.org/10.1007/978-3-540-30551-4_51",
      "authors": "Jansson, Sung",
      "year": "2004",
-     "shows": "Proves that MASN is NP-hard already for two phylogenetic networks (whose level is then unbounded), and solves it in polynomial time for two nested networks."
+     "shows": "Proves that MASN is NP-hard already for two phylogenetic networks (whose level is then unbounded), and solves it in polynomial time for two nested networks.",
+     "relation": "resolution",
+     "check": "unchecked"
     }
    ]
   },
@@ -2048,7 +2952,7 @@
   },
   {
    "id": "christiansen2005.2",
-   "text": "Can the ideas of the O(n log n) time quartet distance algorithm of Brodal et al. For binary trees be adapted to trees of arbitrary degree?",
+   "text": "Can the ideas of the O(n log n) time quartet distance algorithm of Brodal et al. for binary trees be adapted to trees of arbitrary degree?",
    "kind": "theoretical",
    "tag": "direction",
    "at": "Section 4 (Conclusions), p. 88"
@@ -2057,7 +2961,7 @@
  "lean4-phylo-geometry/chataigner2005": [
   {
    "id": "chataigner2005.1",
-   "text": "Improve the approximation ratios of the steps of the algorithm, whose overall ratio 8 for MAF on k binary trees is worse than the ratio k + 1 of Hein et al. For small k.",
+   "text": "Improve the approximation ratios of the steps of the algorithm, whose overall ratio 8 for MAF on k binary trees is worse than the ratio k + 1 of Hein et al. for small k.",
    "kind": "theoretical",
    "tag": "direction",
    "at": "Section 4 (Conclusion), p. 244"
@@ -2076,21 +2980,27 @@
      "url": "https://arxiv.org/abs/1411.0062",
      "authors": "Shi, Chen, Feng, Ding, Wang",
      "year": "2014",
-     "shows": "Claims a 3-approximation for MAF on any number of rooted trees of arbitrary degree and a 4-approximation for unrooted ones, which would extend the constant-ratio result to bounded-degree trees."
+     "shows": "Claims a 3-approximation for MAF on any number of rooted trees of arbitrary degree and a 4-approximation for unrooted ones, which would extend the constant-ratio result to bounded-degree trees.",
+     "relation": "resolution",
+     "check": "unchecked"
     },
     {
      "title": "The maximum agreement forest problem: Approximation algorithms and computational experiments",
      "url": "https://doi.org/10.1016/j.tcs.2006.12.011",
      "authors": "Rodrigues, Sagot, Wakabayashi",
      "year": "2007",
-     "shows": "Gives a (d+1)-approximation for MAF on two rooted trees of maximum out-degree d, a constant ratio for bounded-degree pairs of trees."
+     "shows": "Gives a (d+1)-approximation for MAF on two rooted trees of maximum out-degree d, a constant ratio for bounded-degree pairs of trees.",
+     "relation": "resolution",
+     "check": "unchecked"
     },
     {
      "title": "Parameterized and approximation algorithms for maximum agreement forest in multifurcating trees",
      "url": "https://doi.org/10.1016/j.tcs.2014.10.031",
      "authors": "Chen, Fan, Sze",
      "year": "2015",
-     "shows": "Gives a 3-approximation for MAF on two unrooted trees of arbitrary degree."
+     "shows": "Gives a 3-approximation for MAF on two unrooted trees of arbitrary degree.",
+     "relation": "resolution",
+     "check": "unchecked"
     }
    ]
   }
@@ -2110,7 +3020,9 @@
      "url": "https://doi.org/10.4137/ebo.s419",
      "authors": "Hickey, Dehne, Rau-Chaplin, Blouin",
      "year": "2008",
-     "shows": "Proves that computing the unrooted SPR distance is NP-hard."
+     "shows": "Proves that computing the unrooted SPR distance is NP-hard.",
+     "relation": "resolution",
+     "check": "unchecked"
     }
    ]
   },
@@ -2128,7 +3040,9 @@
      "url": "https://doi.org/10.1109/TCBB.2008.132",
      "authors": "Bonet, St. John",
      "year": "2010",
-     "shows": "Proves that the uSPR distance is fixed-parameter tractable when parameterised by the distance."
+     "shows": "Proves that the uSPR distance is fixed-parameter tractable when parameterised by the distance.",
+     "relation": "resolution",
+     "check": "unchecked"
     }
    ]
   },
@@ -2146,14 +3060,18 @@
      "url": "https://arxiv.org/abs/1611.02351",
      "authors": "Whidden, Matsen",
      "year": "2016",
-     "shows": "Claims a proof that Allen and Steel's chain reduction (replacing a common chain by three leaves) preserves the uSPR distance, giving a linear kernel."
+     "shows": "Claims a proof that Allen and Steel's chain reduction (replacing a common chain by three leaves) preserves the uSPR distance, giving a linear kernel.",
+     "relation": "resolution",
+     "check": "unchecked"
     },
     {
      "title": "On the complexity of uSPR distance",
      "url": "https://doi.org/10.1109/TCBB.2008.132",
      "authors": "Bonet, St. John",
      "year": "2010",
-     "shows": "Makes partial progress on the chain-reduction conjecture, improving earlier lower bounds of Hickey et al."
+     "shows": "Makes partial progress on the chain-reduction conjecture, improving earlier lower bounds of Hickey et al.",
+     "relation": "resolution",
+     "check": "unchecked"
     }
    ]
   }
@@ -2189,7 +3107,9 @@
      "url": "https://doi.org/10.1016/j.jtbi.2008.02.015",
      "authors": "Willson",
      "year": "2008",
-     "shows": "For binary characters with back-mutations only at hybrid vertices, reconstructs in polynomial time normal networks (a subclass of tree-child networks) from the genomes at their leaves, under extra time-consistency and separation hypotheses."
+     "shows": "For binary characters with back-mutations only at hybrid vertices, reconstructs in polynomial time normal networks (a subclass of tree-child networks) from the genomes at their leaves, under extra time-consistency and separation hypotheses.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     }
    ]
   },
@@ -2205,23 +3125,29 @@
     {
      "title": "A distance metric for a class of tree-sibling phylogenetic networks",
      "url": "https://doi.org/10.1093/bioinformatics/btn231",
-     "authors": "Cardona, Llabrés, Rosselló, Valiente",
+     "authors": "Cardona et al.",
      "year": "2008",
-     "shows": "Shows that the μ-representation characterizes semi-binary tree-sibling time-consistent networks, so the μ-distance is a polynomial-time metric on that class."
+     "shows": "Shows that the μ-representation characterizes semi-binary tree-sibling time-consistent networks, so the μ-distance is a polynomial-time metric on that class.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     },
     {
-     "title": "The comparison of tree-sibling time consistent phylogenetic networks is graph isomorphism-complete",
+     "title": "The Comparison of Tree-Sibling Time Consistent Phylogenetic Networks Is Graph Isomorphism-Complete",
      "url": "https://doi.org/10.1155/2014/254279",
-     "authors": "Cardona, Llabrés, Rosselló, Valiente",
+     "authors": "Cardona et al.",
      "year": "2014",
-     "shows": "Proves that isomorphism of general tree-sibling time-consistent networks is polynomially equivalent to graph isomorphism, so a polynomial-time metric on the whole class is unlikely."
+     "shows": "Proves that isomorphism of general tree-sibling time-consistent networks is polynomially equivalent to graph isomorphism, so a polynomial-time metric on the whole class is unlikely.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     },
     {
-     "title": "Two results on distances for phylogenetic networks",
+     "title": "Two Results on Distances for Phylogenetic Networks",
      "url": "https://doi.org/10.1007/978-3-642-13214-8_12",
      "authors": "Cardona, Llabrés, Rosselló",
      "year": "2010",
-     "shows": "Shows that Nakhleh's metric for reduced networks is a metric on semi-binary tree-sibling networks."
+     "shows": "Shows that Nakhleh's metric for reduced networks is a metric on semi-binary tree-sibling networks.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     }
    ]
   }
@@ -2303,7 +3229,9 @@
      "url": "https://doi.org/10.1089/cmb.2019.0033",
      "authors": "Jesper Jansson, Ramesh Rajaby, Wing-Kin Sung",
      "year": "2019",
-     "shows": "Gives an O(n log n)-time algorithm for the rooted triplet distance between two galled trees, improving the O(n^2.687) bound and so answering the quadratic-time question affirmatively."
+     "shows": "Gives an O(n log n)-time algorithm for the rooted triplet distance between two galled trees, improving the O(n^2.687) bound and so answering the quadratic-time question affirmatively.",
+     "relation": "resolution",
+     "check": "unchecked"
     }
    ]
   },
@@ -2321,42 +3249,126 @@
    "text": "Is there a faster and more direct method to compute the Robinson–Foulds distance dRF(N1, N2) between two phylogenetic networks without first constructing their cluster collections C(N1) and C(N2)?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 7 (Final remarks), first open problem, p. 89"
+   "state": "partial",
+   "at": "Section 7 (Final remarks), first open problem, p. 89",
+   "by": [
+    {
+     "title": "Direct hardwired RF comparison with bounded total reticulation",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/asano2012.2-deterministic-runs",
+     "shows": "With at most h reticulation vertices per rooted network, compute the exact cluster-multiset RF distance from a pair of spanning trees and reachability masks for reticulation heads in deterministic O_h(M+E) word operations, without constructing the cluster collections.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "asano2012.2",
    "text": "How quickly can the Robinson–Foulds distance between two level-k phylogenetic networks with k > 1 be computed, faster than O(ne) by exploiting the compact interval-list representation of Lemma 6 (perhaps by hashing)?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 7 (Final remarks), second open problem, p. 89"
+   "state": "claimed",
+   "at": "Section 7 (Final remarks), second open problem, p. 89",
+   "answer": "Exact comparison of interval-encoded cluster multisets is certified by rectangle counts, with finite collision and retry bounds and at most M s^2 rectangle queries per trial. A Python sorting/Fenwick implementation is provided. The graph-to-interval and optimized word-RAM runtime refinements remain outside the formal proof.",
+   "by": [
+    {
+     "title": "Exact deterministic comparison of level-k hardwired cluster multisets",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/asano2012.2-deterministic-runs",
+     "shows": "On the word RAM, two rooted networks of any fixed level k with reticulation indegree two can be compared in deterministic linear time using separately computed compact leaf orders and integer power signatures. Equal signatures certify equality against any subset when the reference set has at most k+1 runs.",
+     "draft": true,
+     "relation": "resolution",
+     "check": "unchecked"
+    },
+    {
+     "title": "Certified comparison of network cluster multisets across different leaf orders",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/asano2012.2-certified-interval-rf",
+     "shows": "Full formal correctness of the executable interval certificate, exact multiset RF value, finite collision and retry bounds, and rectangle-query count. All 11 Palomar statements pass Lean, NanoDa, and con-ron. Graph preprocessing, sorting/Fenwick refinement, expected-value calculation, and RAM runtime remain outside the formal scope.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "asano2012.3",
    "text": "Can the paper's techniques be extended to compute efficiently the tripartitions distance and the μ-distance between phylogenetic networks?",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 7 (Final remarks), third open problem, p. 89"
+   "state": "partial",
+   "at": "Section 7 (Final remarks), third open problem, p. 89",
+   "by": [
+    {
+     "title": "Small-prime fingerprints for phylogenetic path-multiplicity distances",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/asano2012.3-integer-mu-fingerprints",
+     "shows": "Source from PR #210. See the package for its research claims and scope.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "asano2012.4",
-   "text": "Can the sublinear-time randomized approximation schemes for all-pairs Robinson–Foulds distances among large collections of trees (Pattengale et al. And others) be adapted to phylogenetic networks?",
+   "text": "Can the sublinear-time randomized approximation schemes for all-pairs Robinson–Foulds distances among large collections of trees (Pattengale et al. and others) be adapted to phylogenetic networks?",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 7 (Final remarks), fourth open problem, p. 89"
+   "state": "claimed",
+   "at": "Section 7 (Final remarks), fourth open problem, p. 89",
+   "by": [
+    {
+     "title": "Simultaneous relative approximation of network RF after preprocessing",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/asano2012.4-occurrence-sketch",
+     "shows": "Occurrence-layer indicators embed twice the hardwired multiset RF distance as a squared Euclidean distance. Random sign projections then estimate all distances within relative error ε with joint failure probability at most δ using O(ε⁻² log(t/δ)) operations per pair among t networks.",
+     "draft": true,
+     "relation": "resolution",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "asano2012.5",
    "text": "Which structural restrictions on phylogenetic networks make the Robinson–Foulds distance a metric (it is one on tree-child time-consistent networks), and do such restrictions coincide with biologically meaningful classes of networks?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 7 (Final remarks), fifth open problem, p. 89"
+   "state": "partial",
+   "at": "Section 7 (Final remarks), fifth open problem, p. 89",
+   "by": [
+    {
+     "title": "Clustering systems of phylogenetic networks",
+     "url": "https://doi.org/10.1007/s12064-023-00398-w",
+     "authors": "Hellmuth, Schaller, Stadler",
+     "year": "2023",
+     "relation": "partial_answer",
+     "check": "unchecked"
+    },
+    {
+     "title": "Hardwired multiset RF separates semi-regular and quasi-binary level-one classes",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/asano2012.5-cluster-identification",
+     "shows": "Within semi-regular networks, and separately within phylogenetic quasi-binary level-one networks, the cluster multiset determines the network up to a label-fixing isomorphism. There are binary level-two tree-child counterexamples.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "asano2012.6",
    "text": "What is the computational complexity of computing the minimum spread of an input phylogenetic network?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 7 (Final remarks), last open problem, p. 89"
+   "state": "claimed",
+   "at": "Section 7 (Final remarks), last open problem, p. 89",
+   "answer": "General minimum-spread minimization is NP-hard, as reported by Jansson (2012), crediting Guillemot and Gambette via Goldberg et al. (1995). The companion reduction establishes fixed-threshold hardness on temporal stack-free height-three networks using the published matrix theorem.",
+   "by": [
+    {
+     "title": "Minimum spread: literature resolution and an explicit shallow reduction",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/asano2012.6-minimum-spread-complexity",
+     "shows": "38 configured Solution targets and 467 library and Solution declarations passed local Lean axiom checks. Cited consecutive-ones complexity and the Python implementation remain external to Lean.",
+     "draft": true,
+     "relation": "resolution",
+     "check": "unchecked"
+    }
+   ]
   }
  ],
  "lean4-phylo-geometry/sand2013": [
@@ -2374,7 +3386,9 @@
      "url": "https://doi.org/10.1145/3313276.3316390",
      "authors": "Pawel Gawrychowski, Przemyslaw Uznanski",
      "year": "2019",
-     "shows": "Shows that computing the quartet distance is equivalent up to polylog factors to counting 4-cycles in sparse graphs, giving O~(n d^0.77) and O(n^1.48) algorithms that beat O(dn log n) for large degree, and showing that near-linear time would imply an unexpectedly fast 4-cycle counting algorithm."
+     "shows": "Shows that computing the quartet distance is equivalent up to polylog factors to counting 4-cycles in sparse graphs, giving O~(n d^0.77) and O(n^1.48) algorithms that beat O(dn log n) for large degree, and showing that near-linear time would imply an unexpectedly fast 4-cycle counting algorithm.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     }
    ]
   }
@@ -2401,7 +3415,42 @@
    "text": "Improve further the running time of the parameterized algorithms for the Maximum Agreement Forest problem on multiple binary phylogenetic trees (O(3^k n) for rooted trees, O(4^k n) for unrooted trees), which seems to require new observations and new algorithmic techniques.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 5 (Conclusion), p. 10"
+   "state": "partial",
+   "at": "Section 5 (Conclusion), p. 10",
+   "by": [
+    {
+     "title": "A parameterized algorithm for the Maximum Agreement Forest problem on multiple rooted multifurcating trees",
+     "url": "https://doi.org/10.1016/j.jcss.2018.03.002",
+     "authors": "Shi et al.",
+     "year": "2018",
+     "relation": "partial_answer",
+     "check": "unchecked"
+    },
+    {
+     "title": "Parameterized Algorithms for the Maximum Agreement Forest Problem on Multiple Rooted Multifurcating Trees",
+     "url": "https://arxiv.org/pdf/1608.02709#page=24",
+     "authors": "Feng Shi, Jianer Chen, Qilong Feng, Jianxin Wang",
+     "year": "2016",
+     "relation": "partial_answer",
+     "check": "unchecked"
+    },
+    {
+     "title": "A Kernel for the Maximum Agreement Forest Problem on Multiple Binary Phylogenetic Trees",
+     "url": "https://doi.org/10.7155/jgaa.v30i1.3194",
+     "authors": "Kelk, Meuwese, van Iersel",
+     "year": "2026",
+     "relation": "partial_answer",
+     "check": "unchecked"
+    },
+    {
+     "title": "Published improvement of the rooted multiple-tree agreement-forest branching base",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/shi2014-parameterized.1-rooted-maf",
+     "shows": "The hard multifurcating agreement-forest algorithm of Shi, Chen, Feng and Wang specializes on m rooted binary trees with n labels to order at most K in O(2.42^(K−1) m³ n⁴) time. The original exponential base is 3.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    }
+   ]
   }
  ],
  "lean4-phylo-geometry/cardona2014": [
@@ -2417,7 +3466,19 @@
    "text": "Conjecture: the isomorphism problem for TSTC networks on a given set of taxa with globally bounded in-degree of hybrid nodes (tree-node out-degree unbounded) is in P.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 4 (Conclusion), p. 5"
+   "state": "claimed",
+   "at": "Section 4 (Conclusion), p. 5",
+   "answer": "Literal incoming-port reduction gives polynomial isomorphism testing for every fixed indegree bound, with unrestricted outdegree, for all sink-labelled DAGs and reachable anchored digraphs. Classical Luks colour automorphism and group closure are credited. No complete published resolution found in the bounded primary-source screen.",
+   "by": [
+    {
+     "title": "Bounded-indegree network isomorphism",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/cardona2014.2-bounded-indegree-isomorphism",
+     "shows": "Claimed complete answer to cardona2014.2 via literal port reduction and published Luks colour stabilization. Pinned build, all 22 structural targets, complete library/Solution axiom audits and both Comparator kernels pass. The polynomial complexity corollary is a hand argument with an explicit boundary.",
+     "draft": true,
+     "relation": "resolution",
+     "check": "unchecked"
+    }
+   ]
   }
  ],
  "lean4-phylo-geometry/olver2015": [
@@ -2509,7 +3570,27 @@
    "text": "Characterize the unrooted level-1 networks with the largest LST neighborhoods (each cycle can be assumed to have length 4 or 5, but the possible structures are not characterized).",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5, Remark 1, p. 717"
+   "state": "claimed",
+   "at": "Section 5, Remark 1, p. 717",
+   "answer": "A draft gives the maximum 4n - 10 - floor((n+1)/7) for every n >= 4 and all equality cases: only 4- and 5-cycles, no edge joining cycles, and floor((n+1)/7) ordinary internal vertices. It includes constructions at every order, the three-taxon case and near-extremal bounds. Lean verifies the optimization on an inductive block-tree grammar; the graph interpretation uses the source paper's neighborhood-counting formula.",
+   "by": [
+    {
+     "title": "The largest LST neighborhoods of level-1 networks",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/huber2015-spaces.1-largest-lst-neighborhoods/variants/pr-6",
+     "shows": "The independent LSTExtremum implementation verifies the sharp maximum, equality cases and stability on a blob-tree grammar. Five original targets passed current Lean and NanoDa, and the exact experiment replayed 97 extremizers and 100 general cacti. The original PR groups three contributions and remains open as partial.",
+     "draft": true,
+     "relation": "resolution",
+     "check": "unchecked"
+    },
+    {
+     "title": "Largest LST neighborhoods of level-1 phylogenetic networks",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/huber2015-spaces.1-largest-lst-neighborhoods",
+     "shows": "Sharp all-order maximum, complete equality characterization, constructive attainment, stability and the three-taxon boundary are proved on an inductive block-tree grammar. Original graph/block correspondence and the published LST cardinality formula are external background.",
+     "draft": true,
+     "relation": "resolution",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "huber2015-spaces.2",
@@ -2544,16 +3625,20 @@
     {
      "title": "Transforming phylogenetic networks: Moving beyond tree space",
      "url": "https://doi.org/10.1016/j.jtbi.2016.05.030",
-     "authors": "Katharina T. Huber, Vincent Moulton, Taoyang Wu",
+     "authors": "Huber, Moulton, Wu",
      "year": "2016",
-     "shows": "Proves that a reversible generalized NNI operation together with triangle insertion/removal transforms any unrooted binary network into any other, and NNI alone connects networks of the same size."
+     "shows": "Proves that a reversible generalized NNI operation together with triangle insertion/removal transforms any unrooted binary network into any other, and NNI alone connects networks of the same size.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     },
     {
      "title": "Rearrangement moves on rooted phylogenetic networks",
      "url": "https://doi.org/10.1371/journal.pcbi.1005611",
-     "authors": "Philippe Gambette, Leo van Iersel, Mark Jones, Manuel Lafond, Fabio Pardi, Celine Scornavacca",
+     "authors": "Gambette et al.",
      "year": "2017",
-     "shows": "Defines rooted rNNI moves and proves that any two binary rooted networks with the same number of reticulations are connected by rNNI moves, with vertical moves connecting different numbers of reticulations."
+     "shows": "Defines rooted rNNI moves and proves that any two binary rooted networks with the same number of reticulations are connected by rNNI moves, with vertical moves connecting different numbers of reticulations.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     }
    ]
   },
@@ -2587,7 +3672,7 @@
   },
   {
    "id": "huber2015-spaces.10",
-   "text": "Develop search algorithms based on LST operations to search systematically through phylogenetic networks with parsimony, likelihood or Bayesian scoring, which requires insight into how best to score networks (e.g. How scoring schemes behave on NNI neighborhoods of networks).",
+   "text": "Develop search algorithms based on LST operations to search systematically through phylogenetic networks with parsimony, likelihood or Bayesian scoring, which requires insight into how best to score networks (e.g. how scoring schemes behave on NNI neighborhoods of networks).",
    "kind": "experimental",
    "tag": "direction",
    "at": "Section 8, p. 723"
@@ -2624,7 +3709,9 @@
      "url": "https://doi.org/10.1007/s00026-017-0361-1",
      "authors": "Steven Kelk, Mareike Fischer",
      "year": "2017",
-     "shows": "Proves that computing the maximum parsimony distance between two binary phylogenetic trees is NP-hard, also when the number of states is bounded."
+     "shows": "Proves that computing the maximum parsimony distance between two binary phylogenetic trees is NP-hard, also when the number of states is bounded.",
+     "relation": "resolution",
+     "check": "unchecked"
     }
    ]
   },
@@ -2640,9 +3727,11 @@
     {
      "title": "Maximum parsimony distance on phylogenetic trees: A linear kernel and constant factor approximation algorithm",
      "url": "https://doi.org/10.1016/j.jcss.2020.10.003",
-     "authors": "Mark Jones, Steven Kelk, Leen Stougie",
+     "authors": "Jones, Kelk, Stougie",
      "year": "2021",
-     "shows": "Proves d_TBR <= 2*560*d_MP, so the MP distance and the TBR distance are within a constant factor of each other."
+     "shows": "Proves d_TBR <= 2*560*d_MP, so the MP distance and the TBR distance are within a constant factor of each other.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     }
    ]
   },
@@ -2676,7 +3765,9 @@
      "url": "https://arxiv.org/abs/2608.03542",
      "authors": "Lior Pachter",
      "year": "2026",
-     "shows": "Claims a proof that the maximum quartet distance on n leaves is (2/3 + o(1)) binom(n,4), reducing arbitrary tree pairs to the caterpillar case proved by Alon, Naves and Sudakov."
+     "shows": "Claims a proof that the maximum quartet distance on n leaves is (2/3 + o(1)) binom(n,4), reducing arbitrary tree pairs to the caterpillar case proved by Alon, Naves and Sudakov.",
+     "relation": "resolution",
+     "check": "unchecked"
     }
    ]
   },
@@ -2708,9 +3799,11 @@
     {
      "title": "Maximum parsimony distance on phylogenetic trees: A linear kernel and constant factor approximation algorithm",
      "url": "https://doi.org/10.1016/j.jcss.2020.10.003",
-     "authors": "Mark Jones, Steven Kelk, Leen Stougie",
+     "authors": "Jones, Kelk, Stougie",
      "year": "2021",
-     "shows": "Proves that exhaustive application of the cherry (common subtree) reduction and the chain reduction (chains cut to length 4), both rules of Kelk et al. 2016, leaves at most 560(d_MP+1) taxa, a linear kernel, so d_MP is fixed-parameter tractable in itself."
+     "shows": "Proves that exhaustive application of the cherry (common subtree) reduction and the chain reduction (chains cut to length 4), both rules of Kelk et al. 2016, leaves at most 560(d_MP+1) taxa, a linear kernel, so d_MP is fixed-parameter tractable in itself.",
+     "relation": "resolution",
+     "check": "unchecked"
     }
    ]
   },
@@ -2726,9 +3819,11 @@
     {
      "title": "Maximum parsimony distance on phylogenetic trees: A linear kernel and constant factor approximation algorithm",
      "url": "https://doi.org/10.1016/j.jcss.2020.10.003",
-     "authors": "Mark Jones, Steven Kelk, Leen Stougie",
+     "authors": "Jones, Kelk, Stougie",
      "year": "2021",
-     "shows": "Proves d_TBR <= 2*alpha*d_MP with alpha = 560 (Theorem 5), so such a function g exists, and states that the conjecture d_MP >= d_TBR/2 (equivalently d_TBR <= 2 d_MP) remains far from proved or disproved."
+     "shows": "Proves d_TBR <= 2*alpha*d_MP with alpha = 560 (Theorem 5), so such a function g exists, and states that the conjecture d_MP >= d_TBR/2 (equivalently d_TBR <= 2 d_MP) remains far from proved or disproved.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     }
    ]
   },
@@ -2744,9 +3839,11 @@
     {
      "title": "Maximum parsimony distance on phylogenetic trees: A linear kernel and constant factor approximation algorithm",
      "url": "https://doi.org/10.1016/j.jcss.2020.10.003",
-     "authors": "Mark Jones, Steven Kelk, Leen Stougie",
+     "authors": "Jones, Kelk, Stougie",
      "year": "2021",
-     "shows": "Gives an algorithm for d_MP running in time f(d_MP)*poly(|X|) via the linear kernel (Corollary 1), which is stronger than the requested O(|X|^f(d_MP)) bound, and notes that 'Is d_MP >= k?' is polynomial for fixed k."
+     "shows": "Gives an algorithm for d_MP running in time f(d_MP)*poly(|X|) via the linear kernel (Corollary 1), which is stronger than the requested O(|X|^f(d_MP)) bound, and notes that 'Is d_MP >= k?' is polynomial for fixed k.",
+     "relation": "resolution",
+     "check": "unchecked"
     }
    ]
   },
@@ -2762,16 +3859,20 @@
     {
      "title": "Maximum parsimony distance on phylogenetic trees: A linear kernel and constant factor approximation algorithm",
      "url": "https://doi.org/10.1016/j.jcss.2020.10.003",
-     "authors": "Mark Jones, Steven Kelk, Leen Stougie",
+     "authors": "Jones, Kelk, Stougie",
      "year": "2021",
-     "shows": "Gives a polynomial-time constant-factor approximation of d_MP and the bound d_TBR <= 1120 d_MP; with the known 7d_MP-5 bound on states this yields a polynomial-time computable bound on the number of states that is linear in d_MP, and the paper states that it supplies the sufficient conditions named by Kelk et al. 2016 for the MSOL route."
+     "shows": "Gives a polynomial-time constant-factor approximation of d_MP and the bound d_TBR <= 1120 d_MP; with the known 7d_MP-5 bound on states this yields a polynomial-time computable bound on the number of states that is linear in d_MP, and the paper states that it supplies the sufficient conditions named by Kelk et al. 2016 for the MSOL route.",
+     "relation": "resolution",
+     "check": "unchecked"
     },
     {
      "title": "A strengthened bound on the number of states required to characterize maximum parsimony distance",
      "url": "https://doi.org/10.1016/j.tcs.2026.116057",
      "authors": "Mareike Fischer, Steven Kelk, Sofia Vazquez Alferez",
      "year": "2026",
-     "shows": "Proves that d_MP = k is always attained by a character, convex on one tree, with at most 2k states, and that k+1 states can be necessary."
+     "shows": "Proves that d_MP = k is always attained by a character, convex on one tree, with at most 2k states, and that k+1 states can be necessary.",
+     "relation": "resolution",
+     "check": "unchecked"
     }
    ]
   },
@@ -2787,9 +3888,11 @@
     {
      "title": "Maximum parsimony distance on phylogenetic trees: A linear kernel and constant factor approximation algorithm",
      "url": "https://doi.org/10.1016/j.jcss.2020.10.003",
-     "authors": "Mark Jones, Steven Kelk, Leen Stougie",
+     "authors": "Jones, Kelk, Stougie",
      "year": "2021",
-     "shows": "Proves tw(D(T1,T2)) <= 2*alpha*d_MP(T1,T2) + 2 with alpha = 560 (Theorem 6), resolving the question of whether the treewidth of the display graph is bounded by a function of d_MP."
+     "shows": "Proves tw(D(T1,T2)) <= 2*alpha*d_MP(T1,T2) + 2 with alpha = 560 (Theorem 6), resolving the question of whether the treewidth of the display graph is bounded by a function of d_MP.",
+     "relation": "resolution",
+     "check": "unchecked"
     }
    ]
   },
@@ -2805,9 +3908,11 @@
     {
      "title": "Maximum parsimony distance on phylogenetic trees: A linear kernel and constant factor approximation algorithm",
      "url": "https://doi.org/10.1016/j.jcss.2020.10.003",
-     "authors": "Mark Jones, Steven Kelk, Leen Stougie",
+     "authors": "Jones, Kelk, Stougie",
      "year": "2021",
-     "shows": "Its bound tw(D(T1,T2)) <= 1120 d_MP + 2 implies that a k x k grid minor in the display graph forces d_MP >= (k-2)/1120, the translation Kelk et al. 2016 sought for grid minors, though it is obtained via the kernel rather than from the minors themselves."
+     "shows": "Its bound tw(D(T1,T2)) <= 1120 d_MP + 2 implies that a k x k grid minor in the display graph forces d_MP >= (k-2)/1120, the translation Kelk et al. 2016 sought for grid minors, though it is obtained via the kernel rather than from the minors themselves.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     }
    ]
   }
@@ -2850,7 +3955,7 @@
   },
   {
    "id": "huber2016.6",
-   "text": "Develop ways to bound the level of a network for a given data set (e.g. With the Bayesian information criterion) so that searches run over finite spaces of bounded-level networks.",
+   "text": "Develop ways to bound the level of a network for a given data set (e.g. with the Bayesian information criterion) so that searches run over finite spaces of bounded-level networks.",
    "kind": "experimental",
    "tag": "direction",
    "at": "Section 6, p. 38"
@@ -2876,7 +3981,18 @@
    "text": "Determine analytical formulae for the expected values and variances of the trinet distance, the Robinson–Foulds distance and other metrics on level-1 networks.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Sect. 6 (Discussion), p. 40"
+   "state": "partial",
+   "at": "Sect. 6 (Discussion), p. 40",
+   "by": [
+    {
+     "title": "Exact conditional RF moments for phylogenetic networks",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/moulton2017.3-relabelled-distance-moments",
+     "shows": "Source from PR #264. See the package for its research claims and scope.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "moulton2017.4",
@@ -2941,9 +4057,11 @@
     {
      "title": "Building a small and informative phylogenetic supertree",
      "url": "https://doi.org/10.1016/j.ic.2023.105082",
-     "authors": "Jesper Jansson, Konstantinos Mampentzidis, T.P. Sandhya",
+     "authors": "Jansson, Mampentzidis, Sandhya",
      "year": "2023",
-     "shows": "Gives an O(qn)-time algorithm for the rooted triplet distance, where q is the number of internal nodes of one tree, so O(n) time when one tree has O(1) internal nodes, and restates the general O(n) question as open."
+     "shows": "Gives an O(qn)-time algorithm for the rooted triplet distance, where q is the number of internal nodes of one tree, so O(n) time when one tree has O(1) internal nodes, and restates the general O(n) question as open.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     }
    ]
   }
@@ -2958,7 +4076,7 @@
   },
   {
    "id": "bordewich2017-lost.2",
-   "text": "Does the layer-by-layer search of phylogenetic network space of Yu et al. Find each network within each layer, and what are its other mathematical properties?",
+   "text": "Does the layer-by-layer search of phylogenetic network space of Yu et al. find each network within each layer, and what are its other mathematical properties?",
    "kind": "theoretical",
    "tag": "problem",
    "state": "partial",
@@ -2968,16 +4086,20 @@
     {
      "title": "Rearrangement moves on rooted phylogenetic networks",
      "url": "https://doi.org/10.1371/journal.pcbi.1005611",
-     "authors": "Philippe Gambette, Leo van Iersel, Mark Jones, Manuel Lafond, Fabio Pardi, Celine Scornavacca",
+     "authors": "Gambette et al.",
      "year": "2017",
-     "shows": "Proves that each tier of rooted binary network space is connected under rSPR and rNNI moves and notes that Yu et al.'s horizontal moves are essentially rSPR moves, so PhyloNet's search can reach any network of a layer from any other."
+     "shows": "Proves that each tier of rooted binary network space is connected under rSPR and rNNI moves and notes that Yu et al.'s horizontal moves are essentially rSPR moves, so PhyloNet's search can reach any network of a layer from any other.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     },
     {
      "title": "Exploring the Tiers of Rooted Phylogenetic Network Space Using Tail Moves",
      "url": "https://doi.org/10.1007/s11538-018-0452-0",
-     "authors": "Remie Janssen, Mark Jones, Péter L. Erdős, Leo van Iersel, Celine Scornavacca",
+     "authors": "Janssen et al.",
      "year": "2018",
-     "shows": "Proves that each tier is connected using only tail moves (even distance-1 tail moves), which correspond to Yu et al.'s 'relocating the source of an edge' move."
+     "shows": "Proves that each tier is connected using only tail moves (even distance-1 tail moves), which correspond to Yu et al.'s 'relocating the source of an edge' move.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     }
    ]
   }
@@ -3016,9 +4138,11 @@
     {
      "title": "Exploring spaces of semi-directed level-1 networks",
      "url": "https://doi.org/10.1007/s00285-023-02004-5",
-     "authors": "Simone Linz, Kristina Wicke",
+     "authors": "Linz, Wicke",
      "year": "2023",
-     "shows": "Proves that for k <= |X|-2 any two rooted level-1 networks with k reticulations are joined by a sequence of cut edge transfers (tail moves of cut edges, hence rSPR moves) through rooted level-1 networks only, with diameter O(|X|+k)."
+     "shows": "Proves that for k <= |X|-2 any two rooted level-1 networks with k reticulations are joined by a sequence of cut edge transfers (tail moves of cut edges, hence rSPR moves) through rooted level-1 networks only, with diameter O(|X|+k).",
+     "relation": "partial_answer",
+     "check": "unchecked"
     }
    ]
   },
@@ -3034,16 +4158,20 @@
     {
      "title": "Exploring the Tiers of Rooted Phylogenetic Network Space Using Tail Moves",
      "url": "https://doi.org/10.1007/s11538-018-0452-0",
-     "authors": "Remie Janssen, Mark Jones, Péter L. Erdős, Leo van Iersel, Celine Scornavacca",
+     "authors": "Janssen et al.",
      "year": "2018",
-     "shows": "Gives diameter bounds for the tiers under tail, distance-1 tail, rNNI (Omega(n log n) to O(n^2)) and rSPR moves, and proves that computing the tail-move and rSPR distances is NP-hard."
+     "shows": "Gives diameter bounds for the tiers under tail, distance-1 tail, rNNI (Omega(n log n) to O(n^2)) and rSPR moves, and proves that computing the tail-move and rSPR distances is NP-hard.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     },
     {
      "title": "Heading in the right direction? Using head moves to traverse phylogenetic network space",
      "url": "https://doi.org/10.7155/jgaa.00559",
-     "authors": "Remie Janssen",
+     "authors": "Janssen",
      "year": "2021",
-     "shows": "Gives the upper bound 6n + 6k - 1 on the head-move diameter of tier k, relates head, tail and rSPR distances within constant factors, and proves that computing head-move distance is NP-hard."
+     "shows": "Gives the upper bound 6n + 6k - 1 on the head-move diameter of tier k, relates head, tail and rSPR distances within constant factors, and proves that computing head-move distance is NP-hard.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     }
    ]
   }
@@ -3054,7 +4182,19 @@
    "text": "Establish a 1-nested analogue of the splits equivalence theorem for the multi-set of splits that a 1-nested network induces.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Sect. 4, after Corollary 2, p. 2039"
+   "state": "claimed",
+   "at": "Sect. 4, after Corollary 2, p. 2039",
+   "answer": "Under the source triangle-free one-nested conventions, split multiplicities identify the independently contracted nonpendant bridges of the canonical support cactus and determine the network. Unpublished complete characterization remains claimed.",
+   "by": [
+    {
+     "title": "Split multiplicities and one-nested networks",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/gambette2017-uprooted.1-split-multiplicities",
+     "shows": "Kernel-checked formal statements for actual graph contraction and bond counts, structural bridge-shore separation from degrees and induced-edge sparsity, redundant cuts from literal cycle-port data, and exact support-preserving contraction recovery. The mathematical draft applies this criterion to the one-nested multiset split-equivalence question. Canonical cactus extraction and class/isomorphism interpretation remain explicit boundaries.",
+     "draft": true,
+     "relation": "resolution",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "gambette2017-uprooted.2",
@@ -3097,7 +4237,7 @@
  "lean4-phylo-geometry/francis2018-bounds": [
   {
    "id": "francis2018-bounds.1",
-   "text": "Can the factor (i − 1)! Be removed from the denominator of the general lower bound of Corollary 2 on the number of tier-i networks for i > 1, for instance by counting echidna networks for general permutations?",
+   "text": "Can the factor (i − 1)! be removed from the denominator of the general lower bound of Corollary 2 on the number of tier-i networks for i > 1, for instance by counting echidna networks for general permutations?",
    "kind": "theoretical",
    "tag": "problem",
    "at": "Sect. 3 (Echidna graphs), Remark 1, p. 1237"
@@ -3114,9 +4254,11 @@
     {
      "title": "Exploring the Tiers of Rooted Phylogenetic Network Space Using Tail Moves",
      "url": "https://doi.org/10.1007/s11538-018-0452-0",
-     "authors": "Remie Janssen, Mark Jones, Péter L. Erdős, Leo van Iersel, Celine Scornavacca",
+     "authors": "Janssen et al.",
      "year": "2018",
-     "shows": "Theorem 4.22 bounds the SPR diameter of tier k of unrooted network space by n + 8k/3, a linear bound that replaces the quadratic bound of Francis et al.; in particular any two pseudo-Hamiltonian networks of a tier are within this many SPR moves."
+     "shows": "Theorem 4.22 bounds the SPR diameter of tier k of unrooted network space by n + 8k/3, a linear bound that replaces the quadratic bound of Francis et al.; in particular any two pseudo-Hamiltonian networks of a tier are within this many SPR moves.",
+     "relation": "resolution",
+     "check": "unchecked"
     }
    ]
   },
@@ -3132,16 +4274,20 @@
     {
      "title": "Exploring the Tiers of Rooted Phylogenetic Network Space Using Tail Moves",
      "url": "https://doi.org/10.1007/s11538-018-0452-0",
-     "authors": "Remie Janssen, Mark Jones, Péter L. Erdős, Leo van Iersel, Celine Scornavacca",
+     "authors": "Janssen et al.",
      "year": "2018",
-     "shows": "Gives a linear upper bound n + 8k/3 on the SPR diameter of unrooted tiers, matching the order of the linear lower bound."
+     "shows": "Gives a linear upper bound n + 8k/3 on the SPR diameter of unrooted tiers, matching the order of the linear lower bound.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     },
     {
      "title": "Rearrangement operations on unrooted phylogenetic networks",
      "url": "https://doi.org/10.20429/tag.2019.060206",
-     "authors": "Remie Janssen, Jonathan Klawitter",
+     "authors": "Janssen, Klawitter",
      "year": "2019",
-     "shows": "Proves for tiers of proper unrooted networks that the NNI diameter is Theta(m log m), the PR diameter Theta(m) with upper bound n + 2r, and the TBR diameter Theta(m), where m = n + r."
+     "shows": "Proves for tiers of proper unrooted networks that the NNI diameter is Theta(m log m), the PR diameter Theta(m) with upper bound n + 2r, and the TBR diameter Theta(m), where m = n + r.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     }
    ]
   },
@@ -3171,9 +4317,11 @@
     {
      "title": "Rearrangement operations on unrooted phylogenetic networks",
      "url": "https://doi.org/10.20429/tag.2019.060206",
-     "authors": "Remie Janssen, Jonathan Klawitter",
+     "authors": "Janssen, Klawitter",
      "year": "2019",
-     "shows": "Proves that tree space is an isometric subgraph of network space under TBR, and that computing the TBR distance and the PR (SPR) distance between unrooted networks is NP-hard, answering this question of Francis et al. for TBR."
+     "shows": "Proves that tree space is an isometric subgraph of network space under TBR, and that computing the TBR distance and the PR (SPR) distance between unrooted networks is NP-hard, answering this question of Francis et al. for TBR.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     }
    ]
   },
@@ -3248,7 +4396,7 @@
  "lean4-phylo-geometry/janssen2019": [
   {
    "id": "janssen2019.1",
-   "text": "Is the space of unrooted phylogenetic trees uT_n an isometric subgraph of the space of unrooted phylogenetic networks uN_n under NNI (a question of Francis et al. That the paper restates as open)?",
+   "text": "Is the space of unrooted phylogenetic trees uT_n an isometric subgraph of the space of unrooted phylogenetic networks uN_n under NNI (a question of Francis et al. that the paper restates as open)?",
    "kind": "theoretical",
    "tag": "problem",
    "at": "Section 6, p. 23; Section 8 (Concluding remarks), p. 27"
@@ -3394,7 +4542,7 @@
   },
   {
    "id": "fischer2020-treebased.4",
-   "text": "Do the new proximity measures for unrooted phylogenetic networks have analogues in the rooted setting, i.e. How do they lift to rooted networks?",
+   "text": "Do the new proximity measures for unrooted phylogenetic networks have analogues in the rooted setting, i.e. how do they lift to rooted networks?",
    "kind": "theoretical",
    "tag": "problem",
    "state": "partial",
@@ -3406,21 +4554,27 @@
      "url": "https://arxiv.org/abs/2505.11947",
      "authors": "Takatora Suzuki, Momoko Hayamizu",
      "year": "2025",
-     "shows": "Defines support networks, base tier and base level for rooted networks, the rooted forms of Fischer and Francis's tier and level measures, gives a linear-time algorithm for the base tier, and shows that tier and level need not agree in the rooted case."
+     "shows": "Defines support networks, base tier and base level for rooted networks, the rooted forms of Fischer and Francis's tier and level measures, gives a linear-time algorithm for the base tier, and shows that tier and level need not agree in the rooted case.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     },
     {
      "title": "Recognizing Level-k-Based Phylogenetic Networks is NP-Complete",
      "url": "https://doi.org/10.1007/s11538-026-01789-y",
-     "authors": "Takatora Suzuki",
+     "authors": "Suzuki",
      "year": "2026",
-     "shows": "Proves that deciding whether a rooted network's base level is at most k is NP-complete for every fixed k >= 1."
+     "shows": "Proves that deciding whether a rooted network's base level is at most k is NP-complete for every fixed k >= 1.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     },
     {
      "title": "The nearest neighbor interchange proximity measure for the tree-basedness of rooted binary phylogenetic networks",
      "url": "https://arxiv.org/abs/2610.23426",
      "authors": "Martin Frohn, Takatora Suzuki",
      "year": "2026",
-     "shows": "Defines the rooted NNI proximity measure and proves that it differs from all known rooted proximity measures, with no approximation guarantees between them."
+     "shows": "Defines the rooted NNI proximity measure and proves that it differs from all known rooted proximity measures, with no approximation guarantees between them.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     }
    ]
   },
@@ -3429,7 +4583,19 @@
    "text": "Conjecture 6.6: every rooted phylogenetic network N can be made a tree-based rooted phylogenetic network on the same leaf set by adding directed edges, and ℓ(N) ≤ e(N) ≤ 2ℓ(N).",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Sect. 6.2, Conjecture 6.6, p. 113"
+   "state": "claimed",
+   "at": "Sect. 6.2, Conjecture 6.6, p. 113",
+   "answer": "Conjecture 6.6 is false: a binary, one-leaf, eleven-vertex network has leaf surplus 1 and requires exactly 3 directed arc additions. The companion manuscript separately proves augmentation existence and the general lower bound and gives an unbounded family.",
+   "by": [
+    {
+     "title": "An ordered-antichain obstruction to tree-based arc augmentation",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/fischer2020-treebased.5-arc-addition-counterexample",
+     "shows": "A kernel-checked proof of a general ordered-antichain obstruction and an eleven-vertex binary counterexample to the upper inequality in Fischer-Francis Conjecture 6.6. The counterexample has leaf surplus one and requires exactly three legal arc additions. The bound quantifies over arbitrary legal sequences, including subdivisions of previously added arcs. All three configured targets passed the pinned build and axiom audit.",
+     "draft": true,
+     "relation": "resolution",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "fischer2020-treebased.6",
@@ -3445,14 +4611,38 @@
    "text": "For which n and k do the splits with one part of size two correspond to facets of BME(n, k)? The authors conjecture this for all k < n − 3 and can confirm it only for n = 5.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Facets), p. 1257; restated in Section 8 (Applications and further investigation), p. 1261"
+   "state": "claimed",
+   "at": "Section 6 (Facets), p. 1257; restated in Section 8 (Applications and further investigation), p. 1261",
+   "answer": "For N ≥ 4 the two-taxon upper split face of BME(N,k) is a facet exactly below the tree endpoint k = N−3.",
+   "by": [
+    {
+     "title": "Two-taxon split facets of BME network polytopes",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/durell2020.1-two-taxon-split-facets",
+     "shows": "Six Solution targets and 166 declarations passed local axiom checks. The graph realization, published nesting and face dimension argument are handled in the manuscript.",
+     "draft": true,
+     "relation": "resolution",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "durell2020.2",
    "text": "Which of the lower bound faces x_ij ≥ 0 of BME(n, k) (Theorem 17) are facets? The authors conjecture that all lower bound faces are facets.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Facets), pp. 1257–1258; restated in Section 8, p. 1261"
+   "state": "claimed",
+   "at": "Section 6 (Facets), pp. 1257–1258; restated in Section 8, p. 1261",
+   "answer": "The x_ij = 0 face of BME(N,k) is a facet for N ≥ 5 and 0 ≤ k ≤ N−4. The four-taxon tour exception and the tree endpoint are classified separately.",
+   "by": [
+    {
+     "title": "Lower coordinate facets of BME network polytopes",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/durell2020.2-lower-bound-facets",
+     "shows": "Six Solution targets and 166 declarations passed local axiom checks. The graph realization, published nesting and face dimension argument are handled in the manuscript.",
+     "draft": true,
+     "relation": "resolution",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "durell2020.3",
@@ -3489,7 +4679,18 @@
    "text": "Find necessary conditions for a network's resistance distance to be Kalmanson.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Sect. 5.3 (Non-Kalmanson Networks), p. 15"
+   "state": "partial",
+   "at": "Sect. 5.3 (Non-Kalmanson Networks), p. 15",
+   "by": [
+    {
+     "title": "Resistance metrics that are Kalmanson under every positive weighting",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/forcey2020-networks.3-uniform-kalmanson",
+     "shows": "Source from PR #266. See the package for its research claims and scope.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "forcey2020-networks.4",
@@ -3505,14 +4706,18 @@
      "url": "https://doi.org/10.1137/22m1473844",
      "authors": "Stefan Forcey",
      "year": "2023",
-     "shows": "Theorem 4.2 proves that the resistance matrix of every connected circular planar network (drawn in the plane with its terminals on the exterior) obeys the Kalmanson condition, and the paper states that this settles the conjecture of Forcey and Scalzo."
+     "shows": "Theorem 4.2 proves that the resistance matrix of every connected circular planar network (drawn in the plane with its terminals on the exterior) obeys the Kalmanson condition, and the paper states that this settles the conjecture of Forcey and Scalzo.",
+     "relation": "resolution",
+     "check": "unchecked"
     },
     {
      "title": "Electrical networks and data analysis in phylogenetics",
      "url": "https://arxiv.org/abs/2501.01383",
      "authors": "V. Gorbounov, A. Kazakov",
      "year": "2025",
-     "shows": "Theorem 3.9 rederives the Kalmanson inequalities for the effective resistances of circular planar electrical networks from the positivity of an embedding into the non-negative Grassmannian."
+     "shows": "Theorem 3.9 rederives the Kalmanson inequalities for the effective resistances of circular planar electrical networks from the positivity of an embedding into the non-negative Grassmannian.",
+     "relation": "resolution",
+     "check": "unchecked"
     }
    ]
   },
@@ -3530,21 +4735,27 @@
      "url": "https://doi.org/10.1137/22m1473844",
      "authors": "Stefan Forcey",
      "year": "2023",
-     "shows": "Shows how to test whether a Kalmanson metric comes from a circular planar network (recover the response matrix and check its circular minors) and that the resistance split systems of 1-nested networks obey extra weight relations (Theorem 4.8)."
+     "shows": "Shows how to test whether a Kalmanson metric comes from a circular planar network (recover the response matrix and check its circular minors) and that the resistance split systems of 1-nested networks obey extra weight relations (Theorem 4.8).",
+     "relation": "resolution",
+     "check": "unchecked"
     },
     {
      "title": "Electrical networks and data analysis in phylogenetics",
      "url": "https://arxiv.org/abs/2501.01383",
      "authors": "V. Gorbounov, A. Kazakov",
      "year": "2025",
-     "shows": "Theorems 3.19 and 3.20 characterize exactly which Kalmanson metrics are effective resistance matrices of connected circular planar networks (a positivity condition on Plücker coordinates, equivalently on the circular minors of the associated matrix), and Remark 3.23 leaves the non-planar realization open."
+     "shows": "Theorems 3.19 and 3.20 characterize exactly which Kalmanson metrics are effective resistance matrices of connected circular planar networks (a positivity condition on Plücker coordinates, equivalently on the circular minors of the associated matrix), and Remark 3.23 leaves the non-planar realization open.",
+     "relation": "resolution",
+     "check": "unchecked"
     },
     {
      "title": "Compactifications of phylogenetic systems and species of electrical networks",
      "url": "https://arxiv.org/abs/2408.03431",
      "authors": "Satyan L. Devadoss, Stefan Forcey",
      "year": "2024",
-     "shows": "For four terminals, only weighted full split systems with ac >= ef and bd >= ef arise from circular planar networks, so some faithfully phylogenetic Kalmanson metrics have no circular planar resistance realization."
+     "shows": "For four terminals, only weighted full split systems with ac >= ef and bd >= ef arise from circular planar networks, so some faithfully phylogenetic Kalmanson metrics have no circular planar resistance realization.",
+     "relation": "resolution",
+     "check": "unchecked"
     }
    ]
   },
@@ -3562,7 +4773,9 @@
      "url": "https://doi.org/10.1137/22m1473844",
      "authors": "Stefan Forcey",
      "year": "2023",
-     "shows": "Theorem 4.2 proves that every circular planar network has Kalmanson resistance distance, and the paper notes that 2-nested networks in the sense of Gambette et al. are circular planar."
+     "shows": "Theorem 4.2 proves that every circular planar network has Kalmanson resistance distance, and the paper notes that 2-nested networks in the sense of Gambette et al. are circular planar.",
+     "relation": "resolution",
+     "check": "unchecked"
     }
    ]
   },
@@ -3580,7 +4793,9 @@
      "url": "https://doi.org/10.1137/22m1473844",
      "authors": "Stefan Forcey",
      "year": "2023",
-     "shows": "Theorem 4.8 gives an obstruction on split weights for split systems of 1-nested networks, and Figure 8 exhibits a weighted 2-nested network whose resistance split system violates it, disproving the conjecture."
+     "shows": "Theorem 4.8 gives an obstruction on split weights for split systems of 1-nested networks, and Figure 8 exhibits a weighted 2-nested network whose resistance split system violates it, disproving the conjecture.",
+     "relation": "resolution",
+     "check": "unchecked"
     }
    ]
   },
@@ -3598,13 +4813,15 @@
      "url": "https://doi.org/10.1137/22m1473844",
      "authors": "Stefan Forcey",
      "year": "2023",
-     "shows": "Theorem 4.2 makes the weighted circular split network Rw(N) of every circular planar network well defined from its resistance matrix, and Section 4 states that equivalent circular planar networks have Rw(N) = Rw(N'); Theorem 4.5 adds that bridges and cut-vertices of N appear in Rw(N)."
+     "shows": "Theorem 4.2 makes the weighted circular split network Rw(N) of every circular planar network well defined from its resistance matrix, and Section 4 states that equivalent circular planar networks have Rw(N) = Rw(N'); Theorem 4.5 adds that bridges and cut-vertices of N appear in Rw(N).",
+     "relation": "resolution",
+     "check": "unchecked"
     }
    ]
   },
   {
    "id": "forcey2020-networks.9",
-   "text": "What experimental measurement of genetic distance would behave as a resistance distance in real data, e.g. Whether a mutation-model distance such as Jukes–Cantor obeys the parallel-circuit law D = D1D2/(D1 + D2) under recombination, testable on two genomes, their hybrid and a common ancestor?",
+   "text": "What experimental measurement of genetic distance would behave as a resistance distance in real data, e.g. whether a mutation-model distance such as Jukes–Cantor obeys the parallel-circuit law D = D1D2/(D1 + D2) under recombination, testable on two genomes, their hybrid and a common ancestor?",
    "kind": "experimental",
    "tag": "problem",
    "at": "Sect. 6 (Distance Measures), pp. 16–17"
@@ -3734,7 +4951,9 @@
      "url": "https://doi.org/10.1016/j.dam.2021.02.016",
      "authors": "Péter L. Erdős, Andrew Francis, Tamás Róbert Mezei",
      "year": "2021",
-     "shows": "Theorem 4.2 proves that the space of rooted tree-based networks is connected under rooted NNI moves (tier by tier, through burl-rooted trees), the rooted analogue of Fischer and Francis's connectedness result; Theorem 4.3 gives the same for distance-1 tail moves."
+     "shows": "Theorem 4.2 proves that the space of rooted tree-based networks is connected under rooted NNI moves (tier by tier, through burl-rooted trees), the rooted analogue of Fischer and Francis's connectedness result; Theorem 4.3 gives the same for distance-1 tail moves.",
+     "relation": "resolution",
+     "check": "unchecked"
     }
    ]
   }
@@ -3777,7 +4996,7 @@
   },
   {
    "id": "jansson2021.6",
-   "text": "Find more informative generalizations of the rooted triplet distance to networks, given that neither the Gambette–Huber nor the Cardona et al. Extension is a metric for all classes of phylogenetic networks.",
+   "text": "Find more informative generalizations of the rooted triplet distance to networks, given that neither the Gambette–Huber nor the Cardona et al. extension is a metric for all classes of phylogenetic networks.",
    "kind": "theoretical",
    "tag": "problem",
    "at": "Section 5 (Final Remarks), p. 1826"
@@ -3789,7 +5008,18 @@
    "text": "How disconnected are the spaces of phylogenetic networks under distance-1 head moves, that is, which networks are connected by distance-1 head moves?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 3.1, end, p. 272; restated in Section 7 (Discussion), p. 306"
+   "state": "partial",
+   "at": "Section 3.1, end, p. 272; restated in Section 7 (Discussion), p. 306",
+   "by": [
+    {
+     "title": "Components of the first-tier local head-move space",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/janssen2021.1-head-move-components",
+     "shows": "Source from PR #205. See the package for its research claims and scope.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "janssen2021.2",
@@ -3868,7 +5098,19 @@
    "text": "Design an explicit FPT algorithm for maximum parsimony distance that does not rely on kernelization, for example by branching or by dynamic programming over a suitable decomposition.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 5 (Conclusion), manuscript p. 23 (PDF p. 24)"
+   "state": "claimed",
+   "at": "Section 5 (Conclusion), manuscript p. 23 (PDF p. 24)",
+   "answer": "An explicit fixed-parameter algorithm uses response profiles over a decomposition of the original display graph and does not require maximum-parsimony kernelization. The parameter bound combines known agreement-forest and treewidth routines with the new dynamic program.",
+   "by": [
+    {
+     "title": "An explicit response-profile algorithm for maximum parsimony distance",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/jones2021.2-profile-dp",
+     "shows": "Constructive non-kernel dynamic programming for jones2021.2. Formal draft of graph-game identities, profile compression, transition semantics and finite response-program correctness. All 19 original targets passed local verification on the pinned Lean stack.",
+     "draft": true,
+     "relation": "resolution",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "jones2021.3",
@@ -3905,7 +5147,9 @@
      "url": "https://doi.org/10.1016/j.jcss.2023.103477",
      "authors": "Elise Deen, Leo van Iersel, Remie Janssen, Mark Jones, Yukihiro Murakami, Norbert Zeh",
      "year": "2023",
-     "shows": "Proves that the cherry and chain reduction rules are safe for the t-state parsimony distance for every t, including two states, and that the reduced instance has O(k lg k) leaves, a log-weakened analogue of the linear bound."
+     "shows": "Proves that the cherry and chain reduction rules are safe for the t-state parsimony distance for every t, including two states, and that the reduced instance has O(k lg k) leaves, a log-weakened analogue of the linear bound.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     }
    ]
   },
@@ -3923,14 +5167,18 @@
      "url": "https://doi.org/10.1016/j.tcs.2026.116057",
      "authors": "Mareike Fischer, Steven Kelk, Sofia Vazquez Alferez",
      "year": "2026",
-     "shows": "Proves that d_MP = k is always attained by a character convex on one tree with at most 2k states, improving 7k - 5, and that k + 1 states can be necessary for such convex characters."
+     "shows": "Proves that d_MP = k is always attained by a character convex on one tree with at most 2k states, improving 7k - 5, and that k + 1 states can be necessary for such convex characters.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     },
     {
      "title": "A near-linear kernel for bounded-state parsimony distance",
      "url": "https://doi.org/10.1016/j.jcss.2023.103477",
      "authors": "Elise Deen, Leo van Iersel, Remie Janssen, Mark Jones, Yukihiro Murakami, Norbert Zeh",
      "year": "2023",
-     "shows": "Proves d_TBR = O(d^t_MP lg n) for every t >= 2, so with d_MP <= d_TBR the two-state distance is smaller than d_MP by at most a logarithmic factor."
+     "shows": "Proves d_TBR = O(d^t_MP lg n) for every t >= 2, so with d_MP <= d_TBR the two-state distance is smaller than d_MP by at most a logarithmic factor.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     }
    ]
   }
@@ -3991,10 +5239,12 @@
    "by": [
     {
      "title": "Split-or-decompose: Improved FPT branching algorithms for maximum agreement forests",
-     "url": "https://doi.org/10.1016/j.jcss.2026.103800",
-     "authors": "David Mestel, Steven Chaplick, Steven Kelk, Ruben Meuwese",
-     "year": "2026",
-     "shows": "Lemma 11 strengthens the caterpillar branching algorithm with the new split branching rule and obtains running time O*(2.4634^k) for uMAF on two unrooted caterpillars, below 2.49^k."
+     "url": "https://arxiv.org/abs/2409.18634",
+     "authors": "Mestel et al.",
+     "year": "2024",
+     "shows": "Lemma 11 strengthens the caterpillar branching algorithm with the new split branching rule and obtains running time O*(2.4634^k) for uMAF on two unrooted caterpillars, below 2.49^k.",
+     "relation": "resolution",
+     "check": "unchecked"
     }
    ]
   },
@@ -4003,7 +5253,26 @@
    "text": "Can the insights of the 2.49^k caterpillar branching algorithm be leveraged to improve the state-of-the-art 3^k branching algorithm for uMAF on general trees?",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 7.2 (Future research), p. 32"
+   "state": "partial",
+   "at": "Section 7.2 (Future research), p. 32",
+   "by": [
+    {
+     "title": "Split-or-decompose: Improved FPT branching algorithms for maximum agreement forests",
+     "url": "https://arxiv.org/abs/2409.18634",
+     "authors": "Mestel et al.",
+     "year": "2024",
+     "relation": "partial_answer",
+     "check": "unchecked"
+    },
+    {
+     "title": "Sub-3 branching for two general unrooted binary trees",
+     "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/kelk2023.5-general-branching",
+     "shows": "Mestel, Chaplick, Kelk and Meuwese give an O*(2.846^k) algorithm for two arbitrary unrooted binary trees and show how their splitting rule accelerates the caterpillar algorithm.",
+     "draft": true,
+     "relation": "partial_answer",
+     "check": "unchecked"
+    }
+   ]
   },
   {
    "id": "kelk2023.6",
@@ -4162,7 +5431,9 @@
      "url": "https://arxiv.org/abs/2611.27160",
      "authors": "Feng Shi, Yexin Peng, Xin Zeng, Jingyi Liu, Qilong Feng, Jianxin Wang",
      "year": "2026",
-     "shows": "Using the split-or-decompose O*(2.3391^k) rMAF solver as a subroutine, a balanced divide-and-conquer framework lowers the rooted two-tree MAF running time to O*(1.7743^k) and, for every fixed epsilon > 0, to O*((phi+epsilon)^k) with phi the golden ratio."
+     "shows": "Using the split-or-decompose O*(2.3391^k) rMAF solver as a subroutine, a balanced divide-and-conquer framework lowers the rooted two-tree MAF running time to O*(1.7743^k) and, for every fixed epsilon > 0, to O*((phi+epsilon)^k) with phi the golden ratio.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     }
    ]
   },
@@ -4314,7 +5585,9 @@
      "url": "https://arxiv.org/abs/2607.11325",
      "authors": "Leo van Iersel, Mark Jones, Esther Julien, Yangjing Long, Yukihiro Murakami",
      "year": "2026",
-     "shows": "The leaf-addition and valid-arc-deletion distances to orchard networks are incomparable (networks with L=1, A*=2 and with L=2, A*=1, and a network with L=1 whose valid-arc-deletion distance is infinite), while for tree-based networks the leaf-addition distance never exceeds the valid-arc-deletion distance."
+     "shows": "The leaf-addition and valid-arc-deletion distances to orchard networks are incomparable (networks with L=1, A*=2 and with L=2, A*=1, and a network with L=1 whose valid-arc-deletion distance is infinite), while for tree-based networks the leaf-addition distance never exceeds the valid-arc-deletion distance.",
+     "relation": "partial_answer",
+     "check": "unchecked"
     }
    ]
   },

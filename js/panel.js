@@ -15,7 +15,16 @@ import { readProfiles, readWork } from "./data.js";
 import { fieldText } from "./query.js";
 import { tagHtml } from "./lists.js";
 import { linkEntries } from "./people.js";
-import { questionsOf } from "./questions.js";
+import { answeredBy, questionsOf } from "./questions.js";
+
+// how an answer bears on a question it answers
+const BEARS = {
+  resolution: "settles it",
+  partial_answer: "answers it in part",
+  correction: "corrects a claim on it",
+  alternative_proof: "proves it another way",
+  extension: "goes beyond it",
+};
 
 export const chipOf = (kind, x, n) =>
   `<button type="button" class="p-chip${n == null ? " bare" : ""}" data-go="${kind}:${x.i}"${x.short && x.short !== x.name ? ` title="${esc(x.name)}"` : ""}><span>${esc(x.short || x.name)}</span>${n != null ? `<span class="c-n">${n}</span>` : ""}</button>`;
@@ -277,6 +286,7 @@ export function renderPanel(ui) {
     <div class="p-sec p-auth" id="p-authors" hidden></div>
     ${rel("Cites", ready ? ui.cites.get(e) || [] : null, "out")}
     ${rel("Cited by", ready ? ui.citedBy.get(e) || [] : null, "in")}
+    <div class="p-sec p-answers" id="p-answers" hidden></div>
     <details class="p-abs" id="p-abs" hidden><summary>Abstract</summary><p class="p-abstract" id="p-abstract"></p></details>`;
   p.querySelector(".p-close").addEventListener("click", () => ui.select(null));
   // the questions the paper poses, shown in the section of the open questions
@@ -290,6 +300,18 @@ export function renderPanel(ui) {
     if (ui.selected !== e || !list || !list.length) return;
     qs.querySelector(".btn-n").textContent = list.length;
     qs.hidden = false;
+  });
+  // the questions of other papers that it answers, each a link to the question
+  answeredBy(e).then((list) => {
+    const el = p.querySelector("#p-answers");
+    if (ui.selected !== e || !el || !list || !list.length) return;
+    el.innerHTML = `<h3>Answers questions <span>${list.length}</span></h3><ul class="p-aq">${list
+      .map(
+        (q) =>
+          `<li><p class="p-aq-head"><a class="p-aq-id" href="#${esc(q.id)}">${esc(q.id)}</a><span class="p-aq-how">${esc(BEARS[q.type] || "")}</span></p><p class="p-aq-text">${esc(q.text)}</p></li>`,
+      )
+      .join("")}</ul>`;
+    el.hidden = false;
   });
   for (const b of p.querySelectorAll(".p-more")) {
     b.addEventListener("click", () => {

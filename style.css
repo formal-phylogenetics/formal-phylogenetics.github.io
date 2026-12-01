@@ -1026,6 +1026,45 @@ a:hover {
 .p-sec h3 span {
   letter-spacing: 0;
 }
+/* the questions of other papers that a paper answers: the question's id, how the paper bears on it,
+   and the question in two lines */
+.p-aq {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.p-aq li + li {
+  margin-top: var(--s2);
+}
+.p-aq-head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s2);
+  margin: 0;
+  font-size: 0.78rem;
+}
+.p-aq-id {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+.p-aq-id:hover {
+  text-decoration: underline;
+}
+.p-aq-how {
+  color: var(--ink-3);
+}
+.p-aq-text {
+  display: -webkit-box;
+  margin: 2px 0 0;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
 .p-note {
   margin: -4px 0 var(--s2);
   font-size: 0.74rem;

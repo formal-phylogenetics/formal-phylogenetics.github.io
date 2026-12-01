@@ -1,18 +1,17 @@
 import {
   ARROW,
-  FRESH,
-  HERE,
   STATUS,
   esc,
   fold,
   hubStyle,
   short,
 } from "./base.js";
-import { readWorks } from "./data.js";
+import { readQuestions, readWorks } from "./data.js";
 import { pagerHtml, tagHtml } from "./lists.js";
 import { yearSpan } from "./query.js";
 
-// The open questions: the questions the papers of the catalogs pose (questions/<hub>.json), each
+// The open questions: the questions the papers of the catalogs pose (site/questions/<hub>.json of
+// phylogenetics-open-questions, or the copy in data/questions/), each
 // under its hub, its family and the paper that poses it, where its authors pose it: the open
 // problems a paper leaves, then the further work it proposes. They come a page at a time; the part,
 // the hub and the kind narrow them, and so does the search. A pinned paper shows its own. A
@@ -39,14 +38,17 @@ const PAGE = 20;
 const own = new Map();
 
 function readOwn(hub) {
-  if (!own.has(hub))
-    own.set(
-      hub,
-      fetch(HERE(`data/questions/${hub}.json`), FRESH)
-        .then((r) => (r.ok ? r.json() : null))
-        .catch(() => null),
-    );
+  if (!own.has(hub)) own.set(hub, readQuestions(`${hub}.json`));
   return own.get(hub);
+}
+
+// the questions of other papers that each paper answers, read once
+let answered = null;
+
+// the questions of other papers that an entry answers; null when they cannot be read
+export function answeredBy(e) {
+  answered ||= readQuestions("answered.json");
+  return answered.then((all) => (all ? all[e.key] || [] : null));
 }
 
 // a paper's questions, its open problems first

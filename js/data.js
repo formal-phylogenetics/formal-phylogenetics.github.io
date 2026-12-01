@@ -4,6 +4,7 @@ import {
   HERE,
   KIND,
   ORG,
+  QUESTIONS,
   RAW,
   ROOT,
   SPARE,
@@ -96,6 +97,48 @@ export function readCatalogs() {
     );
   });
   return catalogsRead;
+}
+
+// A file of the open questions, read from their repository on GitHub, and from the copy stored with
+// the site when GitHub fails or has not answered after PATIENCE; the first to come is used. Null
+// when neither can be read.
+export function readQuestions(file) {
+  return new Promise((resolve) => {
+    const live = new AbortController();
+    const stored = new AbortController();
+    let asked = false;
+    let failed = 0;
+    const read = (url, signal) =>
+      fetch(url, { ...FRESH, signal }).then((r) => {
+        if (!r.ok) throw new Error(`${file}: ${r.status}`);
+        return r.json();
+      });
+    const fail = () => {
+      failed += 1;
+      if (failed === 2) resolve(null);
+    };
+    const copy = () => {
+      if (asked) return;
+      asked = true;
+      read(HERE(`data/questions/${file}`), stored.signal).then((data) => {
+        live.abort();
+        resolve(data);
+      }, fail);
+    };
+    const timer = setTimeout(copy, PATIENCE);
+    read(QUESTIONS(file), live.signal).then(
+      (data) => {
+        clearTimeout(timer);
+        stored.abort();
+        resolve(data);
+      },
+      () => {
+        clearTimeout(timer);
+        fail();
+        copy();
+      },
+    );
+  });
 }
 
 export function citeName(p) {

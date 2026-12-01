@@ -37,7 +37,8 @@ with its authors, venue and abstract. A click pins it: the panel shows its autho
 paper prints them, each with the institutions the paper gives them and their countries, under a
 citation line with its venue, volume, pages, year and publisher, each name a link to its own panel;
 and what it cites and what cites
-it, marked everywhere, with links to its formalization and its paper, and the address keeps it; a
+it, marked everywhere; the questions of other papers that it answers, each a link to the question;
+with links to its formalization and its paper, and the address keeps it; a
 click on the pinned entry, on nothing, or Escape unpins it. On a touch screen a tap pins an entry, and
 a finger that scrolls over a view marks nothing. The header switches between light and dark.
 
@@ -70,15 +71,19 @@ entry appears as soon as it is pushed. When GitHub fails, refuses a catalog or h
 a few seconds, the page shows `data/catalogue.json`, the catalogs as the library last wrote them, and
 says so. The catalogs and the citations are read first, for the lists of the hubs and the timeline;
 the people are read once the timeline is drawn, or as soon as a graph, a list of them, the search or
-a pinned entry needs them. The citations, the abstracts and the questions are not read
-at each visit: they are stored in `citations.json`, `works.json`, `abstracts/` and `questions/`,
+a pinned entry needs them. The citations and the abstracts are not read
+at each visit: they are stored in `citations.json`, `works.json` and `abstracts/`,
 written from the collection's library of papers, which is private. The citations come from the papers' own reference lists, in every version
 the library holds (the list the publisher deposited with [Crossref](https://www.crossref.org), the
 full text in PubMed Central, the PDF, the arXiv source), checked one by one where they differ from
 what [OpenAlex](https://openalex.org), Crossref and [Semantic Scholar](https://www.semanticscholar.org)
 claim. The authors, venue and abstract of each entry come from Crossref, OpenAlex, Semantic Scholar
 and [Europe PMC](https://europepmc.org), or, where none gives the abstract, from the paper itself.
-The questions are read from the papers themselves, each where the paper poses it.
+The questions come from [phylogenetics-open-questions](https://github.com/vltanh/phylogenetics-open-questions),
+which records each where its paper poses it and what has become of it since. The page reads that
+repository's `site/questions/` from GitHub when the questions come into view or a paper is pinned,
+and `data/questions/`, the copy stored with the site, when GitHub fails or has not answered after a
+few seconds.
 
 - `index.html`, `style.css`, `app.js`: the page, with no build step; `app.js` draws into `#app`, so
   another site can show the catalogue with its own `index.html` that loads `style.css` and `app.js`
@@ -96,9 +101,10 @@ The questions are read from the papers themselves, each where the paper poses it
   abstracts of each hub's entries, read when one of them is shown; `people.json`, the authors, the venues with their
   publishers, the institutions with the authors and the papers their bylines place there, and the
   co-authorship with its layout; `profiles.json`, read when a panel shows one,
-  the profiles of the authors and the venues; `questions/<hub>.json`, the questions each paper of a
-  hub poses, its open problems and the further work it proposes, each where the paper poses it,
-  read when the open questions come into view or one of the hub's papers is pinned;
+  the profiles of the authors and the venues; `questions/`, the copy of `site/questions/` of
+  phylogenetics-open-questions that the page falls back on: `<hub>.json`, the questions each paper
+  of a hub poses, its open problems and the further work it proposes, each where the paper poses it,
+  and `answered.json`, the questions of other papers that each paper answers;
 - `assets/`: `tree.svg`, the drawing of the cover: a phylogeny as a fan, its tips spread evenly
   over two unequal sides in the warm and the cool hues of the palette, swept along each side, with its animation (the
   tree grows out from its root, each lineage at its own rate, the tips' buds open as they are

@@ -5,6 +5,10 @@ export const ROOT = "lean4-phylogenetics";
 export const RAW = (repo, path) =>
   `https://raw.githubusercontent.com/${ORG}/${repo}/main/${path}`;
 
+// a file of the open questions, as their repository writes them for the page
+export const QUESTIONS = (file) =>
+  `https://raw.githubusercontent.com/vltanh/phylogenetics-open-questions/main/site/questions/${file}`;
+
 // the reader of TOML; index.html preloads the same address
 export const TOML = "https://cdn.jsdelivr.net/npm/smol-toml@1.9.1/+esm";
 
