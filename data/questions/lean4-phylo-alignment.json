@@ -111,7 +111,7 @@
     {
      "title": "When local branch profiles preserve weighted alignment paths",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/grasso2004.2-faithful-branch-profiles",
-     "shows": "Source from PR #136. See the package for its research claims and scope.",
+     "shows": "For rationally weighted finite alignment paths, the empirical prefix/suffix table identifies exactly when a memoryless merge preserves the path mixture. Normalized continuation laws characterize and attain the minimum deterministic refinement preserving original vertex tags. An explicit variable-length generator reconstructs the original input path law, and a proper substitution/deletion mixture gives a branch-independent finite null bound. Repeated binary diamonds exhibit exponential unsupported-path mass despite identical local edge statistics. These are scoped fidelity and calibration results using established automata and probability principles; biological accuracy and a complete progressive POA method are not claimed. All 54 proof terms are source-reviewed drafts, intentionally uncompiled.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -173,7 +173,7 @@
     {
      "title": "Exact greedy anchor selection: a sharp length-one/length-two boundary",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/dialign-p.1-greedy-parallelism",
-     "shows": "Source from PR #342. See the package for its research claims and scope.",
+     "shows": "Partial result for dialign-p.1: exact ordered greedy strong-anchor acceptance simulates ordered greedy independent set, even for unary sequences of length at most two and unit anchors. Every feasible gadget state has a three-column witness. At length at most one every anchor family is consistent. The paper obtains P-completeness from published source hardness; the Lean draft proves the concrete combinatorial reduction and is uncompiled.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -473,7 +473,7 @@
     {
      "title": "Equal-input degeneracy and a GTR counterexample for joint alignment likelihood",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/sate-ii.1-gtr-alignment-degeneracy",
-     "shows": "Negative answer to homogeneous GTR all-topology equality, stated using exp(tQ) pruning. Every alignment and every stationary reversible generator on one quartet is bounded by 15/1024 for AC,AC,GT,GT, while a feasible all-positive K2P model on another quartet exceeds this bound. Lean proves all-alignment coverage, unrestricted positive stationary-frequency profiling, the generator-semigroup bridge and explicit finite witness. Equal-input/F81 topology-independent optimization is retained. No GTR+Gamma or statistical-consistency result is claimed; no human mathematical review.",
+     "shows": "Negative answer to sate-ii.1 for ordinary homogeneous GTR: every alignment and every positive frequency vector, reversible generator, and nonnegative length vector on quartet 13|24 has score at most 15/1024 for AC,AC,GT,GT. A positive-rate K2P generator with strictly positive finite edges on quartet 12|34 has a feasible score at least (253/2048)^2(255/256)^8>15/1024. The proof starts with the matrix exponential and covers literal alignment lists. Retained equal-input/F81 theorems prove row-preserving state-splitting domination, topology-independent optimization bounds with fitted frequencies, trimming, and finite-mixture column bounds.",
      "draft": true,
      "relation": "resolution",
      "check": "unchecked"
@@ -1505,7 +1505,7 @@
     {
      "title": "Sparse WITCH-NG consensus with exact dense traceback ties",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/witch-ng.1-sparse-consensus",
-     "shows": "Source from PR #385. See the package for its research claims and scope.",
+     "shows": "Partial result for catalogue question witch-ng.1. A sparse weighted-chain consensus kernel with the same exact-rational score and diagonal/up/left traceback convention as the pinned WITCH-NG dense implementation. Classical sparse DP is credited. The Lean proof is a source-reviewed, uncompiled draft; no kernel, Comparator, NanoDa, or Palomar acceptance is claimed.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -1523,7 +1523,7 @@
     {
      "title": "Partial: certified profile selection for WITCH-NG",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/witch-ng.2-certified-selection",
-     "shows": "Source from PR #439. See the package for its research claims and scope.",
+     "shows": "Partial result for catalogue question witch-ng.2. Exact finite nonnegative path scores admit coefficient-envelope bounds and a top-k frontier certificate. Explicit add-one-smoothed nested-training DNA profiles show arbitrarily poor greedy hierarchical selection for every fixed positive k. The raw path-score model does not certify the final HMMER scoring pipeline. Lean is a source-reviewed, uncompiled proof draft; no kernel acceptance or external submission is claimed.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -1714,7 +1714,7 @@
     {
      "title": "Finite-feature convergence for TKF91 indirect alignment",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/thorne1991.2-finite-feature-convergence",
-     "shows": "Source from PR #158. See the package for its research claims and scope.",
+     "shows": "Source-faithful six-count factorization of the ordered TKF91 ancestral-link likelihood with F81 substitution; six- and three-count profile cardinality bounds; rational compactification and attained fixed-feature maxima; literal finite-time nonattainment and equal-feature alignment witnesses; finite stopping of canonical exact indirect alignment, certified approximate fitting, and a separate global finite-profile characterization. Historical Nelder-Mead convergence and continuous optimization complexity are not claimed.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -1886,7 +1886,7 @@
     {
      "title": "Exact profiling of an indel-rate ratio in statistical alignment",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/thorne1992.2-indel-profile-score",
-     "shows": "Source from PR #421. See the package for its research claims and scope.",
+     "shows": "Partial answer to thorne1992.2. Concrete finite-word TKF91 homogeneity and an exact physical scaling curve force rho=N/(N+2) at every nonzero-likelihood interior local maximum with a free substitution-mixture coordinate. A one-row lineage calculation gives a complementary strict conditional score identity and a rational boundary witness. Source-reviewed proof drafts; Lean has not been compiled or kernel-checked.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -3448,7 +3448,7 @@
     {
      "title": "Hidden-column marginalization and ordered normalization",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/rivas2008.2-column-normalization",
-     "shows": "Source from PR #256. See the package for its research claims and scope.",
+     "shows": "Complete normalization obstruction and correction for rivas2008.2: actual erasure fibres, a convention-independent one-homology counterexample, and an exact pure-insertion ordered-tree classification. The broader arbitrary-rate CTMC question is not claimed solved.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -3547,7 +3547,7 @@
     {
      "title": "fsa.1 — Identifying a multiple alignment with few pairwise comparisons",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/fsa.1-identifying-pairwise-comparisons",
-     "shows": "Source from PR #428. See the package for its research claims and scope.",
+     "shows": "Partial answer to fsa.1: an exact positive/negative certificate criterion, constructive ambiguity witnesses, and an actual sequence-pair Vertex Cover reduction with optimum 5m-2+vc(G).",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -4072,7 +4072,7 @@
     {
      "title": "Partial: nonlocal deletions with factorable fixed-ancestor alignments",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/ezawa2016-continuoustime.1-balanced-deletion-factorization",
-     "shows": "Source from PR #422. See the package for its research claims and scope.",
+     "shows": "Partial answer to ezawa2016-continuoustime.1. Characterizes every anchored single-site deletion generator with the independent-deletion full-ancestor forward law by outgoing/incoming balances; gives the complete nonlocal three-site family, exact isolated-history factors, minimality in that class, and the smaller-ancestor failure gap. Source-reviewed uncompiled Lean draft.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -4250,7 +4250,7 @@
     {
      "title": "Exact segmentation marginalization for GeoPIP with arbitrarily many empty blocks",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/zhai2017.2-exact-segmentation-marginal",
-     "shows": "For a supplied alignment and independent rate labels, Lean verifies the raw-history codec, geometric closure, exact marginal and dynamic program, posterior first moments, and rho=1 case. The manuscript supplies the PIP pruning interface and arithmetic cost.",
+     "shows": "Kernel-verified Lean proofs for a fixed supplied alignment: independent finite category reduction, a concrete weak-composition codec, exact geometric elimination of arbitrarily many empty segments, a finite likelihood recurrence and its uniqueness, posterior first moments, and the rho=1 and zero-column boundaries. This explicitly completes the route suggested by Zhai and Bouchard-Cote; it does not claim a new general epsilon-elimination method.",
      "draft": true,
      "relation": "resolution",
      "check": "unchecked"
@@ -4297,7 +4297,7 @@
     {
      "title": "Exact Markov-category GeoPIP inference with empty segments",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/zhai2017.7-markov-rate-segmentation",
-     "shows": "For supplied alignments and finite Markov rate labels, Lean verifies raw-history coordinates, sum-product closure, exact likelihood and count recurrences, joint MAP and its attainment, and the one-taxon PIP empty-bridge witness. The manuscript supplies pruning and arithmetic cost.",
+     "shows": "Kernel-verified Lean proofs completing the finite-state category-dependence extension proposed in zhai2017.7. Concrete category/length histories correspond to augmented position/category paths. Substochastic convergence derives exact sum-product elimination and a unique finite likelihood/count recurrence. Cycle erasure derives finite max-product closure, a unique joint MAP recurrence, and raw-history witnesses. A genuine normalized one-taxon PIP counterexample shows why empty segments cannot generally be discarded for MAP. General epsilon elimination is classical and explicitly credited.",
      "draft": true,
      "relation": "resolution",
      "check": "unchecked"
@@ -4652,7 +4652,7 @@
     {
      "title": "Parsimony of the Hogeweg–Hesper group-average guide",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/hogeweg1984.2-guide-parsimony",
-     "shows": "Source from PR #595. Mathematical, literature and kernel review pending; original submitted scope retained.",
+     "shows": "A sharp quartet parsimony ratio, invariant first merges under the original reweighting, guarded sequences and an exponential lower bound on guide-tree rank.",
      "draft": true,
      "relation": "resolution",
      "check": "unchecked"
@@ -4846,7 +4846,7 @@
     {
      "title": "Best split selection for profile refinement",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/berger1991.2-best-split-cuts",
-     "shows": "Source from PR #240. See the package for its research claims and scope.",
+     "shows": "Exact literal one-column split/cut equivalence, binary-versus-ternary weighted scoring boundary, and fixed-four-letter guarded two-column Max-Cut reduction without opposite adjacent gaps. Unweighted metric constructions use a growing alphabet. Restricted partial answer to berger1991.2; source-reviewed uncompiled Lean draft.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -4867,7 +4867,7 @@
     {
      "title": "Exponential bad cases for Gotoh's exact profile-alignment pruning",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/gotoh1993.1-unpruned-onehot",
-     "shows": "Source from PR #187. See the package for its research claims and scope.",
+     "shows": "Source-reviewed proof draft for gotoh1993.1. All four Gotoh extremal tests and pairwise dominance retain every distinct one-letter comparison signature for rational 0<delta<v; a literal ternary source-path family gives at least 3^k retained terminal states with fixed binary scores.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -5088,7 +5088,7 @@
     {
      "title": "The complexity of choosing a divide-and-conquer alignment cut",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/tonges1996.1-secondary-cut",
-     "shows": "Source from PR #594. Mathematical, literature and kernel review pending; original submitted scope retained.",
+     "shows": "APX-hardness for a single exact midpoint secondary-cut objective and an exact identical-word algorithm for rank-one weights.",
      "draft": true,
      "relation": "extension",
      "check": "unchecked"
@@ -5234,7 +5234,7 @@
     {
      "title": "Exact integer-PAM alignment tails",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/shibuya1997.1-integer-pam-tail",
-     "shows": "Source from PR #170. See the package for its research claims and scope.",
+     "shows": "A partial answer to Shibuya and Imai's 1997 question about exact parametric alignment in PAM distance. Positive matrix likelihood products with a supplied real diagonalization have complete optimizer sets that eventually repeat with period at most two on integer time; nonnegative spectra give a constant tail. Exact geometric margin certificates and a positive-edge Bellman theorem describe every optimal path. A literal two-state A/AB example makes period two necessary. This package contains source-reviewed, uncompiled Lean drafts.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -5697,7 +5697,7 @@
     {
      "title": "DIALIGN-T: a calibrated scan objective for consistent fragments",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/dialign-t.1-consistent-scan-calibration",
-     "shows": "Source from PR #245. See the package for its research claims and scope.",
+     "shows": "Source-reviewed proof draft for dialign-t.1 (2005): exact compatible-placement counting, literal iid marginals, exact overlap-aware score PGFs, first-moment scan bounds and adaptive catalogue calibration; an actual one-column DNA fragment reduction realizes unrestricted exact-tail hardness.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -5809,7 +5809,7 @@
     {
      "title": "Exact coordinated-row thresholds for multiple alignment",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/wang2005-alignment.1-coordinated-row-barrier",
-     "shows": "Source from PR #432. See the package for its research claims and scope.",
+     "shows": "Partial answer to wang2005-alignment.1: exact arbitrary-row-refinement costs for all separated binary homopolymer multiplicities and lengths, with positive metric scores. Complete source-reviewed Lean proof drafts; not compiled or kernel-checked.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -5864,7 +5864,7 @@
     {
      "title": "Shared anchors for probabilistic consistency",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/probcons.2-shared-anchor-consistency",
-     "shows": "Source from PR #242. See the package for its research claims and scope.",
+     "shows": "A partial answer to probcons.2: approximate the full normalized unmasked consistency operator from shared intermediate sequences, propagate an explicit entrywise error through exact compact repeated rounds, and score profiles without additional pair-posteriors. Includes exact-score and tie-screening guarantees and explicit limitations in a general matching-posterior oracle model. Source-reviewed, uncompiled Lean drafts.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -7019,7 +7019,7 @@
     {
      "title": "Partial — exact gap inflation and a width-preserving replacement",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/tran2017.1-gap-budget",
-     "shows": "Source from PR #441. See the package for its research claims and scope.",
+     "shows": "Partial result for tran2017.1. Sharp equal-total inflation in Tran–Wallinga Algorithms 9/10, a complete gap-slot mapping replacement with exact endpoint and prefix guarantees, and an invariant for finite three-stage swarm updates. Supplied Lean proofs are source-reviewed but uncompiled.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -7037,7 +7037,7 @@
     {
      "title": "Partial: score-equivalent alignment problems can reverse or erase UPS rankings",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/tran2017.2-ups-gauge-obstruction",
-     "shows": "Source from PR #436. See the package for its research claims and scope.",
+     "shows": "Concrete Needleman-Wunsch proof draft establishing a conventional-sign, positive-denominator UPS ranking reversal on actual three-row alignments; unrestricted finite-family flattening by score-equivalent gauge; projected partition-deficit invariance and its exact scoring-class certification boundary. Partial answer to tran2017.2 under an explicit padding-gap erasure convention.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -7291,7 +7291,7 @@
     {
      "title": "A certified stopping rule for diversified alignment ensembles",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/muscle5.2-certified-column-coverage",
-     "shows": "Source from PR #268. See the package for its research claims and scope.",
+     "shows": "Partial answer to muscle5.2: exact adaptive fresh-four-guide-cycle column-coverage certification, finite complete-batch termination, and literal counterexamples to the proposed repetition and median-width shortcuts. Source-reviewed uncompiled Lean draft.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -7436,7 +7436,7 @@
     {
      "title": "Exact composition-conditioned maximum-match distributions",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/needleman1970.1-exact-permutation-law/variants/needleman1970.1-composition-frontiers",
-     "shows": "Five Solution targets and 138 declarations passed local Lean axiom checks. Lean covers the counting identities and local frontier and clipping bounds. The alignment-path and complexity arguments are handled in the manuscript.",
+     "shows": "Finite-word state-counting identities and alignment-frontier bounds for exact randomization significance; checked in the pinned Lean build.",
      "draft": true,
      "relation": "resolution",
      "check": "unchecked"
@@ -7625,7 +7625,7 @@
     {
      "title": "When does restricted alignment compute the unrestricted edit distance?",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/ukkonen1985.1-edit-normalization",
-     "shows": "Exact all-string and all-script cost characterizations for uniform nonnegative real ordinary costs and directed adjacent swaps: threshold min(2S,I+D) for alphabets with at least three symbols and half that threshold for binary alphabets. Lean checks actual lists, arbitrary-context scripts, infimum distances, both normalization proofs and sharp witnesses. The general arbitrary-operation-set question remains partial; no publication-priority or human-review claim is asserted.",
+     "shows": "A sharp alphabet-dependent characterization for the adjacent-transposition case of Ukkonen's 1985 question. With uniform nonnegative real insertion/deletion/substitution costs I,D,S and arbitrary directed nonnegative swap costs tau(a,b), write theta=min(2S,I+D). Restricted and unrestricted distances agree for every finite string pair exactly when tau(a,b)>=theta on alphabets with at least three letters, or 2*tau(a,b)>=theta on alphabets of at most two letters. The same conditions characterize normalization of every finite script. Binary sufficiency follows from explicit reductions for all overlapping edits. Exact restricted witnesses are I+theta for ab-to-bca and theta for aab-to-baa.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -7747,7 +7747,7 @@
     {
      "title": "Sharp affine-gap dominance tests for multiple alignment",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/carrillo1988.3-sharp-dominance",
-     "shows": "Source from PR #586. Mathematical, literature and kernel review pending; original submitted scope retained.",
+     "shows": "Exact pointwise pruning bounds for arbitrary fixed suffix words and two fixed suffix profiles, including a quadratic strictness example.",
      "draft": true,
      "relation": "extension",
      "check": "unchecked"
@@ -7864,7 +7864,7 @@
     {
      "title": "altschul1989.1 — Every ordered-partition history can survive pruning",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/altschul1989.1-history-pruning-obstruction",
-     "shows": "Source from PR #140. See the package for its research claims and scope.",
+     "shows": "Concrete length-two natural-affine-SP alignment family, exact continuation exposure identity, full ordered-partition nondominance, exact optimum, feasible supplied incumbent with strict bound survival, and ratio 1 + 7/(4n-1). Partial answer to altschul1989.1.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -7948,7 +7948,7 @@
     {
      "title": "Do circular and ordinary simplex take the same pivots?",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/altschul1989-stars.4-pivot-paths",
-     "shows": "Source from PR #555. See the package for its research claims and scope.",
+     "shows": "Pathwise equality for feasible improving simplex pivots in the matching Charnes-Cooper LP, including degenerate ratio tests.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -8107,7 +8107,7 @@
     {
      "title": "Certifying the three-parameter Smith–Waterman alignment diagram",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/waterman1992.3-local-parameter-box",
-     "shows": "Source from PR #591. Mathematical, literature and kernel review pending; original submitted scope retained.",
+     "shows": "Local alignment score diagrams for a shifted substitution matrix and two affine gap prices, with bounded and unbounded parameter domains and exact boundary ties.",
      "draft": true,
      "relation": "extension",
      "check": "unchecked"
@@ -8183,7 +8183,7 @@
     {
      "title": "Maximum-weight trace with bounded row length or displacement",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/kececioglu1993.4-trace-distortion",
-     "shows": "Source from PR #560. See the package for its research claims and scope.",
+     "shows": "A row-length approximation, a least-displacement min-cut certificate, forest guarantees, and a limitation on raw-weight bounds.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -8202,7 +8202,7 @@
     {
      "title": "Least-loss trace alignment can discard almost all available weight",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/kececioglu1993.5-greedy-trace-obstruction/variants/kececioglu1993.5-greedy-trace-guarded",
-     "shows": "For guarded three-row alignment graphs, Lean verifies exact optimum max(2n+4,8), greedy score 8 for every complete run, and an unbounded approximation ratio. The pairwise-trace promise is outside this construction. The verified package incorporates the corresponding contribution from PR #31.",
+     "shows": "A kernel-verified Lean proof for a three-sequence family of general alignment graphs with weights 1, 2 and 4. Every complete minimum-immediate-loss run has score 8, while the optimum is max(2n+4,8). The original source-restricted pairwise-alignment-graph promise remains unresolved.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -8246,7 +8246,7 @@
     {
      "title": "A guard obstruction to metricizing the Wang–Jiang star reduction",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/wang1994.1-metric-guard",
-     "shows": "Upgraded verified PR #533 from Partial to Claimed after literal source review: p347 asks changing the score scheme in the existing proof, whose Table4 depends on constant degree bound k rather than graph size n. All original Lean files,29 theorem declarations,16 targets and configuration byte-identical. Exact guard counts, alignment bounds, fresh-center dichotomy and obstruction are kernel checked. Standard L-reduction/complexity consequences and fixed computable score encoding are explicit paper arguments, with P!=NP only in the degenerate-table decoder consequence. Broader metric MAX SNP-hardness using a different construction remains open; it is outside this literal question. No complete published table-only resolution found; unpublished answer remains Claimed.",
+     "shows": "Complete unpublished claimed answer to the literal fixed-construction question wang1994.1: a fixed nonnegative symmetric triangular score table cannot preserve the original Wang–Jiang guard-string L-reduction unless P=NP. The original guard family either forces superlinear target cost along matchings or gives an explicit fresh optimum. Alternative metric hardness constructions are not resolved. All 16 original Lean targets pass the original 4.36 pinned build, enforcing audit and Comparator using NanoDa, con-ron and Lean kernels.",
      "draft": true,
      "relation": "resolution",
      "check": "unchecked"
@@ -8295,7 +8295,7 @@
     {
      "title": "When integer grids miss optimal alignment regions",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/gusfield1996.2-integer-grid",
-     "shows": "Source from PR #563. See the package for its research claims and scope.",
+     "shows": "An exact law on realizable affine-gap optimality strips and a finite mesh guarantee for arbitrary alignment polygons.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -8322,7 +8322,7 @@
     {
      "title": "Near-optimal SP alignments can lose all reference homology",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/durand1996.2-sp-homology-instability",
-     "shows": "Source from PR #167. See the package for its research claims and scope.",
+     "shows": "A uniform fixed-binary-DNA obstruction for unit-cost sum-of-pairs alignment. For every k>=2 and integer r>=1, distinct two-run words have a unique optimum and an explicit alignment with cost ratio 1+1/r and complete loss of labelled reference homology. Actual finite matrices, ordered residue placements, and all competing alignments are represented.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -8404,7 +8404,7 @@
     {
      "title": "Partial: topology-dependent guarantees for leaf-subset Steiner labeling",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/ravi1998.1-topology-sensitive-steiner",
-     "shows": "Source from PR #437. See the package for its research claims and scope.",
+     "shows": "Partial progress on ravi1998.1: an explicit topology-weighted guarantee for the original leaf-subset median candidate algorithm, with actual finite-tree labelings, arbitrary fixed exact-median ties, nonregular degree ranges, finite-depth envelopes, and original-edge rooting. Complete source-reviewed proof draft, not compiled or kernel checked.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -8518,7 +8518,7 @@
     {
      "title": "Metric-compatible projection bounds for multiple sequence alignment",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/kobayashi1998.2-metric-projection-bounds",
-     "shows": "Metric and full integer-hypermetric compatibility strengthen projected alignment bounds. Lean proves dual-certificate admissibility and finite-pool consistency, plus admissibility and consistency of the fully reoptimized primal infimum at every suffix state for arbitrary sequence counts and lengths. Exact ordinary column-alignment examples separate 17 from 18=OPT and 13 from 40/3 whose ceiling is 14=OPT. No empirical runtime speedup or efficient general separation algorithm is claimed.",
+     "shows": "Actual pair costs in a common alignment obey metric inequalities when the gap-extended column score is metric. Finite rational certificates exploit these constraints, preserve consistency, and strictly improve the ordinary projection LP: all pair/triple optima on five short strings give 17 while a triangle constraint yields the attained optimum 18. Unit-score alignment columns obey the full integer hypermetric family. A second instance has metric relaxation value 13, full hypermetric value 40/3, and integer optimum 14. The full primal relaxation is admissible and consistent when reoptimized at every suffix state. An exact column/path correspondence transfers both optimum statements to ordinary column alignments.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -8675,7 +8675,7 @@
     {
      "title": "A multiplicative guarantee for bounded-window local alignment",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/akutsu2000.1-window-entropy-approximation",
-     "shows": "Source from PR #570. See the package for its research claims and scope.",
+     "shows": "PSD sign rounding for abstract gapless strings scored by average column relative entropy, with a ratio depending on the maximum row window count.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -9030,7 +9030,7 @@
     {
      "title": "Exact gap-state counts and probabilistic bounds for aligning alignments",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/kececioglu2004.3-gap-state-bounds",
-     "shows": "Source from PR #440. See the package for its research claims and scope.",
+     "shows": "Partial answer to kececioglu2004.3. Exact raw state count D(r,s), sharp bounded-gap caps, and all natural state moments for explicit independent nonempty Bernoulli columns. Source-reviewed uncompiled Lean draft; actual dominance-pruned distribution remains open.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -9057,7 +9057,7 @@
     {
      "title": "Exact MAP-cone integration contains counting linear extensions",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/pachter2004-parametric.2-certified-integration",
-     "shows": "Source from PR #228. See the package for its research claims and scope.",
+     "shows": "Partial result. A normalized latent-Bernoulli model whose selected MAP event is an arbitrary poset order region. Equal-degree likelihood monomials have exponents at most two and each rival replaces one observation slot. An actual event-measure theorem under an explicit standard uniform-rank hypothesis yields extension count divided by n factorial, exact count recovery, and prior independence. A chain gives a rare MAP region and a direct-sampling bound. Source-reviewed, uncompiled draft.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -9240,7 +9240,7 @@
     {
      "title": "Pairwise summaries and the value of triple alignment",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/colbourn2007.2-pairwise-summary-obstruction",
-     "shows": "Source from PR #133. See the package for its research claims and scope.",
+     "shows": "A fixed-binary-alphabet, unit-cost obstruction to predicting triple SP excess from pairwise distances, with a reusable uniform-stretch certificate theorem and exact finite pair-history summaries. Partial progress on colbourn2007.2.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -10199,7 +10199,7 @@
     {
      "title": "psar.4: probability weighting for distinct alignment ensembles",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/psar.4-design-aware-weighting",
-     "shows": "Source from PR #306. See the package for its research claims and scope.",
+     "shows": "Partial answer to psar.4: exact design-aware weighting of distinct finite alignment ensembles, arbitrary-budget support-loss obstruction, and separate endpoint-conditioning identities. General Horvitz–Thompson theory is credited as prior work.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -10455,7 +10455,7 @@
     {
      "title": "Partial — boyce2015.2: exact UPGMA guide-tie certificates",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/boyce2015.2-guide-tie-certificates",
-     "shows": "Source from PR #420. See the package for its research claims and scope.",
+     "shows": "Partial answer to boyce2015.2. An exact single-trace criterion characterizes unranked binary UPGMA guide uniqueness for finite symmetric rational data. A separate fully specified finite profile-alignment witness rules out a distance-only stability classifier even with fixed scoring, lengths and composition.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -10935,7 +10935,7 @@
     {
      "title": "Quadratic endpoint compression for weighted noncollinear anchoring",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/darling2004.1-endpoint-compressed-anchoring",
-     "shows": "Source from PR #126. See the package for its research claims and scope.",
+     "shows": "An exact quadratic candidate family for preprocessed all-genome noncollinear anchoring, with arbitrary rational scores and nonnegative block thresholds. Includes a longest-chain recurrence, optimum correspondence, and compact binary formulation. Source-reviewed research draft; Lean compilation and external validation have not been run.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -11539,7 +11539,7 @@
     {
      "title": "Independent pair memory in ghost-transparent affine alignment",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/macse.1-ghost-memory-boundary",
-     "shows": "Source from PR #128. See the package for its research claims and scope.",
+     "shows": "Partial progress on macse.1 in an explicitly defined ghost-transparent model. Exact residual-equivalence characterization and state product for all row counts and nonnegative directional opening costs; timestamp boundary for ordinary histories; a concrete exact profile-merging recurrence. Original biological FS+ equivalence is not claimed.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -11617,7 +11617,7 @@
     {
      "title": "Exact conditional HD-motif tests",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/szabo2016.1-hd-permutation-tests",
-     "shows": "Source from PR #396. See the package for its research claims and scope.",
+     "shows": "Partial answer to catalogue question szabo2016.1. Source-reviewed, uncompiled Lean draft for gap-deleted HD detection, labelled and grouped permutation counting with fixed strata, finite-group exact and plus-one Monte Carlo validity, state-space cardinalities, and a literal parsimonious directed Hamiltonian-path encoding. The full biological neutral-evolution question remains open outside the stated invariant-law assumptions.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"

@@ -11,7 +11,7 @@
     {
      "title": "Sparse-CFN sequence length and a maximum-compatibility certificate",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/erdos1999-part1.1-sparse-compatibility",
-     "shows": "Source from PR #415. See the package for its research claims and scope.",
+     "shows": "Partial progress on erdos1999-part1.1. The finite iid theorem bounds failure of count-three separation by 3|G|(1-x)^ell+choose(3ell,3)y^2 independently of the number of bad categories. The strict-frequency certificate proves global optimality over equal-cardinality subsets. Cited CFN pattern bounds turn this into O(n log n) sequence sufficiency on every binary tree whose mutation probabilities lie in [alpha/n,beta/n]. This package formalizes the new finite probability and certificate results, with explicit background boundaries. Proof source is a draft and has not been compiled.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -288,7 +288,7 @@
     {
      "title": "Two observed spins and triangular blocks in the Ising information inequality",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/evans2000.6-two-spin-boundary",
-     "shows": "Source from PR #540. See the package for its research claims and scope.",
+     "shows": "A sharp Shannon comparison for two observed spins, a screen criterion, and applications to cycles and graphs assembled from triangle blocks.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -306,7 +306,7 @@
     {
      "title": "Positive dependence does not force information subadditivity",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/evans2000.7-mtp2-information-obstruction",
-     "shows": "Source from PR #424. See the package for its research claims and scope.",
+     "shows": "Partial result for evans2000.7. A strictly positive binary law, with weight two on the constant words and one elsewhere, is MTP2, exchangeable and invariant under global bit complementation. Its exact Shannon-information profiles violate subadditivity in four bits, with an integer sign certificate, and give an unbounded multiplicative violation as dimension grows. The graph Ising question and the full sufficient-assumptions question are not solved. This is a source-reviewed Lean draft; it has not been compiled or kernel-checked.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -1719,7 +1719,7 @@
     {
      "title": "Independent population-rate mixtures preserve the METAL tree metric",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/metal.1-random-rates",
-     "shows": "Source from PR #179. See the package for its research claims and scope.",
+     "shows": "A source-reviewed, uncompiled Lean draft for question metal.1. Independent population-specific finite rate mixtures preserve the nonclock METAL additive metric. The development derives the actual finite coalescent recurrence and product expectation, characterizes collapsed internal edges, gives uniform margins, proves weighted-locus concentration, and supplies the neighbor-joining pendant-shift identities.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -2056,7 +2056,7 @@
     {
      "title": "Literature · Cavender's Dollo-limit calibration",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/cavender1981.2-dollo-poisson-calibration",
-     "shows": "Source from PR #569. See the package for its research claims and scope.",
+     "shows": "Exact characterization and finite minimizers under both the printed and the actual floor-based parameter restriction, with first- and second-order convergence corrections.",
      "draft": true,
      "relation": "correction",
      "check": "unchecked"
@@ -2103,7 +2103,7 @@
     {
      "title": "Exact parsimony calibration for heterogeneous binary quartets",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/cavender1981.4-filtered-parsimony-calibration",
-     "shows": "Source from PR #177. See the package for its research claims and scope.",
+     "shows": "Sharp fixed-sample Binomial(n,1/3) calibration of a selected incorrect parsimony quartet under stationary binary Markov laws with character-specific frequencies and edge retentions, conditioning only on nonconstant patterns. Includes history-dependent conditional parameter choices, explicit actual Markov and parsimony models, sharp closed-model attainment, and a marginal-only dependence counterexample. Complete proof sources supplied; compilation not performed.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -2629,7 +2629,7 @@
     {
      "title": "Certified clock likelihood search with completion-class bounds",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/hendy2003.3-clock-branch-and-bound",
-     "shows": "Verified PR #277: all 80 ClockSearch and 55 CherryBounds original theorem/lemma headers, both definition files and 59-target manifest preserved. Concrete likelihood, coordinates, bounds/modulus, projection, interval and finite dyadic certificate targets are kernel checked. Graph insertion/ranking coverage and imperative queue invariants remain paper arguments with independent exact checks. Exact maximizing topology and finite-edge attainment are outside the objective-certificate claim. New integration is Claimed; no complete published literal integration found in bounded primary-source screen.",
+     "shows": "Result status: Claimed for hendy2003.3. Arbitrary-taxon homogeneous-clock CFN and JC branch-and-bound with completion-class cherry bounds, compact ranked-increment charts, exact rational interval bounds, positive feasible incumbents, and finite absolute or multiplicative objective certificates. Finite Lean targets kernel-checked with the pinned build and both Comparator kernels.",
      "draft": true,
      "relation": "resolution",
      "check": "unchecked"
@@ -2724,7 +2724,7 @@
     {
      "title": "susko2004.4 — Exact curvature classification for gamma corrections",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/susko2004.4-rate-curvature",
-     "shows": "Source from PR #338. See the package for its research claims and scope.",
+     "shows": "A Partial answer to susko2004.4. Claimed results give a closed-form two-rate curvature classification, an explicit convex-tail certificate for finite positive support, and an exact polynomial reduction for arbitrary finite commensurable true rates fitted by a fixed continuous gamma correction. Rational inputs permit complete root/sign classification using external classical Sturm isolation. The Lean implementation is source-reviewed and uncompiled; the external root solver and certificate checker are not formalized.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -2977,7 +2977,7 @@
     {
      "title": "Exact bootstrap calibration for a constrained CFN quartet model",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/britton2007.2-exact-bootstrap-calibration",
-     "shows": "Source from PR #178. See the package for its research claims and scope.",
+     "shows": "Source-reviewed, uncompiled draft for britton2007.2. Concrete equal-known-pendant CFN pruning, full-alignment clipped profile and topology selector, exact informative-only iid bootstrap, sharp one-sided uniform support discrepancy, and an exponential deficit bound. Unrestricted fitting and Bayesian support comparisons remain open.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -2995,7 +2995,7 @@
     {
      "title": "Partial: exact CFN obstructions to the profile-to-marginal comparison",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/britton2007.3-gaussian-support-obstruction",
-     "shows": "Source from PR #339. See the package for its research claims and scope.",
+     "shows": "Partial result for britton2007.3. A positive 50-site CFN quartet alignment with fixed equal pendant fidelities, equal topology priors and the same uniform internal-fidelity prior has the same unique best topology under profile and integrated likelihood, but its posterior support is smaller. An exact Bernstein certificate extends this reversal over squared pendant fidelities q in [3/17,1). At the rational witness, any surrogate preserving the relevant peaks and integrated masses within 2.5 percent must retain the reverse order. The original general Gaussian-coordinate and asymptotic questions remain open.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -3322,7 +3322,7 @@
     {
      "title": "Maximum-likelihood consistency above the root-N edge scale",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/susko2011.3-shrinking-edge-consistency",
-     "shows": "Source from PR #216. See the package for its research claims and scope.",
+     "shows": "Partial result for susko2011.3. Source-reviewed uncompiled Lean draft: simultaneous finite-alphabet likelihood risk, sharper symmetric-quartet consistency, arbitrary fitted general Markov quartet matrices, determinant separation, stationary moving-edge matrices, and a full-pattern quartet-witness theorem for any finite pattern alphabet. Standard tree restriction and CTMC identities give the fixed-taxon application. Rate mixtures and the complete unretrieved original article scope remain open.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -3398,7 +3398,7 @@
     {
      "title": "Recovering multistate compatible characters by state-pair counts",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/scotland2015.1-multistate-compatibility-recovery",
-     "shows": "Source from PR #220. See the package for its research claims and scope.",
+     "shows": "Uniform recovery of a planted compatible character family for every alphabet size, using observed state-pair counts and a degree statistic. Explicit finite failure bounds, source-reviewed uncompiled Lean draft, and exact independent checks.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -3416,7 +3416,7 @@
     {
      "title": "Three random characters can defeat a complete homoplasy-free signal",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/scotland2015.2-noise-local-obstruction",
-     "shows": "Source from PR #185. See the package for its research claims and scope.",
+     "shows": "A source-reviewed uncompiled Lean draft proving an exact exponential upper bound for global maximum-parsimony survival on arbitrary backbones expanded by disjoint balanced four-leaf subtrees. With two canonical cherry characters per subtree, arbitrary block-constant macro characters, and three independent saturated binary characters, the probability is at most (255/256)^r, with equality for the local rearrangement family. A constructive repair has exact score gain equal to the number of defeated subtrees. Full internal-split signal is a specialization using standard cited graph and Fitch identifications. The original arbitrary-shape question remains open. The observed-data local optimizer uses total quartet counts without signal/noise labels; its correctness is drafted in Lean and its reference Python implementation is independently checked.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -3443,7 +3443,7 @@
     {
      "title": "Gaussian tree likelihood without a determinant floor",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/roychoudhury2015.1-gaussian-boundary-consistency",
-     "shows": "Source from PR #263. See the package for its research claims and scope.",
+     "shows": "Question status: Partial for roychoudhury2015.1. Direct Gaussian likelihood-excess spectral and mean certificates, covariance/mean consistency from empirical moment convergence, existence of global approximate minima, and concrete Brownian clade-cone closedness and root-distance identities. No determinant floor or Wald theorem. Original article parameter and metric matching remains unresolved. Complete source-reviewed uncompiled proof draft; no kernel-verification claim.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -3724,7 +3724,7 @@
     {
      "title": "Two coalescent lengths from three collapsed-tree counts",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/rosenberg2002.2-collapsed-clock-inversion",
-     "shows": "103 Solution targets and their 103 library counterparts passed local Lean axiom checks. The general stochastic construction and Python refinement remain outside Lean. PR #305 stays open.",
+     "shows": "Partial answer to rosenberg2002.2. Complete four-copy design classification and cubic inverse; global identification for every (2,1,q) and (1,2,q), arbitrary q≥1; exact image and degree-at-most-11 algebraic inverse independent of q, with exact rational root isolation.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -3752,7 +3752,7 @@
     {
      "title": "Collapsed coalescent topology tests and a likelihood obstruction",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/rosenberg2002.3-collapsed-topology-tests",
-     "shows": "70 Solution targets passed local Lean axiom checks for the finite model. The probability-limit consequences and binomial-tail validity are handled in the paper. PR #448 stays open.",
+     "shows": "Partial answer to rosenberg2002.3 for fixed (2,1,1) sampling. Complete topology separation, explicit closure overlap, finite profile-likelihood failure, literal finite-experiment uniform-testing obstruction, and conditional/threshold inference.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -3800,7 +3800,7 @@
     {
      "title": "Sampling-consistent similarity rates",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/degnan2005.2-sampling-consistency",
-     "shows": "Source from PR #132. See the package for its research claims and scope.",
+     "shows": "Finite-generator and initial-kernel classification for degnan2005.2. Coefficients through order three decide pairwise consistency of a three-label pure binary merger process. Every positive initial triple admits second-order calibration; compatible initial kernels on arbitrary label sets are equal-rate clique components. Source-reviewed draft, not compiled.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -4602,7 +4602,7 @@
     {
      "title": "Exact nonlinear membership for quintet coalescent distributions",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/allman2011.1-quintet-model-images",
-     "shows": "Source from PR #450. See the package for its research claims and scope.",
+     "shows": "Necessary and sufficient semialgebraic membership conditions for all three rooted quintet shapes in the full fifteen-category unrooted gene-tree law, including positive, finite and endpoint-extended parameter domains, constructive recovery and every fixed-shape boundary fibre. Catalogue question allman2011.1 remains Partial for larger taxon sets.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -4639,7 +4639,7 @@
     {
      "title": "An exponential information barrier for rooting species trees",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/allman2011.2-rooting-sample-complexity",
-     "shows": "Source from PR #146. See the package for its research claims and scope.",
+     "shows": "A source-reviewed, uncompiled Lean draft of matching sample-complexity orders on a positive-length three-parameter family of rooted species-tree quintets. The explicit complete fifteen-category laws have affinity deficit comparable uniformly to exp(-(x+5y)) (1-exp(-6z))^2. Finite product proofs bound every randomized test and show that the symmetric likelihood-ratio test is minimax. A signed-count test attains the same upper order without knowing branch parameters. A common-channel and arbitrary contamination theorem extends the lower bound to full observations at every taxon count after grafting any resolved clade with isolation stem t at least log(72/epsilon), independently of clade size. The collapse envelope is proved from the explicit standard holding-time recurrence. This remains a partial answer to allman2011.2.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -4771,7 +4771,7 @@
     {
      "title": "Population sizes can reverse the large-deviation ranking of species-tree methods",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/roch2012.5-population-size-phase",
-     "shows": "11 public and 11 Solution declarations passed local Lean axiom audits. The probability-space construction, integration and Cramér bridge are handled in the paper. PR #301 remains open.",
+     "shows": "Complete eventual ranking of exact three-taxon STEAC and rooted-triple plurality exponents with arbitrary positive internal and root population sizes. Finite exponential certificates include the equality case and an exact interior ranking-reversal witness. Overall question roch2012.5 remains Partial for larger taxon sets.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -4810,7 +4810,7 @@
     {
      "title": "Population-size calibration of sequence dissimilarity",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/heled2012.2-population-calibration",
-     "shows": "Source from PR #163. See the package for its research claims and scope.",
+     "shows": "Model-qualified partial progress on heled2012.2: exact finite-law calibration, a strict within/between obstruction, mutation-rate monotonicity, geometric-mean crossover, and fixed-scale unbounded approximation ratios. Complete Lean source proofs are provided but have not been compiled.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -6046,7 +6046,7 @@
     {
      "title": "Caterpillars uniquely maximize compact coalescent histories",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/disanto2019-enumeration.3-compact-history-extrema",
-     "shows": "Source from PR #151. See the package for its research claims and scope.",
+     "shows": "Uncompiled proof draft: the matching compact-history count on an n-leaf rooted binary tree is at most C_(n-1), with equality exactly for caterpillars. The greatest noncaterpillar count is C_(n-1)-C_(n-3), attained by a balanced four-leaf core with pendant leaves added above it. The binary-tree minimum remains open. Actual binary trees and subtree-capacity labelings are used; Catalan numbers are represented by prefix-composition cardinalities.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -6510,7 +6510,7 @@
     {
      "title": "Unrooted MDC fails on every binary species-tree shape with at least six taxa",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/alanzi2017.1-umdc-all-shapes",
-     "shows": "Source from PR #248. See the package for its research claims and scope.",
+     "shows": "A source-reviewed uncompiled Lean draft of the all-shape extension of the unrooted minimize-deep-coalescence inconsistency result. Every binary rooted shape with at least six tips has a five-block caterpillar or balanced pendant quotient. An exact identity for the actual minimum over every gene root retains arbitrary internal block disagreements as a common additive term. A finite isolation budget transfers the credited five-taxon score gap to a same-unrooted-topology competing root. Formal probability results bound the chance that truth beats or ties this witness, and give eventual almost-sure strict advantage. The tree-valued MSC instantiation is an explicit unnumbered application of the finite-law and recurrence theorems. Constants are explicit, not claimed optimal. The follow-up gives an exact maximum-weight matching reduction for arbitrary five-taxon data, every finite-data tie, and the complete positive-parameter global rooted minimizers. The split-greedy boundary and probability orderings are explicitly credited to Allman, Degnan and Rhodes (2018).",
      "draft": true,
      "relation": "resolution",
      "check": "unchecked"
@@ -7146,7 +7146,7 @@
     {
      "title": "Polynomial-length reconstruction with critical indels",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/daskalakis2013.1-critical-height-reconstruction",
-     "shows": "Source from PR #207. See the package for its research claims and scope.",
+     "shows": "A complete mathematical draft for arbitrary-height critical-indel reconstruction, with source-reviewed uncompiled Lean certificates for actual finite Markov/product marking laws, countably supported history mixtures, homology order, risk budgets and logarithmic distortion. The CTMC-to-global observed-state projection and cited tree-assembly theorem remain explicit unformalized bridges.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -7212,7 +7212,7 @@
     {
      "title": "Joint GTR consistency from gapped alignments",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/truszkowski2015.1-gtr-gap-consistency",
-     "shows": "Source from PR #331. See the package for its research claims and scope.",
+     "shows": "A simultaneous gap-coverage likelihood certificate, an actual finite iid sampling-to-risk bound, convergence in probability under diverging pair coverage, and identification of a normalized common reversible generator from pair laws.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -7253,7 +7253,7 @@
     {
      "title": "Infinite prefixes under insertion bias",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/ganesh2019.3-infinite-prefix",
-     "shows": "Source from PR #336. See the package for its research claims and scope.",
+     "shows": "An explicit two-tree testing lower bound for actual ordered prefixes of infinite CFN-Indel strings. For every exponent below one, fixed homogeneous strictly subthreshold pure-insertion parameters obstruct uniformly consistent reconstruction from prefixes of that polynomial order.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -7280,7 +7280,7 @@
     {
      "title": "Global word spectra under TKF91",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/fan2020.1-fixed-k-indel-obstruction",
-     "shows": "Source from PR #209. See the package for its research claims and scope.",
+     "shows": "89 source-reviewed, uncompiled targets accompanying a complete mathematical research draft. The central-binomial estimate and actual finite/countable binomial-mixture normalization and overlap are assembled; the full TKF91 theorem is not yet formalized. COVERAGE.md records the remaining bridges.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -7307,7 +7307,7 @@
     {
      "title": "Finite ancestral mixtures under bounded-fragment indel dynamics",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/fan2020-statistically.2-block-indel-identifiability",
-     "shows": "Source from PR #355. See the package for its research claims and scope.",
+     "shows": "Finite signed initial-law injectivity for stochastic Q-transition functions with finite event lists, bounded upward size jumps and at-most-linear total rate. This covers known nonreversible string processes with bounded insertion length, arbitrarily long deletions, and finite ancestral mixtures.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -7462,7 +7462,7 @@
     {
      "title": "Sharp Gaussian calibration of three-point ultrametric tests",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/mitchell2019.3-ultrametric-gaussian-calibration",
-     "shows": "Source from PR #387. See the package for its research claims and scope.",
+     "shows": "Partial answer to mitchell2019.3: exact known-covariance Gaussian statistic and tail formula, sharp convex-cell calibration, rational p-value calculator and source-reviewed uncompiled formal draft.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -7487,7 +7487,7 @@
     {
      "title": "Gaussian distance laws for planar fans",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/mitchell2019.5-planar-fan-laws",
-     "shows": "Source from PR #388. See the package for its research claims and scope.",
+     "shows": "Partial answer to mitchell2019.5. The manuscript derives exact Gaussian distance densities for arbitrary finite planar fans, classifies equal central laws by their unordered angular gaps, and gives a finite Vandermonde certificate. The Lean package contains source-reviewed uncompiled proofs of the exact projection and half-angle certificates, actual Gaussian rejection-mass polar change of variables, Gaussian polar factor, interval-integral density derivative, and full grouped normal-tail profile identifiability. The global angular partition and assembly into the complete probability-law theorem are explicit remaining formal bridges.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -7591,7 +7591,7 @@
     {
      "title": "[Claimed] Exact catastrophe-recovery law for genus sizes",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/yule1925.3-cataclysm-recovery/variants/yule1925.3-catastrophe-recovery-pr-496",
-     "shows": "Four Lean targets and 5,184 rational checks passed. Duplicated central finite-age recovery law, with an explicit tail truncation bound and independent proofs retained under the question.",
+     "shows": "Geometric PGF thinning and composition, exact finite-time recovery PGF, and common-mixture event inequality.",
      "draft": true,
      "relation": "resolution",
      "check": "unchecked"
@@ -7599,7 +7599,7 @@
     {
      "title": "Exact post-catastrophe Yule genus-size distribution",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/yule1925.3-cataclysm-recovery/variants/yule1925.3-catastrophe-recovery",
-     "shows": "Seven Solution targets and seven library theorems passed local Lean axiom checks. This variant covers the unnormalized cohort functional, normalized frequencies and zero birth-rate endpoints.",
+     "shows": "Exact geometric-cohort recurrence for Yule's 1925 independent survival and recovery model.",
      "draft": true,
      "relation": "resolution",
      "check": "unchecked"
@@ -7607,7 +7607,7 @@
     {
      "title": "Exact recovery of genus-size distributions after Yule's cataclysm",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/yule1925.3-cataclysm-recovery/variants/yule1925.3-exact-recovery",
-     "shows": "Six Lean targets and 1,750 rational checks passed. Duplicated central recovery law and forgetting bound, with independent proofs retained under the question.",
+     "shows": "Geometric PGF thinning, composition, conditional survival, recovery mixture, and an event-wise forgetting bound.",
      "draft": true,
      "relation": "resolution",
      "check": "unchecked"
@@ -7615,7 +7615,7 @@
     {
      "title": "Claimed — yule1925.3: exact recovery after a cataclysm",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/yule1925.3-cataclysm-recovery/variants/yule1925.3-genus-recovery-pgf",
-     "shows": "Six Lean targets and 300 rational checks passed. Duplicated central finite-age geometric recovery law, with the independent normalized formula and checks retained under the question.",
+     "shows": "Exact probability generating function for the normalized expected genus-size distribution after independent species survival and further pure-birth evolution in Yule's finite-time model.",
      "draft": true,
      "relation": "resolution",
      "check": "unchecked"
@@ -7639,7 +7639,7 @@
     {
      "title": "Genus-size distributions after a species-level catastrophe",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/yule1925.3-cataclysm-recovery",
-     "shows": "Four Solution targets and four library theorems passed local Lean axiom checks. The stochastic process and coefficient interpretations are handled in the paper. Initial-law extensions here are geometric mixtures.",
+     "shows": "Exact geometric-mixture recovery and uniform forgetting bound for Yule's original nested pure-birth model. The algebraic Lean proofs pass the pinned build and local axiom audit.",
      "draft": true,
      "relation": "resolution",
      "check": "unchecked"
@@ -7658,7 +7658,7 @@
     {
      "title": "Claimed · An efficient fit for Yule's finite-age genus-size distribution",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/yule1925.4-efficient-genus-fitting",
-     "shows": "PR564: all18 original targets passed root batch3671, enforcing880-declaration audit,25 recorded routes and actual NanoDa/Lean kernels. Original Defs and pins byte-identical;54 target headers preserved with3 necessary Nat index annotations. The actual moment start, original fallback and exponential information update are proved. Source sampling is explicitly iid/multinomial, with the primordial atom. Separate moment-estimator CLT and process-to-iid identification remain manuscript boundaries; no estimator oracle or asymptotic regularity premise replaces the original target. Complete unpublished theoretical answer remains Claimed, artifact Verified.",
+     "shows": "An exact feasible moment range, strict efficiency gain in all directions and efficient one-step fitting of age and specific-to-generic rate ratio in the finite-age genus law.",
      "draft": true,
      "relation": "resolution",
      "check": "unchecked"
@@ -7814,7 +7814,7 @@
     {
      "title": "Literature · Kingman robustness and exact finite genealogy error",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/kingman1982.1-ranked-genealogy-error",
-     "shows": "Source from PR #587. Mathematical, literature and kernel review pending; original submitted scope retained.",
+     "shows": "Finite total variation of ranked genealogy and integer holding durations, a pointwise optimality characterization and growing Wright–Fisher sample limits.",
      "draft": true,
      "relation": "extension",
      "check": "unchecked"
@@ -7834,7 +7834,7 @@
     {
      "title": "Partial: certified information from allele and segregating-site counts",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/tavare1984.1-certified-information",
-     "shows": "Source from PR #403. See the package for its research claims and scope.",
+     "shows": "Partial result for tavare1984.1: exact-rational expected Fisher-information intervals with an explicit geometric tail certificate for every sample size in the constant-size Kingman model without recombination; strict quantitative gain for three samples. Complete Lean proof-source draft, uncompiled.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -8123,7 +8123,7 @@
     {
      "title": "Group elimination for Markov branching cladograms",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/aldous1996.2-group-elimination",
-     "shows": "Source from PR #534. See the package for its research claims and scope.",
+     "shows": "A classification under Markov branching, a sharp eight-leaf obstruction, and exclusion of nontrivial mixtures of the three canonical laws.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -8141,7 +8141,7 @@
     {
      "title": "Survival conditioning in continuous-time beta splitting",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/aldous1996.3-killed-splitting",
-     "shows": "Source from PR #541. See the package for its research claims and scope.",
+     "shows": "Competing splitting and killing hazards with survival conditioning on a finite sample.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -8234,7 +8234,7 @@
     {
      "title": "The limiting beta-splitting leaf-height process",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/aldous1996.6-beta-height-process",
-     "shows": "Source from PR #537. See the package for its research claims and scope.",
+     "shows": "Draft Lean transfer of the published HMPW height-process limit to Aldous’s original interpolation grid.",
      "draft": true,
      "relation": "extension",
      "check": "unchecked"
@@ -8574,7 +8574,7 @@
     {
      "title": "steel2012.1 — Exact root posteriors for beta-splitting trees",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/steel2012.1-beta-root-posterior",
-     "shows": "Source from PR #404. See the package for its research claims and scope.",
+     "shows": "Partial progress on steel2012.1: exact all-candidate root posterior from the labelled Gibbs law for every finite beta > -2, optimal conditional decisions and posterior coverage, a supplied-centroid global certificate, PDA uniformity, and improving internal-root moves below beta = -3/2. The source is reviewed but uncompiled.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"

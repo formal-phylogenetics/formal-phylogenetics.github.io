@@ -167,7 +167,7 @@
     {
      "title": "Dependence in ancestral placement scores",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/lshplace.2-dependence-correction",
-     "shows": "Source from PR #435. See the package for its research claims and scope.",
+     "shows": "Partial treatment of catalogue question lshplace.2. A strict likelihood-message inequality forces full-reference marginal maximum-likelihood reconstruction at an internal vertex to copy an adjacent leaf, yielding a wrong neighboring edge with strictly better population LSHPlace distance score. The family allows an arbitrary finite third subtree. A replacement based on nonnegative directional weighted correlations and known-backbone calibration has an interior coordinate exactly in the true-edge region of an explicit finite path-overlap model. Conservative intervals supply a sound abstaining certificate without independence among features. The draft contains 21 source-reviewed Lean targets, but compilation, kernel checks, Comparator, and NanoDa have not been run.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -230,7 +230,7 @@
     {
      "title": "Partial — complete ADCL swap scores on weighted trees",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/matsen2013-closest-leaf.2-tree-swap-scores",
-     "shows": "Source from PR #429. See the package for its research claims and scope.",
+     "shows": "Partial answer to catalogue question matsen2013-closest-leaf.2. The source-reviewed, uncompiled Lean draft proves exact finite-set exchange-cost identities, including nearest-neighbor ties and singleton selections. It then derives truncated-distance aggregation from an explicit structural separator certificate on weighted Boolean edge cuts. The certificate specifies a unique surviving component and cut-between routing; it does not assume the desired score identity. Signed weights are permitted in the algebra. Threshold moments and an incidence budget support a batched evaluator. The accompanying paper and Python prototype instantiate the certificate on ordinary weighted trees using centroid decomposition, with a complete-pass arithmetic bound O(N log N + (M+F) log^2 N + kF log N), streamed rows, and no distance matrix. The graph-to-certificate construction, nearest-pair implementation, operation-count analysis, and executable are outside the Lean proof scope. This is an exchange-pass algorithm, with no claim of global convergence or measured speed improvement. Classical fast-interchange identities, tree separators, and prior exact ADCL methods are explicitly credited. Literature priority and external review are not certified.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -257,7 +257,7 @@
     {
      "title": "Certified stopping bounds for PAM on ultrametric reference trees",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/matsen2013-closest-leaf.3-ultrametric-pam",
-     "shows": "On arbitrary finite height-monotone binary dendrograms, finite placement demand is represented by anchor leaves and heights. Lean proves anchor invariance, attained nearest-leaf minima, the clipped-ultrametric reduction, nonnegative laminar coverage, exchange and quantitative PAM stopping bounds, including scoring errors. Nonclock trees, continuous demand measures and a separate graph parser are outside scope.",
+     "shows": "For every integer k at least two, an explicit positive-integer weighted star on 2k leaves has a k-leaf selection whose only improving selection is the disjoint unique global optimum. Every nontrivial exchange of fewer than k leaves increases unnormalized ADCL cost by at least two. The source proves the star metric, actual selected-set cardinalities, attained nearest-leaf minima, both complete cost profiles, and the universal escape theorem. The pinned Lean build and audit of all fifteen Solution targets passed. Comparator and NanoDa remain pending. The general classification of arbitrary tree instances remains open.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -424,7 +424,7 @@
     {
      "title": "Identifying hidden cherries in MISA from six reference distances",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/misa.7-hidden-cherry-identifiability",
-     "shows": "Source from PR #165. See the package for its research claims and scope.",
+     "shows": "Source-reviewed, uncompiled Lean draft for question misa.7. In the length-coordinate hidden-cherry subclass of Balaban–Mirarab equation (4), with known attachment point, min(k+1,6) distinct reference distances suffice for identifiability for every k at least 2. A coefficient inverse recovers the stem and unordered pendants. For every positive k and arbitrarily many reference leaves, equal-radius configurations admit different positive-length cherries with the same mutual constituent distance and observation vector, inside the source divergence bound. The full placement question remains open.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -605,7 +605,7 @@
     {
      "title": "Joint covariance sampling for phylogenetic placement",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/hasan2022.1-joint-support",
-     "shows": "Source from PR #442. See the package for its research claims and scope.",
+     "shows": "Partial answer to hasan2022.1: an explicit finite-state tree Markov covariance factor for whole query-score vectors, arbitrary stochastic kernels and finite supplied mixtures. The local factor applies in O(r^2) operations per edge; exact finite-source extension, mixture and independent-replicate identities justify joint covariance sampling and distinguish site classes from a class held fixed across an alignment. The Gaussian interpretation and corrected distances are approximations. Classical covariance identities are credited. Source-reviewed Lean proof draft; uncompiled, no kernel or Comparator run, and no empirical support-calibration claim.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -1021,7 +1021,7 @@
     {
      "title": "Positional information and overlap-aware phylo-k-mer chaining",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/rappas.3-collinear-phylo-kmers",
-     "shows": "Source from PR #363. See the package for its research claims and scope.",
+     "shows": "Partial result for rappas.3: exact overlap-aware chain optimization; positive-profile and simultaneous finite-JC-tree database obstructions; conditional Bayes gains; unconditional fixed-k iid saturation and finite Bayes bounds; information lower bound for every deterministic classifier of the two complete candidate databases and raw query. Source-reviewed, uncompiled proof draft.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -1135,7 +1135,7 @@
     {
      "title": "Joint spaced-word evidence and finite-model placement uncertainty",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/app-spam.1-joint-evidence",
-     "shows": "Source from PR #474. See the package for its research claims and scope.",
+     "shows": "Partial result for app-spam.1: a finite Bayesian joint observation model for dependent count and mismatch evidence, exact posterior calibration, two-class risk data processing and strict finite complementary-signal example. The original source's overlapping HOXD70-filtered genome matching and real-data accuracy remain open. Lean development is source-reviewed and uncompiled.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -1502,7 +1502,7 @@
     {
      "title": "Proper marginals cannot determine joint parsimony rankings",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/usher.2-joint-summary-obstruction",
-     "shows": "Source from PR #378. See the package for its research claims and scope.",
+     "shows": "Partial result for usher.2. For every batch size n at least four, explicit even/odd binary alignments have identical proper-query pattern histograms but reverse the parsimony ranking of two explicit extensions of one three-reference backbone. The proof includes a coordinate-flip equivalence, a Fitch/Sankoff bridge, exact finite-sum recurrences and no-decoder theorems with the actual summary collision proved. This is source-reviewed, uncompiled Lean draft material.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -1631,7 +1631,7 @@
     {
      "title": "Exact sparse insertion likelihoods on a fixed phylogeny",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/maple.3-sparse-insertion-likelihood",
-     "shows": "Source from PR #348. See the package for its research claims and scope.",
+     "shows": "Partial answer to maple.3: an exact source-sensitive compiler for single-origin insertion likelihoods, exact support-size and path/source regrouping proofs, and a reference indexed algorithm.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -1716,7 +1716,7 @@
     {
      "title": "Fixed and free attachment points for SPRTA network summaries",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/sprta.2-acyclic-augmentation",
-     "shows": "Source from PR #391. See the package for its research claims and scope.",
+     "shows": "A source-reviewed, uncompiled Lean draft proving the exact closed-walk correspondence between a fixed-backbone augmentation and its proposal interaction digraph; a weight-preserving port reduction from maximum acyclic subgraph; and the free-order pendant acyclicity construction.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -1928,7 +1928,7 @@
     {
      "title": "Partial: a tail-rate literature audit and spectral-gap obstruction",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/evans2012.2-tail-rate-audit",
-     "shows": "Source from PR #352. See the package for its research claims and scope.",
+     "shows": "Partial. Source-reviewed, uncompiled Lean drafts prove a measure-theoretic density-to-tail transfer, an explicit eventual relative bound from named analytic inputs, parameter normalization, exact positive-star covariance arithmetic, and the failure of spectrum-uniform relative tail accuracy. The Gaussian density theorem and Mills bounds remain cited external inputs. The fixed-spectrum rate was already available in earlier literature and is not a new discovery.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -1946,7 +1946,7 @@
     {
      "title": "Intrinsic spectral partitions of phylogenetic placement data",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/evans2012.3-intrinsic-spectral-partitions",
-     "shows": "Source from PR #395. See the package for its research claims and scope.",
+     "shows": "Partial answer to evans2012.3. Sharp rank-two generic-rotation coassignment test; a positive placement-data four-arm star with distinct nodal-free partitions; arbitrarily close simple-spectrum realizations; basis-invariant kernel equivalence classes and strict-margin certificates. Source-reviewed, uncompiled Lean draft.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -2017,7 +2017,7 @@
     {
      "title": "Exact optimization of the original PTP model",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/zhang2013.4-ptp-optimization",
-     "shows": "21 Solution targets and 173 declarations passed local Lean axiom checks. The operation model and Python implementation refinement are handled in the paper. PR #64 remains open.",
+     "shows": "Exact endpoint compression for original two-rate PTP on arbitrary finite rooted binary trees. At each count only the shortest and longest feasible total speciation length are needed. Positive branch lengths give finite rate MLEs. This is a substantial partial resolution of zhang2013.4, not a solution of multi-rate PTP or GMYC.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -2038,7 +2038,7 @@
     {
      "title": "Exact covariance under phylogenetic rarefaction",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/mccoy2013.1-bwpd-rarefaction/covariance",
-     "shows": "All ten pinned Lean Solution targets passed for covariance and variance with fixed observed placements and laminar cuts. Source from PR #62.",
+     "shows": "A standalone extension of question mccoy2013.1. From actual uniformly sampled subsets, derives nested/disjoint two-cut mixed moments and exact covariance for arbitrary edge-additive responses on finite laminar cut families, including BWPD at every real exponent with the explicit occupied-edge convention at zero. Supplies a conditional finite-population Chebyshev certificate. All ten Lean Solution targets passed the pinned build and standard axiom audit.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -2046,7 +2046,7 @@
     {
      "title": "Exact rarefaction moments and unbiasedness of balance-weighted phylogenetic diversity",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/mccoy2013.1-bwpd-rarefaction/variants/pr-67",
-     "shows": "Supplement to PR #7 fixed-placement means and PR #62 second moments. The variant gives an exact reusable balance-tail transform, threshold probabilities and endpoint bridge for BWPD and edge-additive scores. Uncertain placement and general nonadditive scores remain open.",
+     "shows": "Exact finite-sum expectations for arbitrary edge-additive split-count scores and BWPD_theta under uniform sampling of fixed-size subsets of labelled individuals. The hypergeometric law is derived by a subset bijection. Finite-population Jensen inequalities and nested subsampling prove downward bias and monotonicity in depth for concave scores of mean read values, including fixed fractional read values. For exponent one, rarefaction preserves the full score exactly when every positive-length edge has at most m/2 reads on its smaller population side. The finite hypergeometric transform is classical; no claim of a new general probability law or compact fractional-moment formula is made. The extension gives exact three-cell joint moments, a full variance formula for arbitrary edge scores on laminar split families, and a reusable balance-tail transform. The pinned Lean build and sandboxed Comparator with NanoDa verified all 22 targets.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -2124,7 +2124,7 @@
     {
      "title": "Exact rarefaction moments of realized order-one phylogenetic diversity",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/nipperess2013.1-nonlinear-hill-rarefaction/variants/nipperess2013.1-nonlinear-rarefaction",
-     "shows": "Source from PR #138. See the package for its research claims and scope.",
+     "shows": "A finite-subset product recurrence for arbitrary signed descendant-count responses, specialized to every real moment of realized order-one total phylogenetic diversity on finite clock trees. Includes exact variance, clock normalization, and a sharp Jensen equality criterion comparing the transformed expected profile. Partial answer to nipperess2013.1; nonclock random normalizers and order-two diversity remain open. Source-reviewed uncompiled Lean draft.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -2132,7 +2132,7 @@
     {
      "title": "Exact nonlinear phylogenetic Hill rarefaction",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/nipperess2013.1-nonlinear-hill-rarefaction",
-     "shows": "Source from PR #161. See the package for its research claims and scope.",
+     "shows": "Actual subset pruning, all real order-one moments and exact sample-normalized order-two moments on arbitrary rational-length rooted trees, with faster order-one computation on ultrametric trees. Source-reviewed uncompiled proof draft.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -2168,7 +2168,7 @@
     {
      "title": "What a PD rarefaction curve identifies",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/nipperess2013.2-rarefaction-spectrum",
-     "shows": "Source from PR #160. See the package for its research claims and scope.",
+     "shows": "Exact active-spectrum characterizations of rooted and unrooted mean PD rarefaction, a triangular inverse, an optimal fixed-depth measurement budget, and nonisomorphic rooted binary unit-edge examples for every N at least nine. The actual uniform-subset model and recursive tree-to-cut bridge are included. Source-reviewed uncompiled draft; no kernel or Palomar validation is claimed.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -2220,7 +2220,7 @@
     {
      "title": "Unconditional PD rarefaction covariance",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/nipperess2013.4-unconditional-rarefaction",
-     "shows": "Source from PR #383. See the package for its research claims and scope.",
+     "shows": "Partial result: an exact count-based unbiased covariance estimator for fixed-tree iid PD rarefaction when m+k<=n, and a sharp impossibility threshold on a positive two-tip tree. All proof source is uncompiled.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -2341,7 +2341,7 @@
     {
      "title": "Robust aggregation of incomplete marker profiles",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/tipp.3-robust-marker-aggregation",
-     "shows": "Source from PR #121. See the package for its research claims and scope.",
+     "shows": "A partial answer to tipp.3 for exact positive conditional marker profiles with known positive efficiencies. The profile-code distance equals the minimum marker cut, giving an iff 2r+e+1 condition for adversarial whole-marker errors and flagged erasures. A path-certificate majority decoder recovers abundance ratios. This is a source-reviewed, uncompiled Lean draft.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
@@ -2502,7 +2502,7 @@
     {
      "title": "Simultaneous phylofactorization: exact variance reduction and a hardness boundary",
      "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/washburne2017.5-simultaneous-factors",
-     "shows": "Source from PR #149. See the package for its research claims and scope.",
+     "shows": "For a fixed least-squares metadata design, total phylofactor gain is a final-bin objective. On stars this is minimum-variance subset selection. An explicit graph-to-positive-count construction proves a CLIQUE threshold equivalence; affine-line fitted effects admit an exact consecutive-window optimizer. Source-reviewed uncompiled Lean draft; no kernel or Comparator validation is claimed.",
      "draft": true,
      "relation": "partial_answer",
      "check": "unchecked"
