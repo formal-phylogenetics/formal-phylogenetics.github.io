@@ -936,30 +936,65 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 5 (Conclusions), p. 193",
-   "answer": "Nakhleh et al. (2001) proposed threshold support as a selection criterion and state without proof that DCM-NJ with it is absolute fast converging. Maximum likelihood picks the true tree from polynomial-length sequences under the CFN model, and by a stated extension under r-state symmetric models, when its search is restricted to discretized branch lengths in a known range [f, g] (Roch and Sly 2017). Because that search uses f and g, the guarantee is relative, not absolute. No criterion other than SQS has been proved absolute fast converging for True Tree Selection under the General Markov model.",
+   "answer": "Nakhleh et al. define a threshold support score and state that the resulting DCM-NJ method is absolute fast converging. The paper supplies a detailed criterion and an empirical comparison. Roch and Sly's likelihood theorem gives a relative guarantee under a known bounded grid.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "Scope not yet recorded.",
+     "scope": "Bounded-grid likelihood is another selector with a polynomial sequence bound under the stated symmetric model. It requires known branch-length bounds and a grid.",
      "publication": "published",
-     "check": "unchecked",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Phase Transition in the Sample Complexity of Likelihood-Based Phylogeny Inference",
+       "url": "https://doi.org/10.1007/s00440-017-0793-x",
+       "authors": "Roch, Sly",
+       "year": "2017",
+       "shows": "For bounded discretized branch lengths in the symmetric substitution model, maximum likelihood reconstructs the tree from polynomially many sites. Below the Kesten–Stigum threshold the bound is logarithmic."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. Bounded-grid likelihood is another selector with a polynomial sequence bound under the stated symmetric model. It requires known branch-length bounds and a grid.",
+        "evidence": ["https://dl.acm.org/doi/10.5555/365411.365443", "https://doi.org/10.1007/s00440-017-0793-x"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "The paper specifies and tests a second selector. Its claim of absolute fast convergence is stated without a proof there.",
+     "publication": "published",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Designing Fast Converging Phylogenetic Methods",
        "url": "https://doi.org/10.1093/bioinformatics/17.suppl_1.s190",
        "authors": "Nakhleh et al.",
        "year": "2001",
-       "shows": "Defines a second criterion for choosing among the candidate trees, threshold support (the number of thresholds w at which every quartet of diameter w agrees with the tree), and states that DCM-NJ with it is provably absolute fast converging, alongside DCM-NJ with SQS."
-      },
-      {
-       "title": "Phase Transition in the Sample Complexity of Likelihood-Based Phylogeny Inference",
-       "url": "https://doi.org/10.1007/s00440-017-0793-x",
-       "authors": "Roch, Sly",
-       "year": "2017",
-       "shows": "Proves that maximum likelihood over trees with bounded, discretized branch lengths returns the true tree from sequences of length polynomial in n under r-state symmetric models, so choosing the likelihood optimum from any candidate set that contains the true tree has the guarantee under those models."
+       "shows": "Nakhleh et al. propose counting the diameter thresholds for which a candidate agrees with every inferred quartet at that diameter. They implement and test the resulting DCM-NJ+TS method and state that it is absolute fast converging."
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The paper specifies and tests a second selector. Its claim of absolute fast convergence is stated without a proof there.",
+        "evidence": ["https://dl.acm.org/doi/10.5555/365411.365443", "https://doi.org/10.1093/bioinformatics/17.suppl_1.s190"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -970,23 +1005,36 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 5 (Conclusions), p. 193",
-   "answer": "Maximum likelihood returns the true tree from sequences of polynomial length under the CFN model when the likelihood is maximized over discretized branch lengths in a known range [f, g] (Roch and Sly 2017). The authors state that the extension to r-state symmetric models such as Jukes-Cantor is straightforward. Because that search uses f and g, this is a relative, not an absolute, fast-convergence guarantee. Whether ML with unrestricted branch lengths is absolute fast converging for True Tree Selection is open, under these models and under the General Markov model.",
+   "answer": "Roch and Sly prove a polynomial sample bound for maximum likelihood in the bounded discrete symmetric model, with a logarithmic bound below Kesten–Stigum. The estimator uses the branch-length bounds and grid. Absolute fast convergence for the unrestricted selector remains open in this result.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "Scope not yet recorded.",
+     "scope": "The likelihood objective selects the true topology from a restricted class containing the generating tree. The branch-length information makes the guarantee relative.",
      "publication": "published",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Phase Transition in the Sample Complexity of Likelihood-Based Phylogeny Inference",
        "url": "https://doi.org/10.1007/s00440-017-0793-x",
        "authors": "Roch, Sly",
        "year": "2017",
-       "shows": "Proves that the maximum-likelihood tree, searched over bounded and discretized branch lengths, equals the true tree with high probability from sequences of length polynomial in n (logarithmic below the Kesten-Stigum threshold) under the r-state symmetric model, which includes Jukes-Cantor; hence ML picks the true tree out of any set containing it under that model."
+       "shows": "For bounded discretized branch lengths in the symmetric substitution model, maximum likelihood reconstructs the tree from polynomially many sites. Below the Kesten–Stigum threshold the bound is logarithmic."
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The likelihood objective selects the true topology from a restricted class containing the generating tree. The branch-length information makes the guarantee relative.",
+        "evidence": ["https://dl.acm.org/doi/10.5555/365411.365443", "https://doi.org/10.1007/s00440-017-0793-x"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -1004,25 +1052,38 @@
    "text": "Is neighbor joining (NJ) absolute fast converging under the Jukes-Cantor and K2P+Gamma models, given that the only proven upper bound on its convergence rate is exponential?",
    "kind": "theoretical",
    "tag": "problem",
-   "state": "claimed",
+   "state": "partial",
    "at": "Section 'Comparing AFC methods to NJ', 'Comparison to NJ', p. S194",
-   "answer": "Lacey and Chang (2006) argue that neighbor joining is not absolute fast converging. They work on caterpillar trees under the two-state Cavender-Farris model. For sequences of any polynomial length, they show that the standard deviation of the NJ criterion's margin between a cherry and a non-neighboring pair grows faster than its mean. Their conclusion that NJ then fails with probability near one half rests on an unproved assumption that this margin's distribution is well behaved. The Jukes-Cantor and K2P+Gamma models are not treated. Later papers cite the result as showing that NJ needs exponentially long sequences.",
+   "answer": "Lacey and Chang find that the neighbor-joining criterion has a vanishing signal-to-noise ratio for selected pairs on a two-state caterpillar with polynomial-length sequences. Their failure-probability argument requires an additional distributional assumption. The four-state Jukes–Cantor and K2P+Gamma cases remain open in that analysis.",
    "by": [
     {
-     "relation": "resolution",
-     "scope": "Scope not yet recorded.",
-     "publication": "draft",
-     "check": "unchecked",
+     "relation": "partial_answer",
+     "scope": "The proven moment calculation concerns binary characters and the specified distance treatment. A failure-probability theorem for the models in the question remains open in this analysis.",
+     "publication": "published",
+     "check": "independently_checked",
      "works": [
       {
        "title": "A signal-to-noise analysis of phylogeny estimation by neighbor-joining: Insufficiency of polynomial length sequences",
        "url": "https://doi.org/10.1016/j.mbs.2005.11.003",
        "authors": "Lacey, Chang",
        "year": "2006",
-       "shows": "Shows that on caterpillar trees with fixed branch lengths, for sequences of any polynomial length in n, the NJ criterion is likely to be minimized by a non-neighboring pair at the first step, so NJ is not fast converging and Atteson's exponential bound cannot be improved in general."
+       "shows": "Lacey and Chang prove that when sequence length grows polynomially in taxon count in their two-state caterpillar model, the standard deviation of a neighbor-joining score difference grows faster than its mean. Their inference that a competing non-neighbor pair beats the cherry with probability approaching one half adds a distributional assumption."
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The proven moment calculation concerns binary characters and the specified distance treatment. A failure-probability theorem for the models in the question remains open in this analysis.",
+        "evidence": ["https://doi.org/10.1093/bioinformatics/17.suppl_1.s190", "https://doi.org/10.1016/j.mbs.2005.11.003"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -1073,23 +1134,36 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 'New methods', p. S195; restated p. S196",
-   "answer": "No paper states that DCM-NJ+ML is absolute fast converging. Roch and Sly (2017) bound by a polynomial the sequence length that maximum likelihood needs under the CFN model, and by a stated extension under r-state symmetric models including Jukes-Cantor. The bound holds only for a likelihood maximized over discretized branch lengths in a known range [f, g]. Selecting among DCM-NJ's candidate trees with that restricted ML would give a relative, not an absolute, guarantee. The free-branch-length ML and the K2P+Gamma model used in the paper are not covered.",
+   "answer": "Roch and Sly's polynomial sample bound applies if the DCM candidate set contains the true topology and likelihood selection searches the known bounded grid of branch lengths in their symmetric model. The paper leaves unrestricted absolute fast convergence and K2P+Gamma outside this result.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "Scope not yet recorded.",
+     "scope": "Restricted likelihood selects the true candidate on the event that the first stage includes it and the known grid contains the model tree. This gives a relative sequence-length guarantee.",
      "publication": "published",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Phase Transition in the Sample Complexity of Likelihood-Based Phylogeny Inference",
        "url": "https://doi.org/10.1007/s00440-017-0793-x",
        "authors": "Roch, Sly",
        "year": "2017",
-       "shows": "Proves that maximum likelihood over bounded, discretized branch lengths returns the true tree from polynomial-length sequences under r-state symmetric models; since DCM-NJ's first phase yields a set containing the true tree from polynomial-length sequences, ML selection from that set then returns the true tree."
+       "shows": "For bounded discretized branch lengths in the symmetric substitution model, maximum likelihood reconstructs the tree from polynomially many sites. Below the Kesten–Stigum threshold the bound is logarithmic."
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. Restricted likelihood selects the true candidate on the event that the first stage includes it and the known grid contains the model tree. This gives a relative sequence-length guarantee.",
+        "evidence": ["https://doi.org/10.1093/bioinformatics/17.suppl_1.s190", "https://doi.org/10.1007/s00440-017-0793-x"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -1396,30 +1470,94 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 6.2 (Future Work), p. 355",
-   "answer": "Theory bounds the sequence length maximum likelihood needs. The bound is polynomial in the number of taxa in general and logarithmic below the Kesten-Stigum threshold, under symmetric substitution models with branch lengths discretized in a known range (Roch and Sly 2017). Williams and Moret (2003) measured four likelihood methods on simulated K2P+Gamma birth-death trees of 20 to 60 taxa with 100 to 1600 sites. They compared them with neighbor joining but not with maximum-parsimony methods. No direct experimental comparison of the sequence-length requirements of ML and MP methods was found.",
+   "answer": "Roch and Sly prove polynomial likelihood sample bounds under bounded discretized symmetric models. Kuhner and Felsenstein directly compare likelihood and parsimony across sequence lengths in simulations, while Williams and Moret compare likelihood implementations against neighbor joining. A general comparison of the two criteria's sample complexity remains open.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "Scope not yet recorded.",
+     "scope": "The theorem gives sequence-length upper bounds for likelihood under the symmetric bounded-grid model. It leaves the parsimony comparison outside its result.",
      "publication": "published",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Phase Transition in the Sample Complexity of Likelihood-Based Phylogeny Inference",
        "url": "https://doi.org/10.1007/s00440-017-0793-x",
        "authors": "Roch, Sly",
        "year": "2017",
-       "shows": "Proves that maximum likelihood needs sequences of length polynomial in the number of taxa in general and logarithmic below the Kesten-Stigum threshold, under r-state symmetric models with discretized branch lengths."
-      },
+       "shows": "For bounded discretized branch lengths in the symmetric substitution model, maximum likelihood reconstructs the tree from polynomially many sites. Below the Kesten–Stigum threshold the bound is logarithmic."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The theorem gives sequence-length upper bounds for likelihood under the symmetric bounded-grid model. It leaves the parsimony comparison outside its result.",
+        "evidence": ["https://doi.org/10.1007/3-540-45784-4_26", "https://doi.org/10.1007/s00440-017-0793-x"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "This is a direct empirical comparison on the simulated trees. It gives performance at the tested lengths and rates.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "A simulation comparison of phylogeny algorithms under equal and unequal evolutionary rates",
+       "url": "https://doi.org/10.1093/oxfordjournals.molbev.a040126",
+       "authors": "Mary K. Kuhner, Joseph Felsenstein",
+       "year": "1994",
+       "shows": "Kuhner and Felsenstein compare maximum likelihood, parsimony and three other methods on simulated DNA alignments across sequence lengths and substitution-rate regimes. Likelihood is the most successful method overall in their tested regimes."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. This is a direct empirical comparison on the simulated trees. It gives performance at the tested lengths and rates.",
+        "evidence": ["https://doi.org/10.1007/3-540-45784-4_26", "https://doi.org/10.1093/oxfordjournals.molbev.a040126"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "The simulations characterize the tested likelihood methods and use a distance method as the comparison.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
       {
        "title": "An investigation of phylogenetic likelihood methods",
        "url": "https://doi.org/10.1109/BIBE.2003.1188932",
        "authors": "Tiffani L. Williams, Bernard M. E. Moret",
        "year": "2003",
-       "shows": "Simulates likelihood-based methods (fastDNAml, MrBayes, PAUP*-ML, TREE-PUZZLE) on random birth-death trees deviated from ultrametricity under K2P+Gamma, varying sequence length and number of taxa, with NJ as the baseline."
+       "shows": "Williams and Moret compare likelihood-based tree programs on simulated K2P+Gamma birth–death trees at multiple alignment lengths and degrees of deviation from the molecular clock, using neighbor joining as a baseline."
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The simulations characterize the tested likelihood methods and use a distance method as the comparison.",
+        "evidence": ["https://doi.org/10.1007/3-540-45784-4_26", "https://doi.org/10.1109/BIBE.2003.1188932"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -2693,44 +2831,123 @@
    "tag": "problem",
    "state": "claimed",
    "at": "Section 6 (Conclusion), p. 168",
-   "answer": "Published work places the optimal threshold between the Kesten-Stigum value $g^*_{\\mathrm{JC}}$ and $g_{q=4}$; a 2026 preprint claims these coincide on the binary tree, which would settle both parts.",
+   "answer": "Roch's distance method and Roch and Sly's likelihood bound give logarithmic sample sizes below the Kesten–Stigum length in the bounded grid model. Mossel, Roch and Sly give polynomial lower bounds above the ancestral reconstruction threshold. The 2026 four-state preprint equates these thresholds on the binary tree, giving the optimal cutoff in that setting. The topology sample complexity at equality is separate.",
    "by": [
     {
      "relation": "resolution",
-     "scope": "Scope not yet recorded.",
+     "scope": "Combined with the published upper and lower bounds, the draft's binary-tree result identifies the common cutoff in the bounded grid setting. The topology sample size at equality is a distinct question.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "The Reconstruction Threshold for the Ferromagnetic Four-State Potts Model",
+       "url": "https://github.com/openai/math/tree/main/preprints/The-Reconstruction-Threshold-for-the-Ferromagnetic-Four-State-Potts-Model-October-5-2026",
+       "authors": "OpenAI",
+       "year": "2026",
+       "shows": "For the ferromagnetic four-state channel on any regular $d$-ary tree, reconstruction occurs exactly when $d\\lambda^2>1$, including nonreconstruction at equality."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. Combined with the published upper and lower bounds, the draft's binary-tree result identifies the common cutoff in the bounded grid setting. The topology sample size at equality is a distinct question.",
+        "evidence": ["https://doi.org/10.1145/1132516.1132540", "https://github.com/openai/math/tree/main/preprints/The-Reconstruction-Threshold-for-the-Ferromagnetic-Four-State-Potts-Model-October-5-2026", "https://doi.org/10.1126/science.1182300", "https://doi.org/10.1007/s11538-010-9584-6"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "The distance algorithm establishes the sufficient side for bounded grid-constrained Jukes–Cantor branches below the Kesten–Stigum length.",
+     "publication": "published",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Toward Extracting All Phylogenetic Information from Matrices of Evolutionary Distances",
        "url": "https://doi.org/10.1126/science.1182300",
        "authors": "Roch",
        "year": "2010",
-       "shows": "Shows $O(\\log n)$ sites suffice under Jukes-Cantor below the Kesten-Stigum critical branch length $g^*_{\\mathrm{JC}}$."
-      },
-      {
-       "title": "Phase Transition in the Sample Complexity of Likelihood-Based Phylogeny Inference",
-       "url": "https://doi.org/10.1007/s00440-017-0793-x",
-       "authors": "Roch, Sly",
-       "year": "2017",
-       "shows": "Proves maximum likelihood needs $O(\\log n)$ sites below Kesten-Stigum for the $r$-state symmetric model (Jukes-Cantor when $r = 4$)."
-      },
+       "shows": "In the normalized Jukes–Cantor case, bounded positive grid-constrained binary branches below the linear threshold allow logarithmic-length reconstruction."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The distance algorithm establishes the sufficient side for bounded grid-constrained Jukes–Cantor branches below the Kesten–Stigum length.",
+        "evidence": ["https://doi.org/10.1145/1132516.1132540", "https://doi.org/10.1126/science.1182300"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "The lower bound applies to any topology estimator on homogeneous binary trees above the ancestral-reconstruction threshold. It supplies the necessary side of the cutoff.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
       {
        "title": "On the Inference of Large Phylogenies with Long Branches: How Long Is Too Long?",
        "url": "https://doi.org/10.1007/s11538-010-9584-6",
        "authors": "Mossel, Roch, Sly",
        "year": "2011",
-       "shows": "Proves that polynomial sequence length is required for branch lengths above the ancestral-reconstruction threshold $g_{\\mathrm{ML}}$, which for Jukes-Cantor is the 4-state Potts reconstruction threshold."
-      },
-      {
-       "title": "The Reconstruction Threshold for the Ferromagnetic Four-State Potts Model",
-       "url": "https://github.com/openai/math/tree/main/preprints/The-Reconstruction-Threshold-for-the-Ferromagnetic-Four-State-Potts-Model-October-5-2026",
-       "authors": "OpenAI",
-       "year": "2026",
-       "shows": "Claims the 4-state ferromagnetic Potts reconstruction threshold on the binary tree equals the Kesten-Stigum threshold, which would make $g^*_{\\mathrm{JC}} = g_{q=4}$ the optimal value."
+       "shows": "For homogeneous binary trees with a fixed GTR model and branch lengths strictly above its ancestral-reconstruction threshold, topology reconstruction requires polynomially many sites in the worst case."
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The lower bound applies to any topology estimator on homogeneous binary trees above the ancestral-reconstruction threshold. It supplies the necessary side of the cutoff.",
+        "evidence": ["https://doi.org/10.1145/1132516.1132540", "https://doi.org/10.1007/s11538-010-9584-6"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "This proves the logarithmic short-branch upper bound for a restricted maximum-likelihood search over known bounded discretized branch lengths.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Phase Transition in the Sample Complexity of Likelihood-Based Phylogeny Inference",
+       "url": "https://doi.org/10.1007/s00440-017-0793-x",
+       "authors": "Roch, Sly",
+       "year": "2017",
+       "shows": "For bounded discretized branch lengths in the symmetric substitution model, maximum likelihood reconstructs the tree from polynomially many sites. Below the Kesten–Stigum threshold the bound is logarithmic."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. This proves the logarithmic short-branch upper bound for a restricted maximum-likelihood search over known bounded discretized branch lengths.",
+        "evidence": ["https://doi.org/10.1145/1132516.1132540", "https://doi.org/10.1007/s00440-017-0793-x"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -2741,30 +2958,65 @@
    "tag": "problem",
    "state": "claimed",
    "at": "Section 6 (Conclusion), p. 168",
-   "answer": "A 2026 preprint claims that the critical value is the Kesten-Stigum value on the binary tree; published results reach only large degrees.",
+   "answer": "The 2026 preprint puts the ferromagnetic four-state threshold on a binary tree at $2\\lambda^2=1$ and gives nonreconstruction at equality. Published work had proved sharpness for sufficiently large branching degree.",
    "by": [
     {
      "relation": "resolution",
-     "scope": "Scope not yet recorded.",
+     "scope": "Putting $d=2$ in the regular-tree theorem gives the four-state threshold in the ferromagnetic binary-tree model.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "The Reconstruction Threshold for the Ferromagnetic Four-State Potts Model",
        "url": "https://github.com/openai/math/tree/main/preprints/The-Reconstruction-Threshold-for-the-Ferromagnetic-Four-State-Potts-Model-October-5-2026",
        "authors": "OpenAI",
        "year": "2026",
-       "shows": "Claims nonreconstruction at and below the Kesten-Stigum threshold, $d\\lambda^2 \\le 1$, for the ferromagnetic 4-state Potts channel on every $d$-ary tree with $d \\ge 2$, so $g_{q=4}$ on the binary tree is the Kesten-Stigum value."
-      },
+       "shows": "For the ferromagnetic four-state channel on any regular $d$-ary tree, reconstruction occurs exactly when $d\\lambda^2>1$, including nonreconstruction at equality."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. Putting $d=2$ in the regular-tree theorem gives the four-state threshold in the ferromagnetic binary-tree model.",
+        "evidence": ["https://doi.org/10.1145/1132516.1132540", "https://github.com/openai/math/tree/main/preprints/The-Reconstruction-Threshold-for-the-Ferromagnetic-Four-State-Potts-Model-October-5-2026"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "The large-degree result treats the four-state regular broadcast model in a restricted branching regime. It leaves binary branching outside its guarantee.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
       {
        "title": "Exact Phase Transitions for Stochastic Block Models and Reconstruction on Trees",
        "url": "https://doi.org/10.1145/3564246.3585155",
        "authors": "Mossel, Sly, Sohn",
        "year": "2023",
-       "shows": "Proves the same sharpness for $q = 4$ at large mean degree only (published), leaving small degree open."
+       "shows": "The paper proves Kesten–Stigum sharpness for the stated large-degree three- and four-state regimes. It also proves a strict gap for the four-state antiferromagnetic channel under a small-degree criterion."
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The large-degree result treats the four-state regular broadcast model in a restricted branching regime. It leaves binary branching outside its guarantee.",
+        "evidence": ["https://doi.org/10.1145/1132516.1132540", "https://doi.org/10.1145/3564246.3585155"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   }
@@ -3891,18 +4143,47 @@
    "tag": "problem",
    "state": "solved",
    "at": "Section 3.1 (Binary Trees With Agglomeration Order), Problem 3.5, p. 5",
-   "answer": "Gao and Peng (2020 online, doi:10.1007/s10801-020-00965-0, Proposition 1, Corollary 1 and Proposition 2) give the exact fixed-tree count: for a nontrivial internal skeleton, reversing a deletion order gives connected vertex prefixes, and each edge shelling gives exactly two such orders. The singleton count is one. Their Theorem 3 gives the caterpillar minimum and leaf-factor bound. The accompanying draft proves the rank-to-pruning bridge, exact recurrence and sharp minima independently.",
+   "answer": "Gao and Peng's tree shelling formula counts agglomeration orders through the tree's internal skeleton. For a nonsingleton skeleton the agglomeration count is twice its shelling count. A draft on GitHub gives a direct leaf-pruning recurrence and a linear-arithmetic rerooting algorithm. The minimum is $2^{n-3}$ on $n$ taxa, attained by caterpillars.",
    "by": [
     {
      "relation": "resolution",
-     "scope": "Scope not yet recorded.",
+     "scope": "The application follows by interpreting the path-decreasing agglomeration ranks as reverse orders with connected prefixes. The paper's path minimum becomes the caterpillar minimum.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Counting shellings of complete bipartite graphs and trees",
+       "url": "https://doi.org/10.1007/s10801-020-00965-0",
+       "authors": "Yibo Gao, Junyao Peng",
+       "year": "2020",
+       "shows": "Gao and Peng express the shelling count of a tree as half the sum of its rooted tree-poset extension counts. On the internal skeleton of a phylogeny, these extension counts are the agglomeration counts with a fixed last vertex. Thus twice the shelling count gives the number of agglomeration orders when the skeleton has at least two vertices. A singleton has one order."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The application follows by interpreting the path-decreasing agglomeration ranks as reverse orders with connected prefixes. The paper's path minimum becomes the caterpillar minimum.",
+        "evidence": ["https://doi.org/10.3389/fgene.2020.584785", "https://doi.org/10.1007/s10801-020-00965-0", "https://arxiv.org/abs/1809.10263"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "alternative_proof",
+     "scope": "This proves the count and the minimum directly through pruning and rooted tree-poset orders. It also gives an explicit rerooting computation.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Agglomeration orders: exact counts and unique minimizers",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/davidson2020.1-agglomeration-counts",
-       "shows": "Exact source-definition bridge and finite enumerator for Davidson--Martin del Campo Problem 3.5; sharp minimum and path equality classification for all finite internal trees. Companion Python evaluation applies the classical rooted hook formula and reroot algorithm.",
+       "shows": "The draft proves that valid rank assignments are exactly the leaf-removal orders of the internal skeleton. Summing rooted hook-length counts over the last vertex gives an exact formula, evaluated by rerooting in a linear number of integer arithmetic operations. The least count on $n$ taxa is $2^{n-3}$, with equality exactly for caterpillars.",
        "draft": true
       }
      ],
@@ -3936,22 +4217,20 @@
        ]
       }
      ],
-     "stages": {}
-    },
-    {
-     "relation": "resolution",
-     "scope": "Scope not yet recorded.",
-     "publication": "published",
-     "check": "unchecked",
-     "works": [
-      {
-       "title": "Counting shellings of complete bipartite graphs and trees",
-       "url": "https://doi.org/10.1007/s10801-020-00965-0",
-       "authors": "Yibo Gao, Junyao Peng",
-       "year": "2020"
-      }
-     ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. This proves the count and the minimum directly through pruning and rooted tree-poset orders. It also gives an explicit rerooting computation.",
+        "evidence": ["https://doi.org/10.3389/fgene.2020.584785", "https://github.com/vltanh/phylogenetics-open-questions/blob/c0a109a045457aa8134a58791a50c036f98f881b/answers/packages/davidson2020.1-agglomeration-counts/docs/paper.tex", "https://doi.org/10.1007/s10801-020-00965-0"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -4158,23 +4437,36 @@
    "tag": "problem",
    "state": "claimed",
    "at": "Section 1.2, 'Open Problems', first item, p. 99",
-   "answer": "A 2026 preprint removes the large-degree restriction on the tree side for $q = 4$ with $\\lambda \\ge 0$; the block-model statement follows from the paper's own reduction (Theorem 2.1), though the preprint does not state it and has not been refereed.",
+   "answer": "The 2026 four-state preprint gives nonreconstruction for the ferromagnetic channel on observed Poisson trees whenever $d\\lambda^2\\le1$, with no large-degree requirement. The original paper's tree-to-block-model theorem transfers that result to four-community detection.",
    "by": [
     {
      "relation": "resolution",
-     "scope": "Scope not yet recorded.",
+     "scope": "The block-model conclusion follows by applying the published reduction to the preprint's Poisson-tree theorem. The result covers the ferromagnetic parameters in the question.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "The Reconstruction Threshold for the Ferromagnetic Four-State Potts Model",
        "url": "https://github.com/openai/math/tree/main/preprints/The-Reconstruction-Threshold-for-the-Ferromagnetic-Four-State-Potts-Model-October-5-2026",
        "authors": "OpenAI",
        "year": "2026",
-       "shows": "Claims a computer-assisted proof of nonreconstruction for the ferromagnetic four-state Potts broadcast on every $\\mathrm{Poisson}(d)$ Galton-Watson tree (and every $d$-ary tree) whenever $d\\lambda^2 \\le 1$, for all $d$, which through Theorem 2.1 of Mossel-Sly-Sohn gives impossibility of detection in the block model for $q = 4$, $\\lambda \\ge 0$ without the large-degree assumption."
+       "shows": "The OpenAI preprint proves four-state ferromagnetic nonreconstruction on an observed Poisson Galton–Watson tree for every positive mean degree when $d\\lambda^2\\le1$. The advantage is averaged without conditioning on survival. Theorem 2.1 of Mossel, Sly and Sohn transfers this nonreconstruction to impossibility of detection in the corresponding symmetric four-community block model."
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The block-model conclusion follows by applying the published reduction to the preprint's Poisson-tree theorem. The result covers the ferromagnetic parameters in the question.",
+        "evidence": ["https://doi.org/10.1145/3564246.3585155", "https://github.com/openai/math/tree/main/preprints/The-Reconstruction-Threshold-for-the-Ferromagnetic-Four-State-Potts-Model-October-5-2026"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -4535,30 +4827,65 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section on the third model (Markov equilibrium), p. 227",
-   "answer": "Without the equilibrium assumption, the transition probabilities of every edge and the state probabilities at every branching ancestor are determined by the full distribution of leaf patterns, as long as those probabilities are positive and the transition matrices invertible; the position of the root is not determined, and a zero ancestral probability, as in Cavender's example, is where identification fails. When only parsimony-informative characters are observed, the parameters cannot be identified on four taxa.",
+   "answer": "Chang shows that full leaf-pattern probabilities determine internal state distributions and transition matrices under nonsingularity and state-label identification assumptions. Root placement remains ambiguous in the general Markov model. If only parsimony-informative patterns are retained, Allman, Holder and Rhodes prove parameter recovery on a known tree with at least seven taxa and give failures on four.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "Scope not yet recorded.",
+     "scope": "The retained-site model supplies complementary bounds when the full leaf-pattern distribution is unavailable.",
      "publication": "published",
-     "check": "unchecked",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Estimating trees from filtered data: identifiability of models for morphological phylogenetics",
+       "url": "https://doi.org/10.1016/j.jtbi.2009.12.001",
+       "authors": "Allman, Holder, Rhodes",
+       "year": "2010",
+       "shows": "Allman, Holder and Rhodes prove identifiability of numerical Markov parameters from parsimony-informative patterns on a known tree with at least seven taxa, up to root placement and internal state labels. They show that filtered four-taxon binary data can lose identifiability of the topology as well as of numerical parameters."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The retained-site model supplies complementary bounds when the full leaf-pattern distribution is unavailable.",
+        "evidence": ["https://doi.org/10.1016/0025-5564(81)90087-0", "https://doi.org/10.1016/j.jtbi.2009.12.001"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "For a specified root, the recovered state distribution gives ancestral probabilities without requiring equilibrium. The general model leaves root placement undetermined and the theorem excludes a zero ancestral marginal.",
+     "publication": "published",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Full Reconstruction of Markov Models on Evolutionary Trees: Identifiability and Consistency",
        "url": "https://doi.org/10.1016/S0025-5564(96)00075-2",
        "authors": "Chang",
        "year": "1996",
-       "shows": "Without any stationarity or equilibrium assumption, the general Markov model, including the state distribution at internal nodes and every edge transition matrix, is identifiable from the leaf distribution when marginals are positive and the matrices are invertible and not permutations, and maximum likelihood estimates it consistently; a zero ancestral marginal, as in Cavender's case phi = 0, is exactly where identifiability fails."
-      },
-      {
-       "title": "Estimating trees from filtered data: identifiability of models for morphological phylogenetics",
-       "url": "https://doi.org/10.1016/j.jtbi.2009.12.001",
-       "authors": "Allman, Holder, Rhodes",
-       "year": "2010",
-       "shows": "When only parsimony-informative characters are observed, the parameters of the general Markov model are identifiable on a known tree with at least seven leaves (up to the choice of root and state labels at internal nodes), while for four-taxon trees even the topology is not identifiable."
+       "shows": "Chang proves full Markov reconstruction from leaf-pattern probabilities for nondegenerate trees with positive state marginals and suitable invertible transition matrices. A row-reconstructible matrix class fixes hidden-state label ambiguity. Under the stronger stated conditions, maximum likelihood is consistent."
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. For a specified root, the recovered state distribution gives ancestral probabilities without requiring equilibrium. The general model leaves root placement undetermined and the theorem excludes a zero ancestral marginal.",
+        "evidence": ["https://doi.org/10.1016/0025-5564(81)90087-0", "https://doi.org/10.1016/S0025-5564(96)00075-2"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -4638,18 +4965,18 @@
    "tag": "problem",
    "state": "claimed",
    "at": "Section 'Independence', p. 228",
-   "answer": "Complete unpublished Claimed answer: prespecified adaptive groups permit arbitrary within-group character dependence under group-boundary marginal constraints, with an exact sharp finite-sample calibration of the original fixed-null union rejection statistic. A conditional count-dominated class retains the independent binomial calibration and permits positively dependent neighboring indicators. All ten original Lean targets, actual quartet witness laws and the manuscript uniform-subset attainment construction are verified. Full source review distinguishes between-character independence from within-character Markov assumptions; no complete published calibration answer was verified.",
+   "answer": "A draft on GitHub gives exact finite-sample calibration for Cavender's test when characters cluster into dependent modules. It also gives a dependent model that retains the original binomial calibration.",
    "by": [
     {
      "relation": "resolution",
-     "scope": "Scope not yet recorded.",
+     "scope": "The draft supplies both a sharp recalibration for arbitrary within-module dependence and a condition under which the original cutoff remains valid. It concerns the fixed-null parsimony test.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "Exact parsimony tests with dependent groups of characters",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/cavender1981.5-dependent-characters",
-       "shows": "A sharp finite-sample null calibration allowing arbitrary intramodule coupling, plus count-dominated dependence that retains the original binomial bounds.",
+       "shows": "The draft groups dependent characters into prespecified modules. With each character's null marginal constrained conditional on earlier modules, but unrestricted dependence within a module, a dynamic program computes the sharp worst-case rejection probability in $O(N^2)$ arithmetic operations. A different condition on the module rejection counts preserves the ordinary binomial cutoff and allows positively correlated indicators.",
        "draft": true
       }
      ],
@@ -4683,7 +5010,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The draft supplies both a sharp recalibration for arbitrary within-module dependence and a condition under which the original cutoff remains valid. It concerns the fixed-null parsimony test.",
+        "evidence": ["https://doi.org/10.1016/0025-5564(81)90087-0", "https://github.com/vltanh/phylogenetics-open-questions/blob/bb7c8aed85e3ec3f9a5db7b230e360d0cde7b828/answers/packages/cavender1981.5-dependent-characters/docs/paper.tex"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -4821,23 +5161,65 @@
    "tag": "problem",
    "state": "partial",
    "at": "Justification of the ML Method, Comparison of Likelihood Values Across Tree Topologies, pp. 333-334",
-   "answer": "Parametric tests of the estimated tree's branches exist and in simulations have more power than the nonparametric bootstrap. No general result was found showing that a parametric test of the whole topology beats bootstrapping.",
+   "answer": "There are parametric likelihood tests at two scales. Anisimova and Gascuel compare the power of a local branch test with bootstrap support in simulations. Goldman, Anderson and Rodrigo describe a parametric bootstrap test that compares a specified topology with the best-fitting topology. The papers cover different hypotheses.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "Scope not yet recorded.",
+     "scope": "The test compares a specified candidate with a likelihood topology selected from the data. It addresses whole-topology comparisons, with power dependent on the null and fitted model.",
      "publication": "published",
-     "check": "unchecked",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Likelihood-Based Tests of Topologies in Phylogenetics",
+       "url": "https://doi.org/10.1080/106351500750049752",
+       "authors": "Nick Goldman, Jon P. Anderson, Allen G. Rodrigo",
+       "year": "2000",
+       "shows": "Goldman, Anderson and Rodrigo describe the SOWH test. It simulates alignments from the fitted null topology and compares the likelihood difference against the fully searched likelihood optimum on each replicate. The paper compares this procedure with nonparametric tests and discusses sensitivity to the simulation model."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The test compares a specified candidate with a likelihood topology selected from the data. It addresses whole-topology comparisons, with power dependent on the null and fitted model.",
+        "evidence": ["https://doi.org/10.2307/2413672", "https://doi.org/10.1080/106351500750049752", "https://pages.stat.wisc.edu/~larget/phylogeny/goldman-anderson-rodrigo-systematicBiology-2000.pdf"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "The power comparison applies to tests of local branches, which can differ from a test of the entire selected topology.",
+     "publication": "published",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Approximate Likelihood-Ratio Test for Branches: A Fast, Accurate, and Powerful Alternative",
        "url": "https://doi.org/10.1080/10635150600755453",
        "authors": "Anisimova, Gascuel",
        "year": "2006",
-       "shows": "Constructs a parametric likelihood-ratio test for each interior branch of the maximum likelihood tree, with a derived asymptotic null distribution, and finds in simulations with 4, 12 and 100 taxa that it is more accurate and more powerful than the nonparametric ML bootstrap; it tests branches rather than the whole topology."
+       "shows": "Anisimova and Gascuel develop an approximate likelihood-ratio test for an interior branch. It uses a null distribution for zero internal length and compares the two best local arrangements around the branch. Simulations with 4, 12 and 100 taxa assess accuracy and power against nonparametric bootstrap support."
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The power comparison applies to tests of local branches, which can differ from a test of the entire selected topology.",
+        "evidence": ["https://doi.org/10.2307/2413672", "https://doi.org/10.1080/10635150600755453"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -4848,18 +5230,18 @@
    "tag": "problem",
    "state": "partial",
    "at": "Discussion, Test of Phylogeny and Test of Branches, p. 340",
-   "answer": "Verified counterexample for unweighted ordinary least squares: a positive-length wrong binary tree beats every star on exact additive eight-taxon distances by at least 5/112 in the stated family. Eight taxa are necessary for the positive crossing-split projection used here. Earlier positive expected wrong-edge coefficients in Sitnikova, Rzhetsky and Nei (1995, doi:10.1093/oxfordjournals.molbev.a040205) concern a different fixed-topology phenomenon. The broader ML versus LS comparison remains open.",
+   "answer": "A draft on GitHub disproves the proposed implication for ordinary least squares. An incorrect resolved tree can fit exact eight-taxon distances better than every fitted star.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "Scope not yet recorded.",
+     "scope": "This supplies a counterexample for unweighted ordinary least squares with exact additive distances. The broader comparison with maximum likelihood remains open in this result.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "When crossing splits improve an ordinary least-squares star fit",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/yang1994-statistical.3-star-ls-obstruction",
-       "shows": "Formal split projections, exact eight-leaf distance and score certificate, and sharp crossing threshold. One displayed sum-of-squares target restores the parentheses in manuscript Lemma 4. The broader ML comparison and finite-sample behavior remain outside the scope.",
+       "shows": "The draft constructs two fully resolved eight-taxon trees with positive edge lengths and no shared nontrivial split. On the true tree's exact distances, the other tree has smaller ordinary least-squares error than every star, by at least $5/112$ in the stated family. A projection after fitting pendant lengths classifies interactions of crossing splits and gives a test for when a topology can improve on a star.",
        "draft": true
       }
      ],
@@ -4893,7 +5275,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. This supplies a counterexample for unweighted ordinary least squares with exact additive distances. The broader comparison with maximum likelihood remains open in this result.",
+        "evidence": ["https://doi.org/10.2307/2413672", "https://github.com/vltanh/phylogenetics-open-questions/blob/bb7c8aed85e3ec3f9a5db7b230e360d0cde7b828/answers/packages/yang1994-statistical.3-star-ls-obstruction/docs/paper.tex", "https://doi.org/10.1093/oxfordjournals.molbev.a040205"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   }
@@ -5916,18 +6311,18 @@
    "tag": "direction",
    "state": "claimed",
    "at": "p. ii71 (after Theorem 3 and Equation 15) and Discussion, p. ii72",
-   "answer": "For arbitrary taxon counts under the original homogeneous molecular clock, an explicit independent-edge argument extends the cherry likelihood correction to JC, K2P and K3P. The correction exactly optimizes its stated cell relaxation; the package includes pooled and exact closed-interval JC pair bounds plus recursive pruning certificates. Unpublished complete extension remains claimed.",
+   "answer": "A draft on GitHub extends the clocklike cherry likelihood corrections to the four-state Jukes–Cantor and Kimura models.",
    "by": [
     {
      "relation": "resolution",
-     "scope": "Scope not yet recorded.",
+     "scope": "The correction applies at arbitrary taxon count under the stated homogeneous molecular clock. Its optimality is for the specified relaxation.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "Multistate cherry likelihood bounds",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/hendy2003.4-multistate-cherry-bounds",
-       "shows": "Result status: Claimed for hendy2003.4 in the original homogeneous-clock setting. All-taxon extension of the Hendy--Holland cherry likelihood correction to finite elementary abelian 2-groups, including JC, K2P and K3P; explicit independent-edge Markov bridge, exact cell-orbit relaxation, pooled pair projection, exact JC pair maximum, and recursive rational pruning implementation. All 36 original targets pass the pinned build, target audit and both kernels; the full 198-declaration audit uses only standard axioms.",
+       "shows": "The draft extends the equal-arm cherry likelihood correction to finite elementary abelian two-groups. It uses the independence of the cherry's state difference from the remaining relative pattern and optimizes over the symmetry cells. The resulting bound includes Jukes–Cantor, Kimura two-parameter and Kimura three-substitution-type models and recovers the original binary bound.",
        "draft": true
       }
      ],
@@ -5961,7 +6356,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The correction applies at arbitrary taxon count under the stated homogeneous molecular clock. Its optimality is for the specified relaxation.",
+        "evidence": ["https://doi.org/10.1093/bioinformatics/btg1062", "https://github.com/vltanh/phylogenetics-open-questions/blob/bb7c8aed85e3ec3f9a5db7b230e360d0cde7b828/answers/packages/hendy2003.4-multistate-cherry-bounds/docs/paper.tex"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   }
@@ -6971,17 +7379,18 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 5.1, p. 406",
+   "answer": "A draft on GitHub gives exact finite-sample reversals of the proposed ordering of profile and posterior topology support. The asymptotic Gaussian-coordinate question remains open.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "Scope not yet recorded.",
+     "scope": "This obstructs the proposed support comparison at finite sample size. The general asymptotic Gaussian-coordinate justification and the bootstrap comparison remain outside the result.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Partial: exact CFN obstructions to the profile-to-marginal comparison",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/britton2007.3-gaussian-support-obstruction",
-       "shows": "Partial result for britton2007.3. A positive 50-site CFN quartet alignment with fixed equal pendant fidelities, equal topology priors and the same uniform internal-fidelity prior has the same unique best topology under profile and integrated likelihood, but its posterior support is smaller. An exact Bernstein certificate extends this reversal over squared pendant fidelities q in [3/17,1). At the rational witness, any surrogate preserving the relevant peaks and integrated masses within 2.5 percent must retain the reverse order. The original general Gaussian-coordinate and asymptotic questions remain open.",
+       "shows": "The draft gives a finite CFN quartet example in which the largest normalized profile likelihood exceeds the largest normalized integrated likelihood under equal topology priors and the same proper internal-length prior. Both procedures uniquely select the same topology. The reversal persists over an interval of pendant fidelities and under a stated multiplicative tolerance on peaks and integrated masses.",
        "draft": true
       }
      ],
@@ -7015,7 +7424,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. This obstructs the proposed support comparison at finite sample size. The general asymptotic Gaussian-coordinate justification and the bootstrap comparison remain outside the result.",
+        "evidence": ["https://doi.org/10.1093/imammb/dqm008", "https://github.com/vltanh/phylogenetics-open-questions/blob/cad35e5ef834856c4b14538521f2b2b67d2a7829/answers/packages/britton2007.3-gaussian-support-obstruction/docs/paper.tex"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   }
@@ -7632,17 +8054,18 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 6 (Discussion), p. 18",
+   "answer": "A draft on GitHub proves that likelihood recovers a topology with probability tending to one when $Ns_N^2$ diverges under the stated single-class Markov model, including the four-taxon case.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "Scope not yet recorded.",
+     "scope": "The finite-sample bound proves the proposed rate for the stated single-class Markov models. The argument allows general Markov fits and treats ties as errors. Rate mixtures remain outside the result.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "Maximum-likelihood consistency above the root-N edge scale",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/susko2011.3-shrinking-edge-consistency",
-       "shows": "Partial result for susko2011.3. Source-reviewed uncompiled Lean draft: simultaneous finite-alphabet likelihood risk, sharper symmetric-quartet consistency, arbitrary fitted general Markov quartet matrices, determinant separation, stationary moving-edge matrices, and a full-pattern quartet-witness theorem for any finite pattern alphabet. Standard tree restriction and CTMC identities give the fixed-taxon application. Rate mixtures and the complete unretrieved original article scope remain open.",
+       "shows": "The draft bounds the probability that a wrong topology matches or exceeds the true likelihood. It assumes a fixed finite taxon set and stationary, irreducible, reversible continuous-time Markov truth with bounded total length and pendant lengths bounded below. If the minimum internal length $s_N$ tends to zero and $Ns_N^2$ diverges for $N$ sites, the probability of correct topology tends to one.",
        "draft": true
       }
      ],
@@ -7676,7 +8099,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The finite-sample bound proves the proposed rate for the stated single-class Markov models. The argument allows general Markov fits and treats ties as errors. Rate mixtures remain outside the result.",
+        "evidence": ["https://doi.org/10.2202/1544-6115.1626", "https://github.com/vltanh/phylogenetics-open-questions/blob/bb7c8aed85e3ec3f9a5db7b230e360d0cde7b828/answers/packages/susko2011.3-shrinking-edge-consistency/docs/paper.tex"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   }
@@ -7785,17 +8221,18 @@
    "tag": "direction",
    "state": "partial",
    "at": "Discussion, p. 498",
+   "answer": "A draft on GitHub proves exact recovery of a jointly compatible multistate signal family under uniform random noise when two signal columns have enough occurrences of each state.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "Scope not yet recorded.",
+     "scope": "The theorem covers unordered multistate maximum compatibility under the stated sampling and signal conditions. The proof uses a necessary pairwise condition and verifies joint compatibility for the recovered family. The multistate parsimony comparison remains open here.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Recovering multistate compatible characters by state-pair counts",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/scotland2015.1-multistate-compatibility-recovery",
-       "shows": "Uniform recovery of a planted compatible character family for every alphabet size, using observed state-pair counts and a degree statistic. Explicit finite failure bounds, source-reviewed uncompiled Lean draft, and exact independent checks.",
+       "shows": "The draft recovers an unknown jointly compatible signal set among uniform multistate noise columns. It requires two signal columns containing each state sufficiently often, and pairwise independence among noise columns. A graph based on state-pair counts identifies the entire signal set and certifies it is the unique largest compatible family on the stated high-probability event.",
        "draft": true
       }
      ],
@@ -7829,7 +8266,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The theorem covers unordered multistate maximum compatibility under the stated sampling and signal conditions. The proof uses a necessary pairwise condition and verifies joint compatibility for the recovered family. The multistate parsimony comparison remains open here.",
+        "evidence": ["https://doi.org/10.1093/sysbio/syv008", "https://github.com/vltanh/phylogenetics-open-questions/blob/bb7c8aed85e3ec3f9a5db7b230e360d0cde7b828/answers/packages/scotland2015.1-multistate-compatibility-recovery/docs/paper.tex"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -7840,17 +8290,18 @@
    "tag": "problem",
    "state": "partial",
    "at": "Discussion, p. 498",
+   "answer": "A draft on GitHub shows that just three random binary characters can exclude the generating tree from the maximum-parsimony optima with probability tending to one on a growing family, even with a perfect character for every internal split.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "Scope not yet recorded.",
+     "scope": "The result proves a high-probability failure for a structured growing-taxon family, with enough signal to encode every split. Other generating topologies and the general regime in the source remain open here.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "Three random characters can defeat a complete homoplasy-free signal",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/scotland2015.2-noise-local-obstruction",
-       "shows": "A source-reviewed uncompiled Lean draft proving an exact exponential upper bound for global maximum-parsimony survival on arbitrary backbones expanded by disjoint balanced four-leaf subtrees. With two canonical cherry characters per subtree, arbitrary block-constant macro characters, and three independent saturated binary characters, the probability is at most $(255/256)^r$, with equality for the local rearrangement family. A constructive repair has exact score gain equal to the number of defeated subtrees. Full internal-split signal is a specialization using standard cited graph and Fitch identifications. The original arbitrary-shape question remains open. The observed-data local optimizer uses total quartet counts without signal/noise labels; its correctness is drafted in Lean and its reference Python implementation is independently checked.",
+       "shows": "The draft replaces the leaves of a binary backbone by $r$ balanced four-leaf subtrees and includes one homoplasy-free character per internal split. Adding three independent uniform binary characters makes the probability that the generating tree is globally most parsimonious at most $(255/256)^r$. The bound is exact for survival against independent balanced rearrangements inside the grafted subtrees.",
        "draft": true
       }
      ],
@@ -7884,7 +8335,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The result proves a high-probability failure for a structured growing-taxon family, with enough signal to encode every split. Other generating topologies and the general regime in the source remain open here.",
+        "evidence": ["https://doi.org/10.1093/sysbio/syv008", "https://github.com/vltanh/phylogenetics-open-questions/blob/bb7c8aed85e3ec3f9a5db7b230e360d0cde7b828/answers/packages/scotland2015.2-noise-local-obstruction/docs/paper.tex"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -7975,18 +8439,18 @@
    "tag": "direction",
    "state": "claimed",
    "at": "Section 8 (Discussion), p. 1509",
-   "answer": "Uniform concentration holds without a known upper edge-length cap for the fixed model with a positive pendant-length floor. The regularizer gives observable fitted-edge caps and consistency under the stated compactness and identifiability assumptions.",
+   "answer": "A draft on GitHub supplies a uniform likelihood bound without a fixed upper edge length and uses compact penalty sublevels to prove regularized consistency.",
    "by": [
     {
      "relation": "resolution",
-     "scope": "Scope not yet recorded.",
+     "scope": "This removes the upper length cap from the concentration and consistency argument while retaining the positive pendant-length floor. Parameter rates require the local inverse condition in the draft.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "Regularized phylogenetic likelihood without an upper branch-length bound",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/dinh2016.1-unbounded-edge-regularization",
-       "shows": "Question status: Claimed for dinh2016.1. A compiled Lean development extending uniform likelihood concentration to unbounded candidate branch lengths for fixed finite-state Markov models. Explicit pruning yields a pendant-entry floor and matrix Lipschitz bounds. Realizable finite nets preserve polynomial taxon dependence. Coercive regularization gives existence, observable search radius and branch-coordinate caps, localization and almost-sure consistency under explicit proper-metric and identifiability hypotheses. No upper branch cap is supplied; the positive pendant lower bound is retained. Optimized BHV parameter-rate constants remain outside scope.",
+       "shows": "The draft proves uniform empirical log-likelihood concentration on a tree space with unbounded candidate edge lengths by covering its transition matrices. It retains a fixed irreducible reversible finite-state model and a known positive lower bound on pendant lengths. Compact sublevels of a coercive penalty localize approximate regularized minimizers and give almost-sure consistency under the stated regularization schedule.",
        "draft": true
       }
      ],
@@ -8020,7 +8484,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. This removes the upper length cap from the concentration and consistency argument while retaining the positive pendant-length floor. Parameter rates require the local inverse condition in the draft.",
+        "evidence": ["https://doi.org/10.1214/17-aos1592", "https://github.com/vltanh/phylogenetics-open-questions/blob/bb7c8aed85e3ec3f9a5db7b230e360d0cde7b828/answers/packages/dinh2016.1-unbounded-edge-regularization/docs/paper.tex"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -8389,18 +8866,18 @@
    "tag": "direction",
    "state": "partial",
    "at": "Sect. 5.3 (Estimation of T3, T2, or N), p. 243",
-   "answer": "The smallest unequal sampling design admits identifiable topologies, a profile likelihood inconsistency example, and exact collapsed-topology tests. General allocations remain open.",
+   "answer": "A draft on GitHub gives topology tests and an inconsistency example for the collapsed likelihood when one of three species has two samples and the others have one.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "Scope not yet recorded.",
+     "scope": "The results cover the smallest unequal allocation, with sample counts two, one and one. They concern the likelihood after reducing each locus to its first interspecific coalescence.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "Collapsed coalescent topology tests and a likelihood obstruction",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/rosenberg2002.3-collapsed-topology-tests",
-       "shows": "Partial answer to rosenberg2002.3 for fixed (2,1,1) sampling. Complete topology separation, explicit closure overlap, finite profile-likelihood failure, literal finite-experiment uniform-testing obstruction, and conditional/threshold inference.",
+       "shows": "The draft analyzes the first-interspecific-coalescence counts from two samples in one species and one in each of the other two. A probability contrast identifies every positive-length topology, yet profile likelihood selects a wrong topology with probability tending to one on an open set where the doubly sampled species is the outgroup. Uniformly level-$\\alpha$ tests of either sister topology have power at most $\\alpha$ on that set. A conditional binomial test covers a specified comparison.",
        "draft": true
       }
      ],
@@ -8434,7 +8911,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The results cover the smallest unequal allocation, with sample counts two, one and one. They concern the likelihood after reducing each locus to its first interspecific coalescence.",
+        "evidence": ["https://doi.org/10.1006/tpbi.2001.1568", "https://github.com/vltanh/phylogenetics-open-questions/blob/bb7c8aed85e3ec3f9a5db7b230e360d0cde7b828/answers/packages/rosenberg2002.3-collapsed-topology-tests/docs/paper.tex"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -8475,17 +8965,18 @@
    "tag": "direction",
    "state": "partial",
    "at": "Discussion, Generalizations, p. 35",
+   "answer": "A draft on GitHub shows that a time-homogeneous binary-merger model that stays consistent under subsampling has one common positive rate within each group and zero rate between groups.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "Scope not yet recorded.",
+     "scope": "The classification gives a constraint on similarity-based merger rates when the process on partitions must be Markov and sampling-consistent. Other ways to retain lineage similarity are outside this result.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "Sampling-consistent similarity rates",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/degnan2005.2-sampling-consistency",
-       "shows": "Finite-generator and initial-kernel classification for degnan2005.2. Coefficients through order three decide pairwise consistency of a three-label pure binary merger process. Every positive initial triple admits second-order calibration; compatible initial kernels on arbitrary label sets are equal-rate clique components. Source-reviewed draft, not compiled.",
+       "shows": "The draft characterizes which initial pair merger rates extend to time-homogeneous binary-merger Markov genealogies consistent under deleting samples. The admissible matrices are disjoint unions of complete graphs with a single positive rate in each component. For three labels, a third-order generator test is necessary and sufficient, and the second-order condition alone accepts every positive triple of initial rates.",
        "draft": true
       }
      ],
@@ -8519,7 +9010,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The classification gives a constraint on similarity-based merger rates when the process on partitions must be Markov and sampling-consistent. Other ways to retain lineage similarity are outside this result.",
+        "evidence": ["https://doi.org/10.1111/j.0014-3820.2005.tb00891.x", "https://github.com/vltanh/phylogenetics-open-questions/blob/c0a109a045457aa8134a58791a50c036f98f881b/answers/packages/degnan2005.2-sampling-consistency/docs/paper.tex"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -10797,18 +11301,18 @@
    "tag": "problem",
    "state": "partial",
    "at": "Introduction, p. 574",
-   "answer": "Verified for a fixed species tree with known, positive, deterministic, lineage-shared population mutation rates. The weighted unrooted genealogy is supported on charts of dimension $n-1$, with an exact chart Jacobian and reference-measure transfer of the rooted law. For $n \\ge 3$ the law is singular in the full $2n-3$ unrooted edge coordinates. The stochastic-rate and estimation-error cases remain open.",
+   "answer": "A draft on GitHub gives the unrooted metric genealogy density on lower-dimensional charts when mutation rates are known and shared within each population.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "Scope not yet recorded.",
+     "scope": "This specifies the reference measure and an explicit density for known lineage-shared rates. Lineage-specific stochastic rates and estimated edge lengths are outside the model.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "A reference measure for unrooted coalescent branch lengths",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/degnan2013.1-unrooted-metric-density",
-       "shows": "Kernel-checked proofs for explicit root suppression and decoding, population-rate coordinate maps, all-size tree-energy diagonalization and integer pivot factors, and a measure-level density transfer. The paper derives the Hausdorff density from the classical area formula and the cited rooted MSC density; these background identifications are not mechanically verified here.",
+       "shows": "The draft derives a density on lower-dimensional charts for unrooted metric gene trees under a fixed species tree and deterministic population-specific mutation rates shared by lineages. For $n\\ge3$ sampled lineages the law is singular in the $2n-3$ full edge coordinates. For rooted gene subtrees $L,R$, the root-suppression Jacobian has factor $2\\sqrt{D(L)D(R)}$, computable by a tree recursion with linearly many arithmetic operations.",
        "draft": true
       }
      ],
@@ -10842,7 +11346,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. This specifies the reference measure and an explicit density for known lineage-shared rates. Lineage-specific stochastic rates and estimated edge lengths are outside the model.",
+        "evidence": ["https://doi.org/10.1093/sysbio/syt023", "https://github.com/vltanh/phylogenetics-open-questions/blob/c0a109a045457aa8134a58791a50c036f98f881b/answers/packages/degnan2013.1-unrooted-metric-density/docs/paper.tex"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -10951,18 +11468,18 @@
    "tag": "problem",
    "state": "partial",
    "at": "Discussion, p. 585",
-   "answer": "This repository gives an $O(mk)$ exact one-sided NNI lower-tail certificate from persistent lost splits. A finite-positive species-tree family has exponentially small probability that any of polynomially many gene trees lies within a radius about $n/3$, even when the species topology remains uniquely modal. The complete distance distribution remains open. Lean verifies the marker/path obstruction, coefficient algorithm, radius and union bounds and mode stability. The MSC coupling and graph interpretation are in the manuscript.",
+   "answer": "A draft on GitHub bounds the chance that a gene tree lies within a given NNI radius of the species tree. In one family, even polynomially many genes are unlikely to put any gene tree within a radius proportional to the number of taxa.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "Scope not yet recorded.",
+     "scope": "The certificate is a one-sided lower-tail bound and yields counterexamples to restricting the search to neighborhoods of sampled gene trees. The complete distance distribution remains open.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "A finite certificate for the failure of bounded-radius gene-tree searches",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/degnan2013.3-nni-search-obstruction",
-       "shows": "Finite marker/path and exact convolution results for an NNI search obstruction. The separate hand extension gives an all-size finite-positive MSC realization even outside the anomaly zone.",
+       "shows": "The draft uses splits lost in independent blocks and an exact truncated convolution to bound the probability of at most $k$ nearest-neighbor interchanges from a species tree. For $m$ blocks the bound takes $O(mk)$ arithmetic operations. A positive-branch-length family makes a linear-radius neighborhood exponentially unlikely to contain a gene tree, even when the species topology is uniquely modal.",
        "draft": true
       }
      ],
@@ -10996,7 +11513,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The certificate is a one-sided lower-tail bound and yields counterexamples to restricting the search to neighborhoods of sampled gene trees. The complete distance distribution remains open.",
+        "evidence": ["https://doi.org/10.1093/sysbio/syt023", "https://github.com/vltanh/phylogenetics-open-questions/blob/c0a109a045457aa8134a58791a50c036f98f881b/answers/packages/degnan2013.3-nni-search-obstruction/docs/paper.tex"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -11087,18 +11617,18 @@
    "tag": "problem",
    "state": "claimed",
    "at": "Section 4 (Conclusions), p. 1237; also Section 1 (Introduction), p. 1229",
-   "answer": "This repository proposes a complete ancestral-cut characterization: a ranked species topology admits an ARGT iff some cut decrement word has an adjacent increase. A passing tree is uniquely modal for every positive interval vector; a failing cut yields an adjacent-rank rival and explicit positive rational survival parameters in polynomial time. The $O(n^2)$ classifier finds 180 six-taxon rankings beyond the NMP-subtree test. Specialist and kernel review remain outstanding. Lean verifies the cut and hazard inequalities, conditional density comparison, perturbation bounds and exact six-taxon witness. All-size classification and the process correspondence are manuscript proofs.",
+   "answer": "A draft on GitHub gives a quadratic-time test for whether a ranked species tree can produce an anomalous ranked gene tree, based on the order of rate decrements in each ancestral cut.",
    "by": [
     {
      "relation": "resolution",
-     "scope": "Scope not yet recorded.",
+     "scope": "The criterion covers all ranked binary species trees in the stated common-clock, single-lineage model. A positive test can return an anomalous adjacent rank exchange preserving the unranked topology.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "An ancestral-cut test for ranked gene-tree anomalies",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/disanto2014.1-ranked-anomaly-classification",
-       "shows": "Algebraic, analytic and exact finite-likelihood certificates for a proposed complete classification of ranked species-tree anomaly admission. The all-n hand argument gives a quadratic cut-word test, adjacent-rank witnesses and explicit positive rational survival parameters. Kernel-checked Lean proofs cover the paper's six numbered theorems: largest-token selection, pair-rate telescoping, density/integral comparison, strict exchange, perturbation budgets and a literal six-taxon witness beyond the earlier sibling-only MP criterion. The tree/process representation and coupling bridges are expressly outside the Lean scope.",
+       "shows": "The draft classifies ranked species trees that can admit an anomalous ranked gene tree under the multispecies coalescent. At each ancestral population cut it records the decrements in pair-merger rates along the matching ranked history. An anomaly is possible exactly when some cut sequence has an adjacent strict increase. Otherwise the matching ranked gene tree is uniquely most probable for every positive finite speciation interval vector.",
        "draft": true
       }
      ],
@@ -11142,7 +11672,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The criterion covers all ranked binary species trees in the stated common-clock, single-lineage model. A positive test can return an anomalous adjacent rank exchange preserving the unranked topology.",
+        "evidence": ["https://doi.org/10.1109/TCBB.2014.2343977", "https://github.com/vltanh/phylogenetics-open-questions/blob/c0a109a045457aa8134a58791a50c036f98f881b/answers/packages/disanto2014.1-ranked-anomaly-classification/EXTENSIONS.md"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -11206,36 +11749,49 @@
    "text": "Do species tree families exist whose number of matching coalescent histories grows even faster than for the lodgepole family?",
    "kind": "theoretical",
    "tag": "problem",
-   "state": "claimed",
+   "state": "solved",
    "at": "Section 4 (Discussion), p. 928",
-   "answer": "The positive answer follows from the pitchfork encoding of Disanto and Munarini (2019), which gives coefficient 2/3 on the n log n scale versus 1/2 for lodgepoles. The supplement proves that the maximum over all n-leaf shapes has optimal coefficient 1.",
+   "answer": "The published pitchfork encoding implies $\\log H=(2/3)n\\log n+O(n)$ for $n$ taxa, compared with the lodgepole coefficient $1/2$. A draft on GitHub constructs tree families achieving the optimal leading coefficient one over all matching pairs.",
    "by": [
     {
      "relation": "resolution",
-     "scope": "Scope not yet recorded.",
-     "publication": "draft",
-     "check": "unchecked",
+     "scope": "The comparison follows from the published quadratic-weight encoding and the lodgepole double-factorial count. The faster growth is measured at comparable numbers of taxa.",
+     "publication": "published",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Local height in weighted Dyck models of random walks and the variability of the number of coalescent histories for caterpillar-shaped gene trees and species trees",
        "url": "https://doi.org/10.1007/s42452-019-0564-7",
        "authors": "Disanto, Munarini",
        "year": "2019",
-       "shows": "Puts the matching coalescent histories of the pitchfork family in bijection with Dyck paths whose up steps carry labels quadratic in their height (lodgepole: linear) and counts the quadratically weighted paths by the secant numbers, which bounds the pitchfork counts below by a sequence growing faster in the number of taxa than the lodgepole's double factorial; the paper does not itself draw this comparison."
+       "shows": "Disanto and Munarini encode matching histories of pitchforks by Dyck paths with quadratic up-step weights. For a pitchfork with $m$ blocks, the single path rising $m$ times and then falling gives a count with logarithm $2m\\log m+O(m)$. Bounding all path weights by their maximum and using the Catalan path count gives the same leading order above. With three taxa per block asymptotically, this exceeds the lodgepole coefficient $1/2$."
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The comparison follows from the published quadratic-weight encoding and the lodgepole double-factorial count. The faster growth is measured at comparable numbers of taxa.",
+        "evidence": ["https://doi.org/10.1089/cmb.2015.0015", "https://doi.org/10.1007/s42452-019-0564-7", "https://doi.org/10.1089/cmb.2015.0015"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     },
     {
      "relation": "extension",
-     "scope": "Scope not yet recorded.",
+     "scope": "The draft determines the best leading growth over all tree shapes, beyond the existence of a family growing faster than lodgepoles.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "The leading factorial exponent of matching coalescent histories",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/disanto2015-coalescent.2-extremal-history-growth",
-       "shows": "A growing balanced core with a caterpillar stem attains the optimal leading factorial exponent for matching coalescent histories. The literal tree-map model is connected to the lower bound by an injective heap-labeling construction. The original yes/no comparison with lodgepole trees is credited to a consequence of the published 2019 pitchfork encoding; the claimed new result is the strengthened uniform extremal growth certificate.",
+       "shows": "The draft constructs a growing balanced core with a caterpillar stem and uses an injection to count ordinary matching histories. Its lower bound matches the elementary upper bound at leading order: for the maximum $M_n$ over all rooted binary trees on $n$ taxa, $\\log M_n/(n\\log n)$ tends to one.",
        "draft": true
       }
      ],
@@ -11269,7 +11825,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The draft determines the best leading growth over all tree shapes, beyond the existence of a family growing faster than lodgepoles.",
+        "evidence": ["https://doi.org/10.1089/cmb.2015.0015", "https://github.com/vltanh/phylogenetics-open-questions/blob/c0a109a045457aa8134a58791a50c036f98f881b/answers/packages/disanto2015-coalescent.2-extremal-history-growth/docs/paper.tex", "https://doi.org/10.1007/s42452-019-0564-7"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -11506,17 +12075,18 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 2 (Notation and definitions), paragraph after Definition 5, p. 19",
+   "answer": "A draft on GitHub determines the leading growth of the maximum wicked-forest size and gives exact rooted maxima for six and seven taxa. It constructs a larger example on eight taxa.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "Scope not yet recorded.",
+     "scope": "The draft determines the leading growth rate and two new exact small cases. The unrestricted exact maximum from eight taxa onward remains open.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "How large can a wicked forest be?",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/degnan2015.1-wicked-forests",
-       "shows": "Exact rooted maxima are 3 on six taxa and 7 on seven, and $\\log M(n) = \\tfrac{1}{2}n \\log n + O(n)$ for rooted and unrooted observations. Finite Lean certificates use compiled evaluation and independent rational Python checks. The unrestricted eight-taxon maximum remains open.",
+       "shows": "The draft proves $\\log M(n)=\\tfrac12 n\\log n+O(n)$ for the maximum size of a wicked forest with either rooted or unrooted gene topology observations. It gives exact rooted maxima three and seven on six and seven taxa. On eight taxa it constructs a forest of size 15 and proves a maximum of 12 within the class where every leaf belongs to a cherry.",
        "draft": true
       }
      ],
@@ -11550,7 +12120,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The draft determines the leading growth rate and two new exact small cases. The unrestricted exact maximum from eight taxa onward remains open.",
+        "evidence": ["https://doi.org/10.1016/j.tpb.2015.08.007", "https://github.com/vltanh/phylogenetics-open-questions/blob/c0a109a045457aa8134a58791a50c036f98f881b/answers/packages/degnan2015.1-wicked-forests/paper.tex"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -11640,17 +12223,18 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 5 (Future work on AGTs), first paragraph, p. 23",
+   "answer": "A draft on GitHub gives families of species-tree topologies that produce one another's topologies as anomalies at some positive branch lengths. A full classification for each fixed species topology remains open here.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "Scope not yet recorded.",
+     "scope": "The positive-length forest constructions give explicit mutually anomalous pairs of unranked topologies. They cover selected shapes and labellings.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "How large can a wicked forest be?",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/degnan2015.1-wicked-forests",
-       "shows": "Exact rooted maxima are 3 on six taxa and 7 on seven, and $\\log M(n) = \\tfrac{1}{2}n \\log n + O(n)$ for rooted and unrooted observations. Finite Lean certificates use compiled evaluation and independent rational Python checks. The unrestricted eight-taxon maximum remains open.",
+       "shows": "The draft proves $\\log M(n)=\\tfrac12 n\\log n+O(n)$ for the maximum size of a wicked forest with either rooted or unrooted gene topology observations. It gives exact rooted maxima three and seven on six and seven taxa. On eight taxa it constructs a forest of size 15 and proves a maximum of 12 within the class where every leaf belongs to a cherry.",
        "draft": true
       }
      ],
@@ -11684,7 +12268,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The positive-length forest constructions give explicit mutually anomalous pairs of unranked topologies. They cover selected shapes and labellings.",
+        "evidence": ["https://doi.org/10.1016/j.tpb.2015.08.007", "https://github.com/vltanh/phylogenetics-open-questions/blob/c0a109a045457aa8134a58791a50c036f98f881b/answers/packages/degnan2015.1-wicked-forests/paper.tex"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -11934,18 +12531,18 @@
    "tag": "problem",
    "state": "claimed",
    "at": "Section 6 (Conclusions), p. 846",
-   "answer": "For non-matching pairs the configurations are known to form a sublattice of the matching ones for the same gene tree, and the species trees maximizing the count for a fixed gene tree are characterized. General enumeration for non-matching pairs, and the gene tree maximizing the count for a fixed species tree, remain open.",
+   "answer": "Lappo and Rosenberg show that the nonmatching root lattice is a principal ideal in the matching lattice of the same gene tree. Disanto and Rosenberg exhibit a nonmatching family with more configuration classes for a fixed caterpillar species tree. A draft on GitHub counts all labelled root and total configurations by partitioning each species child set into gene clades.",
    "by": [
     {
      "relation": "resolution",
-     "scope": "Gives an exact set description and polynomial-arithmetic count for arbitrary nonmatching input pairs at every internal node and in total, with all fixed-species maximum root-count gene trees.",
+     "scope": "The recursion enumerates distinct labelled root and total configurations with one lineage sampled per species and positive species intervals.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "Counting ancestral configurations and root-lattice paths for every nonmatching pair",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/lappo2021.1-frontier-counts",
-       "shows": "A maximal pure gene-clade factorization counts configurations at any species node and all maximal paths in the root lattice. It characterizes all gene trees maximizing the root count for each fixed species tree.",
+       "shows": "The draft counts possible labelled lineage sets for arbitrary rooted binary gene and species trees on the same taxa. For each child side, the count factors over maximal gene clades contained in that side. Multiplying the two side counts and summing over species nodes gives the total. The eligible gene mergers form a forest at the root, giving a hook-length count of paths. A size recurrence also characterizes gene trees maximizing the root count for a fixed species tree.",
        "draft": true
       }
      ],
@@ -11961,30 +12558,78 @@
        "type": "human"
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The recursion enumerates distinct labelled root and total configurations with one lineage sampled per species and positive species intervals.",
+        "evidence": ["https://doi.org/10.1089/cmb.2016.0159", "https://github.com/vltanh/phylogenetics-open-questions/blob/c0a109a045457aa8134a58791a50c036f98f881b/answers/packages/lappo2021.1-frontier-counts/README.md", "https://doi.org/10.1007/s11538-017-0342-x", "https://rosenberglab.stanford.edu/papers/LappoRosenberg2024-DiscrApplMath.pdf"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     },
     {
      "relation": "partial_answer",
-     "scope": "Scope not yet recorded.",
+     "scope": "The example counts equivalence classes under gene-tree shape symmetries at the node. It demonstrates the phenomenon in one explicit family.",
      "publication": "published",
-     "check": "unchecked",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "On the number of non-equivalent ancestral configurations for matching gene trees and species trees",
+       "url": "https://doi.org/10.1007/s11538-017-0342-x",
+       "authors": "Filippo Disanto, Noah A. Rosenberg",
+       "year": "2019",
+       "shows": "Disanto and Rosenberg fix a caterpillar species tree and construct a nonmatching gene tree with $n$ inequivalent root configurations instead of $n-1$. Its total count of equivalence classes also strictly exceeds that for the matching pair for $n\\ge7$."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The example counts equivalence classes under gene-tree shape symmetries at the node. It demonstrates the phenomenon in one explicit family.",
+        "evidence": ["https://doi.org/10.1089/cmb.2016.0159", "https://doi.org/10.1007/s11538-017-0342-x"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "This characterizes the root lattice and one direction of maximization. It concerns distinct labelled configurations.",
+     "publication": "published",
+     "check": "independently_checked",
      "works": [
       {
        "title": "A lattice structure for ancestral configurations arising from the relationship between gene trees and species trees",
        "url": "https://doi.org/10.1016/j.dam.2023.09.033",
        "authors": "Lappo, Rosenberg",
        "year": "2024",
-       "shows": "Extends the lattice of ancestral configurations to non-matching pairs, proves that for a fixed gene tree $G$ the root configurations on any species tree $S$ form a sublattice of those for $S = G$, and characterizes the species trees attaining the maximum; the gene tree maximizing the count for a fixed species tree is left unknown."
-      },
-      {
-       "title": "On the number of non-equivalent ancestral configurations for matching gene trees and species trees",
-       "url": "https://doi.org/10.1007/s11538-017-0342-x",
-       "authors": "Filippo Disanto, Noah A. Rosenberg",
-       "year": "2019",
-       "shows": "Gives an explicit non-matching family (a caterpillar species tree with a caterpillar-family gene tree) whose non-equivalent root and total configurations exceed those of the matching caterpillar."
+       "shows": "Lappo and Rosenberg represent the root configurations of a nonmatching pair as a principal ideal of the configuration lattice for the matching pair on the same gene tree. They characterize the species trees attaining the largest root count for a fixed gene tree."
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. This characterizes the root lattice and one direction of maximization. It concerns distinct labelled configurations.",
+        "evidence": ["https://doi.org/10.1089/cmb.2016.0159", "https://doi.org/10.1016/j.dam.2023.09.033"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -11995,23 +12640,36 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 6 (Conclusions), p. 846",
-   "answer": "The number of non-equivalent ancestral configurations for matching trees has been studied: it grows polynomially for caterpillars, exponentially on average, and at most like $k^n$ with $k$ between the cube root of 3 and 1.503. There is no general counting formula, and the exact maximal growth constant and mean growth constant are only bounded.",
+   "answer": "Disanto and Rosenberg give a recursion for non-equivalent configurations at the root of a matching pair. The counts are polynomial for caterpillars, exponential in several other families, and exponential on average under their uniform model. They also give a nonmatching example, while enumeration of classes for general nonmatching pairs remains open here.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "Scope not yet recorded.",
+     "scope": "The recursion handles matching pairs under the paper's symmetry equivalence. The nonmatching example is a separate result of the same paper.",
      "publication": "published",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "On the number of non-equivalent ancestral configurations for matching gene trees and species trees",
        "url": "https://doi.org/10.1007/s11538-017-0342-x",
        "authors": "Filippo Disanto, Noah A. Rosenberg",
        "year": "2019",
-       "shows": "Gives a recursion for non-equivalent root configurations under topological constraints, finds exponential order about 1.2460 for completely balanced trees and the cube root of 3 for another family, proves that the largest number grows like $k^n$ with cube root of 3 $\\le k < 1.503$ and that the mean under the uniform model grows exponentially, while the smallest grows polynomially."
+       "shows": "Disanto and Rosenberg give a root-count recursion after identifying configurations that yield isomorphic unlabeled gene-tree shapes. They evaluate it for several matching families and bound extremal and average growth. Caterpillar counts grow polynomially and balanced-family counts grow exponentially."
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The recursion handles matching pairs under the paper's symmetry equivalence. The nonmatching example is a separate result of the same paper.",
+        "evidence": ["https://doi.org/10.1089/cmb.2016.0159", "https://doi.org/10.1007/s11538-017-0342-x"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   }
@@ -13031,17 +13689,18 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 6 (Discussion), p. 186",
+   "answer": "A draft on GitHub proves that caterpillars uniquely maximize the compact history count for matching pairs and determines the next-largest count. The minimum remains open.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "Scope not yet recorded.",
+     "scope": "This determines the maximizing topologies and the best count off the maximum. The minimizing topologies remain open.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "Caterpillars uniquely maximize compact coalescent histories",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/disanto2019-enumeration.3-compact-history-extrema",
-       "shows": "Uncompiled proof draft: the matching compact-history count on an n-leaf rooted binary tree is at most C_(n-1), with equality exactly for caterpillars. The greatest noncaterpillar count is C_(n-1)-C_(n-3), attained by a balanced four-leaf core with pendant leaves added above it. The binary-tree minimum remains open. Actual binary trees and subtree-capacity labelings are used; Catalan numbers are represented by prefix-composition cardinalities.",
+       "shows": "The draft proves that the maximum number of compact matching histories on a rooted binary tree with $n$ leaves is $C_{n-1}$, attained exactly by caterpillars. Among noncaterpillars the largest count is $C_{n-1}-C_{n-3}$, attained by extending a balanced four-leaf core with a caterpillar stem.",
        "draft": true
       }
      ],
@@ -13075,7 +13734,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. This determines the maximizing topologies and the best count off the maximum. The minimizing topologies remain open.",
+        "evidence": ["https://doi.org/10.1007/s00285-018-1271-5", "https://github.com/vltanh/phylogenetics-open-questions/blob/c0a109a045457aa8134a58791a50c036f98f881b/answers/packages/disanto2019-enumeration.3-compact-history-extrema/docs/paper.tex"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -13224,19 +13896,20 @@
    "text": "Which integers can equal the number of coalescent histories for some pair of caterpillar gene tree $G$ and caterpillar species tree $S$ with $n$ leaves? Only values $t \\leqslant C_{n-1}$ occur, and the NNI results exclude the open interval $(C_{n-1} - C_{\\lfloor (n-1)/2 \\rfloor} C_{\\lceil (n-1)/2 \\rceil}, C_{n-1})$.",
    "kind": "theoretical",
    "tag": "problem",
-   "state": "partial",
+   "state": "claimed",
    "at": "Section 6 (Discussion), p. 32",
+   "answer": "A draft on GitHub gives the minimum taxon count needed to realize any positive integer as a caterpillar-pair history count. Comparing that minimum with the number of taxa decides exactly which counts occur.",
    "by": [
     {
-     "relation": "partial_answer",
-     "scope": "Scope not yet recorded.",
+     "relation": "resolution",
+     "scope": "The inverse criterion determines the entire fixed-taxon spectrum, including which counts below the Catalan bound can occur. It uses one ancestral root edge and the same taxa in both trees.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Which numbers of coalescent histories occur for pairs of caterpillars?",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/himwich2020.1-caterpillar-history-spectrum",
-       "shows": "All positive counts occur. Lean verifies the fixed-order staircase criterion, witnesses, exact count recurrence and corner bound. Paper gives the polynomial inverse search, labelled multiplicities and small-count asymptotics.",
+       "shows": "The draft gives an inverse algorithm for coalescent history counts of rooted caterpillar pairs. For each positive integer $t$ it computes the minimum number of taxa $\\nu(t)$ and a witness, and proves that $t$ occurs on $n$ taxa exactly when $n\\ge\\nu(t)$. Every positive integer eventually occurs. It also counts labelled caterpillar gene trees realizing each value for a fixed species caterpillar.",
        "draft": true
       }
      ],
@@ -13270,7 +13943,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The inverse criterion determines the entire fixed-taxon spectrum, including which counts below the Catalan bound can occur. It uses one ancestral root edge and the same taxa in both trees.",
+        "evidence": ["https://doi.org/10.1016/j.aam.2019.101939", "https://github.com/vltanh/phylogenetics-open-questions/blob/c0a109a045457aa8134a58791a50c036f98f881b/answers/packages/himwich2020.1-caterpillar-history-spectrum/paper.pdf"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -13304,17 +13990,18 @@
    "tag": "direction",
    "state": "partial",
    "at": "Section 6 (Discussion), p. 4448",
+   "answer": "Published work characterizes the root lattice for nonmatching pairs and exhibits cases with more equivalence classes than a matching pair. A draft on GitHub counts labelled configurations for arbitrary pairs of rooted binary trees on the same taxon set. Distributional results over random nonmatching pairs remain open in these sources.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "Exact root and total counts for every nonmatching pair and fixed-species root maximizers. A random-pair limit law or asymptotic moment theory analogous to the original paper remains open.",
+     "scope": "The formulas count labelled configurations for arbitrary specified nonmatching pairs. The distribution over random pairs remains outside the result.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "Counting ancestral configurations and root-lattice paths for every nonmatching pair",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/lappo2021.1-frontier-counts",
-       "shows": "A maximal pure gene-clade factorization counts configurations at any species node and all maximal paths in the root lattice. It characterizes all gene trees maximizing the root count for each fixed species tree.",
+       "shows": "The draft counts possible labelled lineage sets for arbitrary rooted binary gene and species trees on the same taxa. For each child side, the count factors over maximal gene clades contained in that side. Multiplying the two side counts and summing over species nodes gives the total. The eligible gene mergers form a forest at the root, giving a hook-length count of paths. A size recurrence also characterizes gene trees maximizing the root count for a fixed species tree.",
        "draft": true
       }
      ],
@@ -13330,30 +14017,78 @@
        "type": "human"
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The formulas count labelled configurations for arbitrary specified nonmatching pairs. The distribution over random pairs remains outside the result.",
+        "evidence": ["https://doi.org/10.1214/22-AAP1791", "https://github.com/vltanh/phylogenetics-open-questions/blob/c0a109a045457aa8134a58791a50c036f98f881b/answers/packages/lappo2021.1-frontier-counts/README.md", "https://doi.org/10.1007/s11538-017-0342-x", "https://rosenberglab.stanford.edu/papers/LappoRosenberg2024-DiscrApplMath.pdf"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     },
     {
      "relation": "partial_answer",
-     "scope": "Lappo and Rosenberg, Proposition 10, Theorem 11 and Corollary 12 classify root configurations and species-tree maximizers when the gene tree is fixed. See answers/packages/lappo2021.1-frontier-counts/README.md.",
+     "scope": "The example gives root and total class counts larger than those of the matching pair for the same species caterpillar.",
      "publication": "published",
-     "check": "unchecked",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "On the number of non-equivalent ancestral configurations for matching gene trees and species trees",
+       "url": "https://doi.org/10.1007/s11538-017-0342-x",
+       "authors": "Filippo Disanto, Noah A. Rosenberg",
+       "year": "2019",
+       "shows": "Disanto and Rosenberg fix a caterpillar species tree and construct a nonmatching gene tree with $n$ inequivalent root configurations instead of $n-1$. Its total count of equivalence classes also strictly exceeds that for the matching pair for $n\\ge7$."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The example gives root and total class counts larger than those of the matching pair for the same species caterpillar.",
+        "evidence": ["https://doi.org/10.1214/22-AAP1791", "https://doi.org/10.1007/s11538-017-0342-x"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "The principal ideal gives structural information about the nonmatching root count for a fixed gene tree.",
+     "publication": "published",
+     "check": "independently_checked",
      "works": [
       {
        "title": "A lattice structure for ancestral configurations arising from the relationship between gene trees and species trees",
        "url": "https://doi.org/10.1016/j.dam.2023.09.033",
        "authors": "Lappo, Rosenberg",
        "year": "2024",
-       "shows": "Extends the lattice of ancestral configurations to non-matching pairs, proves that for a fixed gene tree $G$ the root configurations on any species tree $S$ form a sublattice of those for $S = G$, and characterizes the species trees attaining the maximum; the gene tree maximizing the count for a fixed species tree is left unknown."
-      },
-      {
-       "title": "On the number of non-equivalent ancestral configurations for matching gene trees and species trees",
-       "url": "https://doi.org/10.1007/s11538-017-0342-x",
-       "authors": "Filippo Disanto, Noah A. Rosenberg",
-       "year": "2019",
-       "shows": "Gives an explicit non-matching family (a caterpillar species tree with a caterpillar-family gene tree) whose non-equivalent root and total configurations exceed those of the matching caterpillar."
+       "shows": "Lappo and Rosenberg represent the root configurations of a nonmatching pair as a principal ideal of the configuration lattice for the matching pair on the same gene tree. They characterize the species trees attaining the largest root count for a fixed gene tree."
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The principal ideal gives structural information about the nonmatching root count for a fixed gene tree.",
+        "evidence": ["https://doi.org/10.1214/22-AAP1791", "https://doi.org/10.1016/j.dam.2023.09.033"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -13373,17 +14108,18 @@
    "tag": "direction",
    "state": "claimed",
    "at": "Section 10.1 (Summary of results), first paragraph, p. 79",
+   "answer": "A draft on GitHub factors nonmatching configuration counts over maximal gene clades and counts root-lattice paths by the hook-length formula for an event forest.",
    "by": [
     {
      "relation": "resolution",
-     "scope": "Counts both root configurations and all minimal-to-maximal paths for every pair, and supplies explicit closed expressions on a nonmatching family.",
+     "scope": "The method computes configuration counts and maximal-path counts for arbitrary same-taxon nonmatching binary pairs without constructing the root lattice.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "Counting ancestral configurations and root-lattice paths for every nonmatching pair",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/lappo2021.1-frontier-counts",
-       "shows": "A maximal pure gene-clade factorization counts configurations at any species node and all maximal paths in the root lattice. It characterizes all gene trees maximizing the root count for each fixed species tree.",
+       "shows": "The draft counts possible labelled lineage sets for arbitrary rooted binary gene and species trees on the same taxa. For each child side, the count factors over maximal gene clades contained in that side. Multiplying the two side counts and summing over species nodes gives the total. The eligible gene mergers form a forest at the root, giving a hook-length count of paths. A size recurrence also characterizes gene trees maximizing the root count for a fixed species tree.",
        "draft": true
       }
      ],
@@ -13399,7 +14135,20 @@
        "type": "human"
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The method computes configuration counts and maximal-path counts for arbitrary same-taxon nonmatching binary pairs without constructing the root lattice.",
+        "evidence": ["https://doi.org/10.1016/j.dam.2023.09.033", "https://github.com/vltanh/phylogenetics-open-questions/blob/c0a109a045457aa8134a58791a50c036f98f881b/answers/packages/lappo2021.1-frontier-counts/README.md", "https://doi.org/10.1007/s11538-017-0342-x", "https://rosenberglab.stanford.edu/papers/LappoRosenberg2024-DiscrApplMath.pdf"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -13417,17 +14166,18 @@
    "tag": "problem",
    "state": "claimed",
    "at": "Section 10.3 (Extensions), first paragraph, p. 80",
+   "answer": "A draft on GitHub counts labelled histories through a root configuration by splitting the event order into completed and uncompleted mergers and multiplying two hook-length counts.",
    "by": [
     {
      "relation": "resolution",
-     "scope": "A closed formula counts exactly the labelled histories whose path visits the specified vertex.",
+     "scope": "The formula counts discrete histories through a specified lattice vertex. It also applies to specified vertices of the nonmatching root lattice.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "A forest hook formula for histories through a specified ancestral configuration",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/lappo2021.1-frontier-counts",
-       "shows": "The product of the forest hook counts for completed and remaining eligible coalescences counts labelled histories passing through any specified feasible configuration of a matching tree.",
+       "shows": "The draft identifies a specified matching root configuration with an ideal of the forest of eligible gene mergers. Every compatible labelled history orders the completed events first and the other events second. The number of histories through the configuration is the product of the forest hook-length counts on the two induced orders.",
        "draft": true
       }
      ],
@@ -13443,7 +14193,20 @@
        "type": "human"
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The formula counts discrete histories through a specified lattice vertex. It also applies to specified vertices of the nonmatching root lattice.",
+        "evidence": ["https://doi.org/10.1016/j.dam.2023.09.033", "https://github.com/vltanh/phylogenetics-open-questions/blob/c0a109a045457aa8134a58791a50c036f98f881b/answers/packages/lappo2021.1-frontier-counts/README.md"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -13454,17 +14217,18 @@
    "tag": "problem",
    "state": "claimed",
    "at": "Section 10.3 (Extensions), second paragraph, p. 80",
+   "answer": "A draft on GitHub counts configurations under temporal comparisons by counting ideals of the resulting event order. The general count is #P-complete.",
    "by": [
     {
      "relation": "resolution",
-     "scope": "All strict precedence reports are handled, including inconsistent lists. Exact counting is #P-complete under polynomial-time counting reductions.",
+     "scope": "The result covers arbitrary strict precedence constraints on the matching tree, including cycles, and gives both an exact count and its complexity.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "Counting root ancestral configurations subject to temporal precedences",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/lappo2021.1-frontier-counts",
-       "shows": "For arbitrary pairwise strict temporal constraints the attainable root configurations are exactly the ideals of the augmented event poset if it is acyclic. An exact deletion recurrence and a #P-completeness result under polynomial-time counting reductions follow.",
+       "shows": "The draft adds the given temporal comparisons to the descendant-before-ancestor order of a matching tree. Inconsistent comparisons give zero configurations. Otherwise the feasible configurations are exactly the ideals of the induced event poset after removing the obligatory final merger. An exact recurrence counts the ideals, and the general problem is $\\#\\mathrm{P}$-complete under polynomial-time counting reductions.",
        "draft": true
       }
      ],
@@ -13480,7 +14244,20 @@
        "type": "human"
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The result covers arbitrary strict precedence constraints on the matching tree, including cycles, and gives both an exact count and its complexity.",
+        "evidence": ["https://doi.org/10.1016/j.dam.2023.09.033", "https://github.com/vltanh/phylogenetics-open-questions/blob/c0a109a045457aa8134a58791a50c036f98f881b/answers/packages/lappo2021.1-frontier-counts/README.md", "https://doi.org/10.1137/0212053"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   }
@@ -13518,23 +14295,65 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 'Multispecies coalescent with migration or introgression', subsection 'Unidentifiability, low information content and challenges of identifying the mode of gene flow', p. 14",
-   "answer": "Rules are given for the label-switching unidentifiability of bidirectional-introgression models under full likelihood, derived from the distribution of gene trees with coalescent times. Their transfer to sequence data rests on an unproved conjecture, and a general identifiability theory for introgression models on multilocus sequences with multiple sequences per species is lacking.",
+   "answer": "Bidirectional models can have distinct parameters or network topologies with the same full sequence likelihood because they give the same distribution of gene trees with coalescent times. For a single event, later work gives sampling-dependent identifiability and unidentifiability results for direction. The general converse from different gene-tree distributions to different sequence distributions remains open.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "Scope not yet recorded.",
+     "scope": "For a single unidirectional event between two species, the distribution of coalescence times can distinguish direction when multiple sequences per species per locus are sampled. With one sequence per species, opposite directions can be equivalent and the bidirectional model can gain extra symmetries.",
      "publication": "published",
-     "check": "unchecked",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Inferring the Direction of Introgression Using Genomic Sequence Data",
+       "url": "https://doi.org/10.1093/molbev/msad178",
+       "authors": "Yuttapong Thawornwattana, Jun Huang, Tomáš Flouri, James Mallet and Ziheng Yang",
+       "year": "2023",
+       "shows": "Thawornwattana et al. derive additional symmetries for the two-sister-lineage bidirectional model when only one sequence per species per locus is sampled. Four parameter modes can then coincide observationally, compared with the two label-switching modes with multiple sequences. The analysis also treats the direction of a single unidirectional event."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. For a single unidirectional event between two species, the distribution of coalescence times can distinguish direction when multiple sequences per species per locus are sampled. With one sequence per species, opposite directions can be equivalent and the bidirectional model can gain extra symmetries.",
+        "evidence": ["https://doi.org/10.1093/nsr/nwab127", "https://doi.org/10.1093/molbev/msad178", "https://discovery.ucl.ac.uk/id/eprint/10175752/1/msad178.pdf"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "Under a common conditional sequence model the equal distributions of timed genealogies give equal full likelihoods for sequence alignments, including settings with multiple samples per species. The result identifies symmetries and does not characterize all identifiable models.",
+     "publication": "published",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Estimation of Cross-Species Introgression Rates Using Genomic Data Despite Model Unidentifiability",
        "url": "https://doi.org/10.1093/molbev/msac083",
        "authors": "Ziheng Yang, Tomáš Flouri",
        "year": "2022",
-       "shows": "Characterizes the label-switching unidentifiability of arbitrary bidirectional-introgression models under full likelihood on multilocus sequences, assuming the Flouri et al. conjecture that identifiability from sequences equals identifiability from gene trees with coalescent times."
+       "shows": "Yang and Flouri construct parameter and topology transformations preserving the distribution of gene trees with coalescent times. For $m$ sister and $n$ nonsister bidirectional events the transformations give $2^n$ equivalent models with $2^m$ mapped parameter choices per model in the generic configurations."
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. Under a common conditional sequence model the equal distributions of timed genealogies give equal full likelihoods for sequence alignments, including settings with multiple samples per species. The result identifies symmetries and does not characterize all identifiable models.",
+        "evidence": ["https://doi.org/10.1093/nsr/nwab127", "https://doi.org/10.1093/molbev/msac083"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -13552,23 +14371,65 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 'Multispecies coalescent with migration or introgression', subsection 'Unidentifiability, low information content and challenges of identifying the mode of gene flow', p. 15",
-   "answer": "Rules are given for the label-switching unidentifiability of bidirectional-introgression models with non-sister and multiple events: each event between sister species creates within-model unidentifiability and each between non-sister species creates cross-model unidentifiability, giving $2^k$ unidentifiable towers for $k$ events. The rules exhibit parameter sets with the same distribution of gene trees with coalescent times; that the models are otherwise identifiable, from gene trees or from sequences, is not proved.",
+   "answer": "For $m$ sister and $n$ nonsister bidirectional events, the studied symmetries map $2^m$ parameter choices within each of $2^n$ observationally equivalent models. This supplies explicit counterexamples to identifiability of both kinds. A later paper also shows sampling-dependent extra modes for a single sister event.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "Scope not yet recorded.",
+     "scope": "Restricted sampling can yield extra modes even for the one-event sister case. This is an additional source of ambiguity rather than a classification of multiple-event models.",
      "publication": "published",
-     "check": "unchecked",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Inferring the Direction of Introgression Using Genomic Sequence Data",
+       "url": "https://doi.org/10.1093/molbev/msad178",
+       "authors": "Yuttapong Thawornwattana, Jun Huang, Tomáš Flouri, James Mallet and Ziheng Yang",
+       "year": "2023",
+       "shows": "Thawornwattana et al. derive additional symmetries for the two-sister-lineage bidirectional model when only one sequence per species per locus is sampled. Four parameter modes can then coincide observationally, compared with the two label-switching modes with multiple sequences. The analysis also treats the direction of a single unidirectional event."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. Restricted sampling can yield extra modes even for the one-event sister case. This is an additional source of ambiguity rather than a classification of multiple-event models.",
+        "evidence": ["https://doi.org/10.1093/nsr/nwab127", "https://doi.org/10.1093/molbev/msad178", "https://discovery.ucl.ac.uk/id/eprint/10175752/1/msad178.pdf"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "The rule treats arbitrary numbers of bidirectional events on the species tree, including nonsister events. It gives symmetric parameter or model choices yielding the same distribution of timed gene trees. These symmetries need not be the only failures.",
+     "publication": "published",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Estimation of Cross-Species Introgression Rates Using Genomic Data Despite Model Unidentifiability",
        "url": "https://doi.org/10.1093/molbev/msac083",
        "authors": "Ziheng Yang, Tomáš Flouri",
        "year": "2022",
-       "shows": "Gives rules for models with any number of bidirectional introgression events: each event between sister species creates within-model unidentifiability and each between non-sister species creates cross-model unidentifiability, giving $2^k$ unidentifiable towers for $k$ events."
+       "shows": "Yang and Flouri construct parameter and topology transformations preserving the distribution of gene trees with coalescent times. For $m$ sister and $n$ nonsister bidirectional events the transformations give $2^n$ equivalent models with $2^m$ mapped parameter choices per model in the generic configurations."
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The rule treats arbitrary numbers of bidirectional events on the species tree, including nonsister events. It gives symmetric parameter or model choices yielding the same distribution of timed gene trees. These symmetries need not be the only failures.",
+        "evidence": ["https://doi.org/10.1093/nsr/nwab127", "https://doi.org/10.1093/molbev/msac083"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -14555,18 +15416,18 @@
    "tag": "direction",
    "state": "partial",
    "at": "Section 5 (Discussion), p. 70",
-   "answer": "Includes critical single-position TKF, zero immigration with positive root mean, unknown-immigration calibration, stability bounds, and exact rational recovery code. Fragment indels, improper/conditioned alignment models, character recovery and single-long-sequence consistency remain open here. Lean covers the stated moment/inverse core; stochastic and arbitrary-tree bridges are explicit prose boundaries. Lean verifies the generator, moment recurrence, explicit covariance, inverse and interval calibration for the stated critical TKF class. The manuscript specifies the scope of the model application.",
+   "answer": "A draft on GitHub gives an explicit length-moment inverse for equal single-position insertion and deletion rates, including the critical TKF process. Fragment insertion and deletion models remain open here.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "Scope not yet recorded.",
+     "scope": "The inverse covers the critical single-position TKF process and its stated immigration variants from length moments. Fragment models and inference from a single long realization remain outside the result.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "Critical TKF length moments: an explicit inverse for rooted trees",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/thatte2006.4-critical-tkf-lengths",
-       "shows": "Verified Lean proofs for critical birth-death-immigration moment inverses, with arbitrary proper finite-second-moment ancestral laws in the manuscript application. Includes nonclock rate-time distances, common unknown immigration calibration, rooted covariance clusters and error certificates. This is a partial answer to thatte2006.4, restricted to single-position evolution with a proper root.",
+       "shows": "The draft recovers leaf distances and ancestral length moments from first and second leaf-length moments on a finite rooted tree. The integrated birth and death rates at length $k$ are $k+\\alpha$ and $k$. For positive common immigration $\\alpha$ the inverse is quadratic, and for zero immigration it is linear when the ancestral mean length is positive. Pairwise covariance clusters locate the first branching point, and unequal leaf means can identify unknown positive immigration.",
        "draft": true
       }
      ],
@@ -14600,7 +15461,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The inverse covers the critical single-position TKF process and its stated immigration variants from length moments. Fragment models and inference from a single long realization remain outside the result.",
+        "evidence": ["https://doi.org/10.1016/j.mbs.2005.12.025", "https://github.com/vltanh/phylogenetics-open-questions/blob/bb7c8aed85e3ec3f9a5db7b230e360d0cde7b828/answers/packages/thatte2006.4-critical-tkf-lengths/docs/paper.tex"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   }
@@ -14727,23 +15601,36 @@
    "tag": "problem",
    "state": "solved",
    "at": "Discussion, final paragraph, PDF p. 6; restated in Conclusions, p. 6",
-   "answer": "Yes. Truszkowski and Goldman prove that ML with gaps treated as missing data is statistically consistent on the true alignment under Jukes-Cantor substitutions with a positive rate on every edge, when indels are independent of substitutions and two mild conditions on the alignment hold (they hold for TKF-type indel models). Warnow's inconsistency needs the substitution-free case.",
+   "answer": "Truszkowski and Goldman prove that on a correct alignment, likelihood treating gaps as missing is consistent under positive-rate Jukes–Cantor substitutions independent of indels. Each taxon pair must share infinitely many observed sites in the limit, and every observed gap pattern must recur unboundedly often.",
    "by": [
     {
      "relation": "resolution",
-     "scope": "Scope not yet recorded.",
+     "scope": "The theorem supplies the requested consistency conditions for simultaneous substitutions and indels. It assumes the true alignment and independent substitution and indel processes.",
      "publication": "published",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Maximum Likelihood Phylogenetic Inference is Consistent on Multiple Sequence Alignments, with or without Gaps",
        "url": "https://doi.org/10.1093/sysbio/syv089",
        "authors": "Truszkowski, Goldman",
        "year": "2016",
-       "shows": "Proves that ML treating gaps as missing data is consistent on correct gapped alignments whenever substitution rates on every edge are positive, with indels independent of substitutions and two mild assumptions on the alignment structure."
+       "shows": "Jukes–Cantor likelihood treating gaps as missing data consistently estimates the true phylogeny on a true alignment under the paper's assumptions. Each taxon pair has infinitely many joint observed sites, and each observed taxon-coverage class grows without bound."
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The theorem supplies the requested consistency conditions for simultaneous substitutions and indels. It assumes the true alignment and independent substitution and indel processes.",
+        "evidence": ["https://doi.org/10.1371/currents.RRN1308", "https://doi.org/10.1093/sysbio/syv089"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -14770,18 +15657,18 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 6 (Concluding remarks), p. 719",
-   "answer": "Reconstruction with indels from polylogarithmic-length sequences works for trees of polylogarithmic depth with discretized branch lengths below the Kesten-Stigum threshold, but general bounded-branch-length trees with linear diameter remain open.",
+   "answer": "Ganesh and Zhang recover trees of polylogarithmic depth from unaligned sequences of polylogarithmic length under short-branch conditions. A draft on GitHub gives a polynomial-length bound at arbitrary height when insertion and deletion rates agree on each edge. Unequal rates on trees of unrestricted diameter remain open in these results.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "Scope not yet recorded.",
+     "scope": "The theorem handles arbitrary diameter with balanced insertion and deletion rates and a known common substitution eigenfunction. The unequal-rate case on arbitrary-height trees remains open.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Polynomial-length reconstruction with critical indels",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/daskalakis2013.1-critical-height-reconstruction",
-       "shows": "A complete mathematical draft for arbitrary-height critical-indel reconstruction, with source-reviewed uncompiled Lean certificates for actual finite Markov/product marking laws, countably supported history mixtures, homology order, risk budgets and logarithmic distortion. The CTMC-to-global observed-state projection and cited tree-assembly theorem remain explicit unformalized bridges.",
+       "shows": "The draft reconstructs the unrooted topology of an arbitrary-height binary tree with bounded edges from unaligned sequences of polynomial length. It assumes insertion and deletion rates agree on each edge but allows them to vary between edges. From a root prefix of length $O_C(n^8 D\\delta^{-4}\\varepsilon^{-8})$, a fixed-block estimator approximates all exponential pair distances within $\\varepsilon$ with failure probability at most $\\delta$, where $D$ bounds the accumulated indel rate.",
        "draft": true
       }
      ],
@@ -14805,23 +15692,49 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The theorem handles arbitrary diameter with balanced insertion and deletion rates and a known common substitution eigenfunction. The unequal-rate case on arbitrary-height trees remains open.",
+        "evidence": ["https://doi.org/10.1214/12-aap852", "https://github.com/vltanh/phylogenetics-open-questions/blob/22b93db7c0a80ae3d4bc4708842540050ba5fd23/answers/packages/daskalakis2013.1-critical-height-reconstruction/docs/paper.tex", "https://doi.org/10.1145/3313276.3316345"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     },
     {
      "relation": "partial_answer",
-     "scope": "Scope not yet recorded.",
+     "scope": "The bound applies in the paper's short-branch regime. It extends the allowed depth beyond logarithmic depth.",
      "publication": "published",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Optimal sequence length requirements for phylogenetic tree reconstruction with indels",
        "url": "https://doi.org/10.1145/3313276.3316345",
        "authors": "Ganesh, Zhang",
        "year": "2019",
-       "shows": "Reconstructs the tree under a CFN model with constant indel probabilities from $\\mathrm{polylog}(n)$-length sequences for trees of $O(\\mathrm{polylog}\\, n)$ diameter with discretized branch lengths, going beyond the logarithmic-diameter bounded-rates setting but not reaching linear diameter; its closing section says trees of depth $\\Omega(n)$ might only be reachable in a different (infinite-sequence) model."
+       "shows": "Ganesh and Zhang obtain high-probability reconstruction under the CFN–indel model from unaligned sequences of polylogarithmic length. Their generalization allows trees of polylogarithmic depth and an imbalance between insertion and deletion probabilities bounded by a multiple of log log n divided by that depth."
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The bound applies in the paper's short-branch regime. It extends the allowed depth beyond logarithmic depth.",
+        "evidence": ["https://doi.org/10.1214/12-aap852", "https://doi.org/10.1145/3313276.3316345"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   }
@@ -15211,18 +16124,18 @@
    "tag": "problem",
    "state": "claimed",
    "at": "Section 4.2, p. 11",
-   "answer": "For the stated binary no-immortal-link model, mixed length and count moments identify the unknown composition and scaled substitution parameters. The positive-insertion inverse also recovers the scaled indel rates. Zero-insertion observational fibres are classified in the binary case.",
+   "answer": "A draft on GitHub gives an explicit inverse for the unknown composition, ancestral counts and scaled mutation rates in the positive-insertion case. It identifies the single-symbol exception and classifies the binary zero-insertion boundaries.",
    "by": [
     {
      "relation": "resolution",
-     "scope": "Scope not yet recorded.",
+     "scope": "This answers joint identifiability from the count distribution in the stated reset model. The inverse covers finite alphabets with positive insertion and a nonempty fixed ancestor, including the exceptional substitution-rate fibre.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "Joint recovery from low-order count moments",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/xue2026.4-unknown-composition",
-       "shows": "Explicit joint inverse and complete positive-insertion fibres for unknown ancestral length, scaled insertion/deletion/substitution rates, reset composition and ancestral counts. Concrete second and third PGF jets yield all-root identification, including criticality, zero deletion, and the empty/silent boundaries.",
+       "shows": "The draft recovers the reset composition, fixed ancestral symbol counts and scaled substitution rate from first and second count moments when the root length and scaled indel rates are known. For a nonempty ancestor and positive insertion, three length moments also identify the root length and scaled indel rates. The substitution rate is invisible when both the reset composition and ancestor are concentrated on the same symbol. The draft also classifies binary fibres at zero insertion.",
        "draft": true
       }
      ],
@@ -15256,7 +16169,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. This answers joint identifiability from the count distribution in the stated reset model. The inverse covers finite alphabets with positive insertion and a nonempty fixed ancestor, including the exceptional substitution-rate fibre.",
+        "evidence": ["https://doi.org/10.1177/15578666261504447", "https://github.com/vltanh/phylogenetics-open-questions/blob/bb7c8aed85e3ec3f9a5db7b230e360d0cde7b828/answers/packages/xue2026.4-unknown-composition/docs/paper.tex"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -15433,18 +16359,18 @@
    "tag": "direction",
    "state": "claimed",
    "at": "Section 8 (Discussion), p. 2182",
-   "answer": "Exact finite-sample tests calibrate the nominated ray against the competing rays and the unresolved star against any resolved ray. Under independence and the stated rival-probability bound, the star maximizes the nominated-topology upper tail. The tests use exact calibration, and the suggested Theorem 3.1 asymptotic approximation remains separate.",
+   "answer": "A draft on GitHub gives exact tests of a specified topology and of the star in the three-category multispecies-coalescent model. Star calibration controls the specified-topology test across its composite null.",
    "by": [
     {
      "relation": "resolution",
-     "scope": "Scope not yet recorded.",
+     "scope": "The draft constructs both requested trinomial tests by exact finite-sample calibration. The source's proposed Gaussian approximation is a separate route.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Exact topology tests with a least-favorable star",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/mitchell2019.2-exact-topology-tests",
-       "shows": "Finite-sample likelihood-ratio tests for a specified MSC ray versus the three-ray union. The star dominates every upper tail, including for independent locus-varying category distributions whose two rival probabilities are each at most one third. The draft proves the finite expectation induction, continuous likelihood-profile monotonicity, uniform test-size bound, and a finite-tail calibration lemma.",
+       "shows": "The draft gives finite-sample likelihood-ratio tests for one specified multispecies-coalescent topology versus the competing resolutions and for the unresolved star versus all resolutions. The star is least favorable for the whole upper tail of the specified-topology statistic. The domination extends to independent, nonidentically distributed observations if each rival category has probability at most one third.",
        "draft": true
       }
      ],
@@ -15478,7 +16404,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The draft constructs both requested trinomial tests by exact finite-sample calibration. The source's proposed Gaussian approximation is a separate route.",
+        "evidence": ["https://doi.org/10.1214/19-EJS1576", "https://github.com/vltanh/phylogenetics-open-questions/blob/bb7c8aed85e3ec3f9a5db7b230e360d0cde7b828/answers/packages/mitchell2019.2-exact-topology-tests/docs/paper.tex"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -15570,17 +16509,18 @@
    "tag": "direction",
    "state": "partial",
    "at": "Section 8 (Discussion), p. 2183",
+   "answer": "A draft on GitHub derives exact Gaussian distance laws for finite unions of rays and sectors in the plane, including the atom and angular information in the centered case.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "Scope not yet recorded.",
+     "scope": "The distribution formulas cover planar unions of homogeneous linear constraints. Higher-dimensional models and finite-sample non-Gaussian calibration remain open in this result.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "Gaussian distance laws for planar fans",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/mitchell2019.5-planar-fan-laws",
-       "shows": "Partial answer to mitchell2019.5. The manuscript derives exact Gaussian distance densities for arbitrary finite planar fans, classifies equal central laws by their unordered angular gaps, and gives a finite Vandermonde certificate. The Lean package contains source-reviewed uncompiled proofs of the exact projection and half-angle certificates, actual Gaussian rejection-mass polar change of variables, Gaussian polar factor, interval-integral density derivative, and full grouped normal-tail profile identifiability. The global angular partition and assembly into the complete probability-law theorem are explicit remaining formal bridges.",
+       "shows": "The draft gives the exact distribution of squared Euclidean distance from a planar Gaussian with arbitrary mean to a finite union of rays and closed sectors. At the shared vertex the law has a closed form and determines the unordered multiset of complementary angular widths. Among fans with a fixed number of rays, equally spaced rays uniquely minimize all positive upper tails up to overall rotation.",
        "draft": true
       }
      ],
@@ -15624,7 +16564,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The distribution formulas cover planar unions of homogeneous linear constraints. Higher-dimensional models and finite-sample non-Gaussian calibration remain open in this result.",
+        "evidence": ["https://doi.org/10.1214/19-EJS1576", "https://github.com/vltanh/phylogenetics-open-questions/blob/bb7c8aed85e3ec3f9a5db7b230e360d0cde7b828/answers/packages/mitchell2019.5-planar-fan-laws/docs/paper.tex"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -17870,37 +18823,94 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 3.1, p. 26; Section 5.1, p. 30; Section 6 (Summary), p. 31",
-   "answer": "The imbalance has been measured precisely (empirical trees sit near beta = -1), and several mechanisms have been shown to reproduce it, notably age-dependent speciation, but no consensus on a dominant cause exists.",
+   "answer": "TreeBASE trees show intermediate imbalance, around the beta-splitting model with parameter minus one in the study by Blum and François. Age-dependent speciation can reproduce this pattern. In a separate simulation study, gene-tree discordance raises imbalance much less than the empirical difference from the reference species trees.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "Scope not yet recorded.",
+     "scope": "The study provides a biologically interpretable mechanism that matches a tree-shape statistic. The fit alone leaves the dominant cause open.",
      "publication": "published",
-     "check": "unchecked",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Age-Dependent Speciation Can Explain the Shape of Empirical Phylogenies",
+       "url": "https://doi.org/10.1093/sysbio/syv001",
+       "authors": "Oskar Hagen, Klaas Hartmann, Mike Steel, Tanja Stadler",
+       "year": "2015",
+       "shows": "Hagen et al. construct a branching model with a speciation rate that decreases with the age of the species. The model reproduces the observed imbalance in their large TreeBASE comparison."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The study provides a biologically interpretable mechanism that matches a tree-shape statistic. The fit alone leaves the dominant cause open.",
+        "evidence": ["https://doi.org/10.1214/ss/998929474", "https://doi.org/10.1093/sysbio/syv001"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "The two increases are relative to the simulated species trees and depend on the scenarios and balance statistics used.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Does Gene Tree Discordance Explain the Mismatch between Macroevolutionary Models and Empirical Patterns of Tree Shape and Branching Times?",
+       "url": "https://doi.org/10.1093/sysbio/syw019",
+       "authors": "Tanja Stadler, James H. Degnan, Noah A. Rosenberg",
+       "year": "2016",
+       "shows": "Stadler, Degnan and Rosenberg simulate gene trees within species trees. Gene-tree discordance increases imbalance by up to about eight percent relative to their simulated species trees. Their TreeBASE comparison gives an increase of roughly one hundred percent over the same species-tree baseline."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The two increases are relative to the simulated species trees and depend on the scenarios and balance statistics used.",
+        "evidence": ["https://doi.org/10.1214/ss/998929474", "https://doi.org/10.1093/sysbio/syw019", "https://rosenberglab.stanford.edu/papers/StadlerEtAl2016-SystBiol.pdf"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "The comparison describes the tree-shape pattern. It provides a target for mechanistic explanations.",
+     "publication": "published",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Which random processes describe the tree of life? A large-scale study of phylogenetic tree imbalance",
        "url": "https://doi.org/10.1080/10635150600889625",
        "authors": "Michael G. B. Blum, Olivier François",
        "year": "2006",
-       "shows": "A large-scale TreeBASE study that quantifies the imbalance of published trees and places it near the beta = -1 member of Aldous's beta-splitting family, between the Yule and uniform models."
-      },
-      {
-       "title": "Age-Dependent Speciation Can Explain the Shape of Empirical Phylogenies",
-       "url": "https://doi.org/10.1093/sysbio/syv001",
-       "authors": "Oskar Hagen, Klaas Hartmann, Mike Steel, Tanja Stadler",
-       "year": "2015",
-       "shows": "Proposes age-dependent speciation (speciation rate falling with species age) as a biologically motivated mechanism and shows it fits the imbalance of thousands of TreeBASE trees."
-      },
-      {
-       "title": "Does Gene Tree Discordance Explain the Mismatch between Macroevolutionary Models and Empirical Patterns of Tree Shape and Branching Times?",
-       "url": "https://doi.org/10.1093/sysbio/syw019",
-       "authors": "Tanja Stadler, James H. Degnan, Noah A. Rosenberg",
-       "year": "2016",
-       "shows": "Shows that gene-tree versus species-tree discordance accounts for at most about 8% of the imbalance increase, against about 100% seen in empirical trees, so other causes must dominate."
+       "shows": "Blum and François quantify imbalance in a large set of TreeBASE trees. The estimated shape is close to the beta-splitting model with parameter minus one, between the Yule and uniform tree models."
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The comparison describes the tree-shape pattern. It provides a target for mechanistic explanations.",
+        "evidence": ["https://doi.org/10.1214/ss/998929474", "https://doi.org/10.1080/10635150600889625"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -18016,37 +19026,94 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 3.1 (Phylogenetic Trees), question 3, p. 26",
-   "answer": "Several simple models now reproduce empirical tree imbalance, the age-dependent speciation model of Hagen et al. being the most direct candidate, but which model is biologically right remains debated.",
+   "answer": "Age-dependent speciation matches empirical imbalance in a TreeBASE comparison. A forward-time beta-splitting model gives a different, biologically interpretable construction, and a preferential coalescent reproduces the empirical subtree-size scaling exponent. These fits cover different summaries of tree shape.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "Scope not yet recorded.",
+     "scope": "This is a simple biologically motivated candidate fitted to observed imbalance. Its empirical assessment concerns selected balance summaries.",
      "publication": "published",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Age-Dependent Speciation Can Explain the Shape of Empirical Phylogenies",
        "url": "https://doi.org/10.1093/sysbio/syv001",
        "authors": "Oskar Hagen, Klaas Hartmann, Mike Steel, Tanja Stadler",
        "year": "2015",
-       "shows": "Proposes a simple age-dependent speciation model, argued to be biologically plausible, whose trees match the imbalance of TreeBASE trees across wide parameter ranges."
-      },
-      {
-       "title": "A Beta-splitting model for evolutionary trees",
-       "url": "https://doi.org/10.1098/rsos.160016",
-       "authors": "Raazesh Sainudiin, Amandine Véber",
-       "year": "2016",
-       "shows": "Gives a forward-time, evolutionarily interpretable construction of beta-splitting trees with asymmetric rate shares and extinction, a candidate mechanism for the beta-splitting shapes that fit data."
-      },
+       "shows": "Hagen et al. construct a branching model with a speciation rate that decreases with the age of the species. The model reproduces the observed imbalance in their large TreeBASE comparison."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. This is a simple biologically motivated candidate fitted to observed imbalance. Its empirical assessment concerns selected balance summaries.",
+        "evidence": ["https://doi.org/10.1214/ss/998929474", "https://doi.org/10.1093/sysbio/syv001"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "The model matches the subtree-size scaling statistic. That statistic captures one aspect of tree shape.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
       {
        "title": "Power-laws in phylogenetic trees and the preferential coalescent",
        "url": "https://doi.org/10.1103/5n1r-1vkb",
        "authors": "Kleinbölting, Goldenfeld, Berg",
        "year": "2026",
-       "shows": "Introduces a preferential coalescent whose trees reproduce the power-law scaling exponent of subtree sizes seen in empirical phylogenies."
+       "shows": "Kleinbölting, Goldenfeld and Berg introduce a coalescent whose merger probabilities depend on subtree size. Its scaling law between subtree size and cumulative size matches the reported empirical exponent in an intermediate-imbalance regime."
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The model matches the subtree-size scaling statistic. That statistic captures one aspect of tree shape.",
+        "evidence": ["https://doi.org/10.1214/ss/998929474", "https://doi.org/10.1103/5n1r-1vkb"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "The construction supplies a mathematically explicit candidate process with interpretable diversification shares. The paper derives its shape laws in specified cases.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "A Beta-splitting model for evolutionary trees",
+       "url": "https://doi.org/10.1098/rsos.160016",
+       "authors": "Raazesh Sainudiin, Amandine Véber",
+       "year": "2016",
+       "shows": "Sainudiin and Véber generalize a beta-splitting model by allowing daughter lineages to inherit different shares of diversification potential. The forward-time process includes extinction, and the paper gives probabilities for several tree representations in the no-extinction case."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The construction supplies a mathematically explicit candidate process with interpretable diversification shares. The paper derives its shape laws in specified cases.",
+        "evidence": ["https://doi.org/10.1214/ss/998929474", "https://doi.org/10.1098/rsos.160016"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -18101,23 +19168,36 @@
    "tag": "problem",
    "state": "solved",
    "at": "Section 5.3 (The mean and variance), p. 60",
-   "answer": "The mean is known exactly (Ford's own formula), and the variance of the number of cherries equals $c n - \\alpha c + O(n^{-2(1-\\alpha)})$ with $c = (1-\\alpha)(2-\\alpha)/((3-2\\alpha)^2(5-4\\alpha))$, so both converge to their linear asymptotics at an explicitly known rate.",
+   "answer": "Kaur, Choi and Wu give an exact mean and a variance expansion through the constant term. For fixed $0<\\alpha<1$, the mean's remaining term is asymptotic to an explicit positive multiple of $n^{-2(1-\\alpha)}$, and the variance remainder is $O(n^{-2(1-\\alpha)})$.",
    "by": [
     {
      "relation": "resolution",
-     "scope": "Scope not yet recorded.",
+     "scope": "The formulas give the leading deviations from the linear terms for the mean and the variance. The paper credits the original exact mean to Ford.",
      "publication": "published",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Distributions of cherries and pitchforks for the Ford model",
        "url": "https://doi.org/10.1016/j.tpb.2022.12.002",
        "authors": "Gursharn Kaur, Kwok Pui Choi, Taoyang Wu",
        "year": "2023",
-       "shows": "Gives the exact mean of the number of cherries, whose deviation from its linear-plus-constant form decays like $n^{-2(1-\\alpha)}$ with an explicit constant (Theorem 4.5), and the expansion $\\mathrm{var}(C_n) = (1-\\alpha)(2-\\alpha)/((3-2\\alpha)^2(5-4\\alpha)) n - \\alpha(1-\\alpha)(2-\\alpha)/((3-2\\alpha)^2(5-4\\alpha)) + O(n^{-2(1-\\alpha)})$ (Theorem 4.6)."
+       "shows": "Kaur, Choi and Wu give the exact cherry mean as $(1-\\alpha)n/(3-2\\alpha)+\\alpha/[2(3-2\\alpha)]$ plus an explicit product. For fixed $0<\\alpha<1$ that product is asymptotic to a constant times $n^{-2(1-\\alpha)}$. Writing $V=(1-\\alpha)(2-\\alpha)/[(3-2\\alpha)^2(5-4\\alpha)]$, the variance is $V(n-\\alpha)+O(n^{-2(1-\\alpha)})$."
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The formulas give the leading deviations from the linear terms for the mean and the variance. The paper credits the original exact mean to Ford.",
+        "evidence": ["https://arxiv.org/abs/math/0511246", "https://doi.org/10.1016/j.tpb.2022.12.002", "https://arxiv.org/abs/2110.02850"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -18280,30 +19360,65 @@
    "tag": "problem",
    "state": "solved",
    "at": "Section 5.2 (Ford's alpha models), p. 1827",
-   "answer": "Proved: Pitman and Winkel showed that Ford's limiting reduced trees converge to the fragmentation CRT of Haas et al. and embed in it through a suitable non-uniform sampling of leaves.",
+   "answer": "Pitman and Winkel prove that the limiting reduced trees of Ford's growth process embed jointly in the identified fragmentation continuum random tree, and that their increasing union completes to it. Chen and Winkel separately give convergence in probability for the full rescaled trees.",
    "by": [
     {
      "relation": "resolution",
-     "scope": "Scope not yet recorded.",
+     "scope": "The result identifies the completion of the reduced-tree union and gives the joint leaf embedding asked for in the conjecture.",
      "publication": "published",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Regenerative tree growth: Binary self-similar continuum random trees and Poisson–Dirichlet compositions",
        "url": "https://doi.org/10.1214/08-AOP445",
        "authors": "Jim Pitman, Matthias Winkel",
        "year": "2009",
-       "shows": "For the $(\\alpha, \\theta)$ growth rule, which is Ford's model when $\\theta = 1 - \\alpha$, proves that the limiting reduced trees $R_k$ converge almost surely to the binary fragmentation CRT identified by Haas et al. (Theorem 3) and gives an explicit embedding of $(R_k)$ in that CRT by a sequence of random, non-uniform leaves (Theorem 4)."
-      },
+       "shows": "Pitman and Winkel construct an almost-sure Gromov–Hausdorff limit of the increasing reduced trees in the $(\\alpha,\\theta)$ growth model. At $\\theta=1-\\alpha$ it is the fragmentation continuum random tree for Ford's model. They embed the whole sequence using a suitable sequence of random leaves of that tree."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The result identifies the completion of the reduced-tree union and gives the joint leaf embedding asked for in the conjecture.",
+        "evidence": ["https://doi.org/10.1214/07-AOP377", "https://doi.org/10.1214/08-AOP445", "https://www.stat.berkeley.edu/~pitman/AOP445.pdf"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "extension",
+     "scope": "This treats a single limit of full finite trees. The earlier reduced-tree result concerns the limit of a nested sequence of reduced trees.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
       {
        "title": "Restricted exchangeable partitions and embedding of associated hierarchies in continuum random trees",
        "url": "https://doi.org/10.1214/12-AIHP533",
        "authors": "Bo Chen, Matthias Winkel",
        "year": "2013",
-       "shows": "Deduces from a general theory of restricted exchangeable partitions the limit result conjectured for Ford's alpha model and its alpha-gamma extension."
+       "shows": "Chen and Winkel use restricted exchangeable partitions to obtain Gromov–Hausdorff convergence in probability for full rescaled Ford trees and their alpha-gamma extension."
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. This treats a single limit of full finite trees. The earlier reduced-tree result concerns the limit of a nested sequence of reduced trees.",
+        "evidence": ["https://doi.org/10.1214/07-AOP377", "https://doi.org/10.1214/12-AIHP533", "https://www.numdam.org/item/10.1214/12-AIHP533.pdf"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   }
@@ -18623,20 +19738,49 @@
    "text": "Conjecture: the pitchfork distributions for both rooted and unrooted trees are log-concave under the YHK and PDA models.",
    "kind": "theoretical",
    "tag": "problem",
-   "state": "claimed",
+   "state": "solved",
    "at": "Section 6 (Discussion and conclusion), p. 104",
-   "answer": "Equation (2) of the source already gives a six-leaf unrooted counterexample for each model. All eight Lean targets passed. The rooted cases and the modified unrooted conjecture for $n \\ge 7$ remain open in the draft.",
+   "answer": "The unrooted six-leaf probabilities in Choi, Thompson and Wu already disprove the literal conjecture under both models. A draft on GitHub derives the same probabilities by enumerating edge subdivisions and extends the obstruction to mixtures. The rooted cases and the unrooted conjecture restricted to at least seven leaves remain open in these results.",
    "by": [
     {
      "relation": "resolution",
-     "scope": "Scope not yet recorded.",
+     "scope": "The exact published probabilities imply a counterexample to the unrestricted conjecture. The inference uses the six-leaf unrooted case.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "On cherry and pitchfork distributions of random rooted and unrooted phylogenetic trees",
+       "url": "https://doi.org/10.1016/j.tpb.2020.02.001",
+       "authors": "Choi, Thompson, Wu",
+       "year": "2020",
+       "shows": "Equation 2 of Choi, Thompson and Wu assigns positive probabilities to zero and two pitchforks but zero probability to one pitchfork in unrooted six-leaf trees under both Yule–Harding–Kingman and PDA. The middle probability squared is zero while the product of its neighbors is positive."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The exact published probabilities imply a counterexample to the unrestricted conjecture. The inference uses the six-leaf unrooted case.",
+        "evidence": ["https://doi.org/10.1016/j.tpb.2020.02.001"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "alternative_proof",
+     "scope": "The independent edge-subdivision calculation gives another derivation of the counterexample identified in the published probabilities. It also gives the mixture obstruction.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "A six-leaf correction to the pitchfork log-concavity conjecture",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/choi2020.2-pitchfork-logconcavity-correction",
-       "shows": "Eight compiled Lean targets for a source-answered correction to choi2020.2. Literal edge subdivision recovers the six-leaf unrooted YHK and PDA pitchfork laws already published by Choi, Thompson and Wu (2020), equation (2). Their missing middle cell refutes lattice log-concavity. All convex mixtures fail as well. No novel probability law is claimed; rooted cases and the modified unrooted conjecture for n at least 7 remain unresolved here.",
+       "shows": "The draft derives the six-leaf unrooted pitchfork laws by enumerating edge subdivisions. Under Yule–Harding–Kingman the probabilities at zero, one and two are one fifth, zero and four fifths. Under PDA they are one seventh, zero and six sevenths. Both laws, and every mixture of the two, violate log-concavity.",
        "draft": true
       }
      ],
@@ -18680,7 +19824,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The independent edge-subdivision calculation gives another derivation of the counterexample identified in the published probabilities. It also gives the mixture obstruction.",
+        "evidence": ["https://doi.org/10.1016/j.tpb.2020.02.001", "https://github.com/vltanh/phylogenetics-open-questions/blob/cad35e5ef834856c4b14538521f2b2b67d2a7829/answers/packages/choi2020.2-pitchfork-logconcavity-correction/docs/paper.tex"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -18691,30 +19848,36 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 6 (Discussion and conclusion), p. 104",
-   "answer": "Subtrees with four leaves in unrooted trees are understood under the uniform (PDA) model, with an exact recursive joint distribution, a law of large numbers and a central limit theorem; the YHK and other models, and subtrees with more than four leaves, are not covered by these results.",
+   "answer": "Choi et al. give exact joint counts, moments and normal limits for four-leaf and smaller peripheral subtrees in unrooted PDA trees. Counts of larger subtrees and the four-leaf case under other random tree models remain outside this result.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "Scope not yet recorded.",
+     "scope": "The result covers the four-leaf case under PDA and the smaller counts needed for its joint law.",
      "publication": "published",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Distributions of 4-subtree patterns for uniform random unrooted phylogenetic trees",
        "url": "https://doi.org/10.1016/j.jtbi.2024.111794",
        "authors": "Kwok Pui Choi, Gursharn Kaur, Ariadne Thompson, Taoyang Wu",
        "year": "2024",
-       "shows": "For unrooted trees under the PDA model, gives a recursive formula for the joint distribution of subtree patterns with four or fewer leaves, with a strong law of large numbers and a central limit theorem."
-      },
-      {
-       "title": "On asymptotic joint distributions of cherries and pitchforks for random phylogenetic trees",
-       "url": "https://doi.org/10.1007/s00285-021-01667-2",
-       "authors": "Kwok Pui Choi, Gursharn Kaur, Taoyang Wu",
-       "year": "2021",
-       "shows": "Extends strong laws and central limit theorems for cherry and pitchfork counts to unrooted trees under the YHK and PDA models."
+       "shows": "Choi et al. derive a recurrence for the joint distribution of several unrooted subtree pattern counts up to four leaves under PDA. They give explicit finite means and covariances, and prove a joint strong law and multivariate central limit theorem."
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The result covers the four-leaf case under PDA and the smaller counts needed for its joint law.",
+        "evidence": ["https://doi.org/10.1016/j.tpb.2020.02.001", "https://doi.org/10.1016/j.jtbi.2024.111794", "https://research-portal.uea.ac.uk/files/212879029/Choi_etal_2024_JTB.pdf"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },

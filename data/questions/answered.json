@@ -3661,6 +3661,12 @@
  ],
  "lean4-phylo-network/cai2020": [
   {
+   "id": "snaq.8",
+   "type": "resolution",
+   "text": "Extend the quartet-CF goodness-of-fit test for a tree with ILS to networks, to decide whether a given number of hybridizations h provides an adequate fit.",
+   "paper": "lean4-phylo-network/snaq"
+  },
+  {
    "id": "yu2012.1",
    "type": "partial_answer",
    "text": "How to account for phylogenetic network complexity in model selection remains wide open; the information criteria AIC, AICc and BIC used here have shortcomings, and no method addresses it systematically.",
@@ -3725,7 +3731,7 @@
   {
    "id": "kannan2014.3",
    "type": "resolution",
-   "text": "Derive a polynomial-time algorithm for the softwired parsimony score, at least for binary states and a binary cost matrix, where softwired and hardwired scores coincide and the hardwired problem is polynomial.",
+   "text": "Can the softwired parsimony score for a binary character with unit change costs be computed in polynomial time? The proposed motivation was equality with the hardwired score.",
    "paper": "lean4-phylo-network/kannan2014"
   }
  ],
@@ -4147,6 +4153,12 @@
    "paper": "lean4-phylo-network/cass"
   },
   {
+   "id": "huson2010.5",
+   "type": "extension",
+   "text": "For $k > 2$, does failure of the level-$k$ network algorithm to find a level-$k$ network representing a set of clusters always imply that no such network exists?",
+   "paper": "lean4-phylo-network/huson2010"
+  },
+  {
    "id": "kelk2012.1",
    "type": "partial_answer",
    "text": "Can a practically usable polynomial-time algorithm construct a network of bounded reticulation number or bounded level that represents a general set of softwired clusters, including clusters from nonbinary trees?",
@@ -4190,7 +4202,7 @@
   },
   {
    "id": "libeskindhadas2009.1",
-   "type": "resolution",
+   "type": "partial_answer",
    "text": "Is the cophylogeny reconstruction problem NP-complete when both the host and the parasite phylogenies are trees (widely conjectured, but open)?",
    "paper": "lean4-phylo-network/libeskindhadas2009"
   }
@@ -4298,25 +4310,25 @@
   },
   {
    "id": "vaniersel2014.1",
-   "type": "resolution",
+   "type": "alternative_proof",
    "text": "Are all recoverable rooted phylogenetic networks encoded by their trinets? By the decomposition theorems it suffices to answer this for simple networks.",
    "paper": "lean4-phylo-network/vaniersel2014"
   },
   {
    "id": "vaniersel2014.4",
-   "type": "resolution",
+   "type": "alternative_proof",
    "text": "Extend the level-2 proof to show that recoverable higher-level networks are encoded by their trinets, or find a counterexample; for $k \\ge 4$ a new technique is needed since some level-$k$ networks have no crucial trinets.",
    "paper": "lean4-phylo-network/vaniersel2014"
   },
   {
    "id": "vaniersel2014.5",
-   "type": "resolution",
+   "type": "partial_answer",
    "text": "Extend the proof that tree-child networks are encoded by their trinets to slightly more general classes, such as reticulation-visible networks.",
    "paper": "lean4-phylo-network/vaniersel2014"
   },
   {
    "id": "vaniersel2014.6",
-   "type": "resolution",
+   "type": "partial_answer",
    "text": "Can a recoverable level-2 or tree-child network be reconstructed from its set of trinets in polynomial time?",
    "paper": "lean4-phylo-network/vaniersel2014"
   }
@@ -4469,14 +4481,26 @@
    "paper": "lean4-phylo-network/semple2021"
   },
   {
+   "id": "vaniersel2014.1",
+   "type": "alternative_proof",
+   "text": "Are all recoverable rooted phylogenetic networks encoded by their trinets? By the decomposition theorems it suffices to answer this for simple networks.",
+   "paper": "lean4-phylo-network/vaniersel2014"
+  },
+  {
    "id": "vaniersel2014.4",
    "type": "resolution",
    "text": "Extend the level-2 proof to show that recoverable higher-level networks are encoded by their trinets, or find a counterexample; for $k \\ge 4$ a new technique is needed since some level-$k$ networks have no crucial trinets.",
    "paper": "lean4-phylo-network/vaniersel2014"
   },
   {
+   "id": "vaniersel2014.5",
+   "type": "partial_answer",
+   "text": "Extend the proof that tree-child networks are encoded by their trinets to slightly more general classes, such as reticulation-visible networks.",
+   "paper": "lean4-phylo-network/vaniersel2014"
+  },
+  {
    "id": "vaniersel2014.6",
-   "type": "resolution",
+   "type": "partial_answer",
    "text": "Can a recoverable level-2 or tree-child network be reconstructed from its set of trinets in polynomial time?",
    "paper": "lean4-phylo-network/vaniersel2014"
   }
@@ -4683,6 +4707,14 @@
    "paper": "lean4-phylo-statistics/degnan2009-gene"
   }
  ],
+ "lean4-phylo-species-tree/best": [
+  {
+   "id": "liu2008.1",
+   "type": "extension",
+   "text": "Develop an algorithm that automatically finds the optimal number of species trees to sample when approximating the joint probability distribution of the gene trees in the first MCMC step of BEST.",
+   "paper": "lean4-phylo-species-tree/liu2008"
+  }
+ ],
  "lean4-phylo-species-tree/castles-pro": [
   {
    "id": "castles.7",
@@ -4719,6 +4751,14 @@
    "type": "partial_answer",
    "text": "Show that the ancestral-polymorphism (multi-tree) model is identifiable, i.e. that the data distribution is unique for all parameter combinations, on which the consistency of multi-tree ML rests.",
    "paper": "lean4-phylo-gene-tree/waddell2002"
+  }
+ ],
+ "lean4-phylo-species-tree/daskalakis2015": [
+  {
+   "id": "steel2013-identifying.4",
+   "type": "partial_answer",
+   "text": "Is the species tree identifiable from the probability distribution on gene trees under random LGT, regardless of the LGT rate?",
+   "paper": "lean4-phylo-species-tree/steel2013-identifying"
   }
  ],
  "lean4-phylo-species-tree/daskalakis2016": [
@@ -4829,18 +4869,10 @@
    "paper": "lean4-phylo-algebraic/sturmfels2005"
   }
  ],
- "lean4-phylo-species-tree/gorecki2012-simultaneous": [
-  {
-   "id": "gorecki2012-deep.2",
-   "type": "partial_answer",
-   "text": "Extend the algorithms to error correction in unrooted gene trees under the deep coalescence cost.",
-   "paper": "lean4-phylo-species-tree/gorecki2012-deep"
-  }
- ],
  "lean4-phylo-species-tree/gorecki2014": [
   {
    "id": "than2013.3",
-   "type": "resolution",
+   "type": "partial_answer",
    "text": "Find a formula for the maximum deep coalescence cost $m_t(T)$ of a fixed gene tree $T$ in the general case (it is known for caterpillar gene trees, with a lower bound from Lemma 12).",
    "paper": "lean4-phylo-species-tree/than2013"
   }
@@ -4907,14 +4939,6 @@
    "type": "partial_answer",
    "text": "What are the data requirements (numbers of genes) of coalescent-based species tree estimation, even when all genes are complete?",
    "paper": "lean4-phylo-statistics/nute2018"
-  }
- ],
- "lean4-phylo-species-tree/iglass": [
-  {
-   "id": "glass.1",
-   "type": "partial_answer",
-   "text": "Compare the relative effects of sampling more alleles per population versus more loci on the accuracy of GLASS reconstruction for small numbers of genes and alleles, where useful analytic expressions are hard to obtain (only the asymptotic saturation in alleles, Proposition 4, is settled).",
-   "paper": "lean4-phylo-species-tree/glass"
   }
  ],
  "lean4-phylo-species-tree/jansson2018": [
@@ -5043,6 +5067,20 @@
    "type": "partial_answer",
    "text": "Determine precisely how extreme (very long or very short) species tree branch lengths affect the number of gene trees needed to infer the rooted species tree reliably from unrooted gene trees.",
    "paper": "lean4-phylo-statistics/allman2011"
+  },
+  {
+   "id": "quintet-rooting.1",
+   "type": "extension",
+   "text": "Is Quintet Rooting a statistically consistent method for rooting species trees under the MSC, even for five-leaf trees? The authors conjecture that it is.",
+   "paper": "lean4-phylo-species-tree/quintet-rooting"
+  }
+ ],
+ "lean4-phylo-species-tree/quco": [
+  {
+   "id": "sayyari2016.3",
+   "type": "partial_answer",
+   "text": "Incorporate gene tree uncertainty into local posterior probabilities, for example by weighting each gene tree quartet around a branch by its SH-like support, bootstrap support or concordance.",
+   "paper": "lean4-phylo-species-tree/sayyari2016"
   }
  ],
  "lean4-phylo-species-tree/roch2013": [
@@ -5051,6 +5089,14 @@
    "type": "partial_answer",
    "text": "Is the species tree identifiable from the probability distribution on gene trees under random LGT, regardless of the LGT rate?",
    "paper": "lean4-phylo-species-tree/steel2013-identifying"
+  }
+ ],
+ "lean4-phylo-species-tree/schrempf2016": [
+  {
+   "id": "pomo.1",
+   "type": "resolution",
+   "text": "Make PoMo faster by reducing the dimension of its rate matrix or by implementing it in faster phylogenetic packages such as RAxML or IQ-TREE.",
+   "paper": "lean4-phylo-species-tree/pomo"
   }
  ],
  "lean4-phylo-species-tree/shekhar2018": [
@@ -5075,14 +5121,8 @@
  ],
  "lean4-phylo-species-tree/starbeast2": [
   {
-   "id": "bpp.2",
-   "type": "resolution",
-   "text": "Extend BPP's JC69 substitution model to GTR+G and relax the molecular clock, so that species trees can be estimated for distantly related species (BPP currently suits species with sequence divergence below 10%).",
-   "paper": "lean4-phylo-species-tree/bpp"
-  },
-  {
    "id": "rannala2017.3",
-   "type": "resolution",
+   "type": "partial_answer",
    "text": "Relax the molecular clock under the MSC by adapting relaxed-clock models so that a rate is assigned to each branch of the species tree for every locus, gene-tree branches in the same species sharing that rate.",
    "paper": "lean4-phylo-species-tree/rannala2017"
   }
@@ -5104,7 +5144,7 @@
  "lean4-phylo-species-tree/tabatabaee2026": [
   {
    "id": "castles.7",
-   "type": "partial_answer",
+   "type": "resolution",
    "text": "Explain why the overestimation bias of methods that ignore the coalescent (concatenation, FastME on average patristic distances) affects terminal branches more than internal branches.",
    "paper": "lean4-phylo-species-tree/castles"
   }
@@ -5169,6 +5209,14 @@
    "paper": "lean4-phylo-combinatorics/warnow2017"
   }
  ],
+ "lean4-phylo-species-tree/wastral": [
+  {
+   "id": "sayyari2016.3",
+   "type": "resolution",
+   "text": "Incorporate gene tree uncertainty into local posterior probabilities, for example by weighting each gene tree quartet around a branch by its SH-like support, bootstrap support or concordance.",
+   "paper": "lean4-phylo-species-tree/sayyari2016"
+  }
+ ],
  "lean4-phylo-species-tree/weighted-tree-qmc": [
   {
    "id": "tree-qmc.3",
@@ -5216,7 +5264,7 @@
  "lean4-phylo-species-tree/zheng2012": [
   {
    "id": "vernot2008.1",
-   "type": "resolution",
+   "type": "partial_answer",
    "text": "Is reconciling non-binary gene trees with non-binary species trees NP-complete (as its similarity to species tree reconstruction from many gene trees suggests), and what exact or approximation algorithms solve it?",
    "paper": "lean4-phylo-species-tree/vernot2008"
   }
@@ -5706,7 +5754,7 @@
   },
   {
    "id": "nakhleh2001.1",
-   "type": "resolution",
+   "type": "partial_answer",
    "text": "Is neighbor joining (NJ) absolute fast converging under the Jukes-Cantor and K2P+Gamma models, given that the only proven upper bound on its convergence rate is exponential?",
    "paper": "lean4-phylo-statistics/nakhleh2001"
   },
@@ -5832,7 +5880,7 @@
   },
   {
    "id": "daskalakis2006.3",
-   "type": "resolution",
+   "type": "partial_answer",
    "text": "What is the optimal edge-length threshold $g$ for (non-robust) phylogenetic reconstruction from $O(\\log n)$ characters under the Jukes–Cantor model, and is it the same as the critical value $g_{q=4}$ of the reconstruction problem for the $q = 4$ Potts model on the binary tree?",
    "paper": "lean4-phylo-statistics/daskalakis2006"
   },
@@ -5908,7 +5956,7 @@
   },
   {
    "id": "daskalakis2006.4",
-   "type": "resolution",
+   "type": "partial_answer",
    "text": "Find the critical value $g_{q=4}$ of the reconstruction problem for the four-state Potts model on the binary tree, a long-standing open problem restated by the authors.",
    "paper": "lean4-phylo-statistics/daskalakis2006"
   },
@@ -6022,7 +6070,7 @@
   },
   {
    "id": "daskalakis2006.3",
-   "type": "resolution",
+   "type": "partial_answer",
    "text": "What is the optimal edge-length threshold $g$ for (non-robust) phylogenetic reconstruction from $O(\\log n)$ characters under the Jukes–Cantor model, and is it the same as the critical value $g_{q=4}$ of the reconstruction problem for the $q = 4$ Potts model on the binary tree?",
    "paper": "lean4-phylo-statistics/daskalakis2006"
   },
@@ -6112,7 +6160,7 @@
   },
   {
    "id": "daskalakis2006.3",
-   "type": "resolution",
+   "type": "partial_answer",
    "text": "What is the optimal edge-length threshold $g$ for (non-robust) phylogenetic reconstruction from $O(\\log n)$ characters under the Jukes–Cantor model, and is it the same as the critical value $g_{q=4}$ of the reconstruction problem for the $q = 4$ Potts model on the binary tree?",
    "paper": "lean4-phylo-statistics/daskalakis2006"
   },
@@ -6227,6 +6275,12 @@
    "paper": "lean4-phylo-statistics/roch2015-robustness"
   },
   {
+   "id": "shekhar2018.4",
+   "type": "partial_answer",
+   "text": "Give a rigorous analysis of ASTRAL's data requirement in the presence of gene tree estimation error, accounting for gene tree inference requirements (heuristically a total of order $f^{-4}$).",
+   "paper": "lean4-phylo-species-tree/shekhar2018"
+  },
+  {
    "id": "warnow2017.10",
    "type": "resolution",
    "text": "Is fully partitioned maximum likelihood (all numeric parameters estimated independently per locus) statistically consistent or inconsistent under the multi-species coalescent?",
@@ -6245,14 +6299,6 @@
    "type": "resolution",
    "text": "Whether a rigorous proof can be given, independent of the true tree topology and the substitution model, that a wrong tree cannot reach the unconstrained maximum likelihood (the strict inequalities ℓ2 < ℓmax and ℓ3 < ℓmax), which the consistency proof of ML tree estimation needs.",
    "paper": "lean4-phylo-statistics/yang1994-statistical"
-  }
- ],
- "lean4-phylo-statistics/rosenberg2002": [
-  {
-   "id": "glass.1",
-   "type": "partial_answer",
-   "text": "Compare the relative effects of sampling more alleles per population versus more loci on the accuracy of GLASS reconstruction for small numbers of genes and alleles, where useful analytic expressions are hard to obtain (only the asymptotic saturation in alleles, Proposition 4, is settled).",
-   "paper": "lean4-phylo-species-tree/glass"
   }
  ],
  "lean4-phylo-statistics/scotland2015": [
