@@ -257,12 +257,15 @@ const leanHtml = (l, stages, made = "") => {
   return `${checksHtml(ext(l.url, "Lean"), stages, l.stages || {}, "Lean")}${credits && credits !== made ? `<p class="q-cred q-made">${credits}</p>` : ""}`;
 };
 
-// an answer under a question, hung on its number and led by how it bears on the question: the works
+// an answer under a question, led by how far it answers it, followed by the works
 // it rests on, each what it shows and then the work, a draft named as one; who made it; then a line
 // of its stages as mathematics, and a line for each Lean formalization
 function answerHtml(a, n) {
-  const works = (a.works || [])
-    .filter((w) => w && w.title)
+  const sources = (a.works || []).filter((w) => w && w.title);
+  const scope = a.scope && !sources.some((w) => w.shows === a.scope)
+    ? `<p class="q-shows q-scope">${rich(a.scope)}</p>`
+    : "";
+  const works = sources
     .map((w) => {
       const who = w.draft
         ? "draft"
@@ -278,7 +281,7 @@ function answerHtml(a, n) {
   const formal = lean.length
     ? lean.map((l) => leanHtml(l, STAGES.lean, credits)).join("")
     : '<p class="q-row q-none"><span class="q-k">Lean</span><span>not formalized</span></p>';
-  return `<li class="q-ans"><span class="q-an">${n}</span><div class="q-ab">${BEARS[a.relation] ? `<p class="q-rel">${BEARS[a.relation]}</p>` : ""}${made}<div class="q-lines">${paper}${formal}</div></div></li>`;
+  return `<li class="q-ans"><span class="q-an">${n}</span><div class="q-ab">${BEARS[a.relation] ? `<p class="q-rel">${BEARS[a.relation]}</p>` : ""}${scope}${made}<div class="q-lines">${paper}${formal}</div></div></li>`;
 }
 
 // what has happened to a question since: its status when it is not open, what is known now, and

@@ -20,6 +20,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -53,6 +54,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -93,6 +95,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -133,6 +136,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -175,6 +179,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -238,6 +243,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -282,6 +288,7 @@
     },
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -340,6 +347,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -384,6 +392,7 @@
     },
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -406,29 +415,65 @@
    "tag": "problem",
    "state": "solved",
    "at": "Section 5 (Invariants), pp. 211–212",
-   "answer": "The Evans-Speed conjecture was proved by Evans and Zhou: for the Kimura models the number of algebraically independent invariants equals the number of variables minus the parameter count; the canonical invariants of group-based models number exactly the codimension of the model.",
+   "answer": "The lattice calculation verifies the proposed complementary count of independent parameters and invariants for the original nucleotide models. This concerns algebraic independence, which differs from generating the entire ideal.",
    "by": [
     {
      "relation": "resolution",
+     "scope": "This verifies the requested count for the original nucleotide models and arbitrary trees in the source convention. Counting independent relations is distinct from generating the full ideal.",
      "publication": "published",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Constructing and Counting Phylogenetic Invariants",
        "url": "https://doi.org/10.1089/cmb.1998.5.713",
        "authors": "Steven N. Evans, Xiaowen Zhou",
        "year": "1998",
-       "shows": "Verifies the Evans-Speed conjecture that the size of a minimal generating set of algebraically independent invariants of the Kimura 3-parameter, 2-parameter and Jukes-Cantor models is given by the degrees-of-freedom count ($4^m - 3n$ for the Kimura 3-parameter model with arbitrary root distribution on a tree with $m$ leaves and $n$ vertices), with an algorithm to construct it."
-      },
+       "shows": "Evans and Zhou count algebraically independent invariants by exponent-relation lattice rank, and verify the complementary parameter-count formula for the Kimura three- and two-parameter and Jukes–Cantor models."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. This verifies the requested count for the original nucleotide models and arbitrary trees in the source convention. Counting independent relations is distinct from generating the full ideal.",
+        "evidence": ["https://doi.org/10.1006/aama.1993.1011", "https://doi.org/10.1089/cmb.1998.5.713"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "The toric description explains the count directly in the covered coordinates. It is not in itself the full statement for all the original model conventions.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
       {
        "title": "Toric Ideals of Phylogenetic Invariants",
        "url": "https://doi.org/10.1089/cmb.2005.12.204",
        "authors": "Sturmfels, Sullivant",
        "year": "2005",
-       "shows": "In Fourier coordinates the ideal of invariants of a group-based model is toric; for any binary tree it gives explicit generating sets that are Groebner bases (degree 2 for the binary Jukes-Cantor model, degrees 1-4 for Kimura 2-parameter, 2-4 for Kimura 3-parameter), and shows that the canonical invariants of Szekely et al. form a lattice basis whose number equals the codimension of the model."
+       "shows": "The group-based Fourier parameterization is monomial, which relates codimension to the rank of the exponent-relation lattice."
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The toric description explains the count directly in the covered coordinates. It is not in itself the full statement for all the original model conventions.",
+        "evidence": ["https://doi.org/10.1006/aama.1993.1011", "https://doi.org/10.1089/cmb.2005.12.204"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -448,22 +493,36 @@
    "tag": "problem",
    "state": "solved",
    "at": "Section 1 (Introduction), p. 356; the counts are checked in Section 7, pp. 370–376",
-   "answer": "Proved: Evans and Zhou verified that the size of a minimal generating set of algebraically independent invariants equals the degrees-of-freedom count for the Kimura 3-parameter, 2-parameter and Jukes-Cantor models on any tree ($4^m - 3n$ for the 3-parameter model with arbitrary root distribution).",
+   "answer": "The lattice calculation verifies the proposed complementary count of independent parameters and invariants for the original nucleotide models. This concerns algebraic independence, which differs from generating the entire ideal.",
    "by": [
     {
      "relation": "resolution",
+     "scope": "This verifies the requested count for the original nucleotide models and arbitrary trees in the source convention. Counting independent relations is distinct from generating the full ideal.",
      "publication": "published",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Constructing and Counting Phylogenetic Invariants",
        "url": "https://doi.org/10.1089/cmb.1998.5.713",
        "authors": "Steven N. Evans, Xiaowen Zhou",
        "year": "1998",
-       "shows": "Verifies the Evans-Speed conjecture that the size of a minimal generating set of algebraically independent invariants of the Kimura 3-parameter, 2-parameter and Jukes-Cantor models is given by the degrees-of-freedom count ($4^m - 3n$ for the Kimura 3-parameter model with arbitrary root distribution on a tree with $m$ leaves and $n$ vertices), with an algorithm to construct it."
+       "shows": "Evans and Zhou count algebraically independent invariants by exponent-relation lattice rank, and verify the complementary parameter-count formula for the Kimura three- and two-parameter and Jukes–Cantor models."
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. This verifies the requested count for the original nucleotide models and arbitrary trees in the source convention. Counting independent relations is distinct from generating the full ideal.",
+        "evidence": ["https://doi.org/10.1214/aos/1176349030", "https://doi.org/10.1089/cmb.1998.5.713"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   }
@@ -496,6 +555,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -540,6 +600,7 @@
     },
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -581,6 +642,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -614,6 +676,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -647,6 +710,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -709,6 +773,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -749,6 +814,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -798,6 +864,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -824,6 +891,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -857,6 +925,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -934,6 +1003,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -958,36 +1028,94 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 2 (Phylogenetic models and invariants), p. 120; see also Section 1, p. 116",
-   "answer": "The ideal of any tree is generated by flattening ideals built from those of star trees, so everything reduces to the 3-leaf tree; the full ideal is explicit for 2 and 3 states, and for 4 states only set-theoretic defining polynomials are known, the ideal generators (salmon problem) remaining open.",
+   "answer": "The general Markov ideal reduces to ideals of vertex stars. Full generators are known on trivalent trees for two states and on the three-state tripod. The four-state equations specify its zero set, and a full ideal-generating set remains open.",
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "This supplies the full list in the two-state case. The set-theoretic vertex result for arbitrary state counts has a different scope.",
      "publication": "published",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Phylogenetic Ideals and Varieties for the General Markov Model",
        "url": "https://doi.org/10.1016/j.aam.2006.10.002",
        "authors": "Allman, Rhodes",
        "year": "2008",
-       "shows": "Determines the full ideal of invariants of the 2-state general Markov model on any trivalent tree, and for k states builds explicit polynomials defining the variety of any n-taxon tree set-theoretically from a defining set for the 3-leaf tree."
-      },
-      {
-       "title": "On the ideals of equivariant tree models",
-       "url": "https://doi.org/10.1007/s00208-008-0320-6",
-       "authors": "Jan Draisma, Jochen Kuttler",
-       "year": "2009",
-       "shows": "Shows that the full ideal of an equivariant tree model (general Markov model included) on any tree is determined by the ideals for star trees and is generated by the ideals of its flattenings at vertices."
-      },
+       "shows": "For the two-state model on a trivalent tree, three-by-three edge-flattening minors generate the phylogenetic ideal."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. This supplies the full list in the two-state case. The set-theoretic vertex result for arbitrary state counts has a different scope.",
+        "evidence": ["https://doi.org/10.1016/j.mbs.2003.08.004", "https://doi.org/10.1016/j.aam.2006.10.002"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "The zero set is characterized. The question asks for generators of the ideal, which is stronger.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
       {
        "title": "A proof of the set-theoretic version of the salmon conjecture",
        "url": "https://doi.org/10.1016/j.jalgebra.2012.01.017",
        "authors": "Shmuel Friedland, Elizabeth Gross",
        "year": "2012",
-       "shows": "Proves that the 4x4x4 tensors of border rank at most 4 (the 3-leaf variety of the 4-state general Markov model) are the zero set of explicit polynomials of degrees 5, 6 and 9; whether these generate the ideal is still open."
+       "shows": "Explicit polynomials of degrees five, six and nine cut out the four-state tripod variety set-theoretically."
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The zero set is characterized. The question asks for generators of the ideal, which is stronger.",
+        "evidence": ["https://doi.org/10.1016/j.mbs.2003.08.004", "https://doi.org/10.1016/j.jalgebra.2012.01.017"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "The result gives the ideal-theoretic reduction for any tree, leaving explicit generators for the star ideals to be supplied.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "On the ideals of equivariant tree models",
+       "url": "https://doi.org/10.1007/s00208-008-0320-6",
+       "authors": "Jan Draisma, Jochen Kuttler",
+       "year": "2009",
+       "shows": "The ideal of an equivariant tree model is the sum of the ideals pulled back from its vertex flattenings. The trivial state action gives the general Markov model."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The result gives the ideal-theoretic reduction for any tree, leaving explicit generators for the star ideals to be supplied.",
+        "evidence": ["https://doi.org/10.1016/j.mbs.2003.08.004", "https://doi.org/10.1007/s00208-008-0320-6"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -1003,24 +1131,38 @@
    "text": "Can Corollary 6 (the 3-taxon strong set of commutation invariants off the common singular locus, proved for $\\kappa \\le 4$) be extended by a different proof to more than four states?",
    "kind": "theoretical",
    "tag": "problem",
-   "state": "partial",
+   "state": "solved",
    "at": "Remark 4, end of Section 6, p. 131",
-   "answer": "This points to a negative answer for 5 states: a tensor that is generic in all three directions and satisfies Strassen's commutation equations (the degree-(k+1) commutation invariants) but has border rank 6 lies off the common singular locus yet outside the 5-state 3-leaf variety. No paper states the conclusion in terms of Corollary 6.",
+   "answer": "The commutation equations fail to characterize the larger tripod variety. A normalized five-state tensor of border rank six satisfies the equations in all three directions and has an invertible summed slice in one direction.",
    "by": [
     {
-     "relation": "partial_answer",
+     "relation": "resolution",
+     "scope": "The tensor is outside the five-state tripod variety and off the common singular locus, so the original strong-set assertion fails in five states.",
      "publication": "published",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Abelian tensors",
        "url": "https://doi.org/10.1016/j.matpur.2016.11.004",
        "authors": "J. M. Landsberg, Mateusz Michalek",
        "year": "2017",
-       "shows": "Gives a concise 5x5x5 tensor that is generic in all three directions and satisfies Strassen's commutation equations but has border rank 6, and shows that on such tensors the Strassen equations of the three directions have the same zero set."
+       "shows": "Proposition 5.1 gives the explicit tensor and border rank six. Substitution into the original three sets of adjugate equations gives the normalized counterexample."
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The tensor is outside the five-state tripod variety and off the common singular locus, so the original strong-set assertion fails in five states.",
+        "evidence": ["https://doi.org/10.1016/j.mbs.2003.08.004", "https://doi.org/10.1016/j.matpur.2016.11.004"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -1031,29 +1173,65 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 8, opening paragraph, p. 136",
-   "answer": "For any number of taxa, explicit polynomials defining the general Markov variety set-theoretically are built from a defining set for the 3-leaf tree; they are known for 2 and 3 states and, with the set-theoretic salmon theorem, for 4 states. These are flattening-based sets rather than an n-taxon version of the commutation-invariant results themselves.",
+   "answer": "Vertex flattenings propagate set-theoretic tripod equations to larger trees. In four states the required tripod equations are explicit. An analogue using only the original commutation equations on their proposed open domain remains separate.",
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "This supplies the tripod equations used in the set-theoretic reduction for four states. The larger-tree claim combines it with the vertex-flattening theorem.",
      "publication": "published",
-     "check": "unchecked",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "A proof of the set-theoretic version of the salmon conjecture",
+       "url": "https://doi.org/10.1016/j.jalgebra.2012.01.017",
+       "authors": "Shmuel Friedland, Elizabeth Gross",
+       "year": "2012",
+       "shows": "Explicit polynomials of degrees five, six and nine cut out the four-state tripod variety set-theoretically."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. This supplies the tripod equations used in the set-theoretic reduction for four states. The larger-tree claim combines it with the vertex-flattening theorem.",
+        "evidence": ["https://doi.org/10.1016/j.mbs.2003.08.004", "https://doi.org/10.1016/j.jalgebra.2012.01.017"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "The result provides a way to lift defining equations to larger trees. It does not show that the original commutation invariants alone are sufficient off their proposed singular set.",
+     "publication": "published",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Phylogenetic Ideals and Varieties for the General Markov Model",
        "url": "https://doi.org/10.1016/j.aam.2006.10.002",
        "authors": "Allman, Rhodes",
        "year": "2008",
-       "shows": "Determines the full ideal of invariants of the 2-state general Markov model on any trivalent tree, and for k states builds explicit polynomials defining the variety of any n-taxon tree set-theoretically from a defining set for the 3-leaf tree."
-      },
-      {
-       "title": "A proof of the set-theoretic version of the salmon conjecture",
-       "url": "https://doi.org/10.1016/j.jalgebra.2012.01.017",
-       "authors": "Shmuel Friedland, Elizabeth Gross",
-       "year": "2012",
-       "shows": "Proves that the 4x4x4 tensors of border rank at most 4 (the 3-leaf variety of the 4-state general Markov model) are the zero set of explicit polynomials of degrees 5, 6 and 9; whether these generate the ideal is still open."
+       "shows": "The vanishing conditions for the tripod model propagate to the general Markov variety of a trivalent tree through vertex flattenings."
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The result provides a way to lift defining equations to larger trees. It does not show that the original commutation invariants alone are sufficient off their proposed singular set.",
+        "evidence": ["https://doi.org/10.1016/j.mbs.2003.08.004", "https://doi.org/10.1016/j.aam.2006.10.002"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -1064,29 +1242,65 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 9 (Some cautionary examples), last paragraph, p. 142",
-   "answer": "Explicit inequalities are known that, with the invariants, characterize the distributions from stochastic parameters: completely for 2 states, and for k states when the parameters are nonsingular; the image of singular parameters for 3 or more states is not described.",
+   "answer": "Nonsingular general Markov images have explicit conditions, including stochastic inequalities. The binary stochastic model also has a description through singular strata. General higher-state singular images remain open in these results.",
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "The binary description covers the degeneracies in that state count. It does not extend automatically to higher states.",
      "publication": "published",
-     "check": "unchecked",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Implicit inequality constraints in a binary tree model",
+       "url": "https://doi.org/10.1214/11-EJS640",
+       "authors": "Piotr Zwiernik, Jim Q. Smith",
+       "year": "2011",
+       "shows": "Polynomial equalities and inequalities give the full binary stochastic latent-tree model, including degenerate cases."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The binary description covers the degeneracies in that state count. It does not extend automatically to higher states.",
+        "evidence": ["https://doi.org/10.1016/j.mbs.2003.08.004", "https://doi.org/10.1214/11-EJS640"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "The conditions supplement the polynomial equations and nonnegativity in the nonsingular setting. They leave singular higher-state stochastic parameters outside the theorem.",
+     "publication": "published",
+     "check": "independently_checked",
      "works": [
       {
        "title": "A Semialgebraic Description of the General Markov Model on Phylogenetic Trees",
        "url": "https://doi.org/10.1137/120901568",
        "authors": "Allman, Rhodes, Taylor",
        "year": "2014",
-       "shows": "Gives explicit equalities and inequalities (hyperdeterminant analogues and positive semidefiniteness of derived quadratic forms) that characterize the distributions arising from stochastic nonsingular parameters of the $k$-state general Markov model on any tree, and the full image for $k = 2$ on the 3-leaf tree."
-      },
-      {
-       "title": "Implicit inequality constraints in a binary tree model",
-       "url": "https://doi.org/10.1214/11-EJS640",
-       "authors": "Piotr Zwiernik, Jim Q. Smith",
-       "year": "2011",
-       "shows": "Gives the full description, by polynomial equations and inequalities, of the binary latent tree (2-state general Markov) model on any tree."
+       "shows": "Explicit equalities and inequalities characterize nonsingular stochastic general Markov parameters on a tree. Corresponding conditions distinguish real and complex nonsingular images."
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The conditions supplement the polynomial equations and nonnegativity in the nonsingular setting. They leave singular higher-state stochastic parameters outside the theorem.",
+        "evidence": ["https://doi.org/10.1016/j.mbs.2003.08.004", "https://doi.org/10.1137/120901568"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   }
@@ -1140,6 +1354,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -1189,6 +1404,7 @@
     },
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -1211,17 +1427,18 @@
    "tag": "problem",
    "state": "claimed",
    "at": "Abstract; Section 1, p. 149; end of Section 2, p. 151",
-   "answer": "Uncompiled source-reviewed draft claims a uniform affirmative answer for every $n \\ge 3$: the fully observed homogeneous binary broom model has $2(n-2)$ distinct obstructed degree-$n$ multidegrees, requiring at least that many degree-$n$ generators. Complete fibers and low-degree move-chain obstructions include original duplicate variables. Lean drafts the combinatorial theorem; the classical Markov-basis/toric-ideal bridge is cited background. The $n=2$ ideal is zero.",
+   "answer": "A draft on GitHub constructs rooted brooms whose toric ideals require generators of degree at least the number of vertices.",
    "by": [
     {
      "relation": "resolution",
+     "scope": "The disconnected fibres give the requested lower bound on ideal-generator degree through the Markov basis criterion. The argument retains duplicate-column moves in the original variables.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "Linear many forced degree-n generators for homogeneous binary broom models",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/eriksson2004.4-broom-toric-degree",
-       "shows": "Lean verifies the classification of explicit complete fibers of the fully observed homogeneous binary model on a root-child-star tree with n vertices. It proves that moves below degree n cannot connect these fibers, retains all original state variables in a collapse argument, and gives 2(n-2) distinct obstructed grades. The draft paper obtains the toric-generator consequences through the cited classical Markov-basis theorem, which is not formalized here.",
+       "shows": "For every rooted broom with $n\\geq3$ vertices, explicit degree-$n$ fibres cannot be connected by moves of smaller degree in the original fully observed binary homogeneous model.",
        "draft": true
       }
      ],
@@ -1265,7 +1482,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The disconnected fibres give the requested lower bound on ideal-generator degree through the Markov basis criterion. The argument retains duplicate-column moves in the original variables.",
+        "evidence": ["https://doi.org/10.1145/1005285.1005308", "https://github.com/vltanh/phylogenetics-open-questions/blob/5ddf13e16ccc8c2f23bb2d396c410b3ef8f3a940/answers/packages/eriksson2004.4-broom-toric-degree/docs/paper.tex"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -1276,17 +1506,18 @@
    "tag": "problem",
    "state": "claimed",
    "at": "Section 3 (Polytopes), Conjecture 4, p. 153; stated in the abstract",
-   "answer": "Negative answer to the source uniform bound: for every $k \\ge 1$, a literal binary tree with $30k^2 + 42k - 1$ vertices has at least $k + 1$ exposed Viterbi-polytope vertices in the original four-independent-transition-parameter model. Unpublished result remains claimed.",
+   "answer": "A draft on GitHub disproves a uniform vertex bound for Viterbi polytopes of binary trees.",
    "by": [
     {
      "relation": "resolution",
+     "scope": "The family refutes a vertex bound independent of tree size for binary trees in the original parameterization.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "Binary Viterbi polytopes have unboundedly many vertices",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/eriksson2004.5-binary-viterbi-unbounded",
-       "shows": "Kernel-checked Lean formalization disproving Eriksson (2004), Conjecture 4. For every $k \\ge 1$, an explicit rooted full binary tree with $30k^2 + 42k - 1$ vertices has at least $k+1$ distinct exposed vertices in the four-parameter fully observed binary homogeneous Viterbi polytope. The development includes literal labelings, exact support recurrences, insulated gadgets, the root correction, a finite penalty exposing the profiles in the full polytope, and membership in Mathlib real convex-hull extremePoints.",
+       "shows": "For every $k\\geq1$, a rooted full binary tree with $30k^2+42k-1$ vertices has at least $k+1$ exposed vertices in its fully observed homogeneous binary Viterbi polytope.",
        "draft": true
       }
      ],
@@ -1320,7 +1551,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The family refutes a vertex bound independent of tree size for binary trees in the original parameterization.",
+        "evidence": ["https://doi.org/10.1145/1005285.1005308", "https://github.com/vltanh/phylogenetics-open-questions/blob/5ddf13e16ccc8c2f23bb2d396c410b3ef8f3a940/answers/packages/eriksson2004.5-binary-viterbi-unbounded/docs/paper.tex"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -1331,16 +1575,18 @@
    "tag": "direction",
    "state": "partial",
    "at": "Section 1 (Introduction), p. 150",
+   "answer": "A draft on GitHub characterizes which binary edge matrices can be approximated by hidden subdivisions with one shared stochastic matrix. The general Markov case remains open.",
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "The classification concerns hidden subdivisions with a shared normalized binary transition matrix. Higher state counts and the source's relaxation of row sums require separate analysis.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "The exact reach of homogeneous binary edge subdivision",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/eriksson2004.6-subdivision-closure",
-       "shows": "Source-reviewed, uncompiled Lean proof draft giving the exact uniform closure of families of positive integer powers of one binary stochastic matrix. The criterion has a common stationary parameter and three cases: nonnegative determinants, symmetric stationary law with arbitrary admissible determinants, or zero and exact powers of one admissible negative eigenvalue. It includes constructive geometric/parity approximation, literal hidden path sums, a whole-tree total-variation error budget, positive-parent fully observed distribution necessity, and a positive commuting three-vertex obstruction.",
+       "shows": "The draft characterizes the uniform closure of families of positive integer powers of one binary stochastic matrix. It gives hidden-subdivision realizations, a whole-tree approximation bound and an explicit binary obstruction.",
        "draft": true
       }
      ],
@@ -1374,7 +1620,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The classification concerns hidden subdivisions with a shared normalized binary transition matrix. Higher state counts and the source's relaxation of row sums require separate analysis.",
+        "evidence": ["https://doi.org/10.1145/1005285.1005308", "https://github.com/vltanh/phylogenetics-open-questions/blob/5ddf13e16ccc8c2f23bb2d396c410b3ef8f3a940/answers/packages/eriksson2004.6-subdivision-closure/docs/paper.tex"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -1398,6 +1657,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -1448,29 +1708,65 @@
    "tag": "problem",
    "state": "solved",
    "at": "Section 5, Conjecture 30, p. 220",
-   "answer": "The ideals of the Kimura 3-parameter model on every tree are generated in degree at most four, and degree four is needed.",
+   "answer": "The Kimura three-parameter group has phylogenetic complexity exactly four. The full homogeneous ideal theorem strengthens an earlier scheme-theoretic degree bound.",
    "by": [
     {
      "relation": "resolution",
+     "scope": "The exact value four resolves Conjecture 30.",
      "publication": "published",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Phylogenetic complexity of the Kimura 3-parameter model",
        "url": "https://doi.org/10.1016/j.aim.2018.11.021",
        "authors": "Mateusz Michałek, Emanuele Ventura",
        "year": "2019",
-       "shows": "Proves that the phylogenetic complexity of the Kimura 3-parameter group Z2 x Z2 equals four, confirming Conjecture 30."
-      },
+       "shows": "The full ideal in the Kimura three-parameter model is generated in degree at most four on every tree, and the known degree-four obstruction makes the bound sharp."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The exact value four resolves Conjecture 30.",
+        "evidence": ["https://doi.org/10.1089/cmb.2005.12.204", "https://doi.org/10.1016/j.aim.2018.11.021"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "This was a scheme-theoretic bound. The subsequent homogeneous ideal theorem establishes the stronger generation assertion.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
       {
        "title": "Constructive degree bounds for group-based models",
        "url": "https://doi.org/10.1016/j.jcta.2013.06.003",
        "authors": "Mateusz Michałek",
        "year": "2013",
-       "shows": "Earlier proved the scheme-theoretic version: degree-4 invariants define the projective scheme for every tree."
+       "shows": "In degree at most four the indicated invariants define the Kimura three-parameter projective scheme."
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. This was a scheme-theoretic bound. The subsequent homogeneous ideal theorem establishes the stronger generation assertion.",
+        "evidence": ["https://doi.org/10.1089/cmb.2005.12.204", "https://doi.org/10.1016/j.jcta.2013.06.003"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -1481,17 +1777,18 @@
    "tag": "problem",
    "state": "claimed",
    "at": "Section 6.5 (Kimura 2-parameter model), p. 224",
-   "answer": "A draft on GitHub describes the full augmented-tree Kimura two-parameter labeling image by local rules, determines its shape-independent count in closed form, and counts all group-state lifts with or without a fixed stem value.",
+   "answer": "A draft on GitHub determines exactly which Kimura two-parameter edge labelings are consistent and counts their realizations.",
    "by": [
     {
      "relation": "resolution",
+     "scope": "The criterion handles every labeling in the original image problem for binary trees. The count and fibre formulas refine that characterization.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "Consistent Kimura two-parameter labelings",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/sturmfels2005.4-k2p-consistent-labelings",
-       "shows": "Exact local characterization of the actual leaf-group-sum image; a binary-tree-shape-independent count $((2+\\sqrt{2})^n+(2-\\sqrt{2})^n)/4$ for $n$ unrooted leaves; and all fibre sizes $2^{J+\\epsilon}$, with prescribed-stem counts. All 13 targets passed the pinned Lean build, enforcing axiom audit and sandboxed default-kernel Comparator.",
+       "shows": "A local feasibility test and a constructive group-label lift determine the full K2P labeling image on a binary tree. Its size is $((2+\\sqrt2)^n+(2-\\sqrt2)^n)/4$ for $n$ unrooted leaves, and the proof gives all fibre sizes.",
        "draft": true
       }
      ],
@@ -1525,7 +1822,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The criterion handles every labeling in the original image problem for binary trees. The count and fibre formulas refine that characterization.",
+        "evidence": ["https://doi.org/10.1089/cmb.2005.12.204", "https://github.com/vltanh/phylogenetics-open-questions/blob/5ddf13e16ccc8c2f23bb2d396c410b3ef8f3a940/answers/packages/sturmfels2005.4-k2p-consistent-labelings/docs/paper.tex"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -1536,36 +1846,94 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 8 (Conclusion), p. 227",
-   "answer": "Tests based only on vanishing polynomials now exist for rank (flattening) invariants of quartets and, in general statistical form, for polynomial constraints on U-estimable parameters, but no general test based on the full set of phylogenetic invariants of a tree model is established.",
+   "answer": "Rank constraints on quartet flattenings have calibrated tests, and incomplete U-statistics give a general framework for testing groups of polynomial constraints. Choosing and calibrating a complete family for arbitrary stochastic tree models remains open in these results.",
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "This provides tools for collections of invariants, including latent-tree examples, without choosing or exhausting all constraints for every phylogenetic model.",
      "publication": "published",
-     "check": "unchecked",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Testing many constraints in possibly irregular models using incomplete U-statistics",
+       "url": "https://doi.org/10.1093/jrsssb/qkae022",
+       "authors": "Nils Sturma, Mathias Drton, Dennis Leung",
+       "year": "2024",
+       "shows": "The framework estimates polynomial constraints with incomplete U-statistics and calibrates a collection of them by bootstrap, with results covering certain singular settings."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. This provides tools for collections of invariants, including latent-tree examples, without choosing or exhausting all constraints for every phylogenetic model.",
+        "evidence": ["https://doi.org/10.1089/cmb.2005.12.204", "https://doi.org/10.1093/jrsssb/qkae022"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "The calibration concerns quartet rank conditions. It leaves full-model tests in general settings outside the method.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Hypothesis testing with rank conditions in phylogenetics",
+       "url": "https://doi.org/10.3389/fgene.2021.664357",
+       "authors": "Colby Long, Laura Kubatko",
+       "year": "2021",
+       "shows": "The method measures departure from the flattening rank constraint using its singular values and evaluates the resulting quartet test."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The calibration concerns quartet rank conditions. It leaves full-model tests in general settings outside the method.",
+        "evidence": ["https://doi.org/10.1089/cmb.2005.12.204", "https://doi.org/10.3389/fgene.2021.664357"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "The tests calibrate particular rank-based invariants. They do not cover arbitrary model ideals or stochastic inequalities.",
+     "publication": "published",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Hypothesis tests for phylogenetic quartets, with applications to coalescent-based species tree inference",
        "url": "https://doi.org/10.1016/j.jtbi.2016.08.013",
        "authors": "Gaither, Kubatko",
        "year": "2016",
-       "shows": "Builds formal hypothesis tests for quartet trees from flattening matrices, whose rank conditions are phylogenetic invariants, with derived null distributions."
-      },
-      {
-       "title": "Hypothesis testing with rank conditions in phylogenetics",
-       "url": "https://doi.org/10.3389/fgene.2021.664357",
-       "authors": "Colby Long, Laura Kubatko",
-       "year": "2021",
-       "shows": "Studies the SVD score of the flattening (a measure of how far the rank-invariants are from vanishing) as a test statistic for whether data come from a given quartet tree."
-      },
-      {
-       "title": "Testing many constraints in possibly irregular models using incomplete U-statistics",
-       "url": "https://doi.org/10.1093/jrsssb/qkae022",
-       "authors": "Nils Sturma, Mathias Drton, Dennis Leung",
-       "year": "2024",
-       "shows": "Gives a general test of hypotheses defined by many polynomial constraints, estimated by incomplete U-statistics with bootstrap critical values, valid at singularities, applied to latent tree models."
+       "shows": "The paper develops hypothesis tests for quartet splits using flattening matrices and derives null distributions in the specified settings."
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The tests calibrate particular rank-based invariants. They do not cover arbitrary model ideals or stochastic inequalities.",
+        "evidence": ["https://doi.org/10.1089/cmb.2005.12.204", "https://doi.org/10.1016/j.jtbi.2016.08.013"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -1592,22 +1960,36 @@
    "tag": "problem",
    "state": "solved",
    "at": "Section 4 (Flattenings and phylogenetic invariants), Conjecture 5, p. 136; announced in Section 1, p. 129",
-   "answer": "For every number of states and every tree, the general Markov phylogenetic ideal is generated by the ideals of the vertex flattenings.",
+   "answer": "Draisma and Kuttler prove that the sum of the vertex-flattening ideals is the full tree ideal. The theorem includes binary general Markov trees with any state count.",
    "by": [
     {
      "relation": "resolution",
+     "scope": "This is the exact ideal equality of Conjecture 5, specialized to trivalent trees and the trivial action.",
      "publication": "published",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "On the ideals of equivariant tree models",
        "url": "https://doi.org/10.1007/s00208-008-0320-6",
        "authors": "Jan Draisma, Jochen Kuttler",
        "year": "2009",
-       "shows": "Theorem 1.7 proves that for any (equivariant, including general Markov) tree model the ideal of the tree is the sum of the ideals of its flattenings at vertices; the authors note this is Conjecture 5 of Allman and Rhodes."
+       "shows": "The ideal of an equivariant tree model is the sum of the ideals pulled back from its vertex flattenings. The trivial state action gives the general Markov model."
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. This is the exact ideal equality of Conjecture 5, specialized to trivalent trees and the trivial action.",
+        "evidence": ["https://doi.org/10.1016/j.aam.2006.10.002", "https://doi.org/10.1007/s00208-008-0320-6"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -1618,22 +2000,36 @@
    "tag": "problem",
    "state": "solved",
    "at": "Section 4, after Conjecture 5, p. 136",
-   "answer": "The vertex-flattening description of the ideal holds for non-binary trees as well, for every number of states.",
+   "answer": "The vertex-flattening ideal theorem holds for nonbinary trees, using stars with the actual valences of the internal vertices.",
    "by": [
     {
      "relation": "resolution",
+     "scope": "Nonbinary trees are covered directly for every state count after specializing to the trivial action.",
      "publication": "published",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "On the ideals of equivariant tree models",
        "url": "https://doi.org/10.1007/s00208-008-0320-6",
        "authors": "Jan Draisma, Jochen Kuttler",
        "year": "2009",
-       "shows": "Theorem 1.7 holds for arbitrary trees, with flattenings at vertices of any valency, so it covers the non-binary extension of Conjecture 5 for every number of states."
+       "shows": "The sum of the pulled-back star ideals equals the full equivariant tree-model ideal, including higher-valence vertex stars."
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. Nonbinary trees are covered directly for every state count after specializing to the trivial action.",
+        "evidence": ["https://doi.org/10.1016/j.aam.2006.10.002", "https://doi.org/10.1007/s00208-008-0320-6"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -1644,36 +2040,65 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 6 (Models on star trees), p. 139; Section 1, p. 129; Section 7, p. 145",
-   "answer": "For 4 states the 3-taxon variety is cut out set-theoretically by known polynomials of degrees 5, 6 and 9; for 5 states defining equations are known only for its concise tensors, for 6 states only for its concise 1*-generic tensors, and for more states no defining set is known.",
+   "answer": "Four states admit explicit set-theoretic tripod equations. In five states there are explicit equations on the concise locus, with further results under additional hypotheses. The unrestricted all-state question remains open in these results.",
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "The theorem covers a specified higher-state locus. It is not an unrestricted solution for every state count.",
      "publication": "published",
-     "check": "unchecked",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Concise tensors of minimal border rank",
+       "url": "https://doi.org/10.1007/s00208-023-02569-y",
+       "authors": "Joachim Jelisiejew, J. M. Landsberg, Arpan Pal",
+       "year": "2023",
+       "shows": "The minimal-border-rank equations characterize membership for concise five-by-five-by-five tensors. Other sizes require additional hypotheses in the paper."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The theorem covers a specified higher-state locus. It is not an unrestricted solution for every state count.",
+        "evidence": ["https://doi.org/10.1016/j.aam.2006.10.002", "https://doi.org/10.1007/s00208-023-02569-y"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "This resolves the four-state subproblem. It does not give a uniform defining family for larger state counts.",
+     "publication": "published",
+     "check": "independently_checked",
      "works": [
       {
        "title": "A proof of the set-theoretic version of the salmon conjecture",
        "url": "https://doi.org/10.1016/j.jalgebra.2012.01.017",
        "authors": "Shmuel Friedland, Elizabeth Gross",
        "year": "2012",
-       "shows": "Proves that the 4x4x4 tensors of border rank at most 4 (the 4-state 3-taxon variety) are cut out set-theoretically by explicit polynomials of degrees 5, 6 and 9."
-      },
-      {
-       "title": "Toward a salmon conjecture",
-       "url": "https://doi.org/10.1080/10586458.2011.576539",
-       "authors": "Daniel J. Bates, Luke Oeding",
-       "year": "2011",
-       "shows": "Shows numerically, together with Landsberg-Manivel, that degree 5, 6 and 9 polynomials define the 4-state 3-taxon variety set-theoretically."
-      },
-      {
-       "title": "Concise tensors of minimal border rank",
-       "url": "https://doi.org/10.1007/s00208-023-02569-y",
-       "authors": "Joachim Jelisiejew, J. M. Landsberg, Arpan Pal",
-       "year": "2023",
-       "shows": "Determines defining equations for the concise tensors of minimal border rank in $\\mathbb{C}^5 \\times \\mathbb{C}^5 \\times \\mathbb{C}^5$, the concise part of the 5-state 3-taxon variety."
+       "shows": "Explicit polynomials of degrees five, six and nine cut out the four-state tripod variety set-theoretically."
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. This resolves the four-state subproblem. It does not give a uniform defining family for larger state counts.",
+        "evidence": ["https://doi.org/10.1016/j.aam.2006.10.002", "https://doi.org/10.1016/j.jalgebra.2012.01.017"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -1684,22 +2109,36 @@
    "tag": "problem",
    "state": "solved",
    "at": "Section 6 (Models on star trees), Conjecture 16, p. 144",
-   "answer": "The ideal of the hidden naive Bayes model with a binary hidden variable and binary observed variables is generated by the 3x3 minors of flattenings, for any number of observed variables.",
+   "answer": "Raicu proves that the second secant of the Segre variety has ideal generated by three-by-three flattening minors. This gives the requested binary hidden naive Bayes ideal.",
    "by": [
     {
      "relation": "resolution",
+     "scope": "With two hidden states and binary observed variables, this is exactly the hidden naive Bayes model in Conjecture 16.",
      "publication": "published",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Secant varieties of Segre-Veronese varieties",
        "url": "https://doi.org/10.2140/ant.2012.6.1817",
        "authors": "Claudiu Raicu",
        "year": "2012",
-       "shows": "Proves that the ideal of the secant line variety of a Segre(-Veronese) variety is generated in degree three by minors of flattenings, the conjecture of Garcia, Stillman and Sturmfels."
+       "shows": "The ideal of the second secant of the Segre variety is generated by three-by-three minors of flattenings. The theorem also includes the Segre–Veronese case."
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. With two hidden states and binary observed variables, this is exactly the hidden naive Bayes model in Conjecture 16.",
+        "evidence": ["https://doi.org/10.1016/j.aam.2006.10.002", "https://doi.org/10.2140/ant.2012.6.1817"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -1719,16 +2158,18 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 4, Question 4.9, p. 222",
+   "answer": "A draft on GitHub proves that the compatible-edge ideal sum is prime for multiplicity-free actions. The general case remains open.",
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "The edge-ideal sum is radical for the covered actions. Representations with nontrivial multiplicities remain outside the argument.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Prime compatible edge ideals for multiplicity-free phylogenetic models",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/casanellas2011.1-multiplicity-free-edge-ideals",
-       "shows": "Source-reviewed, uncompiled Lean draft of the finite combinatorial core: arbitrary legal local cells on a rooted tree, preservation under color-compatible subtree exchanges, a uniform exchange bound for every table fiber, and the abelian group-flow specialization. The accompanying paper uses these results and explicit representation-theoretic and algebraic arguments to obtain a partial answer to casanellas2011.1.",
+       "shows": "For multiplicity-free state actions, exchanges of legal-state tables generate the compatible-edge sum and make it prime. The proof includes regular finite abelian actions and the indicated nucleotide models.",
        "draft": true
       }
      ],
@@ -1752,7 +2193,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The edge-ideal sum is radical for the covered actions. Representations with nontrivial multiplicities remain outside the argument.",
+        "evidence": ["https://doi.org/10.1016/j.matpur.2010.11.002", "https://github.com/vltanh/phylogenetics-open-questions/blob/5ddf13e16ccc8c2f23bb2d396c410b3ef8f3a940/answers/packages/casanellas2011.1-multiplicity-free-edge-ideals/docs/paper.tex"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -1763,29 +2217,65 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 4, Remark 4.11, p. 222",
-   "answer": "Complete intersections describing the phylogenetic variety on open neighbourhoods of the points of no evolution are known, but not one shown to define the open set $U_T$ of the source.",
+   "answer": "Complete intersections describe open neighborhoods of general no-evolution points. Group-based models also have low-degree equations on specified open sets. This leaves a complete intersection on the particular open set in the question unproved.",
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "The theorem uses its own open set and model hypotheses. It leaves the complete-intersection question on the prescribed open set open in general.",
      "publication": "published",
-     "check": "unchecked",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Low degree equations for phylogenetic group-based models",
+       "url": "https://doi.org/10.1007/s13348-014-0120-0",
+       "authors": "Marta Casanellas, Jesús Fernández-Sánchez, Mateusz Michałek",
+       "year": "2015",
+       "shows": "For group-based models, codimension-many polynomials of degree at most the group order give equations on a specified Zariski open set."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The theorem uses its own open set and model hypotheses. It leaves the complete-intersection question on the prescribed open set open in general.",
+        "evidence": ["https://doi.org/10.1016/j.matpur.2010.11.002", "https://doi.org/10.1007/s13348-014-0120-0"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "The theorem concerns the constructed open neighborhoods. It does not establish a complete intersection on the full prescribed open set.",
+     "publication": "published",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Local equations for equivariant evolutionary models",
        "url": "https://doi.org/10.1016/j.aim.2017.05.003",
        "authors": "Marta Casanellas, Jesús Fernández-Sánchez, Mateusz Michałek",
        "year": "2017",
-       "shows": "For any equivariant model and any tree, proves the variety smooth at general points of no evolution and gives an algorithm producing a complete intersection, containing a regular sequence of edge invariants, that defines the variety near these points."
-      },
-      {
-       "title": "Low degree equations for phylogenetic group-based models",
-       "url": "https://doi.org/10.1007/s13348-014-0120-0",
-       "authors": "Marta Casanellas, Jesús Fernández-Sánchez, Mateusz Michałek",
-       "year": "2015",
-       "shows": "For group-based models, gives codim X invariants of degree at most |G| defining the variety on a Zariski open set containing the biologically meaningful points (for the Kimura 3-parameter model)."
+       "shows": "The variety is smooth at general no-evolution points and a complete intersection defines it nearby, with a regular sequence of edge invariants."
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The theorem concerns the constructed open neighborhoods. It does not establish a complete intersection on the full prescribed open set.",
+        "evidence": ["https://doi.org/10.1016/j.matpur.2010.11.002", "https://doi.org/10.1016/j.aim.2017.05.003"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -1796,36 +2286,94 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 1 (Introduction), pp. 208–209; restated before Corollary 4.12, p. 222",
-   "answer": "The strand symmetric 3-leaf ideal is known, so all its trivalent-tree ideals are; for the general Markov model only a set-theoretic description of the tripod is known, and its ideal (the salmon conjecture) is still open.",
+   "answer": "The strand-symmetric tripod ideal has explicit generators, and vertex flattenings propagate them to trivalent trees. For the four-state general Markov tripod, explicit equations give its zero set. Full ideal generators in that model remain open.",
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "The general Markov equations specify the zero set, while the question asks for a full ideal-generating set.",
      "publication": "published",
-     "check": "unchecked",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "A proof of the set-theoretic version of the salmon conjecture",
+       "url": "https://doi.org/10.1016/j.jalgebra.2012.01.017",
+       "authors": "Shmuel Friedland, Elizabeth Gross",
+       "year": "2012",
+       "shows": "Explicit polynomials of degrees five, six and nine cut out the four-state tripod variety set-theoretically."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The general Markov equations specify the zero set, while the question asks for a full ideal-generating set.",
+        "evidence": ["https://doi.org/10.1016/j.matpur.2010.11.002", "https://doi.org/10.1016/j.jalgebra.2012.01.017"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "The theorem gives the passage from a tripod ideal to any trivalent tree ideal. Specific generators still depend on the model at the tripod.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "On the ideals of equivariant tree models",
+       "url": "https://doi.org/10.1007/s00208-008-0320-6",
+       "authors": "Jan Draisma, Jochen Kuttler",
+       "year": "2009",
+       "shows": "The ideal of an equivariant tree model is the sum of the ideals pulled back from its vertex flattenings. The trivial state action gives the general Markov model."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The theorem gives the passage from a tripod ideal to any trivalent tree ideal. Specific generators still depend on the model at the tripod.",
+        "evidence": ["https://doi.org/10.1016/j.matpur.2010.11.002", "https://doi.org/10.1007/s00208-008-0320-6"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "This settles the strand-symmetric half. Vertex flattenings propagate the generators to trivalent trees.",
+     "publication": "published",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Tying up loose strands: defining equations of the strand symmetric model",
        "url": "https://doi.org/10.18409/jas.v6i1.34",
        "authors": "Colby Long, Seth Sullivant",
        "year": "2015",
-       "shows": "Proves that the known invariants generate the ideal of the strand symmetric model on the 3-leaf tree, which gives the ideal for every trivalent tree."
-      },
-      {
-       "title": "A proof of the set-theoretic version of the salmon conjecture",
-       "url": "https://doi.org/10.1016/j.jalgebra.2012.01.017",
-       "authors": "Shmuel Friedland, Elizabeth Gross",
-       "year": "2012",
-       "shows": "Proves the set-theoretic salmon conjecture: explicit degree 5, 6 and 9 polynomials cut out the 4-state general Markov tripod variety."
-      },
-      {
-       "title": "On the ideals of equivariant tree models",
-       "url": "https://doi.org/10.1007/s00208-008-0320-6",
-       "authors": "Jan Draisma, Jochen Kuttler",
-       "year": "2009",
-       "shows": "Shows that ideals of any tree follow from the ideals of stars, so generators for 3-leaf trees give generators for all trivalent trees."
+       "shows": "The stated strand-symmetric phylogenetic invariants generate the full tripod ideal."
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. This settles the strand-symmetric half. Vertex flattenings propagate the generators to trivalent trees.",
+        "evidence": ["https://doi.org/10.1016/j.matpur.2010.11.002", "https://doi.org/10.18409/jas.v6i1.34"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   }
@@ -1872,6 +2420,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -1905,6 +2454,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -1945,6 +2495,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -1978,6 +2529,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -2011,6 +2563,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -2051,6 +2604,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -2101,24 +2655,38 @@
    "text": "Prove that the $5 \\times 5$ minors of the flattening along a reticulation-free clade do not vanish on networks without that clade, so that they can be used to distinguish networks.",
    "kind": "theoretical",
    "tag": "problem",
-   "state": "partial",
+   "state": "solved",
    "at": "Section 2 (Invariants for the General Markov Model), after Corollary 3, p. 68",
-   "answer": "The 5x5 minors are known not to vanish on any network that displays a tree lacking the split A|B, and to vanish on every network in which one edge cuts off A, whether or not that part is free of reticulations; no paper gives the full characterisation for networks in between, and the authors' announced follow-up on networks under equivariant models has not appeared.",
+   "answer": "A single cut edge gives vanishing five-by-five minors even if the separated side contains a reticulation. This refutes the proposed universal test for a reticulation-free clade. A different sufficient condition gives generic nonvanishing when some displayed tree lacks the split.",
    "by": [
     {
-     "relation": "partial_answer",
+     "relation": "resolution",
+     "scope": "A cut edge with a reticulate side supplies a network without the stipulated reticulation-free clade on which all five-by-five minors vanish. The second condition gives a positive nonvanishing criterion in a different regime.",
      "publication": "published",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Phylogenetic Network Models as Graphical Models",
        "url": "https://doi.org/10.1007/s11538-026-01695-3",
        "authors": "Seth Sullivant",
        "year": "2026",
-       "shows": "Theorem 7.11 proves that if some displayed tree of a network does not contain the split $A|B$, a generic distribution of the network has flattening rank at least $\\min(k^{|A|}, k^{|B|}, k^2)$, so the $(k+1)\\times(k+1)$ minors ($5\\times 5$ for DNA) do not vanish on it; Theorem 7.8 shows they do vanish whenever a single edge separates $A$ from $B$, even if that side contains reticulations."
+       "shows": "In the four-state displayed-tree model, a one-edge cut forces flattening rank at most four, including when the clade side contains a reticulation. If some displayed tree lacks a nontrivial split, the generic rank lower bound exceeds four."
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. A cut edge with a reticulate side supplies a network without the stipulated reticulation-free clade on which all five-by-five minors vanish. The second condition gives a positive nonvanishing criterion in a different regime.",
+        "evidence": ["https://doi.org/10.1007/978-3-030-84800-2_11", "https://doi.org/10.1007/s11538-026-01695-3"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -2142,6 +2710,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -2175,6 +2744,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -2208,6 +2778,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -2280,6 +2851,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -2306,6 +2878,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -2353,6 +2926,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -2526,22 +3100,65 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 3.2.1, after Lemma 3.4, p. 774",
-   "answer": "Equations cutting out the tripod variety as a set have been known since 2012; a generating set of its ideal is still unknown, though a 2026 preprint proves new structural results on the variety and proposes a route to its ideal.",
+   "answer": "Explicit degree-five, six and nine polynomials cut out the four-state tripod as a set. A recent preprint studies its normalization and outlines a route to ideal generators. The requested generating set remains open in these results.",
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "This gives geometric information and an approach to the ideal problem. An explicit ideal-generating set is still outside the result.",
+     "publication": "draft",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Unrestrictions and concise secant varieties",
+       "url": "https://arxiv.org/abs/2604.24879v3",
+       "authors": "Jakub Jagiełła and Joachim Jelisiejew",
+       "year": "2026",
+       "shows": "Concise secant varieties and their unrestrictions give structural and normalization results related to the salmon variety. The paper proposes a syzygy approach to the ideal."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. This gives geometric information and an approach to the ideal problem. An explicit ideal-generating set is still outside the result.",
+        "evidence": ["https://doi.org/10.1137/24m1644821", "https://arxiv.org/abs/2604.24879v3"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "The vanishing set is determined. The theorem does not show that these polynomials generate the ideal.",
      "publication": "published",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "A proof of the set-theoretic version of the salmon conjecture",
        "url": "https://doi.org/10.1016/j.jalgebra.2012.01.017",
        "authors": "Shmuel Friedland, Elizabeth Gross",
        "year": "2012",
-       "shows": "Proves that polynomials of degrees 5, 6 and 9 cut out the variety of 4x4x4 tensors of border rank at most 4 (the general Markov tripod variety) set-theoretically, without showing that they generate its ideal."
+       "shows": "Explicit polynomials of degrees five, six and nine cut out the four-state tripod variety set-theoretically."
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The vanishing set is determined. The theorem does not show that these polynomials generate the ideal.",
+        "evidence": ["https://doi.org/10.1137/24m1644821", "https://doi.org/10.1016/j.jalgebra.2012.01.017"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   }
@@ -2646,6 +3263,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -2713,6 +3331,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -2768,6 +3387,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -2824,6 +3444,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "The mixture consequence is resolved for every fixed $j$. Under the noisy-parity assumption the proposed generalization fails already for $j=4$. Unrestricted ternary trees and unconditional hardness are outside these results.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -2845,6 +3466,7 @@
     },
     {
      "relation": "partial_answer",
+     "scope": "Conditionally excludes a universal extension already for four states, even on a fixed caterpillar, and proves a restricted positive theorem with explicit determinant and marginal bounds. Unrestricted three-state trees remain outside these results.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -2860,6 +3482,7 @@
     },
     {
      "relation": "partial_answer",
+     "scope": "Fully resolves the pure-distribution consequence in §1.3 and its full j-ary star-tree counterpart for each fixed j. Arbitrary internal branching is the broader question.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -2884,29 +3507,65 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 8 (Geometric viewpoint), p. 127",
-   "answer": "Explicit equalities and inequalities describe the image of nonsingular parameters (complex, real, positive or stochastic) for any number of states on any tree, and the whole stochastic image for 2 states; the image of singular parameters for 3 or more states is not described.",
+   "answer": "Nonsingular general Markov images have explicit conditions, including stochastic inequalities. The binary stochastic model also has a description through singular strata. General higher-state singular images remain open in these results.",
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "This resolves the binary stochastic subproblem. It does not characterize the full higher-state complex image.",
      "publication": "published",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Implicit inequality constraints in a binary tree model",
        "url": "https://doi.org/10.1214/11-EJS640",
        "authors": "Piotr Zwiernik, Jim Q. Smith",
        "year": "2011",
-       "shows": "Gives the full description, by equations and inequalities, of the model space of the 2-state latent tree (general Markov) model."
-      },
+       "shows": "Polynomial equalities and inequalities give the full binary stochastic latent-tree model, including degenerate cases."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. This resolves the binary stochastic subproblem. It does not characterize the full higher-state complex image.",
+        "evidence": ["https://doi.org/10.1155/S1687120004020283", "https://doi.org/10.1214/11-EJS640"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "The result distinguishes the images of different parameter domains. Full higher-state singular images remain open here.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
       {
        "title": "A Semialgebraic Description of the General Markov Model on Phylogenetic Trees",
        "url": "https://doi.org/10.1137/120901568",
        "authors": "Allman, Rhodes, Taylor",
        "year": "2014",
-       "shows": "Gives complete semialgebraic descriptions of the images of nonsingular complex, real, positive and stochastic parameters of the $k$-state general Markov model on any tree, and of all parameters for $k = 2$."
+       "shows": "Explicit equalities and inequalities characterize nonsingular stochastic general Markov parameters on a tree. Corresponding conditions distinguish real and complex nonsingular images."
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The result distinguishes the images of different parameter domains. Full higher-state singular images remain open here.",
+        "evidence": ["https://doi.org/10.1155/S1687120004020283", "https://doi.org/10.1137/120901568"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -2917,36 +3576,94 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 8 (Geometric viewpoint), pp. 127–128",
-   "answer": "The ideal for any tree is generated by the ideals of the flattenings at its vertices, so everything reduces to the 3-leaf tree, and explicit generators follow for 2 and 3 states. For 4 states (DNA), explicit polynomials define the 3-leaf variety only as a set; a generating set of its ideal (the salmon conjecture) is unknown, and so is one for more states.",
+   "answer": "The general Markov ideal reduces to ideals of vertex stars. Full generators are known on trivalent trees for two states and on the three-state tripod. The four-state equations specify its zero set, and a full ideal-generating set remains open.",
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "This supplies explicit generators for one state count and leaves the arbitrary-state problem open.",
      "publication": "published",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Phylogenetic Ideals and Varieties for the General Markov Model",
        "url": "https://doi.org/10.1016/j.aam.2006.10.002",
        "authors": "Allman, Rhodes",
        "year": "2008",
-       "shows": "Determines the full ideal of the 2-state model on any trivalent tree ($3 \\times 3$ edge-flattening minors) and reduces the $k$-state problem to the 3-leaf tree, whose ideal is known for $k = 3$."
-      },
-      {
-       "title": "On the ideals of equivariant tree models",
-       "url": "https://doi.org/10.1007/s00208-008-0320-6",
-       "authors": "Jan Draisma, Jochen Kuttler",
-       "year": "2009",
-       "shows": "Proves that the ideal of the general Markov model on any tree is generated by the ideals of its flattenings at vertices, so generators reduce to the star trees ideal-theoretically."
-      },
+       "shows": "For the two-state model on a trivalent tree, three-by-three edge-flattening minors generate the phylogenetic ideal."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. This supplies explicit generators for one state count and leaves the arbitrary-state problem open.",
+        "evidence": ["https://doi.org/10.1155/S1687120004020283", "https://doi.org/10.1016/j.aam.2006.10.002"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "These equations specify the variety as a set, leaving ideal generation unresolved.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
       {
        "title": "A proof of the set-theoretic version of the salmon conjecture",
        "url": "https://doi.org/10.1016/j.jalgebra.2012.01.017",
        "authors": "Shmuel Friedland, Elizabeth Gross",
        "year": "2012",
-       "shows": "Gives explicit polynomials of degrees 5, 6 and 9 that cut out the 4-state 3-leaf variety (4 x 4 x 4 tensors of border rank at most 4) as a set."
+       "shows": "Explicit polynomials of degrees five, six and nine cut out the four-state tripod variety set-theoretically."
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. These equations specify the variety as a set, leaving ideal generation unresolved.",
+        "evidence": ["https://doi.org/10.1155/S1687120004020283", "https://doi.org/10.1016/j.jalgebra.2012.01.017"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "The theorem reduces the general generation problem to star ideals. Explicit generators for the general tripod are still needed.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "On the ideals of equivariant tree models",
+       "url": "https://doi.org/10.1007/s00208-008-0320-6",
+       "authors": "Jan Draisma, Jochen Kuttler",
+       "year": "2009",
+       "shows": "The ideal of an equivariant tree model is the sum of the ideals pulled back from its vertex flattenings. The trivial state action gives the general Markov model."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The theorem reduces the general generation problem to star ideals. Explicit generators for the general tripod are still needed.",
+        "evidence": ["https://doi.org/10.1155/S1687120004020283", "https://doi.org/10.1007/s00208-008-0320-6"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   }
@@ -2966,17 +3683,18 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 1 (Introduction), p. 131",
-   "answer": "Lean verified: exact one-contrast length region under a supplied second-moment cap, attaining finite laws, strictly positive boundary, observation-error certificates and optimal local inverse conditioning. The transform envelope is classical (Eckberg 1977); learning the cap and full joint-tree inference remain open.",
+   "answer": "Classical moment bounds restrict the possible Laplace transforms. A draft on GitHub gives the exact inverse length interval and conditioning when a second-moment cap and one contrast are supplied. Learning the rate law from joint phylogenetic data remains open.",
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "The calculation uses supplied moment information and one contrast. It does not identify the moment cap or the full rate law from joint data.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "Sharp two-moment certificates for a phylogenetic Laplace readout",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/evans2004.2-rate-moment-certificates",
-       "shows": "Reviewed, uncompiled Lean draft for arbitrary finite mean-one rate laws and one Laplace contrast under a supplied second-moment cap. Exact image, inverse region, positive-rate boundary, noise and conditioning are matched to the paper. Classical envelope credited; full joint phylogenetic inference and learning the cap remain open.",
+       "shows": "For finite mean-one rate laws with a known second-moment cap, one observed Laplace contrast gives an exact length interval and sharp inverse conditioning bounds. Endpoint attainability depends on whether zero rates are permitted.",
        "draft": true
       }
      ],
@@ -3020,21 +3738,49 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The calculation uses supplied moment information and one contrast. It does not identify the moment cap or the full rate law from joint data.",
+        "evidence": ["https://doi.org/10.1109/tcbb.2004.34", "https://github.com/vltanh/phylogenetics-open-questions/blob/5ddf13e16ccc8c2f23bb2d396c410b3ef8f3a940/answers/packages/evans2004.2-rate-moment-certificates/docs/paper.tex", "https://doi.org/10.1287/moor.2.2.135"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     },
     {
      "relation": "partial_answer",
+     "scope": "The bounds restrict the inverse when moment information is supplied. They do not identify that information from joint phylogenetic data.",
      "publication": "published",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Sharp Bounds on Laplace-Stieltjes Transforms, with Applications to Various Queueing Problems",
        "url": "https://doi.org/10.1287/moor.2.2.135",
        "authors": "A. E. Eckberg",
-       "year": "1977"
+       "year": "1977",
+       "shows": "Given moment constraints on a nonnegative law, sharp Laplace–Stieltjes transform bounds restrict possible transform values."
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The bounds restrict the inverse when moment information is supplied. They do not identify that information from joint phylogenetic data.",
+        "evidence": ["https://doi.org/10.1109/tcbb.2004.34", "https://doi.org/10.1287/moor.2.2.135"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   }
@@ -3050,6 +3796,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -3094,6 +3841,7 @@
     },
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -3148,6 +3896,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -3192,6 +3941,7 @@
     },
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -3256,6 +4006,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -3300,6 +4051,7 @@
     },
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -3334,6 +4086,7 @@
     },
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -3378,6 +4131,7 @@
     },
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -3404,6 +4158,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -3438,6 +4193,7 @@
     },
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -3453,6 +4209,7 @@
     },
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -3507,6 +4264,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -3541,6 +4299,7 @@
     },
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -3585,6 +4344,7 @@
     },
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -3636,10 +4396,11 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 7 (Open problems), last paragraph, p. 244",
-   "answer": "Identifiability is established for covarion models with fewer classes than observable states and for several kinds of mixtures (many classes on large trees, two-tree and three-class group-based mixtures), but not for general mixtures or for covarion models with many classes.",
+   "answer": "Covarion models and several finite-mixture classes have generic identifiability theorems. Their guarantees depend on the model, component count, and relationship among component trees.",
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -3684,6 +4445,7 @@
     },
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -3728,46 +4490,148 @@
     },
     {
      "relation": "partial_answer",
+     "scope": "The two-component group-based claim does not cover arbitrary substitution models or unrestricted mixture size.",
      "publication": "published",
-     "check": "unchecked",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Identifiability of Two-Tree Mixtures for Group-Based Models",
+       "url": "https://doi.org/10.1109/TCBB.2010.79",
+       "authors": "Allman et al.",
+       "year": "2011",
+       "shows": "The component topologies of two-tree mixtures in the stated four-state group-based models are generically identifiable, with numerical identifiability in additional cases."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The two-component group-based claim does not cover arbitrary substitution models or unrestricted mixture size.",
+        "evidence": ["https://doi.org/10.1239/aap/1208358894", "https://doi.org/10.1109/TCBB.2010.79"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "The theorem requires shared vertex tripartitions and bounds relating group sizes and component count. It is not an unrestricted identifiability theorem.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Identifiability of Large Phylogenetic Mixtures for Many Phylogenetic Model Structures",
+       "url": "https://doi.org/10.1007/s11538-026-01782-5",
+       "authors": "Kagy, Sullivant",
+       "year": "2026",
+       "shows": "Rank and no-shuffling conditions give generic topology and numerical identifiability for shared-tripartition mixtures in several group-based models and the strand-symmetric model."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The theorem requires shared vertex tripartitions and bounds relating group sizes and component count. It is not an unrestricted identifiability theorem.",
+        "evidence": ["https://doi.org/10.1239/aap/1208358894", "https://doi.org/10.1007/s11538-026-01782-5"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "The result concerns topology in a specified substitution model. It does not establish generic numerical identifiability for arbitrary heterogeneous mixtures.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Identifiability of 3-class Jukes–Cantor mixtures",
+       "url": "https://doi.org/10.1016/j.aam.2014.12.003",
+       "authors": "Long, Sullivant",
+       "year": "2015",
+       "shows": "The paper establishes identifiability of the tree parameters of certain three-class Jukes–Cantor mixtures."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The result concerns topology in a specified substitution model. It does not establish generic numerical identifiability for arbitrary heterogeneous mixtures.",
+        "evidence": ["https://doi.org/10.1239/aap/1208358894", "https://doi.org/10.1016/j.aam.2014.12.003"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "The exponentially growing class bound is tied to the stated shared-tree and rank hypotheses.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Identifiability of Large Phylogenetic Mixture Models",
+       "url": "https://doi.org/10.1007/s11538-011-9672-2",
+       "authors": "Rhodes, Sullivant",
+       "year": "2012",
+       "shows": "On sufficiently large shared-tree structures, generic tree and numerical parameters of general Markov mixtures can be recovered for many components."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The exponentially growing class bound is tied to the stated shared-tree and rank hypotheses.",
+        "evidence": ["https://doi.org/10.1239/aap/1208358894", "https://doi.org/10.1007/s11538-011-9672-2"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "This covers a specified covarion model and class regime. Arbitrary hidden-class mixtures remain open.",
+     "publication": "published",
+     "check": "independently_checked",
      "works": [
       {
        "title": "The identifiability of covarion models in phylogenetics",
        "url": "https://doi.org/10.1109/tcbb.2008.52",
        "authors": "Allman, Rhodes",
        "year": "2009",
-       "shows": "Proves generic identifiability of the tree and all numerical parameters of general covarion models when the number of classes is smaller than the number of observable states."
-      },
-      {
-       "title": "Identifiability of Large Phylogenetic Mixture Models",
-       "url": "https://doi.org/10.1007/s11538-011-9672-2",
-       "authors": "Rhodes, Sullivant",
-       "year": "2012",
-       "shows": "Proves generic identifiability of tree and numerical parameters for general Markov mixtures on large trees with many classes."
-      },
-      {
-       "title": "Identifiability of Two-Tree Mixtures for Group-Based Models",
-       "url": "https://doi.org/10.1109/TCBB.2010.79",
-       "authors": "Allman et al.",
-       "year": "2011",
-       "shows": "Proves generic identifiability of the tree topologies in 2-tree mixtures of the 4-state group-based models (Jukes-Cantor, Kimura)."
-      },
-      {
-       "title": "Identifiability of 3-class Jukes–Cantor mixtures",
-       "url": "https://doi.org/10.1016/j.aam.2014.12.003",
-       "authors": "Long, Sullivant",
-       "year": "2015",
-       "shows": "Proves generic identifiability of the tree parameters in 3-class Jukes-Cantor mixtures."
-      },
-      {
-       "title": "Identifiability of Large Phylogenetic Mixtures for Many Phylogenetic Model Structures",
-       "url": "https://doi.org/10.1007/s11538-026-01782-5",
-       "authors": "Kagy, Sullivant",
-       "year": "2026",
-       "shows": "Extends the large-mixture identifiability theorem to Jukes-Cantor, Kimura 2- and 3-parameter and strand symmetric mixtures."
+       "shows": "The covarion theorem identifies the topology and numerical parameters generically under its hidden-class bound relative to observable states."
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. This covers a specified covarion model and class regime. Arbitrary hidden-class mixtures remain open.",
+        "evidence": ["https://doi.org/10.1239/aap/1208358894", "https://doi.org/10.1109/tcbb.2008.52"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   }
@@ -3802,10 +4666,11 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 1 (Introduction), p. 19",
-   "answer": "The continuous-gamma models GTR+Γ and GTR+Γ+I are identifiable, rate-distribution parameters included, for generic parameters; the discretized-gamma versions used in software are not covered.",
+   "answer": "Continuous GTR with gamma rates is identifiable for four-state data. Pairwise theorems identify the gamma model and its invariant-site extension under stated spectral and distance hypotheses. A draft on GitHub addresses additional continuous quartet cases. The cited results do not settle all rate laws or discrete approximations.",
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -3850,32 +4715,90 @@
     },
     {
      "relation": "partial_answer",
+     "scope": "This proves the generic statement by repairing the older argument. It leaves the F81 and other exceptional pairwise cases and the discrete-rate model outside the theorem.",
      "publication": "published",
-     "check": "unchecked",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "On Rogers' Proof of Identifiability for the GTR + Γ + I Model",
+       "url": "https://doi.org/10.1093/sysbio/syr023",
+       "authors": "Chai, Housworth",
+       "year": "2011",
+       "shows": "For continuous GTR with gamma rates and invariant sites, pairwise comparisons identify all parameters with three distinct distances and at least two distinct nonzero rate eigenvalues. Two distinct distances suffice with three distinct nonzero eigenvalues."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. This proves the generic statement by repairing the older argument. It leaves the F81 and other exceptional pairwise cases and the discrete-rate model outside the theorem.",
+        "evidence": ["https://doi.org/10.1016/j.mbs.2007.09.001", "https://doi.org/10.1093/sysbio/syr023"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "The arbitrary-law conclusion uses observations over a distance range. It does not follow from finitely many pair marginals on any tree.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Rate-variation need not defeat phylogenetic inference through pairwise sequence comparisons",
+       "url": "https://doi.org/10.1016/j.jtbi.2009.12.022",
+       "authors": "Wu, Susko",
+       "year": "2010",
+       "shows": "Pairwise data identify the continuous gamma parameters away from the F81 spectral case when the tree has enough distinct distances. A full curve over distances supports an additional rate-distribution result."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The arbitrary-law conclusion uses observations over a distance range. It does not follow from finitely many pair marginals on any tree.",
+        "evidence": ["https://doi.org/10.1016/j.mbs.2007.09.001", "https://doi.org/10.1016/j.jtbi.2009.12.022"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "This treats gamma variation without invariant sites. The theorem does not address all other rate laws.",
+     "publication": "published",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Identifiability of a Markovian Model of Molecular Evolution with Gamma-Distributed Rates",
        "url": "https://doi.org/10.1239/aap/1208358894",
        "authors": "Allman, Ané, Rhodes",
        "year": "2008",
-       "shows": "Proves GTR+Γ identifiable (tree, rate matrix, branch lengths and gamma shape) for generic parameters, and for all parameters with 4 states."
-      },
-      {
-       "title": "Rate-variation need not defeat phylogenetic inference through pairwise sequence comparisons",
-       "url": "https://doi.org/10.1016/j.jtbi.2009.12.022",
-       "authors": "Wu, Susko",
-       "year": "2010",
-       "shows": "Shows GTR+Γ parameters are identifiable from pairwise distributions, and that an arbitrary rate distribution is identifiable from pairwise distributions at all distances when the rate matrix has two or more distinct nonzero eigenvalues."
-      },
-      {
-       "title": "On Rogers' Proof of Identifiability for the GTR + Γ + I Model",
-       "url": "https://doi.org/10.1093/sysbio/syr023",
-       "authors": "Chai, Housworth",
-       "year": "2011",
-       "shows": "Proves GTR+Γ+I identifiable, including the gamma shape and invariable-site proportion, for generic parameters."
+       "shows": "For the continuous gamma model, four-state site-pattern probabilities identify the tree, lengths, rate matrix and gamma shape under the stated model conventions."
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. This treats gamma variation without invariant sites. The theorem does not address all other rate laws.",
+        "evidence": ["https://doi.org/10.1016/j.mbs.2007.09.001", "https://doi.org/10.1239/aap/1208358894"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   }
@@ -3892,6 +4815,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -3936,6 +4860,7 @@
     },
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -3958,17 +4883,18 @@
    "tag": "problem",
    "state": "claimed",
    "at": "Section 4 (Concluding comments), p. 472",
-   "answer": "No. Two five-leaf topology pairs rule out arbitrary prescribed alternatives. Their induced pairwise distributions cannot match for any positive edge lengths and distinct positive equal-input Gamma shapes, in either order.",
+   "answer": "A draft on GitHub refutes arbitrary-topology mimicking for the gamma model using five-leaf examples.",
    "by": [
     {
      "relation": "resolution",
+     "scope": "One such pair suffices to refute the request for arbitrary alternative topology. The examples leave classification of larger topology pairs open.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "Five-taxon obstructions to Gamma pairwise mimicry",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/steel2009.2-gamma-topology-obstructions",
-       "shows": "Answers Steel’s question about arbitrary prescribed alternative topologies with two five-leaf counterexamples. Larger-tree pair classification remains open.",
+       "shows": "Two pairs of distinct five-leaf topologies admit no strictly increasing strictly convex transformation between compatible positive tree metrics. This excludes the corresponding distinct-gamma-shape matching relation.",
        "draft": true
       }
      ],
@@ -4012,7 +4938,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. One such pair suffices to refute the request for arbitrary alternative topology. The examples leave classification of larger topology pairs open.",
+        "evidence": ["https://doi.org/10.1016/j.jtbi.2008.10.010", "https://github.com/vltanh/phylogenetics-open-questions/blob/b433ff5eab37af4585ab393f800bfe577c0ec971/answers/packages/steel2009.2-gamma-topology-obstructions/docs/paper.tex"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -4026,6 +4965,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -4079,36 +5019,94 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 3 (Finite mixtures of finite measure products), last paragraph, p. 3107",
-   "answer": "Generic identifiability of latent-class (Segre tensor) models is known for every format of moderate size and for ranks close to the generic rank in families such as binary tensors, but a complete classification of $(r, p, k_i)$ and a description of the exceptional parameter set are still lacking.",
+   "answer": "Secant-variety and tensor methods give generic identifiability for many latent-class formats and ranks. Some methods also certify identifiability at individual tensors. The full exceptional parameter sets remain unclassified.",
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "The implication is subject to the paper's secant rank hypotheses. It leaves general formats and exceptional sets open.",
      "publication": "published",
-     "check": "unchecked",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "From non-defectivity to identifiability",
+       "url": "https://doi.org/10.4171/jems/1198",
+       "authors": "Casarotti, Mella",
+       "year": "2023",
+       "shows": "The paper obtains generic uniqueness in ranges controlled by nondefectivity of Segre secants, including specified binary tensor formats."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The implication is subject to the paper's secant rank hypotheses. It leaves general formats and exceptional sets open.",
+        "evidence": ["https://doi.org/10.1214/09-aos689", "https://doi.org/10.4171/jems/1198"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "This expands some rank ranges but does not classify all finite latent-class formats or their exceptional loci.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Refined methods for the identifiability of tensors",
+       "url": "https://doi.org/10.1007/s10231-013-0352-8",
+       "authors": "Bocci, Chiantini, Ottaviani",
+       "year": "2014",
+       "shows": "Refined tangent-space methods give generic uniqueness at higher ranks in binary and ternary tensor product formats."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. This expands some rank ranges but does not classify all finite latent-class formats or their exceptional loci.",
+        "evidence": ["https://doi.org/10.1214/09-aos689", "https://doi.org/10.1007/s10231-013-0352-8"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "The criterion covers listed formats with exceptions. It does not enumerate all exceptional parameters.",
+     "publication": "published",
+     "check": "independently_checked",
      "works": [
       {
        "title": "An Algorithm For Generic and Low-Rank Specific Identifiability of Complex Tensors",
        "url": "https://doi.org/10.1137/140961389",
        "authors": "Chiantini, Ottaviani, Vannieuwenhoven",
        "year": "2014",
-       "shows": "Certifies generic identifiability, for every tensor format of dimension below 15000 apart from a listed set of exceptions, at every rank up to one less than the generic rank, which covers the latent-class tensors M(r; k1,...,kp) of those sizes."
-      },
-      {
-       "title": "From non-defectivity to identifiability",
-       "url": "https://doi.org/10.4171/jems/1198",
-       "authors": "Casarotti, Mella",
-       "year": "2023",
-       "shows": "Shows that a non-defective Segre variety is generically identifiable well below the generic rank, giving for instance identifiability of all subgeneric binary tensors with at least five factors, so a large range of $(r, p, k_i)$ is settled."
-      },
-      {
-       "title": "Refined methods for the identifiability of tensors",
-       "url": "https://doi.org/10.1007/s10231-013-0352-8",
-       "authors": "Bocci, Chiantini, Ottaviani",
-       "year": "2014",
-       "shows": "Proves generic uniqueness of the decomposition of $2^n$ and $3^n$ tensors up to ranks asymptotically equal to the generic rank, well beyond the Kruskal-based bounds of the source paper."
+       "shows": "Tangent-space and Hessian criteria certify generic uniqueness in extensive finite format and rank ranges and can test particular low-rank tensors."
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The criterion covers listed formats with exceptions. It does not enumerate all exceptional parameters.",
+        "evidence": ["https://doi.org/10.1214/09-aos689", "https://doi.org/10.1137/140961389"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -4126,16 +5124,18 @@
    "tag": "direction",
    "state": "partial",
    "at": "Section 6.2 (A random graph mixture model), end, p. 3115",
+   "answer": "A draft on GitHub gives a moment inverse for binary affiliation models, including an unknown number of groups and repeated proportions. Identifiability for more general graph mixtures remains open.",
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "The inverse covers the affiliation subclass, even with an unknown finite number of groups. Other random graph mixtures remain outside its scope.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "Strict affiliation recovery from four-vertex contrasts and stars",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/allman2009-identifiability.3-affiliation-moment-inverse",
-       "shows": "Partial answer to allman2009-identifiability.3: strict four-vertex rate inversion, exact degeneracy diagnostic, and finite positive affiliation-proportion recovery against arbitrary finite competitors. Complete source-reviewed Lean drafts, uncompiled.",
+       "shows": "In a binary affiliation model with at least two positive groups and distinct within- and between-group connection probabilities, four-vertex moments recover both probabilities. Further power sums recover the group count and proportions, including repeated proportions.",
        "draft": true
       }
      ],
@@ -4169,7 +5169,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The inverse covers the affiliation subclass, even with an unknown finite number of groups. Other random graph mixtures remain outside its scope.",
+        "evidence": ["https://doi.org/10.1214/09-aos689", "https://github.com/vltanh/phylogenetics-open-questions/blob/5ddf13e16ccc8c2f23bb2d396c410b3ef8f3a940/answers/packages/allman2009-identifiability.3-affiliation-moment-inverse/docs/paper.tex", "https://doi.org/10.1016/j.jspi.2010.11.022"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -4199,6 +5212,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -4243,6 +5257,7 @@
     },
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -4297,6 +5312,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -4348,29 +5364,65 @@
    "tag": "problem",
    "state": "solved",
    "at": "Section 3 (Statement of theorems and overview), last paragraph, p. 80",
-   "answer": "Domanov and De Lathauwer gave an algebraic algorithm that computes the decomposition whenever Kruskal's condition holds; a 2026 preprint claims a polynomial-time algorithm under that condition and a weaker one.",
+   "answer": "The Kruskal condition has a constructive algebraic decomposition algorithm. Sivan's preprint gives a randomized polynomial-time algorithm under the weaker Lovitz–Petrov condition over the reals.",
    "by": [
     {
      "relation": "resolution",
+     "scope": "This supplies the constructive form of the theorem asked for. The condition itself remains part of the guarantee.",
      "publication": "published",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Canonical Polyadic Decomposition of Third-Order Tensors: Reduction to Generalized Eigenvalue Decomposition",
        "url": "https://doi.org/10.1137/130916084",
        "authors": "Domanov, De Lathauwer",
        "year": "2014",
-       "shows": "Gives an algebraic algorithm (linear systems and matrix factorizations only) that computes the canonical polyadic decomposition whenever Kruskal's condition holds, a constructive form of Kruskal's theorem."
-      },
-      {
-       "title": "Polynomial-time Tensor Decomposition under the Kruskal Condition and the Lovitz--Petrov Generalization",
-       "url": "https://arxiv.org/abs/2609.13693",
-       "authors": "Sivan",
-       "year": "2026",
-       "shows": "Claims a randomized polynomial-time decomposition algorithm under the Lovitz-Petrov condition, hence under Kruskal's condition."
+       "shows": "Domanov and De Lathauwer recover a minimal three-way decomposition algebraically whenever Kruskal's condition holds, even without a full-column-rank factor."
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. This supplies the constructive form of the theorem asked for. The condition itself remains part of the guarantee.",
+        "evidence": ["https://doi.org/10.1109/tcbb.2008.52", "https://doi.org/10.1137/130916084"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "extension",
+     "scope": "The broader condition and polynomial-time bound extend the constructive decomposition result.",
+     "publication": "draft",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Beyond Kruskal: Polynomial-Time Tensor Decomposition under the Lovitz–Petrov Condition",
+       "url": "https://arxiv.org/abs/2609.13693v3",
+       "authors": "Shiri Sivan",
+       "year": "2026",
+       "shows": "The preprint gives a randomized polynomial-time algorithm in the algebraic model over the reals under the Lovitz–Petrov condition, which includes the Kruskal condition."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The broader condition and polynomial-time bound extend the constructive decomposition result.",
+        "evidence": ["https://doi.org/10.1109/tcbb.2008.52", "https://arxiv.org/abs/2609.13693v3"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -4385,6 +5437,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -4429,6 +5482,7 @@
     },
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -4478,6 +5532,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -4532,6 +5587,7 @@
     },
     {
      "relation": "extension",
+     "scope": "Extends the equal-cherry result to a full positive exceptional-locus classification on the known five-leaf binary topology. Package verification receipts pin source df4f03c.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -4605,6 +5661,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -4639,6 +5696,7 @@
     },
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -4683,6 +5741,7 @@
     },
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -4737,6 +5796,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -4781,6 +5841,7 @@
     },
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -4835,6 +5896,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -4879,6 +5941,7 @@
     },
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -4913,6 +5976,7 @@
     },
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -4967,6 +6031,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -5001,6 +6066,7 @@
     },
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -5124,6 +6190,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -5158,6 +6225,7 @@
     },
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -5202,6 +6270,7 @@
     },
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -5256,6 +6325,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -5290,6 +6360,7 @@
     },
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -5334,6 +6405,7 @@
     },
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -5389,6 +6461,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -5454,6 +6527,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -5528,6 +6602,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -5554,6 +6629,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -5580,6 +6656,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -5613,6 +6690,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -5662,6 +6740,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -5755,6 +6834,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -5836,6 +6916,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -5890,6 +6971,7 @@
     },
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -5944,6 +7026,7 @@
     },
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -5969,6 +7052,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -6054,6 +7138,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -6110,6 +7195,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -6211,6 +7297,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -6253,6 +7340,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -6279,6 +7367,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -6305,6 +7394,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -6331,6 +7421,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -6357,6 +7448,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -6383,6 +7475,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -6441,6 +7534,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -6481,6 +7575,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -6507,6 +7602,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -6540,6 +7636,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -6610,6 +7707,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -6654,6 +7752,7 @@
     },
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -6694,6 +7793,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -6720,6 +7820,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -6764,6 +7865,7 @@
     },
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -6844,6 +7946,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -6870,6 +7973,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -6954,6 +8058,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -7060,6 +8165,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -7109,6 +8215,7 @@
     },
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -7141,6 +8248,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -7195,6 +8303,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Exact equality and strict Euclidean misclassification have distinct frequencies. A complete numerical frequency is obtained on a conditioned alternating prior and a lower bound on the independent full-dimensional prior. Other losses and laws remain.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -7243,6 +8352,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -7287,6 +8397,7 @@
     },
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -7313,6 +8424,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -7367,6 +8479,7 @@
     },
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -7392,6 +8505,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -7446,6 +8560,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -7499,16 +8614,18 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 6 (Identifiability of Continuous Parameters), Example 26, p. 720",
+   "answer": "A draft on GitHub constructs a distribution with six stochastic representations. It rules out ten or twelve on a regular stratum, leaving the exceptional cases open.",
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "The example establishes the six-representation case and rules out ten and twelve on the regular stratum. Exceptional observable strata remain outside the bound.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "Partial: quartic inversion and six stochastic JC preimages",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/allman2011-mixtures.1-quartic-fibres",
-       "shows": "Partial answer to allman2011-mixtures.1: complete inverse and eight-preimage bound on an observable regular stratum, plus an exact six-preimage biological distribution.",
+       "shows": "An explicit positive finite-length quartet mixture has exactly six stochastic representations. A quartic inverse bounds ordered representations by eight on a specified regular observable stratum.",
        "draft": true
       }
      ],
@@ -7542,7 +8659,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The example establishes the six-representation case and rules out ten and twelve on the regular stratum. Exceptional observable strata remain outside the bound.",
+        "evidence": ["https://doi.org/10.1109/TCBB.2010.79", "https://github.com/vltanh/phylogenetics-open-questions/blob/5ddf13e16ccc8c2f23bb2d396c410b3ef8f3a940/answers/packages/allman2011-mixtures.1-quartic-fibres/docs/paper.tex"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -7553,22 +8683,36 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 5 (Comparing Two-Tree Mixtures with Unmixed Models), opening paragraph and discussion after Theorem 22, p. 718",
-   "answer": "Under JC there is a general construction of triples with $V_{T_3}$ contained in $V_{T_1} * V_{T_2}$ ($T_1$ and $T_2$ refining the two contractions of $T_3$ at a vertex), and the stochastic version with positive branch lengths never occurs for JC and K2P. An exact characterization of all such triples of varieties is not known.",
+   "answer": "Two contractions give a family of Jukes–Cantor containments. The same paper excludes several combinations in the positive stochastic interior. A classification of the algebraic containments for all triples remains open.",
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "The construction provides actual containments. The stochastic exclusions alone do not classify containment of all algebraic varieties for all triples.",
      "publication": "published",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "When Do Phylogenetic Mixture Models Mimic Other Phylogenetic Models?",
        "url": "https://doi.org/10.1093/sysbio/sys064",
        "authors": "Allman, Rhodes, Sullivant",
        "year": "2012",
-       "shows": "Theorem 4 proves that under JC, mixtures on the two trees obtained from a tree $T$ by contracting, one at a time, two of the edges at an internal vertex reproduce every distribution of $T$, so $V_{T_3}$ is contained in $V_{T_1} * V_{T_2}$ whenever $T_1$ and $T_2$ refine those two contractions (the triple of Theorem 22 is the smallest case); Theorem 3 proves that for JC and K2P no distribution on a binary tree is a mixture on other binary trees with positive internal branch lengths."
+       "shows": "For Jukes–Cantor, contracting two incident edges separately allows a two-component mixture to reproduce the original tree distribution. Positive-length mixtures on other resolved trees obey a separate exclusion in the stated models."
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The construction provides actual containments. The stochastic exclusions alone do not classify containment of all algebraic varieties for all triples.",
+        "evidence": ["https://doi.org/10.1109/TCBB.2010.79", "https://doi.org/10.1093/sysbio/sys064"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -7579,22 +8723,36 @@
    "tag": "problem",
    "state": "solved",
    "at": "Section 5, discussion after Theorem 22, p. 718",
-   "answer": "Under the JC model, every distribution of T3 with positive lengths on the three edges at its central vertex is a mixture on T1 and T2 in which each tree has one internal edge of length zero, while no mixture with positive internal edges on both T1 and T2 gives a distribution of T3 (JC and K2P).",
+   "answer": "The Jukes–Cantor containment holds for stochastic on-model probabilities when zero internal lengths are allowed in the mixture. Positive internal lengths on both distinct resolved component trees cannot realize that example.",
    "by": [
     {
      "relation": "resolution",
+     "scope": "The construction answers the boundary-versus-interior question for the specified containment. The fitted zero-length edges are essential to this construction.",
      "publication": "published",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "When Do Phylogenetic Mixture Models Mimic Other Phylogenetic Models?",
        "url": "https://doi.org/10.1093/sysbio/sys064",
        "authors": "Allman, Rhodes, Sullivant",
        "year": "2012",
-       "shows": "Theorem 3 proves that under JC and K2P an unmixed distribution on a binary tree T3 is never a mixture on binary trees other than T3 with positive internal branch lengths, and Theorem 4 proves that under JC, mixtures on the two contractions of T3 at its central vertex (the trees T1 and T2 of Theorem 22, each with one internal edge of length zero) reproduce every distribution of T3."
+       "shows": "Theorem 4 realizes the unmixed model using the two zero-length contractions. Theorem 3 excludes positive-internal-length mimicking by both other resolved component trees under its hypotheses."
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The construction answers the boundary-versus-interior question for the specified containment. The fitted zero-length edges are essential to this construction.",
+        "evidence": ["https://doi.org/10.1109/TCBB.2010.79", "https://doi.org/10.1093/sysbio/sys064"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -7603,18 +8761,20 @@
    "text": "Is the containment of an unmixed tree model in a two-tree mixture (Theorem 22) a special phenomenon of the JC model, or does it occur for other group-based or more general phylogenetic models?",
    "kind": "theoretical",
    "tag": "problem",
-   "state": "partial",
+   "state": "claimed",
    "at": "Section 5, end, p. 718",
+   "answer": "A draft on GitHub extends the two-contraction mixture containment beyond Jukes–Cantor to finite equal-input models with unequal stationary frequencies. The containment uses zero-length contracted edges.",
    "by": [
     {
-     "relation": "partial_answer",
+     "relation": "resolution",
+     "scope": "An unequal-frequency model supplies the requested example beyond Jukes–Cantor. The two fitted trees use contracted edges, and the equality extends to the polynomial varieties by density.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "Equal-input trees and the complete fibre of two contractions",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/allman2011-mixtures.4-equal-input-contractions",
-       "shows": "Extends the two-contraction Jukes-Cantor construction to every finite-state equal-input model, with arbitrary stationary frequencies. Gives the complete positive scalar fibre as two rationally parametrized disjoint open intervals, injective emission criteria including nonuniform binary frequencies, and preservation under arbitrary common finite conditional attachments. The contracted edges remain zero-length. Lean sources are uncompiled drafts.",
+       "shows": "The two-contraction containment extends to arbitrary finite-state equal-input models with positive stationary frequencies, including unequal-frequency F81. The construction also gives a parameterization of the positive scalar fibres and persists under common attachments.",
        "draft": true
       }
      ],
@@ -7658,7 +8818,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. An unequal-frequency model supplies the requested example beyond Jukes–Cantor. The two fitted trees use contracted edges, and the equality extends to the polynomial varieties by density.",
+        "evidence": ["https://doi.org/10.1109/TCBB.2010.79", "https://github.com/vltanh/phylogenetics-open-questions/blob/5ddf13e16ccc8c2f23bb2d396c410b3ef8f3a940/answers/packages/allman2011-mixtures.4-equal-input-contractions/docs/paper.tex", "https://doi.org/10.1093/sysbio/sys064", "https://doi.org/10.1007/s00285-016-1055-8"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -7669,29 +8842,65 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 6 (Identifiability of Continuous Parameters), after Proposition 24, p. 720",
-   "answer": "On distinct 4-taxon trees the K2P and K3P two-tree mixtures are known to be generically finite-to-one, and on larger trees sharing a vertex their parameters are generically identifiable, but generic one-to-oneness on 4-taxon trees remains unproved.",
+   "answer": "The distinct-quartet K2P and K3P joins have the expected dimension, so generic continuous fibres are finite. A separate generic uniqueness theorem applies to larger shared-tripartition cases. Generic uniqueness for the distinct quartet topologies remains open in these results.",
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "The theorem does not apply to the distinct quartet topologies in the question. It covers related cases with larger shared parts.",
      "publication": "published",
-     "check": "unchecked",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Identifiability of Large Phylogenetic Mixtures for Many Phylogenetic Model Structures",
+       "url": "https://doi.org/10.1007/s11538-026-01782-5",
+       "authors": "Kagy, Sullivant",
+       "year": "2026",
+       "shows": "K2P and K3P mixtures meeting the rank and shared-tripartition bounds are generically identifiable in topology and numerical parameters."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The theorem does not apply to the distinct quartet topologies in the question. It covers related cases with larger shared parts.",
+        "evidence": ["https://doi.org/10.1109/TCBB.2010.79", "https://doi.org/10.1007/s11538-026-01782-5"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "Finite fibres restrict ambiguity but do not imply the single fibre point required for generic identifiability.",
+     "publication": "published",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Dimensions of Group-Based Phylogenetic Mixtures",
        "url": "https://doi.org/10.1007/s11538-018-0489-0",
        "authors": "Baños et al.",
        "year": "2019",
-       "shows": "Certifies by Jacobian rank computations that the 2-tree join varieties of the K2P and K3P models have the expected dimension for all pairs of trees with at most six leaves (Proposition 5.5), so on distinct 4-taxon trees the continuous parameters are generically determined up to finitely many choices."
-      },
-      {
-       "title": "Identifiability of Large Phylogenetic Mixtures for Many Phylogenetic Model Structures",
-       "url": "https://doi.org/10.1007/s11538-026-01782-5",
-       "authors": "Kagy, Sullivant",
-       "year": "2026",
-       "shows": "Proves that the tree and numerical parameters of K2P and K3P (and JC, SSM) 2-tree mixtures are generically identifiable on trees with at least five leaves when both trees have a vertex inducing the same tripartition with two parts of size at least two; 4-taxon trees are outside this class."
+       "shows": "The computed Jacobian ranks give expected join dimension for the two-component K2P and K3P quartet mixtures, hence generic finite-to-one parametrizations."
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. Finite fibres restrict ambiguity but do not imply the single fibre point required for generic identifiability.",
+        "evidence": ["https://doi.org/10.1109/TCBB.2010.79", "https://doi.org/10.1007/s11538-018-0489-0"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -7702,22 +8911,36 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 1 (Introduction), p. 711; Section 6, p. 719",
-   "answer": "Part of Theorem* 23 (JC, at least five leaves, trees sharing such a vertex) now has a proof; Proposition* 24 on distinct 4-taxon trees and the remaining cases of Theorem* 23 still rest on computation at random points.",
+   "answer": "Rank and tripartition theorems establish continuous-parameter identifiability for several two-component models on larger trees. The distinct quartet cases of the computationally supported results still require separate proofs.",
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "The theorem covers part of the regime of the starred statements. It leaves the small cases outside the shared-tripartition hypotheses open.",
      "publication": "published",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Identifiability of Large Phylogenetic Mixtures for Many Phylogenetic Model Structures",
        "url": "https://doi.org/10.1007/s11538-026-01782-5",
        "authors": "Kagy, Sullivant",
        "year": "2026",
-       "shows": "Proves, by rank arguments on flattenings and Kruskal's theorem with one computer check of commutation invariants at a random Jukes-Cantor point, that for JC, K2P, K3P and SSM the tree and numerical parameters of 2-tree mixtures are generically identifiable on trees with at least five leaves whose two trees share a vertex with the same tripartition having two parts of size at least two, a case asserted computationally in Theorem* 23."
+       "shows": "For the stated shared-tripartition cases, flattening ranks, tensor uniqueness and a no-shuffling result identify the numerical parameters and component topologies."
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The theorem covers part of the regime of the starred statements. It leaves the small cases outside the shared-tripartition hypotheses open.",
+        "evidence": ["https://doi.org/10.1109/TCBB.2010.79", "https://doi.org/10.1007/s11538-026-01782-5"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -7741,6 +8964,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -7776,6 +9000,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -7802,6 +9027,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -7835,6 +9061,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -7880,17 +9107,18 @@
    "tag": "problem",
    "state": "partial",
    "at": "Remark 16(b), p. 7",
-   "answer": "The equality also holds for the Jukes-Cantor model on any number of states. For groups of permutations of four states in which some state has trivial stabiliser it follows from Proposition 13 of the source; for the other equivariant models, such as those given by S3 on three of the four states or by A4, it is not settled.",
+   "answer": "Published results give equality for arbitrary-state Jukes–Cantor and exhibit an alternating-group restriction with a larger fixed space. A draft on GitHub treats all Young subgroup actions and gives a Johnson-action counterexample.",
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "The proof covers a new family of state actions and refutes equality for arbitrary equivariant models. It leaves a classification of the other actions open.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "Phylogenetic mixture spans: Young subgroups and a Johnson obstruction",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/casanellas2012.1-young-mixture-span",
-       "shows": "Partial general classification; Claimed complete Young-subgroup equality for all taxon counts and exact Johnson-action three-taxon mixture hyperplane for every $m \\ge 6$. Constructive 15-star basis, 2-closed obstruction, strictly positive span and signed affine characterization, with an interior probability counterexample.",
+       "shows": "Coloured partition flags establish equality of the mixture span and fixed tensor space for Young subgroups. The Johnson action on two-subsets gives an explicit three-taxon example where the mixture span is a proper hyperplane of the fixed space.",
        "draft": true
       }
      ],
@@ -7929,22 +9157,78 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The proof covers a new family of state actions and refutes equality for arbitrary equivariant models. It leaves a classification of the other actions open.",
+        "evidence": ["https://doi.org/10.1186/1748-7188-7-33", "https://github.com/vltanh/phylogenetics-open-questions/blob/5ddf13e16ccc8c2f23bb2d396c410b3ef8f3a940/answers/packages/casanellas2012.1-young-mixture-span/docs/paper.tex", "https://doi.org/10.1007/s00285-016-1055-8", "https://doi.org/10.1016/j.aim.2017.05.003"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     },
     {
      "relation": "partial_answer",
+     "scope": "This supplies a group-specific obstruction. The larger fixed space is a direct orbit consequence of the published example.",
      "publication": "published",
-     "check": "unchecked",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Local equations for equivariant evolutionary models",
+       "url": "https://doi.org/10.1016/j.aim.2017.05.003",
+       "authors": "Marta Casanellas, Jesús Fernández-Sánchez, Mateusz Michałek",
+       "year": "2017",
+       "shows": "On four states the alternating and full symmetric actions give the same equivariant parameter model. Their fixed tensor spaces can differ, since ordered triples of distinct states split into alternating-group orbits."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. This supplies a group-specific obstruction. The larger fixed space is a direct orbit consequence of the published example.",
+        "evidence": ["https://doi.org/10.1186/1748-7188-7-33", "https://doi.org/10.1016/j.aim.2017.05.003"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "This gives equality for the full symmetric group at arbitrary state and leaf counts.",
+     "publication": "published",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Phylogenetic mixtures and linear invariants for equal input models",
        "url": "https://doi.org/10.1007/s00285-016-1055-8",
        "authors": "Casanellas, Steel",
        "year": "2017",
-       "shows": "For the equal-input model with uniform stationary distribution, i.e. the $\\kappa$-state Jukes-Cantor model equivariant under the full symmetric group on $\\kappa$ states, proves that the linear model invariants are spanned by the state-permutation symmetries $x_\\chi = x_{\\chi'}$ and that the space of mixtures over all trees is their common zero set (intersected with the sum-to-one hyperplane), for every $\\kappa$ and number of leaves (Lemma 7(b), Theorem 1)."
+       "shows": "Uniform equal-input models have linear invariants spanned by state-permutation symmetries and their all-tree mixtures fill the resulting affine space."
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. This gives equality for the full symmetric group at arbitrary state and leaf counts.",
+        "evidence": ["https://doi.org/10.1186/1748-7188-7-33", "https://doi.org/10.1007/s00285-016-1055-8"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -7955,22 +9239,36 @@
    "tag": "problem",
    "state": "partial",
    "at": "Example 33, p. 12",
-   "answer": "Mixtures of two K3P tree topologies on four taxa have generically identifiable trees; mixtures of three topologies and the continuous parameters remain unproved.",
+   "answer": "Two-tree K3P mixtures have generically identifiable component topologies, including on quartets. This result leaves the continuous quartet parameters and three-component mixtures outside its guarantee.",
    "by": [
     {
      "relation": "partial_answer",
-     "publication": "draft",
-     "check": "unchecked",
+     "scope": "This addresses the tree parameters for two components. It does not give continuous parameter recovery or handle three mixture components.",
+     "publication": "published",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Identifiability in Phylogenetics using Algebraic Matroids",
        "url": "https://arxiv.org/abs/1909.13754",
        "authors": "Hollering, Sullivant",
        "year": "2019",
-       "shows": "Proves (Theorem 4.7) that the tree parameters of 2-tree K3P mixtures are generically identifiable on trees with at least four leaves, the 4-leaf case by a symbolically verified certificate for every pair of multisets of quartet trees."
+       "shows": "Algebraic-matroid certificates establish generic recovery of the unordered component trees for two-tree K3P mixtures on at least four leaves."
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. This addresses the tree parameters for two components. It does not give continuous parameter recovery or handle three mixture components.",
+        "evidence": ["https://doi.org/10.1186/1748-7188-7-33", "https://arxiv.org/abs/1909.13754", "https://doi.org/10.1016/j.jsc.2020.04.012"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   }
@@ -8014,6 +9312,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -8083,17 +9382,18 @@
    "tag": "direction",
    "state": "partial",
    "at": "Section 9 (Future work), p. 1137",
-   "answer": "For $n=\\kappa+1$ and any positive nonuniform stationary distribution, Lean reconstructs all partition coefficients and gives a complete explicit family of linear model invariants. The all-$n$ question remains open here.",
+   "answer": "A draft on GitHub gives explicit equal-input invariants for one more leaf than states and a positive nonuniform stationary distribution. The general leaf-count question remains open.",
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "The inverse also corrects the dimension assertion in this range. It leaves a uniform description for all leaf counts and stationary laws open.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "Complete linear invariants one leaf beyond the state count",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/casanellas2017.2-beyond-state-count-invariants",
-       "shows": "An explicit left inverse of the actual partition-probability table for $n = \\kappa + 1$ leaves and every strictly positive nonuniform stationary distribution. A two-character contrast and refinement recursion prove full partition-column independence, linear and affine dimensions, and a complete generally redundant family of linear model invariants. The pinned Lean build and both Comparator kernels verified all seven targets.",
+       "shows": "When the leaf number is one more than the state count $\\kappa$, a refinement inverse for the partition-probability table gives a complete family of linear invariants for strictly positive nonuniform stationary laws.",
        "draft": true
       }
      ],
@@ -8137,7 +9437,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The inverse also corrects the dimension assertion in this range. It leaves a uniform description for all leaf counts and stationary laws open.",
+        "evidence": ["https://doi.org/10.1007/s00285-016-1055-8", "https://github.com/vltanh/phylogenetics-open-questions/blob/5ddf13e16ccc8c2f23bb2d396c410b3ef8f3a940/answers/packages/casanellas2017.2-beyond-state-count-invariants/docs/paper.tex"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -8157,22 +9470,36 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 5 (Improved Bounds for Special Cases), Conjecture 5.1, p. 332; closing paragraph of Section 5.2, p. 334",
-   "answer": "The conjecture is open in general. Under JC, K2P and K3P it holds for mixtures of binary trees that all have a vertex splitting the leaves into the same three parts, when the two larger parts have at least $k$ leaves each, there are at least $2k+1$ leaves, and the number of trees is at most $2^{k-1}-k+1$: a later identifiability theorem implies the expected dimension there (a consequence that paper does not state itself).",
+   "answer": "Generic finite-to-one parametrizations give expected dimension for several shared-tripartition mixture families, including some cases with fewer leaves than the original bound. Joins on arbitrary trees and groups remain open.",
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "The dimension conclusion is a consequence of generic identifiability for the stated class. It leaves arbitrary groups and tree arrangements outside the result.",
      "publication": "published",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Identifiability of Large Phylogenetic Mixtures for Many Phylogenetic Model Structures",
        "url": "https://doi.org/10.1007/s11538-026-01782-5",
        "authors": "Kagy, Sullivant",
        "year": "2026",
-       "shows": "Proves that for the JC, K2P, K3P and strand symmetric models the tree and numerical parameters of $r$-class mixtures are generically identifiable whenever all $r$ trees share a vertex inducing the same leaf tripartition $A|B|C$ with $\\#B \\ge k$, $n \\ge 2k+1$ and $r \\le 2^{k-1}-k+1$ (Lemmas 7.5, 7.8); generic identifiability of the numerical parameters forces the corresponding join variety to have the expected dimension, including cases with $n < 2r+5$ (e.g. $r=3$, $n=9$; $r=5$, $n=9$)."
+       "shows": "In the JC, K2P and K3P shared-tripartition setting, the rank lemmas give identifiable ranges including $r\\leq2^{k-1}-k+1$ when the two larger shared parts have at least $k$ leaves. Generic finite fibres give expected dimension."
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The dimension conclusion is a consequence of generic identifiability for the stated class. It leaves arbitrary groups and tree arrangements outside the result.",
+        "evidence": ["https://doi.org/10.1007/s11538-018-0489-0", "https://doi.org/10.1007/s11538-026-01782-5"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -8183,22 +9510,36 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 5.2 (Trees with Few Leaves), Propositions 5.4 and 5.5 and Remark 3, p. 334",
-   "answer": "Some of the uncomputed cases now follow from a later identifiability theorem: 9-leaf trees with a 4|4|1 vertex for the third secant and 7-leaf pairs sharing a 3|3|1 vertex for the 2-tree join, under JC, K2P and K3P; the remaining trees and pairs have not been checked.",
+   "answer": "The shared-tripartition theorem handles nine-leaf third secants with a vertex of part sizes four, four and one, and seven-leaf two-tree joins with a shared vertex of sizes three, three and one. Other shapes and tree pairs remain open.",
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "The finite-fibre argument requires the specified shared vertex partition. It leaves other pairs and shapes at those sizes open.",
      "publication": "published",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Identifiability of Large Phylogenetic Mixtures for Many Phylogenetic Model Structures",
        "url": "https://doi.org/10.1007/s11538-026-01782-5",
        "authors": "Kagy, Sullivant",
        "year": "2026",
-       "shows": "Its identifiability theorem ($r \\le 2^{k-1}-k+1$, $n \\ge 2k+1$, shared tripartition with $\\#B \\ge k$) gives generic identifiability of the numerical parameters, hence the expected dimension, for JC, K2P and K3P third secants of 9-leaf trees having a vertex with leaf tripartition sizes 4,4,1 ($r=3$, $k=4$), and for joins of two 7-leaf trees sharing a vertex with tripartition sizes 3,3,1 ($r=2$, $k=3$)."
+       "shows": "The shared-tripartition identifiability theorem gives expected dimensions for the indicated nine-leaf third secants and seven-leaf two-tree joins under JC, K2P and K3P."
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The finite-fibre argument requires the specified shared vertex partition. It leaves other pairs and shapes at those sizes open.",
+        "evidence": ["https://doi.org/10.1007/s11538-018-0489-0", "https://doi.org/10.1007/s11538-026-01782-5"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   }
@@ -8301,16 +9642,18 @@
    "tag": "direction",
    "state": "partial",
    "at": "Discussion, p. 13",
+   "answer": "A draft on GitHub reconstructs known positive group-based inversion formulas for recovering model parameters from invariants. More general models and degenerate parameters remain outside the construction.",
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "The draft reconstructs positive binary and Kimura split-spectrum parameters on a supplied split system using Fourier inversion. General stochastic models, degenerate boundary parameters and finite-sample estimation remain outside this result.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "Positive split spectra: a literature answer to `casanellas2007.4`",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/casanellas2007.4-positive-split-recovery",
-       "shows": "An attributed source-reviewed, uncompiled formal reconstruction of known positive split-spectrum inversion. Partial relative to the full scope of casanellas2007.4; no new recovery theorem is claimed.",
+       "shows": "The draft reconstructs an attributed Fourier–Hadamard inverse for positive binary and four-state Kimura split spectra, recovering lengths or edge parameters on the supplied split system.",
        "draft": true
       }
      ],
@@ -8344,7 +9687,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The draft reconstructs positive binary and Kimura split-spectrum parameters on a supplied split system using Fourier inversion. General stochastic models, degenerate boundary parameters and finite-sample estimation remain outside this result.",
+        "evidence": ["https://www.semanticscholar.org/paper/1028f98912522475585a4a34df6f06fcc95454d4", "https://github.com/vltanh/phylogenetics-open-questions/blob/5ddf13e16ccc8c2f23bb2d396c410b3ef8f3a940/answers/packages/casanellas2007.4-positive-split-recovery/docs/paper.tex", "https://doi.org/10.1089/cmb.2005.12.204"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   }
@@ -8387,16 +9743,18 @@
    "tag": "direction",
    "state": "partial",
    "at": "Discussion, p. 292",
+   "answer": "A draft on GitHub reconstructs known positive group-based inversion formulas for recovering model parameters from invariants. More general models and degenerate parameters remain outside the construction.",
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "The draft reconstructs positive binary and Kimura split-spectrum parameters on a supplied split system using Fourier inversion. General stochastic models, degenerate boundary parameters and finite-sample estimation remain outside this result.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "Positive split spectra: a literature answer to `casanellas2007.4`",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/casanellas2007.4-positive-split-recovery",
-       "shows": "An attributed source-reviewed, uncompiled formal reconstruction of known positive split-spectrum inversion. Partial relative to the full scope of casanellas2007.4; no new recovery theorem is claimed.",
+       "shows": "The draft reconstructs an attributed Fourier–Hadamard inverse for positive binary and four-state Kimura split spectra, recovering lengths or edge parameters on the supplied split system.",
        "draft": true
       }
      ],
@@ -8430,7 +9788,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The draft reconstructs positive binary and Kimura split-spectrum parameters on a supplied split system using Fourier inversion. General stochastic models, degenerate boundary parameters and finite-sample estimation remain outside this result.",
+        "evidence": ["https://doi.org/10.1093/molbev/msl153", "https://github.com/vltanh/phylogenetics-open-questions/blob/5ddf13e16ccc8c2f23bb2d396c410b3ef8f3a940/answers/packages/casanellas2007.4-positive-split-recovery/docs/paper.tex", "https://doi.org/10.1089/cmb.2005.12.204"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   }
@@ -8454,6 +9825,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -8508,6 +9880,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -8579,6 +9952,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -8658,6 +10032,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -8800,6 +10175,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [

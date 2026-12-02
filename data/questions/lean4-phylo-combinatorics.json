@@ -18,6 +18,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -32,6 +33,7 @@
     },
     {
      "relation": "extension",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -98,6 +100,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -129,6 +132,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -171,6 +175,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -204,6 +209,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -237,6 +243,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -263,6 +270,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -296,6 +304,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -338,6 +347,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -371,6 +381,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -404,6 +415,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -453,6 +465,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -507,6 +520,7 @@
     },
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -528,17 +542,18 @@
    "tag": "problem",
    "state": "claimed",
    "at": "Section 7 (Conclusion and Directions of Research), first specific question, p. 234",
-   "answer": "Midpoint conditions characterize allowed and forced minimum-spanning-tree edges, and tied choices factor over the weighted contact graphs of the tree metric.",
+   "answer": "A draft on GitHub relates the realizing tree and any minimum spanning tree through exact midpoint tests for possible and compulsory edges.",
    "by": [
     {
      "relation": "resolution",
+     "scope": "The metric-tree midpoint criteria apply for arbitrary minimum spanning tree shapes and all distance ties. The original path minimum spanning tree is a special case.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "leclerc1995.4 — Midpoint certificates for all minimum spanning trees",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/leclerc1995.4-midpoint-mst-certificates",
-       "shows": "Weak and strict cut characterizations and midpoint identities for four-point metrics.",
+       "shows": "Weak and strict empty-midpoint criteria in a realizing tree characterize edges that can occur in a minimum spanning tree and edges that every minimum spanning tree must contain.",
        "draft": true
       }
      ],
@@ -572,7 +587,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The metric-tree midpoint criteria apply for arbitrary minimum spanning tree shapes and all distance ties. The original path minimum spanning tree is a special case.",
+        "evidence": ["https://doi.org/10.1007/bf03040856", "https://github.com/vltanh/phylogenetics-open-questions/blob/b433ff5eab37af4585ab393f800bfe577c0ec971/answers/packages/leclerc1995.4-midpoint-mst-certificates/docs/paper.tex"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -583,17 +611,18 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 7 (Conclusion and Directions of Research), second specific question, p. 234",
-   "answer": "Input is a strict metric with unique MST, spokes 3 and other distances in [4,5]; constructive recovery preserves approximation factors. Cited continuous NP-hardness transfers. Numerical reduction is drafted in Lean; graph realization and the imported hardness premise are outside formal scope. No general efficient optimizer is claimed. Lean verifies the weighted numerical reduction, clipping and approximation recovery for a fixed unique star MST. Graph realization and the cited hardness premise are in the manuscript. Uncompiled source-reviewed draft: an exact weighted reduction from continuous ultrametric squared-loss fitting to preserving a fixed equal-spoke star MST. Input is a strict metric with unique MST, spokes 3 and other distances in [4,5]; constructive recovery preserves approximation factors. Cited continuous NP-hardness transfers. Numerical reduction is drafted in Lean; graph realization and the imported hardness premise are outside formal scope. No general efficient optimizer is claimed.",
+   "answer": "A draft on GitHub proves least-squares tree fitting hard even when the minimum spanning tree and all equal spoke weights of a star are fixed.",
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "The result proves hardness even with a unique prescribed star and equal edge values. An optimization algorithm for general prescribed spanning trees remains outside the result.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Prescribing a star minimum spanning tree retains the full ultrametric fitting problem",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/leclerc1995.5-star-mst-ultrametric",
-       "shows": "Lean verifies an exact reduction with one added taxon, fixed star spokes 3, strict metric input with old-pair distances in [4,5], weighted loss scaling, clipping, and constructive recovery.",
+       "shows": "Preserving an equal-spoke star minimum spanning tree and its weights makes the leaf submatrix of a feasible tree metric a bounded ultrametric. A reduction transfers least-squares ultrametric hardness to this constrained star case.",
        "draft": true
       }
      ],
@@ -627,7 +656,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The result proves hardness even with a unique prescribed star and equal edge values. An optimization algorithm for general prescribed spanning trees remains outside the result.",
+        "evidence": ["https://doi.org/10.1007/bf03040856", "https://github.com/vltanh/phylogenetics-open-questions/blob/b433ff5eab37af4585ab393f800bfe577c0ec971/answers/packages/leclerc1995.5-star-mst-ultrametric/docs/paper.tex"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   }
@@ -650,6 +692,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -705,6 +748,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -743,16 +787,18 @@
    "tag": "problem",
    "state": "partial",
    "at": "§7 Conclusion, p. 453",
+   "answer": "A draft on GitHub computes optimal leaf covers and derives cover distributions under PDA and Yule in a radius regime where cherries determine the count.",
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "The distributions concern two probabilistic models and a specified radius band. General radii and empirical typical-cover estimates remain open.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Typical phylogenetic leaf covers: exact DP and cherry-scale laws",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/king2003.1-typical-leaf-covers",
-       "shows": "Cherry-scale exact fractional-cover budget and farthest-uncovered/nearest-center merge, with stochastic PDA/Yule cover distributions in accompanying manuscript.",
+       "shows": "An exact dynamic program minimizes fixed-radius leaf covers. Under the stated bounded edge-length and radius band, the cover statistics reduce to cherry counts with finite distributions under PDA and root-suppressed Yule.",
        "draft": true
       }
      ],
@@ -786,7 +832,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The distributions concern two probabilistic models and a specified radius band. General radii and empirical typical-cover estimates remain open.",
+        "evidence": ["https://www.semanticscholar.org/paper/0ad2bf9b582b43dc15f589cbff690c9805bd8cb8", "https://github.com/vltanh/phylogenetics-open-questions/blob/b433ff5eab37af4585ab393f800bfe577c0ec971/answers/packages/king2003.1-typical-leaf-covers/docs/paper.tex"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -797,17 +856,18 @@
    "tag": "problem",
    "state": "claimed",
    "at": "§7 Conclusion, p. 453",
-   "answer": "The exact bounded-distance oracle suffices at $(2+\\varepsilon)g$ with a subquadratic bound when $\\tau/a$ grows. Explicit quartet-blob instances rule out leading coefficients below two. Subquadratic reconstruction at exactly $2g$ remains open.",
+   "answer": "A draft on GitHub reduces the reconstruction cutoff to $(2+\\varepsilon)$ times edge depth, with subquadratic time in the stated asymptotic regime. Two is the optimal universal leading coefficient.",
    "by": [
     {
      "relation": "resolution",
+     "scope": "The method improves the cutoff below four times edge depth and is subquadratic in the stated regime where the cutoff divided by the maximum edge length diverges. The lower bound concerns exact observations below twice the edge depth.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "Bounded-distance reconstruction below 4g",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/king2003.2-bounded-distance-reconstruction",
-       "shows": "Locally verified Lean development accompanying a claimed answer to king2003.2. A leaf-cover restriction bound controls induced edge-depth; visible three-point minima recover gates, and attachment fibers can be reconstructed independently. The resulting exact-oracle algorithm works at $\\tau \\ge (2+\\epsilon)g$ in $O(((2+\\epsilon)/\\epsilon) a n^2/\\tau + n \\log n)$. Explicit recursive quartet-blob metrics rule out any universal leading coefficient below two. Graph interpretation, cited reconstruction subroutines and operational complexity remain explicit paper steps.",
+       "shows": "For any fixed $\\varepsilon>0$, an oracle cutoff $\\tau\\geq(2+\\varepsilon)g$ permits exact reconstruction in $O((2+\\varepsilon)an^2/(\\varepsilon\\tau)+n\\log n)$ time, where $a$ is the maximum edge length. A quartet obstruction rules out a universal leading coefficient below two.",
        "draft": true
       }
      ],
@@ -851,7 +911,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The method improves the cutoff below four times edge depth and is subquadratic in the stated regime where the cutoff divided by the maximum edge length diverges. The lower bound concerns exact observations below twice the edge depth.",
+        "evidence": ["https://www.semanticscholar.org/paper/0ad2bf9b582b43dc15f589cbff690c9805bd8cb8", "https://github.com/vltanh/phylogenetics-open-questions/blob/b433ff5eab37af4585ab393f800bfe577c0ec971/answers/packages/king2003.2-bounded-distance-reconstruction/docs/paper.tex"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -871,17 +944,18 @@
    "tag": "problem",
    "state": "claimed",
    "at": "Section 1 (Introduction), Problem 2, p. 616",
-   "answer": "Protecting branch sites of optimal connectors reduces any realization to at most $s+s^4$ vertices for $s$ equal to the terminal count plus the sum of demand sizes minus two per demand. This gives exact finite rational optimization for the explicit input table.",
+   "answer": "A draft on GitHub reduces the generalized graph realization problem to a finite search over bounded graph sizes and exact linear programs for rational tables.",
    "by": [
     {
      "relation": "resolution",
+     "scope": "The algorithm finds a minimum-total-weight graph or certifies infeasibility for a rational demand table. The proof uses a published pairwise sparsification theorem.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "Finite reduction for Steiner multiweight realization",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/pachter2004-reconstructing.1-steiner-realization",
-       "shows": "A literal finite-tree witness transport theorem for pachter2004-reconstructing.1. Protecting the branch sites of one optimal witness for each demand reduces Steiner-value preservation to a published pairwise distance sparsifier. The pairwise theorem is a visible hypothesis. The graph interpretation and rational LP/complexity applications are explicitly outside this Lean target.",
+       "shows": "Protecting the branch sites of one optimal Steiner connector per demand preserves the connector costs under distance sparsification. This gives a finite vertex bound and an exact graph-enumeration and linear-programming algorithm for rational input.",
        "draft": true
       }
      ],
@@ -925,7 +999,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The algorithm finds a minimum-total-weight graph or certifies infeasibility for a rational demand table. The proof uses a published pairwise sparsification theorem.",
+        "evidence": ["https://doi.org/10.1016/S0893-9659(04)90095-X", "https://github.com/vltanh/phylogenetics-open-questions/blob/b433ff5eab37af4585ab393f800bfe577c0ec971/answers/packages/pachter2004-reconstructing.1-steiner-realization/docs/paper.tex", "https://doi.org/10.1137/120888843"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -936,29 +1023,65 @@
    "tag": "problem",
    "state": "solved",
    "at": "Section 2 (Reconstructing trees), end, p. 618 (also Section 1, p. 616)",
-   "answer": "A $k$-dissimilarity ($k \\ge 3$) comes from a tree with nonnegative edge weights exactly when its restriction to every $2k$-element subset does, and $2k$ cannot be lowered. This gives a test whose running time is polynomial in the number of leaves for each fixed $k$, and for $k = 3$ an explicit 6-point condition.",
+   "answer": "On at least $2k$ taxa, a $k$-dissimilarity is representable by a nonnegatively weighted tree if every $2k$-taxon restriction is. The locality bound is sharp. Other characterizations use explicit multiweight identities.",
    "by": [
     {
      "relation": "resolution",
+     "scope": "This gives a finite test at fixed $k$ in the nonnegative tree model. Smaller tables can be tested directly over the finitely many tree shapes.",
      "publication": "published",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Recognizing Treelike k-Dissimilarities",
        "url": "https://doi.org/10.1007/s00357-012-9115-2",
        "authors": "Sven Herrmann, Katharina T. Huber, Vincent Moulton, Andreas Spillner",
        "year": "2012",
-       "shows": "Answers Pachter and Speyer's question: for $k \\ge 3$ a $k$-dissimilarity on $X$ comes from a tree if and only if its restriction to every $2k$-element subset does ($2k$ is optimal), which gives a polynomial-time test, plus an explicit 6-point condition for $k = 3$."
-      },
+       "shows": "For a $k$-dissimilarity on at least $2k$ taxa, each $2k$-taxon restriction being treelike is necessary and sufficient. The size threshold is optimal."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. This gives a finite test at fixed $k$ in the nonnegative tree model. Smaller tables can be tested directly over the finitely many tree shapes.",
+        "evidence": ["https://doi.org/10.1016/S0893-9659(04)90095-X", "https://doi.org/10.1007/s00357-012-9115-2"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "extension",
+     "scope": "The identities supply further recognition conditions beyond the locality theorem, with the paper's own assumptions on the weighting class.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
       {
        "title": "Treelike Families of Multiweights",
        "url": "https://doi.org/10.1007/s00357-018-9260-3",
        "authors": "Agnese Baldisserri, Elena Rubei",
        "year": "2018",
-       "shows": "Gives a further characterization of the families of real numbers indexed by k-subsets that are the k-weights of a weighted tree."
+       "shows": "The paper characterizes which indexed real multiweight families arise as subtree weights of a weighted tree under its stated hypotheses."
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The identities supply further recognition conditions beyond the locality theorem, with the paper's own assumptions on the weighting class.",
+        "evidence": ["https://doi.org/10.1016/S0893-9659(04)90095-X", "https://doi.org/10.1007/s00357-018-9260-3"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -969,29 +1092,65 @@
    "tag": "problem",
    "state": "solved",
    "at": "Section 3 (The tropical analogy), Problem 3, p. 619",
-   "answer": "Yes: the space of m-leaf subtree weights lies in the tropical Grassmannian, proved independently by Giraldo and by Manon.",
+   "answer": "The usual subtree-length vectors of edge-weighted trees lie in the tropical Grassmannian. Giraldo gives a Puiseux-series proof, and Manon gives a representation-theoretic proof.",
    "by": [
     {
      "relation": "resolution",
+     "scope": "Containment for the usual subtree weights is the exact claim asked here. Equality with the tropical Grassmannian is a separate question.",
      "publication": "published",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Dissimilarity Vectors of Trees are Contained in the Tropical Grassmannian",
        "url": "https://doi.org/10.37236/455",
        "authors": "Benjamin Iriarte Giraldo",
        "year": "2010",
-       "shows": "Proves that the m-dissimilarity vectors of n-leaf trees lie in the tropical Grassmannian Gr_trop(m,n), answering Pachter and Speyer's question affirmatively."
-      },
+       "shows": "A construction over Puiseux series realizes the higher subtree-weight vector in the tropical Grassmannian."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. Containment for the usual subtree weights is the exact claim asked here. Equality with the tropical Grassmannian is a separate question.",
+        "evidence": ["https://doi.org/10.1016/S0893-9659(04)90095-X", "https://doi.org/10.37236/455"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "alternative_proof",
+     "scope": "This proves the same central containment claim by a distinct argument.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
       {
        "title": "Dissimilarity maps on trees and the representation theory of SL_m(C)",
        "url": "https://doi.org/10.1007/s10801-010-0241-9",
        "authors": "Christopher Manon",
        "year": "2011",
-       "shows": "Gives an independent proof, via representation theory, that m-dissimilarity vectors of weighted trees are points of the tropical Grassmannian."
+       "shows": "A representation-theoretic construction gives the same tropical Grassmannian containment for higher dissimilarities of weighted trees."
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. This proves the same central containment claim by a distinct argument.",
+        "evidence": ["https://doi.org/10.1016/S0893-9659(04)90095-X", "https://doi.org/10.1007/s10801-010-0241-9"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -1002,22 +1161,36 @@
    "tag": "problem",
    "state": "solved",
    "at": "Section 3 (The tropical analogy), Problem 4, p. 619",
-   "answer": "No: for $m = 4$ and $n = 7$ the space of dissimilarity vectors fails the tropical balancing condition, so it is not the tropicalization of any variety; with a weighted version of the dissimilarity map the answer becomes yes.",
+   "answer": "The usual four-subtree-length space on seven taxa is not balanced with any positive tropical facet weights. It cannot be the tropicalization of an algebraic image. A modified weighted map has a geometric lifting.",
    "by": [
     {
      "relation": "resolution",
+     "scope": "The failure of balancing refutes the universal rational-image construction for the original map. The lifting of the weighted variant leaves this counterexample intact.",
      "publication": "published",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Point configurations, phylogenetic trees, and dissimilarity vectors",
        "url": "https://doi.org/10.1073/pnas.2021244118",
        "authors": "Alessio Caminata, Noah Giansiracusa, Han-Bom Moon, Luca Schaffler",
        "year": "2021",
-       "shows": "Answers Pachter and Speyer's second tropical question negatively: the space of 4-dissimilarity vectors of 7-leaf trees is a polyhedral complex that cannot be balanced, so it is not the tropicalization of any variety, hence not of the image of a rational map Gr(2,n) to Gr(m,n); a weighted variant of the dissimilarity map does arise this way."
+       "shows": "For $m=4$ and $n=7$, the ordinary subtree-length space fails tropical balancing. A modified weighted map yields a different space that admits an algebraic lifting."
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The failure of balancing refutes the universal rational-image construction for the original map. The lifting of the weighted variant leaves this counterexample intact.",
+        "evidence": ["https://doi.org/10.1016/S0893-9659(04)90095-X", "https://doi.org/10.1073/pnas.2021244118"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   }
@@ -1034,6 +1207,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -1048,6 +1222,7 @@
     },
     {
      "relation": "extension",
+     "scope": "Baste et al. supply the explicit general FPT answer. The draft gives a degree-sensitive representative-quartet construction.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -1119,6 +1294,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -1159,6 +1335,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -1199,6 +1376,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -1241,6 +1419,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -1274,6 +1453,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -1338,6 +1518,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -1393,6 +1574,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -1457,6 +1639,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -1501,6 +1684,7 @@
     },
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -1535,6 +1719,7 @@
     },
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -1588,6 +1773,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -1661,6 +1847,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -1723,6 +1910,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -1778,6 +1966,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -1834,6 +2023,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -1860,6 +2050,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -1917,6 +2108,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -1971,6 +2163,7 @@
     },
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -2004,6 +2197,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -2037,6 +2231,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -2092,6 +2287,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -2136,6 +2332,7 @@
     },
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -2185,6 +2382,7 @@
     },
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -2213,6 +2411,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -2228,6 +2427,7 @@
     },
     {
      "relation": "extension",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -2283,6 +2483,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -2330,6 +2531,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -2383,17 +2585,18 @@
    "tag": "problem",
    "state": "partial",
    "at": "Sect. 9 (Conclusion), p. 464",
-   "answer": "A draft on GitHub characterizes the possible root degrees for a connected cord graph as 2 through its Hadwiger number, using clique minors. Earlier distinguished minimal lasso results use block graphs and the cluster structure. Characterizing which lassos support every specified topology without that topology remains open.",
+   "answer": "Published work characterizes distinguished minimal lassos through their block graphs. A draft on GitHub identifies exactly which root degrees a given cord graph can support. The full topology classification remains open.",
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "The root-degree range is determined without supplying the tree. Classification of all supported rooted topologies for a given graph remains open.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "Lasso branching is exactly clique-minor order",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/huber2013.1-lasso-clique-minors",
-       "shows": "Lean-verified equivalence of prescribed root branching and clique-minor branch models for every connected finite cord graph. Includes constructive branch completion and literal leaf-labelled hierarchies.",
+       "shows": "For a connected cord graph, the root degrees possible for topologically lassoed equidistant trees are exactly those admitted by its clique-minor branch models. The proof constructs a realizing hierarchy.",
        "draft": true
       }
      ],
@@ -2427,22 +2630,49 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The root-degree range is determined without supplying the tree. Classification of all supported rooted topologies for a given graph remains open.",
+        "evidence": ["https://doi.org/10.1007/s11538-013-9815-8", "https://github.com/vltanh/phylogenetics-open-questions/blob/b433ff5eab37af4585ab393f800bfe577c0ec971/answers/packages/huber2013.1-lasso-clique-minors/docs/paper.tex", "https://doi.org/10.1137/130927644"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     },
     {
      "relation": "partial_answer",
+     "scope": "The characterization applies to the distinguished class. It does not recover a complete topology criterion from an arbitrary cord graph.",
      "publication": "published",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Distinguished Minimal Topological Lassos",
        "url": "https://doi.org/10.1137/130927644",
        "authors": "Katharina T. Huber, George Kettleborough",
        "year": "2015",
-       "shows": "For rooted X-trees, studies the graph Gamma(L) of a topological lasso: if Gamma(L) of a minimal topological lasso is a block graph its blocks match the interior vertices, every minimal topological lasso can be turned into one whose graph is a claw-free block graph, and these are characterized via cluster marker maps of T."
+       "shows": "A minimal topological lasso can be transformed into a distinguished lasso with a claw-free block graph. The block-cut structure of such lassos relates to the interior vertices of the rooted tree."
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The characterization applies to the distinguished class. It does not recover a complete topology criterion from an arbitrary cord graph.",
+        "evidence": ["https://doi.org/10.1007/s11538-013-9815-8", "https://doi.org/10.1137/130927644"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -2453,16 +2683,18 @@
    "tag": "direction",
    "state": "partial",
    "at": "Sect. 9 (Conclusion), p. 464",
+   "answer": "A draft on GitHub gives a gain-graph test for equidistant triple lassos and higher-order examples in which weights are identified on a fixed topology but the topology itself is not corralled.",
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "The exact algorithm handles weight identifiability on a fixed topology for triple observations. The counterexamples separate that task from corralling. General higher-order classification remains open.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "Sparse three-taxon equidistant lassos",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/huber2013.2-triple-gain-lassos",
-       "shows": "Nullspace/weight-lasso equivalence, strict-positive ambiguity pairs and exact all-k rank criterion for fixed tree topologies.",
+       "shows": "For a fixed rooted tree, sparse triple subtree weights give a gain-graph system whose components characterize equidistant lassoing and recover lengths. At every higher order $k\\geq 3$ there are binary equidistant lassos that fail even to corral the tree.",
        "draft": true
       }
      ],
@@ -2506,7 +2738,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The exact algorithm handles weight identifiability on a fixed topology for triple observations. The counterexamples separate that task from corralling. General higher-order classification remains open.",
+        "evidence": ["https://doi.org/10.1007/s11538-013-9815-8", "https://github.com/vltanh/phylogenetics-open-questions/blob/b433ff5eab37af4585ab393f800bfe577c0ec971/answers/packages/huber2013.2-triple-gain-lassos/docs/paper.tex"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   }
@@ -2523,6 +2768,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -2614,6 +2860,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -2654,6 +2901,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -2680,6 +2928,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -2713,6 +2962,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -2845,6 +3095,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -2889,6 +3140,7 @@
     },
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -2943,6 +3195,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -2998,6 +3251,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -3042,6 +3296,7 @@
     },
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -3070,6 +3325,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -3127,6 +3383,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -3160,6 +3417,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -3193,6 +3451,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -3218,6 +3477,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -3280,6 +3540,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -3324,6 +3585,7 @@
     },
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -3349,6 +3611,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -3404,6 +3667,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -3429,6 +3693,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -3483,6 +3748,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -3537,6 +3803,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -3592,6 +3859,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "The seminar announces tractability without a published proof. The manuscript gives a constructive proof for the stated overlap parameter without asserting the earlier kernel size.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -3636,6 +3904,7 @@
     },
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -3661,6 +3930,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -3715,6 +3985,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -3769,6 +4040,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -3823,6 +4095,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -3877,6 +4150,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -3931,6 +4205,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -3985,6 +4260,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -4040,6 +4316,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -4068,6 +4345,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -4122,6 +4400,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -4179,6 +4458,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -4240,6 +4520,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -4466,6 +4747,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -4526,6 +4808,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -4570,6 +4853,7 @@
     },
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -4634,6 +4918,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -4688,6 +4973,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -4755,6 +5041,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -4809,6 +5096,7 @@
     },
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -4876,6 +5164,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -4909,6 +5198,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -4944,6 +5234,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -4972,6 +5263,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -5007,6 +5299,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -5041,6 +5334,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Explicit output on paths precludes time polynomial jointly in m and p. Polynomially bounded slope variation allows a processor-independent exponent of m. A general bound with an arbitrary prefactor depending on p and width remains unresolved here.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -5078,6 +5372,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -5127,6 +5422,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -5182,6 +5478,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -5240,6 +5537,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -5266,6 +5564,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -5342,6 +5641,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -5356,6 +5656,7 @@
     },
     {
      "relation": "extension",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -5422,6 +5723,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -5455,6 +5757,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -5548,6 +5851,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -5617,6 +5921,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -5709,6 +6014,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -5735,6 +6041,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -5779,6 +6086,7 @@
     },
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -5859,6 +6167,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Answers the linear-excess target throughout the observed radius-two class. A subquadratic-excess guarantee for unrestricted binary data remains open.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -5895,6 +6204,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Conditionally rules out polynomial exact reconstruction on the squared-logarithmic promise singled out in §5 and on every efficiently testable superlogarithmic upper envelope. ETH or randomized ETH is explicit for the respective computational model.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -5931,6 +6241,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Closes the unbounded-alphabet interpretation even with constant slack on perfect data. A uniform additive approximation for variable q at fixed alphabet size at least three remains unresolved.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -5969,6 +6280,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -6033,6 +6345,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -6119,6 +6432,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -6147,6 +6461,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -6194,6 +6509,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -6229,6 +6545,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -6254,6 +6571,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -6370,6 +6688,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Sharp worst-case asymptotic over permitted orders for both specified algorithms. Distribution-specific expectations, particular implementations and the actual number of edge scans are outside this conclusion.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -6413,6 +6732,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -6539,6 +6859,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -6669,6 +6990,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -6724,6 +7046,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -6763,6 +7086,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -6826,6 +7150,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -6881,6 +7206,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -6936,6 +7262,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -6985,6 +7312,7 @@
     },
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -7042,6 +7370,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -7062,6 +7391,7 @@
     },
     {
      "relation": "extension",
+     "scope": "Berry et al. give historical independent-edge cleaning. The draft supplies universal calibration for nominated weighted splits.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -7117,6 +7447,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -7159,6 +7490,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -7216,6 +7548,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -7292,6 +7625,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -7314,6 +7648,7 @@
     },
     {
      "relation": "extension",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -7369,6 +7704,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -7389,6 +7725,7 @@
     },
     {
      "relation": "extension",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -7445,6 +7782,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -7499,6 +7837,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -7553,6 +7892,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -7597,6 +7937,7 @@
     },
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -7631,6 +7972,7 @@
     },
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -7665,6 +8007,7 @@
     },
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -7699,6 +8042,7 @@
     },
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -7755,6 +8099,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -7831,6 +8176,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -7863,6 +8209,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -7907,6 +8254,7 @@
     },
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -7962,6 +8310,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -7990,6 +8339,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -8044,6 +8394,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -8069,6 +8420,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Theorem 5 gives a deterministic polynomial-time n-approximation on every complete, singly resolved, unweighted table on n taxa. This answers the first target. A uniform constant is still open. See answers/packages/gramm2003-consensus.6-quartet-scope/README.md for the source comparison.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -8113,6 +8465,7 @@
     },
     {
      "relation": "partial_answer",
+     "scope": "Theorem 1 gives a deterministic polynomial-time $O(\\log n)$ approximation on the same inputs, and combines it with the $n$ bound for small $n$. The constant-factor target remains open. See answers/packages/gramm2003-consensus.6-quartet-scope/README.md for the source comparison.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -8188,6 +8541,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -8243,6 +8597,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -8287,6 +8642,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -8331,6 +8687,7 @@
     },
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -8385,6 +8742,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -8429,6 +8787,7 @@
     },
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -8484,6 +8843,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -8509,6 +8869,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -8578,6 +8939,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -8633,6 +8995,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -8677,6 +9040,7 @@
     },
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -8737,6 +9101,7 @@
     },
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -8792,6 +9157,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -8847,6 +9213,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -8908,6 +9275,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -8980,6 +9348,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -9020,6 +9389,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -9074,6 +9444,7 @@
     },
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -9105,6 +9476,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -9159,6 +9531,7 @@
     },
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -9187,6 +9560,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Fixed-parameter tractability in the deletion budget for matrices with at most one common heterozygous site per pair of unequal supports. Arbitrary matrices may have larger support intersections, and their parameterized complexity remains unresolved here.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -9224,6 +9598,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -9270,6 +9645,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -9314,6 +9690,7 @@
     },
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -9401,6 +9778,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -9458,6 +9836,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -9536,6 +9915,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "A direct semantics-preserving integration is available via Eq. (24). Improved performance on the original quartet benchmarks has not been shown in this comparison.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -9568,6 +9948,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "An implemented SMT solver with a native optimization interface exists, including soft constraints and bounded linear integer objectives.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -9596,6 +9977,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -9640,6 +10022,7 @@
     },
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -9665,6 +10048,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -9720,6 +10104,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -9764,6 +10149,7 @@
     },
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -9814,6 +10200,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -9885,6 +10272,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -9918,6 +10306,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -9955,6 +10344,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -9996,6 +10386,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -10083,6 +10474,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -10116,6 +10508,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -10149,6 +10542,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -10203,6 +10597,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -10260,6 +10655,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -10293,6 +10689,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -10366,6 +10763,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -10420,6 +10818,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -10575,16 +10974,18 @@
    "tag": "problem",
    "state": "claimed",
    "at": "Section 7 (Concluding Remarks and Future Work), third paragraph, p. 23",
+   "answer": "A draft on GitHub bounds global quartet disagreement in terms of the fraction of quintets that fail the tree test, establishing a uniform guarantee for sampling quintets.",
    "by": [
     {
      "relation": "resolution",
+     "scope": "The bounds apply to the complete quartet systems and give the requested uniform sampling guarantee. The optimal exponent in the lower bound remains open.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "The density of inconsistent quintets in complete quartet systems",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/lin2026-strong.3-quartet-test-soundness",
-       "shows": "For distance $d$ and bad-quintet density $b$ the paper obtains $80(d/444)^4 \\le b \\le 5d$. Lean proves the finite lower-bound transfer with the sampled-set guarantee explicit, the sharp factor 5, and a family with $b/d^2$ tending to $15/4$. The paper supplies the sampling premise from Lin’s tester and uses the published characterization of tree realizability. The optimal exponent lies between 2 and 4.",
+       "shows": "If $d$ is normalized quartet disagreement from tree realizability and $b$ is the density of non-tree-induced quintets, then $80(d/444)^4\\leq b\\leq 5d$. The upper constant is sharp.",
        "draft": true
       }
      ],
@@ -10618,7 +11019,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The bounds apply to the complete quartet systems and give the requested uniform sampling guarantee. The optimal exponent in the lower bound remains open.",
+        "evidence": ["https://arxiv.org/abs/2608.00987", "https://github.com/vltanh/phylogenetics-open-questions/blob/b433ff5eab37af4585ab393f800bfe577c0ec971/answers/packages/lin2026-strong.3-quartet-test-soundness/paper.tex"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -10663,6 +11077,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -10719,6 +11134,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -10791,6 +11207,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -10817,6 +11234,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -10866,6 +11284,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -10921,6 +11340,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -10978,6 +11398,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -11032,6 +11453,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -11102,6 +11524,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -11156,6 +11579,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -11212,6 +11636,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -11256,6 +11681,7 @@
     },
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -11319,6 +11745,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -11384,16 +11811,18 @@
    "tag": "problem",
    "state": "claimed",
    "at": "Section 28.2 (Directions for future research), p. 374",
+   "answer": "A draft on GitHub classifies when the named distances to a caterpillar measure balance. The answer depends on the metric and whether it retains the root.",
    "by": [
     {
      "relation": "resolution",
+     "scope": "The draft distinguishes the named metrics and the labelled and rooted conventions, derives their extremal properties, and adds a rooted-triplet analogue. The root-rank balance result follows from Rosenberg's published maxima and minima.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "When does distance to a caterpillar measure rooted tree balance?",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/fischer2023-balance.5-caterpillar-metrics",
-       "shows": "Sharp histogram and triplet bounds, the rooted partition formula and quartet counterexamples.",
+       "shows": "Root-rank and Euclidean rank-histogram distances to the caterpillar satisfy the rooted binary balance criteria. The absolute-sum rank-histogram and root-suppressed quartet distances can fail. The rooted partition metric has an exact height formula.",
        "draft": true
       }
      ],
@@ -11427,7 +11856,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The draft distinguishes the named metrics and the labelled and rooted conventions, derives their extremal properties, and adds a rooted-triplet analogue. The root-rank balance result follows from Rosenberg's published maxima and minima.",
+        "evidence": ["https://doi.org/10.1007/978-3-031-39800-1", "https://github.com/vltanh/phylogenetics-open-questions/blob/b433ff5eab37af4585ab393f800bfe577c0ec971/answers/packages/fischer2023-balance.5-caterpillar-metrics/docs/paper.tex", "https://doi.org/10.1016/j.dam.2020.11.021"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -11441,6 +11883,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Samyak–Palacios, Theorem 1 and Proposition 3, give ranked tree-shape F-matrix endpoints and extremal balance scores.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -11453,6 +11896,7 @@
     },
     {
      "relation": "extension",
+     "scope": "Samyak–Palacios establish ranked F-matrix endpoints and scores. The draft supplies faster pairwise distances and growing-size Yule fluctuations.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -11507,6 +11951,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Existing split-size balance indices already address the source's general direction. The package adds and studies a concrete unrooted caterpillar-distance index.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -11551,6 +11996,7 @@
     },
     {
      "relation": "resolution",
+     "scope": "Fischer–Liebscher already develop and study split-size balance indices for unrooted trees.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -11595,6 +12041,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -11680,6 +12127,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -11734,6 +12182,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "The OEIS record supplies unrestricted counts and the preprint supplies optimal profiles. The draft covers the remaining binary realization counts and gives interval formulas.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -11789,6 +12238,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -11844,6 +12294,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -11870,6 +12321,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -11892,6 +12344,7 @@
     },
     {
      "relation": "extension",
+     "scope": "Fill–Kapur give the uniform Catalan variance and CLT after scaling. The draft adds finite moments and a model classifier.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -11947,6 +12400,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "The cited paper characterizes maximizers and the optimum value. The new bitwise recurrence supplies the separate count.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -11991,6 +12445,7 @@
     },
     {
      "relation": "partial_answer",
+     "scope": "Fischer–Hamann–Wicke give maximum values and optimal height sequences. Their results do not supply the new shape counts.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -12006,6 +12461,7 @@
     },
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -12031,6 +12487,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -12085,6 +12542,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Wiseman's A289079 supplies the unrestricted-degree count. The draft identifies the equivalence, refines the unrestricted count by height, and supplies the missing binary formula.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -12129,6 +12587,7 @@
     },
     {
      "relation": "partial_answer",
+     "scope": "Wiseman's published sequence counts the arbitrary-degree maximizers. The binary closed formula is a separate part.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -12152,6 +12611,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -12206,6 +12666,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -12260,6 +12721,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -12304,6 +12766,7 @@
     },
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -12358,6 +12821,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -12402,6 +12866,7 @@
     },
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -12456,6 +12921,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -12510,6 +12976,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -12564,6 +13031,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -12619,6 +13087,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -12634,6 +13103,7 @@
     },
     {
      "relation": "extension",
+     "scope": "The archived manuscript distinguishes existing finite-moment formulas from its limit laws and model test.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -12688,6 +13158,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -12741,6 +13212,7 @@
    "by": [
     {
      "relation": "extension",
+     "scope": "The archived paper distinguishes published moment recursions from its explicit clade sums, variance bounds and query count.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -12795,6 +13267,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Mir–Rotger–Rosselló supply additional sound weights in the remarks following Propositions 16 and 17.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -12809,6 +13282,7 @@
     },
     {
      "relation": "extension",
+     "scope": "Mir et al. provide additional sound weights. The draft adds prime and algebraic weights, exact comparison and an obstruction.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -12864,6 +13338,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -12918,6 +13393,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -12973,6 +13449,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "The archived manuscript gives joint normalized I-index laws, means and variances under both models, and corrects small cases.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -13017,6 +13494,7 @@
     },
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -13042,6 +13520,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -13096,6 +13575,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -13150,6 +13630,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "The proof of Bóna–Flajolet Theorem 2(ii) gives the $a n + b + o(1)$ variance under the survey's uniform labelled model.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -13164,6 +13645,7 @@
     },
     {
      "relation": "extension",
+     "scope": "Bóna–Flajolet Theorem 2(ii) and its proof give the linear-variance asymptotic. The draft evaluates the slope and the residual for the published fits.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -13219,6 +13701,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -13234,6 +13717,7 @@
     },
     {
      "relation": "extension",
+     "scope": "Rogers gives moment recursions. The archived package adds coefficient formulas, runtime bounds and Gaussian limits.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -13289,6 +13773,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -13304,6 +13789,7 @@
     },
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -13369,6 +13855,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -13413,6 +13900,7 @@
     },
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -13439,6 +13927,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -13483,6 +13972,7 @@
     },
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -13509,6 +13999,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -13553,6 +14044,7 @@
     },
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -13578,6 +14070,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -13633,6 +14126,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -13659,6 +14153,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -13685,6 +14180,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -13711,6 +14207,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -13765,6 +14262,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Published height cutoff laws determine the finite first and second moments in both models. The draft gives new nonrecursive expressions.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -13783,6 +14281,7 @@
     },
     {
      "relation": "extension",
+     "scope": "Published cutoff recursions give finite height laws. This package adds an explicit partition-transition determinant for the moments.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -13838,6 +14337,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -13902,6 +14402,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -13956,6 +14457,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -14010,6 +14512,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -14065,6 +14568,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -14119,6 +14623,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -14174,6 +14679,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -14200,6 +14706,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -14226,6 +14733,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -14241,6 +14749,7 @@
     },
     {
      "relation": "extension",
+     "scope": "Published moment recursions apply to the toll. The archived manuscript adds a faster exact algorithm and two Gaussian limits.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -14321,6 +14830,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -14437,6 +14947,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -14481,6 +14992,7 @@
     },
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -14514,6 +15026,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -14576,6 +15089,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -14604,6 +15118,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -14630,6 +15145,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -14656,6 +15172,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -14682,6 +15199,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -14750,6 +15268,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -14812,6 +15331,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -14885,6 +15405,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -14939,6 +15460,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -15013,6 +15535,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -15057,6 +15580,7 @@
     },
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -15083,6 +15607,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -15137,6 +15662,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -15191,6 +15717,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -15267,6 +15794,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -15353,6 +15881,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -15408,6 +15937,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -15474,6 +16004,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -15535,6 +16066,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -15589,6 +16121,7 @@
     },
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -15643,6 +16176,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -15710,6 +16244,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "The current main audit supports the matrix-linear result. Asano et al.'s accessible follow-up leaves the cost of constructing the conflict graph separate.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -15774,6 +16309,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -15823,6 +16359,7 @@
     },
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -15872,6 +16409,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -15930,6 +16468,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -15958,6 +16497,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -16013,6 +16553,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -16053,6 +16594,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -16081,6 +16623,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -16123,6 +16666,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -16156,6 +16700,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -16191,6 +16736,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -16217,6 +16763,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -16259,6 +16806,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -16299,6 +16847,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -16343,6 +16892,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -16376,6 +16926,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -16409,6 +16960,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -16435,6 +16987,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -16516,6 +17069,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -16581,6 +17135,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -16607,6 +17162,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -16654,6 +17210,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -16687,6 +17244,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -16773,6 +17331,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -16844,6 +17403,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -16879,6 +17439,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -16912,6 +17473,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -16938,6 +17500,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -17003,6 +17566,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -17029,6 +17593,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -17062,6 +17627,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -17127,6 +17693,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -17192,6 +17759,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -17220,6 +17788,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -17253,6 +17822,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -17286,6 +17856,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -17351,6 +17922,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -17398,6 +17970,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -17516,6 +18089,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -17577,6 +18151,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -17624,6 +18199,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -17657,6 +18233,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -17685,6 +18262,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -17766,6 +18344,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -17815,6 +18394,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -17855,6 +18435,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -17913,6 +18494,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -17957,6 +18539,7 @@
     },
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -17997,6 +18580,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -18041,6 +18625,7 @@
     },
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -18066,6 +18651,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -18183,6 +18769,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -18232,6 +18819,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -18265,6 +18853,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -18380,6 +18969,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Chang–Fuchs–Yu Proposition 15 gives the exact enumeration. Theorems 6 and 24 give asymptotics.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -18394,6 +18984,7 @@
     },
     {
      "relation": "alternative_proof",
+     "scope": "Chang–Fuchs–Yu Proposition 15 gives the exact count. The draft provides the equivalent component derivation and executable checks.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -18448,6 +19039,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Corollary 7.5 and Theorems 7.6 and 11.1 concern the all-reticulation sum and its dominant skeleton range. A multiplicative asymptotic equivalent remains open.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -18473,6 +19065,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -18576,6 +19169,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -18603,6 +19197,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -18718,6 +19313,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -18751,6 +19347,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -18830,6 +19427,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -18932,6 +19530,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -18958,6 +19557,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -18984,6 +19584,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -19039,6 +19640,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -19083,6 +19685,7 @@
     },
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -19116,6 +19719,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -19160,6 +19764,7 @@
     },
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -19193,6 +19798,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -19276,6 +19882,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -19319,6 +19926,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -19420,6 +20028,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -19511,6 +20120,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -19598,6 +20208,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -19624,6 +20235,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -19698,6 +20310,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -19766,6 +20379,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -19820,6 +20434,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -19875,6 +20490,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -19929,6 +20545,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [

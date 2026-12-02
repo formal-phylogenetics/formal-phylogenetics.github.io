@@ -836,7 +836,7 @@
   },
   {
    "id": "szekely1993.2",
-   "type": "resolution",
+   "type": "partial_answer",
    "text": "The conjecture of Evans and Speed, restated as open: the number of algebraically independent invariants and the number of free parameters from an informal parameter count add up to the number of variables $x_\\sigma$; the authors propose their invariants as the candidates and expect a positive result to need algebraic geometry.",
    "paper": "lean4-phylo-algebraic/szekely1993"
   }
@@ -1046,7 +1046,7 @@
   },
   {
    "id": "probcons.4",
-   "type": "resolution",
+   "type": "extension",
    "text": "How should the program parameters be adjusted to trace the sensitivity/specificity trade-off of the maximum expected accuracy alignment algorithm?",
    "paper": "lean4-phylo-alignment/probcons"
   }
@@ -1073,14 +1073,6 @@
    "type": "resolution",
    "text": "Find methods that compute good estimated paths, whose measure is close to the optimum, since they shrink the region searched for an optimal path.",
    "paper": "lean4-phylo-alignment/carrillo1988"
-  }
- ],
- "lean4-phylo-alignment/hein2003": [
-  {
-   "id": "thorne1991.6",
-   "type": "resolution",
-   "text": "Find and represent multiple sequence alignments within the maximum likelihood framework, possibly with sequence graphs.",
-   "paper": "lean4-phylo-alignment/thorne1991"
   }
  ],
  "lean4-phylo-alignment/heineman2025": [
@@ -1194,7 +1186,7 @@
   },
   {
    "id": "steel2001.1",
-   "type": "resolution",
+   "type": "extension",
    "text": "Whether the probability of $r$ sequences on a star-shaped tree under the TKF model can be computed by an $O(l^r)$ algorithm ($l$ the longest sequence length), improving on the $O(l^6)$ recursion for three sequences, presumably by the trick that reduces the pairwise $O(l^4)$ recursion to $O(l^2)$.",
    "paper": "lean4-phylo-alignment/steel2001"
   },
@@ -1230,7 +1222,7 @@
  "lean4-phylo-alignment/maiolo2018": [
   {
    "id": "miklos2003.1",
-   "type": "resolution",
+   "type": "partial_answer",
    "text": "Find an insertion–deletion model, with an associated efficient algorithm for the joint probability of sequences, that maintains a peaked sequence length distribution over time instead of converging to the geometric one.",
    "paper": "lean4-phylo-alignment/miklos2003"
   }
@@ -1255,18 +1247,6 @@
    "type": "partial_answer",
    "text": "Compute efficiently the probability of each number pair of the homology structure (and hence likelihoods and posterior distributions) under the general insertion–deletion (GID) model, which has no fixed fragmentation and lacks the pair-HMM structure of the FID model.",
    "paper": "lean4-phylo-alignment/metzler2003"
-  },
-  {
-   "id": "thorne1991.1",
-   "type": "partial_answer",
-   "text": "Generalize the evolutionary model, which allows only substitutions and single-base insertions and deletions, to a more realistic one with large insertions and deletions and other events such as inversions.",
-   "paper": "lean4-phylo-alignment/thorne1991"
-  },
-  {
-   "id": "thorne1991.4",
-   "type": "partial_answer",
-   "text": "Allow heterogeneity of evolutionary rates along a sequence and an effect of sequence context (such as palindromes and tandem repeats) on evolutionary rates.",
-   "paper": "lean4-phylo-alignment/thorne1991"
   }
  ],
  "lean4-phylo-alignment/pachter2004-parametric": [
@@ -1308,7 +1288,7 @@
   },
   {
    "id": "miklos2003.1",
-   "type": "resolution",
+   "type": "partial_answer",
    "text": "Find an insertion–deletion model, with an associated efficient algorithm for the joint probability of sequences, that maintains a peaked sequence length distribution over time instead of converging to the geometric one.",
    "paper": "lean4-phylo-alignment/miklos2003"
   }
@@ -1472,7 +1452,7 @@
  "lean4-phylo-alignment/witch": [
   {
    "id": "warnow2013.3",
-   "type": "resolution",
+   "type": "extension",
    "text": "How well do multiple sequence alignment methods work when some of the sequences are very fragmentary?",
    "paper": "lean4-phylo-alignment/warnow2013"
   }
@@ -1480,7 +1460,7 @@
  "lean4-phylo-alignment/zhai2017": [
   {
    "id": "miklos2003.1",
-   "type": "resolution",
+   "type": "partial_answer",
    "text": "Find an insertion–deletion model, with an associated efficient algorithm for the joint probability of sequences, that maintains a peaked sequence length distribution over time instead of converging to the geometric one.",
    "paper": "lean4-phylo-alignment/miklos2003"
   }
@@ -2495,12 +2475,6 @@
    "paper": "lean4-phylo-gene-tree/bordewich2009"
   },
   {
-   "id": "bordewich2009.3",
-   "type": "resolution",
-   "text": "The authors believe the safety radius of the balanced minimum evolution principle itself is 1/2 (the largest possible for a distance method), but only a lower bound of 1/3 is proved.",
-   "paper": "lean4-phylo-gene-tree/bordewich2009"
-  },
-  {
    "id": "desper2004.1",
    "type": "partial_answer",
    "text": "Is the balanced nearest-neighbor interchange (BNNI) topology search itself statistically consistent? Simulations suggest so, but a complete formal proof is lacking.",
@@ -2593,12 +2567,6 @@
    "type": "partial_answer",
    "text": "Is RNJ's advantage over NJ on the treezilla-based (biological) experiments peculiar to the treezilla data, or does RNJ build better trees than NJ for a wide range of biologically based data?",
    "paper": "lean4-phylo-gene-tree/evans2006"
-  },
-  {
-   "id": "gilks2011.1",
-   "type": "partial_answer",
-   "text": "Determine whether, or under what conditions, imprecision in recursively computed distances accumulates or dissipates as agglomerative distance methods proceed.",
-   "paper": "lean4-phylo-gene-tree/gilks2011"
   }
  ],
  "lean4-phylo-gene-tree/fasttree2": [
@@ -4985,6 +4953,12 @@
    "type": "partial_answer",
    "text": "Can the rooted triplet distance be computed in $O(n)$ time?",
    "paper": "lean4-phylo-geometry/jansson2017"
+  },
+  {
+   "id": "sand2013.1",
+   "type": "partial_answer",
+   "text": "Can the triplet and quartet distances be computed faster than the best known $O(n \\log n)$ (triplet) and $O(dn \\log n)$ (quartet) worst-case times, in particular in linear time?",
+   "paper": "lean4-phylo-geometry/sand2013"
   }
  ],
  "lean4-phylo-species-tree/jones2017-divergence": [
@@ -5442,7 +5416,7 @@
  "lean4-phylo-statistics/davidson2020": [
   {
    "id": "eickmeyer2008-geometry.3",
-   "type": "partial_answer",
+   "type": "resolution",
    "text": "How fast does the size of the polytopal complex of NJ optimality regions grow with n?",
    "paper": "lean4-phylo-gene-tree/eickmeyer2008-geometry"
   },
@@ -5839,14 +5813,6 @@
    "paper": "lean4-phylo-species-tree/shekhar2018"
   }
  ],
- "lean4-phylo-statistics/mehta2016": [
-  {
-   "id": "allman2011-clades.4",
-   "type": "partial_answer",
-   "text": "Are species-tree branch lengths identifiable from clade probabilities under the multispecies coalescent (including when several individuals are sampled per species)? The authors conjecture that they are.",
-   "paper": "lean4-phylo-species-tree/allman2011-clades"
-  }
- ],
  "lean4-phylo-statistics/mossel2001": [
   {
    "id": "evans2000.3",
@@ -6220,7 +6186,7 @@
   },
   {
    "id": "warnow2013.12",
-   "type": "resolution",
+   "type": "partial_answer",
    "text": "Is maximum likelihood an absolute fast converging method? Its best published upper bound on the sequence-length requirement is no better than that of neighbor joining, and is likely loose.",
    "paper": "lean4-phylo-alignment/warnow2013"
   }

@@ -11,6 +11,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -44,6 +45,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -99,6 +101,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -156,6 +159,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -210,6 +214,7 @@
     },
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -237,6 +242,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -263,6 +269,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -307,6 +314,7 @@
     },
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -335,6 +343,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -379,6 +388,7 @@
     },
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -431,6 +441,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -464,6 +475,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -498,6 +510,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -556,16 +569,18 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 6, Problem 16, p. 208",
+   "answer": "A draft on GitHub computes shortest paths in polynomial time when a spectral distance bound is attained. It also detects cases where the bound is strict.",
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "The test includes common-support geodesics and more general pairs and identifies cases with a strict gap. Efficient computation after the test rejects remains open.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "Exact Euclidean time-tree geodesics from spectral flag certificates",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/gavryushkin2016.4-apartment-geodesics",
-       "shows": "Partial answer to gavryushkin2016.4: a canonical spectral lower bound for all pairs and a complete polynomial-time attainment test, with exact geodesic/path output when attained and a concrete strict-bound obstruction otherwise. The test is independent of adapted bases and tied-event refinements, strictly extends common spanning-tree apartments, and retains the faster caterpillar-endpoint and common-support mean results. Lean proves the mapped finite matrix, basis/downset, actual partition-kernel, chain-calibration and graph arguments; concrete quotient/spectral and simultaneous-basis foundations are explicit paper-level inputs.",
+       "shows": "A partition-flag test recognizes whether the canonical spectral lower bound is attained in t-space. When it is, the algorithm returns the unique geodesic in polynomial time.",
        "draft": true
       }
      ],
@@ -599,7 +614,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The test includes common-support geodesics and more general pairs and identifies cases with a strict gap. Efficient computation after the test rejects remains open.",
+        "evidence": ["https://doi.org/10.1016/j.jtbi.2016.05.001", "https://github.com/vltanh/phylogenetics-open-questions/blob/b433ff5eab37af4585ab393f800bfe577c0ec971/answers/packages/gavryushkin2016.4-apartment-geodesics/docs/paper.tex"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -620,6 +648,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -671,16 +700,18 @@
    "tag": "direction",
    "state": "partial",
    "at": "Section 1, p. 198; Section 6, pp. 207-208",
+   "answer": "A draft on GitHub extends t-space to dated tips and sampled ancestors and gives an exact fixed-date projection. General geodesic computation remains open.",
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "The extended space and fixed-date projection cover the requested sampling models. General geodesic computation reduces to ordinary t-space and remains open there.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Dated time trees: exact product geometry and nearest projections",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/gavryushkin2016.7-dated-projection",
-       "shows": "Partial answer to gavryushkin2016.7. Explicit expanded-coordinate completion for fixed and variable sampling dates and sampled ancestors: closed convex CAT(0) product geometry, exact computational reductions, and an $O(n^2)$ unique fixed-date metric projection. Source-reviewed, uncompiled Lean draft with explicit geometric foundation interfaces.",
+       "shows": "Expanded dating and node-label coordinates give a convex CAT(0) construction that includes sampled ancestors. Fixed-date metric projection is unique and computable in $O(n^2)$ time.",
        "draft": true
       }
      ],
@@ -714,7 +745,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The extended space and fixed-date projection cover the requested sampling models. General geodesic computation reduces to ordinary t-space and remains open there.",
+        "evidence": ["https://doi.org/10.1016/j.jtbi.2016.05.001", "https://github.com/vltanh/phylogenetics-open-questions/blob/b433ff5eab37af4585ab393f800bfe577c0ec971/answers/packages/gavryushkin2016.7-dated-projection/docs/paper.tex"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -728,6 +772,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -799,6 +844,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -853,6 +899,7 @@
     },
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -883,6 +930,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -937,6 +985,7 @@
     },
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -968,6 +1017,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -1022,6 +1072,7 @@
     },
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -1059,6 +1110,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -1116,6 +1168,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -1160,6 +1213,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -1202,6 +1256,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -1235,6 +1290,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -1279,6 +1335,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -1334,6 +1391,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -1348,6 +1406,7 @@
     },
     {
      "relation": "extension",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -1410,6 +1469,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -1456,6 +1516,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -1548,6 +1609,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -1596,6 +1658,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -1681,6 +1744,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -1706,6 +1770,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -1835,6 +1900,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -1890,6 +1956,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -1991,6 +2058,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -2052,6 +2120,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -2105,43 +2174,123 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 1 (Introduction, Background and Related Work), p. 75; also the abstract",
-   "answer": "Several definitions of principal components in tree space have been proposed: principal geodesics, loci of weighted Fréchet means, and tropical principal polytopes or Stiefel tropical linear spaces. None has become standard. Most are computed by heuristic or stochastic search. Exact computation exists only in special or costly forms, such as the best-fit tropical hyperplane of e points or a mixed-integer program for best-fit tropical polytopes.",
+   "answer": "Published approaches include principal geodesics and loci of weighted Fréchet means in BHV space, and best-fit tropical spaces and polytopes under a tropical metric. The objectives, computation and guarantees depend on the chosen geometry.",
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "The locus extends geodesic PCA to higher dimensions in BHV geometry and comes with an approximate fitting method.",
      "publication": "published",
-     "check": "unchecked",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Principal Component Analysis and the Locus of the Fréchet Mean in the Space of Phylogenetic Trees",
+       "url": "https://doi.org/10.1093/biomet/asx047",
+       "authors": "Nye et al.",
+       "year": "2017",
+       "shows": "The weighted Fréchet means of a set of vertex trees form a higher-dimensional candidate principal component. Under the stated nondegeneracy hypotheses it has the intended dimension."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The locus extends geodesic PCA to higher dimensions in BHV geometry and comes with an approximate fitting method.",
+        "evidence": ["https://doi.org/10.1007/978-3-642-38868-2_7", "https://doi.org/10.1093/biomet/asx047"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "The construction applies to the ultrametric tropical model. Global exact optimization for general tree-space PCA remains open here.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Tropical Principal Component Analysis on the Space of Phylogenetic Trees",
+       "url": "https://doi.org/10.1093/bioinformatics/btaa564",
+       "authors": "Page, Yoshida, Zhang",
+       "year": "2020",
+       "shows": "Tropical polytopes model principal components of samples of ultrametric trees, with an MCMC-based fitting procedure."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The construction applies to the ultrametric tropical model. Global exact optimization for general tree-space PCA remains open here.",
+        "evidence": ["https://doi.org/10.1007/978-3-642-38868-2_7", "https://doi.org/10.1093/bioinformatics/btaa564"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "These methods answer the definition and computation questions for the specified tropical geometry. They do not solve general BHV fitting.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Tropical Principal Component Analysis and Its Application to Phylogenetics",
+       "url": "https://doi.org/10.1007/s11538-018-0493-4",
+       "authors": "Yoshida, Zhang, Zhang",
+       "year": "2019",
+       "shows": "The paper defines tropical principal geodesics or higher-dimensional components through best-fit tropical linear spaces and polytopes, with special-case exact and approximate fitting procedures."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. These methods answer the definition and computation questions for the specified tropical geometry. They do not solve general BHV fitting.",
+        "evidence": ["https://doi.org/10.1007/978-3-642-38868-2_7", "https://doi.org/10.1007/s11538-018-0493-4"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "The method supplies one definition and a practical fit. Its stochastic optimization gives no general global guarantee.",
+     "publication": "published",
+     "check": "independently_checked",
      "works": [
       {
        "title": "An Algorithm for Constructing Principal Geodesics in Phylogenetic Treespace",
        "url": "https://doi.org/10.1109/TCBB.2014.2309599",
        "authors": "Nye",
        "year": "2014",
-       "shows": "Defines the first principal component as a principal geodesic minimising the sum of squared projected distances and gives a stochastic search for it, which may stop at local optima."
-      },
-      {
-       "title": "Principal Component Analysis and the Locus of the Fréchet Mean in the Space of Phylogenetic Trees",
-       "url": "https://doi.org/10.1093/biomet/asx047",
-       "authors": "Nye et al.",
-       "year": "2017",
-       "shows": "Proposes the locus of the weighted Fréchet mean of k+1 vertex trees as a k-th principal component in BHV space, proves it has dimension k, and gives approximate projection and fitting algorithms."
-      },
-      {
-       "title": "Tropical Principal Component Analysis and Its Application to Phylogenetics",
-       "url": "https://doi.org/10.1007/s11538-018-0493-4",
-       "authors": "Yoshida, Zhang, Zhang",
-       "year": "2019",
-       "shows": "Defines principal components under the tropical metric as best-fit Stiefel tropical linear spaces or tropical polytopes, with an exact best-fit hyperplane for e points and approximate algorithms otherwise."
-      },
-      {
-       "title": "Tropical Principal Component Analysis on the Space of Phylogenetic Trees",
-       "url": "https://doi.org/10.1093/bioinformatics/btaa564",
-       "authors": "Page, Yoshida, Zhang",
-       "year": "2020",
-       "shows": "Adapts tropical principal polytopes to the space of ultrametric trees and estimates them by MCMC."
+       "shows": "A first principal component is defined by squared distances to a principal geodesic. The fitting procedure uses stochastic search."
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The method supplies one definition and a practical fit. Its stochastic optimization gives no general global guarantee.",
+        "evidence": ["https://doi.org/10.1007/978-3-642-38868-2_7", "https://doi.org/10.1109/TCBB.2014.2309599"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -2152,16 +2301,18 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 3.2 (Analysis of Variance: Tree-Space PCA), p. 79",
+   "answer": "A draft on GitHub gives an exact first-principal-segment algorithm on finite open books. The general BHV optimization remains outside that algorithm.",
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "The algorithm handles degeneracies and all finite page counts in the open-book model. The general BHV principal segment problem remains open in this work.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Exact free-endpoint PCA in two-dimensional open books",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/feragen2013.2-open-book-pca",
-       "shows": "Status: Partial. The original general question feragen2013.2 remains open. A partial answer to feragen2013.2: a complete finite algebraic algorithm for weighted free-endpoint PC1 in $\\mathbb{R} \\times \\mathrm{Spider}_k$, arbitrary finite $k \\ge 2$, with degree-six stationary equations, exact degeneracy handling, attained global optimum and finite endpoint recovery.",
+       "shows": "A finite algebraic search computes a globally optimal weighted principal geodesic segment on a two-dimensional open book with finitely many pages and both endpoints free.",
        "draft": true
       }
      ],
@@ -2195,7 +2346,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The algorithm handles degeneracies and all finite page counts in the open-book model. The general BHV principal segment problem remains open in this work.",
+        "evidence": ["https://doi.org/10.1007/978-3-642-38868-2_7", "https://github.com/vltanh/phylogenetics-open-questions/blob/b433ff5eab37af4585ab393f800bfe577c0ec971/answers/packages/feragen2013.2-open-book-pca/docs/paper.tex"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -2206,16 +2370,18 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 5 (Discussion and Conclusion), p. 84",
+   "answer": "A draft on GitHub gives exact algebraic tests for PCA and LDA on finite polyhedral tree spaces and a four-taxon example where the LDA supremum is not attained.",
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "The encoding gives exact existence and attainment tests under the finite-cell hypotheses. The paper uses quantifier elimination and leaves efficient implementation and a general statistical definition open.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "Exact PCA and discriminant segments in polyhedral tree spaces",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/feragen2013.3-exact-segment-lda",
-       "shows": "Partial catalogue answer; global algorithm-existence result for finite algebraic source inputs. Source-reviewed uncompiled Lean covers scalar clipping/moments and KKT certificates; finite-path distance/projection formula semantics under explicit geometric realization contracts; PCA radius and compact-reduction lemmas; exact supremum outcome classification; actual weighted-scatter bounds, equality rigidity and approaching-segment arithmetic for the full four-taxon BHV nonattainment example. Finite-cell geodesic realization, the source-space geometric model, product-geodesic nonattainment, continuity/properness, classical QE/algebraic sampling, QP existence/necessity, complexity and executable refinement remain paper arguments or cited dependencies. No custom QE axiom, Lean kernel replay, Comparator/NanoDa run, or external QE execution.",
+       "shows": "An explicit semialgebraic encoding represents the segment PCA and LDA objectives in finite listed polyhedral CAT(0) spaces with algebraic data. In four-taxon BHV space, the original LDA objective can have a finite positive unattained supremum.",
        "draft": true
       }
      ],
@@ -2249,7 +2415,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The encoding gives exact existence and attainment tests under the finite-cell hypotheses. The paper uses quantifier elimination and leaves efficient implementation and a general statistical definition open.",
+        "evidence": ["https://doi.org/10.1007/978-3-642-38868-2_7", "https://github.com/vltanh/phylogenetics-open-questions/blob/b433ff5eab37af4585ab393f800bfe577c0ec971/answers/packages/feragen2013.3-exact-segment-lda/docs/paper.tex"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -2294,6 +2473,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -2350,6 +2530,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -2405,6 +2586,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -2483,6 +2665,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -2545,6 +2728,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -2602,6 +2786,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -2644,6 +2829,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -2709,6 +2895,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -2753,6 +2940,7 @@
     },
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -2786,6 +2974,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -2828,6 +3017,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -2872,6 +3062,7 @@
     },
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -2903,6 +3094,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -2958,6 +3150,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -3002,6 +3195,7 @@
     },
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -3035,6 +3229,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -3074,6 +3269,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -3149,6 +3345,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -3206,6 +3403,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -3260,6 +3458,7 @@
     },
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -3308,6 +3507,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -3369,6 +3569,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -3423,6 +3624,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -3503,6 +3705,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -3557,6 +3760,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -3612,6 +3816,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -3676,6 +3881,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -3716,6 +3922,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -3756,6 +3963,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -3804,6 +4012,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -3869,6 +4078,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -3924,6 +4134,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -3978,6 +4189,7 @@
     },
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -4002,6 +4214,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -4036,6 +4249,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -4087,17 +4301,18 @@
    "tag": "problem",
    "state": "partial",
    "at": "Sect. 6 (Discussion), p. 30",
-   "answer": "Wald space is a geodesic metric space for the information metric of the Gaussian model (the affine-invariant metric on covariance matrices); no proof was found for the intrinsic metric induced by the discrete two-state model.",
+   "answer": "The Gaussian affine-invariant metric admits minimizing geodesics. A draft on GitHub gives a path approximation for the discrete information metric, where existence of minimizers remains unresolved.",
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "The bridge construction gives controlled path approximation in the discrete information metric. Existence of a distance-attaining path remains open under that metric.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "Quantitative leaf-noise regularization",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/garba2021.2-discrete-geodesics",
-       "shows": "Partial result for garba2021.2. Exact terminal-model preservation, Hellinger contraction, character-probability floor $\\sin(s)^{2N}$, and a three-piece all-partition path certificate with additional endpoint budget $2 \\sqrt{N} s$. Discrete geodesic existence and compact completion remain open. Lean proof terms are source-reviewed and uncompiled.",
+       "shows": "Terminal noise moves discrete-model Hellinger paths away from zero-probability faces without increasing their length. Short endpoint bridges give paths with a controlled length increase and strictly positive interior probabilities.",
        "draft": true
       }
      ],
@@ -4131,22 +4346,49 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The bridge construction gives controlled path approximation in the discrete information metric. Existence of a distance-attaining path remains open under that metric.",
+        "evidence": ["https://doi.org/10.1007/s00285-021-01553-x", "https://github.com/vltanh/phylogenetics-open-questions/blob/b433ff5eab37af4585ab393f800bfe577c0ec971/answers/packages/garba2021.2-discrete-geodesics/docs/paper.tex", "https://doi.org/10.1112/jlms.12893"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     },
     {
      "relation": "partial_answer",
+     "scope": "This establishes the requested existence for the Gaussian metric. The discrete two-state information metric requires a separate argument.",
      "publication": "published",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Foundations of the Wald Space for Phylogenetic Trees",
        "url": "https://doi.org/10.1112/jlms.12893",
        "authors": "Lueg et al.",
        "year": "2024",
-       "shows": "Theorem 4.2.1 proves that wald space with the metric induced by the affine-invariant (Gaussian Fisher information) metric on positive definite matrices is a geodesic metric space, and that it is a geodesic Riemann stratified space."
+       "shows": "Wald space with its affine-invariant intrinsic metric inherited from the Gaussian covariance model is a geodesic metric space and a geodesic Riemann stratified space."
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. This establishes the requested existence for the Gaussian metric. The discrete two-state information metric requires a separate argument.",
+        "evidence": ["https://doi.org/10.1007/s00285-021-01553-x", "https://doi.org/10.1112/jlms.12893"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -4157,16 +4399,18 @@
    "tag": "direction",
    "state": "partial",
    "at": "Sect. 6 (Discussion), p. 30",
+   "answer": "A draft on GitHub finds an obstruction to a geodesic limit on a restricted covariance subspace. Convergence of the original symmetrized algorithm remains open.",
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "The obstruction concerns a restricted continuous field. Convergence of the original finite symmetrized algorithm and validity of the full covariance projection remain open.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "Symmetrized projection pursuit: a uniform local obstruction",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/garba2021.3-symmetrized-convergence",
-       "shows": "Partial result for garba2021.3: an exact uniform non-collinearity certificate for the explicit two-pair projected-pursuit field, plus finite error propagation. Full SPD/Wald projection and smooth-limit specialization remain outside the formal claims.",
+       "shows": "On the specified two-pair covariance subspace, the projected-pursuit field has noncollinear velocity and covariant acceleration. The paper also bounds finite-step error propagation.",
        "draft": true
       }
      ],
@@ -4200,7 +4444,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The obstruction concerns a restricted continuous field. Convergence of the original finite symmetrized algorithm and validity of the full covariance projection remain open.",
+        "evidence": ["https://doi.org/10.1007/s00285-021-01553-x", "https://github.com/vltanh/phylogenetics-open-questions/blob/b433ff5eab37af4585ab393f800bfe577c0ec971/answers/packages/garba2021.3-symmetrized-convergence/docs/paper.tex"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -4225,16 +4482,18 @@
    "tag": "direction",
    "state": "partial",
    "at": "Sect. 6 (Discussion), p. 30",
+   "answer": "A draft on GitHub shows that even two resolved quartets can have a covariance barycenter with more than one closest wald. Conditions for uniqueness remain open.",
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "This refutes uniqueness in a small instance and extends by padding to larger forests. General stability and conditions guaranteeing uniqueness remain open.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "Nonunique projected means from two resolved quartet trees",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/garba2021.6-projected-means",
-       "shows": "An invariant spectral obstruction shows that every minimizer has a distinct relabelled minimizer for the explicit barycenter spectrum of two resolved quartet trees. The Lean main statements include exactly the permutation-invariance and commuting-spectral interface in the paper. Positive-edge realization, finite covariance inequalities, all descent arguments and the exact lifting lemma have source proofs. Standard SPD geometric inputs are identified separately.",
+       "shows": "For an explicit covariance barycenter of two positive resolved quartet trees, projection back to wald space has multiple nearest forests. Symmetry and a spectral comparison separate the minimizers.",
        "draft": true
       }
      ],
@@ -4268,7 +4527,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. This refutes uniqueness in a small instance and extends by padding to larger forests. General stability and conditions guaranteeing uniqueness remain open.",
+        "evidence": ["https://doi.org/10.1007/s00285-021-01553-x", "https://github.com/vltanh/phylogenetics-open-questions/blob/b433ff5eab37af4585ab393f800bfe577c0ec971/answers/packages/garba2021.6-projected-means/docs/paper.tex"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -4305,6 +4577,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -4356,16 +4629,18 @@
    "tag": "problem",
    "state": "claimed",
    "at": "Section 6 (Discussion), p. 42, and open problem (4), p. 43",
+   "answer": "A draft on GitHub proves that wald space is a half-open truncated topological cone, with the completely disconnected forest at the vertex.",
    "by": [
     {
      "relation": "resolution",
+     "scope": "The construction is a precise half-open truncated cone homeomorphism for every finite label set of size at least two. It also identifies the suggested product-level sections with the link.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "A compact link for wald space",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/lueg2024.4-wald-topological-cone",
-       "shows": "Wald space on $N \\ge 2$ labels is a half-open truncated topological cone over any compact positive maximum-correlation section. All product-level sections suggested in the source are homeomorphic to that link. Positive power rays multiply edge lengths; affine outward continuation can fail on a three-label path. Lean proves these statements in the four-point covariance model, identified with forests by the published tree-metric theorem.",
+       "shows": "Maximum off-diagonal correlation is a continuous radial coordinate. Scaling edge lengths identifies its positive levels with a compact link, and the disconnected forest becomes the cone vertex.",
        "draft": true
       }
      ],
@@ -4399,7 +4674,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The construction is a precise half-open truncated cone homeomorphism for every finite label set of size at least two. It also identifies the suggested product-level sections with the link.",
+        "evidence": ["https://doi.org/10.1112/jlms.12893", "https://github.com/vltanh/phylogenetics-open-questions/blob/b433ff5eab37af4585ab393f800bfe577c0ec971/answers/packages/lueg2024.4-wald-topological-cone/paper.tex"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -4410,16 +4698,18 @@
    "tag": "problem",
    "state": "claimed",
    "at": "Section 3.3, after Theorem 3.3.5, p. 32; Section 6 (Discussion), p. 42, and open problem (5), p. 43",
+   "answer": "A draft on GitHub proves Whitney condition (B) for all incident wald groves, including limits that contract some edges and separate others.",
    "by": [
     {
      "relation": "resolution",
+     "scope": "The approximants allow contractions and separations simultaneously, at arbitrary relative rates, and track the moving points in both groves.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Whitney regularity at grove boundaries in wald space",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/lueg2024.5-wald-whitney-regularity",
-       "shows": "Every incident pair of wald groves satisfies Whitney condition (B), including mixed edge contractions and component separations, for arbitrary finite labelled forests. Lean constructs tangent approximants for moving secants using the log-linear edge-product space and checks the source's convergent-frame definition. The published frontier incidence condition is the subset-of-closure hypothesis on the two groves.",
+       "shows": "The logarithms of path-product coordinates give tangent approximants for moving secants approaching every incident pair of wald groves. This proves Whitney condition (B).",
        "draft": true
       }
      ],
@@ -4453,7 +4743,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The approximants allow contractions and separations simultaneously, at arbitrary relative rates, and track the moving points in both groves.",
+        "evidence": ["https://doi.org/10.1112/jlms.12893", "https://github.com/vltanh/phylogenetics-open-questions/blob/b433ff5eab37af4585ab393f800bfe577c0ec971/answers/packages/lueg2024.5-wald-whitney-regularity/paper.tex"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -4469,19 +4772,20 @@
    "text": "Do wald space groves feature both positive and negative sectional curvatures, both becoming unbounded on approaching the vantage point $F_\\infty$?",
    "kind": "theoretical",
    "tag": "problem",
-   "state": "partial",
+   "state": "claimed",
    "at": "Section 5.2, Conjecture 5.2.2(i), p. 40",
-   "answer": "The three-taxon example in Lueg et al. Example 5.2.1 admits a smooth local extension at the fully disconnected forest. Its sectional curvatures converge uniformly over all tangent planes to 1/8 in the source normalization, disproving the claimed blow-up in that example and the universal reading of Conjecture 5.2.2(i). Larger groves and the separate Alexandrov-curvature question remain open.",
+   "answer": "A draft on GitHub disproves universal curvature blow-up at the disconnected forest. In the three-taxon example every sectional curvature tends to the same finite positive limit.",
    "by": [
     {
-     "relation": "partial_answer",
+     "relation": "resolution",
+     "scope": "The source's own three-taxon grove refutes the universal blow-up claim. The example leaves higher-taxon curvature behavior open.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "Bounded curvature at complete disconnection",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/lueg2024.7-bounded-three-taxon-curvature",
-       "shows": "An explicit uniform all-plane limit of 1/8 at the disconnected forest for the induced affine-invariant metric, exact symmetric-path curvature extrema, and separated boundary-grove metrics. All 16 targets passed the pinned build and the Lean and NanoDa Comparator checks.",
+       "shows": "All sectional curvatures in the top-dimensional three-taxon wald grove tend uniformly to $1/8$ in the source normalization as the forest becomes completely disconnected.",
        "draft": true
       }
      ],
@@ -4515,7 +4819,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The source's own three-taxon grove refutes the universal blow-up claim. The example leaves higher-taxon curvature behavior open.",
+        "evidence": ["https://doi.org/10.1112/jlms.12893", "https://github.com/vltanh/phylogenetics-open-questions/blob/b433ff5eab37af4585ab393f800bfe577c0ec971/answers/packages/lueg2024.7-bounded-three-taxon-curvature/docs/paper.tex"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -4542,16 +4859,18 @@
    "tag": "direction",
    "state": "partial",
    "at": "Section 6, item (2), p. 718; also Section 1, p. 694",
+   "answer": "A draft on GitHub gives a sharp global pruning bound and a relaxation across orthants. It also finds a counterexample to an unscaled neighborhood inclusion in the preprint.",
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "The global bound extends the small-distance analysis in one direction. A converse bound and efficient search over all relevant orthants remain open.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "Sharp global stability of leaf pruning",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/grindstaff2019.2-sharp-global-pruning",
-       "shows": "Partial result for grindstaff2019.2: sharp $\\sqrt{m+1}$ ordinary sum-pruning modulus on every polygonal BHV path; retained-subcomplex isometry; global coordinate relaxations and finite LP feasibility; exact source-version-specific obstructions. Source-reviewed, uncompiled draft.",
+       "shows": "Ordinary sum-pruning is globally Lipschitz on BHV space with sharp factor $\\sqrt{m+1}$ when deleting $m$ leaves. The draft gives all-orthant relaxations and a four-taxon counterexample to the unscaled neighborhood inclusion in the 2018 preprint.",
        "draft": true
       }
      ],
@@ -4585,7 +4904,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The global bound extends the small-distance analysis in one direction. A converse bound and efficient search over all relevant orthants remain open.",
+        "evidence": ["https://doi.org/10.1137/18M1235855", "https://github.com/vltanh/phylogenetics-open-questions/blob/b433ff5eab37af4585ab393f800bfe577c0ec971/answers/packages/grindstaff2019.2-sharp-global-pruning/docs/paper.tex", "https://arxiv.org/abs/1807.04235v1", "https://doi.org/10.1109/TCBBIO.2025.3526422"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -4623,6 +4955,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -4667,6 +5000,7 @@
     },
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -4709,6 +5043,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -4764,6 +5099,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -4832,6 +5168,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -5003,16 +5340,18 @@
    "tag": "direction",
    "state": "partial",
    "at": "Section 2 (Crossovers), closing discussion, p. 118",
+   "answer": "A draft on GitHub computes exact crossover neighborhood probabilities through radius five. Larger radii remain outside the classification.",
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "The method makes radii four and five exact and avoids the Monte Carlo estimation proposed for those radii. Larger arbitrary radii remain open.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Exact NNI neighborhoods through radius five",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/robinson1971.1-radius-five-neighborhoods",
-       "shows": "Partial catalogue programme and partial formalization. Claimed mathematical algorithms count source spheres and uniform ordered-pair probabilities through radius five for all n. Formal targets prove compatible-split excursion and short-ball/sphere transport with an explicit small-scaffold premise, actual finite core graph certificates, generating-polynomial fibre identities and nineteen-profile arithmetic. Graph/scaffold and Prüfer applications remain prose. All Lean files are source-reviewed, uncompiled drafts.",
+       "shows": "Finite skeleton classifications give exact crossover sphere sizes through radius five for unrooted binary trees. Counting degree profiles gives corresponding probabilities for independent uniform labelled trees.",
        "draft": true
       }
      ],
@@ -5046,7 +5385,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The method makes radii four and five exact and avoids the Monte Carlo estimation proposed for those radii. Larger arbitrary radii remain open.",
+        "evidence": ["https://doi.org/10.1016/0095-8956(71)90020-7", "https://github.com/vltanh/phylogenetics-open-questions/blob/b433ff5eab37af4585ab393f800bfe577c0ec971/answers/packages/robinson1971.1-radius-five-neighborhoods/docs/paper.tex"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -5057,29 +5409,65 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 2 (Crossovers), closing discussion, p. 118",
-   "answer": "The crossover distance is the NNI distance; computing it exactly is NP-complete, and polynomial-time methods are known only to approximate it within a logarithmic factor.",
+   "answer": "The crossover threshold problem is NP-complete. An $O(\\log n)$ approximation is available in polynomial time. Exact search remains computationally hard in general.",
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "The resulting distance estimate need not be exact. It avoids proving minimality of the returned chain.",
      "publication": "published",
-     "check": "unchecked",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "On the Nearest Neighbour Interchange Distance Between Evolutionary Trees",
+       "url": "https://doi.org/10.1006/jtbi.1996.0188",
+       "authors": "Li, Tromp, Zhang",
+       "year": "1996",
+       "shows": "A polynomial-time algorithm constructs a transformation of length within $O(\\log n)$ of the crossover distance."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The resulting distance estimate need not be exact. It avoids proving minimality of the returned chain.",
+        "evidence": ["https://doi.org/10.1016/0095-8956(71)90020-7", "https://doi.org/10.1006/jtbi.1996.0188"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "A polynomial exact alternative to shortest-chain search would solve the threshold problem. The theorem does not give an efficient exact computation.",
+     "publication": "published",
+     "check": "independently_checked",
      "works": [
       {
        "title": "On computing the nearest neighbor interchange distance",
        "url": "https://doi.org/10.1090/dimacs/055/09",
        "authors": "DasGupta, He, Jiang, Li, Tromp, Zhang",
        "year": "2000",
-       "shows": "Proves that computing the nearest neighbour interchange distance (Robinson's crossover distance) is NP-complete for labelled and for unlabelled trees, so no efficient general method is expected unless $\\mathrm{P} = \\mathrm{NP}$."
-      },
-      {
-       "title": "On the Nearest Neighbour Interchange Distance Between Evolutionary Trees",
-       "url": "https://doi.org/10.1006/jtbi.1996.0188",
-       "authors": "Li, Tromp, Zhang",
-       "year": "1996",
-       "shows": "Gives a polynomial-time algorithm that finds a transformation within an $O(\\log n)$ factor of the crossover (NNI) distance."
+       "shows": "Deciding whether the nearest-neighbor interchange distance is at most a given bound is NP-complete for the stated labelled and unlabelled cases."
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. A polynomial exact alternative to shortest-chain search would solve the threshold problem. The theorem does not give an efficient exact computation.",
+        "evidence": ["https://doi.org/10.1016/0095-8956(71)90020-7", "https://doi.org/10.1090/dimacs/055/09"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -5103,6 +5491,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -5147,6 +5536,7 @@
     },
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -5188,36 +5578,94 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 5 (Conclusion), p. 146",
-   "answer": "Under a null model of random binary trees, the significance of the agreement between two trees can be read off the known distribution of the Robinson-Foulds distance; the general trees with labelled interior vertices of the 1981 paper are not covered.",
+   "answer": "For binary leaf-labelled trees under a uniform null, Robinson–Foulds distance distributions give significance thresholds. Exact polynomial evaluation is available for distance to a specified tree. The more general trees with labelled interior vertices remain outside those results.",
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "The distribution supports a null-model calibration in the studied binary setting. It does not cover general vertex labellings.",
      "publication": "published",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Distribution of the symmetric difference metric on phylogenetic trees",
        "url": "https://doi.org/10.1137/0401050",
        "authors": "Steel",
        "year": "1988",
-       "shows": "Studies the distribution of the Robinson-Foulds (symmetric difference) distance between random binary trees, the null distribution needed for a significance test."
-      },
+       "shows": "The paper studies the distribution of the symmetric difference distance for random binary phylogenies."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The distribution supports a null-model calibration in the studied binary setting. It does not cover general vertex labellings.",
+        "evidence": ["https://doi.org/10.1016/0025-5564(81)90043-2", "https://doi.org/10.1137/0401050"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "Those results provide calibration for the stated random binary models rather than arbitrary reference-tree and labelling conventions.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
       {
        "title": "Distributions of tree comparison metrics—some new results",
        "url": "https://doi.org/10.1093/sysbio/42.2.126",
        "authors": "Steel, Penny",
        "year": "1993",
-       "shows": "Gives distributions of tree comparison metrics, the partition (Robinson-Foulds) metric among them, for random trees, against which an observed agreement can be judged."
-      },
+       "shows": "The paper derives distribution results for random-tree comparison, including the partition distance."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. Those results provide calibration for the stated random binary models rather than arbitrary reference-tree and labelling conventions.",
+        "evidence": ["https://doi.org/10.1016/0025-5564(81)90043-2", "https://doi.org/10.1093/sysbio/42.2.126"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "Its lower tail gives an exact conditional significance calculation under this null. The original labelled-interior-vertex setting remains outside it.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
       {
        "title": "Computing the distribution of a tree metric",
        "url": "https://doi.org/10.1109/TCBB.2009.32",
        "authors": "Bryant, Steel",
        "year": "2009",
-       "shows": "Computes exactly, in polynomial time, the distribution of the Robinson-Foulds distance from a given binary tree to a uniformly random binary tree, which gives exact p-values for observed agreement."
+       "shows": "A polynomial-time recursion computes the full distribution from a fixed binary leaf-labelled tree to a uniformly sampled binary tree."
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. Its lower tail gives an exact conditional significance calculation under this null. The original labelled-interior-vertex setting remains outside it.",
+        "evidence": ["https://doi.org/10.1016/0025-5564(81)90043-2", "https://doi.org/10.1109/TCBB.2009.32"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   }
@@ -5243,6 +5691,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -5269,6 +5718,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -5320,6 +5770,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -5353,6 +5804,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -5379,6 +5831,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -5416,6 +5869,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -5481,6 +5935,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -5523,6 +5978,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -5549,6 +6005,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -5575,6 +6032,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -5626,6 +6084,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -5652,6 +6111,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -5752,22 +6212,36 @@
    "tag": "problem",
    "state": "solved",
    "at": "Section 5 (Concluding Remarks), p. 397",
-   "answer": "Yes: the rooted triplet distance between two galled trees can be computed in $O(n \\log n)$ time, by reducing to a constant number of tree instances.",
+   "answer": "The rooted triplet distance between two galled trees can be computed in $O(n\\log n)$ time by reducing it to a constant number of ordinary tree triplet computations.",
    "by": [
     {
      "relation": "resolution",
+     "scope": "The result is faster than the quadratic-time algorithm asked for and covers the galled trees of the original question.",
      "publication": "published",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "An Efficient Algorithm for the Rooted Triplet Distance Between Galled Trees",
        "url": "https://doi.org/10.1089/cmb.2019.0033",
        "authors": "Jesper Jansson, Ramesh Rajaby, Wing-Kin Sung",
        "year": "2019",
-       "shows": "Gives an $O(n \\log n)$-time algorithm for the rooted triplet distance between two galled trees, improving the $O(n^{2.687})$ bound and so answering the quadratic-time question affirmatively."
+       "shows": "A constant number of ordinary rooted tree triplet counts suffice for the exact galled-tree distance, yielding $O(n\\log n)$ time."
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The result is faster than the quadratic-time algorithm asked for and covers the galled trees of the original question.",
+        "evidence": ["https://doi.org/10.1007/978-3-642-31265-6_31", "https://doi.org/10.1089/cmb.2019.0033"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -5790,6 +6264,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Direct linear-time for each fixed bound on the total number of reticulations, with arbitrary indegree. The time bound does not improve the general packed worst-case bound on all networks.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -5827,6 +6302,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Both inputs may have level above one and unrelated compact leaf orders. The bound holds for each fixed level k, using Theorem 4 of the source for native interval preprocessing. The multiplicity and half-distance conventions agree.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -5853,6 +6329,7 @@
     },
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -5904,16 +6381,18 @@
    "tag": "direction",
    "state": "partial",
    "at": "Section 7 (Final remarks), third open problem, p. 89",
+   "answer": "A draft on GitHub gives a randomized path-count comparison for the mu-distance with an explicit bound on errors. The tripartitions distance remains outside the method.",
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "The algorithms cover the path-count vectors used in the mu-distance and give explicit scalar sizes and per-edge costs. Tripartitions and deterministic exact comparison remain open.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Small-prime fingerprints for phylogenetic path-multiplicity distances",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/asano2012.3-integer-mu-fingerprints",
-       "shows": "Partial randomized answer to asano2012.3: integer and small-prime scalar DAG algorithms hash actual path cardinalities. Bad-prime control, concrete modular finite sampling and explicit quasilinear prime supply give logarithmic-size scalars and one-sided error at most $\\binom{M}{2}/2^t$. Tripartitions remain open. Source-reviewed, uncompiled draft.",
+       "shows": "Modular fingerprints propagate path multiplicities along a directed acyclic graph. A finite prime and evaluation-point sampling scheme gives one-sided error at most $\\binom{M}{2}/2^t$ across $M$ fingerprints.",
        "draft": true
       }
      ],
@@ -5947,7 +6426,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The algorithms cover the path-count vectors used in the mu-distance and give explicit scalar sizes and per-edge costs. Tripartitions and deterministic exact comparison remain open.",
+        "evidence": ["https://doi.org/10.1016/j.ins.2012.01.038", "https://github.com/vltanh/phylogenetics-open-questions/blob/b433ff5eab37af4585ab393f800bfe577c0ec971/answers/packages/asano2012.3-integer-mu-fingerprints/docs/paper.tex"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -5961,6 +6453,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "All pairs of arbitrary rooted input networks; every vertex occurrence counts. Query time after shared preprocessing is independent of the network size; outputting the whole matrix takes at least quadratic time in the number of networks.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -5997,6 +6490,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Theorems 5 and 15 and Figure 17 give exact sufficient restrictions and counterexamples. The original also asks about biologically meaningful restrictions in a broader sense.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -6019,17 +6513,18 @@
    "tag": "problem",
    "state": "claimed",
    "at": "Section 7 (Final remarks), last open problem, p. 89",
-   "answer": "General minimum-spread minimization is NP-hard, as reported by Jansson (2012), crediting Guillemot and Gambette via Goldberg et al. (1995). The companion reduction establishes fixed-threshold hardness on temporal stack-free height-three networks using the published matrix theorem.",
+   "answer": "Jansson reported NP-hardness from the consecutive-ones problem. A draft on GitHub gives the explicit reduction and proves hardness even for shallow temporal stack-free networks.",
    "by": [
     {
      "relation": "resolution",
+     "scope": "Jansson reported the general hardness via the published consecutive-ones theorem. The draft supplies the explicit reduction, covers the original unrestricted network class and strengthens the result to the stated shallow subclass.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Minimum spread: literature resolution and an explicit shallow reduction",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/asano2012.6-minimum-spread-complexity",
-       "shows": "An order-preserving matrix-to-network reduction, literal temporal stack-free height-three DAGs, run constraints, and a credited resolution of asano2012.6. General NP-hardness was already reported by Jansson in 2012. The Lean library and Solution pass the pinned build and local axiom audit.",
+       "shows": "Every binary incidence matrix has an order-preserving realization by a temporal stack-free network of height at most three. The construction gives NP-completeness for every fixed spread threshold $k\\geq 2$ and excludes an approximation factor below $3/2$ unless $\\mathrm{P}=\\mathrm{NP}$.",
        "draft": true
       }
      ],
@@ -6063,7 +6558,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. Jansson reported the general hardness via the published consecutive-ones theorem. The draft supplies the explicit reduction, covers the original unrestricted network class and strengthens the result to the stated shallow subclass.",
+        "evidence": ["https://doi.org/10.1016/j.ins.2012.01.038", "https://github.com/vltanh/phylogenetics-open-questions/blob/b433ff5eab37af4585ab393f800bfe577c0ec971/answers/packages/asano2012.6-minimum-spread-complexity/docs/paper.tex", "https://phylonetworks.blogspot.com/2012/10/an-open-question-about-computational.html", "https://doi.org/10.1089/cmb.1995.2.139"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   }
@@ -6076,22 +6584,65 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 1 (Introduction), p. 1190; restated in Section 6 (Conclusions), p. 1207",
-   "answer": "The quartet distance for trees of large degree can be computed faster than $O(dn \\log n)$, and an almost-linear algorithm would require a breakthrough in counting 4-cycles; no linear-time algorithm for either distance, and no improvement on $O(n \\log n)$ for triplets, is known.",
+   "answer": "Sparse four-cycle counting is equivalent to quartet distance up to polylogarithmic factors. This improves the quartet bound for higher degrees. The $O(qn)$ triplet algorithm is linear for bounded internal-node count $q$. General linear time for both distances remains open in these results.",
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "The $O(qn)$ rooted triplet algorithm gives linear time for bounded internal-node count of one tree. It does not give unrestricted linear time or a general quartet bound.",
      "publication": "published",
-     "check": "unchecked",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Building a small and informative phylogenetic supertree",
+       "url": "https://doi.org/10.1016/j.ic.2023.105082",
+       "authors": "Jansson, Mampentzidis, Sandhya",
+       "year": "2023",
+       "shows": "The algorithm takes $O(qn)$ time on $n$ leaves, where $q$ is the smaller number of internal nodes of the two trees."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The $O(qn)$ rooted triplet algorithm gives linear time for bounded internal-node count of one tree. It does not give unrestricted linear time or a general quartet bound.",
+        "evidence": ["https://doi.org/10.3390/biology2041189", "https://doi.org/10.1016/j.ic.2023.105082"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "The equivalence constrains possible near-linear quartet algorithms. It leaves general linear quartet and rooted triplet distance open.",
+     "publication": "published",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Computing quartet distance is equivalent to counting 4-cycles",
        "url": "https://doi.org/10.1145/3313276.3316390",
        "authors": "Pawel Gawrychowski, Przemyslaw Uznanski",
        "year": "2019",
-       "shows": "Shows that computing the quartet distance is equivalent up to polylog factors to counting 4-cycles in sparse graphs, giving $\\tilde{O}(n d^{0.77})$ and $O(n^{1.48})$ algorithms that beat $O(dn \\log n)$ for large degree, and showing that near-linear time would imply an unexpectedly fast 4-cycle counting algorithm."
+       "shows": "Computing quartet distance is equivalent up to polylogarithmic factors to counting four-cycles in sparse graphs. The resulting bounds improve the previous degree-dependent algorithm at higher degrees."
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The equivalence constrains possible near-linear quartet algorithms. It leaves general linear quartet and rooted triplet distance open.",
+        "evidence": ["https://doi.org/10.3390/biology2041189", "https://doi.org/10.1145/3313276.3316390"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   }
@@ -6123,6 +6674,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Improves the rooted exponential dependence for arbitrarily many binary input trees, with a larger polynomial factor. The unrooted arbitrary-m input target remains open.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -6170,6 +6722,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -6310,6 +6863,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -6364,6 +6918,7 @@
     },
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -6450,6 +7005,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -6536,6 +7092,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -6562,6 +7119,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -6604,6 +7162,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -6646,6 +7205,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -6672,6 +7232,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -6698,6 +7259,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -6724,6 +7286,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -6757,6 +7320,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -6783,6 +7347,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -6868,6 +7433,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -6970,22 +7536,36 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 6 (Concluding Remarks), p. 125",
-   "answer": "Linear time is known when one of the trees has a constant number of internal nodes, through an $O(qn)$ algorithm with $q$ the number of internal nodes of the tree with fewer of them. For general trees the best bound is $O(n \\log n)$ and the $O(n)$ question is open.",
+   "answer": "Rooted triplet distance takes $O(qn)$ time when $q$ is the number of internal nodes of the smaller-internal-node tree. This gives linear time for bounded $q$. The cited result leaves the general linear-time problem open.",
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "It is linear for bounded $q$. The bound need not improve $O(n\\log n)$ for unrestricted input.",
      "publication": "published",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Building a small and informative phylogenetic supertree",
        "url": "https://doi.org/10.1016/j.ic.2023.105082",
        "authors": "Jansson, Mampentzidis, Sandhya",
        "year": "2023",
-       "shows": "Gives an $O(qn)$-time algorithm for the rooted triplet distance, where $q$ is the number of internal nodes of one tree, so $O(n)$ time when one tree has $O(1)$ internal nodes, and restates the general $O(n)$ question as open."
+       "shows": "The algorithm takes $O(qn)$ time on $n$ leaves, where $q$ is the smaller number of internal nodes of the two trees."
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. It is linear for bounded $q$. The bound need not improve $O(n\\log n)$ for unrestricted input.",
+        "evidence": ["https://doi.org/10.1089/cmb.2016.0185", "https://doi.org/10.1016/j.ic.2023.105082"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   }
@@ -7009,6 +7589,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -7065,6 +7646,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -7091,6 +7673,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -7126,6 +7709,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -7227,6 +7811,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -7253,6 +7838,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -7300,6 +7886,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -7541,6 +8128,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -7581,6 +8169,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -7645,6 +8234,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -7710,6 +8300,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -7801,16 +8392,18 @@
    "tag": "problem",
    "state": "partial",
    "at": "Sect. 5.3 (Non-Kalmanson Networks), p. 15",
+   "answer": "A draft on GitHub characterizes when a terminal order gives Kalmanson resistance for every positive weighting. The condition for a single specified weighting is broader.",
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "The graph condition is necessary and sufficient for a statement uniform over weightings. A weighted network with crossing paths can still be Kalmanson for a particular conductance assignment.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "Resistance metrics that are Kalmanson under every positive weighting",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/forcey2020-networks.3-uniform-kalmanson",
-       "shows": "Partial answer to forcey2020-networks.3. A finite connected graph has Kalmanson effective resistance in a prescribed terminal order for every positive conductance assignment exactly when it contains no vertex-disjoint paths joining alternating terminals. A crossing spanning two-forest yields explicit rational conductances violating both inequalities. The graph bridge, forest coefficients, witness bounds, and finite test family have complete source-reviewed Lean proof drafts, not compiled or kernel-checked.",
+       "shows": "For a fixed terminal order, resistance is Kalmanson for every positive conductance assignment exactly when no two vertex-disjoint paths join alternating terminals. A crossing spanning two-forest gives an explicit violating assignment.",
        "draft": true
       }
      ],
@@ -7854,7 +8447,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The graph condition is necessary and sufficient for a statement uniform over weightings. A weighted network with crossing paths can still be Kalmanson for a particular conductance assignment.",
+        "evidence": ["https://doi.org/10.3389/fgene.2020.586664", "https://github.com/vltanh/phylogenetics-open-questions/blob/b433ff5eab37af4585ab393f800bfe577c0ec971/answers/packages/forcey2020-networks.3-uniform-kalmanson/docs/paper.tex"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -7869,6 +8475,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -7902,6 +8509,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -7942,6 +8550,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -7968,6 +8577,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -7994,6 +8604,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -8138,6 +8749,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -8206,16 +8818,18 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 3.1, end, p. 272; restated in Section 7 (Discussion), p. 306",
+   "answer": "A draft on GitHub classifies the distance-one head-move components when there is one reticulation. Higher-reticulation tiers remain open.",
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "The classification holds for any number of taxa in the one-reticulation tier. Components in higher tiers remain open.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "Components of the first-tier local head-move space",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/janssen2021.1-head-move-components",
-       "shows": "An unrestricted-in-taxon-number component classification in the exact one-cycle normal form of rooted binary phylogenetic networks. Guarded local transfers, permutations and flattening prove core connectivity; actual non-plane exterior trees complete the invariant. Additional literal finite-graph proofs establish raw-radius exhaustion, fresh-vertex surgery, and contextual split/swap realizations from neighbor equations. Global DAG extraction, the full graph-isomorphism correspondence, and derivation of the swap frontier ranking remain hand-proved.",
+       "shows": "For rooted binary networks with one reticulation, the exterior rooted tree with a marked cycle-descendant taxon set classifies the components under distance-one head moves.",
        "draft": true
       }
      ],
@@ -8249,7 +8863,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-01",
+        "note": "Compared the cited result with the source question. The classification holds for any number of taxa in the one-reticulation tier. Components in higher tiers remain open.",
+        "evidence": ["https://doi.org/10.7155/jgaa.00559", "https://github.com/vltanh/phylogenetics-open-questions/blob/b433ff5eab37af4585ab393f800bfe577c0ec971/answers/packages/janssen2021.1-head-move-components/docs/paper.tex"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -8336,6 +8963,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -8417,6 +9045,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -8443,6 +9072,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -8522,6 +9152,7 @@
    "by": [
     {
      "relation": "resolution",
+     "scope": "Scope not yet recorded.",
      "publication": "published",
      "check": "unchecked",
      "works": [
@@ -8547,6 +9178,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Theorem 10 surpasses the $3^k$ general bound. Lemma 11 gives a shared rule but applies the new general rule to caterpillars, whereas the original discussion suggested drawing insights in the opposite direction.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -8722,6 +9354,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
@@ -8882,6 +9515,7 @@
    "by": [
     {
      "relation": "partial_answer",
+     "scope": "Scope not yet recorded.",
      "publication": "draft",
      "check": "unchecked",
      "works": [
