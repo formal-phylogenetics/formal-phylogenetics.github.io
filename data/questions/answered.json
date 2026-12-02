@@ -88,7 +88,7 @@
   },
   {
    "id": "cavender1987.4",
-   "type": "resolution",
+   "type": "extension",
    "text": "Give a general form, analogous to the relations of Table 1, for the further functions of the expected pattern frequencies that are constrained by the tree topology (the invariants L1, L2, L3 are found case by case).",
    "paper": "lean4-phylo-algebraic/cavender1987"
   },
@@ -136,12 +136,6 @@
   }
  ],
  "lean4-phylo-algebraic/allman2012": [
-  {
-   "id": "allman2009-covarion.4",
-   "type": "resolution",
-   "text": "Establish rigorously the identifiability of the GTR + Γ + I model, which is in widespread use but whose published proof has gaps.",
-   "paper": "lean4-phylo-algebraic/allman2009-covarion"
-  },
   {
    "id": "allman2011-mixtures.2",
    "type": "partial_answer",
@@ -235,6 +229,12 @@
  ],
  "lean4-phylo-algebraic/brits2026": [
   {
+   "id": "degnan2018.5",
+   "type": "partial_answer",
+   "text": "Examine the identifiability of networks from sequence data (site patterns), in addition to gene tree topologies.",
+   "paper": "lean4-phylo-network/degnan2018"
+  },
+  {
    "id": "englander2025.1",
    "type": "resolution",
    "text": "Under the Jukes-Cantor model, does every strict level-$k$ semi-directed trinet ($k > 0$) without trivial parameter values satisfy the trinet inequality $q_{011} q_{101} q_{110} - q_{111}^2 > 0$, which the authors prove only for level 2, case by case, so that tree-like and network-like evolution can be told apart at every level?",
@@ -245,6 +245,12 @@
    "type": "partial_answer",
    "text": "Prove identifiability of level-2 and higher-level networks for classes broader than the strongly tree-child, triangle-free level-2 networks treated here (beyond level 2 this will likely need improved algebraic tools, since level-3 networks are not encoded by their quarnets and would require analysing many level-3 quinnets).",
    "paper": "lean4-phylo-algebraic/englander2025"
+  },
+  {
+   "id": "gross2021.4",
+   "type": "partial_answer",
+   "text": "Can the generic identifiability of the semi-directed network parameter be extended to higher-level networks, for the group-based models and for the general Markov model?",
+   "paper": "lean4-phylo-algebraic/gross2021"
   },
   {
    "id": "gross2023.3",
@@ -290,7 +296,7 @@
  "lean4-phylo-algebraic/casanellas2025": [
   {
    "id": "steel2007-challenges.8",
-   "type": "partial_answer",
+   "type": "extension",
    "text": "Find all phylogenetic invariants for the general Markov model of DNA site substitution on a 3-taxon tree (a set-theoretic characterization by Friedland is reported).",
    "paper": "lean4-phylo-combinatorics/steel2007-challenges"
   }
@@ -354,7 +360,7 @@
   },
   {
    "id": "yang1994-statistical.1",
-   "type": "resolution",
+   "type": "partial_answer",
    "text": "Whether a rigorous proof can be given, independent of the true tree topology and the substitution model, that a wrong tree cannot reach the unconstrained maximum likelihood (the strict inequalities ℓ2 < ℓmax and ℓ3 < ℓmax), which the consistency proof of ML tree estimation needs.",
    "paper": "lean4-phylo-statistics/yang1994-statistical"
   }
@@ -395,10 +401,10 @@
  ],
  "lean4-phylo-algebraic/englander2025": [
   {
-   "id": "allman2023.1",
+   "id": "degnan2018.5",
    "type": "partial_answer",
-   "text": "How complex can a species network be for its inference from specific data types under the NMSC to be even theoretically possible (identifiability of general networks)?",
-   "paper": "lean4-phylo-network/allman2023"
+   "text": "Examine the identifiability of networks from sequence data (site patterns), in addition to gene tree topologies.",
+   "paper": "lean4-phylo-network/degnan2018"
   },
   {
    "id": "gross2021.4",
@@ -452,7 +458,7 @@
   },
   {
    "id": "gross2017.4",
-   "type": "resolution",
+   "type": "extension",
    "text": "Question 5.2: is the semidirected network topology parameter generically identifiable for large-cycle Kimura 2-parameter (Kimura 3-parameter) network models?",
    "paper": "lean4-phylo-algebraic/gross2017"
   },
@@ -517,12 +523,6 @@
    "type": "resolution",
    "text": "Question 5.2: is the semidirected network topology parameter generically identifiable for large-cycle Kimura 2-parameter (Kimura 3-parameter) network models?",
    "paper": "lean4-phylo-algebraic/gross2017"
-  },
-  {
-   "id": "rhodes2012.3",
-   "type": "partial_answer",
-   "text": "Establish generic identifiability of numerical or tree parameters for phylogenetic mixtures whose trees share no common substructure.",
-   "paper": "lean4-phylo-algebraic/rhodes2012"
   }
  ],
  "lean4-phylo-algebraic/kagy2026": [
@@ -586,19 +586,19 @@
  "lean4-phylo-algebraic/legried2022-identifiability": [
   {
    "id": "legried2022-class.1",
-   "type": "resolution",
-   "text": "Conjecture 6: birth–death models whose rates are nonnegative piecewise polynomials of order $d$ with $K - 1$ internal knots (fixed sampling fraction $\\rho$) are identifiable from extant timetrees with $n > 8K(1 + d)$ tips; the obstacle is bounding the sign change complexity of spline-based models (Lemma 13) when $d > 0$.",
+   "type": "partial_answer",
+   "text": "In Conjecture 6, are piecewise-polynomial birth–death models of order $d$ with $K-1$ internal knots and fixed sampling fraction $\\rho$ identifiable from the extant timetree likelihood when the number $n$ of merger times satisfies $n>8K(1+d)$?",
    "paper": "lean4-phylo-algebraic/legried2022-class"
   },
   {
    "id": "legried2022-class.2",
-   "type": "resolution",
-   "text": "Is the sufficient tip-count bound of Theorem 4 ($n > 8K$ for piecewise-constant models with $K$ pieces) sharp?",
+   "type": "partial_answer",
+   "text": "Is the sufficient bound of Theorem 4 sharp for piecewise-constant models with $K$ pieces? The bound is $n>8K$, where $n$ counts merger times, so there are $n+1$ tips.",
    "paper": "lean4-phylo-algebraic/legried2022-class"
   },
   {
    "id": "legried2022-class.3",
-   "type": "resolution",
+   "type": "partial_answer",
    "text": "Find a necessary condition on the number of tips for identifiability of piecewise-constant birth–death models.",
    "paper": "lean4-phylo-algebraic/legried2022-class"
   },
@@ -646,7 +646,7 @@
   },
   {
    "id": "kim2000.2",
-   "type": "partial_answer",
+   "type": "resolution",
    "text": "Can two different tree topologies yield exactly the same character-pattern probabilities when no internal edge has length zero, that is, do tree model manifolds intersect nontrivially in the character simplex (the question to which, the author says, many questions on estimability and consistency reduce; the paper cites Chang (1996) for a separable class and Steel et al. (1994) for mixtures)?",
    "paper": "lean4-phylo-geometry/kim2000"
   },
@@ -830,7 +830,7 @@
   },
   {
    "id": "szekely1993.1",
-   "type": "partial_answer",
+   "type": "resolution",
    "text": "Conjecture: for $G = \\mathbb{Z}_2^m$, the polynomial invariants $\\delta'_\\rho$, together with the polynomial $R_0 - 1 = \\sum_\\sigma x_\\sigma - 1$, are algebraically independent.",
    "paper": "lean4-phylo-algebraic/szekely1993"
   },
@@ -844,7 +844,7 @@
  "lean4-phylo-algebraic/szekely1993": [
   {
    "id": "cavender1987.4",
-   "type": "resolution",
+   "type": "partial_answer",
    "text": "Give a general form, analogous to the relations of Table 1, for the further functions of the expected pattern frequencies that are constrained by the tree topology (the invariants L1, L2, L3 are found case by case).",
    "paper": "lean4-phylo-algebraic/cavender1987"
   }
@@ -860,7 +860,7 @@
  "lean4-phylo-algebraic/tiley2023": [
   {
    "id": "solislemus2020.2",
-   "type": "resolution",
+   "type": "partial_answer",
    "text": "Provide theoretical guarantees for the identifiability of the whole network topology under the pseudolikelihood model, beyond the detectability of individual hybridization events, by comparing whether different networks can produce similar signal in the data.",
    "paper": "lean4-phylo-network/solislemus2020"
   }
@@ -871,12 +871,6 @@
    "type": "partial_answer",
    "text": "Establish identifiability for the rate-variation models in common use (such as GTR with across-site rate variation, GTR + I + Γ), including identifiability of the rate distribution itself.",
    "paper": "lean4-phylo-algebraic/allman2008"
-  },
-  {
-   "id": "steel1994-reconstructing.2",
-   "type": "partial_answer",
-   "text": "Is $T$ uniquely determined by its sequence spectrum under the generalized Cavender–Farris model, or more general models, when an unknown set of sites is invariant ($\\mu_i = 0$) while the rates $\\mu_i$ of the remaining sites have a known distribution?",
-   "paper": "lean4-phylo-gene-tree/steel1994-reconstructing"
   },
   {
    "id": "steel2009.1",
@@ -897,12 +891,6 @@
    "type": "partial_answer",
    "text": "Study the identifiability of phylogenetic networks, in particular under the network model accounting for incomplete lineage sorting used here and from data other than gene tree topologies, since the true network may not be identifiable from rooted triples.",
    "paper": "lean4-phylo-network/phylonet-mpl"
-  },
-  {
-   "id": "zhu2016-displayed.7",
-   "type": "partial_answer",
-   "text": "Determine in general what is and what is not distinguishable or identifiable for phylogenetic networks under the network multispecies coalescent.",
-   "paper": "lean4-phylo-statistics/zhu2016-displayed"
   }
  ],
  "lean4-phylo-algebraic/yourdkhani2021": [
@@ -940,7 +928,7 @@
  "lean4-phylo-alignment/bafna1997": [
   {
    "id": "carrillo1988.5",
-   "type": "resolution",
+   "type": "extension",
    "text": "Find methods that compute good estimated paths, whose measure is close to the optimum, since they shrink the region searched for an optimal path.",
    "paper": "lean4-phylo-alignment/carrillo1988"
   },
@@ -974,7 +962,7 @@
  "lean4-phylo-alignment/dewey2006": [
   {
    "id": "waterman1992.3",
-   "type": "partial_answer",
+   "type": "resolution",
    "text": "Make the automatic study of three-dimensional parameter spaces (e.g. a substitution-matrix offset plus a two-parameter gap penalty) practical.",
    "paper": "lean4-phylo-alignment/waterman1992"
   }
@@ -1002,7 +990,7 @@
   },
   {
    "id": "pevzner1992.3",
-   "type": "resolution",
+   "type": "extension",
    "text": "What is the computational complexity of optimal multiple alignment under the SP-score or the evolutionary tree score (Maier's NP-completeness reduction for MLCS does not extend to these scores)?",
    "paper": "lean4-phylo-alignment/pevzner1992"
   }
@@ -1062,8 +1050,14 @@
  "lean4-phylo-alignment/gupta1995-improving": [
   {
    "id": "carrillo1988.2",
-   "type": "resolution",
+   "type": "extension",
    "text": "Turn the relationship between the N-sequence alignment and its pairwise projections into a detailed multiple alignment algorithm with reduced computational requirements.",
+   "paper": "lean4-phylo-alignment/carrillo1988"
+  },
+  {
+   "id": "carrillo1988.3",
+   "type": "resolution",
+   "text": "Reduce memory further by discarding points of the region Y whose lower-bound path cost exceeds the measure of the estimated path, which should help most with gap functions such as those of Gotoh and Waterman.",
    "paper": "lean4-phylo-alignment/carrillo1988"
   }
  ],
@@ -1106,7 +1100,7 @@
  "lean4-phylo-alignment/kececioglu2004": [
   {
    "id": "carrillo1988.3",
-   "type": "resolution",
+   "type": "extension",
    "text": "Reduce memory further by discarding points of the region Y whose lower-bound path cost exceeds the measure of the estimated path, which should help most with gap functions such as those of Gotoh and Waterman.",
    "paper": "lean4-phylo-alignment/carrillo1988"
   },
@@ -1114,12 +1108,6 @@
    "id": "gotoh1993.1",
    "type": "partial_answer",
    "text": "What is the performance of algorithm D (rigorous SP-optimal group-to-group alignment with linear gap costs) in bad cases, given that only its average performance, close to $O(MNL^2)$, is known?",
-   "paper": "lean4-phylo-alignment/gotoh1993"
-  },
-  {
-   "id": "gotoh1993.2",
-   "type": "resolution",
-   "text": "Can profile-based operations be tailored to the exact gap-counting rule of Figure 1, so that algorithms C and D avoid computation time growing with the product of the numbers of sequences in the two groups?",
    "paper": "lean4-phylo-alignment/gotoh1993"
   }
  ],
@@ -1134,7 +1122,7 @@
  "lean4-phylo-alignment/konagurthu2006": [
   {
    "id": "carrillo1988.1",
-   "type": "resolution",
+   "type": "alternative_proof",
    "text": "Generalize the bounds from pairwise (two-dimensional) projections to projections of any dimension less than N.",
    "paper": "lean4-phylo-alignment/carrillo1988"
   }
@@ -1258,7 +1246,7 @@
   },
   {
    "id": "waterman1992.2",
-   "type": "resolution",
+   "type": "partial_answer",
    "text": "Find a parametric alignment method for the two-dimensional parameter space that runs in time $O(nm \\cdot \\#\\mathrm{polygons})$, improving on $O(nm \\sum \\|P_i\\|)$.",
    "paper": "lean4-phylo-alignment/waterman1992"
   }
@@ -1344,7 +1332,7 @@
  "lean4-phylo-alignment/reinert2000": [
   {
    "id": "kobayashi1998.1",
-   "type": "resolution",
+   "type": "partial_answer",
    "text": "The A*-based multiple sequence alignment algorithms, which handle linear gap penalties, should be extended to affine gap costs.",
    "paper": "lean4-phylo-alignment/kobayashi1998"
   }
@@ -1494,7 +1482,7 @@
   },
   {
    "id": "steel1992.2",
-   "type": "resolution",
+   "type": "partial_answer",
    "text": "If, as Kannan and Warnow conjecture, their approach extends to an $O(r^{r-2} \\times |L|^2 \\times |C|)$ compatibility algorithm for characters with at most $r$ states, is this order of complexity in $r$ best possible?",
    "paper": "lean4-phylo-combinatorics/steel1992"
   },
@@ -1542,7 +1530,7 @@
  "lean4-phylo-combinatorics/bauman2026-basis": [
   {
    "id": "cardona2013.1",
-   "type": "partial_answer",
+   "type": "alternative_proof",
    "text": "Find exact formulas, valid for every number n of leaves, for the covariances under the Yule model of Colless' index C with Sackin's index S and with the total cophenetic index Φ.",
    "paper": "lean4-phylo-statistics/cardona2013"
   },
@@ -1572,19 +1560,19 @@
   },
   {
    "id": "fischer2023-balance.43",
-   "type": "resolution",
+   "type": "partial_answer",
    "text": "Determine the expected value and the variance of the total internal path length under the Yule model and under the uniform model.",
    "paper": "lean4-phylo-combinatorics/fischer2023-balance"
   },
   {
    "id": "fischer2023-balance.44",
-   "type": "resolution",
+   "type": "partial_answer",
    "text": "Determine the expected value and the variance of the total path length under the Yule model and under the uniform model.",
    "paper": "lean4-phylo-combinatorics/fischer2023-balance"
   },
   {
    "id": "fischer2023-balance.45",
-   "type": "resolution",
+   "type": "partial_answer",
    "text": "Determine the expected value and the variance of the average vertex depth under the Yule model and under the uniform model.",
    "paper": "lean4-phylo-combinatorics/fischer2023-balance"
   },
@@ -1624,7 +1612,7 @@
  "lean4-phylo-combinatorics/bonet2012": [
   {
    "id": "grunewald2008.1",
-   "type": "resolution",
+   "type": "partial_answer",
    "text": "What is the computational complexity of deciding whether a collection P of quartets (phylogenetic trees) is definitive?",
    "paper": "lean4-phylo-combinatorics/grunewald2008"
   },
@@ -1652,17 +1640,9 @@
  "lean4-phylo-combinatorics/chang2010": [
   {
    "id": "gramm2001.6",
-   "type": "resolution",
+   "type": "partial_answer",
    "text": "Further reduce the size of the search tree of the MQI algorithm, both in its theoretical worst-case bound and in experiments.",
    "paper": "lean4-phylo-combinatorics/gramm2001"
-  }
- ],
- "lean4-phylo-combinatorics/chang2024": [
-  {
-   "id": "cardona2020.1",
-   "type": "resolution",
-   "text": "How can the normal networks with two reticulations on n taxa be counted?",
-   "paper": "lean4-phylo-combinatorics/cardona2020"
   }
  ],
  "lean4-phylo-combinatorics/chatziafratis2022": [
@@ -1671,18 +1651,6 @@
    "type": "partial_answer",
    "text": "Is there an efficient algorithm for reconstructing a tree from weighted quartets whose output is guaranteed to satisfy more than one-third of the maximum total quartet weight (what a random tree achieves in expectation)?",
    "paper": "lean4-phylo-combinatorics/bendor1998"
-  },
-  {
-   "id": "byrka2010.2",
-   "type": "partial_answer",
-   "text": "Can better approximation factors than the trivial 1/3 be obtained for MAX-LEVEL-0 (maximum triplet consistency with a tree, relative to Opt(T)) using a different approach, a factor above 1/2 being a major breakthrough?",
-   "paper": "lean4-phylo-network/byrka2010"
-  },
-  {
-   "id": "byrka2010.3",
-   "type": "partial_answer",
-   "text": "Is there a complexity-theoretic reason why approximation factors better than the worst-case optimal fraction p (obtained by using |T| as the upper bound) are not possible?",
-   "paper": "lean4-phylo-network/byrka2010"
   },
   {
    "id": "jiang2001.2",
@@ -1705,7 +1673,7 @@
   {
    "id": "tazehkand2012.3",
    "type": "partial_answer",
-   "text": "Find an $\\alpha$-approximation algorithm for MaxRTC with $\\alpha < 3$ (the best known factor is 3, and a ratio near 1.2 has been suggested as possible).",
+   "text": "Find a polynomial-time algorithm for Maximum Rooted Triplets Consistency with a fixed approximation factor $\\alpha<3$, independent of the number of taxa.",
    "paper": "lean4-phylo-combinatorics/tazehkand2012"
   },
   {
@@ -1767,12 +1735,6 @@
  ],
  "lean4-phylo-combinatorics/docker2024-existence": [
   {
-   "id": "huber2023-orienting.2",
-   "type": "partial_answer",
-   "text": "Are the problems of deciding whether an undirected binary phylogenetic network has a binary tree-child orientation, or a binary stack-free orientation, solvable in polynomial time? The paper shows both are fixed-parameter tractable in the level, and the authors expect both to be NP-complete.",
-   "paper": "lean4-phylo-combinatorics/huber2023-orienting"
-  },
-  {
    "id": "huber2023-orienting.3",
    "type": "resolution",
    "text": "Can one decide in polynomial time whether a given undirected nonbinary phylogenetic network has a funneled orientation, i.e. one in which each reticulation has exactly one outgoing arc?",
@@ -1815,24 +1777,16 @@
    "paper": "lean4-phylo-combinatorics/vaniersel2018-leafreconstructibility"
   }
  ],
- "lean4-phylo-combinatorics/fischer2023-balance": [
-  {
-   "id": "blum2006.2",
-   "type": "partial_answer",
-   "text": "Determine the asymptotic (limiting) behaviour under the Yule model of the remaining balance statistics, Shao and Sokal's $B_2$ and the statistic $\\sigma_N^2$, which the authors expect to require considerably more effort than the Sackin and Colless indices.",
-   "paper": "lean4-phylo-statistics/blum2006"
-  }
- ],
  "lean4-phylo-combinatorics/fischer2025-perfect": [
   {
    "id": "parvini2020.1",
-   "type": "resolution",
+   "type": "extension",
    "text": "Is the phylogenetic decisiveness problem co-NP-complete (equivalently, is no-rainbow 4-coloring of the associated hypergraph NP-complete)?",
    "paper": "lean4-phylo-combinatorics/parvini2020"
   },
   {
    "id": "steel2010.1",
-   "type": "resolution",
+   "type": "extension",
    "text": "What is the computational complexity of determining whether an arbitrary collection of subsets of X is phylogenetically decisive, given that the four-way partitions to check are exponentially many?",
    "paper": "lean4-phylo-combinatorics/steel2010"
   }
@@ -1840,19 +1794,19 @@
  "lean4-phylo-combinatorics/foulds1982": [
   {
    "id": "cavender1978.4",
-   "type": "resolution",
+   "type": "partial_answer",
    "text": "Find a method for computing the most parsimonious topology that is known to work and is efficient enough to be practical for a moderate number of species.",
    "paper": "lean4-phylo-gene-tree/cavender1978"
   },
   {
    "id": "fitch1971.2",
-   "type": "resolution",
+   "type": "partial_answer",
    "text": "Find an algorithm for the most parsimonious tree(s) other than the brute-force examination of nearly every possible tree, which is impractical for a dozen or more taxonomic units.",
    "paper": "lean4-phylo-gene-tree/fitch1971"
   },
   {
    "id": "hartigan1973.1",
-   "type": "resolution",
+   "type": "partial_answer",
    "text": "Find the tree minimizing the number of mutations summed over all variables without complete enumeration of all trees; the paper's joining heuristic does not guarantee the optimal tree in general.",
    "paper": "lean4-phylo-gene-tree/hartigan1973"
   }
@@ -1891,6 +1845,12 @@
    "paper": "lean4-phylo-network/habib2012"
   },
   {
+   "id": "huber2012.10",
+   "type": "partial_answer",
+   "text": "When is a phylogenetic network uniquely determined by the set of all trees it displays?",
+   "paper": "lean4-phylo-network/huber2012"
+  },
+  {
    "id": "to2009.5",
    "type": "partial_answer",
    "text": "Under which conditions on a triplet set T is there only one network consistent with T?",
@@ -1917,6 +1877,14 @@
    "paper": "lean4-phylo-combinatorics/fakcharoenphol2015"
   }
  ],
+ "lean4-phylo-combinatorics/grunewald2008": [
+  {
+   "id": "steel1992.5",
+   "type": "resolution",
+   "text": "Characterize when a sample of unrooted trees uniquely defines a parent tree; Colonius and Schulze conjectured that no simple characterization exists, which the paper leaves possible for unrooted trees while characterizing the rooted case (Theorem 3).",
+   "paper": "lean4-phylo-combinatorics/steel1992"
+  }
+ ],
  "lean4-phylo-combinatorics/grunewald2018": [
   {
    "id": "dress2012.1",
@@ -1937,6 +1905,12 @@
    "paper": "lean4-phylo-combinatorics/huber2014"
   },
   {
+   "id": "huber2017-minimum.1",
+   "type": "partial_answer",
+   "text": "Investigate the structure of the cover graph of minimal (not necessarily minimum) triplet covers.",
+   "paper": "lean4-phylo-combinatorics/huber2017-minimum"
+  },
+  {
    "id": "huber2017-minimum.3",
    "type": "resolution",
    "text": "How far does the shellability of minimum triplet covers extend; in particular, is every triplet cover shellable?",
@@ -1952,7 +1926,7 @@
   },
   {
    "id": "gambette2015.2",
-   "type": "resolution",
+   "type": "extension",
    "text": "Determine the complexity of the tree containment problem for binary networks with the reticulation-visibility property (a class properly containing tree-child networks).",
    "paper": "lean4-phylo-combinatorics/gambette2015"
   },
@@ -1979,8 +1953,14 @@
  ],
  "lean4-phylo-combinatorics/habib2013": [
   {
+   "id": "grunewald2008.1",
+   "type": "partial_answer",
+   "text": "What is the computational complexity of deciding whether a collection P of quartets (phylogenetic trees) is definitive?",
+   "paper": "lean4-phylo-combinatorics/grunewald2008"
+  },
+  {
    "id": "steel1992.4",
-   "type": "resolution",
+   "type": "alternative_proof",
    "text": "Is there an efficient way to decide, given a binary tree T and a set C of consistent characters (or resolved quartets), whether T is the only tree consistent with C?",
    "paper": "lean4-phylo-combinatorics/steel1992"
   },
@@ -2052,7 +2032,7 @@
   },
   {
    "id": "erdos1999-part2.2",
-   "type": "resolution",
+   "type": "extension",
    "text": "What is the computational complexity of finding a maximum number of quartet splits that are simultaneously realizable by a tree?",
    "paper": "lean4-phylo-statistics/erdos1999-part2"
   }
@@ -2078,13 +2058,13 @@
   },
   {
    "id": "steel1992.1",
-   "type": "resolution",
+   "type": "extension",
    "text": "Determine the complexity of deciding compatibility of qualitative characters when the number of states of each character is bounded.",
    "paper": "lean4-phylo-combinatorics/steel1992"
   },
   {
    "id": "steel1992.2",
-   "type": "resolution",
+   "type": "partial_answer",
    "text": "If, as Kannan and Warnow conjecture, their approach extends to an $O(r^{r-2} \\times |L|^2 \\times |C|)$ compatibility algorithm for characters with at most $r$ states, is this order of complexity in $r$ best possible?",
    "paper": "lean4-phylo-combinatorics/steel1992"
   },
@@ -2096,7 +2076,7 @@
   },
   {
    "id": "warnow1994.2",
-   "type": "resolution",
+   "type": "extension",
    "text": "Determine the complexity of the perfect phylogeny problem for r-state characters, in particular find techniques that avoid searching the entire tree compatibility graph (the paper's algorithm is not polynomial even for bounded r).",
    "paper": "lean4-phylo-combinatorics/warnow1994"
   },
@@ -2136,13 +2116,13 @@
  "lean4-phylo-combinatorics/lin2026-logarithmfree": [
   {
    "id": "gramm2001.5",
-   "type": "resolution",
+   "type": "extension",
    "text": "Does Minimum Quartet Inconsistency admit a reduction to a problem kernel?",
    "paper": "lean4-phylo-combinatorics/gramm2001"
   },
   {
    "id": "gramm2003-fixedparameter.5",
-   "type": "partial_answer",
+   "type": "extension",
    "text": "Find a reduction to a problem kernel (a kernelization) for Minimum Quartet Inconsistency.",
    "paper": "lean4-phylo-combinatorics/gramm2003-fixedparameter"
   }
@@ -2181,6 +2161,26 @@
    "paper": "lean4-phylo-network/vaniersel2026-metropolishastings"
   }
  ],
+ "lean4-phylo-combinatorics/mir2013": [
+  {
+   "id": "fischer2023-balance.43",
+   "type": "partial_answer",
+   "text": "Determine the expected value and the variance of the total internal path length under the Yule model and under the uniform model.",
+   "paper": "lean4-phylo-combinatorics/fischer2023-balance"
+  },
+  {
+   "id": "fischer2023-balance.44",
+   "type": "partial_answer",
+   "text": "Determine the expected value and the variance of the total path length under the Yule model and under the uniform model.",
+   "paper": "lean4-phylo-combinatorics/fischer2023-balance"
+  },
+  {
+   "id": "fischer2023-balance.45",
+   "type": "partial_answer",
+   "text": "Determine the expected value and the variance of the average vertex depth under the Yule model and under the uniform model.",
+   "paper": "lean4-phylo-combinatorics/fischer2023-balance"
+  }
+ ],
  "lean4-phylo-combinatorics/mir2018": [
   {
    "id": "fischer2023-balance.30",
@@ -2200,7 +2200,7 @@
  "lean4-phylo-combinatorics/pons2021-combinatorial": [
   {
    "id": "cardona2020.4",
-   "type": "resolution",
+   "type": "partial_answer",
    "text": "Is there a simple closed or recurrence formula for the number of tree-child networks (TCNs)?",
    "paper": "lean4-phylo-combinatorics/cardona2020"
   }
@@ -2233,6 +2233,14 @@
    "type": "partial_answer",
    "text": "Can an approximation ratio better than 1/3 be obtained for the sparse MQC problem (a PTAS being hopeless since it is MAX-SNP-hard)?",
    "paper": "lean4-phylo-combinatorics/jiang2001"
+  }
+ ],
+ "lean4-phylo-combinatorics/steel1992": [
+  {
+   "id": "warnow1994.2",
+   "type": "partial_answer",
+   "text": "Determine the complexity of the perfect phylogeny problem for r-state characters, in particular find techniques that avoid searching the entire tree compatibility graph (the paper's algorithm is not polynomial even for bounded r).",
+   "paper": "lean4-phylo-combinatorics/warnow1994"
   }
  ],
  "lean4-phylo-combinatorics/stufler2022": [
@@ -2317,14 +2325,6 @@
    "paper": "lean4-phylo-combinatorics/bafna2003"
   }
  ],
- "lean4-phylo-combinatorics/warnow2017": [
-  {
-   "id": "bordewich2009.2",
-   "type": "partial_answer",
-   "text": "Can the safety radius of at least 1/3 shown for BSPR be improved, or extended to other variants of minimum evolution and to different search algorithms?",
-   "paper": "lean4-phylo-gene-tree/bordewich2009"
-  }
- ],
  "lean4-phylo-combinatorics/wicke2018": [
   {
    "id": "faith1992.2",
@@ -2336,7 +2336,7 @@
  "lean4-phylo-combinatorics/wu2005": [
   {
    "id": "gramm2001.6",
-   "type": "resolution",
+   "type": "partial_answer",
    "text": "Further reduce the size of the search tree of the MQI algorithm, both in its theoretical worst-case bound and in experiments.",
    "paper": "lean4-phylo-combinatorics/gramm2001"
   }
@@ -2350,19 +2350,19 @@
   },
   {
    "id": "gramm2003-consensus.14",
-   "type": "partial_answer",
+   "type": "resolution",
    "text": "Since MQI is polynomial-time solvable for $k < (n-3)/2$, is it fixed-parameter tractable in $k$ to find a tree violating at most $(n-3)/2+k$ quartet topologies?",
    "paper": "lean4-phylo-combinatorics/gramm2003-consensus"
   },
   {
    "id": "gramm2003-fixedparameter.5",
-   "type": "partial_answer",
+   "type": "resolution",
    "text": "Find a reduction to a problem kernel (a kernelization) for Minimum Quartet Inconsistency.",
    "paper": "lean4-phylo-combinatorics/gramm2003-fixedparameter"
   },
   {
    "id": "gramm2003-fixedparameter.7",
-   "type": "partial_answer",
+   "type": "resolution",
    "text": "Parameterizing above the guaranteed value: is it fixed-parameter tractable to find a tree that violates at most $(n - 3)/2 + k$ quartet topologies, $k \\ge 0$?",
    "paper": "lean4-phylo-combinatorics/gramm2003-fixedparameter"
   }
@@ -2404,19 +2404,13 @@
  "lean4-phylo-combinatorics/yu2026-exact": [
   {
    "id": "cardona2020.2",
-   "type": "resolution",
+   "type": "alternative_proof",
    "text": "How can arbitrary rooted phylogenetic networks (RPNs) with two reticulations on n taxa be counted?",
    "paper": "lean4-phylo-combinatorics/cardona2020"
   },
   {
-   "id": "fuchs2018.3",
-   "type": "resolution",
-   "text": "Extend the method to count vertex-labeled general phylogenetic networks with a fixed number of reticulation vertices; the authors guess that the same first-order asymptotics as in Theorems 1.1 and 1.2 hold.",
-   "paper": "lean4-phylo-combinatorics/fuchs2018"
-  },
-  {
    "id": "fuchs2018.4",
-   "type": "resolution",
+   "type": "alternative_proof",
    "text": "Count leaf-labeled general phylogenetic networks with k reticulation vertices, coping with symmetries; the same first-order asymptotics as in Theorem 3.5 are expected.",
    "paper": "lean4-phylo-combinatorics/fuchs2018"
   },
@@ -2433,6 +2427,12 @@
    "type": "resolution",
    "text": "Is there a network on a leaf set X that is a tree-based network for all trees on X (true for |X| = 3, by Figure 1)?",
    "paper": "lean4-phylo-combinatorics/francis2015-networks"
+  },
+  {
+   "id": "zhang2019-clusters.4",
+   "type": "partial_answer",
+   "text": "Given rooted binary phylogenetic trees on the same set of leaves, how can one determine whether a time-consistent network displays them all? The chapter also cites a hardness result that requires the network to be tree-child.",
+   "paper": "lean4-phylo-combinatorics/zhang2019-clusters"
   }
  ],
  "lean4-phylo-gene-tree/anisimova2006": [
@@ -2449,6 +2449,12 @@
    "type": "resolution",
    "text": "The convergence rate of Neighbor-Joining (the sequence length it needs to recover the edges of a Jukes-Cantor model tree with high probability) is an open problem; the paper's upper bound covers AddTree, the Single Pivot algorithm and the Buneman Tree method but not Neighbor-Joining.",
    "paper": "lean4-phylo-gene-tree/huson1999-hybrid"
+  },
+  {
+   "id": "xu2005.1",
+   "type": "partial_answer",
+   "text": "Whether the gap between the $1/6$ lower bound proved here and Atteson's $1/4$ upper bound on the edge $l_\\infty$ radius of Saitou and Nei's neighbor-joining method can be tightened (Atteson asked whether $1/4$ is also the lower bound).",
+   "paper": "lean4-phylo-gene-tree/xu2005"
   }
  ],
  "lean4-phylo-gene-tree/baele2021": [
@@ -2479,14 +2485,6 @@
    "type": "partial_answer",
    "text": "Is the balanced nearest-neighbor interchange (BNNI) topology search itself statistically consistent? Simulations suggest so, but a complete formal proof is lacking.",
    "paper": "lean4-phylo-gene-tree/desper2004"
-  }
- ],
- "lean4-phylo-gene-tree/cavender1978": [
-  {
-   "id": "felsenstein1981.4",
-   "type": "partial_answer",
-   "text": "Cavender's confidence sets for parsimony methods remain to be extended to nucleotide data and to more than four species.",
-   "paper": "lean4-phylo-gene-tree/felsenstein1981"
   }
  ],
  "lean4-phylo-gene-tree/chan2014": [
@@ -2611,6 +2609,12 @@
  ],
  "lean4-phylo-gene-tree/fischer2018": [
   {
+   "id": "fischer2023-defining.2",
+   "type": "partial_answer",
+   "text": "Whether, for $n \\ge 20k$, a binary phylogenetic tree $T$ can be uniquely recovered from $A_k(T)$ by maximum parsimony, i.e. whether $T$ is the unique maximum parsimony tree for $A_k(T)$.",
+   "paper": "lean4-phylo-gene-tree/fischer2023-defining"
+  },
+  {
    "id": "fischer2025-correctness.2",
    "type": "partial_answer",
    "text": "Whether, for k below the bound of Theorem 3, every binary phylogenetic tree T is the unique maximum parsimony tree for Ak(T) also outside its NNI neighborhood.",
@@ -2621,6 +2625,12 @@
    "type": "partial_answer",
    "text": "Conjecture 2: for a binary phylogenetic $X$-tree $T$ with $|X| = n$ and $k \\le (n-3)/3$, $T$ is the unique maximum parsimony tree for $A_k(T)$, as suggested by simulations for $k = 3, 4, 5$.",
    "paper": "lean4-phylo-gene-tree/fischer2025-correctness"
+  },
+  {
+   "id": "wilde2023.3",
+   "type": "partial_answer",
+   "text": "Tree reconstruction by parsimony from $A_k$-alignments: is $T$ the unique maximum parsimony tree of $A_k(T)$ whenever $n \\ge 4k + 1$ (that is, $k < n/4$), generalizing the known case $k = 2$ with $n \\ge 9$? The conjecture is from earlier work and the authors restate it as their own.",
+   "paper": "lean4-phylo-gene-tree/wilde2023"
   }
  ],
  "lean4-phylo-gene-tree/fischer2025-correctness": [
@@ -2734,25 +2744,25 @@
  "lean4-phylo-gene-tree/jin2026": [
   {
    "id": "fischer2009.2",
-   "type": "partial_answer",
+   "type": "resolution",
    "text": "Under a molecular clock and a symmetric substitution model with more than two states, maximum parsimony on all taxa reconstructs the root state at least as accurately as a single taxon does (the conjecture of Li, Steel and Zhang beyond the two-state case).",
    "paper": "lean4-phylo-gene-tree/fischer2009"
   },
   {
    "id": "herbst2018.1",
-   "type": "partial_answer",
+   "type": "resolution",
    "text": "Does the Li–Steel–Zhang conjecture extend to the symmetric $N_r$ model for $r > 4$ (e.g. $r = 20$ for proteins), i.e. on every rooted binary ultrametric tree is the Fitch reconstruction accuracy using all taxa at least the conservation probability of any single leaf? The authors conjecture that it does.",
    "paper": "lean4-phylo-gene-tree/herbst2018"
   },
   {
    "id": "herbst2019.2",
-   "type": "partial_answer",
+   "type": "resolution",
    "text": "Under the symmetric $N_r$ model with $r > 2$, is the reconstruction accuracy of maximum parsimony on every rooted binary tree at least that of the coin-toss method (Conjecture 1, equivalently Inequality (20)); the case $r = 2$ is Theorem 4.",
    "paper": "lean4-phylo-gene-tree/herbst2019"
   },
   {
    "id": "li2008.1",
-   "type": "partial_answer",
+   "type": "resolution",
    "text": "For any ultrametric phylogenetic tree and a symmetric model, Fitch parsimony using all terminal taxa is at least as accurate for reconstructing the root state as using any particular single terminal taxon.",
    "paper": "lean4-phylo-gene-tree/li2008"
   }
@@ -2798,7 +2808,7 @@
  "lean4-phylo-gene-tree/makarenkov1999": [
   {
    "id": "makarenkov1997.4",
-   "type": "resolution",
+   "type": "partial_answer",
    "text": "Generalize the Yushmanov-order fitting method to other criteria, for instance the weighted least squares criterion.",
    "paper": "lean4-phylo-gene-tree/makarenkov1997"
   }
@@ -2849,8 +2859,14 @@
  ],
  "lean4-phylo-gene-tree/roch2006": [
   {
+   "id": "chor2000-likelihood.3",
+   "type": "alternative_proof",
+   "text": "Is maximum likelihood phylogenetic reconstruction NP-hard when the input (the observed spectrum) is given in unary representation?",
+   "paper": "lean4-phylo-statistics/chor2000-likelihood"
+  },
+  {
    "id": "stamatakis2005-program.1",
-   "type": "resolution",
+   "type": "alternative_proof",
    "text": "Is phylogenetic inference under the maximum likelihood criterion NP-hard? It is believed to be, but this had not been demonstrated because of the mathematical complexity of the model.",
    "paper": "lean4-phylo-gene-tree/stamatakis2005-program"
   },
@@ -2934,7 +2950,7 @@
  "lean4-phylo-gene-tree/waddell1997-timereversible": [
   {
    "id": "balaban2022.2",
-   "type": "resolution",
+   "type": "partial_answer",
    "text": "Can a measure of rate variation across sites be incorporated into the TK4 distance formula?",
    "paper": "lean4-phylo-placement/balaban2022"
   }
@@ -2972,27 +2988,15 @@
   },
   {
    "id": "fischer2023-defining.1",
-   "type": "resolution",
+   "type": "partial_answer",
    "text": "The factor 20 in Theorem 3 (every binary phylogenetic tree with $n \\ge 20k$ leaves is uniquely defined by $A_k(T)$) can be reduced; study the gap between the factor 2, known to be insufficient for $k \\ge 3$, and 20.",
    "paper": "lean4-phylo-gene-tree/fischer2023-defining"
-  },
-  {
-   "id": "fischer2025-correctness.2",
-   "type": "partial_answer",
-   "text": "Whether, for k below the bound of Theorem 3, every binary phylogenetic tree T is the unique maximum parsimony tree for Ak(T) also outside its NNI neighborhood.",
-   "paper": "lean4-phylo-gene-tree/fischer2025-correctness"
-  },
-  {
-   "id": "fischer2025-correctness.3",
-   "type": "partial_answer",
-   "text": "Conjecture 2: for a binary phylogenetic $X$-tree $T$ with $|X| = n$ and $k \\le (n-3)/3$, $T$ is the unique maximum parsimony tree for $A_k(T)$, as suggested by simulations for $k = 3, 4, 5$.",
-   "paper": "lean4-phylo-gene-tree/fischer2025-correctness"
   }
  ],
  "lean4-phylo-gene-tree/yang1997-bayesian": [
   {
    "id": "cavallisforza1967.10",
-   "type": "resolution",
+   "type": "partial_answer",
    "text": "What is the likelihood surface for the node times of a tree on $n$ populations chosen at random from a randomly generated (Yule) tree on $m \\ge n$ populations?",
    "paper": "lean4-phylo-gene-tree/cavallisforza1967"
   },
@@ -3028,13 +3032,13 @@
  "lean4-phylo-geometry/alon2016": [
   {
    "id": "alon2014.1",
-   "type": "resolution",
+   "type": "partial_answer",
    "text": "Bandelt and Dress's conjecture, restated and believed likely true by the authors: $f(n)/\\binom{n}{4}$ tends to $2/3$ as $n$ tends to infinity, where $f(n)$ is the largest number of quartets of a tree's full quartet set that some other tree on the same $n$ taxa can violate.",
    "paper": "lean4-phylo-combinatorics/alon2014"
   },
   {
    "id": "alon2014.2",
-   "type": "resolution",
+   "type": "partial_answer",
    "text": "Close the gap between the bounds $(9/10)\\binom{n}{4}(1 + o(1)) \\ge f(n) > (2/3)\\binom{n}{4}$ of Theorem 5.1 on the maximum violation of a full compatible quartet set (quartet fit), which is needed to normalize the quartet fit measure.",
    "paper": "lean4-phylo-combinatorics/alon2014"
   }
@@ -3048,7 +3052,7 @@
   },
   {
    "id": "kupczok2008.2",
-   "type": "partial_answer",
+   "type": "resolution",
    "text": "Find a closed formula, or a method avoiding a search over the whole tree space, for the median tree of a set of trees under the geodesic distance.",
    "paper": "lean4-phylo-geometry/kupczok2008"
   },
@@ -3146,7 +3150,7 @@
   },
   {
    "id": "lin2018.3",
-   "type": "resolution",
+   "type": "alternative_proof",
    "text": "What are the facets of the polytope of all tropical Fermat–Weber points of a given sample, and how many are there, i.e., what is the minimal set of inequalities defining it?",
    "paper": "lean4-phylo-geometry/lin2018"
   }
@@ -3163,20 +3167,6 @@
    "type": "partial_answer",
    "text": "Are LST operations sufficient to convert an arbitrary unrooted (or rooted) phylogenetic network into any other, or must additional (reversible, possibly level-preserving) operations be defined, and does excluding 3-cycle edges, links and chords suffice for reversible operations on general networks?",
    "paper": "lean4-phylo-geometry/huber2015-spaces"
-  }
- ],
- "lean4-phylo-geometry/hotz2013": [
-  {
-   "id": "lin2017.2",
-   "type": "partial_answer",
-   "text": "If geodesic triangles are always closed, is each geodesic polytope $T$ a polyhedral complex with cells $T_\\sigma = T \\cap O_\\sigma$?",
-   "paper": "lean4-phylo-geometry/lin2017"
-  },
-  {
-   "id": "lin2017.3",
-   "type": "partial_answer",
-   "text": "Does the iterated computation of geodesics of Lemma 8, which approximates geodesic polytopes, converge?",
-   "paper": "lean4-phylo-geometry/lin2017"
   }
  ],
  "lean4-phylo-geometry/huber2016": [
@@ -3375,7 +3365,7 @@
   {
    "id": "bai2021.1",
    "type": "partial_answer",
-   "text": "Does Theorem 3.2 (two orchard networks with the same ancestral profile become isomorphic after resolving vertices of high in-degree) remain true when the second network is not required to be orchard, even for binary networks?",
+   "text": "Does Theorem 3.2 still hold when the second network need not be orchard? The theorem says that two orchard networks with the same ancestral profile are isomorphic after identifying their reticulation stacks. The question includes binary networks.",
    "paper": "lean4-phylo-combinatorics/bai2021"
   }
  ],
@@ -3393,26 +3383,6 @@
    "type": "partial_answer",
    "text": "Improve further the running time of the parameterized algorithms for the Maximum Agreement Forest problem on multiple binary phylogenetic trees ($O(3^k n)$ for rooted trees, $O(4^k n)$ for unrooted trees), which seems to require new observations and new algorithmic techniques.",
    "paper": "lean4-phylo-geometry/shi2014-parameterized"
-  }
- ],
- "lean4-phylo-geometry/takazawa2022": [
-  {
-   "id": "lin2017.1",
-   "type": "partial_answer",
-   "text": "Are geodesic triangles in orthant spaces always closed?",
-   "paper": "lean4-phylo-geometry/lin2017"
-  },
-  {
-   "id": "lin2017.2",
-   "type": "partial_answer",
-   "text": "If geodesic triangles are always closed, is each geodesic polytope $T$ a polyhedral complex with cells $T_\\sigma = T \\cap O_\\sigma$?",
-   "paper": "lean4-phylo-geometry/lin2017"
-  },
-  {
-   "id": "lin2017.3",
-   "type": "partial_answer",
-   "text": "Does the iterated computation of geodesics of Lemma 8, which approximates geodesic polytopes, converge?",
-   "paper": "lean4-phylo-geometry/lin2017"
   }
  ],
  "lean4-phylo-geometry/willis2019": [
@@ -3465,8 +3435,14 @@
  ],
  "lean4-phylo-network/allman2023": [
   {
-   "id": "huber2018.6",
+   "id": "degnan2018.2",
    "type": "partial_answer",
+   "text": "Develop identifiability results for the network multispecies coalescent that account for gene trees that do not evolve on trees displayed by the network.",
+   "paper": "lean4-phylo-network/degnan2018"
+  },
+  {
+   "id": "huber2018.6",
+   "type": "resolution",
    "text": "Are there inference rules, rooted or unrooted, for more complicated networks such as those of level higher than one (expected to be quite complicated if they exist)?",
    "paper": "lean4-phylo-network/huber2018"
   },
@@ -3679,7 +3655,7 @@
   {
    "id": "zhang2019-clusters.4",
    "type": "partial_answer",
-   "text": "Given a collection C of phylogenetic trees on X, how can one determine whether a temporal phylogenetic network displaying all of them exists (posed in [37]; NP-complete even for two trees by Döcker et al.)?",
+   "text": "Given rooted binary phylogenetic trees on the same set of leaves, how can one determine whether a time-consistent network displays them all? The chapter also cites a hardness result that requires the network to be tree-child.",
    "paper": "lean4-phylo-combinatorics/zhang2019-clusters"
   }
  ],
@@ -3706,7 +3682,7 @@
   },
   {
    "id": "degnan2018.8",
-   "type": "partial_answer",
+   "type": "resolution",
    "text": "Can complete, rooted species networks be inferred from unrooted gene trees under some conditions?",
    "paper": "lean4-phylo-network/degnan2018"
   },
@@ -3715,12 +3691,18 @@
    "type": "partial_answer",
    "text": "Which classes of networks can be identified from which data types, balancing computational feasibility with statistically valid inference when the network structure is not assumed simple, remains an open problem.",
    "paper": "lean4-phylo-network/rhodes2025"
+  },
+  {
+   "id": "tiley2023.1",
+   "type": "partial_answer",
+   "text": "Is a species network identifiable from the distribution of gene trees under the full likelihood of the multispecies network coalescent, as species trees are under the multispecies coalescent (only quartet-based pseudolikelihood identifiability is proven)?",
+   "paper": "lean4-phylo-algebraic/tiley2023"
   }
  ],
  "lean4-phylo-network/docker2024-bounding": [
   {
    "id": "kelk2019.2",
-   "type": "partial_answer",
+   "type": "resolution",
    "text": "Does the parsimony problem under restrictions (1)–(3) (level-1 binary network, three outgoing arcs per biconnected component, two states) admit a constant-factor approximation algorithm, or even a PTAS, when the alignment contains no indels?",
    "paper": "lean4-phylo-network/kelk2019"
   }
@@ -3736,7 +3718,7 @@
  "lean4-phylo-network/fischer2015": [
   {
    "id": "kannan2012.1",
-   "type": "resolution",
+   "type": "partial_answer",
    "text": "What is the computational complexity of computing the exact parsimony score (sum of substitution costs over all edges) of a given network? The authors suspect it is NP-hard.",
    "paper": "lean4-phylo-network/kannan2012"
   },
@@ -3764,7 +3746,7 @@
   },
   {
    "id": "huber2018.6",
-   "type": "partial_answer",
+   "type": "resolution",
    "text": "Are there inference rules, rooted or unrooted, for more complicated networks such as those of level higher than one (expected to be quite complicated if they exist)?",
    "paper": "lean4-phylo-network/huber2018"
   },
@@ -3789,6 +3771,12 @@
    "type": "partial_answer",
    "text": "Under which conditions on the triplet set 𝒯 is there only one network consistent with 𝒯?",
    "paper": "lean4-phylo-network/habib2012"
+  },
+  {
+   "id": "nakhleh2005-networks.1",
+   "type": "partial_answer",
+   "text": "Enumerate the numbers of trees and of clusters induced by a phylogenetic network.",
+   "paper": "lean4-phylo-combinatorics/nakhleh2005-networks"
   },
   {
    "id": "to2009.5",
@@ -3827,15 +3815,15 @@
  ],
  "lean4-phylo-network/habib2012": [
   {
-   "id": "to2009.1",
+   "id": "jansson2006-level1.3",
    "type": "resolution",
-   "text": "Can a network consistent with a dense triplet set and of minimum level be found in polynomial time?",
-   "paper": "lean4-phylo-network/to2009"
+   "text": "Is it possible to construct a level-$f$ phylogenetic network consistent with a dense set of rooted triplets in polynomial time for every constant $f > 1$?",
+   "paper": "lean4-phylo-network/jansson2006-level1"
   },
   {
-   "id": "to2009.3",
+   "id": "to2009.1",
    "type": "partial_answer",
-   "text": "Conjecture: computing treerank(T), the minimum k for which a level-k network represents T, is NP-hard for dense or extremely dense triplet sets.",
+   "text": "Can a network consistent with a dense triplet set and of minimum level be found in polynomial time?",
    "paper": "lean4-phylo-network/to2009"
   },
   {
@@ -3852,19 +3840,25 @@
   },
   {
    "id": "vaniersel2009.5",
-   "type": "resolution",
+   "type": "partial_answer",
    "text": "For dense triplet sets, what is the complexity of the level-k problem when k is not fixed?",
    "paper": "lean4-phylo-network/vaniersel2009"
   },
   {
+   "id": "vaniersel2009.6",
+   "type": "partial_answer",
+   "text": "What is the computational complexity of computing the smallest k for which some level-k network is consistent with a given dense triplet set?",
+   "paper": "lean4-phylo-network/vaniersel2009"
+  },
+  {
    "id": "vaniersel2011.1",
-   "type": "resolution",
+   "type": "partial_answer",
    "text": "What is the complexity of constructing a network with a minimum number of reticulations, without a bound on the level, consistent with a dense triplet set? For non-dense sets it is NP-hard, and it is unknown whether density makes it easier.",
    "paper": "lean4-phylo-network/vaniersel2011"
   },
   {
    "id": "vaniersel2011.2",
-   "type": "resolution",
+   "type": "partial_answer",
    "text": "Can a minimum-level phylogenetic network consistent with a dense triplet set be constructed in polynomial time?",
    "paper": "lean4-phylo-network/vaniersel2011"
   },
@@ -3876,7 +3870,7 @@
   },
   {
    "id": "vaniersel2011.4",
-   "type": "resolution",
+   "type": "partial_answer",
    "text": "Do the feasibility and reticulation-minimization variants of constructing level-k networks from dense triplet sets diverge in complexity for higher k?",
    "paper": "lean4-phylo-network/vaniersel2011"
   }
@@ -3975,6 +3969,12 @@
    "paper": "lean4-phylo-algebraic/englander2025"
   },
   {
+   "id": "huber2015.4",
+   "type": "partial_answer",
+   "text": "Determine which types of networks are encoded by their induced subnets (and develop construction methods for those classes).",
+   "paper": "lean4-phylo-network/huber2015"
+  },
+  {
    "id": "huber2025.6",
    "type": "resolution",
    "text": "Conjecture: the class of all semi-directed binary simple level-3 networks, except the networks N1 and N2 of Figure 2 and those obtained from them by inserting leaves beside a and b, is encoded by quarnets; more broadly, find a maximal subclass of level-3 (or higher) networks encoded by quarnets.",
@@ -3999,6 +3999,12 @@
    "type": "resolution",
    "text": "Are all recoverable rooted phylogenetic networks encoded by their trinets? By the decomposition theorems it suffices to answer this for simple networks.",
    "paper": "lean4-phylo-network/vaniersel2014"
+  },
+  {
+   "id": "vaniersel2018-leafreconstructibility.4",
+   "type": "partial_answer",
+   "text": "Are directed (rooted) phylogenetic networks leaf-reconstructible?",
+   "paper": "lean4-phylo-combinatorics/vaniersel2018-leafreconstructibility"
   }
  ],
  "lean4-phylo-network/huber2017": [
@@ -4025,6 +4031,12 @@
  ],
  "lean4-phylo-network/huber2022": [
   {
+   "id": "vaniersel2020.1",
+   "type": "partial_answer",
+   "text": "Study reconstructibility of networks from other, more realistic distance matrices that are easier to obtain from sequence data than multisets of distances, such as tree-average distances and sets of distances.",
+   "paper": "lean4-phylo-network/vaniersel2020"
+  },
+  {
    "id": "vaniersel2020.2",
    "type": "resolution",
    "text": "Is a level-2 network reconstructible from its set of distances (the underlying set of its multisets of distances)?",
@@ -4041,12 +4053,6 @@
    "type": "partial_answer",
    "text": "For $k \\ge 3$, can the level-$k$ networks that are reconstructible from their multisets of distances, or from their shortest distances, be characterised?",
    "paper": "lean4-phylo-network/vaniersel2020"
-  },
-  {
-   "id": "vaniersel2020.5",
-   "type": "partial_answer",
-   "text": "Can the recursive reconstruction algorithm implicit in the proofs of Theorems 4.2 and 5.1 (identify a cherry or pendant blob, reduce it, adjust the distance matrix, recurse) run in polynomial time?",
-   "paper": "lean4-phylo-network/vaniersel2020"
   }
  ],
  "lean4-phylo-network/huber2025": [
@@ -4058,7 +4064,7 @@
   },
   {
    "id": "huber2015.6",
-   "type": "partial_answer",
+   "type": "resolution",
    "text": "Can some network parameters, such as the number of reticulation vertices, be determined or approximated from the induced subnets (or even the displayed trees) when the network itself is not encoded?",
    "paper": "lean4-phylo-network/huber2015"
   }
@@ -4102,14 +4108,14 @@
   },
   {
    "id": "cass.3",
-   "type": "resolution",
+   "type": "partial_answer",
    "text": "Is constructing a minimum-level network representing a set of clusters fixed-parameter tractable when parameterized by the level k?",
    "paper": "lean4-phylo-network/cass"
   },
   {
    "id": "cass.4",
-   "type": "resolution",
-   "text": "Design an algorithm that finds a network representing a given set of clusters with minimum reticulation number; not even a non-trivial exponential-time algorithm is known for this problem.",
+   "type": "partial_answer",
+   "text": "Design an algorithm that finds a network representing a given set of clusters in the softwired sense with the minimum total reticulation number.",
    "paper": "lean4-phylo-network/cass"
   },
   {
@@ -4129,12 +4135,6 @@
  ],
  "lean4-phylo-network/kelk2014": [
   {
-   "id": "cass.2",
-   "type": "resolution",
-   "text": "What is the complexity of constructing a minimum-level network representing a set of clusters when the minimum level k is not fixed but part of the input?",
-   "paper": "lean4-phylo-network/cass"
-  },
-  {
    "id": "cass.3",
    "type": "resolution",
    "text": "Is constructing a minimum-level network representing a set of clusters fixed-parameter tractable when parameterized by the level k?",
@@ -4143,18 +4143,18 @@
   {
    "id": "cass.4",
    "type": "resolution",
-   "text": "Design an algorithm that finds a network representing a given set of clusters with minimum reticulation number; not even a non-trivial exponential-time algorithm is known for this problem.",
+   "text": "Design an algorithm that finds a network representing a given set of clusters in the softwired sense with the minimum total reticulation number.",
    "paper": "lean4-phylo-network/cass"
   },
   {
    "id": "kelk2012.1",
    "type": "partial_answer",
-   "text": "\"Is there a \"\"reasonable\"\" (practically implementable) polynomial-time algorithm for constructing phylogenetic networks of bounded reticulation number (or level) that represent a given set of clusters, in particular for general cluster sets obtained from possibly nonbinary trees?\"",
+   "text": "Can a practically usable polynomial-time algorithm construct a network of bounded reticulation number or bounded level that represents a general set of softwired clusters, including clusters from nonbinary trees?",
    "paper": "lean4-phylo-network/kelk2012"
   },
   {
    "id": "vaniersel2009-short.1",
-   "type": "partial_answer",
+   "type": "resolution",
    "text": "Do efficient polynomial-time algorithms, and perhaps fixed-parameter tractable algorithms, exist for constructing level-k phylogenetic networks from (softwired) clusters, beyond the purely theoretical polynomial-time scheme for fixed k given here?",
    "paper": "lean4-phylo-combinatorics/vaniersel2009-short"
   }
@@ -4262,13 +4262,13 @@
  "lean4-phylo-network/semple2021": [
   {
    "id": "bordewich2020.1",
-   "type": "resolution",
+   "type": "partial_answer",
    "text": "For $3 \\le k \\le 11$, are level-$k$ phylogenetic networks uniquely determined (encoded) by their trinets, the 3-leaf subnetworks?",
    "paper": "lean4-phylo-combinatorics/bordewich2020"
   },
   {
    "id": "bordewich2020.2",
-   "type": "resolution",
+   "type": "partial_answer",
    "text": "For $3 \\le k \\le 11$, can level-$k$ phylogenetic networks be reconstructed from their trinets in polynomial time?",
    "paper": "lean4-phylo-combinatorics/bordewich2020"
   },
@@ -4277,6 +4277,12 @@
    "type": "resolution",
    "text": "Can tree-child networks be reconstructed from their trinets in polynomial time?",
    "paper": "lean4-phylo-combinatorics/bordewich2020"
+  },
+  {
+   "id": "huber2012.1",
+   "type": "extension",
+   "text": "Conjecture: every recoverable phylogenetic network N is encoded by its set of trinets Tr(N), i.e. Tr(N) = Tr(N') for recoverable N' implies N and N' are isomorphic (which would give a proper metric on recoverable networks).",
+   "paper": "lean4-phylo-network/huber2012"
   },
   {
    "id": "huber2015.1",
@@ -4337,44 +4343,12 @@
    "paper": "lean4-phylo-network/allman2023"
   }
  ],
- "lean4-phylo-network/to2009": [
-  {
-   "id": "jansson2006-level1.3",
-   "type": "resolution",
-   "text": "Is it possible to construct a level-$f$ phylogenetic network consistent with a dense set of rooted triplets in polynomial time for every constant $f > 1$?",
-   "paper": "lean4-phylo-network/jansson2006-level1"
-  },
-  {
-   "id": "vaniersel2009-uniqueness.5",
-   "type": "resolution",
-   "text": "Is it polynomial-time solvable, for each $k \\ge 0$, to decide whether a dense triplet set is consistent with some level-$k$ network? Positive results for level 3 and higher remain out of reach.",
-   "paper": "lean4-phylo-network/vaniersel2009-uniqueness"
-  },
-  {
-   "id": "vaniersel2009.3",
-   "type": "resolution",
-   "text": "Is the problem of deciding whether a dense triplet set is consistent with a level-k network (and constructing one) polynomial-time solvable for every fixed k? It is unclear whether Theorem 3, the pushing of maximal SN-sets below cut-arcs, generalizes to level 3 and higher.",
-   "paper": "lean4-phylo-network/vaniersel2009"
-  },
-  {
-   "id": "vaniersel2011.1",
-   "type": "resolution",
-   "text": "What is the complexity of constructing a network with a minimum number of reticulations, without a bound on the level, consistent with a dense triplet set? For non-dense sets it is NP-hard, and it is unknown whether density makes it easier.",
-   "paper": "lean4-phylo-network/vaniersel2011"
-  },
-  {
-   "id": "vaniersel2011.3",
-   "type": "resolution",
-   "text": "What is the complexity of finding a level-3 (or higher-level) network consistent with a dense triplet set, let alone one with a minimum number of reticulations? It is not even known whether a level-3 network can be found in polynomial time.",
-   "paper": "lean4-phylo-network/vaniersel2011"
-  }
- ],
  "lean4-phylo-network/to2015": [
   {
-   "id": "wawerka2021.5",
-   "type": "resolution",
-   "text": "Generalize the resolution of conflicts in the usage of reticulation edges to other cost functions, such as the gene duplication cost.",
-   "paper": "lean4-phylo-network/wawerka2021"
+   "id": "wawerka2022.5",
+   "type": "partial_answer",
+   "text": "Generalize the resolution of conflicts in the usage of reticulation edges to other cost functions, such as the gene duplication and loss cost.",
+   "paper": "lean4-phylo-network/wawerka2022"
   }
  ],
  "lean4-phylo-network/tob-qmc": [
@@ -4388,7 +4362,7 @@
  "lean4-phylo-network/vaniersel2009": [
   {
    "id": "jansson2006-level1.3",
-   "type": "resolution",
+   "type": "partial_answer",
    "text": "Is it possible to construct a level-$f$ phylogenetic network consistent with a dense set of rooted triplets in polynomial time for every constant $f > 1$?",
    "paper": "lean4-phylo-network/jansson2006-level1"
   }
@@ -4402,6 +4376,12 @@
   }
  ],
  "lean4-phylo-network/vaniersel2014": [
+  {
+   "id": "huber2012.1",
+   "type": "extension",
+   "text": "Conjecture: every recoverable phylogenetic network N is encoded by its set of trinets Tr(N), i.e. Tr(N) = Tr(N') for recoverable N' implies N and N' are isomorphic (which would give a proper metric on recoverable networks).",
+   "paper": "lean4-phylo-network/huber2012"
+  },
   {
    "id": "huber2012.2",
    "type": "partial_answer",
@@ -4418,7 +4398,7 @@
  "lean4-phylo-network/vaniersel2014-practical": [
   {
    "id": "bordewich2007-computing.2",
-   "type": "partial_answer",
+   "type": "extension",
    "text": "Find a polynomial-time approximation algorithm for Hybridization Number: unlike for rSPR distance, the kernelization does not yield one, because the size of the reduced leaf set does not bound the hybridization number when chains carry weights, and local agreement-forest approaches seem unlikely to handle the acyclicity condition.",
    "paper": "lean4-phylo-network/bordewich2007-computing"
   }
@@ -4432,7 +4412,7 @@
   },
   {
    "id": "huber2015.6",
-   "type": "partial_answer",
+   "type": "resolution",
    "text": "Can some network parameters, such as the number of reticulation vertices, be determined or approximated from the induced subnets (or even the displayed trees) when the network itself is not encoded?",
    "paper": "lean4-phylo-network/huber2015"
   }
@@ -4543,6 +4523,12 @@
  ],
  "lean4-phylo-network/yu2014": [
   {
+   "id": "bordewich2017-lost.2",
+   "type": "partial_answer",
+   "text": "Does the layer-by-layer search of phylogenetic network space of Yu et al. find each network within each layer, and what are its other mathematical properties?",
+   "paper": "lean4-phylo-geometry/bordewich2017-lost"
+  },
+  {
    "id": "yu2012.1",
    "type": "partial_answer",
    "text": "How to account for phylogenetic network complexity in model selection remains wide open; the information criteria AIC, AICc and BIC used here have shortcomings, and no method addresses it systematically.",
@@ -4572,22 +4558,22 @@
  "lean4-phylo-placement/apples": [
   {
    "id": "makarenkov1997.4",
-   "type": "resolution",
+   "type": "partial_answer",
    "text": "Generalize the Yushmanov-order fitting method to other criteria, for instance the weighted least squares criterion.",
    "paper": "lean4-phylo-gene-tree/makarenkov1997"
   }
  ],
  "lean4-phylo-placement/chao2015": [
   {
-   "id": "nipperess2013.1",
-   "type": "partial_answer",
-   "text": "Extend the exact mean and variance formulae under rarefaction to variants of PD, in particular the abundance-weighted PD ${}^qD$ of Chao et al. (2010), whose $q = 1$ and $q = 2$ cases are nonlinear functions of other abundance-weighted measures.",
-   "paper": "lean4-phylo-placement/nipperess2013"
-  },
-  {
    "id": "nipperess2013.3",
    "type": "partial_answer",
    "text": "Extend the rarefaction formulae for PD to the coverage-based framework of Chao & Jost (2012).",
+   "paper": "lean4-phylo-placement/nipperess2013"
+  },
+  {
+   "id": "nipperess2013.4",
+   "type": "partial_answer",
+   "text": "Extend the rarefaction formulae for PD to the 'unconditional variance' formulation of Colwell et al. (2012).",
    "paper": "lean4-phylo-placement/nipperess2013"
   }
  ],
@@ -4671,6 +4657,12 @@
    "paper": "lean4-phylo-statistics/dasarathy2014"
   },
   {
+   "id": "dasarathy2017.2",
+   "type": "partial_answer",
+   "text": "Relax the assumption that mutation rates are equal across genes (identifiability issues may arise), and determine how best to take advantage of differing gene lengths beyond truncating all genes to the shortest.",
+   "paper": "lean4-phylo-species-tree/dasarathy2017"
+  },
+  {
    "id": "metal.1",
    "type": "partial_answer",
    "text": "Generalize the data-requirement analysis of METAL (Theorem 4) to the case where the mutation rate of each population/branch is allowed to change across gene trees, rather than being constant across them.",
@@ -4717,18 +4709,16 @@
  ],
  "lean4-phylo-species-tree/chifman2015": [
   {
+   "id": "smrt.2",
+   "type": "resolution",
+   "text": "Extend the analytic framework for site-pattern distributions of concatenated data to more complex substitution models or to larger numbers of taxa.",
+   "paper": "lean4-phylo-species-tree/smrt"
+  },
+  {
    "id": "waddell2002.4",
    "type": "partial_answer",
    "text": "Show that the ancestral-polymorphism (multi-tree) model is identifiable, i.e. that the data distribution is unique for all parameter combinations, on which the consistency of multi-tree ML rests.",
    "paper": "lean4-phylo-gene-tree/waddell2002"
-  }
- ],
- "lean4-phylo-species-tree/daskalakis2015": [
-  {
-   "id": "roch2013.1",
-   "type": "resolution",
-   "text": "Following the hypothesis of Galtier and Daubin that random LGT only becomes a significant hurdle when its rate greatly exceeds the rate of diversification, can a number $K$ of LGT events per gene as high as $O(n)$ be tolerated, for instance by a recursive reconstruction approach starting from the leaves?",
-   "paper": "lean4-phylo-species-tree/roch2013"
   }
  ],
  "lean4-phylo-species-tree/daskalakis2016": [
@@ -5009,16 +4999,18 @@
  ],
  "lean4-phylo-species-tree/metal": [
   {
-   "id": "roch2012.1",
-   "type": "partial_answer",
-   "text": "Extend the large-deviations analysis of multilocus methods to incorporate gene tree estimation error, instead of assuming gene trees and their branch lengths are reconstructed without error.",
-   "paper": "lean4-phylo-statistics/roch2012"
-  },
-  {
    "id": "roch2012.2",
    "type": "partial_answer",
    "text": "Under appropriate modeling of sequence data, where ML is not equivalent to GLASS/MT, compare the sensitivity of these methods to gene tree estimation error.",
    "paper": "lean4-phylo-statistics/roch2012"
+  }
+ ],
+ "lean4-phylo-species-tree/morel2023": [
+  {
+   "id": "rhodes2020.5",
+   "type": "partial_answer",
+   "text": "Is U-STAR statistically inconsistent under non-uniform patterns of missing taxa on gene trees? A formal proof would have to show that no distance method of tree construction can overcome the lack of tree fit.",
+   "paper": "lean4-phylo-species-tree/rhodes2020"
   }
  ],
  "lean4-phylo-species-tree/mp-est": [
@@ -5035,6 +5027,14 @@
    "type": "partial_answer",
    "text": "Study the statistical consistency of ASTRAL-multi and related methods under other causes of gene tree heterogeneity than the simple GDL model.",
    "paper": "lean4-phylo-species-tree/legried2021"
+  }
+ ],
+ "lean4-phylo-species-tree/peng2022": [
+  {
+   "id": "svdquartets.2",
+   "type": "partial_answer",
+   "text": "The method estimates only the topology; how to estimate other parameters such as branch lengths and effective population sizes, for instance by fixing the estimated topology in a later *BEAST or SNAPP analysis.",
+   "paper": "lean4-phylo-species-tree/svdquartets"
   }
  ],
  "lean4-phylo-species-tree/qr-star": [
@@ -5146,7 +5146,7 @@
   },
   {
    "id": "nute2018.3",
-   "type": "resolution",
+   "type": "partial_answer",
    "text": "Is SVDquartets statistically consistent under the MSC, given that its quartet tree estimation step has not been proved consistent even with no missing data, so that nothing follows yet for incomplete taxon coverage?",
    "paper": "lean4-phylo-statistics/nute2018"
   },
@@ -5271,26 +5271,6 @@
    "paper": "lean4-phylo-network/tinnik"
   }
  ],
- "lean4-phylo-statistics/arvanitakis2026-optimal": [
-  {
-   "id": "snir2011.1",
-   "type": "partial_answer",
-   "text": "Establish a polynomial-time approximation ratio for general maximum quartet consistency (MQC) better than the trivial $1/3$; the complexity of approximating MQC is a longstanding open problem that this paper resolves only for random consistent samples of size $\\Omega(n^2 \\log n)$.",
-   "paper": "lean4-phylo-combinatorics/snir2011"
-  },
-  {
-   "id": "snir2011.2",
-   "type": "partial_answer",
-   "text": "Whether maximum quartet consistency should serve as a measure of reconstruction quality, given that the model tree is unknown in real data and that with sparse inputs an optimal tree is likely not unique.",
-   "paper": "lean4-phylo-combinatorics/snir2011"
-  },
-  {
-   "id": "snir2012.1",
-   "type": "partial_answer",
-   "text": "Obtain improved approximation algorithms for general maximum quartet consistency (MQC), whose best known ratio, even for consistent inputs, is the naive 1/3 and whose approximability has been open for many years.",
-   "paper": "lean4-phylo-combinatorics/snir2012"
-  }
- ],
  "lean4-phylo-statistics/bhatnagar2011": [
   {
    "id": "mezard2005.7",
@@ -5408,7 +5388,7 @@
  "lean4-phylo-statistics/daskalakis2013": [
   {
    "id": "thatte2006.3",
-   "type": "resolution",
+   "type": "partial_answer",
    "text": "Find, for TKF-type processes, a bound on the sequence length sufficient to reconstruct the tree correctly with high probability, analogous to the polylogarithmic bound of Erdős et al. for substitution models.",
    "paper": "lean4-phylo-statistics/thatte2006"
   }
@@ -5514,7 +5494,7 @@
  "lean4-phylo-statistics/ford2005": [
   {
    "id": "aldous1996.7",
-   "type": "resolution",
+   "type": "partial_answer",
    "text": "Open Problem 1: characterize the subclass of Markov branching models that satisfy the sampling consistency property; it contains the beta-splitting models but the author suspects it is much larger.",
    "paper": "lean4-phylo-statistics/aldous1996"
   },
@@ -5540,7 +5520,7 @@
   },
   {
    "id": "thatte2006.3",
-   "type": "resolution",
+   "type": "partial_answer",
    "text": "Find, for TKF-type processes, a bound on the sequence length sufficient to reconstruct the tree correctly with high probability, analogous to the polylogarithmic bound of Erdős et al. for substitution models.",
    "paper": "lean4-phylo-statistics/thatte2006"
   },
@@ -5554,7 +5534,7 @@
  "lean4-phylo-statistics/gronau2012": [
   {
    "id": "dcm.2",
-   "type": "resolution",
+   "type": "partial_answer",
    "text": "Bound the false-negative rate of fast-converging methods (such as DCM–Buneman) as a function of the error in the estimated tree distances, as is known for some distance methods.",
    "paper": "lean4-phylo-gene-tree/dcm"
   },
@@ -5720,7 +5700,7 @@
   },
   {
    "id": "huson1999-hybrid.1",
-   "type": "resolution",
+   "type": "partial_answer",
    "text": "The convergence rate of Neighbor-Joining (the sequence length it needs to recover the edges of a Jukes-Cantor model tree with high probability) is an open problem; the paper's upper bound covers AddTree, the Single Pivot algorithm and the Buneman Tree method but not Neighbor-Joining.",
    "paper": "lean4-phylo-gene-tree/huson1999-hybrid"
   },
@@ -5808,7 +5788,7 @@
  "lean4-phylo-statistics/mcnulty2026": [
   {
    "id": "shekhar2018.2",
-   "type": "partial_answer",
+   "type": "resolution",
    "text": "Derive tighter bounds for the bipartition cover problem (how many genes are needed before every species tree bipartition appears in some gene tree), which governs the data requirement of ASTRAL-I and ASTRAL-II.",
    "paper": "lean4-phylo-species-tree/shekhar2018"
   }
@@ -5831,8 +5811,14 @@
  ],
  "lean4-phylo-statistics/mossel2004": [
   {
+   "id": "daskalakis2011.2",
+   "type": "partial_answer",
+   "text": "Can the discretization assumption be removed from logarithmic-length reconstruction below p∗? The authors conjecture that it can.",
+   "paper": "lean4-phylo-statistics/daskalakis2011"
+  },
+  {
    "id": "erdos1999-part1.3",
-   "type": "resolution",
+   "type": "partial_answer",
    "text": "Obtain better upper bounds on the sequence length needed for accurate tree reconstruction, by a tighter analysis of the dyadic closure method or by analyzing other methods.",
    "paper": "lean4-phylo-statistics/erdos1999-part1"
   }
@@ -5840,7 +5826,7 @@
  "lean4-phylo-statistics/mossel2011": [
   {
    "id": "daskalakis2006.1",
-   "type": "resolution",
+   "type": "extension",
    "text": "Can the $O(\\log n)$ reconstruction results be extended to other mutation models?",
    "paper": "lean4-phylo-statistics/daskalakis2006"
   },
@@ -6041,8 +6027,14 @@
    "paper": "lean4-phylo-statistics/daskalakis2006"
   },
   {
+   "id": "daskalakis2011.5",
+   "type": "partial_answer",
+   "text": "What is the optimal $g$-value (maximum edge length allowing $O(\\log n)$ reconstruction) for the Jukes–Cantor model, and is it identical to the critical value $g_{q=4}$ of the reconstruction problem for the $q = 4$ Potts model?",
+   "paper": "lean4-phylo-statistics/daskalakis2011"
+  },
+  {
    "id": "erdos1999-part1.3",
-   "type": "resolution",
+   "type": "extension",
    "text": "Obtain better upper bounds on the sequence length needed for accurate tree reconstruction, by a tighter analysis of the dyadic closure method or by analyzing other methods.",
    "paper": "lean4-phylo-statistics/erdos1999-part1"
   },
@@ -6114,7 +6106,7 @@
   },
   {
    "id": "daskalakis2006.1",
-   "type": "resolution",
+   "type": "extension",
    "text": "Can the $O(\\log n)$ reconstruction results be extended to other mutation models?",
    "paper": "lean4-phylo-statistics/daskalakis2006"
   },
@@ -6241,12 +6233,6 @@
    "paper": "lean4-phylo-combinatorics/warnow2017"
   },
   {
-   "id": "warnow2017.14",
-   "type": "resolution",
-   "text": "Is unpartitioned maximum likelihood statistically consistent or inconsistent under the MSC in the fixed-length regime (only the number of loci grows)?",
-   "paper": "lean4-phylo-combinatorics/warnow2017"
-  },
-  {
    "id": "warnow2017.15",
    "type": "partial_answer",
    "text": "Are standard summary methods (e.g., MP-EST, ASTRAL, ASTRID) and other species tree methods fixed-length statistically consistent?",
@@ -6288,13 +6274,13 @@
  "lean4-phylo-statistics/steel2007-bayesian": [
   {
    "id": "lewis2005.1",
-   "type": "resolution",
+   "type": "partial_answer",
    "text": "In phylogenetic inference that excludes polytomous topologies, the posterior probabilities of particular resolutions of a polytomous true topology become more unpredictable as sequence length increases, as the marginal posterior does in the coin-flipping analogue.",
    "paper": "lean4-phylo-gene-tree/lewis2005"
   },
   {
    "id": "yang2005.1",
-   "type": "resolution",
+   "type": "partial_answer",
    "text": "What the limiting distribution $f(P_1, P_2, P_3)$ of the posterior probabilities of the three rooted trees is as the number of sites $n \\to \\infty$, for data simulated under the star phylogeny.",
    "paper": "lean4-phylo-gene-tree/yang2005"
   }
@@ -6316,7 +6302,7 @@
   },
   {
    "id": "susko2004.3",
-   "type": "partial_answer",
+   "type": "resolution",
    "text": "Do maximum likelihood methods exhibit zones of inconsistency under model misspecification similar to those shown analytically for the distance methods?",
    "paper": "lean4-phylo-statistics/susko2004"
   }
@@ -6352,7 +6338,7 @@
   },
   {
    "id": "warnow2013.2",
-   "type": "resolution",
+   "type": "partial_answer",
    "text": "Is any standard phylogeny estimation method guaranteed to be statistically consistent when gaps in the alignment are treated as missing data, for sequences evolving with substitutions and indels? (The chapter gives only a partial answer, via monotypic alignments under Jukes–Cantor maximum likelihood.)",
    "paper": "lean4-phylo-alignment/warnow2013"
   }
