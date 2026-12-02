@@ -474,7 +474,119 @@
    "text": "Find a method that reconstructs the level-1 network from quartet information when some quartet networks have been inferred incorrectly.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Sect. 10 (Discussion), p. 529"
+   "state": "claimed",
+   "at": "Sect. 10 (Discussion), p. 529",
+   "answer": "A draft on GitHub gives a sharp deterministic decoder for Baños’s reduced topology when $2t+e<n-3$, where $t$ quartet calls are wrong and $e$ are erased. Squirrel studies reconstruction from richer direction-labelled quarnets in simulations.",
+   "by": [
+    {
+     "relation": "resolution",
+     "scope": "The deterministic guarantee recovers the whole reduced topology of Baños’s Theorem 4 for binary level-one networks from a dense table of inferred quartet labels. It retains the hybrid directions that Theorem 4 identifies. Estimating the error budget from sequence data is a separate statistical question.",
+     "publication": "draft",
+     "check": "checked",
+     "works": [
+      {
+       "title": "Sharp error correction for level-one quartet calls",
+       "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/banos2019.2-quartet-correction",
+       "shows": "A dense table of reduced tree or four-cycle calls on $n$ taxa determines the reduced semidirected topology of Baños’s Theorem 4 under at most $t$ substitutions and $e$ erasures whenever $2t+e<n-3$. Four anchored calls on five taxa complete the omitted call. A disjoint-support plurality corrects the table, and an anchored blob-tree construction assembles it, retaining hybrid directions on cycles of length at least five. The runtime is $O((2t+e+1)n^4)$ and the limit is sharp in general.",
+       "draft": true
+      }
+     ],
+     "credits": [
+      {
+       "name": "The-Anh Vu-Le",
+       "role": "directed by",
+       "type": "human"
+      },
+      {
+       "name": "OpenAI Codex",
+       "role": "by",
+       "type": "ai"
+      }
+     ],
+     "lean": [
+      {
+       "name": "QuartetCorrection",
+       "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/banos2019.2-quartet-correction/lean",
+       "credits": [
+        {
+         "name": "The-Anh Vu-Le",
+         "role": "directed by",
+         "type": "human"
+        },
+        {
+         "name": "OpenAI Codex",
+         "role": "by",
+         "type": "ai"
+        }
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-02",
+          "note": "The nine targets cover the concrete five-leaf call model, vote and distance bounds, and hybrid-port lemmas. The model bridge for general network graphs, tree NNI construction, full assembly and runtime are treated in the manuscript.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/f97d6c0230e871fd18a8e35a20fc3194c80d0386/answers/packages/banos2019.2-quartet-correction/docs/paper.tex", "https://github.com/vltanh/phylogenetics-open-questions/tree/f97d6c0230e871fd18a8e35a20fc3194c80d0386/answers/packages/banos2019.2-quartet-correction/lean/palomar/QuartetCorrection/Solution.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Replayed the pinned Lean build, an audit of all 123 library and Solution declarations for standard axioms only, and Comparator for all 9 targets. Lean, NanoDa and con-ron accepted the Solution.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/f97d6c0230e871fd18a8e35a20fc3194c80d0386/answers/packages/banos2019.2-quartet-correction/lean", "https://github.com/vltanh/phylogenetics-open-questions/tree/f97d6c0230e871fd18a8e35a20fc3194c80d0386/answers/packages/banos2019.2-quartet-correction/lean/palomar/QuartetCorrection/comparator.json"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "proof": [
+         {
+          "outcome": "minor_discrepancy",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-02",
+          "note": "The five-leaf completion proof uses a relabelling theorem and a kernel-checked finite census over exactly the three shape constructors and all relative permutations. This replaces the manuscript’s analytic case split for that formal target.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/f97d6c0230e871fd18a8e35a20fc3194c80d0386/answers/packages/banos2019.2-quartet-correction/docs/paper.tex", "https://github.com/vltanh/phylogenetics-open-questions/tree/f97d6c0230e871fd18a8e35a20fc3194c80d0386/answers/packages/banos2019.2-quartet-correction/LEAN.md", "https://github.com/vltanh/phylogenetics-open-questions/tree/f97d6c0230e871fd18a8e35a20fc3194c80d0386/answers/packages/banos2019.2-quartet-correction/lean/palomar/QuartetCorrection/Solution.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ]
+       }
+      }
+     ],
+     "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the five-taxon completion classification, disjoint-panel plurality bound, distance and nearest-neighbor interchange witnesses, and anchored blob-tree assembly against Baños’s reduced model. Independent executable checks passed all 195 five-leaf cases and 480 corruption or erasure trials.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/f97d6c0230e871fd18a8e35a20fc3194c80d0386/answers/packages/banos2019.2-quartet-correction/docs/paper.tex", "https://doi.org/10.1007/s11538-018-0485-4"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "The deterministic guarantee recovers the whole reduced topology of Baños’s Theorem 4 for binary level-one networks from a dense table of inferred quartet labels. It retains the hybrid directions that Theorem 4 identifies. Estimating the error budget from sequence data is a separate statistical question.",
+        "evidence": ["https://doi.org/10.1007/s11538-018-0485-4", "https://academic.oup.com/mbe/article/42/4/msaf067/8098114", "https://github.com/vltanh/phylogenetics-open-questions/tree/f97d6c0230e871fd18a8e35a20fc3194c80d0386/answers/packages/banos2019.2-quartet-correction/docs/paper.tex"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
+    }
+   ]
   }
  ],
  "lean4-phylo-network/nanuq": [
@@ -823,10 +935,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Rebuilt the pinned Lean package and checked axioms for 153 declarations including 8 Solution targets. The finite check suite also passed. Lean covers the local internal three-cycle chart under the stated coalescent polynomials.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/45c21cccdcd8fc25caa902897a3ed5c2ca95e943/answers/packages/allman2024.1-stochastic-triangle-coordinates/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the polynomial observable chart from Proposition 36(a), its inverse, positive denominators and all six sign conditions for the image.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/45c21cccdcd8fc25caa902897a3ed5c2ca95e943/answers/packages/allman2024.1-stochastic-triangle-coordinates", "https://github.com/vltanh/phylogenetics-open-questions/pull/20"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -909,10 +1047,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Rebuilt the pinned Lean package and checked axioms for 153 declarations including 8 Solution targets. The finite check suite also passed. Lean covers the local internal three-cycle chart under the stated coalescent polynomials.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/45c21cccdcd8fc25caa902897a3ed5c2ca95e943/answers/packages/allman2024.1-stochastic-triangle-coordinates/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the polynomial observable chart from Proposition 36(a), its inverse, positive denominators and all six sign conditions for the image.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/45c21cccdcd8fc25caa902897a3ed5c2ca95e943/answers/packages/allman2024.1-stochastic-triangle-coordinates", "https://github.com/vltanh/phylogenetics-open-questions/pull/20"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -1221,18 +1385,18 @@
    "tag": "problem",
    "state": "claimed",
    "at": "Sect. 5.6 A-3blob, p. 21",
-   "answer": "A draft on GitHub gives two networks with identical topological displayed-tree probabilities, one with the internal three-blob contracted. Quartet concordance factors cannot distinguish them.",
+   "answer": "A draft on GitHub proves that quartet concordance factors cannot distinguish an internal three-blob from its contraction in the displayed-tree model. Its separate metric-data result uses tripod arm covariances for generic binary three-blob detection and reconstruction in the binary C4 class.",
    "by": [
     {
      "relation": "resolution",
-     "scope": "Equality of the whole topological law rules out detecting the nontrivial internal three-blob from quartet concordance factors. The positive result requires metric data.",
+     "scope": "Identical topological displayed-tree laws rule out a universal detector for the internal three-blob from quartet concordance factors. The positive generic detection and C4 reconstruction use the full metric displayed-tree law and the stated independent-switching model.",
      "publication": "draft",
      "check": "checked",
      "works": [
       {
        "title": "Three-blob identifiability under displayed trees: a topological obstruction and a metric covariance test",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/allman2025.1-displayed-three-blob-obstruction",
-       "shows": "A six-leaf network with an internal triangle and its contraction give identical topological displayed-tree laws throughout the interior inheritance range. With metric displayed trees, a tripod covariance can detect an internal connection.",
+       "shows": "An internal three-blob with six sampled leaves and its contraction have identical topological displayed-tree laws throughout the interior inheritance range. Using the full metric displayed-tree law, the manuscript proves generic detection of nontrivial internal binary three-blobs at arbitrary level via tripod arm covariances and cited graph reductions. It combines this detection result with published reconstruction theorems to identify binary C4 semidirected topology and internal tree-edge lengths inside blobs.",
        "draft": true
       }
      ],
@@ -1273,11 +1437,59 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-02",
+          "note": "The 17 targets cover concrete network structure, topological-law equality, finite grafting and contraction statements, and finite metric covariance identities. The arbitrary-level graph specialization and C4 reconstruction use separate manuscript arguments.",
+          "evidence": ["https://doi.org/10.1007/s11538-025-01545-8", "https://github.com/vltanh/phylogenetics-open-questions/blob/8475e926025379d8405d65800453a01139abec31/answers/packages/allman2025.1-displayed-three-blob-obstruction/docs/paper.tex", "https://github.com/vltanh/phylogenetics-open-questions/tree/afef5b0134dfa43d151050fdc9f92c76a995f2f6/answers/packages/allman2025.1-displayed-three-blob-obstruction/lean/palomar/ThreeBlob/Solution.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Rebuilt the pinned Lean library and Solution and checked 230 declarations including 17 targets. Only standard axioms were used and the finite suite passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/afef5b0134dfa43d151050fdc9f92c76a995f2f6/answers/packages/allman2025.1-displayed-three-blob-obstruction/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the exact law equality, tripod covariance, independence and algebraic specialization. The arbitrary-level network reduction and binary C4 reconstruction use the stated published theorems in the manuscript.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/8475e926025379d8405d65800453a01139abec31/answers/packages/allman2025.1-displayed-three-blob-obstruction", "https://github.com/vltanh/phylogenetics-open-questions/pull/38"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Identical topological displayed-tree laws rule out a universal detector for the internal three-blob from quartet concordance factors. The positive generic detection and C4 reconstruction use the full metric displayed-tree law and the stated independent-switching model.",
+        "evidence": ["https://doi.org/10.1007/s11538-025-01545-8", "https://github.com/vltanh/phylogenetics-open-questions/blob/8475e926025379d8405d65800453a01139abec31/answers/packages/allman2025.1-displayed-three-blob-obstruction/docs/paper.tex"],
+        "independent": false,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -1286,7 +1498,7 @@
         "note": "Compared the cited result with the source question. Equality of the whole topological law rules out detecting the nontrivial internal three-blob from quartet concordance factors. The positive result requires metric data.",
         "evidence": ["https://doi.org/10.1007/s11538-025-01545-8", "https://github.com/vltanh/phylogenetics-open-questions/blob/5ddf13e16ccc8c2f23bb2d396c410b3ef8f3a940/answers/packages/allman2025.1-displayed-three-blob-obstruction/docs/paper.tex"],
         "independent": false,
-        "earlier": false
+        "earlier": true
        }
       ]
      }
@@ -3056,10 +3268,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Rebuilt the pinned Lean package and checked axioms for 97 declarations including 22 Solution targets. The finite check suite passed. The archived PR run separately passed sandboxed Lean and NanoDa. Lean covers stable reconstruction with the supplied observed base. The rational-operation bound is analyzed in the manuscript.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/eb710f75fbfad796614ba9921e219db171707b76/answers/packages/willson2006.1-robust-tom-completion/lean", "https://github.com/vltanh/phylogenetics-open-questions/actions/runs/46280635090"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked pair coverage in the meet semilattice, the fourfold meet computation, strict height gaps, the overlap-error threshold, quotient order and cover recovery, origin inclusion–exclusion and the final parent scans.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/eb710f75fbfad796614ba9921e219db171707b76/answers/packages/willson2006.1-robust-tom-completion", "https://github.com/vltanh/phylogenetics-open-questions/pull/24"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -5300,10 +5538,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Rebuilt the pinned project and audited 174 declarations including 8 Solution targets for standard axioms only. The finite-check suite passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/69b19203baad9cc0f8df96f06684c67c250efe58/answers/packages/huson2010.6-strict-supernetwork-counterexample/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the original in-place pairing rule, all 14 certificate moves, the strict terminal set, persistence and the four-cell coverage implication.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/a5977a24017bf09442501bd9248efa6a3174f533/answers/packages/huson2010.6-strict-supernetwork-counterexample", "https://github.com/vltanh/phylogenetics-open-questions/pull/30"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -7112,10 +7376,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Rebuilt the pinned Lean package and checked axioms for 300 declarations including 6 Solution targets. The finite check suite also passed. Lean covers the fixed positive star attachment and known inheritance weights.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/45c21cccdcd8fc25caa902897a3ed5c2ca95e943/answers/packages/willson2012.1-hybrid-indegree/variants/willson2012.1-multiparent-distance-fibres/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked diagonal correction, both directions for equality of the full distance matrices, the simplex fibre and its two-coordinate perturbation.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/45c21cccdcd8fc25caa902897a3ed5c2ca95e943/answers/packages/willson2012.1-hybrid-indegree/variants/willson2012.1-multiparent-distance-fibres", "https://github.com/vltanh/phylogenetics-open-questions/pull/20"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -7175,10 +7465,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Replayed the pinned library and Palomar build and checked 343 library and Solution declarations including 8 Solution targets against Lean’s three standard axioms. The targets cover the stated covariance and distance model, including the unknown-topology Solution.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/45c21cccdcd8fc25caa902897a3ed5c2ca95e943/answers/packages/willson2012.1-hybrid-indegree/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked tree-average covariance recursion, side witnesses, diagonal inversion, rank and exclusivity conditions and the explicit star-fibre equations. Star nonidentifiability addresses a wider model than the original side-witness hypothesis.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/45c21cccdcd8fc25caa902897a3ed5c2ca95e943/answers/packages/willson2012.1-hybrid-indegree", "https://github.com/vltanh/phylogenetics-open-questions/pull/16"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -7263,10 +7579,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Rebuilt the pinned Lean package and checked axioms for 300 declarations including 6 Solution targets. The finite check suite also passed. Lean covers the fixed positive star attachment and known inheritance weights.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/45c21cccdcd8fc25caa902897a3ed5c2ca95e943/answers/packages/willson2012.1-hybrid-indegree/variants/willson2012.1-multiparent-distance-fibres/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked diagonal correction, both directions for equality of the full distance matrices, the simplex fibre and its two-coordinate perturbation.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/45c21cccdcd8fc25caa902897a3ed5c2ca95e943/answers/packages/willson2012.1-hybrid-indegree/variants/willson2012.1-multiparent-distance-fibres", "https://github.com/vltanh/phylogenetics-open-questions/pull/20"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -7342,10 +7684,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Rebuilt the pinned Lean package and checked axioms for 300 declarations including 6 Solution targets. The finite check suite also passed. Lean covers the fixed positive star attachment and known inheritance weights.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/45c21cccdcd8fc25caa902897a3ed5c2ca95e943/answers/packages/willson2012.1-hybrid-indegree/variants/willson2012.1-multiparent-distance-fibres/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked diagonal correction, both directions for equality of the full distance matrices, the simplex fibre and its two-coordinate perturbation.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/45c21cccdcd8fc25caa902897a3ed5c2ca95e943/answers/packages/willson2012.1-hybrid-indegree/variants/willson2012.1-multiparent-distance-fibres", "https://github.com/vltanh/phylogenetics-open-questions/pull/20"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -9856,10 +10224,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Rebuilt the pinned project and audited 121 declarations including 23 Solution targets for standard axioms only. The finite-check suite passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/69b19203baad9cc0f8df96f06684c67c250efe58/answers/packages/bryant2017.1-weighted-softwired/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the attained-profile lift, log and support comparisons, network-size penalty, opposite ranking in actual binary examples, and the sharp finite switching bound. The comparisons use fixed weights and sitewise substitution probabilities.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/a5977a24017bf09442501bd9248efa6a3174f533/answers/packages/bryant2017.1-weighted-softwired", "https://github.com/vltanh/phylogenetics-open-questions/pull/30"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -12139,10 +12533,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Replayed the pinned library and Palomar build and checked 774 library and Solution declarations including 23 Solution targets against Lean’s three standard axioms. The targets cover finite structural, count, trace and decoder lemmas. The manuscript supplies graph interpretation, running time and the probabilistic bound.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/45c21cccdcd8fc25caa902897a3ed5c2ca95e943/answers/packages/frohn2025.1-blob-query-complexity/lean", "https://github.com/vltanh/phylogenetics-open-questions/actions/runs/46283955297"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked branch elimination, persistent substitutions, centroid shrinkage and the weak-expansion ledger for the quadratic bound. Checked exact concordance-factor decoding, trace stability and the finite-sample union bound.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/45c21cccdcd8fc25caa902897a3ed5c2ca95e943/answers/packages/frohn2025.1-blob-query-complexity", "https://github.com/vltanh/phylogenetics-open-questions/pull/15"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -12288,7 +12708,95 @@
    "text": "Can the blob tree of a semi-directed phylogenetic network be reconstructed from only $O(n^2)$ quarnets, and can this be done in $O(n^2)$ time?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 7 (Discussion), p. 29"
+   "state": "claimed",
+   "at": "Section 7 (Discussion), p. 29",
+   "answer": "A draft on GitHub reconstructs the blob tree in quadratic time and with a quadratic number of exact quarnet-split queries at unrestricted level. The time bound uses unit-cost access to those splits.",
+   "by": [
+    {
+     "relation": "resolution",
+     "scope": "The draft answers both quadratic bounds for binary semi-directed phylogenetic networks in the stated oracle model. It uses only the split or absence of a split in each queried quarnet, with constant-time access to that answer.",
+     "publication": "draft",
+     "check": "checked",
+     "works": [
+      {
+       "title": "Quadratic quarnet-split reconstruction of trees of blobs",
+       "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/frohn2025.1-blob-query-complexity",
+       "shows": "The draft gives an adaptive algorithm that reconstructs the tree of blobs of a binary semi-directed network with $n$ leaves and no bound on its level. It takes $O(n^2)$ time with unit-cost access to exact quarnet splits and submits at most $14n^2$ queries. Frohn et al.'s published $\\Omega(n^2)$ lower bound makes the worst-case query order optimal.",
+       "draft": true
+      }
+     ],
+     "credits": [
+      {
+       "name": "OpenAI Codex",
+       "role": "by",
+       "type": "ai"
+      },
+      {
+       "name": "The-Anh Vu-Le",
+       "role": "directed by",
+       "type": "human"
+      }
+     ],
+     "lean": [
+      {
+       "name": "BlobQueries",
+       "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/frohn2025.1-blob-query-complexity/lean",
+       "credits": [
+        {
+         "name": "OpenAI Codex",
+         "role": "by",
+         "type": "ai"
+        },
+        {
+         "name": "The-Anh Vu-Le",
+         "role": "directed by",
+         "type": "human"
+        }
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Replayed the pinned library and Palomar build and checked 774 library and Solution declarations including 23 Solution targets against Lean’s three standard axioms. The targets cover finite structural, count, trace and decoder lemmas. The manuscript supplies graph interpretation, running time and the probabilistic bound.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/45c21cccdcd8fc25caa902897a3ed5c2ca95e943/answers/packages/frohn2025.1-blob-query-complexity/lean", "https://github.com/vltanh/phylogenetics-open-questions/actions/runs/46283955297"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
+      }
+     ],
+     "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked branch elimination, persistent substitutions, centroid shrinkage and the weak-expansion ledger for the quadratic bound. Checked exact concordance-factor decoding, trace stability and the finite-sample union bound.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/45c21cccdcd8fc25caa902897a3ed5c2ca95e943/answers/packages/frohn2025.1-blob-query-complexity", "https://github.com/vltanh/phylogenetics-open-questions/pull/15"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "The draft answers both quadratic bounds for binary semi-directed phylogenetic networks in the stated oracle model. It uses only the split or absence of a split in each queried quarnet, with constant-time access to that answer.",
+        "evidence": ["https://doi.org/10.1007/s11538-025-01510-5", "https://github.com/vltanh/phylogenetics-open-questions/blob/45c21cccdcd8fc25caa902897a3ed5c2ca95e943/answers/packages/frohn2025.1-blob-query-complexity/docs/paper.tex"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "huber2025.3",
@@ -12513,7 +13021,107 @@
    "text": "Do different runs of the saturation procedure $\\mathrm{Sat}(R_R, F)$, which may pick the forbidden triples in different orders and take different numbers of iterations, always end with the same final relation?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5.1 (Required and Forbidden Rooted Triples), after Remark 3, p. 17"
+   "state": "claimed",
+   "at": "Section 5.2 (Required and Forbidden Rooted Triples), after Remark 3, p. 17",
+   "answer": "A draft on GitHub proves that every terminal run gives the same least closed relation for the required and forbidden rooted triples, even for inconsistent input. It also gives a queue algorithm for computing that relation.",
+   "by": [
+    {
+     "relation": "resolution",
+     "scope": "Every terminal relation is the least closed model extending its seed and satisfying the positive rule for each forbidden triple. This gives equality for all runs of Definition 5.11, including inconsistent inputs. Termination for that procedure is proved in the original paper.",
+     "publication": "draft",
+     "check": "checked",
+     "works": [
+      {
+       "title": "The least relation forced by forbidden rooted triples",
+       "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/ebert2026-triples.1-saturation-closure",
+       "shows": "Every terminal run of forbidden rooted-triple saturation gives the least LCA-closed relation extending the seed and satisfying one positive implication for each forbidden triple. This holds even on inconsistent inputs.",
+       "draft": true
+      }
+     ],
+     "credits": [
+      {
+       "name": "The-Anh Vu-Le",
+       "role": "directed by",
+       "type": "human"
+      },
+      {
+       "name": "OpenAI Codex",
+       "role": "by",
+       "type": "ai"
+      }
+     ],
+     "lean": [
+      {
+       "name": "TripleSat",
+       "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/ebert2026-triples.1-saturation-closure/lean",
+       "credits": [
+        {
+         "name": "OpenAI Codex",
+         "role": "by",
+         "type": "ai"
+        },
+        {
+         "name": "The-Anh Vu-Le",
+         "role": "directed by",
+         "type": "human"
+        }
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-02",
+          "note": "The two targets verify terminal leastness for arbitrary seeds and equality for the source’s ordinary triple seed. The source paper supplies termination. The draft manuscript proves the queue algorithm and its running time.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/15d8f40e31dd9dbab330218b41e620d6a051494c/answers/packages/ebert2026-triples.1-saturation-closure/docs/paper.tex", "https://github.com/vltanh/phylogenetics-open-questions/tree/15d8f40e31dd9dbab330218b41e620d6a051494c/answers/packages/ebert2026-triples.1-saturation-closure/lean/palomar/TripleSat/Solution.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Replayed the pinned Lean build, an audit of all 64 library and Solution declarations for standard axioms only, and Comparator for all 2 targets. Lean, NanoDa and con-ron accepted the Solution.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/15d8f40e31dd9dbab330218b41e620d6a051494c/answers/packages/ebert2026-triples.1-saturation-closure/lean", "https://github.com/vltanh/phylogenetics-open-questions/tree/15d8f40e31dd9dbab330218b41e620d6a051494c/answers/packages/ebert2026-triples.1-saturation-closure/lean/palomar/TripleSat/comparator.json"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
+      }
+     ],
+     "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the four-present/two-absent guard against Definition 5.11, the transitivity argument for the reverse comparisons, least-model induction, and the queue update and complexity arguments. Independent exact replay passed all 404 cases, including 12 with unequal run lengths.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/15d8f40e31dd9dbab330218b41e620d6a051494c/answers/packages/ebert2026-triples.1-saturation-closure/docs/paper.tex", "https://arxiv.org/pdf/2606.24415v1#page=17"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Every terminal relation is the least closed model extending its seed and satisfying the positive rule for each forbidden triple. This gives equality for all runs of Definition 5.11, including inconsistent inputs. Termination for that procedure is proved in the original paper.",
+        "evidence": ["https://arxiv.org/pdf/2606.24415v1#page=17", "https://ir.cwi.nl/pub/17342/17342A.pdf", "https://github.com/vltanh/phylogenetics-open-questions/tree/15d8f40e31dd9dbab330218b41e620d6a051494c/answers/packages/ebert2026-triples.1-saturation-closure/docs/paper.tex"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "ebert2026-triples.2",
@@ -14560,10 +15168,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "The pinned Lean build, standard-axiom audit of 411 declarations including 17 Solution targets, and independent finite checks passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/7173bfbc9ce0ff613435d892b76dffff55b26e93/answers/packages/wawerka2021.2-switching-pruning/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the reachability criterion and witness and the explicit binary, stack-free, reticulation-visible network reduction. Its weighted objectives use retained vertices before unary suppression. The full deep-coalescence extension is open.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/7173bfbc9ce0ff613435d892b76dffff55b26e93/answers/packages/wawerka2021.2-switching-pruning", "https://github.com/vltanh/phylogenetics-open-questions/pull/43"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -14572,6 +15206,16 @@
         "date": "2026-12-02",
         "note": "Compared the cited result with the source question. A traversal constructs a witnessing switching or an unreachable-taxon certificate. For the optimization variant, a literal binary stack-free network realizes weighted vertex-cover and independent-set objectives. Survival is measured after pruning and before suppressing unary vertices.",
         "evidence": ["https://doi.org/10.4230/lipics.wabi.2021.17", "https://github.com/vltanh/phylogenetics-open-questions/blob/27223c4f0e0c1c0d51e14c1cc12c869cac302959/answers/packages/wawerka2021.2-switching-pruning/docs/paper.tex", "https://doi.org/10.4230/LIPIcs.WABI.2021.17", "https://doi.org/10.1186/s13015-022-00218-8"],
+        "independent": false,
+        "earlier": false
+       },
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "A traversal constructs a witnessing switching or an unreachable-taxon certificate. For the optimization variant, a literal binary stack-free network realizes weighted vertex-cover and independent-set objectives. Survival is measured after pruning and before suppressing unary vertices.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/7173bfbc9ce0ff613435d892b76dffff55b26e93/answers/packages/wawerka2021.2-switching-pruning", "https://github.com/vltanh/phylogenetics-open-questions/pull/43"],
         "independent": false,
         "earlier": false
        }
@@ -14976,10 +15620,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "The pinned Lean build, standard-axiom audit of 411 declarations including 17 Solution targets, and independent finite checks passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/7173bfbc9ce0ff613435d892b76dffff55b26e93/answers/packages/wawerka2021.2-switching-pruning/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the reachability criterion and witness and the explicit binary, stack-free, reticulation-visible network reduction. Its weighted objectives use retained vertices before unary suppression. The full deep-coalescence extension is open.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/7173bfbc9ce0ff613435d892b76dffff55b26e93/answers/packages/wawerka2021.2-switching-pruning", "https://github.com/vltanh/phylogenetics-open-questions/pull/43"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -14988,6 +15658,16 @@
         "date": "2026-12-02",
         "note": "Compared the cited result with the source question. A traversal constructs a witnessing switching or an unreachable-taxon certificate. For the optimization variant, a literal binary stack-free network realizes weighted vertex-cover and independent-set objectives. Survival is measured after pruning and before suppressing unary vertices.",
         "evidence": ["https://doi.org/10.1186/s13015-022-00218-8", "https://github.com/vltanh/phylogenetics-open-questions/blob/27223c4f0e0c1c0d51e14c1cc12c869cac302959/answers/packages/wawerka2021.2-switching-pruning/docs/paper.tex", "https://doi.org/10.4230/LIPIcs.WABI.2021.17"],
+        "independent": false,
+        "earlier": false
+       },
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "A traversal constructs a witnessing switching or an unreachable-taxon certificate. For the optimization variant, a literal binary stack-free network realizes weighted vertex-cover and independent-set objectives. Survival is measured after pruning and before suppressing unary vertices.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/7173bfbc9ce0ff613435d892b76dffff55b26e93/answers/packages/wawerka2021.2-switching-pruning", "https://github.com/vltanh/phylogenetics-open-questions/pull/43"],
         "independent": false,
         "earlier": false
        }
@@ -16228,10 +16908,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Rebuilt the pinned project and audited 240 declarations including 20 Solution targets for standard axioms only. The finite-check suite passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/69b19203baad9cc0f8df96f06684c67c250efe58/answers/packages/snir2009.1-uniform-hmm-aggregation/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the isolated event probe, translation cosets, directional resets and source-local flips, the emission-preserving quotient and rational likelihood regrouping. The result concerns strong aggregation uniform in all rates.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/a5977a24017bf09442501bd9248efa6a3174f533/answers/packages/snir2009.1-uniform-hmm-aggregation", "https://github.com/vltanh/phylogenetics-open-questions/pull/30"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -18214,10 +18920,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Rebuilt the pinned Lean package and checked axioms for 312 declarations including 35 Solution targets. The finite check suite passed. The archived PR run separately passed sandboxed Lean and NanoDa. Lean covers two lineages and the specified known-demography coalescence event. Full sequence-model inference is outside this result.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/eb710f75fbfad796614ba9921e219db171707b76/answers/packages/flouri2020.5-two-lineage-inheritance/lean", "https://github.com/vltanh/phylogenetics-open-questions/actions/runs/46280635090"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the mixed-moment propagation in both directions, integrable-history factorization, the normalized six-route pulse, two-node quadrature cases and the inverse and moment-matched interior laws.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/eb710f75fbfad796614ba9921e219db171707b76/answers/packages/flouri2020.5-two-lineage-inheritance", "https://github.com/vltanh/phylogenetics-open-questions/pull/24"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -18784,10 +19516,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Rebuilt the pinned Lean package and checked axioms for 66 declarations including 10 Solution targets. The finite check suite passed. The archived PR run separately passed sandboxed Lean and NanoDa. Lean covers the moment inequality when the finite shared pair moments admit arbitrarily many sisters. The manuscript discusses this replication assumption for the source model.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/eb710f75fbfad796614ba9921e219db171707b76/answers/packages/allman2022.2-logdet-triangle-bound/lean", "https://github.com/vltanh/phylogenetics-open-questions/actions/runs/46280635090"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the quadratic moment expression, eventual block positivity, the Schur complement, the conjugated eigenvalue argument, the positive LogDet ratio and exact minor screening. The general endpoint remains open.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/eb710f75fbfad796614ba9921e219db171707b76/answers/packages/allman2022.2-logdet-triangle-bound", "https://github.com/vltanh/phylogenetics-open-questions/pull/24"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -18863,10 +19621,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Rebuilt the pinned Lean package and checked axioms for 66 declarations including 10 Solution targets. The finite check suite passed. The archived PR run separately passed sandboxed Lean and NanoDa. Lean covers the moment inequality when the finite shared pair moments admit arbitrarily many sisters. The manuscript discusses this replication assumption for the source model.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/eb710f75fbfad796614ba9921e219db171707b76/answers/packages/allman2022.2-logdet-triangle-bound/lean", "https://github.com/vltanh/phylogenetics-open-questions/actions/runs/46280635090"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the quadratic moment expression, eventual block positivity, the Schur complement, the conjugated eigenvalue argument, the positive LogDet ratio and exact minor screening. The general endpoint remains open.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/eb710f75fbfad796614ba9921e219db171707b76/answers/packages/allman2022.2-logdet-triangle-bound", "https://github.com/vltanh/phylogenetics-open-questions/pull/24"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -19164,10 +19948,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Rebuilt the pinned Lean package and checked axioms for 400 declarations including 2 Solution targets. The finite check suite also passed. Lean covers the network and minor models. The treewidth consequence uses standard minor monotonicity.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/45c21cccdcd8fc25caa902897a3ed5c2ca95e943/answers/packages/teo2025.2-galled-network-minors/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked acyclicity, temporal assignments and disjoint connected branch sets realizing the prescribed bipartite minor before and after moralization.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/45c21cccdcd8fc25caa902897a3ed5c2ca95e943/answers/packages/teo2025.2-galled-network-minors", "https://github.com/vltanh/phylogenetics-open-questions/pull/20"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -19969,7 +20779,7 @@
    "tag": "direction",
    "state": "solved",
    "at": "Sect. 5 Main result, algorithm step 3, p. 24",
-   "answer": "TINNiK proves the general $O(n^5)$ bound for B-quartet closure. A draft gives sharp output bounds and sparse-worklist bounds in terms of the total seed count, with examples showing when a single false seed can collapse a tree.",
+   "answer": "Published work gives a general $O(n^5)$ worst-case B-quartet closure bound. Drafts on GitHub analyze sparse seeds and false labels and output the complete B-quartet table in $O(n^4)$ time when the concordance factors are exactly network-compatible.",
    "by": [
     {
      "relation": "resolution",
@@ -20050,10 +20860,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Rebuilt the pinned Lean library and Solution and checked 157 declarations including 8 targets. Only standard axioms were used and the finite suite passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/afef5b0134dfa43d151050fdc9f92c76a995f2f6/answers/packages/allman2023.5-b-quartet-amplification/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the terminal envelope for arbitrary labels, the sharp caterpillar family, sparse exact worklist and the false-seed construction on a two-polytomy truth.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/8475e926025379d8405d65800453a01139abec31/answers/packages/allman2023.5-b-quartet-amplification", "https://github.com/vltanh/phylogenetics-open-questions/pull/38"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -20062,6 +20898,90 @@
         "date": "2026-12-02",
         "note": "Compared the cited result with the source question. TINNiK already establishes the worst-case $O(n^5)$ running time. The draft adds bounds in terms of the number of seeds and quantifies amplification of a false label.",
         "evidence": ["https://doi.org/10.1007/s00285-022-01838-9", "https://github.com/vltanh/phylogenetics-open-questions/blob/a7feb651604540558b4dd6d7400fc920e54912e6/answers/packages/allman2023.5-b-quartet-amplification/docs/paper.tex", "https://doi.org/10.1186/s13015-024-00266-2"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "extension",
+     "scope": "For exact network-compatible concordance factors, the draft reconstructs the blob tree and enumerates its B-quartets by the four-point equality test in $O(n^4)$ time. The published worst-case closure bound concerns arbitrary input classifications.",
+     "publication": "draft",
+     "check": "checked",
+     "works": [
+      {
+       "title": "Quadratic quarnet-split reconstruction of trees of blobs",
+       "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/frohn2025.1-blob-query-complexity",
+       "shows": "The draft gives an adaptive algorithm that reconstructs the tree of blobs of a binary semi-directed network with $n$ leaves and no bound on its level. It takes $O(n^2)$ time with unit-cost access to exact quarnet splits and submits at most $14n^2$ queries. Frohn et al.'s published $\\Omega(n^2)$ lower bound makes the worst-case query order optimal.",
+       "draft": true
+      }
+     ],
+     "credits": [
+      {
+       "name": "OpenAI Codex",
+       "role": "by",
+       "type": "ai"
+      },
+      {
+       "name": "The-Anh Vu-Le",
+       "role": "directed by",
+       "type": "human"
+      }
+     ],
+     "lean": [
+      {
+       "name": "BlobQueries",
+       "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/frohn2025.1-blob-query-complexity/lean",
+       "credits": [
+        {
+         "name": "OpenAI Codex",
+         "role": "by",
+         "type": "ai"
+        },
+        {
+         "name": "The-Anh Vu-Le",
+         "role": "directed by",
+         "type": "human"
+        }
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Replayed the pinned library and Palomar build and checked 774 library and Solution declarations including 23 Solution targets against Lean’s three standard axioms. The targets cover finite structural, count, trace and decoder lemmas. The manuscript supplies graph interpretation, running time and the probabilistic bound.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/45c21cccdcd8fc25caa902897a3ed5c2ca95e943/answers/packages/frohn2025.1-blob-query-complexity/lean", "https://github.com/vltanh/phylogenetics-open-questions/actions/runs/46283955297"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
+      }
+     ],
+     "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked branch elimination, persistent substitutions, centroid shrinkage and the weak-expansion ledger for the quadratic bound. Checked exact concordance-factor decoding, trace stability and the finite-sample union bound.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/45c21cccdcd8fc25caa902897a3ed5c2ca95e943/answers/packages/frohn2025.1-blob-query-complexity", "https://github.com/vltanh/phylogenetics-open-questions/pull/15"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "For exact network-compatible concordance factors, the draft reconstructs the blob tree and enumerates its B-quartets by the four-point equality test in $O(n^4)$ time. The published worst-case closure bound concerns arbitrary input classifications.",
+        "evidence": ["https://doi.org/10.1007/s00285-022-01838-9", "https://github.com/vltanh/phylogenetics-open-questions/blob/45c21cccdcd8fc25caa902897a3ed5c2ca95e943/answers/packages/frohn2025.1-blob-query-complexity/docs/paper.tex"],
         "independent": false,
         "earlier": false
        }
@@ -21664,10 +22584,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Rebuilt the pinned Lean library and Solution and checked 155 declarations including 12 targets. Only standard axioms were used and the finite suite passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/afef5b0134dfa43d151050fdc9f92c76a995f2f6/answers/packages/ectoblob.8-anomaly-tolerant-quartet-score/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the anomaly-invariant quadratic ranking, the literal four-point graft and average-score gain, the robustness bound and the count identities. The probabilistic model is interpreted in the manuscript.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/8475e926025379d8405d65800453a01139abec31/answers/packages/ectoblob.8-anomaly-tolerant-quartet-score", "https://github.com/vltanh/phylogenetics-open-questions/pull/38"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",

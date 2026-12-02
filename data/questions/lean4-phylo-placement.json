@@ -186,10 +186,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Replayed the pinned library and Palomar build and independently checked all 137 library and Solution declarations, including the 7 listed Solution targets, against Lean’s three standard axioms. The targets cover analytic moment formulas and normalization. Parsing an input tree and deriving the postorder representation are outside these targets.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/2df53a7a32dcba1cbb4edf29321e7bcb284e264e/answers/packages/pplacer.1-continuous-edpl/lean", "https://github.com/vltanh/phylogenetics-open-questions/actions/runs/46272193806"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the nine endpoint-flag integration cases, normalization, and the midpoint error bound and sharp example. These checks concern the stated continuous placement and integration model.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/2df53a7a32dcba1cbb4edf29321e7bcb284e264e/answers/packages/pplacer.1-continuous-edpl", "https://github.com/vltanh/phylogenetics-open-questions/pull/7"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -691,10 +717,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Replayed the pinned library and Palomar build and independently checked all 403 library and Solution declarations, including the 22 listed Solution targets, against Lean’s three standard axioms. The targets cover the stated finite optimization model. The bridge from the graph input to the anchored-height representation is given in the manuscript.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/2df53a7a32dcba1cbb4edf29321e7bcb284e264e/answers/packages/matsen2013-closest-leaf.3-ultrametric-pam/lean", "https://github.com/vltanh/phylogenetics-open-questions/actions/runs/46272193806"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the nearest-point recurrence, laminar hit formula, surplus exchange and gap induction, and the bound for clipping and scoring error. The argument uses finite ultrametric placement demand.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/2df53a7a32dcba1cbb4edf29321e7bcb284e264e/answers/packages/matsen2013-closest-leaf.3-ultrametric-pam", "https://github.com/vltanh/phylogenetics-open-questions/pull/7"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -3667,10 +3719,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Replayed the pinned library and Palomar build and independently checked all 90 library and Solution declarations, including the 12 listed Solution targets, against Lean’s three standard axioms. The targets cover the finite sampling and expectation identities with supplied edge-side counts and weights.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/2df53a7a32dcba1cbb4edf29321e7bcb284e264e/answers/packages/mccoy2013.1-bwpd-rarefaction/lean", "https://github.com/vltanh/phylogenetics-open-questions/actions/runs/46272193806"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the uniform-subset bijection, hypergeometric expectation, monotonicity under nested sampling, the occupied-edge endpoint, the four-read counterexample and the criterion for strictness at the kink.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/2df53a7a32dcba1cbb4edf29321e7bcb284e264e/answers/packages/mccoy2013.1-bwpd-rarefaction", "https://github.com/vltanh/phylogenetics-open-questions/pull/7"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -4574,6 +4652,57 @@
    "kind": "theoretical",
    "tag": "direction",
    "at": "Discussion, Future directions, p. 5032"
+  }
+ ],
+ "lean4-phylo-placement/hippi": [
+  {
+   "id": "hippi.1",
+   "text": "In the HHblits+HHsearch pipeline for assigning protein query sequences to Pfam families, one iteration of HHblits (which gathers homologs of the query from a reference database before an HMM is built and scored against the family HMMs) is more accurate than two iterations on full-length queries, but slightly less accurate on quarter-length queries. Conjecture: on full-length queries the first iteration already returns enough homologs to build the HMM and the second adds too many remote homologs, which degrade it, while on short queries the first iteration returns too few homologs. Test this explanation.",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Results and discussion (Precision and recall), p. 98 (PDF p. 10)"
+  },
+  {
+   "id": "hippi.2",
+   "text": "HIPPI represents each protein family by an ensemble of profile HMMs, built with HMMER on the subsets of a recursive centroid-edge decomposition of a maximum likelihood tree of the family's seed alignment, and assigns a query to the family whose ensemble contains the best-scoring HMM. Determine whether the same divide-and-conquer ensemble approach gives comparable gains in precision and recall for other representations of protein families, subfamilies or superfamilies: the profile HMMs of the HHsearch pipeline, position-specific profiles, support vector machines and Markov random fields.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Conclusion and future work, p. 98 (PDF p. 10)"
+  },
+  {
+   "id": "hippi.3",
+   "text": "Conjecture: integrating HIPPI's ensemble-of-profile-HMMs representation of protein families (profile HMMs built on the subsets of a recursive decomposition of a maximum likelihood tree of each family's seed alignment) into the HHblits+HHsearch pipeline gives more accurate protein family classification than HIPPI itself, although every HHsearch variant tested alone was less accurate than HIPPI.",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Conclusion and future work, p. 98 (PDF p. 10)"
+  },
+  {
+   "id": "hippi.4",
+   "text": "HIPPI builds its ensemble of profile HMMs for a protein family by recursively splitting a maximum likelihood tree of the family's seed alignment at its centroid edge, until the subsets are small and homogeneous enough. Determine whether splitting at the longest edge instead, which increases the separation between subsets, improves the accuracy of protein family identification (for multiple sequence alignment with UPP it gave no improvement and cost more running time).",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Conclusion and future work, p. 98 (PDF p. 10)"
+  },
+  {
+   "id": "hippi.5",
+   "text": "HIPPI assigns a query sequence to the protein family whose ensemble of profile HMMs contains the HMM with the best bit score. Extend HIPPI to convert the bit scores of the query against all the profile HMMs into confidence scores, the probability that each protein family generated the query, using the alignment support calculation of TIPP.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Conclusion and future work, pp. 98-99 (PDF pp. 10-11)"
+  },
+  {
+   "id": "hippi.6",
+   "text": "The ∗PP methods (SEPP for phylogenetic placement, TIPP for taxonomic identification and abundance profiling, UPP for multiple sequence alignment) represent an alignment by an ensemble of profile HMMs on the subsets of a tree decomposition whose stopping rule considers only subset size or number of subsets. HIPPI also stops decomposing only once the average pairwise sequence identity of a subset reaches a threshold. Conjecture: modifying the decomposition strategies of the ∗PP methods in this way improves their accuracy on their own tasks; for example, more accurate assignment of fragmentary metagenomic reads to marker genes in TIPP could give better abundance profiles, and could improve other marker-based profiling methods such as mOTU, MetaPhyler and MetaPhlAn.",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Conclusion and future work, p. 99 (PDF p. 11)"
+  },
+  {
+   "id": "hippi.7",
+   "text": "Ensembles of profile HMMs, however constructed, represent multiple sequence alignments better than a single profile HMM for many bioinformatics tasks. Find the best ways of constructing and using ensembles of profile HMMs (for example, whether the subfamily-based strategy of SCI-PHY or the tree-HMMs of Qian and Goldstein beat HIPPI's tree decomposition), with efficient and easy to use implementations.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Conclusion and future work, p. 99 (PDF p. 11); also the Abstract, p. 89 (PDF p. 1)"
   }
  ],
  "lean4-phylo-placement/wang2017": [

@@ -268,10 +268,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Rebuilt the pinned project and audited 255 declarations including 12 Solution targets for standard axioms only. The independent finite checks passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/6bd3ca5e7a549d1bb880867e0843ee86c6ca08fc/answers/packages/amenta2007.1-certified-geodesic-bounds/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the isometric residual embedding along compatible orthants, partial flow lower bounds, the exact gap and sharp certificate coefficient. The separately scoped conic construction and runtime are manuscript arguments.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/56e3c9f34d22a5f3e703cb2e2bd1e91ceb8fbfa1/answers/packages/amenta2007.1-certified-geodesic-bounds", "https://github.com/vltanh/phylogenetics-open-questions/pull/33"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -508,10 +534,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "The pinned Lean build, standard-axiom audit of 323 declarations including 14 Solution targets, and independent finite checks passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/7173bfbc9ce0ff613435d892b76dffff55b26e93/answers/packages/owen2011-fast.1-orthant-socp-centroids/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the exact conic representation of timed compatible paths, the converse with a classical geodesic support, projection and the cover-completion bound. The numerical illustrations approximate general optimizers.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/7173bfbc9ce0ff613435d892b76dffff55b26e93/answers/packages/owen2011-fast.1-orthant-socp-centroids", "https://github.com/vltanh/phylogenetics-open-questions/pull/44"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -520,6 +572,16 @@
         "date": "2026-12-02",
         "note": "Compared the cited result with the source question. The construction includes zero-length coordinates and uses classical geodesic supports for exact attainment. It is an optimization reduction. General exact solver runtime and algebraic output are outside its guarantee.",
         "evidence": ["https://doi.org/10.1109/TCBB.2010.3", "https://github.com/vltanh/phylogenetics-open-questions/blob/48a43ddfe8fe70506f6e7a73ac7be0bdd94ded9d/answers/packages/owen2011-fast.1-orthant-socp-centroids/docs/paper.tex", "https://arxiv.org/abs/0907.3942", "https://doi.org/10.1137/15M1050914"],
+        "independent": false,
+        "earlier": false
+       },
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "The construction includes zero-length coordinates and uses classical geodesic supports for exact attainment. It is an optimization reduction. General exact solver runtime and algebraic output are outside its guarantee.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/7173bfbc9ce0ff613435d892b76dffff55b26e93/answers/packages/owen2011-fast.1-orthant-socp-centroids", "https://github.com/vltanh/phylogenetics-open-questions/pull/44"],
         "independent": false,
         "earlier": false
        }
@@ -1212,10 +1274,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "The pinned Lean build, standard-axiom audit of 133 declarations including 8 Solution targets, and independent finite checks passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/7173bfbc9ce0ff613435d892b76dffff55b26e93/answers/packages/lin2017.1-open-book-hulls/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the weighted crossing identity, exact finite page and shared-spine generators, compactness, iteration and membership for one branching factor.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/7173bfbc9ce0ff613435d892b76dffff55b26e93/answers/packages/lin2017.1-open-book-hulls", "https://github.com/vltanh/phylogenetics-open-questions/pull/44"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -1224,6 +1312,16 @@
         "date": "2026-12-02",
         "note": "Compared the cited result with the source question. Every finite hull is compact in this open-book class. The proof uses a single shared spine and does not settle closedness for arbitrary orthant spaces.",
         "evidence": ["https://doi.org/10.1137/16M1079841", "https://github.com/vltanh/phylogenetics-open-questions/blob/48a43ddfe8fe70506f6e7a73ac7be0bdd94ded9d/answers/packages/lin2017.1-open-book-hulls/docs/paper.tex", "https://doi.org/10.1007/s11222-024-10400-0", "https://arxiv.org/html/1603.00847v6#S4", "https://doi.org/10.1214/12-AAP899"],
+        "independent": false,
+        "earlier": false
+       },
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Every finite hull is compact in this open-book class. The proof uses a single shared spine and does not settle closedness for arbitrary orthant spaces.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/7173bfbc9ce0ff613435d892b76dffff55b26e93/answers/packages/lin2017.1-open-book-hulls", "https://github.com/vltanh/phylogenetics-open-questions/pull/44"],
         "independent": false,
         "earlier": false
        }
@@ -1253,6 +1351,16 @@
         "date": "2026-12-02",
         "note": "Compared the cited result with the source question. The algorithm gives the closure explicitly. Its conclusion leaves equality of the geodesic hull and its closure as a conjecture.",
         "evidence": ["https://doi.org/10.1137/16M1079841", "https://doi.org/10.1016/j.comgeo.2020.101626", "https://arxiv.org/html/1603.00847v6#S4"],
+        "independent": true,
+        "earlier": false
+       },
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "The algorithm gives the closure explicitly. Its conclusion leaves equality of the geodesic hull and its closure as a conjecture.",
+        "evidence": ["https://doi.org/10.1016/j.comgeo.2020.101626", "https://github.com/vltanh/phylogenetics-open-questions/blob/6e8ca30ab37227a7a54381b3752766f02541b3a8/answers/literature--lin2017.1.json", "https://github.com/vltanh/phylogenetics-open-questions/pull/44"],
         "independent": true,
         "earlier": false
        }
@@ -1320,10 +1428,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "The pinned Lean build, standard-axiom audit of 133 declarations including 8 Solution targets, and independent finite checks passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/7173bfbc9ce0ff613435d892b76dffff55b26e93/answers/packages/lin2017.1-open-book-hulls/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the weighted crossing identity, exact finite page and shared-spine generators, compactness, iteration and membership for one branching factor.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/7173bfbc9ce0ff613435d892b76dffff55b26e93/answers/packages/lin2017.1-open-book-hulls", "https://github.com/vltanh/phylogenetics-open-questions/pull/44"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -1332,6 +1466,16 @@
         "date": "2026-12-02",
         "note": "Compared the cited result with the source question. Each page cell is an ordinary polytope and their common spine intersection is a face. The result supplies the cell-complex structure for one branching factor.",
         "evidence": ["https://doi.org/10.1137/16M1079841", "https://github.com/vltanh/phylogenetics-open-questions/blob/48a43ddfe8fe70506f6e7a73ac7be0bdd94ded9d/answers/packages/lin2017.1-open-book-hulls/docs/paper.tex", "https://doi.org/10.1007/s11222-024-10400-0", "https://arxiv.org/html/1603.00847v6#S4", "https://doi.org/10.1214/12-AAP899"],
+        "independent": false,
+        "earlier": false
+       },
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Each page cell is an ordinary polytope and their common spine intersection is a face. The result supplies the cell-complex structure for one branching factor.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/7173bfbc9ce0ff613435d892b76dffff55b26e93/answers/packages/lin2017.1-open-book-hulls", "https://github.com/vltanh/phylogenetics-open-questions/pull/44"],
         "independent": false,
         "earlier": false
        }
@@ -1428,10 +1572,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "The pinned Lean build, standard-axiom audit of 133 declarations including 8 Solution targets, and independent finite checks passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/7173bfbc9ce0ff613435d892b76dffff55b26e93/answers/packages/lin2017.1-open-book-hulls/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the weighted crossing identity, exact finite page and shared-spine generators, compactness, iteration and membership for one branching factor.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/7173bfbc9ce0ff613435d892b76dffff55b26e93/answers/packages/lin2017.1-open-book-hulls", "https://github.com/vltanh/phylogenetics-open-questions/pull/44"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -1440,6 +1610,16 @@
         "date": "2026-12-02",
         "note": "Compared the cited result with the source question. For $m$ sample points and spine dimension $d$, taking all pairwise geodesics repeatedly reaches the exact hull by $\\min(d+3,1+m+m^2)$ rounds. This finite bound is specific to Euclidean open books.",
         "evidence": ["https://doi.org/10.1137/16M1079841", "https://github.com/vltanh/phylogenetics-open-questions/blob/48a43ddfe8fe70506f6e7a73ac7be0bdd94ded9d/answers/packages/lin2017.1-open-book-hulls/docs/paper.tex", "https://doi.org/10.1007/s11222-024-10400-0", "https://arxiv.org/html/1603.00847v6#S4", "https://doi.org/10.1214/12-AAP899"],
+        "independent": false,
+        "earlier": false
+       },
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "For $m$ sample points and spine dimension $d$, taking all pairwise geodesics repeatedly reaches the exact hull by $\\min(d+3,1+m+m^2)$ rounds. This finite bound is specific to Euclidean open books.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/7173bfbc9ce0ff613435d892b76dffff55b26e93/answers/packages/lin2017.1-open-book-hulls", "https://github.com/vltanh/phylogenetics-open-questions/pull/44"],
         "independent": false,
         "earlier": false
        }
@@ -3497,10 +3677,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Replayed the pinned library and Palomar build and independently checked all 93 library and Solution declarations, including the 12 listed Solution targets, against Lean’s three standard axioms. The formal model is a ray-indexed pseudometric representation. The separation quotient and running-time analysis remain in the manuscript.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/2df53a7a32dcba1cbb4edf29321e7bcb284e264e/answers/packages/nye2017.2-signed-star-means/lean", "https://github.com/vltanh/phylogenetics-open-questions/actions/runs/46349389864"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the squared-distance expansion on each ray, the positive-, zero- and negative-mass cases, the tripod crossing witness and the two-sided discontinuity calculation. Independent exact checks of the stated tripod model passed.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/2df53a7a32dcba1cbb4edf29321e7bcb284e264e/answers/packages/nye2017.2-signed-star-means", "https://github.com/vltanh/phylogenetics-open-questions/pull/6"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -3837,10 +4043,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Replayed the pinned library and Palomar build and independently checked all 66 library and Solution declarations, including the 6 listed Solution targets, against Lean’s three standard axioms. The reviewed targets cover the ultrametric construction, the objective gap, essentiality and perturbation stability.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/2df53a7a32dcba1cbb4edf29321e7bcb284e264e/answers/packages/lin2018.1-essential-ultrametric-medians/lean", "https://github.com/vltanh/phylogenetics-open-questions/actions/runs/46349389864"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the objective-gap cases, projective distinctness, leave-one-out essentiality, preservation of the ultrametric inequalities and the perturbation bound against the manuscript and Conjecture 23. Independent exact finite checks passed.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/2df53a7a32dcba1cbb4edf29321e7bcb284e264e/answers/packages/lin2018.1-essential-ultrametric-medians", "https://github.com/vltanh/phylogenetics-open-questions/pull/6"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -3906,10 +4138,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "The pinned Lean build, standard-axiom audit of 241 declarations including 12 Solution targets, and independent finite checks passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/7173bfbc9ce0ff613435d892b76dffff55b26e93/answers/packages/lin2018.2-two-site-vertices/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the normal form and ordinary-vertex classification for two sites, attainment by opposite binary caterpillars and the even-sample extension using repeats. The paper analyzes enumeration cost.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/7173bfbc9ce0ff613435d892b76dffff55b26e93/answers/packages/lin2018.2-two-site-vertices", "https://github.com/vltanh/phylogenetics-open-questions/pull/44"],
+        "independent": true,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -3918,6 +4176,16 @@
         "date": "2026-12-02",
         "note": "Compared the cited result with the source question. The two-site construction shows that ordinary vertices cannot all be listed in time polynomial in input size, even for binary-tree observations. The enumeration and equality criterion apply to the two-site polytope. General ordinary-vertex enumeration for arbitrary samples remains open.",
         "evidence": ["https://doi.org/10.1137/16M1071122", "https://github.com/vltanh/phylogenetics-open-questions/blob/a22ef7c91a06943b4ac174ab9f6b779ecadcc58a/answers/packages/lin2018.2-two-site-vertices/docs/paper.tex"],
+        "independent": true,
+        "earlier": false
+       },
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "The two-site construction shows that ordinary vertices cannot all be listed in time polynomial in input size, even for binary-tree observations. The enumeration and equality criterion apply to the two-site polytope. General ordinary-vertex enumeration for arbitrary samples remains open.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/7173bfbc9ce0ff613435d892b76dffff55b26e93/answers/packages/lin2018.2-two-site-vertices", "https://github.com/vltanh/phylogenetics-open-questions/pull/44"],
         "independent": true,
         "earlier": false
        }
@@ -3955,7 +4223,7 @@
     },
     {
      "relation": "partial_answer",
-     "scope": "The network has size polynomial in the number of sites and coordinates. A strongly polynomial flow algorithm followed by all-pairs shortest paths computes the representation and tropical generators. Explicit enumeration of ordinary Euclidean vertices is a separate task.",
+     "scope": "For a weighted sample of positive total weight, the network has size polynomial in the numbers of sites and coordinates. The paper assumes at least as many sites as coordinates in its presentation. For a smaller sample, splitting one positive weight among identical copies preserves the objective and makes the construction applicable. A strongly polynomial flow algorithm followed by shortest paths gives the representation and tropical generators. Ordinary Euclidean vertices are a separate output.",
      "publication": "published",
      "check": "independently_checked",
      "works": [
@@ -3964,7 +4232,7 @@
        "url": "https://doi.org/10.1007/s00454-026-00864-4",
        "authors": "John Sabol, David Barnhill, Ruriko Yoshida, Keiji Miura",
        "year": "2026",
-       "shows": "Sabol, Barnhill, Yoshida and Miura represent the weighted symmetric tropical Fermat–Weber set as a polytrope obtained from optimal node potentials of a min-cost flow problem. A shortest-path closure of the optimal residual network gives difference inequalities and, after projection to the original coordinates, min-plus tropical generators."
+       "shows": "Sabol, Barnhill, Yoshida and Miura represent the weighted symmetric tropical Fermat–Weber set as a polytrope obtained from optimal node potentials of a min-cost flow problem. A shortest-path closure of the optimal residual network gives difference inequalities and, after projection to the original coordinates, min-plus tropical generators. The authors present the construction with at least as many sites as coordinates."
       }
      ],
      "stages": {
@@ -3976,6 +4244,16 @@
         "date": "2026-12-02",
         "note": "Compared the cited result with the source question. The network has size polynomial in the number of sites and coordinates. A strongly polynomial flow algorithm followed by all-pairs shortest paths computes the representation and tropical generators. Explicit enumeration of ordinary Euclidean vertices is a separate task.",
         "evidence": ["https://doi.org/10.1137/16M1071122", "https://doi.org/10.1007/s00454-026-00864-4", "https://link.springer.com/article/10.1007/s00454-026-00864-4"],
+        "independent": true,
+        "earlier": true
+       },
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "For a weighted sample of positive total weight, the network has size polynomial in the numbers of sites and coordinates. The paper assumes at least as many sites as coordinates in its presentation. For a smaller sample, splitting one positive weight among identical copies preserves the objective and makes the construction applicable. A strongly polynomial flow algorithm followed by shortest paths gives the representation and tropical generators. Ordinary Euclidean vertices are a separate output.",
+        "evidence": ["https://doi.org/10.1007/s00454-026-00864-4", "https://github.com/vltanh/phylogenetics-open-questions/blob/6e8ca30ab37227a7a54381b3752766f02541b3a8/answers/literature--lin2018.2.json", "https://github.com/vltanh/phylogenetics-open-questions/pull/44"],
         "independent": true,
         "earlier": false
        }
@@ -3997,14 +4275,14 @@
      "relation": "resolution",
      "scope": "Theorem 3 gives the polytrope and Theorem 4 identifies it as a cell of the bi-tropical covector decomposition. The closed difference bounds give an inequality system with at most $n(n-1)$ inequalities. To obtain an irredundant system, detect affine-hull equalities and test each remaining inequality for implication by the others.",
      "publication": "published",
-     "check": "independently_checked",
+     "check": "unchecked",
      "works": [
       {
        "title": "Tropical Fermat–Weber Polytropes",
        "url": "https://doi.org/10.1007/s00454-026-00864-4",
        "authors": "John Sabol, David Barnhill, Ruriko Yoshida, Keiji Miura",
        "year": "2026",
-       "shows": "Sabol, Barnhill, Yoshida and Miura represent the weighted symmetric tropical Fermat–Weber set as a polytrope obtained from optimal node potentials of a min-cost flow problem. A shortest-path closure of the optimal residual network gives difference inequalities and, after projection to the original coordinates, min-plus tropical generators."
+       "shows": "Sabol, Barnhill, Yoshida and Miura represent the weighted symmetric tropical Fermat–Weber set as a polytrope obtained from optimal node potentials of a min-cost flow problem. A shortest-path closure of the optimal residual network gives difference inequalities and, after projection to the original coordinates, min-plus tropical generators. The authors present the construction with at least as many sites as coordinates."
       }
      ],
      "stages": {
@@ -4017,7 +4295,7 @@
         "note": "Compared the cited result with the source question. Theorem 3 gives the polytrope and Theorem 4 identifies it as a cell of the bi-tropical covector decomposition. The closed difference bounds give an inequality system with at most $n(n-1)$ inequalities. To obtain an irredundant system, detect affine-hull equalities and test each remaining inequality for implication by the others.",
         "evidence": ["https://doi.org/10.1137/16M1071122", "https://doi.org/10.1007/s00454-026-00864-4", "https://link.springer.com/article/10.1007/s00454-026-00864-4"],
         "independent": true,
-        "earlier": false
+        "earlier": true
        }
       ]
      }
@@ -4111,10 +4389,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Rebuilt the pinned project and audited 153 declarations including 8 Solution targets for standard axioms only. The independent finite checks passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/6bd3ca5e7a549d1bb880867e0843ee86c6ca08fc/answers/packages/yoshida2019.1-stiefel-containment/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the finite rank-two Plücker criterion, strict rooted triplet witnesses and higher-rank low-cofactor construction. The scope uses finite normal minors.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/56e3c9f34d22a5f3e703cb2e2bd1e91ceb8fbfa1/answers/packages/yoshida2019.1-stiefel-containment", "https://github.com/vltanh/phylogenetics-open-questions/pull/33"],
+        "independent": true,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -4424,6 +4728,16 @@
         "date": "2026-12-02",
         "note": "Compared the cited result with the source question. The algorithm avoids iterating over all fixed-size subsets. It examines at most one basis's worth of exchanges for each nonbasis coordinate. Miura and Yoshida identify it as a faster alternative to the Red and Blue Rules.",
         "evidence": ["https://doi.org/10.1007/s11538-018-0493-4", "https://doi.org/10.1007/s10801-012-0387-8", "https://link.springer.com/content/pdf/10.1007/s10801-012-0387-8.pdf", "https://link.springer.com/article/10.1007/s41884-023-00098-w"],
+        "independent": true,
+        "earlier": false
+       },
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "The algorithm avoids iterating over all fixed-size subsets. It examines at most one basis's worth of exchanges for each nonbasis coordinate. Miura and Yoshida identify it as a faster alternative to the Red and Blue Rules.",
+        "evidence": ["https://doi.org/10.1007/s10801-012-0387-8", "https://github.com/vltanh/phylogenetics-open-questions/blob/6e8ca30ab37227a7a54381b3752766f02541b3a8/answers/literature--yoshida2019.5.json", "https://github.com/vltanh/phylogenetics-open-questions/pull/42"],
         "independent": true,
         "earlier": false
        }
@@ -5801,10 +6115,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Rebuilt the pinned project and audited 110 declarations including 6 Solution targets for standard axioms only. The independent finite checks passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/6bd3ca5e7a549d1bb880867e0843ee86c6ca08fc/answers/packages/moulton2004.3-forest-upper-constraints/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the partition into atoms, the induced hierarchy and the same-partition restriction lemma, then verified leastness against arbitrary upper forests. The general criterion for distinct partitions remains open.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/56e3c9f34d22a5f3e703cb2e2bd1e91ceb8fbfa1/answers/packages/moulton2004.3-forest-upper-constraints", "https://github.com/vltanh/phylogenetics-open-questions/pull/33"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -7885,6 +8225,45 @@
    ]
   }
  ],
+ "lean4-phylo-geometry/ganapathysaravanabavan2001": [
+  {
+   "id": "ganapathysaravanabavan2001.1",
+   "text": "The maximum compatible subset (MCS) problem asks, for a set of leaf-labelled trees on a common taxon set $S$, for a largest $X \\subseteq S$ such that the trees restricted to $X$ share a common refinement. MCS is NP-hard for 6 trees of unbounded degree. What is the minimum number of trees for which MCS (with unbounded degree) is NP-hard? In particular, is MCS for two trees NP-hard or solvable in polynomial time?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 4 (Future Work), PDF p. 9"
+  },
+  {
+   "id": "ganapathysaravanabavan2001.2",
+   "text": "The maximum compatible subset (MCS) problem asks, for a set of leaf-labelled trees on a common taxon set $S$, for a largest $X \\subseteq S$ such that the trees restricted to $X$ share a common refinement. Are there approximation algorithms for MCS?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 4 (Future Work), PDF p. 9"
+  },
+  {
+   "id": "ganapathysaravanabavan2001.3",
+   "text": "The maximum compatible subset (MCS) problem asks, for a set of $k$ leaf-labelled trees on a common taxon set $S$, for a largest $X \\subseteq S$ such that the trees restricted to $X$ share a common refinement. When every tree has degree bounded by $d$, MCS is solvable in $O(2^{2kd} n^{k+1})$ time for unrooted trees on $n$ taxa. Are there exact polynomial-time algorithms for MCS when only some of the trees have bounded degree?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 4 (Future Work), PDF p. 9"
+  }
+ ],
+ "lean4-phylo-geometry/ganapathy2002": [
+  {
+   "id": "ganapathy2002.1",
+   "text": "To summarize the many equally good trees returned by a maximum parsimony or maximum likelihood analysis, the paper proposes first contracting the short edges of each tree, then deleting a minimum set of leaves so that the remaining trees share a common refinement (the complement of the maximum compatible subset problem, CMCS) and returning that refinement as the consensus. How short must an edge be to be contracted in the first step?",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 5 (Application in Computational Biology), PDF p. 13"
+  },
+  {
+   "id": "ganapathy2002.2",
+   "text": "Use the approximation algorithms for CMCS to test whether the trees produced by phylogenetic analyses (such as the equally good maximum parsimony or maximum likelihood trees, after contraction of short edges) share a large subset of taxa on which they are compatible, as many systematic biologists assume. The paper's explanation for the small maximum agreement subtrees of such trees, that the trees resolve the short edges of the true tree differently, would be tested at the same time.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 5 (Application in Computational Biology), PDF p. 14"
+  }
+ ],
  "lean4-phylo-geometry/nakhleh2003": [
   {
    "id": "nakhleh2003.1",
@@ -8280,6 +8659,15 @@
      }
     }
    ]
+  }
+ ],
+ "lean4-phylo-geometry/ganapathy2004": [
+  {
+   "id": "ganapathy2004.1",
+   "text": "A $p$-ECR move on an unrooted binary leaf-labeled tree contracts $p$ edges and refines the resulting tree back to a binary tree. A tree can be sampled uniformly at random from the 2-ECR neighborhood of a tree on $n$ leaves in $O(1)$ time after $O(n)$ preprocessing. Design an algorithm that samples a tree uniformly and efficiently from the $p$-ECR neighborhood of a tree for $p > 2$, using the reducibility and commutability of $p$-ECR operations (and their generalizations).",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5 (Uniform Sampling from the set of 2-ECR Neighbors), PDF p. 6"
   }
  ],
  "lean4-phylo-geometry/cardona2008-distance": [
@@ -8690,10 +9078,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Replayed the pinned library and Palomar build and independently checked all 117 library and Solution declarations, including the 11 listed Solution targets, against Lean’s three standard axioms. The targets concern the exact rectangle score and fingerprint certificates. The end-to-end optimized sweep remains proposed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/97211d5ac8a9b4d19401bcd37de0489770d517a8/answers/packages/asano2012.2-certified-interval-rf/lean", "https://github.com/vltanh/phylogenetics-open-questions/actions/runs/46270489708"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the exact double-union rectangle count, leaf-order fingerprints, certificate injectivity, collision and retry bounds, and the agreement with twice Robinson–Foulds distance on accepted outputs.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/97211d5ac8a9b4d19401bcd37de0489770d517a8/answers/packages/asano2012.2-certified-interval-rf", "https://github.com/vltanh/phylogenetics-open-questions/pull/10"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",

@@ -1588,7 +1588,221 @@
    "text": "Continue to develop visual methods such as Hadamard conjugations, the distance Hadamard and split decomposition, and extend them to more complex models.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Discussion, last paragraph before Appendix 1, p. 48"
+   "state": "solved",
+   "at": "Discussion, last paragraph before Appendix 1, p. 48",
+   "answer": "Published methods extend Fourier and Hadamard analysis to incompatible splits, visualize fitted split conflict from distances, and decompose higher-order dissimilarities into weighted splits.",
+   "by": [
+    {
+     "relation": "resolution",
+     "scope": "The distance-Hadamard construction uses minimum total perfect matching on each even subset. The plots display the resulting split conflict.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Treeness Triangles: Visualizing the Loss of Phylogenetic Signal",
+       "url": "https://doi.org/10.1093/molbev/msm139",
+       "authors": "W. T. White, S. F. Hills, R. Gaddam, B. R. Holland and David Penny",
+       "year": "2007",
+       "shows": "White et al. use distance-Hadamard split weights to visualize signal on and off trees. Their calculations include LogDet and GTR-likelihood distances."
+      }
+     ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/waddell1997-hadamard.5-network-visualizations",
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "The distance-Hadamard construction uses minimum total perfect matching on each even subset. The plots display the resulting split conflict.",
+        "evidence": ["https://doi.org/10.1006/mpev.1997.0405", "https://doi.org/10.1093/molbev/msm139"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "resolution",
+     "scope": "This is a distinct general Markov network extension with the operator ordering described in the paper.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "The Algebra of the General Markov Model on Phylogenetic Trees and Networks",
+       "url": "https://doi.org/10.1007/s11538-011-9691-z",
+       "authors": "Jeremy G. Sumner, Barbara R. Holland and Peter D. Jarvis",
+       "year": "2012",
+       "shows": "Sumner, Holland and Jarvis construct network models through ordered splitting operators. They prove agreement with the binary symmetric tree construction for compatible splits and give a counterexample to agreement in the incompatible case."
+      }
+     ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/waddell1997-hadamard.5-network-visualizations",
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "This is a distinct general Markov network extension with the operator ordering described in the paper.",
+        "evidence": ["https://doi.org/10.1006/mpev.1997.0405", "https://doi.org/10.1007/s11538-011-9691-z"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "resolution",
+     "scope": "Theorem 1.1 gives coherence and uniqueness. Proposition 7.1 recovers weighted tree edge splits when the stated size, positive-support and zero-remainder hypotheses hold.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "The Split Decomposition of a k-Dissimilarity Map",
+       "url": "https://doi.org/10.1016/j.aam.2012.01.003",
+       "authors": "Sven Herrmann and Vincent Moulton",
+       "year": "2012",
+       "shows": "Herrmann and Moulton decompose a real map on k-subsets into weighted elementary split maps and a split-prime remainder. The construction extends pairwise split decomposition."
+      }
+     ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/waddell1997-hadamard.5-network-visualizations",
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Theorem 1.1 gives coherence and uniqueness. Proposition 7.1 recovers weighted tree edge splits when the stated size, positive-support and zero-remainder hypotheses hold.",
+        "evidence": ["https://doi.org/10.1006/mpev.1997.0405", "https://doi.org/10.1016/j.aam.2012.01.003"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "resolution",
+     "scope": "This extends the group-based Hadamard construction from tree-compatible splits to general split systems.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Extending Tree Models to Splits Networks",
+       "url": "https://doi.org/10.1017/CBO9780511610684.021",
+       "authors": "David Bryant",
+       "year": "2005",
+       "shows": "Bryant assigns independent group-valued mutations to splits, including incompatible splits. The Fourier transform factorizes the resulting pattern law over those splits."
+      }
+     ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/waddell1997-hadamard.5-network-visualizations",
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "This extends the group-based Hadamard construction from tree-compatible splits to general split systems.",
+        "evidence": ["https://doi.org/10.1006/mpev.1997.0405", "https://doi.org/10.1017/CBO9780511610684.021"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "extension",
+     "scope": "The result supplies an algebraic description of the arbitrary-split binary symmetric case.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Toric Geometry of Cuts and Splits",
+       "url": "https://doi.org/10.1307/mmj/1220879432",
+       "authors": "Bernd Sturmfels and Seth Sullivant",
+       "year": "2008",
+       "shows": "Sturmfels and Sullivant give an explicit binary split-system Fourier parametrization and recover the ordinary tree form when splits are compatible."
+      }
+     ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/waddell1997-hadamard.5-network-visualizations",
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "The result supplies an algebraic description of the arbitrary-split binary symmetric case.",
+        "evidence": ["https://doi.org/10.1006/mpev.1997.0405", "https://doi.org/10.1307/mmj/1220879432"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "extension",
+     "scope": "These inversion claims use the positive Fourier-coordinate domain in the paper. The example distinguishes a split-process model from mixtures of tree distributions.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Fourier Transform Inequalities for Phylogenetic Trees",
+       "url": "https://doi.org/10.1109/TCBB.2008.68",
+       "authors": "Frederick A. Matsen",
+       "year": "2009",
+       "shows": "Matsen extends the Fourier inversion and nonnegative split-parameter criterion to independently mutating split networks for the stated group-based models. A specific tree mixture lies outside the image."
+      }
+     ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/waddell1997-hadamard.5-network-visualizations",
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "These inversion claims use the positive Fourier-coordinate domain in the paper. The example distinguishes a split-process model from mixtures of tree distributions.",
+        "evidence": ["https://doi.org/10.1006/mpev.1997.0405", "https://doi.org/10.1109/TCBB.2008.68"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "extension",
+     "scope": "The plot shows the fitted split weights and compatible or conflicting signals.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Application of Phylogenetic Networks in Evolutionary Studies",
+       "url": "https://doi.org/10.1093/molbev/msj030",
+       "authors": "Huson, Bryant",
+       "year": "2006",
+       "shows": "Huson and Bryant give a graphical display of weighted splits obtained from sequences, distances or trees."
+      }
+     ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/waddell1997-hadamard.5-network-visualizations",
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "The plot shows the fitted split weights and compatible or conflicting signals.",
+        "evidence": ["https://doi.org/10.1006/mpev.1997.0405", "https://doi.org/10.1093/molbev/msj030"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    }
+   ]
   }
  ],
  "lean4-phylo-algebraic/sankoff1999": [
@@ -2139,10 +2353,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "The pinned Lean build, standard-axiom audit of 358 declarations including 23 Solution targets, and independent finite checks passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/27442217f35b3910ea5f3dace78985e051bb790c/answers/packages/eriksson2004.4-broom-toric-degree/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the explicit raw and compressed broom fibres, distinct symmetric grades and the separation below degree n. The ideal lower bound uses the cited Markov-basis criterion.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/e313824e7363ef0f32f217639bec58196b80d24c/answers/packages/eriksson2004.4-broom-toric-degree", "https://github.com/vltanh/phylogenetics-open-questions/pull/41"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -5087,10 +5327,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "The pinned Lean build, standard-axiom audit of 155 declarations including 13 Solution targets, and independent finite checks passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/27442217f35b3910ea5f3dace78985e051bb790c/answers/packages/evans2004.2-rate-moment-certificates/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the exact one-contrast interval under the finite-law second-moment cap, attaining distributions, the positive-rate endpoint and sharp local inverse conditioning.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/e313824e7363ef0f32f217639bec58196b80d24c/answers/packages/evans2004.2-rate-moment-certificates", "https://github.com/vltanh/phylogenetics-open-questions/pull/39"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -5398,6 +5664,43 @@
    "kind": "experimental",
    "tag": "direction",
    "at": "Section 1 (Introduction), p. 1103"
+  }
+ ],
+ "lean4-phylo-algebraic/evans2006-divergence": [
+  {
+   "id": "evans2006-divergence.1",
+   "text": "The Swadesh list of basic vocabulary, on which most datasets of linguistic phylogenetics are built, is not a random sample of lexical items from a well-defined population: the empirical distribution of the rates at which its items are replaced over time is heavily skewed toward the retentive end (pronouns, numerals and body-part terms are well represented, while frequently replaced words are scarcely represented). Determine the consequences of this skewness for the statistical inferences drawn from Swadesh-list data, in particular for estimates of linguistic divergence times.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5 (Data issues), p. 17"
+  },
+  {
+   "id": "evans2006-divergence.2",
+   "text": "Is the longer (200-item) Swadesh list of basic vocabulary large enough to give statistically reliable estimates of linguistic divergence times? A glottochronological experiment by Tischler (1973) found that the 100-item list gives much more widely varying divergence dates than the 200-item list, which is evidence that sample size is a problem.",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Section 5 (Data issues), p. 17"
+  },
+  {
+   "id": "evans2006-divergence.3",
+   "text": "Carry out linguistic dating experiments on word lists whose lexical items are selected at random from a significantly larger, explicitly defined population of lexical items, in place of the Swadesh list, so that the data are a representative sample of a well-defined population and the effect of the composition and size of the list on the inferred divergence times can be assessed.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 5 (Data issues), p. 17"
+  },
+  {
+   "id": "evans2006-divergence.4",
+   "text": "In the models used to date the internal nodes of a language tree, each character $c$ evolves on each edge $e$ of the tree by a time-homogeneous Markov process with rate matrix $Q_{c,e}$, so that its substitution matrix is $P_{c,e} = \\exp(t_e Q_{c,e})$, where $t_e$ is the duration of $e$. Because unconstrained $Q_{c,e}$ make the model too parameter-rich for the $t_e$ to be estimated, every method of estimating node times either assumes that the $Q_{c,e}$ do not depend on $c$ and $e$ (a lexical clock), or that they are the output of a further homogeneous stochastic mechanism (random effects), or minimizes the variation of the estimated $Q_{c,e}$ in an ad hoc way (penalized likelihood). Determine whether any of these assumptions about rate variation is valid enough for linguistic characters to make such estimates of divergence times reasonable.",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Section 6 (Limitations with dating internal nodes), p. 18"
+  },
+  {
+   "id": "evans2006-divergence.5",
+   "text": "Characterize the evolutionary processes that operate on linguistic (lexical, morphological and phonological) characters and formulate stochastic models of character evolution that reflect them, for example models that are not time-reversible and that capture the structure of each character's space of states. Then use these models to determine which parameters, in particular the times of the internal nodes of a language tree, can be estimated with some level of accuracy, and so whether estimating divergence times of languages is reasonable.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 6 (Limitations with dating internal nodes), p. 19"
   }
  ],
  "lean4-phylo-algebraic/allman2008-gamma": [
@@ -7314,10 +7617,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Replayed the pinned library and Palomar build and checked 404 library and Solution declarations including 12 Solution targets against Lean’s three standard axioms. The targets are for the specified positive CFN chart at a fixed topology.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/45c21cccdcd8fc25caa902897a3ed5c2ca95e943/answers/packages/allman2010.3-filtered-five-taxon-fibres/variants/allman2010.3-filtered-binary-identifiability/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked hidden-state pooling, the symmetry contrast, positive chart inversion, compatibility determinant and the ten-face interval. The competing positive edge parameters are free of clock constraints.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/45c21cccdcd8fc25caa902897a3ed5c2ca95e943/answers/packages/allman2010.3-filtered-five-taxon-fibres/variants/allman2010.3-filtered-binary-identifiability", "https://github.com/vltanh/phylogenetics-open-questions/pull/16"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -8415,10 +8744,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "The pinned Lean build, standard-axiom audit of 306 declarations including 14 Solution targets, and independent finite checks passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/7173bfbc9ce0ff613435d892b76dffff55b26e93/answers/packages/mcgahan2016.4-eigenvalue-ratio-crossings/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the strict interior elasticity peak, the original functions' common unique zero and opposite signs, vanishing at infinity, and exact ratio-level counts. The proofs concern the source functions and their one-variable ratio.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/7173bfbc9ce0ff613435d892b76dffff55b26e93/answers/packages/mcgahan2016.4-eigenvalue-ratio-crossings", "https://github.com/vltanh/phylogenetics-open-questions/pull/42"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -8427,6 +8782,16 @@
         "date": "2026-12-02",
         "note": "Compared the cited result with the source question. The asymptote corollary addresses the literal two functions in the source, proving that both vanish at infinity.",
         "evidence": ["https://math.indiana.edu/documents/reu/reu2016.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/bbae762ea2eb4ab741c0f7494dd4d4f7d3cfdd9e/answers/packages/mcgahan2016.4-eigenvalue-ratio-crossings/docs/paper.tex", "https://github.com/vltanh/phylogenetics-open-questions/blob/bbae762ea2eb4ab741c0f7494dd4d4f7d3cfdd9e/answers/packages/mcgahan2016.4-eigenvalue-ratio-crossings/checks/verify.py"],
+        "independent": false,
+        "earlier": false
+       },
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "The asymptote corollary addresses the literal two functions in the source, proving that both vanish at infinity.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/7173bfbc9ce0ff613435d892b76dffff55b26e93/answers/packages/mcgahan2016.4-eigenvalue-ratio-crossings", "https://github.com/vltanh/phylogenetics-open-questions/pull/42"],
         "independent": false,
         "earlier": false
        }
@@ -8494,10 +8859,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "The pinned Lean build, standard-axiom audit of 306 declarations including 14 Solution targets, and independent finite checks passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/7173bfbc9ce0ff613435d892b76dffff55b26e93/answers/packages/mcgahan2016.4-eigenvalue-ratio-crossings/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the strict interior elasticity peak, the original functions' common unique zero and opposite signs, vanishing at infinity, and exact ratio-level counts. The proofs concern the source functions and their one-variable ratio.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/7173bfbc9ce0ff613435d892b76dffff55b26e93/answers/packages/mcgahan2016.4-eigenvalue-ratio-crossings", "https://github.com/vltanh/phylogenetics-open-questions/pull/42"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -8506,6 +8897,16 @@
         "date": "2026-12-02",
         "note": "Compared the cited result with the source question. The strict sign change and common zero hold on the full stipulated parameter range. The argument also classifies the number of ratio intersections with every level.",
         "evidence": ["https://math.indiana.edu/documents/reu/reu2016.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/bbae762ea2eb4ab741c0f7494dd4d4f7d3cfdd9e/answers/packages/mcgahan2016.4-eigenvalue-ratio-crossings/docs/paper.tex", "https://github.com/vltanh/phylogenetics-open-questions/blob/bbae762ea2eb4ab741c0f7494dd4d4f7d3cfdd9e/answers/packages/mcgahan2016.4-eigenvalue-ratio-crossings/checks/verify.py"],
+        "independent": false,
+        "earlier": false
+       },
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "The strict sign change and common zero hold on the full stipulated parameter range. The argument also classifies the number of ratio intersections with every level.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/7173bfbc9ce0ff613435d892b76dffff55b26e93/answers/packages/mcgahan2016.4-eigenvalue-ratio-crossings", "https://github.com/vltanh/phylogenetics-open-questions/pull/42"],
         "independent": false,
         "earlier": false
        }
@@ -8816,10 +9217,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Rebuilt the pinned project and audited 113 declarations including 7 Solution targets for standard axioms only. The finite-check suite passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/8377f044af3e6658b1907d6be5bb03049f197584/answers/packages/kaehler2017.1-strand-symmetric-fibres/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the partner adjoint mixing, denominator and rank conditions, complement-ratio collisions, inequivalence and descendant invariance. The result concerns interior discrete two-taxon models.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/a5977a24017bf09442501bd9248efa6a3174f533/answers/packages/kaehler2017.1-strand-symmetric-fibres", "https://github.com/vltanh/phylogenetics-open-questions/pull/27"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -8923,10 +9350,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Rebuilt the pinned project and audited 113 declarations including 7 Solution targets for standard axioms only. The finite-check suite passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/8377f044af3e6658b1907d6be5bb03049f197584/answers/packages/kaehler2017.1-strand-symmetric-fibres/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the partner adjoint mixing, denominator and rank conditions, complement-ratio collisions, inequivalence and descendant invariance. The result concerns interior discrete two-taxon models.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/a5977a24017bf09442501bd9248efa6a3174f533/answers/packages/kaehler2017.1-strand-symmetric-fibres", "https://github.com/vltanh/phylogenetics-open-questions/pull/27"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -9018,10 +9471,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Rebuilt the pinned project and audited 196 declarations including 24 Solution targets for standard axioms only. The finite-check suite passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/8377f044af3e6658b1907d6be5bb03049f197584/answers/packages/francis2018-identifiability.3-independent-switching/variants/francis2018-identifiability.3-finite-block-switching/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the probe products, two-step switching kernel, rate recovery and the quotient for half-rate coordinates. The result uses a supplied unlabeled transition matrix and the stated external HMM assumptions.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/a5977a24017bf09442501bd9248efa6a3174f533/answers/packages/francis2018-identifiability.3-independent-switching/variants/francis2018-identifiability.3-finite-block-switching", "https://github.com/vltanh/phylogenetics-open-questions/pull/27"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -9086,10 +9565,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "The pinned Lean build, standard-axiom audit of 218 declarations including 12 Solution targets, and independent finite checks passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/27442217f35b3910ea5f3dace78985e051bb790c/answers/packages/francis2018-identifiability.3-independent-switching/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked all-word identification for separated nonsingular symmetric HMMs, half-rate lumping and product rank. The tree-child bridge uses the cited embedded-tree facts and gives no coordinate rate assignment.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/e313824e7363ef0f32f217639bec58196b80d24c/answers/packages/francis2018-identifiability.3-independent-switching", "https://github.com/vltanh/phylogenetics-open-questions/pull/39"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -9375,10 +9880,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Rebuilt the pinned project and audited 400 declarations including 16 Solution targets for standard axioms only. The finite-check suite passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/8377f044af3e6658b1907d6be5bb03049f197584/answers/packages/durden2019.3-quartet-kmer-overlap/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the low-order coefficient of the expected k-mer distances, pendant cancellation, the quartet determinants and the inverse-function argument into the positive interior. The ambiguity concerns the separate expected distance matrix for each fixed k.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/a5977a24017bf09442501bd9248efa6a3174f533/answers/packages/durden2019.3-quartet-kmer-overlap", "https://github.com/vltanh/phylogenetics-open-questions/pull/27"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -11437,10 +11968,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "The pinned Lean build, standard-axiom audit of 229 declarations including 16 Solution targets, and independent finite checks passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/27442217f35b3910ea5f3dace78985e051bb790c/answers/packages/matsen2008.2-star-moment-polytope/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the exact pair and fourth-moment projection and the positive complete laws with every proper marginal in the closed CFN star mixture.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/e313824e7363ef0f32f217639bec58196b80d24c/answers/packages/matsen2008.2-star-moment-polytope", "https://github.com/vltanh/phylogenetics-open-questions/pull/39"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -11535,10 +12092,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "The pinned Lean build, standard-axiom audit of 352 declarations including 15 Solution targets, and independent finite checks passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/7173bfbc9ce0ff613435d892b76dffff55b26e93/answers/packages/matsen2008.3-pair-disentangling/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the five-leaf quartet code, the three-link phase bridge on six taxa, adaptive detection, explicit leaf insertion and clade recovery. The paper analyzes orchestration and relabeling for the indexed and sequential time bounds.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/7173bfbc9ce0ff613435d892b76dffff55b26e93/answers/packages/matsen2008.3-pair-disentangling", "https://github.com/vltanh/phylogenetics-open-questions/pull/42"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -11547,6 +12130,16 @@
         "date": "2026-12-02",
         "note": "Compared the cited result with the source question. Both access models improve the direct seventh-power implementation. The draft refines the established six-leaf determinacy rather than claiming that theorem.",
         "evidence": ["https://doi.org/10.1007/s11538-007-9293-y", "https://github.com/vltanh/phylogenetics-open-questions/blob/bbae762ea2eb4ab741c0f7494dd4d4f7d3cfdd9e/answers/packages/matsen2008.3-pair-disentangling/docs/paper.tex", "https://github.com/vltanh/phylogenetics-open-questions/blob/bbae762ea2eb4ab741c0f7494dd4d4f7d3cfdd9e/answers/packages/matsen2008.3-pair-disentangling/checks/verify.py"],
+        "independent": false,
+        "earlier": false
+       },
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Both access models improve the direct seventh-power implementation. The draft refines the established six-leaf determinacy rather than claiming that theorem.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/7173bfbc9ce0ff613435d892b76dffff55b26e93/answers/packages/matsen2008.3-pair-disentangling", "https://github.com/vltanh/phylogenetics-open-questions/pull/42"],
         "independent": false,
         "earlier": false
        }
@@ -12585,10 +13178,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Rebuilt the pinned project and audited 77 declarations including 7 Solution targets for standard axioms only. The finite-check suite passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/8377f044af3e6658b1907d6be5bb03049f197584/answers/packages/casanellas2017.2-beyond-state-count-invariants/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the global state-swap contrast isolating the discrete partition, triangular evaluation and residual span at n = κ + 1 with a positive nonuniform stationary vector. The conclusion concerns the model span.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/a5977a24017bf09442501bd9248efa6a3174f533/answers/packages/casanellas2017.2-beyond-state-count-invariants", "https://github.com/vltanh/phylogenetics-open-questions/pull/27"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",

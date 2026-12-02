@@ -759,10 +759,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Rebuilt the pinned project and audited 141 declarations including 8 Solution targets for standard axioms only. The finite-check suite passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/8377f044af3e6658b1907d6be5bb03049f197584/answers/packages/fastdnaml.1-three-taxon-newton/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the four-state likelihood, exact derivative signs, likelihood gap, coordinate-chain Hessian and translated balanced witness. The result is for a fixed-other-branches Newton update.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/a5977a24017bf09442501bd9248efa6a3174f533/answers/packages/fastdnaml.1-three-taxon-newton", "https://github.com/vltanh/phylogenetics-open-questions/pull/26"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -3253,6 +3279,29 @@
    "at": "Section 5 (Conclusion), p. 2352"
   }
  ],
+ "lean4-phylo-gene-tree/liu2011": [
+  {
+   "id": "liu2011.1",
+   "text": "Are the simplifying heuristics of FastTree less well suited to amino-acid phylogeny than to nucleotide phylogeny? Price et al. found RAxML always topologically more accurate than FastTree on true amino-acid alignments, while on nucleotide data the differences were smaller and FastTree was sometimes more accurate; the paper also asks to evaluate whether RAxML and FastTree differ when the amino-acid alignments must be estimated rather than given.",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Results (Comparison to the Price et al. study), p. 7; Discussion, p. 8"
+  },
+  {
+   "id": "liu2011.2",
+   "text": "Do the maximum likelihood methods RAxML and FastTree differ substantially in topological accuracy on protein-coding nucleotide sequences, as opposed to the non-coding ribosomal RNA sequences on which they were found to be close?",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Results (Comparison to the Price et al. study), p. 7"
+  },
+  {
+   "id": "liu2011.3",
+   "text": "Investigate whether RAxML, which finds better maximum likelihood scores than FastTree, also produces better estimates of branch lengths and the other numeric model parameters, and what impact these better estimates have on applications in which those parameters matter, such as detecting selection.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, p. 8"
+  }
+ ],
  "lean4-phylo-gene-tree/kenney2012": [
   {
    "id": "kenney2012.1",
@@ -3588,6 +3637,57 @@
    "kind": "experimental",
    "tag": "direction",
    "at": "Discussion, p. 7"
+  }
+ ],
+ "lean4-phylo-gene-tree/smirnov2021": [
+  {
+   "id": "smirnov2021.1",
+   "text": "On multiple sequence alignments that contain fragmentary sequences (sequences homologous to only a short contiguous region of the full-length sequences), maximum likelihood trees computed by FastTree are less accurate than those computed by RAxML, and the difference grows with the degree of fragmentation and with alignment error. Why? In particular, does it come from the different numerical treatment of gaps (as missing data) in the two programs?",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Discussion, 'RAxML vs. FastTree'"
+  },
+  {
+   "id": "smirnov2021.2",
+   "text": "The RNASim simulated datasets and the 16S.M and 23S.M biological datasets have lower average p-distance than the ROSE-simulated 1000M1 to 1000M4 datasets, yet PASTA, SEPP and UPP align them with error comparable to the harder ROSE conditions. Is this because their sequences evolve under processes more complex than the ROSE model (GTRGAMMA substitutions with insertions and deletions), or because of another empirical property of the data, such as very long branches in the tree (high maximum p-distance)?",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Discussion, 'Impact of Dataset Properties on Performance'"
+  },
+  {
+   "id": "smirnov2021.3",
+   "text": "Placement-based tree estimation computes an alignment and a tree on the full-length sequences (the backbone), adds the fragmentary sequences to the alignment, and inserts each fragment into the backbone tree with a phylogenetic placement method such as pplacer or APPLES; fragments placed on the same backbone branch form a polytomy, so the resulting tree is often very unresolved. Develop techniques that refine such trees accurately on datasets too large for maximum likelihood tree estimation on the full alignment.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Conclusion, 'Challenges in analyzing very large datasets'"
+  },
+  {
+   "id": "smirnov2021.4",
+   "text": "Determine the conditions (degree of fragmentation, rate of evolution, number of sequences, and whether the tree is a backbone tree on full-length sequences or the final tree on an alignment containing fragments) under which maximum likelihood trees computed by FastTree are as accurate as those computed by RAxML, so that FastTree can safely replace RAxML.",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Conclusion, 'Challenges in analyzing very large datasets'"
+  },
+  {
+   "id": "smirnov2021.5",
+   "text": "On datasets mixing full-length and fragmentary sequences with many more than 1000 sequences (for example 10,000 or more, where pplacer fails on large backbone trees, APPLES is less accurate, and RAxML is very expensive), compare pipelines that align all sequences and then compute a maximum likelihood tree (such as UPP followed by RAxML) with placement-based pipelines, to establish which give good accuracy at an acceptable computational cost.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Conclusion, 'Challenges in analyzing very large datasets' and 'Future work'"
+  },
+  {
+   "id": "smirnov2021.6",
+   "text": "Compare alignment-then-maximum-likelihood pipelines and placement-based pipelines for datasets with fragmentary sequences under further model conditions, in particular very low rates of evolution and models of sequence evolution that violate the GTRGAMMA assumptions more strongly than the RNASim simulation does.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Conclusion, 'Future work'"
+  },
+  {
+   "id": "smirnov2021.7",
+   "text": "Study the accuracy of alignment and tree estimation methods under kinds of sequence length heterogeneity other than fragmentary sequences: excessively long sequences (from large insertions or many tandem duplications) and sequences shortened by very high deletion rates without being fragmentary.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Conclusion, 'Future work'"
   }
  ],
  "lean4-phylo-gene-tree/jun2023": [
@@ -4880,7 +4980,98 @@
    "text": "Overcome alignment biases (the dependence of the reconstructed tree on the order in which sequences are pairwise aligned), which affect all tree reconstruction methods and impede the assessment of distant evolutionary relationships.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Discussion, p. 1459"
+   "state": "solved",
+   "at": "Discussion, p. 1459",
+   "answer": "Published distance methods reconstruct trees directly from unaligned strings, sidestepping the ordering of progressive alignment. Their guarantees and benchmark results concern the stated substitution and indel models.",
+   "by": [
+    {
+     "relation": "resolution",
+     "scope": "The estimator takes no progressive alignment order. Its guarantees use the respective evolutionary and sampling assumptions of Theorems 1 and 3.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Alignment-free phylogenetic reconstruction: Sample complexity via a branching process analysis",
+       "url": "https://doi.org/10.1214/12-aap852",
+       "authors": "Daskalakis, Roch",
+       "year": "2013",
+       "shows": "Daskalakis and Roch reconstruct trees from pairwise block statistics on unaligned strings. They give consistent reconstruction for the stated fixed-tree two-state model and polynomial sequence-length guarantees in the stated bounded ultrametric GTR model."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the original question with the stated result in Theorems 1 and 3 and Sections 3–5. The estimator takes no progressive alignment order. Its guarantees use the respective evolutionary and sampling assumptions of Theorems 1 and 3.",
+        "evidence": ["https://doi.org/10.1073/pnas.91.4.1455", "https://doi.org/10.1214/12-aap852"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "The theoretical correction concerns an indel-free model and estimation of the required moments. The study separately investigates indels by simulation.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Statistically Consistent k-mer Methods for Phylogenetic Tree Reconstruction",
+       "url": "https://doi.org/10.1089/cmb.2015.0216",
+       "authors": "Allman, Rhodes, Sullivant",
+       "year": "2017",
+       "shows": "Allman, Rhodes and Sullivant give a Jukes–Cantor correction for expected squared k-mer count differences under indel-free orthology. Exact expectations under the naive distance can favor the wrong quartet."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the original question with the stated result in Corollary 2.2 and Sections 3 and 5–6. The theoretical correction concerns an indel-free model and estimation of the required moments. The study separately investigates indels by simulation.",
+        "evidence": ["https://doi.org/10.1073/pnas.91.4.1455", "https://doi.org/10.1089/cmb.2015.0216"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "extension",
+     "scope": "The implementation uses selected triplet alignments in heuristic parameter training. It bypasses a progressive full alignment, and its benchmark tests the resulting method.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Phylogenetic Tree Estimation With and Without Alignment: New Distance Methods and Benchmarking",
+       "url": "https://doi.org/10.1093/sysbio/syw074",
+       "authors": "Bogusz, Whelan",
+       "year": "2017",
+       "shows": "PaHMM-Tree computes distances by a banded sum over pair-alignment paths under a substitution–indel model and passes the distance matrix to BioNJ."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the original question with the stated result in The Pair-HMM Model and Implementation and Optimization; Figures 3–5. The implementation uses selected triplet alignments in heuristic parameter training. It bypasses a progressive full alignment, and its benchmark tests the resulting method.",
+        "evidence": ["https://doi.org/10.1073/pnas.91.4.1455", "https://doi.org/10.1093/sysbio/syw074"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    }
+   ]
   }
  ],
  "lean4-phylo-gene-tree/lockhart1994": [
@@ -4965,7 +5156,119 @@
    "text": "Obtain from the LogDet transformation the amount (or rate) of change along each edge of the tree, which it gives at present only in special restrictive cases.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Discussion, p. 610"
+   "state": "claimed",
+   "at": "Discussion, p. 610",
+   "answer": "A draft on GitHub proves that scalar population LogDet does not generally identify expected substitution counts. It gives sharp intervals and the exact uniqueness criterion for a known common stationary distribution.",
+   "by": [
+    {
+     "relation": "resolution",
+     "scope": "Population leaf LogDet is insufficient for general edgewise expected substitution counts, even with known durations and strictly positive reversible rates on a fixed topology. On a leaf-labeled topology without degree-two vertices, common known positive stationary frequencies give the exact intervals. The nonstationary range remains open.",
+     "publication": "draft",
+     "check": "checked",
+     "works": [
+      {
+       "title": "Sharp substitution-count intervals from stationary LogDet",
+       "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/lockhart1994.3-sharp-logdet-interval",
+       "shows": "With common known positive stationary frequencies, population leaf LogDet determines each unscaled determinant length on a fixed leaf-labeled topology without degree-two vertices. The expected jump count on an edge ranges from its determinant length times the smallest pairwise harmonic mean of frequencies to the length times the largest. Reversible generators attain the closed intervals independently across edges. At positive length the count is unique exactly for two states or uniform frequencies.",
+       "draft": true
+      }
+     ],
+     "credits": [
+      {
+       "name": "OpenAI Codex",
+       "role": "by",
+       "type": "ai"
+      },
+      {
+       "name": "The-Anh Vu-Le",
+       "role": "directed by",
+       "type": "human"
+      }
+     ],
+     "lean": [
+      {
+       "name": "LogDetInterval",
+       "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/lockhart1994.3-sharp-logdet-interval/lean",
+       "credits": [
+        {
+         "name": "OpenAI Codex",
+         "role": "by",
+         "type": "ai"
+        },
+        {
+         "name": "The-Anh Vu-Le",
+         "role": "directed by",
+         "type": "human"
+        }
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-02",
+          "note": "The four targets cover the algebraic path determinant, the exact closed product of intervals, the strict-rate interval and point identification at positive length. The manuscript interprets the count as the expected number of jumps and extracts individual edge lengths from leaf distances on the stated topology.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/f141730dd5681017bae872decb58b0af9b29bc53/answers/packages/lockhart1994.3-sharp-logdet-interval/docs/paper.tex", "https://github.com/vltanh/phylogenetics-open-questions/blob/f141730dd5681017bae872decb58b0af9b29bc53/answers/packages/lockhart1994.3-sharp-logdet-interval/lean/palomar/LogDetInterval/Solution.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "The pinned build and axiom audit passed for 101 declarations including all four Solution targets. Comparator passed with Lean, NanoDa and verified con-ron.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/f141730dd5681017bae872decb58b0af9b29bc53/answers/packages/lockhart1994.3-sharp-logdet-interval/lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/f141730dd5681017bae872decb58b0af9b29bc53/answers/packages/lockhart1994.3-sharp-logdet-interval/lean/palomar/LogDetInterval/Solution.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "proof": [
+         {
+          "outcome": "minor_discrepancy",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-02",
+          "note": "The formal proof represents the symmetric flows with ordered pairs and half weights. For strictly positive realization it rescales a positive baseline flow and interpolates with an endpoint. The manuscript presents unordered pairs and positive weights spread over all pairs.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/f141730dd5681017bae872decb58b0af9b29bc53/answers/packages/lockhart1994.3-sharp-logdet-interval/docs/paper.tex", "https://github.com/vltanh/phylogenetics-open-questions/blob/f141730dd5681017bae872decb58b0af9b29bc53/answers/packages/lockhart1994.3-sharp-logdet-interval/lean/LogDetInterval/Interval.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ]
+       }
+      }
+     ],
+     "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the determinant identity, stationary-flow symmetrization, closed and strict realizations and the two-state or uniform criterion. The exact checks passed 320 reversible and 320 balanced-flow examples, including 279 nonreversible examples.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/f141730dd5681017bae872decb58b0af9b29bc53/answers/packages/lockhart1994.3-sharp-logdet-interval/docs/paper.tex", "https://doi.org/10.1093/oxfordjournals.molbev.a040136", "https://doi.org/10.1093/oxfordjournals.molbev.a003995"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Population leaf LogDet is insufficient for general edgewise expected substitution counts, even with known durations and strictly positive reversible rates on a fixed topology. On a leaf-labeled topology without degree-two vertices, common known positive stationary frequencies give the exact intervals. The nonstationary range remains open.",
+        "evidence": ["https://doi.org/10.1093/oxfordjournals.molbev.a040136", "https://doi.org/10.1093/sysbio/syu106", "https://github.com/vltanh/phylogenetics-open-questions/blob/f141730dd5681017bae872decb58b0af9b29bc53/answers/packages/lockhart1994.3-sharp-logdet-interval/docs/paper.tex"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "lockhart1994.4",
@@ -5878,7 +6181,98 @@
    "text": "Use Yushmanov (circular) orders for drawing trees, possibly directly from a dissimilarity array, for instance for hierarchical drawings of an X-tree.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 5 (Conclusion), p. 206"
+   "state": "solved",
+   "at": "Section 5 (Conclusion), p. 206",
+   "answer": "A compatible Yushmanov order gives a planar hierarchical drawing of the reconstructed exact X-tree. T-REX also fits trees to dissimilarities and renders the results.",
+   "by": [
+    {
+     "relation": "resolution",
+     "scope": "Proposition 3.3 and Algorithm 2 give a constructive rendering for an exact tree metric and a compatible Yushmanov order.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Circular orders of tree metrics, and their uses for the reconstruction and fitting of phylogenetic trees",
+       "url": "https://doi.org/10.1090/dimacs/037/11",
+       "authors": "Makarenkov, Leclerc",
+       "year": "1997",
+       "shows": "Compute a Yushmanov order from the matrix and reconstruct its additive X-tree. The inductive proof places each new leaf on the side that preserves the order in a planar drawing. Section 4 fits an X-tree when the input is a general dissimilarity. Figure 14 shows a hierarchical drawing with a circular right-to-left leaf order."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Proposition 3.3 and Algorithm 2 give a constructive rendering for an exact tree metric and a compatible Yushmanov order.",
+        "evidence": ["https://doi.org/10.1090/dimacs/037/11"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "extension",
+     "scope": "The desktop program permits choices of rooting and branch-length presentation in the rendering.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "T-REX: reconstructing and visualizing phylogenetic trees and reticulation networks",
+       "url": "https://doi.org/10.1093/bioinformatics/17.7.664",
+       "authors": "Vladimir Makarenkov",
+       "year": "2001",
+       "shows": "Circular order reconstruction is a tree-fitting option for a dissimilarity matrix. The drawing menu renders an obtained tree hierarchically and lets the user choose the root and branch-length display."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "The desktop program permits choices of rooting and branch-length presentation in the rendering.",
+        "evidence": ["https://doi.org/10.1090/dimacs/037/11", "https://doi.org/10.1093/bioinformatics/17.7.664"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "extension",
+     "scope": "The paper documents its inference and display options. These concern the fitted tree from the input distances.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "T-REX: a web server for inferring, validating and visualizing phylogenetic trees and networks",
+       "url": "https://doi.org/10.1093/nar/gks485",
+       "authors": "Alix Boc, Alpha Boubacar Diallo, and Vladimir Makarenkov",
+       "year": "2012",
+       "shows": "The web-server implementation uses circular order reconstruction as one distance-based tree inference option and offers vertical or horizontal hierarchical drawings of the resulting tree."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "The paper documents its inference and display options. These concern the fitted tree from the input distances.",
+        "evidence": ["https://doi.org/10.1090/dimacs/037/11", "https://doi.org/10.1093/nar/gks485"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "makarenkov1997.6",
@@ -6395,6 +6789,50 @@
      }
     }
    ]
+  }
+ ],
+ "lean4-phylo-gene-tree/stjohn2003": [
+  {
+   "id": "stjohn2003.1",
+   "text": "Quartet-based methods first estimate a tree on each set of four taxa, for example by applying neighbor joining or maximum likelihood to the four sequences alone (local NJ, local ML). Under the Jukes-Cantor model, is the most accurate quartet estimator at high rates of evolution, and possibly for all large enough trees, global NJ, that is, the quartet trees induced by the neighbor-joining tree of the whole dataset?",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Section 5.1 (Estimating Quartets), p. 13"
+  },
+  {
+   "id": "stjohn2003.2",
+   "text": "The Q* (Buneman) method returns the most resolved tree $T'$ whose set of induced quartets is contained in the input set of quartets. For Jukes-Cantor model trees $T$ on $n$ leaves with all edge parameters in $[f, g]$, the Q* method (like neighbor joining) recovers the true tree with high probability from sequences of length $c \\log n \\cdot e^{O(g \\cdot \\mathrm{diam}(T))}$, where $\\mathrm{diam}(T)$ is the largest number of edges on a path of $T$ (Theorem 3.1). Give a lower bound on the sequence length necessary for the Q* method to recover the true tree with high probability.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5.7 (Experimental Bounds on Sequence Length), p. 18"
+  },
+  {
+   "id": "stjohn2003.3",
+   "text": "In simulations on Jukes-Cantor model trees with 5 to 40 taxa, local neighbor joining estimated quartet trees more accurately than local maximum likelihood at the higher rates of evolution, contrary to earlier simulations on 4-taxon model trees (Huelsenbeck and Hillis 1993). The authors offer as a possible explanation that quartets induced by large model trees form a different sample space from directly sampled 4-taxon model trees. Test this, for example by sampling 4-taxon model trees that reproduce the quartets induced by large trees and comparing local NJ and local ML on them.",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Section 6.1 (Quality of Quartets), p. 19"
+  },
+  {
+   "id": "stjohn2003.4",
+   "text": "Quartet cleaning reconstructs every edge of the true tree around which at most $m\\sqrt{q_e}$ of the $q_e$ input quartets crossing the edge are wrong, for a small constant $m$. The known upper bounds on the sequence length that neighbor joining and the quartet-cleaning methods need to recover a Jukes-Cantor model tree with high probability grow exponentially ($c \\log n \\cdot e^{O(g \\cdot \\mathrm{diam}(T))}$ for NJ, and $c \\log n \\cdot e^{O(g\\sqrt{n})}$ even for a cleaning method tolerating errors in one third of the quartets around each edge), yet in experiments both converge much faster. Determine their actual convergence rates: are these exponential upper bounds loose, and is the convergence rate of quartet cleaning, while perhaps subexponential, asymptotically poor compared with that of NJ, as its sharp loss of accuracy with increasing numbers of taxa suggests?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 7 (Conclusions and Open Questions), pp. 20-21"
+  },
+  {
+   "id": "stjohn2003.5",
+   "text": "Why does neighbor joining applied to the whole dataset (global NJ) reconstruct Jukes-Cantor model trees more accurately than the quartet methods studied (the Q* method, quartet cleaning and quartet puzzling) throughout the parameter space examined, except on some 5-taxon trees? Conjecture: methods that build a tree by combining quartet trees do not use all the available information, because each quartet tree is decided from its four taxa without reference to the other taxa.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 7 (Conclusions and Open Questions), pp. 20-21"
+  },
+  {
+   "id": "stjohn2003.6",
+   "text": "Design quartet-based reconstruction methods that match or improve on the accuracy of global neighbor joining, by combining quartets into a tree more flexibly than the Q* and quartet-cleaning methods (which place strict bounds on the quartet errors around each reconstructed edge) and by weighting quartets flexibly, rather than by solving the quartet compatibility problem, since quartet accuracy and edge accuracy are poorly correlated.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 7 (Conclusions and Open Questions), p. 21"
   }
  ],
  "lean4-phylo-gene-tree/desper2004": [
@@ -7756,10 +8194,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Replayed the pinned library and Palomar build and checked 166 library and Solution declarations including 4 Solution targets against Lean’s three standard axioms. The targets concern the explicit quartet costs and the cycle of strict improvements at the stated fixed exponent.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/45c21cccdcd8fc25caa902897a3ed5c2ca95e943/answers/packages/tria2010.3-sbix-no-potential/lean", "https://github.com/vltanh/phylogenetics-open-questions/actions/runs/46272392253"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the strict four-cycle at exponent five with the specified weighted NNI costs, scaling, binary 26-column Hamming embedding and padding. This refutes a potential valid uniformly across the requested inputs and exponents.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/45c21cccdcd8fc25caa902897a3ed5c2ca95e943/answers/packages/tria2010.3-sbix-no-potential", "https://github.com/vltanh/phylogenetics-open-questions/pull/14"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -7850,10 +8314,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Rebuilt the pinned project and audited 409 declarations including 29 Solution targets for standard axioms only. The finite-check suite passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/8377f044af3e6658b1907d6be5bb03049f197584/answers/packages/gilks2011.1-nj-error-propagation/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked fixed-history profile recurrences, the support of split coefficients, the sharp L¹ and uncorrelated-energy bounds, and the signed rank-one covariance extremizer.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/a5977a24017bf09442501bd9248efa6a3174f533/answers/packages/gilks2011.1-nj-error-propagation", "https://github.com/vltanh/phylogenetics-open-questions/pull/26"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -8214,10 +8704,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Rebuilt the pinned project and audited 150 declarations including 22 Solution targets for standard axioms only. The finite-check suite passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/8377f044af3e6658b1907d6be5bb03049f197584/answers/packages/kim2019.1-central-admixture-stability/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the tie-aware Q comparisons, excluded parental pairs, four crossing orders and strict metric three-source counterexample. The result is conditional on leaf centrality and the stated quartet criterion.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/a5977a24017bf09442501bd9248efa6a3174f533/answers/packages/kim2019.1-central-admixture-stability", "https://github.com/vltanh/phylogenetics-open-questions/pull/26"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -9069,10 +9585,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Replayed the pinned library and Palomar build and independently checked all 360 library and Solution declarations, including the 24 listed Solution targets, against Lean’s three standard axioms. The targets concern the five equality counts for independent, identically distributed sites and the stated positive parametric likelihood model.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/97211d5ac8a9b4d19401bcd37de0489770d517a8/answers/packages/neyman1971.1-pairwise-information/lean", "https://github.com/vltanh/phylogenetics-open-questions/actions/runs/46281442745"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the null direction for pairwise counts, exact feasibility interval, cubic compatibility, conditional likelihood and rank-one score covariance in the stated model.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/97211d5ac8a9b4d19401bcd37de0489770d517a8/answers/packages/neyman1971.1-pairwise-information", "https://github.com/vltanh/phylogenetics-open-questions/pull/11"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -9132,10 +9674,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Replayed the pinned library and Palomar build and checked 160 library and Solution declarations including 14 Solution targets against Lean’s three standard axioms. The targets of this version concern the finite equality-count fibre and positive conditional models.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/45c21cccdcd8fc25caa902897a3ed5c2ca95e943/answers/packages/neyman1971.1-pairwise-information/variants/pr-14/lean", "https://github.com/vltanh/phylogenetics-open-questions/actions/runs/46272392253"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the sharp integer fibre, its positive-model odds equivalence, conditional Kullback–Leibler expression, and binary-alphabet and small-sample constraints. The original count reconstruction is attributed to Neyman.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/45c21cccdcd8fc25caa902897a3ed5c2ca95e943/answers/packages/neyman1971.1-pairwise-information/variants/pr-14", "https://github.com/vltanh/phylogenetics-open-questions/pull/14"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -11812,7 +12380,98 @@
    "text": "Extend the codon model by modifying its instantaneous rate matrix to account for physicochemical differences between amino acids (for example with Grantham's distances) and by allowing separate transition and transversion rates, to compensate for the model's lack of realism, particularly for phylogeny estimation.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Discussion, p. 723"
+   "state": "solved",
+   "at": "Discussion, p. 723",
+   "answer": "Published codon models combine separate transition rates with physicochemical weighting of nonsynonymous changes. Goldman and Yang use target codon frequencies, and Schadt, Sinsheimer and Lange provide a nucleotide-rate construction that includes the Muse–Gaut generator.",
+   "by": [
+    {
+     "relation": "resolution",
+     "scope": "The model retains the original target nucleotide convention and can nest Muse–Gaut by specializing the nucleotide rates and taking a constant nonsynonymous rate multiplier. The quantitative property and tree comparisons are separate analyses in the paper.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Applications of Codon and Rate Variation Models in Molecular Phylogeny",
+       "url": "https://doi.org/10.1093/oxfordjournals.molbev.a004217",
+       "authors": "Eric E. Schadt, Janet S. Sinsheimer, and Kenneth Lange",
+       "year": "2002",
+       "shows": "Schadt, Sinsheimer and Lange construct codon rates from a reversible nucleotide rate and a symmetric nonsynonymous multiplier. The model can distinguish transitions and include quantitative amino-acid properties."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the original question with the stated result in Theory and Methods, Equations (1)–(3) and p. 1553; Table 4 and Figure 5. The model retains the original target nucleotide convention and can nest Muse–Gaut by specializing the nucleotide rates and taking a constant nonsynonymous rate multiplier. The quantitative property and tree comparisons are separate analyses in the paper.",
+        "evidence": ["https://doi.org/10.1093/oxfordjournals.molbev.a040152", "https://doi.org/10.1093/oxfordjournals.molbev.a004217"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "The published model supplies both requested effects and uses them to estimate tree topology. Its generator weights changes by the target codon frequency. The original Muse–Gaut generator uses the target nucleotide frequency.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "A Codon-Based Model of Nucleotide Substitution for Protein-Coding DNA Sequences",
+       "url": "https://doi.org/10.1093/oxfordjournals.molbev.a040153",
+       "authors": "Goldman, Yang",
+       "year": "1994",
+       "shows": "Goldman and Yang multiply a one-nucleotide codon rate by a transition factor and an exponential Grantham-distance factor. They optimize trees under the model in their globin analysis."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the original question with the stated result in Equations (1)–(3), pp. 726–727; globin analysis, Figure 3 and pp. 729–731. The published model supplies both requested effects and uses them to estimate tree topology. Its generator weights changes by the target codon frequency. The original Muse–Gaut generator uses the target nucleotide frequency.",
+        "evidence": ["https://doi.org/10.1093/oxfordjournals.molbev.a040152", "https://doi.org/10.1093/oxfordjournals.molbev.a040153"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "extension",
+     "scope": "The model comparison extends the proposed physicochemical weighting. These numerical comparisons concern fit on the given topology and alignments.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Models of Amino Acid Substitution and Applications to Mitochondrial Protein Evolution",
+       "url": "https://doi.org/10.1093/oxfordjournals.molbev.a025888",
+       "authors": "Ziheng Yang, Rasmus Nielsen, and Masami Hasegawa",
+       "year": "1998",
+       "shows": "Yang, Nielsen and Hasegawa fit amino-acid distance effects separately from transition bias and the overall nonsynonymous rate scale. On seven-primate codon data, their Grantham model improves fixed-tree likelihood over an equal-distance model."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the original question with the stated result in Equations (8), (11)–(12) and Table 4. The model comparison extends the proposed physicochemical weighting. These numerical comparisons concern fit on the given topology and alignments.",
+        "evidence": ["https://doi.org/10.1093/oxfordjournals.molbev.a040152", "https://doi.org/10.1093/oxfordjournals.molbev.a025888"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    }
+   ]
   }
  ],
  "lean4-phylo-gene-tree/yang1994-comparison": [
@@ -12754,7 +13413,161 @@
    "text": "Tillier's six-state model of correlated RNA base-pair substitution might be combined with Hidden Markov Models of stem and loop states, especially if the pairing of states can be represented in the Hidden Markov Model, and similarly for proteins.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Possible Future Extensions, p. 100"
+   "state": "partial",
+   "at": "Possible Future Extensions, p. 100",
+   "answer": "Published RNA grammars integrate over hidden nested pairings. Protein models infer local structure classes or allow contact-dependent substitutions given a fixed contact map. The joint hidden protein-contact model remains open here.",
+   "by": [
+    {
+     "relation": "partial_answer",
+     "scope": "The model conditions on a supplied reference contact map that is held fixed on the tree.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Assessing Site-Interdependent Phylogenetic Models of Sequence Evolution",
+       "url": "https://doi.org/10.1093/molbev/msl041",
+       "authors": "Nicolas Rodrigue, Hervé Philippe, and Nicolas Lartillot",
+       "year": "2006",
+       "shows": "A full-sequence CTMC makes amino-acid replacements depend on residues at spatial contacts, conditional on a fixed protein contact map across the tree."
+      }
+     ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/felsenstein1996.3-phylogenetic-structure",
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "The model conditions on a supplied reference contact map that is held fixed on the tree.",
+        "evidence": ["https://doi.org/10.1093/oxfordjournals.molbev.a025575", "https://doi.org/10.1093/molbev/msl041"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "The hidden chain infers local secondary-structure classes. Conditional on those classes, each column has its own emission likelihood.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Combining Protein Evolution and Secondary Structure",
+       "url": "https://doi.org/10.1093/oxfordjournals.molbev.a025627",
+       "authors": "Jeffrey L. Thorne, Nick Goldman, and David T. Jones",
+       "year": "1996",
+       "shows": "An HMM over hidden helix, sheet, and loop classes uses class-specific single-column phylogenetic likelihoods."
+      }
+     ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/felsenstein1996.3-phylogenetic-structure",
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "The hidden chain infers local secondary-structure classes. Conditional on those classes, each column has its own emission likelihood.",
+        "evidence": ["https://doi.org/10.1093/oxfordjournals.molbev.a025575", "https://doi.org/10.1093/oxfordjournals.molbev.a025627"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "The structure-integrated likelihood supports inference of coevolution parameters with the common nested structure unknown.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Evolutionary Analyses of Base-Pairing Interactions in DNA and RNA Secondary Structures",
+       "url": "https://doi.org/10.1093/molbev/msz243",
+       "authors": "Michael Golden, Benjamin Murrell, Darren Martin, Oliver G. Pybus, and Jotun Hein",
+       "year": "2020",
+       "shows": "The structure-integrated likelihood sums tree-likelihood products against the Knudsen–Hein grammar prior in cubic time in alignment length for the inside pass. The joint procedure estimates coevolution parameters with secondary structure unknown."
+      }
+     ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/felsenstein1996.3-phylogenetic-structure",
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "The structure-integrated likelihood supports inference of coevolution parameters with the common nested structure unknown.",
+        "evidence": ["https://doi.org/10.1093/oxfordjournals.molbev.a025575", "https://doi.org/10.1093/molbev/msz243"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "This evaluates the likelihood while the nested pairing is unknown. The published implementation uses sixteen pair states.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "RNA secondary structure prediction using stochastic context-free grammars and evolutionary history",
+       "url": "https://doi.org/10.1093/bioinformatics/15.6.446",
+       "authors": "Bjarne Knudsen and Jotun Hein",
+       "year": "1999",
+       "shows": "A grammar on nested pairings and unpaired positions uses a four-state pruning likelihood for loop emissions and a sixteen-state joint pruning likelihood for stem-pair emissions. The alignment likelihood sums over hidden structures."
+      }
+     ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/felsenstein1996.3-phylogenetic-structure",
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "This evaluates the likelihood while the nested pairing is unknown. The published implementation uses sixteen pair states.",
+        "evidence": ["https://doi.org/10.1093/oxfordjournals.molbev.a025575", "https://doi.org/10.1093/bioinformatics/15.6.446"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "extension",
+     "scope": "The six-state pruning likelihood can supply the paired emission in the Knudsen–Hein recursion. This specialization follows from the two models. Knudsen and Hein report the sixteen-state implementation.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Neighbor Joining and Maximum Likelihood with RNA Sequences: Addressing the Interdependence of Sites",
+       "url": "https://doi.org/10.1093/oxfordjournals.molbev.a040195",
+       "authors": "Elisabeth R. M. Tillier and Richard A. Collins",
+       "year": "1995",
+       "shows": "The stationary double-stranded substitution process has six oriented nucleotide-pair states. In the original application the pairing is given."
+      }
+     ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/felsenstein1996.3-phylogenetic-structure",
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "The six-state pruning likelihood can supply the paired emission in the Knudsen–Hein recursion. This specialization follows from the two models. Knudsen and Hein report the sixteen-state implementation.",
+        "evidence": ["https://doi.org/10.1093/oxfordjournals.molbev.a025575", "https://doi.org/10.1093/oxfordjournals.molbev.a040195", "https://doi.org/10.1093/bioinformatics/15.6.446"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "felsenstein1996.4",
@@ -12890,7 +13703,134 @@
    "text": "Extend the distances to other state spaces (2-state purine/pyrimidine, 16 dinucleotide states, 20 amino acids, 61 codons), which the authors expect may be preferable for more diverged sequences.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Discussion, p. 411"
+   "state": "solved",
+   "at": "Discussion, p. 411",
+   "answer": "The finite-state inverse-rate transform covers two-state purine/pyrimidine, 16-state first-two-codon-position, 20 amino-acid and 61 sense-codon spaces under the stated reversible model and known rate law.",
+   "by": [
+    {
+     "relation": "resolution",
+     "scope": "This covers the four requested state spaces. Finite spectral inversion requires eigenvalues in the rate transform’s range. For a separate mean-one variable class, the per-site count includes its variable-site fraction.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "A basic limitation on inferring phylogenies by pairwise sequence comparisons",
+       "url": "https://doi.org/10.1016/j.jtbi.2008.10.010",
+       "authors": "Steel",
+       "year": "2009",
+       "shows": "The paper explicitly states the transformation and its consistency for arbitrary finite state count $r$ under a known rate distribution. It identifies a limitation when the gamma shape is unknown."
+      },
+      {
+       "title": "General time-reversible distances with unequal rates across sites: mixing gamma and inverse Gaussian distributions with invariant sites",
+       "url": "https://doi.org/10.1006/mpev.1997.0452",
+       "authors": "Waddell, Steel",
+       "year": "1997",
+       "shows": "The inverse-function argument uses a spectral decomposition and a weighted trace. The paper gives the constant-rate, gamma, inverse Gaussian and invariant-mixture formulas."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "This covers the four requested state spaces. Finite spectral inversion requires eigenvalues in the rate transform’s range. For a separate mean-one variable class, the per-site count includes its variable-site fraction.",
+        "evidence": ["https://doi.org/10.1006/mpev.1997.0452", "https://doi.org/10.1016/j.jtbi.2008.10.010"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "extension",
+     "scope": "This is an empirical application on reduced amino-acid spaces. The model checks and spectrum matter for candidate groupings.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "On Reduced Amino Acid Alphabets for Phylogenetic Inference",
+       "url": "https://doi.org/10.1093/molbev/msm144",
+       "authors": "Edward Susko and Andrew J. Roger",
+       "year": "2007",
+       "shows": "The paper describes the gamma inversion for amino-acid or grouped pair frequencies and uses the resulting GTR distances for its amino-acid bins."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "This is an empirical application on reduced amino-acid spaces. The model checks and spectrum matter for candidate groupings.",
+        "evidence": ["https://doi.org/10.1006/mpev.1997.0452", "https://doi.org/10.1093/molbev/msm144"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "extension",
+     "scope": "The discussion distinguishes applicability of the model formula from estimation precision.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Estimation of evolutionary distances under stationary and nonstationary models of nucleotide substitution",
+       "url": "https://doi.org/10.1073/pnas.95.11.5899",
+       "authors": "Xun Gu and Wen-Hsiung Li",
+       "year": "1998",
+       "shows": "The authors explicitly discuss extending the stationary reversible and rate-variable distances to 20 and 61 states and distinguish algebraic applicability from finite-sample precision."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "The discussion distinguishes applicability of the model formula from estimation precision.",
+        "evidence": ["https://doi.org/10.1006/mpev.1997.0452", "https://doi.org/10.1073/pnas.95.11.5899"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "extension",
+     "scope": "The rate-sum conditions characterize when recoding a homogeneous chain gives the stated Markov model.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Statistical tests to identify appropriate types of nucleotide sequence recoding in molecular phylogenetics",
+       "url": "https://doi.org/10.1186/1471-2105-15-S2-S8",
+       "authors": "Victor A. Vera-Ruiz, Kwok W. Lau, John Robinson, and Lars S. Jermiin",
+       "year": "2014",
+       "shows": "Rate sums across groups characterize when a homogeneous four-state Markov model passes to a Markov model after recoding, including the purine/pyrimidine partition."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "The rate-sum conditions characterize when recoding a homogeneous chain gives the stated Markov model.",
+        "evidence": ["https://doi.org/10.1006/mpev.1997.0452", "https://doi.org/10.1186/1471-2105-15-S2-S8"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "waddell1997-timereversible.5",
@@ -13315,6 +14255,15 @@
    "kind": "theoretical",
    "tag": "direction",
    "at": "Results and Discussion, pp. 706–707"
+  }
+ ],
+ "lean4-phylo-gene-tree/nakhleh2002-clock": [
+  {
+   "id": "nakhleh2002-clock.1",
+   "text": "For a matrix $d$ of estimated pairwise distances and an ultrametric matrix $U$ on the same taxa, the stretch is $\\mathrm{Stretch}_d(U) = \\max_{i,j} \\max\\{d_{ij}/U_{ij}, U_{ij}/d_{ij}\\}$, and the deviation of a dataset from a strong molecular clock is the stretch of the model tree. The minimum stretch over all ultrametric matrices, and over ultrametric height assignments on a fixed tree, can be computed in $O(n^2)$ time, but the standard estimates used by systematists (maximum parsimony or maximum likelihood branch lengths on the model tree with midpoint rooting) can return values that no assignment of heights realizes and can be far from the true stretch. Can the deviation of a dataset from the molecular clock be estimated accurately under existing stochastic models of sequence evolution, or is accurate estimation beyond what these models allow?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 7 (Conclusions), PDF p. 11"
   }
  ],
  "lean4-phylo-gene-tree/susko2003": [
@@ -15411,10 +16360,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Replayed the pinned library and Palomar build and independently checked all 141 library and Solution declarations, including the 10 listed Solution targets, against Lean’s three standard axioms. The targets concern the stated mutation and drift family, its commutator obstruction and the Krylov inclusion.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/97211d5ac8a9b4d19401bcd37de0489770d517a8/answers/packages/schrempf2019.4-pomo-lie-obstruction/lean", "https://github.com/vltanh/phylogenetics-open-questions/actions/runs/46281442745"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the forbidden two-step commutator entry including population size two, the proportional-rate line, and the Krylov column and product-extraction identities.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/97211d5ac8a9b4d19401bcd37de0489770d517a8/answers/packages/schrempf2019.4-pomo-lie-obstruction", "https://github.com/vltanh/phylogenetics-open-questions/pull/11"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -16357,7 +17332,101 @@
    "text": "Modify the nominating function $q_{ij}$ so that the chain preferentially nominates trees of larger posterior probability (for instance weighting NNI neighbours by parsimony tree length or by an approximate conditional log probability), to speed convergence and reduce computation.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Discussion, pp. 722–723"
+   "state": "partial",
+   "at": "Discussion, pp. 722–723",
+   "answer": "Published guided moves weight unrooted NNI, rooted time-tree, SPR and TBR proposals. The ranked-history proposal admits the same weighting with an explicit Hastings correction. Its speed on the original ranked-history state space remains to be tested.",
+   "by": [
+    {
+     "relation": "partial_answer",
+     "scope": "On the four simulated data sets, the parsimony proposal’s added cost outweighed its cycle-visit efficiency gain. The split-frequency version improved time-adjusted efficiency. The tests use Meyer’s unrooted proposals.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Adaptive Tree Proposals for Bayesian Phylogenetic Inference",
+       "url": "https://doi.org/10.1093/sysbio/syab004",
+       "authors": "X Meyer",
+       "year": "2021",
+       "shows": "Meyer’s G-stNNI weights unrooted NNI alternatives by a transformation of Fitch scores. A-stNNI uses split frequencies. Both compute the forward and reverse proposal probabilities."
+      }
+     ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/yang1997-bayesian.1-guided-tree-proposals",
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "On the four simulated data sets, the parsimony proposal’s added cost outweighed its cycle-visit efficiency gain. The split-frequency version improved time-adjusted efficiency. The tests use Meyer’s unrooted proposals.",
+        "evidence": ["https://doi.org/10.1093/oxfordjournals.molbev.a025811", "https://doi.org/10.1093/sysbio/syab004", "https://bitbucket.org/XavMeyer/coevrj/src/fa1355af4c28123bcf06fdb0bc43c90595beca45/src/Utils/MolecularEvolution/TreeReconstruction/Move/GuidedSTNNI.cpp"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "extension",
+     "scope": "The timing comparison concerns the reported mixtures and alignments.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Using Parsimony-Guided Tree Proposals to Accelerate Convergence in Bayesian Phylogenetic Inference",
+       "url": "https://doi.org/10.1093/sysbio/syaa002",
+       "authors": "Chi Zhang, John P. Huelsenbeck and Fredrik Ronquist",
+       "year": "2020",
+       "shows": "Zhang et al. score candidate regraft positions and calculate the forward and reverse normalizers for guided moves. They evaluate SPR and TBR proposal mixtures on selected empirical alignments."
+      }
+     ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/yang1997-bayesian.1-guided-tree-proposals",
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "The timing comparison concerns the reported mixtures and alignments.",
+        "evidence": ["https://doi.org/10.1093/oxfordjournals.molbev.a025811", "https://doi.org/10.1093/sysbio/syaa002"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "extension",
+     "scope": "The normalized reverse-to-forward ratio preserves the stated time-tree target. The operators and state space differ from Yang and Rannala’s ranked-history NNI.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Guided Tree Topology Proposals for Bayesian Phylogenetic Inference",
+       "url": "https://doi.org/10.1093/sysbio/syr074",
+       "authors": "Höhna, Drummond",
+       "year": "2012",
+       "shows": "Höhna and Drummond estimate conditional clade probabilities and use them to weight rooted subtree proposals that keep node heights fixed."
+      }
+     ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/yang1997-bayesian.1-guided-tree-proposals",
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "The normalized reverse-to-forward ratio preserves the stated time-tree target. The operators and state space differ from Yang and Rannala’s ranked-history NNI.",
+        "evidence": ["https://doi.org/10.1093/oxfordjournals.molbev.a025811", "https://doi.org/10.1093/sysbio/syr074"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "yang1997-bayesian.2",
@@ -18273,10 +19342,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Rebuilt the pinned project and audited 264 declarations including 18 Solution targets for standard axioms only. The finite-check suite passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/8377f044af3e6658b1907d6be5bb03049f197584/answers/packages/holder2008.1-loss-threshold-dichotomy/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the odd-path subdivision and dominating cover, the edge-marker clades, cyclic dilution and strict support gap. The complexity argument uses an explicitly supplied finite binary posterior.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/a5977a24017bf09442501bd9248efa6a3174f533/answers/packages/holder2008.1-loss-threshold-dichotomy", "https://github.com/vltanh/phylogenetics-open-questions/pull/26"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -18550,10 +19645,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Replayed the pinned library and Palomar build and checked 125 library and Solution declarations including 9 Solution targets against Lean’s three standard axioms. The targets concern finite split-system risk. The manuscript uses the standard split compatibility theorem to interpret the points as trees.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/45c21cccdcd8fc25caa902897a3ed5c2ca95e943/answers/packages/huggins2011.1-nonbinary-bayes-estimator/lean", "https://github.com/vltanh/phylogenetics-open-questions/actions/runs/46272392253"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked all 236 compatible six-label topologies, the 39 risk pairs, the two frontier crossings and the strict unique unresolved target and risk gap at the stated parameter.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/45c21cccdcd8fc25caa902897a3ed5c2ca95e943/answers/packages/huggins2011.1-nonbinary-bayes-estimator", "https://github.com/vltanh/phylogenetics-open-questions/pull/14"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -21213,7 +22334,127 @@
    "text": "Develop solid statistical tests, complementing the visual likelihood-mapping tool, that give evidence for the significance of clusters or for a deviation from tree-likeness.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Discussion, p. 6818"
+   "state": "solved",
+   "at": "Discussion, p. 6818",
+   "answer": "Published tests assess relationships among four given groups, local sequence support for a resolved branch, and whether per-quartet gene-tree counts fit any species-tree resolution under the multispecies coalescent.",
+   "by": [
+    {
+     "relation": "resolution",
+     "scope": "This is a per-quartet model-fit test. The calibration accounts for the model geometry near the polytomy, and Holm–Bonferroni applies over quartet hypotheses. The method does not test counts of likelihood-map regions.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Gene Tree Discord, Simplex Plots, and Statistical Tests under the Coalescent",
+       "url": "https://doi.org/10.1093/sysbio/syab008",
+       "authors": "Allman, Mitchell, Rhodes",
+       "year": "2022",
+       "shows": "The MSC-T1 and MSC-T3 hypotheses describe the gene-tree quartet distributions compatible with a specified species resolution or any resolution, respectively. The authors flag the singularity at the centroid, use the Mitchell et al. calibration, and apply Holm–Bonferroni across overlapping quartets."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "This is a per-quartet model-fit test. The calibration accounts for the model geometry near the polytomy, and Holm–Bonferroni applies over quartet hypotheses. The method does not test counts of likelihood-map regions.",
+        "evidence": ["https://doi.org/10.1073/pnas.94.13.6815", "https://doi.org/10.1093/sysbio/syab008"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "resolution",
+     "scope": "This is the cluster-relationship significance test cited by Strimmer and von Haeseler. It assumes monophyly of the selected groups and compares their relationships, including a joint equality null.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Four-cluster analysis: a simple method to test phylogenetic hypotheses",
+       "url": "https://doi.org/10.1093/oxfordjournals.molbev.a040185",
+       "authors": "Andrey Rzhetsky, Sudhir Kumar and Masatoshi Nei",
+       "year": "1995",
+       "shows": "Reference 18 in Strimmer and von Haeseler compares the ordinary least-squares minimum-evolution scores of the three relationships among specified monophyletic groups. The variance and covariance formulas account for dependence of the intertaxon distances used in those contrasts."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "This is the cluster-relationship significance test cited by Strimmer and von Haeseler. It assumes monophyly of the selected groups and compares their relationships, including a joint equality null.",
+        "evidence": ["https://doi.org/10.1073/pnas.94.13.6815", "https://doi.org/10.1093/oxfordjournals.molbev.a040185"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "resolution",
+     "scope": "The sequence likelihood-ratio test compares a collapsed branch with the three local resolutions. The fixed-resolution asymptotic reference law mixes a point mass at zero with a one-degree-of-freedom chi-squared law in equal weights. Bonferroni accounts for selecting among the three resolutions.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Approximate Likelihood-Ratio Test for Branches: A Fast, Accurate, and Powerful Alternative",
+       "url": "https://doi.org/10.1080/10635150600755453",
+       "authors": "Anisimova, Gascuel",
+       "year": "2006",
+       "shows": "Anisimova and Gascuel derive an asymptotic boundary calibration for comparing the collapsed branch with local resolutions. Their implemented approximate test instead compares the two best resolved arrangements. Simulations with 4, 12 and 100 taxa assess accuracy and power against nonparametric bootstrap support."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "The sequence likelihood-ratio test compares a collapsed branch with the three local resolutions. The fixed-resolution asymptotic reference law mixes a point mass at zero with a one-degree-of-freedom chi-squared law in equal weights. Bonferroni accounts for selecting among the three resolutions.",
+        "evidence": ["https://doi.org/10.1073/pnas.94.13.6815", "https://doi.org/10.1080/10635150600755453"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "extension",
+     "scope": "The calibration concerns the coalescent polytomy null and assumes independent gene-tree draws. Within-gene averaging addresses the shared origin of multiple quartet observations.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Testing for Polytomies in Phylogenetic Species Trees Using Quartet Frequencies",
+       "url": "https://doi.org/10.3390/genes9030132",
+       "authors": "Sayyari, Mirarab",
+       "year": "2018",
+       "shows": "At a species-tree polytomy the three resolved gene-tree quartets have equal probabilities under the multispecies coalescent. The test uses a Pearson statistic for one fixed quartet across independently sampled gene trees. For a branch with several surrounding quartets the authors average their frequencies within each gene tree."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "The calibration concerns the coalescent polytomy null and assumes independent gene-tree draws. Within-gene averaging addresses the shared origin of multiple quartet observations.",
+        "evidence": ["https://doi.org/10.1073/pnas.94.13.6815", "https://doi.org/10.3390/genes9030132"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "strimmer1997.3",
@@ -21273,10 +22514,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Replayed the pinned library and Palomar build and checked 83 library and Solution declarations including 6 Solution targets against Lean’s three standard axioms. The targets concern finite conditional-corner averaging, compatibility and parameter faces.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/45c21cccdcd8fc25caa902897a3ed5c2ca95e943/answers/packages/tuffley1997.1-multistate-likelihood-maximizers/variants/tuffley1997.1-likelihood-maximizer-faces/lean", "https://github.com/vltanh/phylogenetics-open-questions/actions/runs/46272392253"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the finite graph corner-averaging argument, endpoint compatibility criterion, closed maximizer faces and deficit expression. The manuscript supplies the Markov and parsimony interpretations.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/45c21cccdcd8fc25caa902897a3ed5c2ca95e943/answers/packages/tuffley1997.1-multistate-likelihood-maximizers/variants/tuffley1997.1-likelihood-maximizer-faces", "https://github.com/vltanh/phylogenetics-open-questions/pull/14"],
+        "independent": true,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -21341,10 +22608,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Rebuilt the pinned Lean package and checked axioms for 80 declarations including 5 Solution targets. The finite check suite passed. Lean covers finite cut systems. The manuscript uses the Markov-reset and tree-parsimony correspondence.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/eb710f75fbfad796614ba9921e219db171707b76/answers/packages/tuffley1997.1-multistate-likelihood-maximizers/variants/tuffley1997.1-likelihood-maximizers/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked partition refinement, observed-component monotonicity, the exact interval of positive Bernoulli support and the equality criterion for the weighted deficit, including labeled parallel edges and unobserved components.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/eb710f75fbfad796614ba9921e219db171707b76/answers/packages/tuffley1997.1-multistate-likelihood-maximizers/variants/tuffley1997.1-likelihood-maximizers", "https://github.com/vltanh/phylogenetics-open-questions/pull/23"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -21910,10 +23203,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Rebuilt the pinned Lean package and checked axioms for 888 declarations including 9 Solution targets. The finite check suite also passed. Lean covers the projection, extension and threshold results. The complexity consequences use classical hardness and the manuscript’s runtime analysis.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/45c21cccdcd8fc25caa902897a3ed5c2ca95e943/answers/packages/dcm2.2-bounded-degree-parsimony/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked exhaustive trichotomy refinements, ancestral extensions and Fitch messages, the clause offsets and the all-budget equivalence. Mixed cherries give identity messages, leaving independent minima at radius three in the reduction family. At radius four the same family encodes MAX-2SAT.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/45c21cccdcd8fc25caa902897a3ed5c2ca95e943/answers/packages/dcm2.2-bounded-degree-parsimony", "https://github.com/vltanh/phylogenetics-open-questions/pull/22"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -21978,10 +23297,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Rebuilt the pinned project and audited 566 declarations including 10 Solution targets for standard axioms only. The finite-check suite passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/8377f044af3e6658b1907d6be5bb03049f197584/answers/packages/dcm2.2-bounded-degree-parsimony/variants/dcm2.2-binary-degree-four-refinement/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the Fitch port tables, exact score deficit and independent-set extraction. The library covers the explicit degree-four reduction. Classical Fitch equivalence and the complexity consequences use cited background.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/a5977a24017bf09442501bd9248efa6a3174f533/answers/packages/dcm2.2-bounded-degree-parsimony/variants/dcm2.2-binary-degree-four-refinement", "https://github.com/vltanh/phylogenetics-open-questions/pull/26"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -22251,6 +23596,161 @@
    "at": "Section 4 (Discussion), p. 91"
   }
  ],
+ "lean4-phylo-gene-tree/moret2002-software": [
+  {
+   "id": "moret2002-software.1",
+   "text": "Base the optimization criteria of phylogenetic reconstruction on more realistic models of evolution, so that solving these optimization problems yields trees closer to the true tree; the paper names this as one of the areas in which software for the Tree of Life and whole-genome data needs entirely new approaches.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Introduction, p. 2 (PDF p. 1); closing section, p. 10 (PDF p. 9)"
+  },
+  {
+   "id": "moret2002-software.2",
+   "text": "Design polynomial-time algorithmic approaches to the NP-hard maximum parsimony and maximum likelihood phylogeny problems that obtain optimal or nearly optimal solutions on typical real instances by exploiting their natural structure, even if they are not exact on all instances, and that scale gracefully to very large datasets (the Tree of Life, more than a million organisms). Exact algorithms must take exponential time on some instances unless P = NP, and disk-covering methods (DCMs) are one such approach, still in their infancy.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Introduction, p. 2 (PDF p. 1); closing section, p. 10 (PDF p. 9)"
+  },
+  {
+   "id": "moret2002-software.3",
+   "text": "Write phylogenetic software that scales gracefully from a laptop to a massively parallel machine, using message passing for decomposable tasks (such as scoring many trees independently) and shared-memory parallelism for complex combinatorial optimization tasks (such as scoring one tree under gene-order parsimony, which is NP-hard, or searching tree space by branch-and-bound).",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Introduction, p. 2 (PDF p. 1); Whole genomes: models and algorithm engineering (Scalability), pp. 9-10 (PDF pp. 8-9)"
+  },
+  {
+   "id": "moret2002-software.4",
+   "text": "Build data analysis and visualization tools for phylogenetics that let biologists explore the space of optimal and near-optimal trees, intervene in the optimization by adding fixed constraints, and interact with very large databases of previously computed trees.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Introduction, p. 3 (PDF p. 2)"
+  },
+  {
+   "id": "moret2002-software.5",
+   "text": "Conjecture: maximum likelihood phylogeny reconstruction (finding the tree and model parameters that maximize the probability of the observed sequences under a stochastic model of evolution) is NP-hard, as maximum parsimony is.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Reconstruction data and methods (Current methods), p. 5 (PDF p. 4)"
+  },
+  {
+   "id": "moret2002-software.6",
+   "text": "Does the advantage in topological accuracy over neighbor joining (NJ) grow with the number of taxa for the disk-covering method DCM-NJ+MP (NJ on subsets of bounded evolutionary diameter, tree selected by maximum parsimony), as the experiments suggest, and does it also hold for HGT+FP (Harmonic Greedy Triplets plus Four Point) and for DCM-NJ+SQS (tree selected by short quartet support), which do not reliably outperform NJ?",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Improving reconstruction algorithms for biomolecular sequences (Simulation study results), p. 6 (PDF p. 5)"
+  }
+ ],
+ "lean4-phylo-gene-tree/moret2002-challenge": [
+  {
+   "id": "moret2002-challenge.1",
+   "text": "Develop phylogeny reconstruction that uses biomolecular sequence data and genome rearrangement (gene-order) data together, exploiting their different rates of evolution (notably in chloroplast and mitochondrial genomes) to improve topological accuracy over either kind of data alone.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 8.2 (Data for Phylogeny Reconstruction), p. 165 (PDF p. 3)"
+  },
+  {
+   "id": "moret2002-challenge.2",
+   "text": "Are the best distance-based phylogeny reconstruction methods (such as neighbor joining) less topologically accurate than the better heuristics for maximum parsimony and maximum likelihood on large trees with high rates of evolution? The experimental evidence for this is not yet definitive.",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Section 8.2.1 (Phylogenetic Reconstruction Methods), p. 167 (PDF p. 5)"
+  },
+  {
+   "id": "moret2002-challenge.3",
+   "text": "Develop efficient exact algorithms for the NP-hard optimization problems of maximum parsimony and maximum likelihood phylogeny reconstruction, using algorithm engineering to exploit the bounded range of real data (bounded lengths of available DNA sequences, bounded numbers of genes in mitochondrial and chloroplast genomes).",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 8.3.1 (Designing for Speed), p. 167 (PDF p. 5)"
+  },
+  {
+   "id": "moret2002-challenge.4",
+   "text": "Design approximation algorithms and heuristics for phylogeny reconstruction whose goal is topological accuracy (recovering the edges of the true tree) rather than closeness to the optimum of a parsimony or likelihood criterion, which has little direct biological significance; quartet-based methods, the ones most closely oriented toward this goal, produce much poorer trees than neighbor joining.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 8.3.2 (Designing for Accuracy), p. 167 (PDF p. 5)"
+  },
+  {
+   "id": "moret2002-challenge.5",
+   "text": "For phylogeny reconstruction methods that are statistically consistent under a model of evolution (they recover the true tree with probability tending to 1 as the amount of data, such as sequence length, tends to infinity), evaluate experimentally and bound theoretically the rate of convergence, that is, the amount of data needed to recover the true tree with high probability, since real sequences and gene orders are of bounded length.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 8.3.3 (Performance Evaluation), p. 168 (PDF p. 6)"
+  },
+  {
+   "id": "moret2002-challenge.6",
+   "text": "How should simulation studies of phylogeny reconstruction methods be designed under the parameter-rich models of evolution that biologists favor: which parameters to vary, and how, so that accuracy, convergence rate and running time are assessed reliably while the total computation stays manageable?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Introduction, p. 164 (PDF p. 2); Section 8.3.3 (Performance Evaluation), p. 168 (PDF p. 6)"
+  },
+  {
+   "id": "moret2002-challenge.7",
+   "text": "Replace the enumeration of all $(2n-5)!!$ tree topologies in breakpoint phylogeny reconstruction (BPAnalysis and GRAPPA) by a real search strategy that reduces the computation by an enormous factor, so that datasets of 20 or more genomes become tractable.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 8.4.3 (A Partial Assessment), p. 172 (PDF p. 10)"
+  },
+  {
+   "id": "moret2002-challenge.8",
+   "text": "Conjecture: gene-order data carries significant phylogenetic information, and inversions are the main mechanism of gene-order rearrangement (in chloroplast genomes such as those of the Campanulaceae).",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Section 8.4.3 (A Partial Assessment), p. 172 (PDF p. 10)"
+  },
+  {
+   "id": "moret2002-challenge.9",
+   "text": "Refine the optimality criteria used in phylogeny reconstruction (such as parsimony and likelihood scores) so that solutions that deviate slightly from the optimum do not degrade significantly in quality as perceived by a biologist.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 8.6 (Observations and Conclusions), p. 177 (PDF p. 15)"
+  }
+ ],
+ "lean4-phylo-gene-tree/nakhleh2002-accuracy": [
+  {
+   "id": "nakhleh2002-accuracy.1",
+   "text": "Conjecture: for fast reconstruction methods (neighbor joining, Weighbor, greedy parsimony and DCM-NJ+MP) on random birth-death model trees deviated from ultrametricity, with sequences evolved under the Kimura 2-parameter+Gamma model, the sequence length needed to reach a fixed topological accuracy (one minus the normalized Robinson-Foulds rate), as a function of the number of taxa $n$, grows supralinearly, possibly exponentially, once the required accuracy is raised above the 70% and 85% levels that the study could measure.",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Section 5.2 (Sequence-Length Requirements), PDF p. 7"
+  },
+  {
+   "id": "nakhleh2002-accuracy.2",
+   "text": "On the same random birth-death model trees, neighbor joining, greedy parsimony and DCM-NJ+MP have lower error rates on sequences evolved under the Jukes-Cantor model (with Jukes-Cantor distance correction) than on sequences evolved under the Kimura 2-parameter+Gamma model (with K2P+Gamma distance correction). Why? Identify the features of the K2P+Gamma model that account for the loss of accuracy; for Weighbor, which is optimized for the Jukes-Cantor model, the difference is expected.",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Section 5.4 (The Influence of the Model of Sequence Evolution), PDF p. 10"
+  },
+  {
+   "id": "nakhleh2002-accuracy.3",
+   "text": "Is there a partial maximum parsimony search, more thorough than greedy parsimony (which adds the taxa in one random order with no branch swapping), whose running time grows at most quadratically in the number of taxa, and which might reconstruct trees more accurately than DCM-NJ+MP? (DCM-NJ+MP builds, for each of several distance thresholds, a tree by the Disk-Covering Method with neighbor joining on the subproblems, refines it to a binary tree, and returns the tree with the best parsimony score.)",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 6 (Conclusion), PDF p. 11"
+  },
+  {
+   "id": "nakhleh2002-accuracy.4",
+   "text": "Evaluate DCM-Weighbor+MP, the variant of DCM-NJ+MP that builds the trees on the disk-covering subproblems with Weighbor (weighted neighbor joining) instead of neighbor joining and then selects the tree with the best parsimony score: is its gain in accuracy worth its running time, compared with DCM-NJ+MP and with Weighbor?",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 6 (Conclusion), PDF p. 11"
+  },
+  {
+   "id": "nakhleh2002-accuracy.5",
+   "text": "Give quantitative bounds on the topological accuracy that any phylogenetic reconstruction method, not only the methods studied, can achieve, as a function of model parameters such as the number of taxa, the diameter of the model tree (rate of evolution), the sequence length and the model of sequence evolution.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 6 (Conclusion), PDF p. 11"
+  }
+ ],
+ "lean4-phylo-gene-tree/ganapathy2003": [
+  {
+   "id": "ganapathy2003.1",
+   "text": "The $p$-ECR ($p$-edge-contract-and-refine) move contracts $p$ edges of a binary tree and refines the resulting unresolved nodes into a binary tree. For a tree on $n$ leaves, the 2-ECR neighborhood has $\\Theta(n^2)$ trees, shares only $O(n)$ trees with the TBR neighborhood, and contains every tree within two NNI moves. Is hill-climbing search for maximum parsimony that uses 2-ECR moves together with TBR and/or NNI moves more effective at exploring tree space (reaching better local optima) than search with TBR moves alone? The paper's contribution is theoretical, and it does not test this.",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Abstract, PDF p. 1"
+  }
+ ],
  "lean4-phylo-gene-tree/rec-i-dcm3": [
   {
    "id": "rec-i-dcm3.1",
@@ -22334,6 +23834,248 @@
    "kind": "experimental",
    "tag": "direction",
    "at": "Discussion, p. 227"
+  }
+ ],
+ "lean4-phylo-gene-tree/warnow2005": [
+  {
+   "id": "warnow2005.1",
+   "text": "Disk-covering methods (DCMs) decompose a set of taxa into overlapping subsets, using a triangulated graph on the taxa (a threshold graph of the distance matrix or the short subtree graph of a guide tree), build a tree on each subset with a base method, merge the subtrees with the Strict Consensus Merger, and refine the merged tree. Design DCMs that improve further on the current DCMs for boosting heuristic searches for maximum parsimony (such as Recursive-Iterative-DCM3) and for boosting neighbor joining (such as DCM1-NJ+MP).",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 1.1 (Introduction), p. 1-2 (PDF p. 2)"
+  },
+  {
+   "id": "warnow2005.2",
+   "text": "Disk-covering methods (DCMs) decompose a set of taxa into overlapping subsets, using a triangulated graph on the taxa (a threshold graph of the distance matrix or the short subtree graph of a guide tree), build a tree on each subset with a base method, merge the subtrees with the Strict Consensus Merger, and refine the merged tree. Design DCMs for other base methods, in particular heuristics for maximum likelihood and for phylogenetic multiple sequence alignment.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 1.1 (Introduction), p. 1-2 (PDF p. 2), and Section 1.8 (Related work and conclusions), p. 1-21 (PDF p. 21)"
+  },
+  {
+   "id": "warnow2005.3",
+   "text": "The maximum parsimony problem asks, for a set of aligned sequences, for a tree whose leaves are the sequences and whose internal nodes are labelled by sequences, minimizing the total Hamming distance over its edges; it is NP-hard and is solved on large datasets by heuristic searches. Find lower bounds on the optimal parsimony score good enough to assess how far the score found by a heuristic search is from optimal.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 1.2.3 (Maximum parsimony), p. 1-5 (PDF p. 5)"
+  },
+  {
+   "id": "warnow2005.4",
+   "text": "The optimal tree refinement problem asks, given a tree that is not fully resolved (such as the output of the Strict Consensus Merger) and the input data, for a binary refinement of the tree that optimizes a criterion such as maximum parsimony among all its refinements; under maximum parsimony it is NP-hard. Develop algorithms for optimal tree refinement under maximum parsimony that are both effective and fast.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 1.3.4 (Phase III: Refining trees), p. 1-8 (PDF p. 8)"
+  },
+  {
+   "id": "warnow2005.5",
+   "text": "In a threshold-graph decomposition, the threshold graph $TG(d, q)$ has the taxa as vertices and joins two taxa when their distance $d_{ij}$ is at most $q$; it is triangulated and decomposed into overlapping subsets (its maximal cliques, or a clique separator together with each component). If $q$ is too small the graph is disconnected and the tree on all taxa cannot be recovered from the subtrees; if $q$ is too large the subproblems are almost as large and as divergent as the full dataset. How should the threshold $q$ be chosen?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 1.5.3 (Considerations in design strategies), p. 1-13 (PDF p. 13)"
+  },
+  {
+   "id": "warnow2005.6",
+   "text": "$DCM1_{NJ}+MP$ builds, for each of several distance thresholds $q$, a tree by computing neighbor-joining trees on the maximal cliques of the triangulated threshold graph $TG(d, q)$ and merging them with the Strict Consensus Merger, and returns the tree with the best maximum parsimony score. Is $DCM1_{NJ}+MP$ statistically consistent under the General Markov model? Since maximum parsimony is not statistically consistent, the author expects that it is not even provably so (and it is not absolute fast converging).",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 1.7.4 (Experimental Results), p. 1-20 (PDF p. 20)"
+  },
+  {
+   "id": "warnow2005.7",
+   "text": "In the second phase of $DCM1_{NJ}$, one tree is selected among the trees built for the different thresholds. Why does selecting the tree by maximum parsimony, which is not statistically consistent, give more accurate trees in simulation than selecting it by the Short Quartet Support criterion, which makes $DCM1_{NJ}+SQS$ absolute fast converging? The author suggests the cause lies in SQS being quartet-based, since quartet-based methods are empirically less accurate than methods that compute trees from all the data.",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Section 1.7.4 (Experimental Results), p. 1-20 (PDF p. 20)"
+  },
+  {
+   "id": "warnow2005.8",
+   "text": "The breakpoint phylogeny and inversion phylogeny problems ask, for genomes given as gene orders, for a tree with genomes at its internal nodes minimizing the total breakpoint or inversion distance over its edges; both are NP-hard. GRAPPA solves them by exhaustive search over trees, and DCMs remove its limit on the number of taxa, but it cannot efficiently analyze datasets whose underlying tree has very large edge lengths. Design methods that solve these optimization problems explicitly and remain efficient when the edge lengths are very large.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 1.8 (Related work and conclusions), p. 1-21 (PDF p. 21)"
+  },
+  {
+   "id": "warnow2005.9",
+   "text": "Investigate Compartmentalization (Mishler 1994) as a divide-and-conquer strategy for large-scale phylogeny reconstruction, alongside disk-covering methods.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 1.8 (Related work and conclusions), p. 1-21 (PDF p. 21)"
+  },
+  {
+   "id": "warnow2005.10",
+   "text": "Develop supertree methods that construct a tree on the full set of taxa from trees on arbitrarily defined overlapping subsets of the taxa, not only from the subsets produced by DCM decompositions, on which the Strict Consensus Merger has accuracy guarantees.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 1.8 (Related work and conclusions), p. 1-21 (PDF p. 21)"
+  }
+ ],
+ "lean4-phylo-gene-tree/linder2005": [
+  {
+   "id": "linder2005.1",
+   "text": "When sequences contain different numbers of imperfect repeats, current multiple sequence alignment methods cannot tell which repeats to align with which, and systematists either delete the repeats or align every copy of the repeats, estimate a phylogeny of the copies to hypothesize which are homologous, and use it to guide a hand alignment. Design a multiple sequence alignment algorithm that automates this process, at least partially.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 1.3.4 (Multiple Sequence Alignment), p. 1-12 (PDF p. 12)"
+  },
+  {
+   "id": "linder2005.2",
+   "text": "Develop accurate methods to decide whether datasets for several markers on the same organisms share one evolutionary history and can safely be concatenated into a combined phylogenetic analysis, taking into account lineage sorting and reticulate evolution, which most existing methods do not consider.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 1.3.5 (Phylogenetic reconstruction), p. 1-13 (PDF p. 13)"
+  },
+  {
+   "id": "linder2005.3",
+   "text": "Do Bayesian MCMC methods of phylogeny estimation perform well on large datasets, as they are reputed to? Settling this requires a way to evaluate the performance of these methods.",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Section 1.4.2 (Phylogenetic reconstruction on molecular sequences), p. 1-21 (PDF p. 21)"
+  },
+  {
+   "id": "linder2005.4",
+   "text": "Obtain better bounds on the optimal maximum parsimony and maximum likelihood scores of a dataset, so that one can tell how close to optimal the best tree found so far is and decide when a heuristic search can safely be stopped; convergence of such searches is hard to establish, and there are no well established techniques for deciding when a phylogenetic analysis has run long enough.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 1.4.2 (Phylogenetic reconstruction on molecular sequences), p. 1-21 (PDF p. 21)"
+  },
+  {
+   "id": "linder2005.5",
+   "text": "How well do heuristic searches for maximum parsimony perform, in the scores they reach and the time they take, on large datasets, especially datasets with more than a thousand sequences?",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Section 1.4.2 (Phylogenetic reconstruction on molecular sequences), p. 1-22 (PDF p. 22)"
+  },
+  {
+   "id": "linder2005.6",
+   "text": "Maximum parsimony is not statistically consistent even under simple models of DNA sequence evolution, yet in simulations on sufficiently large and biologically realistic model trees it performs well, sometimes better than statistically consistent methods such as neighbor joining and comparably to maximum likelihood. Explain mathematically why maximum parsimony performs as well as it does.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 1.4.2, Research questions for MP, p. 1-22 (PDF p. 22)"
+  },
+  {
+   "id": "linder2005.7",
+   "text": "Is finding the maximum likelihood tree NP-hard under the standard models of sequence evolution other than Jukes-Cantor, such as the Generalized Time Reversible model? It is conjectured to be.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 1.4.2, Maximum Likelihood, p. 1-23 (PDF p. 23)"
+  },
+  {
+   "id": "linder2005.8",
+   "text": "What is the computational complexity of computing the maximum likelihood score of a fixed tree, that is, of finding the model parameters (such as the edge substitution probabilities of the Jukes-Cantor model) that maximize the probability of the data? It is potentially NP-hard even for trees with four leaves, and current hill-climbing techniques may not find global optima.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 1.4.2, Research questions for ML, p. 1-23 (PDF p. 23)"
+  },
+  {
+   "id": "linder2005.9",
+   "text": "Find a fast way to compute a rigorous upper bound on the maximum likelihood score of a fixed tree (the probability of the data under the best parameter values), so that a heuristic search can discard trees whose bound is below the best score found so far without estimating their optimal parameters, and so speed up maximum likelihood searches in practice.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 1.4.2, Research questions for ML, p. 1-23 (PDF p. 23)"
+  },
+  {
+   "id": "linder2005.10",
+   "text": "For fixed phylogenetic trees $T_1$ and $T_2$ on the same set of sequences, decide whether $\\mathrm{score}_{ML}(T_1) > \\mathrm{score}_{ML}(T_2)$ rigorously and faster than computing either maximum likelihood score, so as to move through tree space faster with an empirical, not only theoretical, advantage.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 1.4.2, Research questions for ML, p. 1-23 (PDF p. 23)"
+  },
+  {
+   "id": "linder2005.11",
+   "text": "The integrated likelihood of a fixed tree $T$, $IL(T) = \\int \\Pr[S \\mid T, p]\\, dF(p \\mid T)$, the probability of the sequences $S$ integrated over the distribution of the model parameters $p$, is proportional to the posterior probability of $T$. Compute it exactly, or with bounded error by analytical techniques, so that the output of a Bayesian MCMC phylogeny method can be compared with the correct posterior distribution and its accuracy evaluated.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 1.4.2, Research questions for Bayesian MCMC methods, p. 1-25 (PDF p. 25)"
+  },
+  {
+   "id": "linder2005.12",
+   "text": "Determine, by techniques with a firm theoretical foundation rather than ad hoc ones, when a Bayesian MCMC phylogeny method has run long enough that its burn-in period is over and the sampling of trees can begin.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 1.4.2, Research questions for Bayesian MCMC methods, p. 1-25 (PDF p. 25)"
+  },
+  {
+   "id": "linder2005.13",
+   "text": "The Phylogenetic MSA problem asks for a tree leaf-labelled by the input sequences, with sequences at its internal nodes, minimizing the sum over the edges of the optimal pairwise alignment costs; it is NP-hard even on a fixed tree with simple affine gap penalties. How well do the implemented heuristics for the fixed-tree problem and for the search problem perform?",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Section 1.4.3 (Multiple Sequence Alignment (MSA)), p. 1-27 (PDF p. 27)"
+  },
+  {
+   "id": "linder2005.14",
+   "text": "Develop multiple sequence alignment methods, possibly estimating the alignment and the phylogeny simultaneously, that are appropriate for phylogenetic reconstruction, so that accurate trees can be obtained from unaligned sequences.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 1.4.3, Research questions for MSA, p. 1-27 (PDF p. 27)"
+  },
+  {
+   "id": "linder2005.15",
+   "text": "Develop stochastic models of sequence evolution, and simulators implementing them, that include the events that make multiple alignment necessary (gene duplications, insertions and deletions, inversions and transpositions) while keeping the flexibility of the standard DNA models, which do not enforce a molecular clock or constant rates across sites, so that alignment methods can be tested on simulated data.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 1.4.3, Research questions for MSA, p. 1-27 (PDF p. 27)"
+  },
+  {
+   "id": "linder2005.16",
+   "text": "Is the Phylogenetic MSA problem (find a tree and sequences at its internal nodes minimizing the total optimal pairwise alignment cost over the edges) the right optimization problem for obtaining accurate alignments and trees, or are better problems needed? This is to be tested in simulation under models that include insertions, deletions and other events that make alignment necessary.",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Section 1.4.3, Research questions for MSA, p. 1-27 (PDF p. 27)"
+  },
+  {
+   "id": "linder2005.17",
+   "text": "How can the set of best trees found during a phylogenetic analysis, which can run into the thousands for moderate datasets and possibly the millions for larger ones, be stored space-efficiently in a form to which consensus methods and other data mining techniques can be applied?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 1.4.4 (Special challenges involved in large-scale phylogenetics), p. 1-28 (PDF p. 28)"
+  },
+  {
+   "id": "linder2005.18",
+   "text": "Matrix Representation Parsimony (MRP) encodes each edge of each input tree as a partial binary character on the full taxon set and returns the maximum parsimony trees of the concatenated matrix; it recovers the supertree when the input trees are compatible. How do errors in the input trees affect the quality of the MRP supertree?",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Section 1.5.3 (Matrix Representation Parsimony), p. 1-30 (PDF p. 30)"
+  },
+  {
+   "id": "linder2005.19",
+   "text": "How well do supertree methods work on real data analyses, compared with each other and with supermatrix approaches, which concatenate the data matrices and code the entries of absent taxa as missing? The relative quality of supertree and supermatrix approaches is not yet known.",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Section 1.5.5 (Open problems), p. 1-30 (PDF p. 30)"
+  },
+  {
+   "id": "linder2005.20",
+   "text": "If current supertree methods cannot produce high quality supertrees, develop new supertree methods: first new optimization problems for supertree construction, then heuristics for them, since they are likely to be NP-hard.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 1.5.5 (Open problems), p. 1-30 (PDF p. 30)"
+  },
+  {
+   "id": "linder2005.21",
+   "text": "What is the computational complexity of computing the transposition distance between two genomes, the minimum number of transpositions (each moving a segment to another location in the same chromosome) needed to transform one gene order into the other? In particular, is it NP-hard?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 1.6 (Special topic: Genomic phylogeny reconstruction), p. 1-31 (PDF p. 31)"
+  },
+  {
+   "id": "linder2005.22",
+   "text": "Develop stochastic models of genome evolution that include the events changing gene content (insertions, deletions, duplications), and whole genome phylogeny methods for genomes with unequal gene content, instead of preprocessing datasets to remove duplicate genes, which cannot always be done rigorously and discards data.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 1.6, Research questions in whole genome phylogeny, p. 1-32 (PDF p. 32)"
+  },
+  {
+   "id": "linder2005.23",
+   "text": "Under models of gene order evolution in which events of the same type are not equiprobable (for instance, short inversions more probable than long ones), develop weighted edit distances whose costs reflect the probabilities of the events, and estimators of true evolutionary distances, and use them in phylogenetic inference.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 1.6, Research questions in whole genome phylogeny, p. 1-32 (PDF p. 32)"
+  },
+  {
+   "id": "linder2005.24",
+   "text": "Whole genome phylogeny methods cannot yet reliably analyze even moderately large datasets, even when genomes have one chromosome and one copy of each gene, and the existing speed-ups apply only to datasets with certain properties, in particular no long edges. Develop techniques for large whole genome datasets without these limitations.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 1.6, Research questions in whole genome phylogeny, p. 1-32 (PDF p. 32)"
   }
  ],
  "lean4-phylo-gene-tree/anisimova2006": [
@@ -22516,10 +24258,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Rebuilt the pinned Lean package and checked axioms for 888 declarations including 9 Solution targets. The finite check suite also passed. Lean covers the projection, extension and threshold results. The complexity consequences use classical hardness and the manuscript’s runtime analysis.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/45c21cccdcd8fc25caa902897a3ed5c2ca95e943/answers/packages/dcm2.2-bounded-degree-parsimony/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked exhaustive trichotomy refinements, ancestral extensions and Fitch messages, the clause offsets and the all-budget equivalence. Mixed cherries give identity messages, leaving independent minima at radius three in the reduction family. At radius four the same family encodes MAX-2SAT.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/45c21cccdcd8fc25caa902897a3ed5c2ca95e943/answers/packages/dcm2.2-bounded-degree-parsimony", "https://github.com/vltanh/phylogenetics-open-questions/pull/22"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -22584,10 +24352,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Rebuilt the pinned project and audited 566 declarations including 10 Solution targets for standard axioms only. The finite-check suite passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/8377f044af3e6658b1907d6be5bb03049f197584/answers/packages/dcm2.2-bounded-degree-parsimony/variants/dcm2.2-binary-degree-four-refinement/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the Fitch port tables, exact score deficit and independent-set extraction. The library covers the explicit degree-four reduction. Classical Fitch equivalence and the complexity consequences use cited background.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/a5977a24017bf09442501bd9248efa6a3174f533/answers/packages/dcm2.2-bounded-degree-parsimony/variants/dcm2.2-binary-degree-four-refinement", "https://github.com/vltanh/phylogenetics-open-questions/pull/26"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -23884,6 +25678,29 @@
    "at": "Section 9 (Conclusions), p. 25:29"
   }
  ],
+ "lean4-phylo-gene-tree/le2021": [
+  {
+   "id": "le2021.1",
+   "text": "A phylogeny estimation method is absolute fast converging (AFC) under the Jukes-Cantor model if, for all $\\epsilon, f, g > 0$, sequences of length polynomial in the number $n$ of leaves suffice for it to recover the unrooted topology of every $n$-leaf model tree whose branch lengths lie in $[f, g]$ with probability at least $1-\\epsilon$. Maximum likelihood solved exactly is AFC. Are the heuristics used for maximum likelihood (such as RAxML or FastTree2) AFC? The authors consider it unlikely.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 3.1 (Results for Experiment 0: Evaluating INC and INC-NJ for Gene Tree Estimation), p. 6 (PDF p. 5)"
+  },
+  {
+   "id": "le2021.2",
+   "text": "In a divide-and-conquer pipeline that splits the species into disjoint subsets, computes constraint trees on the subsets with a base method and merges them with a disjoint tree merger such as Constrained-INC or NJMerge, does the pipeline improve on the accuracy of the base method run on the full dataset exactly when the base method is not optimized for the estimation problem (as concatenated maximum likelihood and ASTRAL are not for species trees under the multispecies coalescent with GTR sequence evolution), and otherwise reduce or at best maintain accuracy (as with RAxML for gene trees under GTR)?",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Section 4 (Discussion), p. 12 (PDF p. 11)"
+  },
+  {
+   "id": "le2021.3",
+   "text": "Investigate whether divide-and-conquer pipelines based on disjoint tree merger methods such as Constrained-INC can make computationally intensive statistical methods, such as the Bayesian species tree method StarBEAST2, scale to large datasets while keeping their accuracy.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 4 (Discussion), p. 13 (PDF p. 12)"
+  }
+ ],
  "lean4-phylo-gene-tree/fischer2023-defining": [
   {
    "id": "fischer2023-defining.1",
@@ -25058,14 +26875,202 @@
    "text": "Develop statistical methods to test whether convergent substitutions (such as those shared by the cow and langur lysozymes) occur significantly more often than expected under a model with the same substitution pattern throughout the tree.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Discussion, 'Positive selection and convergent evolution', p. 1648"
+   "state": "solved",
+   "at": "Discussion, 'Positive selection and convergent evolution', p. 1648",
+   "answer": "A published amino-acid test compares branch endpoint events against a branch-homogeneous model. In the cow and langur comparison it reports four parallel changes and no strict convergent changes. Later work shows how site-specific amino-acid frequencies affect the expected counts.",
+   "by": [
+    {
+     "relation": "resolution",
+     "scope": "The binomial null for true endpoint counts assumes independent identically distributed sites and fixed parameters. The historical application uses reconstructed ancestors and fitted branch lengths and reports significance for the parallel changes.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Detection of Convergent and Parallel Evolution at the Amino Acid Sequence Level",
+       "url": "https://doi.org/10.1093/oxfordjournals.molbev.a025789",
+       "authors": "Jianzhi Zhang, Sudhir Kumar",
+       "year": "1997",
+       "shows": "Zhang and Kumar use branch endpoint probabilities to test parallel and convergent substitutions. For cow and langur lysozymes they report four parallel changes and no strict convergent changes."
+      }
+     ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/yang1995.1-convergence-tests",
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the original question with the stated result in Methods, pp. 528–530; lysozyme application, pp. 532–534 and Table 1. The binomial null for true endpoint counts assumes independent identically distributed sites and fixed parameters. The historical application uses reconstructed ancestors and fitted branch lengths and reports significance for the parallel changes.",
+        "evidence": ["https://doi.org/10.1093/genetics/141.4.1641", "https://kumarlab.net/downloads/papers/ZhangKumar97.pdf"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "extension",
+     "scope": "The comparison demonstrates sensitivity to site-specific substitution propensities. The substitution pattern can remain common across branches at each site.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Are Convergent and Parallel Amino Acid Substitutions in Protein Evolution More Prevalent Than Neutral Expectations?",
+       "url": "https://doi.org/10.1093/molbev/msv091",
+       "authors": "Zhengting Zou, Jianzhi Zhang",
+       "year": "2015",
+       "shows": "Zou and Zhang report that 292 inferred convergent sites on two fly branches have expected counts of 194.2 with protein-wide frequencies and 475.2 with site-specific frequencies."
+      }
+     ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/yang1995.1-convergence-tests",
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the original question with the stated result in Table 1 and Materials and Methods, pp. 2092–2094. The comparison demonstrates sensitivity to site-specific substitution propensities. The substitution pattern can remain common across branches at each site.",
+        "evidence": ["https://doi.org/10.1093/genetics/141.4.1641", "https://doi.org/10.1093/molbev/msv091"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "yang1995.2",
    "text": "Develop more realistic models of amino acid substitution.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Discussion, 'Robustness of the reconstruction by the likelihood method to inaccuracies in the assumed model', p. 1649"
+   "state": "solved",
+   "at": "Discussion, 'Robustness of the reconstruction by the likelihood method to inaccuracies in the assumed model', p. 1649",
+   "answer": "Published models fit target-alignment exchangeabilities, learn clade-specific matrices, or allow replacement patterns to vary with site structure. Studies distinguish improvements in model fit from effects on ancestral reconstruction.",
+   "by": [
+    {
+     "relation": "resolution",
+     "scope": "These results compare clade-specific and general substitution matrices on separated training and testing data.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "QMaker: Fast and Accurate Method to Estimate Empirical Models of Protein Evolution",
+       "url": "https://doi.org/10.1093/sysbio/syab010",
+       "authors": "Bui Quang Minh, Cuong Cao Dang, Le Sy Vinh, Robert Lanfear",
+       "year": "2021",
+       "shows": "QMaker learns reversible substitution matrices from training protein alignments and tests them on held-out loci. Its plant matrix was selected on 92.2 percent of the 308 held-out plant alignments among the matrices compared."
+      }
+     ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/yang1995.2-protein-models",
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the original question with the stated result in Model of Amino Acid Substitutions, Tables 2 and 4 and Figure 2. These results compare clade-specific and general substitution matrices on separated training and testing data.",
+        "evidence": ["https://doi.org/10.1093/genetics/141.4.1641", "https://doi.org/10.1093/sysbio/syab010"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "resolution",
+     "scope": "The model varies the exchangeabilities with the protein alignment under study. The fit comparison is for the tested alignments and complexity penalty.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Improving Phylogenetic Inference with a Semiempirical Amino Acid Substitution Model",
+       "url": "https://doi.org/10.1093/molbev/mss229",
+       "authors": "Stefan Zoller, Adrian Schneider",
+       "year": "2013",
+       "shows": "PCMA learns principal components from training exchangeability matrices and fits component coefficients to the target alignment. In the authors’ tests, AICc tends to favor the ten-component model on longer alignments and LG on shorter ones."
+      }
+     ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/yang1995.2-protein-models",
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the original question with the stated result in Equation (1) and Figure 3a. The model varies the exchangeabilities with the protein alignment under study. The fit comparison is for the tested alignments and complexity penalty.",
+        "evidence": ["https://doi.org/10.1093/genetics/141.4.1641", "https://doi.org/10.1093/molbev/mss229"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "extension",
+     "scope": "The residue and posterior comparisons are scoped to the tested proteins and simulation models.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Robustness of Ancestral Sequence Reconstruction to Among-site and Among-lineage Evolutionary Heterogeneity",
+       "url": "https://doi.org/10.1093/molbev/msaf084",
+       "authors": "Ricardo Muñiz-Trejo, Yeonwoo Park, Joseph W. Thornton",
+       "year": "2025",
+       "shows": "Muñiz-Trejo et al. report improved fit for site-specific models on their data and mostly similar highest-posterior ancestral residues. Their four-taxon simulations also evaluate posterior probabilities at long estimated branches."
+      }
+     ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/yang1995.2-protein-models",
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the original question with the stated result in Results, Table 1 and Figures 3–4 and 6. The residue and posterior comparisons are scoped to the tested proteins and simulation models.",
+        "evidence": ["https://doi.org/10.1093/genetics/141.4.1641", "https://doi.org/10.1093/molbev/msaf084"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "extension",
+     "scope": "This provides a site-structure-dependent refinement and evaluates the reported marginal-root likelihood in ancestral reconstruction.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Ancestral sequence reconstruction: accounting for structural information by averaging over replacement matrices",
+       "url": "https://doi.org/10.1093/bioinformatics/bty1031",
+       "authors": "Asher Moshe, Tal Pupko",
+       "year": "2019",
+       "shows": "Moshe and Pupko average ancestral-state likelihoods over replacement matrices and rate classes. Solvent accessibility can inform the class weights."
+      }
+     ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/yang1995.2-protein-models",
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the original question with the stated result in Sections 2.1.3 and 2.2–2.4, Equations (12)–(15) and Figures 3–4. This provides a site-structure-dependent refinement and evaluates the reported marginal-root likelihood in ancestral reconstruction.",
+        "evidence": ["https://doi.org/10.1093/genetics/141.4.1641", "https://doi.org/10.1093/bioinformatics/bty1031"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "yang1995.3",
@@ -27154,10 +29159,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Rebuilt the pinned project and audited 238 declarations including 13 Solution targets for standard axioms only. The finite-check suite passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/8377f044af3e6658b1907d6be5bb03049f197584/answers/packages/roch2021.1-critical-fitch-reconstruction/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the actual CFN and Fitch recurrence, the unequal-subtree bound, the reciprocal cutset barrier and the exact critical branching counterexample with positive member noise.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/a5977a24017bf09442501bd9248efa6a3174f533/answers/packages/roch2021.1-critical-fitch-reconstruction", "https://github.com/vltanh/phylogenetics-open-questions/pull/26"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -27610,6 +29641,251 @@
    "at": "Conclusion, p. 10; the omission is stated in Methods, 'A framework for representing network histories', p. 2"
   }
  ],
+ "lean4-phylo-gene-tree/cosner2000-heuristic": [
+  {
+   "id": "cosner2000-heuristic.1",
+   "text": "What is the computational complexity of computing the transposition distance between two genomes, the minimum number of transpositions (each moving a block of consecutive genes to another position in the gene order) needed to transform one gene order into the other? In particular, is it NP-hard?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Definitions, PDF p. 2"
+  },
+  {
+   "id": "cosner2000-heuristic.2",
+   "text": "What are the computational complexity and the approximability of computing the minimum edit distance between two signed gene orders when inversions, transpositions and inverted transpositions (transversions) are all allowed, possibly with different costs? The authors expect the problem to be NP-hard; only heuristics such as derange2 are available.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Definitions, PDF p. 2"
+  },
+  {
+   "id": "cosner2000-heuristic.3",
+   "text": "When the rate of inversions per edge is high relative to the number of genes, MPBE, neighbor joining on breakpoint, inversion or inversion/transposition/transversion distances, and breakpoint phylogenies all reconstruct gene order phylogenies with unacceptable error in simulation. Develop methods that are accurate under such conditions, in particular methods that explicitly minimize the total number of rearrangement events on the tree, which may be required if every approach to the breakpoint phylogeny performs poorly there.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Conclusions, PDF p. 11"
+  },
+  {
+   "id": "cosner2000-heuristic.4",
+   "text": "Develop faster methods for the breakpoint phylogeny problem and for scoring trees under inversion distances and inversion/transposition/transversion (ITT) distances: speed up BPAnalysis and the inversion distance software signed dist, improve the accuracy of BPAnalysis and of the ITT distance heuristic derange2 (which find local but not necessarily global optima), and reimplement breakpoint analysis with hill climbing or branch-and-bound through tree space and fast heuristic solvers for its Travelling Salesman Problem instances.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Future Work and Recommendations, PDF p. 11"
+  },
+  {
+   "id": "cosner2000-heuristic.5",
+   "text": "Identify the regions of the parameter space of gene order evolution in which MPBE (maximum parsimony on binary encodings of gene adjacencies) or BPAnalysis (breakpoint phylogeny) reconstructs trees with better topological accuracy than neighbor joining on genomic distances. The authors conjecture that such regions exist; in their simulations all methods performed alike.",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Future Work and Recommendations, PDF p. 11"
+  }
+ ],
+ "lean4-phylo-gene-tree/cosner2000-empirical": [
+  {
+   "id": "cosner2000-empirical.1",
+   "text": "What is the computational complexity of computing the transposition distance between two genomes, the minimum number of transpositions (each moving a block of consecutive genes to another position in the gene order) needed to transform one gene order into the other? In particular, is it NP-hard? (For linear genomes, Bafna and Pevzner give a 1.5-approximation.)",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Definitions, PDF p. 2"
+  },
+  {
+   "id": "cosner2000-empirical.2",
+   "text": "What are the computational complexity and the approximability of computing the minimum edit distance between two signed gene orders when inversions, transpositions and inverted transpositions (transversions) are all allowed, possibly with different costs? The authors expect the problem to be NP-hard; only heuristics such as derange2 are available.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Definitions, PDF p. 2"
+  },
+  {
+   "id": "cosner2000-empirical.3",
+   "text": "MPBE (Maximum Parsimony on Binary Encodings) encodes each genome as a binary sequence with one position per ordered pair of signed genes adjacent in some genome, and finds the maximum parsimony trees of these sequences; a tree whose internal nodes carry circular signed gene orders has parsimony length twice its breakpoint score. Across the parameter space of genome evolution, is the topology of the breakpoint phylogeny always among the maximum parsimony trees found for the binary encodings?",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Accuracy of MPBE for the Breakpoint Phylogeny, PDF p. 5"
+  },
+  {
+   "id": "cosner2000-empirical.4",
+   "text": "Under evolutionary conditions harder than those of the Campanulaceae chloroplast genomes (low rates of evolution relative to a large number of gene segments), do the gene order phylogeny methods MPBE, BPAnalysis and neighbor joining on breakpoint, inversion or inversion/transposition distances differ in accuracy?",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Chloroplast Data Analysis, PDF p. 8"
+  },
+  {
+   "id": "cosner2000-empirical.5",
+   "text": "BPAnalysis computes the breakpoint phylogeny by enumerating all tree topologies and labelling the internal nodes of each by iterated breakpoint medians, each solved exactly through a reduction to the Travelling Salesman Problem; on the 13 Campanulaceae genomes with 105 gene segments it would take centuries. Implement the method more effectively, by hill climbing or branch-and-bound through tree space and by fast heuristic TSP solvers in place of exact ones, so that it applies to datasets of that size.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Software Issues, PDF p. 8"
+  }
+ ],
+ "lean4-phylo-gene-tree/grappa": [
+  {
+   "id": "grappa.1",
+   "text": "Build automated tools that reconstruct phylogenies from gene order data by finding an evolutionary scenario on the tree with the minimum number of permitted events (duplications, insertions, deletions, inversions, transpositions). The underlying optimization problems are all known or conjectured to be NP-hard.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 1 (Introduction), PDF p. 2"
+  },
+  {
+   "id": "grappa.2",
+   "text": "Given a fixed tree whose leaves are labelled by signed gene orders on the same genes (each gene once), find an algorithm that labels the internal nodes with signed gene orders so as to minimize exactly the total breakpoint distance over the edges, for trees with more than three leaves. The three-leaf case, the breakpoint median problem, is NP-hard but often solved in practice through a reduction to the Travelling Salesman Problem; BPAnalysis and its reimplementation label larger trees by iterated medians, which only reaches local optima.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5 (Algorithmic Aspects of our Implementation), PDF p. 4"
+  },
+  {
+   "id": "grappa.3",
+   "text": "Compare minimizing the total breakpoint distance with minimizing the total inversion distance as criteria for reconstructing phylogenies from gene orders: which yields more accurate trees?",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 10 (Conclusions and Future Work), PDF p. 11"
+  },
+  {
+   "id": "grappa.4",
+   "text": "Replace the exhaustive enumeration of tree topologies in breakpoint analysis, impossible for 16 or more genomes, by an implicit exploration of tree space (for instance branch-and-bound or a guided search), so that breakpoint phylogenies can be computed for larger datasets.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 10 (Conclusions and Future Work), PDF p. 11"
+  }
+ ],
+ "lean4-phylo-gene-tree/moret2001": [
+  {
+   "id": "moret2001.1",
+   "text": "In gene-order datasets whose genomes may have undergone transpositions and inverted transpositions as well as inversions, what is the relative frequency of these three rearrangement events? Without it a suitable evolutionary distance between gene orders based on the three events is hard to define.",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Introduction, p. S165 (PDF p. 1)"
+  },
+  {
+   "id": "moret2001.2",
+   "text": "Conjecture: for gene-order phylogeny, reducing the inversion length or the breakpoint length of a candidate tree (the total number of inversions, or of breakpoints, along its edges) leads to a topologically more accurate tree, at least for chloroplast genomes (about 120 genes) and for mitochondrial genomes (37 genes) whose rate of evolution keeps the dataset below saturation.",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Better analyses (Parsimony improves accuracy), p. S170 (PDF p. 6)"
+  },
+  {
+   "id": "moret2001.3",
+   "text": "Reimplement parsimony searches, local ones by TBR moves and global ones by branch-and-bound, with high-performance algorithm engineering and parallel (including shared-memory) algorithms, so as to obtain speedups of several orders of magnitude comparable to the million-fold speedup obtained for breakpoint phylogeny in GRAPPA.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "High-performance computing, p. S172 (PDF p. 8)"
+  },
+  {
+   "id": "moret2001.4",
+   "text": "Replace the exhaustive search of (constrained) tree space in GRAPPA by branch-and-bound searches (inserting leaves into subtrees or extending circular orderings) and by heuristic searches that use the circular-ordering lower bound on the inversion length of a tree, namely that the inversion length is at least $\\frac{1}{2}(d_{1,2} + d_{2,3} + \\dots + d_{n,1})$ for a circular ordering $1, \\dots, n$ of its leaves and $d$ the matrix of pairwise inversion distances.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Conclusions and future work, p. S173 (PDF p. 9)"
+  },
+  {
+   "id": "moret2001.5",
+   "text": "Extend the gene-order reconstruction techniques of GRAPPA (distance correction, circular-ordering bounds, exhaustive and constrained tree search) from the inversion phylogeny problem to the IT phylogeny problem, in which the rearrangement events are inversions and transpositions.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Conclusions and future work, p. S173 (PDF p. 9)"
+  },
+  {
+   "id": "moret2001.6",
+   "text": "Extend the gene-order reconstruction techniques of GRAPPA, which assume that every genome has the same set of genes with each gene appearing once, to genomes with unequal gene sets.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Conclusions and future work, p. S173 (PDF p. 9)"
+  },
+  {
+   "id": "moret2001.7",
+   "text": "Extend the gene-order reconstruction techniques of GRAPPA, which represent each genome as a single (circular or linear) ordering of signed genes, to genomes with multiple chromosomes.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Conclusions and future work, p. S173 (PDF p. 9)"
+  }
+ ],
+ "lean4-phylo-gene-tree/moret2002-steps": [
+  {
+   "id": "moret2002-steps.1",
+   "text": "How can the relative probabilities $(\\gamma_I, \\gamma_T, \\gamma_{IT})$ of inversions, transpositions and inverted transpositions in the generalized Nadeau-Taylor model of gene-order evolution be estimated from gene-order data? A parsimony criterion counting all three events depends on them (the breakpoint phylogeny was proposed to avoid this), and the IEBP true-distance estimators take them as input.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 1 (Introduction), p. 509 (PDF p. 2)"
+  },
+  {
+   "id": "moret2002-steps.2",
+   "text": "What is the computational complexity of the transposition distance between two gene orders (the minimum number of transpositions, moves of a contiguous block of genes to another position, needed to transform one into the other)? The inversion distance between signed permutations is computable in linear time.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 2.2 (Distance-based estimation of phylogenies), p. 511 (PDF p. 4)"
+  },
+  {
+   "id": "moret2002-steps.3",
+   "text": "Under which evolutionary conditions (numbers of genes and genomes, rates of evolution, mixtures of inversions, transpositions and inverted transpositions) does the breakpoint phylogeny (the tree minimizing the total number of breakpoints over its edges) give a topologically more accurate tree than the inversion phylogeny (the tree minimizing the total number of inversions), and conversely? Section 4 finds that lowering either score improves accuracy but does not settle which criterion is more accurate.",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Section 4 (Maximum parsimony and topological accuracy), p. 517 (PDF p. 10)"
+  },
+  {
+   "id": "moret2002-steps.4",
+   "text": "Replace the exhaustive search of (constrained) tree space in GRAPPA by branch-and-bound searches (inserting leaves into subtrees or extending circular orderings) and by heuristic searches that use its lower bounds on tree length: the circular-ordering bound $\\frac{1}{2}(d_{1,2} + d_{2,3} + \\dots + d_{n,1})$, tightened by the swap-as-you-go choice of ordering and computed on EDE-corrected distances. Exhaustive and layered search cannot handle 20 or more genomes.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 7 (Conclusions and future work), p. 523 (PDF p. 16)"
+  }
+ ],
+ "lean4-phylo-gene-tree/moret2002-hpc": [
+  {
+   "id": "moret2002-hpc.1",
+   "text": "Develop models of gene-order evolution detailed enough, together with ways to estimate their parameters, to support maximum likelihood phylogeny reconstruction from gene-order data, for which only parsimony criteria have been proposed.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 4 (Optimization criteria), p. 103 (PDF p. 4)"
+  },
+  {
+   "id": "moret2002-hpc.2",
+   "text": "For gene-order data, how can the true evolutionary distance between two genomes (the actual number of rearrangement events between them) be estimated robustly from their edit distance (the minimum number of events)? Such a correction depends on a specific evolutionary model and can only be made on a statistical basis; the paper calls it an active area of research.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 4 (Optimization criteria), p. 103 (PDF p. 4)"
+  },
+  {
+   "id": "moret2002-hpc.3",
+   "text": "For each choice of permitted evolutionary events on single-chromosome genomes (inversions, transpositions, insertions, deletions, duplications), is the problem of reconstructing the most parsimonious tree (the tree and ancestral gene orders with the minimum number of events) NP-hard? For some choices this is known and for others only conjectured, and no automated tools exist for solving these problems.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5 (Our running example: Breakpoint phylogeny), p. 103 (PDF p. 4)"
+  },
+  {
+   "id": "moret2002-hpc.4",
+   "text": "Parallelize the solution of the Median Problem for Breakpoints in GRAPPA, by a shared-memory implementation of its Travelling Salesman Problem solver running on the SMP nodes of a cluster of SMPs, on top of the parallel enumeration of trees across nodes, to obtain additional speedup.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 8 (A high-performance implementation), p. 108 (PDF p. 9)"
+  },
+  {
+   "id": "moret2002-hpc.5",
+   "text": "Apply the high-performance algorithm engineering used for GRAPPA (profiling, cache-aware data layout, low-level algorithmic improvements such as bounding, and parallel tree enumeration) to fundamental phylogenetic methods such as branch-and-bound maximum parsimony and maximum likelihood estimation, and to new algorithms.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 9 (Impact in computational biology), p. 108 (PDF p. 9)"
+  }
+ ],
+ "lean4-phylo-gene-tree/wang2002": [
+  {
+   "id": "wang2002.1",
+   "text": "In the Maximum Parsimony on Rearranged Genomes problem, the input is a set of genomes given as signed gene orders and a set $R$ of allowed rearrangement events; the length of a tree whose nodes are all labelled by genomes is the sum over its edges of the edit distance with respect to $R$, and one seeks the tree topology of minimum length over all labellings of the internal nodes. What is the computational complexity of this problem when $R$ is the set of all transpositions? It is believed to be NP-hard; for $R$ the set of all inversions it is NP-hard.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 1.3 (Approaches for Reconstructing Phylogenies from Gene Order Data), PDF p. 3"
+  },
+  {
+   "id": "wang2002.2",
+   "text": "MPME (maximum parsimony on multistate encodings) encodes each signed gene order on $n$ genes as $2n$ multistate characters, character $i$ holding the gene that follows gene $i$ and character $n+i$ the gene that follows gene $-i$, and runs a parsimony search on them; MPBE and MPBE-2 instead encode gene adjacencies as binary characters. In simulations under the generalized Nadeau-Taylor model with 120 genes and 80 or 160 genomes, the MPME parsimony search in PAUP* usually reached the 240-minute time limit. Given enough running time, does MPME clearly outperform MPBE and MPBE-2 on these larger datasets, as the authors expect?",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Section 4 (Results of the Experiments), PDF p. 7"
+  },
+  {
+   "id": "wang2002.3",
+   "text": "Develop heuristics for reconstructing phylogenies from gene-order data that are as accurate as MPME (maximum parsimony on an encoding of each signed gene order on $n$ genes as $2n$ characters, each recording the gene that follows a given signed gene, so that a character can take up to $2(n-1)$ states) while being fast and easy to implement in practice, for example without exceeding the bound on the number of character states in parsimony software such as PAUP*.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5 (Conclusion), PDF p. 8"
+  }
+ ],
  "lean4-phylo-gene-tree/tang2003": [
   {
    "id": "tang2003.1",
@@ -27638,6 +29914,243 @@
    "kind": "experimental",
    "tag": "problem",
    "at": "Experimental results for tree reconstruction (Recursive DCM-GRAPPA), p. i310"
+  }
+ ],
+ "lean4-phylo-gene-tree/moret2005-content": [
+  {
+   "id": "moret2005-content.1",
+   "text": "What is the relative prevalence of the events that change gene order and content (inversions, transpositions, duplications, losses) in real genomes? There is no firm evidence yet even for transpositions, and even when only short and long inversions are considered their respective probabilities are unknown.",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Section 12.1.1 (Phylogenies), p. 7 (PDF p. 10); Section 12.2.2 (Evolutionary models and distance corrections), p. 13 (PDF p. 16)"
+  },
+  {
+   "id": "moret2005-content.2",
+   "text": "Is finding the maximum likelihood phylogeny (the tree and model parameters maximizing the probability of the observed sequences under a given model of evolution) NP-hard? It is presumed so, but no proof has been devised.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 12.1.2 (Phylogenetic Reconstruction), p. 9 (PDF p. 12)"
+  },
+  {
+   "id": "moret2005-content.3",
+   "text": "Can the maximum likelihood score of a fixed tree under a fixed model of sequence evolution (the maximum, over the edge parameters, of the probability of the observed sequences) be computed in polynomial time? No polynomial-time algorithm is known.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 12.1.2 (Phylogenetic Reconstruction), p. 9 (PDF p. 12)"
+  },
+  {
+   "id": "moret2005-content.4",
+   "text": "Extend the Hannenhalli-Pevzner theory of inversion distance to transpositions alone and to transpositions combined with inversions, so as to compute the transposition distance (and the distance under both operations) between gene orders, for which only approximations with ratio 1.5 exist and only for genomes with equal gene content and no duplication, and extend it to genomes with unequal gene content.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 12.2.1 (Genomic distances), p. 11 (PDF p. 14); Section 12.5 (Conclusion and Open Problems), p. 24 (PDF p. 27)"
+  },
+  {
+   "id": "moret2005-content.5",
+   "text": "Find good combinatorial formulations of the median problem (given three genomes, find a genome minimizing the sum of its distances to them) for the inversion distance and more general genomic distances, as the breakpoint median reduces to the Travelling Salesperson Problem, and by extension of the problem of assigning ancestral gene orders to the internal nodes of a fixed tree so as to minimize the total (model-weighted) number of evolutionary events.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 12.2.3 (Reconstructing ancestral genomes), p. 14 (PDF p. 17); Section 12.5 (Conclusion and Open Problems), p. 24 (PDF p. 27)"
+  },
+  {
+   "id": "moret2005-content.6",
+   "text": "Develop tools to reconstruct ancestral genomes (medians and internal gene orders) for complex nuclear genomes, which have large differences in gene content, many duplicates and multiple chromosomes; for such genomes the number of optimal medians of three genomes is very large, so a biologically sound reconstruction needs external constraints to choose among them. The paper proposes integrating MGR and DCM-GRAPPA to handle large multichromosomal genomes and so reconstruct eukaryotic phylogenies from gene-order data.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 12.2.3 (Reconstructing ancestral genomes), p. 15 (PDF p. 18); Section 12.5 (Conclusion and Open Problems), p. 24 (PDF p. 27)"
+  },
+  {
+   "id": "moret2005-content.7",
+   "text": "In recursive DCM-GRAPPA, which applies the disk-covering decomposition DCM-1 (a threshold graph on pairwise distances, triangulated, whose maximal cliques form overlapping subsets) recursively until no subset has more than 14 taxa, how should the threshold used at one level of the recursion relate to the threshold used at the level below?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 12.3.3 (Direct optimization with a metamethod: DCM-GRAPPA), p. 20 (PDF p. 23)"
+  },
+  {
+   "id": "moret2005-content.8",
+   "text": "Determine the effect of the parameters of Heard's model of tree generation (a birth-death process in which the speciation rate is inherited and varies) on the accuracy and complexity of phylogenetic reconstruction; tree shape strongly affects the performance of reconstruction methods in simulations, and the uniform and birth-death models of tree shape are too simplistic.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 12.4.2 (Phylogenetic considerations), p. 22 (PDF p. 25); Section 12.5 (Conclusion and Open Problems), p. 23 (PDF p. 26)"
+  },
+  {
+   "id": "moret2005-content.9",
+   "text": "Devise a model of genome evolution with few parameters that is easy to manipulate analytically and computationally and produces realistic gene-order data, accounting for chromosome structure that prevents some events (such as inversions across a centromere) or favors others (hot spots at the endpoints of inversions or transpositions) and for the lengths of inversions and transpositions.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 12.4.2 (Phylogenetic considerations), pp. 22-23 (PDF pp. 25-26); Section 12.5 (Conclusion and Open Problems), p. 23 (PDF p. 26)"
+  },
+  {
+   "id": "moret2005-content.10",
+   "text": "What is the structure of the space of trees in the neighborhood of the true tree in phylogenetic reconstruction under optimization criteria such as maximum parsimony and maximum likelihood, and how does the choice of model parameters affect it? The answer bears on the robustness of these NP-hard optimization problems, whose solutions are often brittle.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 12.4.2 (Phylogenetic considerations), p. 23 (PDF p. 26)"
+  },
+  {
+   "id": "moret2005-content.11",
+   "text": "Extend the Hannenhalli-Pevzner theory of rearrangement distances (breakpoint graph, cycles, hurdles), beyond El-Mabrouk's inversions with deletions, Marron et al.'s approximation under duplications, insertions and deletions, and Hartman's transposition approximations, to rearrangements whose probability or cost depends on the length or on the position of the affected segment, and to genomes with duplicated genes.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 12.5 (Conclusion and Open Problems), p. 24 (PDF p. 27)"
+  },
+  {
+   "id": "moret2005-content.12",
+   "text": "Find tighter lower bounds on the score of a tree under the gene-order optimization model (such as the total inversion length), beyond the circular-ordering bound used in GRAPPA, so that direct optimization scales to the largest possible datasets.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 12.5 (Conclusion and Open Problems), p. 24 (PDF p. 27)"
+  },
+  {
+   "id": "moret2005-content.13",
+   "text": "Integrate the advances above (rearrangement distances, median formulations, handling of multichromosomal genomes, tighter tree bounds) within a disk-covering-method framework such as DCM-GRAPPA, to scale gene-order phylogeny reconstruction to (nearly) arbitrarily large datasets.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 12.5 (Conclusion and Open Problems), p. 24 (PDF p. 27)"
+  }
+ ],
+ "lean4-phylo-gene-tree/moret2005-advances": [
+  {
+   "id": "moret2005-advances.1",
+   "text": "What is the computational complexity of maximum likelihood point estimation under the Jukes-Cantor model: given a fixed tree and aligned sequences at its leaves, find the edge parameters (substitution probabilities) that maximize the probability of the sequences? The corresponding scoring problem for maximum parsimony is solved in linear time by Fitch's algorithm.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 1.2.3 (Maximum Likelihood), p. 5"
+  },
+  {
+   "id": "moret2005-advances.2",
+   "text": "Develop reliably accurate and scalable methods for resolving the discord between gene trees and the species tree (reconciliation) and for identifying and properly handling reticulation events (hybridization, lateral gene transfer, gene conversion) in phylogeny reconstruction from molecular sequences.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 1.4 (Limitations for molecular sequence phylogenetics), p. 6"
+  },
+  {
+   "id": "moret2005-advances.3",
+   "text": "What are the relative probabilities of the events that modify gene order and content (inversions, transpositions, inverted transpositions, translocations, fissions, fusions, insertions, duplications, deletions), and which stochastic model of genome evolution do biological data support, for instance over models in which an event's probability depends on the length of the affected segment? Too few whole genomes have been mapped to decide, beyond the finding that short inversions are more likely than long ones in prokaryotes.",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Section 2.1 (Evolution of gene order and content), p. 9; Section 2.2 (Stochastic models of evolution), p. 10"
+  },
+  {
+   "id": "moret2005-advances.4",
+   "text": "Solve the transposition distance problem: compute efficiently the minimum number of transpositions (moves of a contiguous block of genes to another position) that transform one gene order into another. The best algorithm known is an approximation that can be off by up to 50%.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 3.1 (Distances between two chromosomes with equal gene content and no duplications), p. 12; Section 5 (Open Problems and Future Research), p. 20"
+  },
+  {
+   "id": "moret2005-advances.5",
+   "text": "Devise distance corrections for the estimator of evolutionary distance between genomes under inversions, duplications, insertions and deletions (Swenson et al., 2004), which tracks the true evolutionary distance up to about 250 events on genomes of 800 genes but consistently underestimates it beyond that.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 3.3 (Distances between two chromosomes with unequal gene content), pp. 14-15"
+  },
+  {
+   "id": "moret2005-advances.6",
+   "text": "Develop a genomic distance usable for reconstructing phylogenies of multichromosomal organisms, whose genomes have large gene families (duplicated genes) and unequal gene content; the Hannenhalli-Pevzner theory and its extensions handle inversions, translocations, fissions and fusions only for genomes with equal gene content and no duplicates.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 3.4 (Distances between multichromosomal genomes), p. 15"
+  },
+  {
+   "id": "moret2005-advances.7",
+   "text": "Add length and location dependencies to the genome rearrangement framework (distances, models, reconstruction): short inversions are much more likely than long ones in prokaryotes, and in eukaryotic genomes some breakpoints are hot spots for rearrangements, so that inversions anchored at a fixed position might be better modelled with breakpoints than with inversions.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 4.2 (Parsimony-based methods), p. 18; Section 5 (Open Problems and Future Research), p. 20"
+  },
+  {
+   "id": "moret2005-advances.8",
+   "text": "Develop a method to compute maximum likelihood trees for gene-order data, despite the primitive state of statistical models of whole-genome evolution and the complications caused by the global effect of a single rearrangement event on a genome.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 4.3 (Likelihood-based methods), p. 19"
+  },
+  {
+   "id": "moret2005-advances.9",
+   "text": "Handle transpositions together with inversions in gene-order phylogenetics (distances, medians, reconstruction), preferably in a weighted framework in which the two kinds of events have different costs.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5 (Open Problems and Future Research), p. 20"
+  },
+  {
+   "id": "moret2005-advances.10",
+   "text": "Formulate the median problem (given three genomes, find a fourth minimizing the sum of its distances to them) for rearrangements that combine transpositions and inversions, possibly weighted, and that depend on segment length and location, and give reasonable approaches to solving it; exact medians are known only for breakpoint and inversion distances on single chromosomes with equal gene content and no duplication, in time exponential in the distances.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5 (Open Problems and Future Research), p. 20"
+  },
+  {
+   "id": "moret2005-advances.11",
+   "text": "Develop a formal statistical model of genome evolution that includes all rearrangement and content-changing events (inversions, transpositions, inverted transpositions, translocations, fissions, fusions, insertions, duplications, deletions), accounts for the location of events within chromosomes and the length of the affected segments, and obeys basic biological constraints such as the need for telomeres and a single centromere.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5 (Open Problems and Future Research), p. 20"
+  },
+  {
+   "id": "moret2005-advances.12",
+   "text": "Design a Bayesian (for example MCMC) approach to phylogeny reconstruction from whole-genome data within a formal statistical model of genome evolution that includes all rearrangements, location and length dependencies and biological constraints; a preliminary MCMC implementation exists only for genomes with equal gene content (Larget et al., 2002).",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 4.3 (Likelihood-based methods), p. 19; Section 5 (Open Problems and Future Research), p. 20"
+  },
+  {
+   "id": "moret2005-advances.13",
+   "text": "Combine DNA sequence data and genome rearrangement data in phylogeny reconstruction, using the sequence data to rule out or favor certain rearrangements.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5 (Open Problems and Future Research), p. 20"
+  },
+  {
+   "id": "moret2005-advances.14",
+   "text": "Use genome rearrangement data to reconstruct phylogenetic networks, that is, evolutionary histories with past hybridizations, gene conversions or lateral gene transfers.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5 (Open Problems and Future Research), p. 20"
+  }
+ ],
+ "lean4-phylo-gene-tree/wang2006-distance": [
+  {
+   "id": "wang2006-distance.1",
+   "text": "In simulations of genome rearrangement under the generalized Nadeau-Taylor model, distance-based reconstruction (neighbor joining or FastME on inversion distances or on EDE-corrected distances), except neighbor joining on inversion distances, is more accurate on model trees with uniformly random topologies than on birth-death model trees scaled to the same evolutionary diameter. Conjecture: the reason is that the pairwise distances of the uniform trees are better spread within the range set by the target diameter.",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Results, 'Effect of the Model Tree', p. 7"
+  },
+  {
+   "id": "wang2006-distance.2",
+   "text": "In the same simulations, the accuracy of distance-based reconstruction drops sharply when birth-death model trees are deviated from the molecular clock (expected stretch 2 against ultrametric trees), but barely changes between moderate and large deviation (expected stretch 2 against 4). Is the loss of accuracy explained by the larger variance in branch lengths that deviation from the clock produces at a fixed evolutionary diameter?",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Results, 'Effect of the Model Tree', p. 8"
+  },
+  {
+   "id": "wang2006-distance.3",
+   "text": "Trees reconstructed from gene-order data can have many false-positive branches, and bootstrapping cannot assess them because each genome is a single character. Determine the power of the Rzhetsky-Nei interior branch length test (whether the length of a branch differs significantly from zero) on distance-based trees estimated from gene-order data, as a way to identify false-positive branches.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Conclusions/Discussion, p. 9"
+  },
+  {
+   "id": "wang2006-distance.4",
+   "text": "How does the number of taxa (taxon sampling) affect the accuracy of phylogeny reconstruction, from gene-order data in particular, and how does this effect interact with the technique used to generate model trees in simulation studies (for example birth-death trees against uniformly random trees), which can make such studies disagree?",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Conclusions/Discussion, p. 9"
+  },
+  {
+   "id": "wang2006-distance.5",
+   "text": "Develop estimators of the true evolutionary distance between genomes under models more general than the generalized Nadeau-Taylor model (a single chromosome with equal gene content, evolving by inversions, transpositions and inverted transpositions, each uniformly distributed within its class): models with events that change gene content or copy number (duplications, insertions, deletions, transfers), models with multiple chromosomes, and models in which the probability of an event depends on the lengths of the affected segments, on hotspots, or on regions of the chromosome.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Conclusions/Discussion, p. 9"
+  },
+  {
+   "id": "wang2006-distance.6",
+   "text": "Let $G_0$ be a signed gene order on $n$ genes and $G_k$ the result of applying $k$ inversions, each chosen uniformly at random, to $G_0$. Find an analytic expression for the expected inversion distance $E[d_{INV}(G_0, G_k)]$ as a function of $k$ and $n$. The estimator EDE replaces it by $n f(k/n)$ with $f(x) = \\min\\{x, (x^2 + bx)/(x^2 + cx + b)\\}$, where $b = 0.5956$ and $c = 0.4577$ were fitted by nonlinear regression on simulated data.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Appendix (EDE: The Empirically Derived Estimator), p. 9"
   }
  ],
  "lean4-phylo-gene-tree/hu2011": [

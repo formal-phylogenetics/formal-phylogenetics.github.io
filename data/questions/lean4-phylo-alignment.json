@@ -483,6 +483,22 @@
    "at": "Conclusions, p. 10"
   }
  ],
+ "lean4-phylo-alignment/liu2010": [
+  {
+   "id": "liu2010.1",
+   "text": "On large nucleotide datasets (thousands to tens of thousands of sequences) that evolved with many insertions and deletions, the multiple sequence alignments that existing methods can compute have high error, and so do the maximum likelihood gene trees estimated on them. Determine whether, and by how much, this alignment error reduces the accuracy of species trees estimated by either of the two dominant approaches: maximum likelihood on the concatenation of the estimated gene alignments, and combination of the estimated gene trees into a species tree.",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Section 5 (Conclusions)"
+  },
+  {
+   "id": "liu2010.2",
+   "text": "Develop methods that estimate highly accurate multiple sequence alignments of large datasets (tens of thousands of sequences that evolved with many insertions and deletions), or methods that construct phylogenetic trees of such datasets without depending on a multiple sequence alignment of all the sequences. On such datasets most alignment methods (MAFFT, Muscle, Prank+GT, Opal, SATé) fail to run, and the ones that do run (MAFFT-PartTree, ClustalW-Quicktree) give alignments with high SP-FN error, on which maximum likelihood trees miss many branches of the reference tree.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5 (Conclusions)"
+  }
+ ],
  "lean4-phylo-alignment/papara": [
   {
    "id": "papara.1",
@@ -722,10 +738,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Replayed the pinned library and Palomar build and checked 807 library and Solution declarations including 11 Solution targets against Lean’s three standard axioms. The targets cover the finite traces, exact threshold inequalities and the specified positive homogeneous K2P construction.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/45c21cccdcd8fc25caa902897a3ed5c2ca95e943/answers/packages/sate-ii.1-gtr-alignment-degeneracy/lean", "https://github.com/vltanh/phylogenetics-open-questions/actions/runs/46349463468"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked common-semigroup pair marginals and independently enumerated all 13 monotone AC/GT traces and their rational witness thresholds. The homogeneous GTR example addresses the existential alignment question.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/45c21cccdcd8fc25caa902897a3ed5c2ca95e943/answers/packages/sate-ii.1-gtr-alignment-degeneracy", "https://github.com/vltanh/phylogenetics-open-questions/pull/17"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -1783,6 +1825,22 @@
    "kind": "experimental",
    "tag": "direction",
    "at": "Conclusion, p. 807"
+  }
+ ],
+ "lean4-phylo-alignment/yang2020": [
+  {
+   "id": "yang2020.1",
+   "text": "PASTA estimates an alignment and a tree by iteration: in each iteration the tree from the previous iteration guides a divide-and-conquer computation of a new alignment, on which a new maximum likelihood tree is estimated with FastTree2. Returning the alignment/tree pair with the best FastTree2 maximum likelihood score across the iterations (PASTA-BestML) gave slightly lower alignment error (SPFP and SPFN) than returning the last pair, on nearly all biological and simulated nucleotide datasets of up to 1000 sequences. Investigate the use of maximum likelihood scores, or other criteria, to select among competing multiple sequence alignments computed for the same dataset, and determine how well such criteria identify the more accurate alignments.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 3 (Results and Discussion), p. 7; Section 4 (Conclusions), p. 7"
+  },
+  {
+   "id": "yang2020.2",
+   "text": "PASTA-BestML runs PASTA's iterations of divide-and-conquer alignment and FastTree2 maximum likelihood tree estimation, and returns the alignment/tree pair with the best maximum likelihood score instead of the pair from the last iteration (and does not mask highly gappy sites). On nucleotide datasets of up to 1000 sequences it reduced alignment error (SPFP and SPFN) by small amounts. Does the improvement of PASTA-BestML over default PASTA grow on larger datasets?",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Section 4 (Conclusions), p. 7"
   }
  ],
  "lean4-phylo-alignment/gupta2021": [
@@ -3103,14 +3161,286 @@
    "text": "Extend the model to other common evolutionary events, such as recombination and inversion, besides insertions, deletions and substitutions.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 5 (Future Directions), p. 15"
+   "state": "partial",
+   "at": "Section 5 (Future Directions), p. 15",
+   "answer": "Published models handle local inversions or conditional recombination alongside substitutions and indels. Forward simulators and split alignment support related tasks. The cited alignment models address inversions and recombination separately.",
+   "by": [
+    {
+     "relation": "partial_answer",
+     "scope": "This is a conditional sequence model in which switches mark candidate recombination breakpoints and observed sequences can represent extant proxies for the source. The model uses observed donors or proxies for its copying states.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "An accurate method for identifying recent recombinants from unaligned sequences",
+       "url": "https://doi.org/10.1093/bioinformatics/btac012",
+       "authors": "Qian Feng, Kathryn E. Tiedje, Shazia Ruybal-Pesántez, Gerry Tonkin-Hill, Michael F. Duffy, Karen P. Day, Heejung Shim, and Yao-Ban Chan",
+       "year": "2022",
+       "shows": "The jumping HMM emits imperfect copies from an observed source panel, admits insertions and deletions, and changes source sequence to represent a recombination breakpoint. It fits gap and jump probabilities by likelihood and calculates a Viterbi mosaic, after which a separate procedure identifies recent recombinants. This is a conditional sequence model with observed sources or their extant proxies."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "This is a conditional sequence model in which switches mark candidate recombination breakpoints and observed sequences can represent extant proxies for the source. The model uses observed donors or proxies for its copying states.",
+        "evidence": ["https://doi.org/10.1007/BF00163848", "https://doi.org/10.1093/bioinformatics/btac012"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "The likelihood ratio compares candidates in a window of a supplied genome alignment. It tests the inversion part of the request in this setting.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Pico-inplace-inversions between human and chimpanzee",
+       "url": "https://doi.org/10.1093/bioinformatics/btr566",
+       "authors": "Minmei Hou, Ping Yao, Angela Antonou, and Mitrick A. Johns",
+       "year": "2011",
+       "shows": "Scores original and locally inversion-corrected alignments using a probability model including substitution blocks, indels and an inversion event. The method searches a window around candidate reverse hits in a supplied genome alignment and compares the two hypotheses by a likelihood ratio. The discussion gives a short example where an inversion and a substitution produce the same endpoints."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "The likelihood ratio compares candidates in a window of a supplied genome alignment. It tests the inversion part of the request in this setting.",
+        "evidence": ["https://doi.org/10.1007/BF00163848", "https://doi.org/10.1093/bioinformatics/btr566"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "Equation (5) optimizes the score over nonintersecting inversions. The faster candidate-filtered search is optimal within the retained class.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "A local algorithm for DNA sequence alignment with inversions",
+       "url": "https://doi.org/10.1007/BF02459633",
+       "authors": "Michael Schöniger and Michael S. Waterman",
+       "year": "1992",
+       "shows": "Adds a reverse-complement block option to local dynamic programming. Ordinary substitutions and gaps are allowed within the reversed block. Equation (5) optimizes over nonintersecting inversions. The faster search first restricts to the highest-scoring candidate inversions, retaining optimality within that restricted class."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Equation (5) optimizes the score over nonintersecting inversions. The faster candidate-filtered search is optimal within the retained class.",
+        "evidence": ["https://doi.org/10.1007/BF00163848", "https://doi.org/10.1007/BF02459633"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "extension",
+     "scope": "This supplies forward simulations on a given tree. Population recombination is listed as future work in the paper.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "ALF—A Simulation Framework for Genome Evolution",
+       "url": "https://doi.org/10.1093/molbev/msr268",
+       "authors": "Daniel A. Dalquen, Maria Anisimova, Gaston H. Gonnet, and Christophe Dessimoz",
+       "year": "2012",
+       "shows": "Simulates substitutions and indels within genes, plus reverse-complement genome segment inversions and lateral transfers that can replace an ortholog in a recipient. The simulator records the true alignments and histories. The authors leave population-level recombination to future work."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "This supplies forward simulations on a given tree. Population recombination is listed as future work in the paper.",
+        "evidence": ["https://doi.org/10.1007/BF00163848", "https://doi.org/10.1093/molbev/msr268"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "extension",
+     "scope": "The split dynamic program optimizes over retained pieces with a many-to-one constraint. A second constrained pass yields one-to-one output. The split prior leaves the event mechanism unspecified.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Split-alignment of genomes finds orthologies more accurately",
+       "url": "https://doi.org/10.1186/s13059-015-0670-9",
+       "authors": "Martin C. Frith and Risa Kawaguchi",
+       "year": "2015",
+       "shows": "Assembles gapped, substitution-scored local pieces across positions and orientations. The split dynamic program is exact for the retained candidate parts with a many-to-one constraint, and a second pass enforces one-to-one output. Its forward–backward model quantifies uncertainty in which candidate pieces align; the generic split prior leaves the biological rearrangement mechanism unspecified."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "The split dynamic program optimizes over retained pieces with a many-to-one constraint. A second constrained pass yields one-to-one output. The split prior leaves the event mechanism unspecified.",
+        "evidence": ["https://doi.org/10.1007/BF00163848", "https://doi.org/10.1186/s13059-015-0670-9"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "thorne1992.6",
    "text": "Allow local DNA context to affect the probability of evolutionary events.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 5 (Future Directions), p. 15"
+   "state": "solved",
+   "at": "Section 5 (Future Directions), p. 15",
+   "answer": "Published continuous-time and finite-step models make substitutions, insertions and deletions depend on local sequence context. Other studies predict short-indel propensities from flanking DNA and establish factorization in a restricted indel model.",
+   "by": [
+    {
+     "relation": "resolution",
+     "scope": "The implementation realizes local context dependence in discrete time, with a finite context encoded in the transducer.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Tools for simulating evolution of aligned genomic regions with integrated parameter estimation",
+       "url": "https://doi.org/10.1186/gb-2008-9-10-r147",
+       "authors": "Avinash Varadarajan, Robert K. Bradley, Ian H. Holmes",
+       "year": "2008",
+       "shows": "GSIMULATOR fits finite-state transducers from pairwise alignments. Their recent input and output symbols determine context-dependent substitution, insertion and deletion probabilities at each evolutionary step."
+      }
+     ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/thorne1992.6-context-dependent-events",
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the original question with the stated result in GSIMULATOR results and Sampling from lexicalized transducers. The implementation realizes local context dependence in discrete time, with a finite context encoded in the transducer.",
+        "evidence": ["https://doi.org/10.1007/BF00163848", "https://doi.org/10.1186/gb-2008-9-10-r147"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "resolution",
+     "scope": "The rate grammar provides the requested flanking-base dependence for all three event classes. The worked long-indel alignment model uses a simpler subclass with special treatment at the sequence ends.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "A “Long Indel” Model for Evolutionary Sequence Alignment",
+       "url": "https://doi.org/10.1093/molbev/msh043",
+       "authors": "Miklós, Lunter, Holmes",
+       "year": "2004",
+       "shows": "Miklós et al. permit each substitution, insertion and deletion rate to depend on the two flanking sequences. Their trajectory calculation integrates the event times for a specified state path."
+      }
+     ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/thorne1992.6-context-dependent-events",
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the original question with the stated result in SID Models, p. 530 and Equations (1)–(4); Appendix A, pp. 537–539. The rate grammar provides the requested flanking-base dependence for all three event classes. The worked long-indel alignment model uses a simpler subclass with special treatment at the sequence ends.",
+        "evidence": ["https://doi.org/10.1007/BF00163848", "https://doi.org/10.1093/molbev/msh043"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "extension",
+     "scope": "This gives sufficient conditions for alignment-probability factorization in a continuous-time indel model. One example uses neighboring site ancestries in insertion rates and space-homogeneous deletion rates.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "General continuous-time Markov model of sequence evolution via insertions/deletions: are alignment probabilities factorable?",
+       "url": "https://doi.org/10.1186/s12859-016-1105-7",
+       "authors": "Ezawa",
+       "year": "2016",
+       "shows": "An exact expansion over local indel histories factors across separated regions when the rate and exit conditions hold, including in the specified long-indel model."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the original question with the stated result in Results R6 and R8-1, Equation (R8-1.5). This gives sufficient conditions for alignment-probability factorization in a continuous-time indel model. One example uses neighboring site ancestries in insertion rates and space-homogeneous deletion rates.",
+        "evidence": ["https://doi.org/10.1007/BF00163848", "https://doi.org/10.1186/s12859-016-1105-7"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "extension",
+     "scope": "The held-out comparison tests context-dependent short-indel propensities on aligned comparative data.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Sequence context affects the rate of short insertions and deletions in flies and primates",
+       "url": "https://doi.org/10.1186/gb-2008-9-2-r37",
+       "authors": "Amos Tanay, Eric D. Siggia",
+       "year": "2008",
+       "shows": "Tanay and Siggia fit positional Markov models of pre-event flanking DNA to short insertions and deletions. Models trained on odd-numbered human chromosomes predict relative event frequencies on even-numbered chromosomes."
+      }
+     ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/thorne1992.6-context-dependent-events",
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the original question with the stated result in The indel propensity model, held-out prediction section and Figure 6. The held-out comparison tests context-dependent short-indel propensities on aligned comparative data.",
+        "evidence": ["https://doi.org/10.1007/BF00163848", "https://doi.org/10.1186/gb-2008-9-2-r37"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "thorne1992.7",
@@ -3124,7 +3454,69 @@
    "text": "Develop a computationally feasible maximum likelihood method that aligns more than two sequences while simultaneously inferring the phylogeny.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 5 (Future Directions), p. 15"
+   "state": "solved",
+   "at": "Section 5 (Future Directions), p. 15",
+   "answer": "POY jointly searches topology and dynamic residue homologies and recovers an implied alignment for the chosen tree. A separate TKF2 method jointly searches trees and indel histories, with prior terms in its parameter updates. Both studies demonstrate feasible heuristic searches.",
+   "by": [
+    {
+     "relation": "resolution",
+     "scope": "The implemented heuristic answers the practical joint-search request. The search recomputes residue homologies from unaligned sequences for candidate topologies.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Dynamic homology and the likelihood criterion",
+       "url": "https://doi.org/10.1111/j.1096-0031.2006.00096.x",
+       "authors": "Ward C. Wheeler",
+       "year": "2006",
+       "shows": "Wheeler implements likelihood search in POY with topology-dependent homologies computed from unaligned sequences. The chosen tree yields an implied alignment by traceback. The likelihood example uses 54 arthropod taxa."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the original question with the stated result in Direct optimization, implementation and Table 1, pp. 160–166. The implemented heuristic answers the practical joint-search request. The search recomputes residue homologies from unaligned sequences for candidate topologies.",
+        "evidence": ["https://doi.org/10.1007/BF00163848", "https://doi.org/10.1111/j.1096-0031.2006.00096.x", "https://www.amnh.org/content/download/55307/866404/file/dynamic-homology-and-phylogenetic-systematics-a-unified-approach-using-poy.-american-museum-of-natural-history-new-york.-365-pp.pdf#page=69"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "The joint update compares complete-history likelihoods at fixed parameters with the tree prior used in that step. The separate parameter update includes priors, giving a related posterior-based heuristic.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Simultaneous Statistical Multiple Alignment and Phylogeny Reconstruction",
+       "url": "https://doi.org/10.1080/10635150590950371",
+       "authors": "Fleissner, Metzler, von Haeseler",
+       "year": "2005",
+       "shows": "Fleißner, Metzler and von Haeseler use simulated annealing to search phylogenies and alignment-determining histories under a TKF2 fragment-indel model. They report an eleven-primate example."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the original question with the stated result in Equations (1), (2), (6) and (7); the primate example, pp. 558–559. The joint update compares complete-history likelihoods at fixed parameters with the tree prior used in that step. The separate parameter update includes priors, giving a related posterior-based heuristic.",
+        "evidence": ["https://doi.org/10.1007/BF00163848", "https://doi.org/10.1080/10635150590950371"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    }
+   ]
   }
  ],
  "lean4-phylo-alignment/krogh1994": [
@@ -3133,7 +3525,71 @@
    "text": "Explore combining the best-aligned regions of different suboptimal EM models (each good on some regions) into a new overall best model.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Methods, section (g) (Initial model, local minima, and choice of model length), p. 1508"
+   "state": "partial",
+   "at": "Methods, section (g) (Initial model, local minima, and choice of model length), p. 1508",
+   "answer": "OptiCom splices compatible regions of input alignments under an additive cost. HMMerge combines profiles on a shared backbone using weights specific to each query. Training one improved family HMM from the locally better regions of independently fitted models remains open in this record.",
+   "by": [
+    {
+     "relation": "partial_answer",
+     "scope": "The method starts with a shared backbone and yields parameters for each query. The original proposal concerns a family HMM that combines regions of separate fitted models.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "HMMerge: An Ensemble Method for Multiple Sequence Alignment",
+       "url": "https://doi.org/10.1093/bioadv/vbad052",
+       "authors": "Park, Warnow",
+       "year": "2023",
+       "shows": "Subset profiles share match-state coordinates inherited from a fixed backbone alignment. Their transition edges provide a common topology whose estimates of transition and emission probabilities depend on adjusted bit scores for the query. The glocal Viterbi procedure optimizes the alignment of each query in its resulting merged HMM."
+      }
+     ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/krogh1994.1-alignment-mosaics",
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "The method starts with a shared backbone and yields parameters for each query. The original proposal concerns a family HMM that combines regions of separate fitted models.",
+        "evidence": ["https://doi.org/10.1006/jmbi.1994.1104", "https://doi.org/10.1093/bioadv/vbad052"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "This combines the alignments of the same sequences, including alignments decoded from independent HMMs. The bound evaluates the specified column-cost objective.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Combining many multiple alignments in one improved alignment",
+       "url": "https://doi.org/10.1093/bioinformatics/15.2.122",
+       "authors": "Klaus Bucka-Lassen, Ole Caprani, and Jotun Hein",
+       "year": "1999",
+       "shows": "The optimal combination of compatible sub-alignments from the same input sequences is a shortest path over the edges of the given alignments, with cost at most that of the best given alignment."
+      }
+     ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/krogh1994.1-alignment-mosaics",
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "This combines the alignments of the same sequences, including alignments decoded from independent HMMs. The bound evaluates the specified column-cost objective.",
+        "evidence": ["https://doi.org/10.1006/jmbi.1994.1104", "https://doi.org/10.1093/bioinformatics/15.2.122"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "krogh1994.2",
@@ -3244,7 +3700,131 @@
    "text": "Develop more general models than HMMs that capture interactions such as pairwise correlations between residues distant in sequence but close in structure, while remaining computationally tractable.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 4 (Discussion), p. 1529"
+   "state": "solved",
+   "at": "Section 4 (Discussion), p. 1529",
+   "answer": "SMURF models explicitly coupled distant residues in beta-strand templates with exact optimization under gap limits. Related work gives a contact-pruned extension, polynomial threading for restricted contact patterns and a sequence-trained approximate method.",
+   "by": [
+    {
+     "relation": "resolution",
+     "scope": "This gives a model of the requested nonlocal correlations with practical tractability for the specified structure templates and gap limits.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Markov random fields reveal an N-terminal double beta-propeller motif as part of a bacterial hybrid two-component sensor system",
+       "url": "https://doi.org/10.1073/pnas.0909950107",
+       "authors": "Matt Menke, Bonnie Berger, Lenore Cowen",
+       "year": "2010",
+       "shows": "SMURF adds scores for hydrogen-bonded beta-strand residue pairs to a profile HMM and computes an exact best alignment by multidimensional dynamic programming under its gap limits."
+      }
+     ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/krogh1994.8-contact-models",
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the original question with the stated result in Methods and Figures 4–5. This gives a model of the requested nonlocal correlations with practical tractability for the specified structure templates and gap limits.",
+        "evidence": ["https://doi.org/10.1006/jmbi.1994.1104", "https://pmc.ncbi.nlm.nih.gov/articles/PMC2819974/"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "This proves polynomial tractability for logarithmically bounded cut size in the stated structural threading model.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "A polynomial-time algorithm for a class of protein threading problems",
+       "url": "https://doi.org/10.1093/bioinformatics/12.6.511",
+       "authors": "Ying Xu, Edward C. Uberbacher",
+       "year": "1996",
+       "shows": "Xu and Uberbacher give an exact threading algorithm that keeps inter-core contact scores and runs in $O(21^C NM)$ for their sequence and template input sizes. Here $C$ bounds the number of interactions crossing any cut."
+      }
+     ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/krogh1994.8-contact-models",
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the original question with the stated result in Formulation and algorithm, pp. 512–515. This proves polynomial tractability for logarithmically bounded cut size in the stated structural threading model.",
+        "evidence": ["https://doi.org/10.1006/jmbi.1994.1104", "https://academic.oup.com/bioinformatics/article/12/6/511/231492"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "This models sequence-distant correlations without a fixed structural template. The iterative optimizer gives approximate solutions.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "MRFalign: Protein Homology Detection through Alignment of Markov Random Fields",
+       "url": "https://doi.org/10.1371/journal.pcbi.1003500",
+       "authors": "Jianzhu Ma, Sheng Wang, Zhiyong Wang, Jinbo Xu",
+       "year": "2014",
+       "shows": "MRFalign learns an undirected dependency graph between protein-family alignment columns. Its alignment algorithm alternates two dynamic-programming subproblems per iteration."
+      }
+     ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/krogh1994.8-contact-models",
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the original question with the stated result in Methods, Problems P1–P4 and subproblems SP1–SP2. This models sequence-distant correlations without a fixed structural template. The iterative optimizer gives approximate solutions.",
+        "evidence": ["https://doi.org/10.1006/jmbi.1994.1104", "https://pmc.ncbi.nlm.nih.gov/articles/PMC3967925/"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "extension",
+     "scope": "The extension trades some contact terms for reduced alignment cost. Complexity depends exponentially on the retained interleave.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "SMURFLite: combining simplified Markov random fields with simulated evolution improves remote homology detection for beta-structural proteins into the twilight zone",
+       "url": "https://doi.org/10.1093/bioinformatics/bts110",
+       "authors": "Noah M. Daniels, Raghavendra Hosur, Bonnie Berger, Lenore J. Cowen",
+       "year": "2012",
+       "shows": "SMURFLite drops strand-pair terms at or above an interleave cutoff, then optimizes the retained scoring function exactly within its gap limits. The reported benchmark contains 1,852 query proteins and 207 templates."
+      }
+     ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/krogh1994.8-contact-models",
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the original question with the stated result in Sections 2.1, 2.6, 2.10 and 3.1. The extension trades some contact terms for reduced alignment cost. Complexity depends exponentially on the retained interleave.",
+        "evidence": ["https://doi.org/10.1006/jmbi.1994.1104", "https://academic.oup.com/bioinformatics/article/28/9/1216/311484"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "krogh1994.9",
@@ -3338,7 +3918,71 @@
    "text": "Extend the alignment-sampling method beyond the simplest one-state model of evolution, which is not trivial for more than two strings.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Conclusions, p. 429"
+   "state": "solved",
+   "at": "Conclusions, p. 429",
+   "answer": "Redelings and Suchard use a branch pair HMM with affine gap costs and a multiple-alignment posterior sampler that carries each active branch state across the alignment. Their follow-up adds branch-length-dependent gap opening.",
+   "by": [
+    {
+     "relation": "resolution",
+     "scope": "The model handles the original affine-gap example for more than two sequences. The paper reports applications with five and twelve taxa, and gives the Metropolis–Hastings correction for variable internal sequence lengths.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Joint Bayesian Estimation of Alignment and Phylogeny",
+       "url": "https://doi.org/10.1080/10635150590947041",
+       "authors": "Redelings, Suchard",
+       "year": "2005",
+       "shows": "Redelings and Suchard use a branch pair HMM with geometric gap extension and retain each branch's last active HMM state between its emission columns. Their local alignment proposals combine forward–backward sampling with correction for changes in internal lengths."
+      }
+     ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/allison1994.1-multistate-sampling",
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the original question with the stated result in Figure 3, Posterior Sampling via MCMC, and Appendix Equations (14)–(19). The model handles the original affine-gap example for more than two sequences. The paper reports applications with five and twelve taxa, and gives the Metropolis–Hastings correction for variable internal sequence lengths.",
+        "evidence": ["https://doi.org/10.1007/BF00160274", "https://doi.org/10.1080/10635150590947041"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "extension",
+     "scope": "This extends the earlier multistate sampler. The model ties the gap-opening probability to the length of the branch.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Incorporating Indel Information into Phylogeny Estimation for Rapidly Emerging Pathogens",
+       "url": "https://doi.org/10.1186/1471-2148-7-40",
+       "authors": "Redelings, Suchard",
+       "year": "2007",
+       "shows": "Redelings and Suchard add branch-length-dependent gap opening to a reversible pair HMM with geometric gap lengths and use it in joint posterior inference of the alignment and tree."
+      }
+     ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/allison1994.1-multistate-sampling",
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the original question with the stated result in Gap Model and Sampling, Figure 1 and Equations (2)–(6). This extends the earlier multistate sampler. The model ties the gap-opening probability to the length of the branch.",
+        "evidence": ["https://doi.org/10.1007/BF00160274", "https://doi.org/10.1186/1471-2148-7-40"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "allison1994.2",
@@ -3428,7 +4072,69 @@
    "text": "Handle many more than ten strings with a related stochastic method that samples definite strings for the internal nodes of the tree, treating the problem as an iterated three-descendant problem (a stochastic version of the method of Sankoff et al. 1976).",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Conclusions, p. 429"
+   "state": "solved",
+   "at": "Conclusions, p. 429",
+   "answer": "Holmes and Bruno implement local stochastic updates for definite ancestral strings and test the method on simulated alignments with 24 and 48 observed sequences. Jensen and Hein give the joint three-neighbor update under TKF91 and apply it to ten 5S RNA sequences.",
+   "by": [
+    {
+     "relation": "resolution",
+     "scope": "Experiment G tests concrete ancestral-residue updates on simulated trees with 24 and 48 tips using separate local node and edge steps. This answers the request for a related stochastic method beyond ten strings.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Evolutionary HMMs: A Bayesian Approach to Multiple Alignment",
+       "url": "https://doi.org/10.1093/bioinformatics/17.9.803",
+       "authors": "Holmes, Bruno",
+       "year": "2001",
+       "shows": "Holmes and Bruno implement separate node and edge updates under the TKF91 links model. Their concrete-residue simulation experiment includes trees with 24 and 48 observed sequences."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the original larger-tree request with Sections 2.4 and 3 and the concrete-residue Experiment G in Section 4.1 and Figures 11–12. Experiment G tests concrete ancestral-residue updates on simulated trees with 24 and 48 tips using separate local node and edge steps. This answers the request for a related stochastic method beyond ten strings.",
+        "evidence": ["https://doi.org/10.1007/BF00160274", "https://www2.stat.duke.edu/~scs/Projects/StructuralPhylogeny/HolmesBruno_Bioinfo2001.pdf"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "The algorithm samples the full three-neighbor conditional and treats a specified binary tree. The reported empirical example uses ten observed sequences.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Gibbs Sampler for Statistical Multiple Alignment",
+       "url": "https://www3.stat.sinica.edu.tw/statistica/J15N4/J15N43/J15N43.html",
+       "authors": "Jens Ledet Jensen, Jotun Hein",
+       "year": "2005",
+       "shows": "Jensen and Hein jointly sample a definite ancestral string and its three incident alignments conditional on the neighboring strings in a specified binary TKF91 tree."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the sampler's joint update in Section 2.2 and Eq. (11) and the example in Section 5 with the exact source question. The algorithm samples the full three-neighbor conditional and treats a specified binary tree. The reported empirical example uses ten observed sequences.",
+        "evidence": ["https://doi.org/10.1007/BF00160274", "https://www3.stat.sinica.edu.tw/statistica/oldpdf/A15n43.pdf"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "allison1994.6",
@@ -3444,14 +4150,258 @@
    "text": "Since better log likelihood optima do not always give better alignments, improve the HMM log likelihood objective itself, for instance with more sophisticated Bayesian priors carrying amino-acid substitution and protein-structure information.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Discussion, p. 118"
+   "state": "solved",
+   "at": "Discussion, p. 118",
+   "answer": "GISMO uses Bayesian residue-emission scores in a full multiple-alignment objective. MUMMALS learns structure-specific match states from labeled training alignments, and separate work supports substitutions through emission priors and structure scores in HMM comparisons.",
+   "by": [
+    {
+     "relation": "resolution",
+     "scope": "Changing the HMM states changes the posterior scores used in the multiple-alignment objective. The comparison concerns the reported benchmark and training setup.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "MUMMALS: Multiple Sequence Alignment Improved by Using Hidden Markov Models with Local Structural Information",
+       "url": "https://doi.org/10.1093/nar/gkl514",
+       "authors": "Pei, Grishin",
+       "year": "2006",
+       "shows": "MUMMALS replaces a single core match state with helix, strand and coil states. Structural annotations label training states, and the trained model aligns using only sequence inputs."
+      }
+     ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/eddy1995.1-alignment-objectives",
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the original question with the stated result in Materials and Methods, Figure 1; Results, Tables 1–2 and the author corrigendum. Changing the HMM states changes the posterior scores used in the multiple-alignment objective. The comparison concerns the reported benchmark and training setup.",
+        "evidence": ["https://pubmed.ncbi.nlm.nih.gov/7584426", "https://doi.org/10.1093/nar/gkl514", "https://doi.org/10.1093/nar/gkl918"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "resolution",
+     "scope": "The multiple-alignment objective uses the requested probabilistic residue information. The profile scores in Figure 2 reflect the combined alignment algorithm, including its gap and resampling methods.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Bayesian Top-Down Protein Sequence Alignment with Inferred Position-Specific Gap Penalties",
+       "url": "https://doi.org/10.1371/journal.pcbi.1004936",
+       "authors": "Andrew F. Neuwald, Stephen F. Altschul",
+       "year": "2016",
+       "shows": "GISMO scores and resamples multiple alignments using an integrated residue-emission likelihood with Dirichlet-mixture priors and position-specific gap inference."
+      }
+     ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/eddy1995.1-alignment-objectives",
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the original question with the stated result in Methods, statistical model; Results, Figure 2. The multiple-alignment objective uses the requested probabilistic residue information. The profile scores in Figure 2 reflect the combined alignment algorithm, including its gap and resampling methods.",
+        "evidence": ["https://pubmed.ncbi.nlm.nih.gov/7584426", "https://doi.org/10.1371/journal.pcbi.1004936"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "This supplies an amino-acid emission prior for a proposed objective. The paper evaluates profile sensitivity to distant homologs.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Dirichlet mixtures: a method for improved detection of weak but significant protein sequence homology",
+       "url": "https://doi.org/10.1093/bioinformatics/12.4.327",
+       "authors": "Kimmen Sjölander, Kevin Karplus, Michael Brown, Richard Hughey, Anders Krogh, I. Saira Mian, David Haussler",
+       "year": "1996",
+       "shows": "Sjölander et al. construct posterior predictive residue probabilities using a Dirichlet mixture whose component weights depend on observed column counts."
+      }
+     ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/eddy1995.1-alignment-objectives",
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the original question with the stated result in Computing amino acid probabilities, Equations (11) and (15)–(17), pp. 333–335. This supplies an amino-acid emission prior for a proposed objective. The paper evaluates profile sensitivity to distant homologs.",
+        "evidence": ["https://pubmed.ncbi.nlm.nih.gov/7584426", "https://doi.org/10.1093/bioinformatics/12.4.327"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "extension",
+     "scope": "This isolates a structural contribution in pairwise profile comparison.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Protein homology detection by HMM–HMM comparison",
+       "url": "https://doi.org/10.1093/bioinformatics/bti125",
+       "authors": "Johannes Söding",
+       "year": "2005",
+       "shows": "Söding adds a secondary-structure log-odds term to HMM–HMM alignment. The matched comparisons show improved structural alignment quality at the superfamily and fold levels in the reported SCOP tests."
+      }
+     ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/eddy1995.1-alignment-objectives",
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the original question with the stated result in Equations (10)–(12) and Figures 5–6. This isolates a structural contribution in pairwise profile comparison.",
+        "evidence": ["https://pubmed.ncbi.nlm.nih.gov/7584426", "https://doi.org/10.1093/bioinformatics/bti125"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "eddy1995.2",
    "text": "Cast the careful heuristics of programs like ClustalW, such as sequence weighting to compensate for biased subfamilies, into the HMM training framework.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Discussion, pp. 118–119"
+   "state": "solved",
+   "at": "Discussion, pp. 118–119",
+   "answer": "SATCHMO uses tree-derived sequence weights when constructing profile HMMs from initially unaligned sequences. Other studies derive estimates for weighted paths, compare discrimination-based weights and evaluate effective total weight.",
+   "by": [
+    {
+     "relation": "resolution",
+     "scope": "The procedure uses the tree-weighting scheme underlying ClustalW and operates on initially unaligned input. Its guide tree, selected columns and total-weight calibration are specific to SATCHMO.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "SATCHMO: Sequence Alignment and Tree Construction Using Hidden Markov Models",
+       "url": "https://doi.org/10.1093/bioinformatics/btg158",
+       "authors": "Edgar, Sjölander",
+       "year": "2003",
+       "shows": "SATCHMO computes Gerstein tree weights on alignable columns of each intermediate alignment, calibrates their total, and builds a weighted profile HMM after each accepted merge."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the original question with the stated result in Sections 2.2–2.3 and 2.8; Table 1. The procedure uses the tree-weighting scheme underlying ClustalW and operates on initially unaligned input. Its guide tree, selected columns and total-weight calibration are specific to SATCHMO.",
+        "evidence": ["https://pubmed.ncbi.nlm.nih.gov/7584426", "https://doi.org/10.1093/bioinformatics/btg158"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "These formulas address the training step for fixed alignment paths and explicit relative weights.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Maximum Entropy Weighting of Aligned Sequences of Proteins or DNA",
+       "url": "https://cdn.aaai.org/ISMB/1995/ISMB95-026.pdf",
+       "authors": "Anders Krogh and Graeme Mitchison",
+       "year": "1995",
+       "shows": "Krogh and Mitchison estimate emission and transition rows by normalizing weighted path counts, regularize the estimates and give an entropy criterion for choosing relative sequence weights."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the original question with the stated result in Hidden Markov models, Equations (22)–(27), pp. 219–220. These formulas address the training step for fixed alignment paths and explicit relative weights.",
+        "evidence": ["https://pubmed.ncbi.nlm.nih.gov/7584426", "https://cdn.aaai.org/ISMB/1995/ISMB95-026.pdf#page=6"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "extension",
+     "scope": "The benchmark evaluates a discrimination-based weighting alternative for remote homology detection.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Weighting hidden Markov models for maximum discrimination",
+       "url": "https://doi.org/10.1093/bioinformatics/14.9.772",
+       "authors": "Rachel Karchin and Richard Hughey",
+       "year": "1998",
+       "shows": "Karchin and Hughey evaluate SAM training weights that downweight high-scoring examples. Their tested exponential weighting ranges from 0.1 for the best-scoring sequence to 1.0 for the worst."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the original question with the stated result in Abstract, p. 772 and the training experiments. The benchmark evaluates a discrimination-based weighting alternative for remote homology detection.",
+        "evidence": ["https://pubmed.ncbi.nlm.nih.gov/7584426", "https://pubmed.ncbi.nlm.nih.gov/9918947/"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "extension",
+     "scope": "The results concern the compared implementations, target totals and benchmark data.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Improved profile HMM performance by assessment of critical algorithmic features in SAM and HMMER",
+       "url": "https://doi.org/10.1186/1471-2105-6-99",
+       "authors": "Markus Wistrand and Erik L. L. Sonnhammer",
+       "year": "2005",
+       "shows": "Wistrand and Sonnhammer compare relative weighting, effective total weight and prior regularization in SAM and HMMER. The tested relative methods give comparable performance, while total-weight calibration has a substantial effect in their experiments."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the original question with the stated result in Sequence weighting methods and results; Figure 4. The results concern the compared implementations, target totals and benchmark data.",
+        "evidence": ["https://pubmed.ncbi.nlm.nih.gov/7584426", "https://doi.org/10.1186/1471-2105-6-99"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "eddy1995.3",
@@ -3467,7 +4417,190 @@
    "text": "How can the probabilistic multiple alignment be made robust to errors in the evolutionary tree (EPT), which split one indel across separate subtrees so that it is repeated as indels that may not match; heuristics such as special weighting of indels in the subtrees have not been entirely successful.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 4 (Conclusions), p. 390"
+   "state": "solved",
+   "at": "Section 4 (Conclusions), p. 390",
+   "answer": "On a controlled shared-deletion example with an incorrect guide, PAGAN and PRANK without forced insertion calls recover the correct tip alignment. Graph-based alignment keeps alternatives available, and joint inference can revise the guide and events.",
+   "by": [
+    {
+     "relation": "resolution",
+     "scope": "Figure 5 demonstrates a practical remedy for the requested failure mechanism on the same incorrect guide. Figure 6 gives a separate failure under sparse sampling.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Phylogeny-Aware Alignment with PRANK and PAGAN",
+       "url": "https://doi.org/10.1007/978-1-0716-1036-7_2",
+       "authors": "Ari Löytynoja",
+       "year": "2021",
+       "shows": "In Löytynoja’s four-sequence example, an incorrect guide places descendants of a shared deletion into different subtrees. PAGAN and PRANK without permanent insertion calls recover the correct aligned tip homologies, while PRANK+F splits a column."
+      }
+     ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/gonnet1996.1-retaining-indel-alternatives",
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Figure 5 demonstrates a practical remedy for the requested failure mechanism on the same incorrect guide. Figure 6 gives a separate failure under sparse sampling.",
+        "evidence": ["https://doi.org/10.1007/3-540-61422-2_147", "https://doi.org/10.1007/978-1-0716-1036-7_2"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "extension",
+     "scope": "The method addresses early ambiguity during merging on a supplied guide. The example concerns extant homology.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Accurate Extension of Multiple Sequence Alignments Using a Phylogeny-Aware Graph Algorithm",
+       "url": "https://doi.org/10.1093/bioinformatics/bts198",
+       "authors": "Löytynoja, Vilella, Goldman",
+       "year": "2012",
+       "shows": "PAGAN retains weighted alternatives in partial-order alignment graphs. Subsequent merges can use paths that would have been discarded by permanent insertion calling."
+      }
+     ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/gonnet1996.1-retaining-indel-alternatives",
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "The method addresses early ambiguity during merging on a supplied guide. The example concerns extant homology.",
+        "evidence": ["https://doi.org/10.1007/3-540-61422-2_147", "https://doi.org/10.1093/bioinformatics/bts198"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "extension",
+     "scope": "This quantifies guide sensitivity of the reported alignment features.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "An Alignment Confidence Score Capturing Robustness to Guide Tree Uncertainty",
+       "url": "https://doi.org/10.1093/molbev/msq066",
+       "authors": "Penn et al.",
+       "year": "2010",
+       "shows": "GUIDANCE repeats alignment on bootstrap guide trees and scores how often matched pairs or columns recur."
+      }
+     ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/gonnet1996.1-retaining-indel-alternatives",
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "This quantifies guide sensitivity of the reported alignment features.",
+        "evidence": ["https://doi.org/10.1007/3-540-61422-2_147", "https://doi.org/10.1093/molbev/msq066"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "extension",
+     "scope": "The model can revise ancestral-event placements as well as extant homology, conditional on its indel and substitution assumptions.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "BayesCAT: Bayesian co-estimation of alignment and tree",
+       "url": "https://doi.org/10.1111/biom.12640",
+       "authors": "Heejung Shim, Bret Larget",
+       "year": "2018",
+       "shows": "BayesCAT assigns posterior weight to trees and complete indel histories. Its topology proposals can revise the edge events and the implied alignment."
+      }
+     ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/gonnet1996.1-retaining-indel-alternatives",
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "The model can revise ancestral-event placements as well as extant homology, conditional on its indel and substitution assumptions.",
+        "evidence": ["https://doi.org/10.1007/3-540-61422-2_147", "https://doi.org/10.1111/biom.12640"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "extension",
+     "scope": "The alternative-path mechanism is a related approach to avoiding early irreversible gap decisions.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Fast and robust multiple sequence alignment with phylogeny-aware gap placement",
+       "url": "https://doi.org/10.1186/1471-2105-13-129",
+       "authors": "Szalkowski",
+       "year": "2012",
+       "shows": "ProGraphMSA aligns ancestral sequence graphs with a pair HMM and propagates probabilistic emissions and support for paths."
+      }
+     ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/gonnet1996.1-retaining-indel-alternatives",
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "The alternative-path mechanism is a related approach to avoiding early irreversible gap decisions.",
+        "evidence": ["https://doi.org/10.1007/3-540-61422-2_147", "https://doi.org/10.1186/1471-2105-13-129"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "extension",
+     "scope": "Joint posterior inference can revise both topology and alignment and average over their uncertainty. This treats the guide as unknown rather than supplied.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Joint Bayesian Estimation of Alignment and Phylogeny",
+       "url": "https://doi.org/10.1080/10635150590947041",
+       "authors": "Redelings, Suchard",
+       "year": "2005",
+       "shows": "The model samples an alignment and tree jointly, giving support both for phylogenetic clades and for alignment features while averaging over uncertainty in the other component."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Joint posterior inference can revise both topology and alignment and average over their uncertainty. This treats the guide as unknown rather than supplied.",
+        "evidence": ["https://doi.org/10.1007/3-540-61422-2_147", "https://doi.org/10.1080/10635150590947041"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    }
+   ]
   }
  ],
  "lean4-phylo-alignment/zhu1998": [
@@ -3996,7 +5129,149 @@
    "text": "Improve the links model with local alignment, affine-type gaps and some form of profiling or mutation-rate heterogeneity, for instance through Thorne et al.'s fast and slow mutation zones and links spanning several residues.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 5 (Discussion), p. 818; see also Section 4.2, p. 817"
+   "state": "claimed",
+   "at": "Section 5 (Discussion), p. 818; see also Section 4.2, p. 817",
+   "answer": "A draft gives a stationary inherited-rate TKF92 core with local background flanks, exact fixed-tree likelihood and posterior inference, and an affine law for single-state pair-core gaps. Comparative alignment accuracy remains unmeasured.",
+   "by": [
+    {
+     "relation": "resolution",
+     "scope": "One stationary TKF92 core on a fixed finite tree with supplied parameters, a finite set of inherited rate classes and independent local flanks admits exact likelihood and, for positive likelihood, posterior boundaries and classes. A single one-sided pair-core run with fixed neighboring states has an affine gap law. Parameter fitting and accuracy on BAliBASE remain open.",
+     "publication": "draft",
+     "check": "checked",
+     "works": [
+      {
+       "title": "Evolutionary HMMs: A Bayesian Approach to Multiple Alignment",
+       "url": "https://doi.org/10.1093/bioinformatics/17.9.803",
+       "authors": "Holmes, Bruno",
+       "year": "2001",
+       "shows": "Proposes local alignment, affine-type gaps and profiling or rate heterogeneity in the links model, pointing to fragment-level solutions."
+      },
+      {
+       "title": "Inching Toward Reality: An Improved Likelihood Model of Sequence Evolution",
+       "url": "https://doi.org/10.1007/BF00163848",
+       "authors": "Thorne, Kishino, Felsenstein",
+       "year": "1992",
+       "shows": "Introduces indivisible geometric fragments, inherited rate classes and a quadratic pair recursion with one-column continuation for typed matched fragments."
+      },
+      {
+       "title": "Recursions for statistical multiple alignment",
+       "url": "https://doi.org/10.1073/pnas.2036252100",
+       "authors": "Hein, Jensen, Pedersen",
+       "year": "2003",
+       "shows": "The finite leaf-emitting history automaton and its silent closure evaluate a fixed-tree TKF91 likelihood; treating links as fragment tokens preserves the structural transitions."
+      },
+      {
+       "title": "Statistical alignment: Recent progress, new applications, and challenges",
+       "url": "https://doi.org/10.1007/0-387-27733-1_14",
+       "authors": "Gerton Lunter, Alexei J. Drummond, István Miklós and Jotun Hein",
+       "year": "2005",
+       "shows": "Gives the reduced stationary pair HMM with geometric runs and the single-class fragment recursion, along with a fixed-fragmentation extension to trees."
+      },
+      {
+       "title": "Parameterizing sequence alignment with an explicit evolutionary model",
+       "url": "https://doi.org/10.1186/s12859-015-0832-5",
+       "authors": "Rivas, Eddy",
+       "year": "2015",
+       "shows": "Implements local affine pairwise alignment with unrelated flanks including TKF92 and profile-compatible models, and leaves position-specific rate learning for future work."
+      }
+     ],
+     "credits": [
+      {
+       "name": "The-Anh Vu-Le",
+       "role": "directed by",
+       "type": "human"
+      },
+      {
+       "name": "OpenAI Codex",
+       "role": "by",
+       "type": "ai"
+      }
+     ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/holmes2001.4-local-typed-fragment-links",
+     "lean": [
+      {
+       "name": "LocalFragment",
+       "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/holmes2001.4-local-typed-fragment-links/lean",
+       "credits": [
+        {
+         "name": "The-Anh Vu-Le",
+         "role": "directed by",
+         "type": "human"
+        },
+        {
+         "name": "OpenAI Codex",
+         "role": "by",
+         "type": "ai"
+        }
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-02",
+          "note": "Six algebraic targets prove marked birth and deletion balance, transition-row normalization, the shared-class fragment mass, the affine run factor, pointwise generating-function inversion and the covariance identity. The process, tree HMM, prefix-grid inference, coefficient identification and strict covariance example are proved in the manuscript.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/ff202806ca3fc0f72fd8177fd34f5e39c0590580/answers/packages/holmes2001.4-local-typed-fragment-links/docs/paper.tex", "https://github.com/vltanh/phylogenetics-open-questions/blob/ff202806ca3fc0f72fd8177fd34f5e39c0590580/answers/packages/holmes2001.4-local-typed-fragment-links/lean/palomar/LocalFragment/Solution.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "The pinned build and axiom audit passed for 25 declarations including six Solution targets. All six Comparator targets passed with Lean, NanoDa and verified con-ron.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/ff202806ca3fc0f72fd8177fd34f5e39c0590580/answers/packages/holmes2001.4-local-typed-fragment-links/lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/ff202806ca3fc0f72fd8177fd34f5e39c0590580/answers/packages/holmes2001.4-local-typed-fragment-links/lean/palomar/LocalFragment/Solution.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "proof": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-02",
+          "note": "Independent review confirmed agreement on normalization, the shared-class product, binomial expansion, rational inversion and variance expansion. The pinned Challenge and Solution theorem headers match their original PR versions exactly.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/ff202806ca3fc0f72fd8177fd34f5e39c0590580/answers/packages/holmes2001.4-local-typed-fragment-links/docs/paper.tex", "https://github.com/vltanh/phylogenetics-open-questions/blob/ff202806ca3fc0f72fd8177fd34f5e39c0590580/answers/packages/holmes2001.4-local-typed-fragment-links/lean/palomar/LocalFragment/Solution.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ]
+       }
+      }
+     ],
+     "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Independently checked the stationary marked law, silent closure, tagged prefix recurrence, affine sum, coefficient argument and covariance example. Exact fixtures passed for 189 likelihood and boundary-posterior comparisons and 72 affine identities, with covariance 1/72.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/ff202806ca3fc0f72fd8177fd34f5e39c0590580/answers/packages/holmes2001.4-local-typed-fragment-links/docs/paper.tex", "https://github.com/vltanh/phylogenetics-open-questions/blob/ff202806ca3fc0f72fd8177fd34f5e39c0590580/answers/packages/holmes2001.4-local-typed-fragment-links/checks/verify.py", "https://doi.org/10.1007/BF00163848", "https://doi.org/10.1073/pnas.2036252100", "https://doi.org/10.1186/s12859-015-0832-5"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "One stationary TKF92 core on a fixed finite tree with supplied parameters, a finite set of inherited rate classes and independent local flanks admits exact likelihood and, for positive likelihood, posterior boundaries and classes. A single one-sided pair-core run with fixed neighboring states has an affine gap law. Parameter fitting and accuracy on BAliBASE remain open.",
+        "evidence": ["https://doi.org/10.1093/bioinformatics/17.9.803", "https://doi.org/10.1007/BF00163848", "https://doi.org/10.1186/s12859-015-0832-5", "https://github.com/vltanh/phylogenetics-open-questions/blob/ff202806ca3fc0f72fd8177fd34f5e39c0590580/answers/packages/holmes2001.4-local-typed-fragment-links/docs/paper.tex"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "holmes2001.5",
@@ -7861,7 +9136,97 @@
    "text": "The computation time of MSASA could be greatly reduced by a divide-and-conquer approach that fixes well-conserved regions and anneals only the regions between them.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Results, 'Time comparison', p. 425"
+   "state": "partial",
+   "at": "Results, 'Time comparison', p. 425",
+   "answer": "A draft on GitHub characterizes the fixed blocks that separate natural gap costs and gives exact blocked updates and width allocation. Suitable anchor selection and measured speed at matched alignment quality remain open.",
+   "by": [
+    {
+     "relation": "partial_answer",
+     "scope": "For supplied fixed blocks, the criterion exactly characterizes the score decomposition under the original natural gap convention. The parallel-round equivalence compares identical blocked proposals and draws. The source’s practical speed proposal and reliable anchor selection remain open.",
+     "publication": "draft",
+     "check": "checked",
+     "works": [
+      {
+       "title": "Fixed blocks that separate natural gap costs in multiple alignment",
+       "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/kim1994.1-anchored-annealing",
+       "shows": "A fixed anchor separates natural affine sum-of-pairs scores for every choice of flanking words and padded widths exactly when every pair with a positive opening cost has a non-double-gap anchor column. Fixed-width Metropolis rounds agree in parallel and in any serial order when each update uses only its own interval and assigned draws. A budget recurrence gives the exact optimum under one shared padded width cap.",
+       "draft": true
+      }
+     ],
+     "credits": [
+      {
+       "name": "The-Anh Vu-Le",
+       "role": "directed by",
+       "type": "human"
+      }
+     ],
+     "lean": [
+      {
+       "name": "AnchoredAnnealing",
+       "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/kim1994.1-anchored-annealing/lean",
+       "credits": [
+        {
+         "name": "OpenAI Codex",
+         "role": "by",
+         "type": "ai"
+        }
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-02",
+          "note": "Five targets cover separator equivalence, score decomposition, order independence for fixed update maps, and the optimum recurrence for supplied local cost tables. The manuscript derives the tables from alignments and analyzes running time.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/504c30db2446fe7ccb9bdd205368cedb7d726390/answers/packages/kim1994.1-anchored-annealing/docs/paper.tex", "https://github.com/vltanh/phylogenetics-open-questions/tree/504c30db2446fe7ccb9bdd205368cedb7d726390/answers/packages/kim1994.1-anchored-annealing/lean/palomar/AnchoredAnnealing/Solution.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Replayed the pinned Lean build, an audit of all 384 library and Solution declarations for standard axioms only, and Comparator for all 5 targets. Lean, NanoDa and con-ron accepted the Solution.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/504c30db2446fe7ccb9bdd205368cedb7d726390/answers/packages/kim1994.1-anchored-annealing/lean", "https://github.com/vltanh/phylogenetics-open-questions/tree/504c30db2446fe7ccb9bdd205368cedb7d726390/answers/packages/kim1994.1-anchored-annealing/lean/palomar/AnchoredAnnealing/comparator.json"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
+      }
+     ],
+     "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the state reset, the fixed-width two-flank witnesses, cancellation on all other pairs, the fixed-update round and the shared-budget recurrence against the manuscript. The finite checker passed 501,504 score comparisons, 29 uncovered witnesses and 13 cap checks on 2,015 anchored alignments.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/504c30db2446fe7ccb9bdd205368cedb7d726390/answers/packages/kim1994.1-anchored-annealing/docs/paper.tex", "https://doi.org/10.1093/bioinformatics/10.4.419"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "For supplied fixed blocks, the criterion exactly characterizes the score decomposition under the original natural gap convention. The parallel-round equivalence compares identical blocked proposals and draws. The source’s practical speed proposal and reliable anchor selection remain open.",
+        "evidence": ["https://doi.org/10.1093/bioinformatics/10.4.419", "https://doi.org/10.1016/S0022-5193(89)80196-1", "https://github.com/vltanh/phylogenetics-open-questions/tree/504c30db2446fe7ccb9bdd205368cedb7d726390/answers/packages/kim1994.1-anchored-annealing/docs/paper.tex"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
+    }
+   ]
   }
  ],
  "lean4-phylo-alignment/miyazawa1995": [
@@ -8001,11 +9366,11 @@
    "tag": "direction",
    "state": "solved",
    "at": "Section 2 (Method), p. GC34; Section 4 (Discussion), p. GC37",
-   "answer": "Published divide-and-conquer algorithms extend secondary-matrix cuts to any number of sequences. A later implementation supports general gap penalties. A draft on GitHub classifies the complexity of selecting an optimal cut in several scoring and weight regimes.",
+   "answer": "Published divide-and-conquer algorithms extend secondary-matrix cuts to any number of sequences and implement affine gap penalties. A draft on GitHub classifies the complexity of selecting an optimal cut in several scoring and weight regimes.",
    "by": [
     {
      "relation": "resolution",
-     "scope": "The arbitrary-row cut search and recurrence supply the proposed divide-and-conquer generalization.",
+     "scope": "The simultaneous cut criterion extends the original three-row method. Branch-and-bound minimizes the secondary objective for the fixed reference cut.",
      "publication": "published",
      "check": "independently_checked",
      "works": [
@@ -8014,7 +9379,7 @@
        "url": "https://doi.org/10.1016/s0893-9659(97)00013-x",
        "authors": "Stoye, Perrey, Dress",
        "year": "1997",
-       "shows": "The algorithm chooses a simultaneous cut by minimizing summed pairwise secondary costs, then recursively aligns the prefixes and suffixes. It supports any number of rows."
+       "shows": "Stoye, Perrey and Dress minimize summed pairwise secondary costs by branch-and-bound for a fixed reference cut, then recursively align and concatenate prefixes and suffixes. The method supports any number of rows."
       }
      ],
      "stages": {
@@ -8026,6 +9391,16 @@
         "date": "2026-12-02",
         "note": "Compared the cited result with the source question. The arbitrary-row cut search and recurrence supply the proposed divide-and-conquer generalization.",
         "evidence": ["https://doi.org/10.1016/0378-1119(96)00123-0", "https://doi.org/10.1016/s0893-9659(97)00013-x", "https://noah.nrw/download/pdf/5105268.pdf"],
+        "independent": true,
+        "earlier": true
+       },
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "The simultaneous cut criterion extends the original three-row method. Branch-and-bound minimizes the secondary objective for the fixed reference cut.",
+        "evidence": ["https://doi.org/10.1016/0378-1119(96)00123-0", "https://doi.org/10.1016/s0893-9659(97)00013-x"],
         "independent": true,
         "earlier": false
        }
@@ -8092,7 +9467,7 @@
     },
     {
      "relation": "extension",
-     "scope": "This extends the prior secondary-matrix recursion to richer gap costs and establishes practical behavior on the tested inputs.",
+     "scope": "The scoring definition allows general gap functions. The implemented affine method supports more than three rows.",
      "publication": "published",
      "check": "independently_checked",
      "works": [
@@ -8101,7 +9476,7 @@
        "url": "https://doi.org/10.1016/S0378-1119(98)00097-3",
        "authors": "Jens Stoye",
        "year": "1998",
-       "shows": "The implementation extends arbitrary-row divide-and-conquer to general gap functions including affine penalties and reports timing, memory and accuracy on benchmark families."
+       "shows": "Stoye defines cut costs for arbitrary length-dependent gap functions. The implementation uses affine gaps, with a quadratic pairwise recurrence for uniform affine charges across a cut."
       }
      ],
      "stages": {
@@ -8113,6 +9488,16 @@
         "date": "2026-12-02",
         "note": "Compared the cited result with the source question. This extends the prior secondary-matrix recursion to richer gap costs and establishes practical behavior on the tested inputs.",
         "evidence": ["https://doi.org/10.1016/0378-1119(96)00123-0", "https://doi.org/10.1016/S0378-1119(98)00097-3", "https://noah.nrw/ubbihs/download/pdf/5105040"],
+        "independent": true,
+        "earlier": true
+       },
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "The scoring definition allows general gap functions. The implemented affine method supports more than three rows.",
+        "evidence": ["https://doi.org/10.1016/0378-1119(96)00123-0", "https://doi.org/10.1016/S0378-1119(98)00097-3"],
         "independent": true,
         "earlier": false
        }
@@ -8126,14 +9511,167 @@
    "text": "Adapt the method to gap charges other than additive penalties charged alike at the ends and inside sequences.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 1 (Introduction), footnote 2, p. GC34"
+   "state": "solved",
+   "at": "Section 1 (Introduction), footnote 2, p. GC34",
+   "answer": "The published DCA program uses affine internal gaps and gives terminal gaps zero cost by default. A quadratic pairwise recurrence evaluates the secondary cut costs for uniform affine penalties.",
+   "by": [
+    {
+     "relation": "resolution",
+     "scope": "For each pair of sequences, forward and reverse dynamic programs compute all constrained cut costs in quadratic time under uniform affine scoring. A gap that crosses the cut pays its opening charge once.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Multiple sequence alignment with the divide-and-conquer method",
+       "url": "https://doi.org/10.1016/S0378-1119(98)00097-3",
+       "authors": "Jens Stoye",
+       "year": "1998",
+       "shows": "Stoye defines cut costs for arbitrary length-dependent gap functions. The implementation uses affine gaps, with a quadratic pairwise recurrence for uniform affine charges across a cut."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "For each pair of sequences, forward and reverse dynamic programs compute all constrained cut costs in quadratic time under uniform affine scoring. A gap that crosses the cut pays its opening charge once.",
+        "evidence": ["https://doi.org/10.1016/0378-1119(96)00123-0", "https://doi.org/10.1016/S0378-1119(98)00097-3"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "resolution",
+     "scope": "The implementation retains recursive splitting and concatenation while changing both requested gap conventions.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "DCA: An efficient implementation of the divide-and-conquer approach to simultaneous multiple sequence alignment",
+       "url": "https://doi.org/10.1093/bioinformatics/13.6.625",
+       "authors": "Jens Stoye, Vincent Moulton, and Andreas W. M. Dress",
+       "year": "1997",
+       "shows": "DCA accepts affine gap initiation and extension penalties. Its default free-shift mode charges nothing for sequence-terminal gaps and can be turned off."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "The implementation retains recursive splitting and concatenation while changing both requested gap conventions.",
+        "evidence": ["https://doi.org/10.1016/0378-1119(96)00123-0", "https://doi.org/10.1093/bioinformatics/13.6.625"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "tonges1996.3",
    "text": "Design branch and bound methods to speed up the search for appropriate slicing points when many sequences are aligned.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 4 (Discussion), p. GC37"
+   "state": "solved",
+   "at": "Section 4 (Discussion), p. GC37",
+   "answer": "Published DCA branch-and-bound minimizes weighted secondary cut costs at a fixed reference cut. Exact pruning refinements improve the reported cut-search times.",
+   "by": [
+    {
+     "relation": "resolution",
+     "scope": "The feasible incumbent bounds the optimum from above. Already determined nonnegative terms bound extensions of each partial cut vector from below, yielding an exact secondary-cost minimizer for a fixed reference cut.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Improving the divide-and-conquer approach to sum-of-pairs multiple sequence alignment",
+       "url": "https://doi.org/10.1016/s0893-9659(97)00013-x",
+       "authors": "Stoye, Perrey, Dress",
+       "year": "1997",
+       "shows": "Stoye, Perrey and Dress minimize summed pairwise secondary costs by branch-and-bound for a fixed reference cut, then recursively align and concatenate prefixes and suffixes. The method supports any number of rows."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "The feasible incumbent bounds the optimum from above. Already determined nonnegative terms bound extensions of each partial cut vector from below, yielding an exact secondary-cost minimizer for a fixed reference cut.",
+        "evidence": ["https://doi.org/10.1016/0378-1119(96)00123-0", "https://doi.org/10.1016/s0893-9659(97)00013-x"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "extension",
+     "scope": "The exact mode optimizes the secondary cut objective. The resulting full multiple alignment is heuristic.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "DCA: An efficient implementation of the divide-and-conquer approach to simultaneous multiple sequence alignment",
+       "url": "https://doi.org/10.1093/bioinformatics/13.6.625",
+       "authors": "Jens Stoye, Vincent Moulton, and Andreas W. M. Dress",
+       "year": "1997",
+       "shows": "The DCA implementation uses estimated cuts to seed branch-and-bound and provides a separate option that skips the exact cut search."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "The exact mode optimizes the secondary cut objective. The resulting full multiple alignment is heuristic.",
+        "evidence": ["https://doi.org/10.1016/0378-1119(96)00123-0", "https://doi.org/10.1093/bioinformatics/13.6.625"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "extension",
+     "scope": "These refinements preserve the secondary objective. Table 7.14 reports a decrease from 57.92 to 41.09 seconds on average for the combined refinements on the 14-sequence benchmark.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Divide-and-Conquer Multiple Sequence Alignment",
+       "url": "https://www.techfak.uni-bielefeld.de/~stoye/files/report97-02.pdf",
+       "authors": "Jens Stoye",
+       "year": "1997",
+       "shows": "Stoye’s dissertation skips candidate ranges under certified monotonicity and adds precomputed subfamily minima to the branch lower bounds."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "These refinements preserve the secondary objective. Table 7.14 reports a decrease from 57.92 to 41.09 seconds on average for the combined refinements on the 14-sequence benchmark.",
+        "evidence": ["https://doi.org/10.1016/0378-1119(96)00123-0", "https://www.techfak.uni-bielefeld.de/~stoye/files/report97-02.pdf"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "tonges1996.4",
@@ -8147,7 +9685,98 @@
    "text": "Combine the divide-and-conquer algorithm with the ideas and procedures of the MSA program, which aligns the three ATPases far faster than full dynamic programming.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Appendix A, p. GC40"
+   "state": "solved",
+   "at": "Appendix A, p. GC40",
+   "answer": "Published DCA invokes MSA on the short slices left by recursive cut selection. A later OMA implementation uses an A* solver and can relax those cuts.",
+   "by": [
+    {
+     "relation": "resolution",
+     "scope": "The published implementation combines the requested methods. Certified slice optima minimize the fixed-cut score under a common column-additive objective without boundary realignment.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "DCA: An efficient implementation of the divide-and-conquer approach to simultaneous multiple sequence alignment",
+       "url": "https://doi.org/10.1093/bioinformatics/13.6.625",
+       "authors": "Jens Stoye, Vincent Moulton, and Andreas W. M. Dress",
+       "year": "1997",
+       "shows": "The DCA program chooses recursive cuts, invokes MSA for the remaining short subsequences, and concatenates the returned alignments."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "The published implementation combines the requested methods. Certified slice optima minimize the fixed-cut score under a common column-additive objective without boundary realignment.",
+        "evidence": ["https://doi.org/10.1016/0378-1119(96)00123-0", "https://doi.org/10.1093/bioinformatics/13.6.625"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "extension",
+     "scope": "The unrestricted guarantee is for OMA’s quasi-natural objective, with enough resources and safe pruning bounds. The optional heuristic face bounds restrict that guarantee.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "An iterative method for faster sum-of-pairs multiple sequence alignment",
+       "url": "https://doi.org/10.1093/bioinformatics/16.9.808",
+       "authors": "Reinert, Stoye, Will",
+       "year": "2000",
+       "shows": "OMA uses feasible DCA alignments as upper bounds for A* search, coarsens cuts in successive rounds, and can remove all cut constraints."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "The unrestricted guarantee is for OMA’s quasi-natural objective, with enough resources and safe pruning bounds. The optional heuristic face bounds restrict that guarantee.",
+        "evidence": ["https://doi.org/10.1016/0378-1119(96)00123-0", "https://doi.org/10.1093/bioinformatics/16.9.808"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "extension",
+     "scope": "The benchmarks in Table 9 evaluate the cited settings and data. Fixing the cuts restricts the feasible alignment set.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Multiple Sequence Alignment with the Divide-and-Conquer Method",
+       "url": "https://doi.org/10.1016/S0378-1119(98)00097-3",
+       "authors": "Stoye",
+       "year": "1998",
+       "shows": "Stoye documents the wrapper around MSA and compares it with the stand-alone program in the reported sequence families."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "The benchmarks in Table 9 evaluate the cited settings and data. Fixing the cuts restricts the feasible alignment set.",
+        "evidence": ["https://doi.org/10.1016/0378-1119(96)00123-0", "https://doi.org/10.1016/S0378-1119(98)00097-3"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    }
+   ]
   }
  ],
  "lean4-phylo-alignment/schneider1996": [
@@ -8285,7 +9914,108 @@
    "text": "Extend the randomized iterative strategies, given an appropriate scoring system, to more general alignment problems such as multiple structural alignment or mixed alignment of sequences and structures.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Discussion, closing paragraph, p. 834"
+   "state": "solved",
+   "at": "Discussion, closing paragraph, p. 834",
+   "answer": "CE-MC stochastically refines multiple protein-structure alignments using a geometry score. DAMA independently refines them through randomized subgroup recombination. The published results cover Gotoh’s all-structure alternative.",
+   "by": [
+    {
+     "relation": "resolution",
+     "scope": "This independently implements the requested randomized structural refinement, including an operation on subgroups.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "DAMA: a method for computing multiple alignments of protein structures using local structure descriptors",
+       "url": "https://doi.org/10.1093/bioinformatics/btab571",
+       "authors": "Paweł Daniluk, Tymoteusz Oleniecki, Bogdan Lesyng",
+       "year": "2022",
+       "shows": "DAMA uses structural descriptors to evaluate candidates. Its population search refines alignments by subgroup crossover on random partitions and by guide-node mutation."
+      }
+     ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/gotoh1996.5-randomized-structural-refinement",
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "This independently implements the requested randomized structural refinement, including an operation on subgroups.",
+        "evidence": ["https://doi.org/10.1006/jmbi.1996.0679", "https://doi.org/10.1093/bioinformatics/btab571"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "resolution",
+     "scope": "This gives a randomized refinement procedure for multiple structures. The paper evaluates the method on 66 structural families.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "A new algorithm for the alignment of multiple protein structures using Monte Carlo optimization",
+       "url": "https://doi.org/10.1142/9789814447362_0028",
+       "authors": "Chittibabu Guda, Eric D. Scheeff, Philip E. Bourne, Ilya N. Shindyalov",
+       "year": "2001",
+       "shows": "Defines the Cα distance and gap score on a superposed alignment, the constrained random moves and the stochastic acceptance rule. It evaluates the algorithm on 66 structural families."
+      },
+      {
+       "title": "CE-MC: a multiple protein structure alignment server",
+       "url": "https://doi.org/10.1093/nar/gkh464",
+       "authors": "Chittibabu Guda, S. Lu, Eric D. Scheeff, Philip E. Bourne, Ilya N. Shindyalov",
+       "year": "2004",
+       "shows": "Implements pairwise structure alignment followed by iterative global refinement of the initial multiple alignment by Monte Carlo."
+      }
+     ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/gotoh1996.5-randomized-structural-refinement",
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "This gives a randomized refinement procedure for multiple structures. The paper evaluates the method on 66 structural families.",
+        "evidence": ["https://doi.org/10.1006/jmbi.1996.0679", "https://doi.org/10.1142/9789814447362_0028", "https://doi.org/10.1093/nar/gkh464"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "extension",
+     "scope": "The repository source documents proposal scoring for this implementation. The original algorithm and benchmark are separate publications.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "BioJava 5: A community driven open-source bioinformatics library",
+       "url": "https://doi.org/10.1371/journal.pcbi.1006791",
+       "authors": "Aleix Lafita et al.",
+       "year": "2019",
+       "shows": "BioJava reimplements CE-MC for multiple structures. The pinned implementation refits the changed blocks to a reference before scoring a successful proposal."
+      }
+     ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/gotoh1996.5-randomized-structural-refinement",
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "The repository source documents proposal scoring for this implementation. The original algorithm and benchmark are separate publications.",
+        "evidence": ["https://doi.org/10.1006/jmbi.1996.0679", "https://doi.org/10.1371/journal.pcbi.1006791", "https://github.com/biojava/biojava/blob/c1c8c506edf652ef404c4c501666b36c431b7aea/biojava-structure/src/main/java/org/biojava/nbio/structure/align/multiple/mc/MultipleMcOptimizer.java#L239-L305", "https://github.com/biojava/biojava/blob/c1c8c506edf652ef404c4c501666b36c431b7aea/biojava-structure/src/main/java/org/biojava/nbio/structure/align/multiple/util/CoreSuperimposer.java#L109-L168"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    }
+   ]
   }
  ],
  "lean4-phylo-alignment/shibuya1997": [
@@ -11575,10 +13305,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Replayed the pinned library and Palomar build and checked 152 library and Solution declarations including 11 Solution targets against Lean’s three standard axioms. The targets concern the stated edit operations, normalization and alphabet-size cases.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/45c21cccdcd8fc25caa902897a3ed5c2ca95e943/answers/packages/ukkonen1985.1-edit-normalization/lean", "https://github.com/vltanh/phylogenetics-open-questions/actions/runs/46349463468"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked composition and local swap closure, including repeated directed swaps, and the distinct exact normalization thresholds for alphabets of at least three and at most two symbols.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/45c21cccdcd8fc25caa902897a3ed5c2ca95e943/answers/packages/ukkonen1985.1-edit-normalization", "https://github.com/vltanh/phylogenetics-open-questions/pull/17"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -12789,10 +14545,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "The pinned Lean build, standard-axiom audit of 174 declarations including 11 Solution targets, and independent finite checks passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/7173bfbc9ce0ff613435d892b76dffff55b26e93/answers/packages/pevzner1992.2-one-letter-star-hardness/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the one-letter metric, optimal one-column alignment, forced hub and exact clique-factor correspondence, including 2,293,760 guide comparisons. Complexity uses the cited clique-factor problem and an alphabet and scoring table that grow with the input.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/7173bfbc9ce0ff613435d892b76dffff55b26e93/answers/packages/pevzner1992.2-one-letter-star-hardness", "https://github.com/vltanh/phylogenetics-open-questions/pull/43"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -12801,6 +14583,16 @@
         "date": "2026-12-02",
         "note": "Compared the cited result with the source question. This gives a proof of the no-polynomial-time conclusion for the general guide problem unless P equals NP. The growing alphabet suffices for that conclusion; the fixed-alphabet problem remains open in this manuscript.",
         "evidence": ["https://doi.org/10.1137/0152101", "https://github.com/vltanh/phylogenetics-open-questions/blob/0bcaee642fc16f2188ea70cd1358301f99bdc33f/answers/packages/pevzner1992.2-one-letter-star-hardness/docs/paper.tex", "https://www.cs.ucr.edu/~jiang/cs215/compbiol-dragonstar.pdf#page=84"],
+        "independent": false,
+        "earlier": false
+       },
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "This gives a proof of the no-polynomial-time conclusion for the general guide problem unless P equals NP. The growing alphabet suffices for that conclusion; the fixed-alphabet problem remains open in this manuscript.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/7173bfbc9ce0ff613435d892b76dffff55b26e93/answers/packages/pevzner1992.2-one-letter-star-hardness", "https://github.com/vltanh/phylogenetics-open-questions/pull/43"],
         "independent": false,
         "earlier": false
        }
@@ -13391,10 +15183,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Rebuilt the pinned project and audited 595 declarations including 8 Solution targets for standard axioms only. The finite-check suite passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/8377f044af3e6658b1907d6be5bb03049f197584/answers/packages/kececioglu1993.5-greedy-trace-obstruction/variants/kececioglu1993.5-trace-cut/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the anchored and one-anchor bounds, rank witnesses, exposed extensions, strict cut table and forced prefix. The immediate-predecessor example uses global least-cut source choice. The full-row example uses a single source component.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/a5977a24017bf09442501bd9248efa6a3174f533/answers/packages/kececioglu1993.5-greedy-trace-obstruction/variants/kececioglu1993.5-trace-cut", "https://github.com/vltanh/phylogenetics-open-questions/pull/28"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -13459,10 +15277,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Rebuilt the pinned Lean library and Solution and checked 270 declarations including 5 targets. Only standard axioms were used and the finite suite passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/afef5b0134dfa43d151050fdc9f92c76a995f2f6/answers/packages/kececioglu1993.5-greedy-trace-obstruction/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the all-free nonempty immediate-loss rule, its uniquely forced prefix and the quadratic score-ratio obstruction. The result concerns the stated greedy rule.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/8475e926025379d8405d65800453a01139abec31/answers/packages/kececioglu1993.5-greedy-trace-obstruction", "https://github.com/vltanh/phylogenetics-open-questions/pull/37"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -13810,7 +15654,54 @@
    "text": "Define and compute analogues of the consistency and retention indices for optimization alignment, where characters exist only given a topology, by following lines of correspondence through the ancestor–descendant relationships.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Discussion and Conclusions, p. 8"
+   "state": "solved",
+   "at": "Discussion and Conclusions, p. 8",
+   "answer": "Wheeler’s implied alignment and the indices computed by Smith and Wheeler give a published procedure for a chosen homology trace.",
+   "by": [
+    {
+     "relation": "resolution",
+     "scope": "The trace conditions on the selected topology and reconstruction, including traceback choices. The ordinary consistency and retention indices apply to that implied alignment.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Implied alignment: a synapomorphy-based multiple-sequence alignment method and its use in cladogram search",
+       "url": "https://doi.org/10.1016/S0748-3007(03)00049-5",
+       "authors": "Ward C. Wheeler",
+       "year": "2003",
+       "shows": "Traces base correspondences from inferred origins to losses or leaves and fills absent entries with gaps to produce an implied alignment. Alternative equally parsimonious choices can yield different implied alignments."
+      },
+      {
+       "title": "Polyphyly of the mail-cheeked fishes (Teleostei: Scorpaeniformes): evidence from mitochondrial and nuclear sequence data",
+       "url": "https://doi.org/10.1016/j.ympev.2004.02.006",
+       "authors": "Wm. Leo Smith and Ward C. Wheeler",
+       "year": "2004",
+       "shows": "Checks the resulting implied alignment's length in static parsimony programs and reports its consistency and retention indices, with uninformative characters retained."
+      },
+      {
+       "title": "The retention index and the rescaled consistency index",
+       "url": "https://doi.org/10.1111/j.1096-0031.1989.tb00573.x",
+       "authors": "James S. Farris",
+       "year": "1989",
+       "shows": "Defines the per-character minimum, focal score and maximum, the zero-denominator conventions, and the ensemble indices obtained by summing these scores over characters before forming ratios."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "The trace conditions on the selected topology and reconstruction, including traceback choices. The ordinary consistency and retention indices apply to that implied alignment.",
+        "evidence": ["https://doi.org/10.1111/j.1096-0031.1996.tb00189.x", "https://doi.org/10.1016/S0748-3007(03)00049-5", "https://doi.org/10.1016/j.ympev.2004.02.006", "https://doi.org/10.1111/j.1096-0031.1989.tb00573.x"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "wheeler1996.4",
@@ -14263,10 +16154,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Replayed the pinned library and Palomar build and checked 372 library and Solution declarations including 25 Solution targets against Lean’s three standard axioms. The targets concern the stated metric constraints and feasible-vector comparisons. Cost savings remain an empirical question.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/45c21cccdcd8fc25caa902897a3ed5c2ca95e943/answers/packages/kobayashi1998.2-metric-projection-bounds/lean", "https://github.com/vltanh/phylogenetics-open-questions/actions/runs/46349463468"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked metric and hypermetric consistency inequalities, exact rational separating certificates, and the feasible-vector translation without assuming attainment.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/45c21cccdcd8fc25caa902897a3ed5c2ca95e943/answers/packages/kobayashi1998.2-metric-projection-bounds", "https://github.com/vltanh/phylogenetics-open-questions/pull/17"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -16845,6 +18762,29 @@
    ]
   }
  ],
+ "lean4-phylo-alignment/nelesen2008": [
+  {
+   "id": "nelesen2008.1",
+   "text": "FTA (Fixed Tree Alignment) is a heuristic for the fixed-tree Sankoff problem: given a guide tree whose leaves are labeled by the input sequences, it assigns sequences to the internal nodes so as to reduce the total affine-gap edit distance over the edges (by repeatedly replacing a node's sequence with a consensus median of its neighbors), and so produces a multiple sequence alignment. In simulations of DNA sequences evolving with substitutions and indels (ROSE, 25 and 100 taxa), RAxML trees estimated on the FTA alignment computed on the true tree as guide tree were more accurate (lower missing edge rate) than RAxML trees estimated on the true alignment. Explain why.",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Section 3.2 (Results), p. 34 (PDF p. 10)"
+  },
+  {
+   "id": "nelesen2008.2",
+   "text": "Design and test an iterative method for coestimating alignments and phylogenies: start from a good guide tree (for example the RAxML tree on a ProbCons alignment computed on a UPGMA guide tree), compute an FTA alignment on the guide tree (FTA, Fixed Tree Alignment, assigns sequences to the internal nodes of the guide tree so as to reduce the total affine-gap edit distance over its edges), compute a new guide tree by running RAxML on that alignment, and repeat the FTA/RAxML steps. Determine whether the iteration improves tree accuracy and whether it scales to significantly larger numbers of taxa than 100.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 4 (Future Work), p. 35 (PDF p. 11)"
+  },
+  {
+   "id": "nelesen2008.3",
+   "text": "Develop measures of alignment error that capture the differences among estimated alignments better than the sum-of-pairs (SP) error and that predict the accuracy of the phylogenies subsequently estimated from the alignments. Alignments with similar SP-error can differ greatly, and SP-error does not predict the accuracy of the trees estimated on them (FTA alignments have higher SP-error than others but can give more accurate maximum likelihood trees).",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 4 (Future Work), p. 35 (PDF p. 11)"
+  }
+ ],
  "lean4-phylo-alignment/misof2009": [
   {
    "id": "misof2009.1",
@@ -17862,6 +19802,44 @@
    "kind": "experimental",
    "tag": "direction",
    "at": "Results and discussion, R7, p. 14"
+  }
+ ],
+ "lean4-phylo-alignment/nute2019": [
+  {
+   "id": "nute2019.1",
+   "text": "Why does BAli-Phy underalign protein sequences with respect to the structural reference alignments of biological benchmarks (BAliBASE, Homstrad, Sisyphus, Mattbench), while it does not underalign simulated sequences with respect to their true alignments? Determine how much each possible cause contributes: the difference between structural and evolutionary alignments, misspecification of BAli-Phy's model of protein evolution, and errors (overalignment) in the reference alignments.",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Conclusions, p. 408 (PDF p. 13)"
+  },
+  {
+   "id": "nute2019.2",
+   "text": "Measure how model misspecification affects BAli-Phy's alignment accuracy by simulating protein sequences under conditions that violate the assumptions of its model (sites evolving identically and independently, without selection), in particular selection and heterotachy.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Conclusions, p. 409 (PDF p. 14)"
+  },
+  {
+   "id": "nute2019.3",
+   "text": "Determine whether the reference alignments of the protein benchmarks BAliBASE, Homstrad, Sisyphus and Mattbench have errors, in particular overalignment, from experimental data on the structures of folded proteins and from alignments of multiple protein structures, and develop the computational methods this requires.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Conclusions, p. 409 (PDF p. 14)"
+  },
+  {
+   "id": "nute2019.4",
+   "text": "Examine the difference between BAli-Phy's accuracy on biological and on simulated protein data on datasets larger than the study's (at most 27 sequences), using BAli-Phy version 3.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Conclusions, p. 409 (PDF p. 14)",
+   "answer": "Run with a fixed tree estimated from the unaligned sequences, BAli-Phy 3.5 aligned simulated datasets of up to 1000 sequences more accurately than PRANK and MAFFT (Gupta, Zaharias and Warnow, 2021). That study left biological benchmarks, where the underalignment appears, for later work."
+  },
+  {
+   "id": "nute2019.5",
+   "text": "Compare statistical alignment methods with other alignment methods on nucleotide datasets that have structural reference alignments and on simulated nucleotide datasets.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Conclusions, p. 409 (PDF p. 14)"
   }
  ],
  "lean4-phylo-alignment/clipkit": [

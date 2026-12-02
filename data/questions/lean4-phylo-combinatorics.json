@@ -1017,18 +1017,18 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 7 (Conclusion and Directions of Research), second specific question, p. 234",
-   "answer": "A draft on GitHub proves least-squares tree fitting hard even when the minimum spanning tree and all equal spoke weights of a star are fixed.",
+   "answer": "A draft on GitHub reduces continuous least-squares ultrametric fitting to tree-metric fitting with a unique, prescribed equal-spoke star MST and fixed spoke lengths.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "The result proves hardness even with a unique prescribed star and equal edge values. An optimization algorithm for general prescribed spanning trees remains outside the result.",
+     "scope": "The real-valued reduction applies to the fixed-star subclass and preserves approximation factors. A hardness implication requires the matching unrestricted squared-loss source problem. An algorithm for arbitrary prescribed spanning trees remains open in the package.",
      "publication": "draft",
      "check": "independently_checked",
      "works": [
       {
        "title": "Prescribing a star minimum spanning tree retains the full ultrametric fitting problem",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/leclerc1995.5-star-mst-ultrametric",
-       "shows": "Preserving an equal-spoke star minimum spanning tree and its weights makes the leaf submatrix of a feasible tree metric a bounded ultrametric. A reduction transfers least-squares ultrametric hardness to this constrained star case.",
+       "shows": "A one-taxon exact reduction maps continuous least-squares ultrametric fitting to tree-metric fitting under a prescribed equal-spoke star. The transformed input is a strict metric with that star as its unique MST. The reduction preserves squared loss up to a known scaling and recovers a source solution from every feasible output.",
        "draft": true
       }
      ],
@@ -1059,11 +1059,59 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-02",
+          "note": "All 17 targets concern the exact numerical correspondence, normalization and recovery. A continuous least-squares hardness premise and its bit-complexity consequences have separate scope.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/e313824e7363ef0f32f217639bec58196b80d24c/answers/packages/leclerc1995.5-star-mst-ultrametric/docs/paper.tex", "https://github.com/vltanh/phylogenetics-open-questions/tree/27442217f35b3910ea5f3dace78985e051bb790c/answers/packages/leclerc1995.5-star-mst-ultrametric/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "The pinned Lean build, standard-axiom audit of 121 declarations including 17 Solution targets, and independent finite checks passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/27442217f35b3910ea5f3dace78985e051bb790c/answers/packages/leclerc1995.5-star-mst-ultrametric/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the one-new-taxon strict-metric reduction, unique-star criterion, loss scaling and exact recovery for real-valued distances. The cited hardness chain does not establish the matching unrestricted squared-loss premise.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/e313824e7363ef0f32f217639bec58196b80d24c/answers/packages/leclerc1995.5-star-mst-ultrametric", "https://github.com/vltanh/phylogenetics-open-questions/pull/41"],
+        "independent": true,
+        "earlier": false
+       }
+      ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "The real-valued reduction applies to the fixed-star subclass and preserves approximation factors. A hardness implication requires the matching unrestricted squared-loss source problem. An algorithm for arbitrary prescribed spanning trees remains open in the package.",
+        "evidence": ["https://doi.org/10.1007/BF03040856", "https://github.com/vltanh/phylogenetics-open-questions/blob/e313824e7363ef0f32f217639bec58196b80d24c/answers/packages/leclerc1995.5-star-mst-ultrametric/docs/paper.tex"],
+        "independent": true,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -1072,12 +1120,142 @@
         "note": "Compared the cited result with the source question. The result proves hardness even with a unique prescribed star and equal edge values. An optimization algorithm for general prescribed spanning trees remains outside the result.",
         "evidence": ["https://doi.org/10.1007/bf03040856", "https://github.com/vltanh/phylogenetics-open-questions/blob/b433ff5eab37af4585ab393f800bfe577c0ec971/answers/packages/leclerc1995.5-star-mst-ultrametric/docs/paper.tex"],
         "independent": true,
-        "earlier": false
+        "earlier": true
        }
       ]
      }
     }
    ]
+  }
+ ],
+ "lean4-phylo-combinatorics/phillips1996": [
+  {
+   "id": "phillips1996.1",
+   "text": "Given a profile $P = \\{T_1, \\dots, T_k\\}$ of trees on a species set $S$, encode each tree $T$ by the set $C(T)$ of bipartitions of $S$ (binary characters) given by its edges, and weight each character $c$ by the number $w(c)$ of input trees whose encodings contain it. The Nelson basis of $P$ is the set of trees $T$ that maximize $w(T) - |C(T)|$, where $w(T) = \\sum_{c \\in C(T)} w(c)$, and the Nelson consensus tree is the strict consensus of the trees in the Nelson basis. Computing the Nelson basis is at least as hard as computing a maximum independent set in the graph whose vertices are the input characters and whose edges join incompatible characters. How can the Nelson tree be computed efficiently?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 2.3 (Previous consensus models based upon character encodings), p. 315 (PDF p. 5)"
+  },
+  {
+   "id": "phillips1996.2",
+   "text": "Given a profile $\\mathcal{T} = \\{T_1, \\dots, T_k\\}$ of trees on a species set $S$, encode each tree $T$ by the set $C(T)$ of bipartitions of $S$ (binary characters) given by its edges, and let the weight $w(c)$ of a character be the number of input trees whose encodings contain $c$. An asymmetric median tree (AMT) is a tree $T$ with $C(T) \\subseteq \\bigcup_i C(T_i)$ that minimizes $\\sum_i |C(T_i) - C(T)|$, equivalently that maximizes its value $\\sum_{c \\in C(T) - \\bigcap_i C(T_i)} w(c)$. Computing an AMT of three or more trees is NP-hard. Is the AMT problem nonetheless easy to solve in practice, for example by branch-and-bound, which Felsenstein reported to solve efficiently, on real and simulated data, the closely related binary character compatibility problem (find the largest set of pairwise compatible characters in a given set of binary characters)?",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Section 9 (Summary), p. 333 (PDF p. 23)"
+  },
+  {
+   "id": "phillips1996.3",
+   "text": "Given a profile $\\mathcal{T} = \\{T_1, \\dots, T_k\\}$ of trees on a species set $S$, encode each tree $T$ by the set $C(T)$ of bipartitions of $S$ (binary characters) given by its edges, and let the weight $w(c)$ of a character be the number of input trees whose encodings contain $c$. An asymmetric median tree (AMT) is a tree $T$ with $C(T) \\subseteq \\bigcup_i C(T_i)$ that minimizes $\\sum_i |C(T_i) - C(T)|$, equivalently that maximizes its value $\\sum_{c \\in C(T) - \\bigcap_i C(T_i)} w(c)$. An AMT of two trees can be found in polynomial time; finding an AMT is NP-hard for three or more arbitrary trees, and for an unbounded number of fully resolved (binary) evolutionary trees. For which fixed values of $k$ is finding an AMT of $k$ fully resolved evolutionary trees NP-hard?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 9 (Summary), p. 334 (PDF p. 24)"
+  },
+  {
+   "id": "phillips1996.4",
+   "text": "Given a profile $\\mathcal{T} = \\{T_1, \\dots, T_k\\}$ of trees on a species set $S$, encode each tree $T$ by the set $C(T)$ of bipartitions of $S$ (binary characters) given by its edges, and let the weight $w(c)$ of a character be the number of input trees whose encodings contain $c$. An asymmetric median tree (AMT) is a tree $T$ with $C(T) \\subseteq \\bigcup_i C(T_i)$ that minimizes $\\sum_i |C(T_i) - C(T)|$, equivalently that maximizes its value $\\sum_{c \\in C(T) - \\bigcap_i C(T_i)} w(c)$. For profiles of $k$ arbitrary trees, the value of an AMT cannot be approximated within a factor of $k^{1/4 - o(1)}$ unless QNP = co-QR, by a reduction from maximum independent set that uses trees with a single nontrivial edge each. How well can the value of an AMT of $k$ fully resolved (binary) evolutionary trees be approximated in polynomial time?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 9 (Summary), p. 334 (PDF p. 24)"
+  },
+  {
+   "id": "phillips1996.5",
+   "text": "The incompatibility graph of a profile $\\{T_1, \\dots, T_k\\}$ of trees on a species set $S$ is the $k$-partite graph whose vertices in part $i$ are the edges of $T_i$ (each giving a bipartition of $S$, a binary character), with two vertices adjacent when their bipartitions are incompatible (no tree displays both). The incompatibility graphs of profiles of $k$ arbitrary $S$-labelled trees are exactly the $k$-partite graphs, and the value of an asymmetric median tree of the profile is the size of a maximum independent set of this graph once the characters common to all trees are removed. Is there a simple characterization of the incompatibility graphs of profiles of fully resolved (binary) evolutionary trees?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 9 (Summary), p. 334 (PDF p. 24)"
+  },
+  {
+   "id": "phillips1996.6",
+   "text": "Given a profile $\\mathcal{T} = \\{T_1, \\dots, T_k\\}$ of trees on a species set $S$, encode each tree $T$ by the set $C(T)$ of bipartitions of $S$ (binary characters) given by its edges, and let the weight $w(c)$ of a character be the number of input trees whose encodings contain $c$. An asymmetric median tree (AMT) is a tree $T$ with $C(T) \\subseteq \\bigcup_i C(T_i)$ that minimizes $\\sum_i |C(T_i) - C(T)|$, equivalently that maximizes its value $\\sum_{c \\in C(T) - \\bigcap_i C(T_i)} w(c)$. The value of an AMT equals the size of a maximum independent set in the incompatibility graph $G'$ of the profile (vertices: the characters of the input trees not common to all of them, one per tree containing it; edges: pairs of incompatible characters). Two polynomial-time approximations are known: the best AMT of a pair of input trees, whose value is at least $2/k$ times the optimum, and the tree whose characters are the vertices of $G'$ left unmatched by a maximum matching, which has the better guarantee when the optimum exceeds $Nk/(2k-2)$, with $N$ the number of vertices of $G'$. Can the value of an AMT of $k$ $S$-labelled trees (trees whose internal nodes may also carry disjoint sets of species as labels) be approximated better?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 9 (Summary), p. 334 (PDF p. 24)"
+  }
+ ],
+ "lean4-phylo-combinatorics/warnow1999": [
+  {
+   "id": "warnow1999.1",
+   "text": "Has a most parsimonious tree (an optimal solution of maximum parsimony) been found for the African Eve mitochondrial DNA dataset? Despite years of analysis, it is not known whether the best trees found are optimal.",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Section 1 (Introduction), p. 2"
+  },
+  {
+   "id": "warnow1999.2",
+   "text": "What are the advantages and disadvantages on realistic datasets of the distance-based methods BIONJ, Quartet Puzzling, the Short Quartet Method, the 3-approximation of Agarwala et al. for the $L_\\infty$-nearest tree and its variant the Double-Pivot, as established by experimental performance analysis?",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Section 4.2 (Methods and Problems), p. 16"
+  },
+  {
+   "id": "warnow1999.3",
+   "text": "Let $D$ be the additive matrix of a binary model tree whose shortest internal edge has weight $x$, and $d$ the estimated distance matrix. Neighbor joining and the Naive quartet method are guaranteed to return the true topology when $L_\\infty(d, D) < x/2$, an exact algorithm for the $L_\\infty$-nearest tree when $L_\\infty(d, D) < x/4$, and the 3-approximation algorithms of Agarwala et al. and of Cohen and Farach when $L_\\infty(d, D) < x/8$. These sufficient conditions suggest that neighbor joining and the Naive Method are accurate on shorter sequences than the 3-approximation algorithms, and that accuracy is easier to guarantee for neighbor joining than for an exact $L_\\infty$-nearest tree algorithm. Do these comparisons hold when studied more closely, most likely experimentally?",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Section 4.9 (Convergence rates of different methods), p. 26"
+  },
+  {
+   "id": "warnow1999.4",
+   "text": "Under the Cavender-Farris model, the sequence length sufficient for the Short Quartet Method to recover the tree grows with the depth of the tree (at most $\\log n$, and $O(\\log\\log n)$ for random trees), so polylogarithmically in the number $n$ of taxa, while the sufficient length for neighbor joining, the Naive Method, the Buneman tree method, the 3-approximation of Agarwala et al. or an exact $L_\\infty$-nearest tree algorithm grows with the diameter and can be superpolynomial. Evaluate experimentally whether these differences in sequence length requirements hold, given that the bounds guarantee good performance under their conditions but do not imply bad performance otherwise.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 4.9 (Convergence rates of different methods), p. 27"
+  },
+  {
+   "id": "warnow1999.5",
+   "text": "Is a branch-swapping (hill-climbing) heuristic for a statistically consistent optimization criterion, started from an arbitrarily selected tree, a consistent estimator of the tree topology, and does it run in polynomial time? Sequential insertion of taxa and quartet-based methods do solve such criteria with high probability on long enough sequences, but no proof is known that branch swapping from an arbitrary tree reaches a global optimum, or does so in polynomial time.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5.3 (Commentary), pp. 29-30"
+  },
+  {
+   "id": "warnow1999.6",
+   "text": "Is maximum parsimony a statistically consistent estimator of the topology of Cavender-Farris model trees that are caterpillars (one long path with leaves hanging off it) in which all edges have the same specific small mutation probability? Simulation studies suggest it is.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5.3 (Commentary), p. 30"
+  },
+  {
+   "id": "warnow1999.7",
+   "text": "Can the likelihood of a fixed leaf-labelled tree be maximized over the parameters of the model of evolution (such as the edge mutation probabilities of the Cavender-Farris model) in polynomial time? If so, sequential insertion of taxa would solve maximum likelihood exactly in polynomial time, with high probability, on long enough sequences generated by the model.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5.3 (Commentary), p. 30"
+  },
+  {
+   "id": "warnow1999.8",
+   "text": "Real sequences are not generated on Cavender-Farris trees. Study the performance of phylogeny reconstruction heuristics in simulations under models of evolution more realistic than the Cavender-Farris model, and develop better algorithms for finding the best trees under the various optimization criteria where these studies show the need.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 6 (Are all optimization problems equally important?), p. 31"
+  },
+  {
+   "id": "warnow1999.9",
+   "text": "When sites evolve independently but not identically (for instance, codon third positions evolving faster than the others), no phylogeny reconstruction method is consistent. How much does the topological accuracy of the various methods drop under such violations of the assumption that sites evolve identically?",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Section 7 (What about Real Data?), p. 32"
+  },
+  {
+   "id": "warnow1999.10",
+   "text": "Design methods that provably obtain accurate solutions to hard phylogenetic optimization problems, such as maximum parsimony or least squares, without sequential addition of taxa. Sequential insertion (even followed by hill climbing) solves a consistent criterion with high probability on long sequences generated under an i.i.d. model, but it can fail when the criterion is consistent for the tree and not for some of its subtrees: for instance parsimony on a caterpillar whose first four inserted taxa form a quartet in the Felsenstein zone, or real data that violate the model.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 7 (What about Real Data?), pp. 32-33"
+  },
+  {
+   "id": "warnow1999.11",
+   "text": "How robust are phylogeny reconstruction methods to errors in the multiple sequence alignment they are given as input?",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Section 7 (What about Real Data?), p. 33"
+  },
+  {
+   "id": "warnow1999.12",
+   "text": "The tree alignment problem asks, given a tree whose leaves are labelled by sequences, for sequences at the internal nodes minimizing the total cost of the pairwise alignments along the edges; it is NP-hard, has a 2-approximation, and has a PTAS when the degree of the tree is bounded. Find algorithms for tree alignment that are accurate enough and fast enough to be useful in tree reconstruction (methods that estimate trees and alignments simultaneously, such as Hein's, are not known to optimize any criterion).",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 7 (What about Real Data?), p. 33"
   }
  ],
  "lean4-phylo-combinatorics/yang2000": [
@@ -3205,10 +3383,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Replayed the pinned library and Palomar build and independently checked all 158 library and Solution declarations, including the 2 listed Solution targets, against Lean’s three standard axioms. The targets give the unbounded-factor obstruction through the explicit family and its leaf and color counts.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/97211d5ac8a9b4d19401bcd37de0489770d517a8/answers/packages/jansson2012-complexity.5-unbounded-color-build/lean", "https://github.com/vltanh/phylogenetics-open-questions/actions/runs/46270489708"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked both forced coloring levels for every minimum-color tie, the competing laminar family and the family parameter choice that makes the BUILD ratio unbounded.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/97211d5ac8a9b4d19401bcd37de0489770d517a8/answers/packages/jansson2012-complexity.5-unbounded-color-build", "https://github.com/vltanh/phylogenetics-open-questions/pull/10"],
+        "independent": true,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -3337,10 +3541,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "The pinned Lean build, standard-axiom audit of 273 declarations including 22 Solution targets, and independent finite checks passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/7173bfbc9ce0ff613435d892b76dffff55b26e93/answers/packages/jansson2012-complexity.6-common-outgroup/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the oriented-triplet injection, attaining star and dense and sparse BUILD families, including the two nonbinary consensus examples. General polynomial-time approximability remains open.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/7173bfbc9ce0ff613435d892b76dffff55b26e93/answers/packages/jansson2012-complexity.6-common-outgroup", "https://github.com/vltanh/phylogenetics-open-questions/pull/43"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -3349,6 +3579,16 @@
         "date": "2026-12-02",
         "note": "Compared the cited result with the source question. This gives a linear-time exact algorithm for the common-outgroup subclass. The lower bound applies to arbitrary feasible output trees. One bad BUILD family comes from the shared triplets of two nonbinary trees.",
         "evidence": ["https://doi.org/10.1137/100811489", "https://github.com/vltanh/phylogenetics-open-questions/blob/e0a72a21465b8b40adc2f87bbd411d5d5862ce74/answers/packages/jansson2012-complexity.6-common-outgroup/docs/paper.tex", "https://doi.org/10.3934/medsci.2018.2.181"],
+        "independent": false,
+        "earlier": false
+       },
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "This gives a linear-time exact algorithm for the common-outgroup subclass. The lower bound applies to arbitrary feasible output trees. One bad BUILD family comes from the shared triplets of two nonbinary trees.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/7173bfbc9ce0ff613435d892b76dffff55b26e93/answers/packages/jansson2012-complexity.6-common-outgroup", "https://github.com/vltanh/phylogenetics-open-questions/pull/43"],
         "independent": false,
         "earlier": false
        }
@@ -6885,10 +7125,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Rebuilt the pinned Lean package and checked axioms for 213 declarations including 8 Solution targets. The finite check suite passed. The Lean model assumes a known all-zero ancestor, distinct rows and uniform finite seeds.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/eb710f75fbfad796614ba9921e219db171707b76/answers/packages/gusfield1991.1-distinct-row-query-lower-bound/variants/gusfield1991.1-distinct-row-query-complexity/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the nested staircase and both critical changes preserving row distinctness while violating laminarity, the exact critical-entry count and minimal-support bound, and deterministic transcripts and per-input error under uniform finite seeds.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/eb710f75fbfad796614ba9921e219db171707b76/answers/packages/gusfield1991.1-distinct-row-query-lower-bound/variants/gusfield1991.1-distinct-row-query-complexity", "https://github.com/vltanh/phylogenetics-open-questions/pull/23"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -7112,6 +7378,43 @@
      }
     }
    ]
+  }
+ ],
+ "lean4-phylo-combinatorics/warnow1993": [
+  {
+   "id": "warnow1993.1",
+   "text": "Kannan and Warnow's conjecture: can the compatibility of $k$ qualitative characters with at most $r$ states each on $n$ species (the existence of a perfect phylogeny) be decided in $O(f(r)\\,n^2 k)$ time, where $f$ depends only on $r$? Kannan and Warnow give $O(n^2 k)$ algorithms for three-state and four-state characters.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Efficient algorithms for fixed numbers of states, p. 244 (PDF p. 7)"
+  },
+  {
+   "id": "warnow1993.2",
+   "text": "The algorithms that decide the Character Compatibility (perfect phylogeny) Problem in polynomial time when the number $k$ of characters is fixed, such as the $O(r^{k+1}k^{k+1} + nk^2)$ algorithm of McMorris, Warnow and Wimer for $r$-state characters, grow exponentially in $k$ and are probably not optimal. Is there a function $f$ and a polynomial $p$ such that compatibility of $k$ characters on $n$ species can be tested in $O(f(k)\\,p(n,k))$ time?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Discussion and open problems, p. 245 (PDF p. 8)"
+  },
+  {
+   "id": "warnow1993.3",
+   "text": "Use exact algorithms for the Character Compatibility Problem, which test whether a whole set of characters admits a perfect phylogeny, to design heuristics for phylogenetic tree construction, in place of the common search for large sets of pairwise compatible characters (pairwise compatibility does not imply set-wise compatibility).",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion and open problems, p. 245 (PDF p. 8)"
+  },
+  {
+   "id": "warnow1993.4",
+   "text": "Do the heuristic tree-construction programs PHYLIP and PAUP, which carry no performance guarantee, find the optimal tree, or a tree within a bounded factor of optimal, when the data are tree-like (for instance, when they admit or nearly admit a perfect phylogeny)?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Discussion and open problems, p. 245 (PDF p. 8)"
+  },
+  {
+   "id": "warnow1993.5",
+   "text": "Show that a greedy heuristic that adds species one at a time to a tree cannot guarantee any error bound (any factor of the optimal score) on tree-like data, as the author expects, and find more sophisticated tree-construction heuristics that do guarantee an error bound.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Discussion and open problems, pp. 245-246 (PDF pp. 8-9)"
   }
  ],
  "lean4-phylo-combinatorics/agarwala1994": [
@@ -7987,10 +8290,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Replayed the pinned library and Palomar build and independently checked all 180 library and Solution declarations, including the 6 listed Solution targets, against Lean’s three standard axioms. The targets cover the small-cut counting and greedy matching certificates for the stated distinct nontrivial genotype class.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/97211d5ac8a9b4d19401bcd37de0489770d517a8/answers/packages/vaniersel2008.10-haplotype-cut-certificates/lean", "https://github.com/vltanh/phylogenetics-open-questions/actions/runs/46281454176"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked construction of the resolution graph, spanning small cuts, the cut-basis double count, and induction for the greedy feasible pairs. The approximation improvement concerns distinct nontrivial PH genotypes.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/97211d5ac8a9b4d19401bcd37de0489770d517a8/answers/packages/vaniersel2008.10-haplotype-cut-certificates", "https://github.com/vltanh/phylogenetics-open-questions/pull/12"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -8177,10 +8506,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Replayed the pinned library and Palomar build and independently checked all 180 library and Solution declarations, including the 6 listed Solution targets, against Lean’s three standard axioms. The targets cover the small-cut counting and greedy matching certificates for the stated distinct nontrivial genotype class.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/97211d5ac8a9b4d19401bcd37de0489770d517a8/answers/packages/vaniersel2008.10-haplotype-cut-certificates/lean", "https://github.com/vltanh/phylogenetics-open-questions/actions/runs/46281454176"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked construction of the resolution graph, spanning small cuts, the cut-basis double count, and induction for the greedy feasible pairs. The approximation improvement concerns distinct nontrivial PH genotypes.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/97211d5ac8a9b4d19401bcd37de0489770d517a8/answers/packages/vaniersel2008.10-haplotype-cut-certificates", "https://github.com/vltanh/phylogenetics-open-questions/pull/12"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -8313,10 +8668,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Rebuilt the pinned project and audited 363 declarations including 10 Solution targets for standard axioms only. The finite-check suite passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/69b19203baad9cc0f8df96f06684c67c250efe58/answers/packages/gusfield2010.2-missing-data-separators/variants/gusfield2010.2-dense-missing-data-separators/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the explicit one-change completion tree, forced marker sites, one choice per three-edge arm and exact separator minimality and density. This concerns enumeration for a fixed row pair.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/a5977a24017bf09442501bd9248efa6a3174f533/answers/packages/gusfield2010.2-missing-data-separators/variants/gusfield2010.2-dense-missing-data-separators", "https://github.com/vltanh/phylogenetics-open-questions/pull/29"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -8381,10 +8762,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Rebuilt the pinned Lean library and Solution and checked 352 declarations including 13 targets. Only standard axioms were used and the finite suite passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/afef5b0134dfa43d151050fdc9f92c76a995f2f6/answers/packages/gusfield2010.2-missing-data-separators/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the distinct sparse connected rows and the exact exponential count of legal minimal separators despite the star completion. The bound concerns explicit enumeration.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/8475e926025379d8405d65800453a01139abec31/answers/packages/gusfield2010.2-missing-data-separators", "https://github.com/vltanh/phylogenetics-open-questions/pull/37"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -9510,6 +9917,15 @@
    "at": "Section VI (Conclusion and future work), p. 13"
   }
  ],
+ "lean4-phylo-combinatorics/erdos1997": [
+  {
+   "id": "erdos1997.1",
+   "text": "A semilabelled binary tree $T$ on $[n]$ has its leaves labelled $1, \\dots, n$ and its internal vertices unlabelled and of degree three. For a set $q = \\{a,b,c,d\\}$ of four leaves, $ab|cd$ is a valid quartet split of $T$ if it is the split of the binary subtree of $T$ induced by $q$; let $Q(T)$ be the set of valid quartet splits of $T$, which determines $T$. A set $A$ of quartet splits determines $T$ if $T$ is the only semilabelled binary tree $T'$ with $A \\subseteq Q(T')$. Characterize the subsets of $Q(T)$ that determine $T$, and the subsets from which $T$ can be reconstructed in polynomial time.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 2 (Tree reconstruction from an incomplete set of valid quartet splits), p. 219 (PDF p. 3)"
+  }
+ ],
  "lean4-phylo-combinatorics/bendor1998": [
   {
    "id": "bendor1998.1",
@@ -9924,10 +10340,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Rebuilt the pinned Lean package and checked axioms for 294 declarations including 9 Solution targets. The finite check suite also passed. Lean covers the stated sparse birooted-quartet reduction. The logarithmic approximation gap remains open.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/45c21cccdcd8fc25caa902897a3ed5c2ca95e943/answers/packages/ng2000.2-sparse-birooted-quartets/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked restriction, private cherry attachment, occurrence and size bounds and the active-reference promises. The sparsity promise applies to occurrence as a reference.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/45c21cccdcd8fc25caa902897a3ed5c2ca95e943/answers/packages/ng2000.2-sparse-birooted-quartets", "https://github.com/vltanh/phylogenetics-open-questions/pull/22"],
+        "independent": true,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -9998,10 +10440,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Rebuilt the pinned Lean package and checked axioms for 486 declarations including 12 Solution targets. The finite check suite also passed. Lean covers literal pruning, the finite reduction and certificate implications. The construction uses a fixed rational gate parameter below one and includes the stated original endpoint.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/45c21cccdcd8fc25caa902897a3ed5c2ca95e943/answers/packages/ng2000.3-expected-subtrees/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked pruning up to child swaps, certainty separators for conjunction, gate-moment forcing of a global coloring in each positive gate-false outcome, the four-entry forward law and the linear-programming certificate argument.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/45c21cccdcd8fc25caa902897a3ed5c2ca95e943/answers/packages/ng2000.3-expected-subtrees", "https://github.com/vltanh/phylogenetics-open-questions/pull/22"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -12957,10 +13425,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Replayed the pinned library and Palomar build and independently checked all 77 library and Solution declarations, including the 5 listed Solution targets, against Lean’s three standard axioms. The targets cover the binary diploid edit equivalences and protected-anchor graph correspondence. The external complexity bounds are literature ingredients.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/97211d5ac8a9b4d19401bcd37de0489770d517a8/answers/packages/gramm2003-consensus.33-entry-repair-equivalence/lean", "https://github.com/vltanh/phylogenetics-open-questions/actions/runs/46281454176"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the pointwise, budget-preserving witness transformations and the protected-anchor characterization. The separate published complexity results apply to the original binary diploid unit-cost model.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/97211d5ac8a9b4d19401bcd37de0489770d517a8/answers/packages/gramm2003-consensus.33-entry-repair-equivalence", "https://github.com/vltanh/phylogenetics-open-questions/pull/12"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -13094,10 +13588,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Replayed the pinned library and Palomar build and independently checked all 77 library and Solution declarations, including the 5 listed Solution targets, against Lean’s three standard axioms. The targets cover the binary diploid edit equivalences and protected-anchor graph correspondence. The external complexity bounds are literature ingredients.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/97211d5ac8a9b4d19401bcd37de0489770d517a8/answers/packages/gramm2003-consensus.33-entry-repair-equivalence/lean", "https://github.com/vltanh/phylogenetics-open-questions/actions/runs/46281454176"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the pointwise, budget-preserving witness transformations and the protected-anchor characterization. The separate published complexity results apply to the original binary diploid unit-cost model.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/97211d5ac8a9b4d19401bcd37de0489770d517a8/answers/packages/gramm2003-consensus.33-entry-repair-equivalence", "https://github.com/vltanh/phylogenetics-open-questions/pull/12"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -15587,10 +16107,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Rebuilt the pinned project and audited 583 declarations including 7 Solution targets for standard axioms only. The finite-check suite passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/69b19203baad9cc0f8df96f06684c67c250efe58/answers/packages/mir2018.2-rational-colless-obstruction/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the degree-word injection, same-product parsing, finite block counts, amplification and affine size cancellation. The obstruction concerns rational weights at degrees two, three and four with arbitrary leaf weight.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/a5977a24017bf09442501bd9248efa6a3174f533/answers/packages/mir2018.2-rational-colless-obstruction", "https://github.com/vltanh/phylogenetics-open-questions/pull/29"],
+        "independent": true,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -15656,10 +16202,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Rebuilt the pinned project and audited 583 declarations including 7 Solution targets for standard axioms only. The finite-check suite passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/69b19203baad9cc0f8df96f06684c67c250efe58/answers/packages/mir2018.2-rational-colless-obstruction/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the degree-word injection, same-product parsing, finite block counts, amplification and affine size cancellation. The obstruction concerns rational weights at degrees two, three and four with arbitrary leaf weight.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/a5977a24017bf09442501bd9248efa6a3174f533/answers/packages/mir2018.2-rational-colless-obstruction", "https://github.com/vltanh/phylogenetics-open-questions/pull/29"],
+        "independent": true,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -16604,10 +17176,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Replayed the pinned library and Palomar build and independently checked all 289 library and Solution declarations, including the 6 listed Solution targets, against Lean’s three standard axioms. The targets concern the standard Lean library proof of the common score spectrum, with independent shape constructions.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/97211d5ac8a9b4d19401bcd37de0489770d517a8/answers/packages/fischer2023-balance.11-rogers-symmetry-spectrum/standard-library-proof/lean", "https://github.com/vltanh/phylogenetics-open-questions/actions/runs/46281454176"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the popcount and score exclusions, simultaneous witness constructions, and the odd exceptional split induction. The conclusion identifies the score spectra.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/97211d5ac8a9b4d19401bcd37de0489770d517a8/answers/packages/fischer2023-balance.11-rogers-symmetry-spectrum/standard-library-proof", "https://github.com/vltanh/phylogenetics-open-questions/pull/12"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -18087,14 +18685,14 @@
    "by": [
     {
      "relation": "resolution",
-     "scope": "The criterion includes all binary members. Allowing two distinct outdegrees prevents an index in the family from being both local and sound.",
+     "scope": "The criterion holds for nonnegative weights on finite rooted trees with a nonempty set of allowed outdegrees at least two and a faithful permutation-invariant dissimilarity. It includes all binary family members. Allowing two distinct outdegrees rules out simultaneous locality and soundness.",
      "publication": "draft",
      "check": "checked",
      "works": [
       {
        "title": "Locality of Colless-like tree balance indices",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/fischer2023-balance.28-locality",
-       "shows": "For allowed internal outdegrees $A$, a Colless-like index is local precisely when $f(d)/(d-1)$ is constant across $d\\in A$, independently of the dissimilarity.",
+       "shows": "On rooted trees with allowed internal outdegrees $A$, nonnegative weights $f$ and a faithful permutation-invariant dissimilarity, a Colless-like index is local exactly when $f(d)/(d-1)$ is constant across $d\\in A$.",
        "draft": true
       }
      ],
@@ -18125,10 +18723,60 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-02",
+          "note": "The 17 targets cover locality, soundness, the first-witness bounds, changes in variance and centered dispersion, the exact repeated-path formulas and uniform upper bounds. The manuscript derives the sharp asymptotic lower bounds and the finite scan complexity.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/f1c65995c6eeecd62354531edc32394316933f0c/answers/packages/fischer2023-balance.28-locality/docs/paper.tex", "https://github.com/vltanh/phylogenetics-open-questions/blob/f1c65995c6eeecd62354531edc32394316933f0c/answers/packages/fischer2023-balance.28-locality/lean/palomar/CollessLocal/Solution.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "The pinned build and axiom audit passed for 350 declarations, including all 17 Solution targets. Lean, NanoDa and verified con-ron accepted the Solution in Comparator.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/f1c65995c6eeecd62354531edc32394316933f0c/answers/packages/fischer2023-balance.28-locality/lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/f1c65995c6eeecd62354531edc32394316933f0c/answers/packages/fischer2023-balance.28-locality/lean/palomar/CollessLocal/Solution.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "proof": [
+         {
+          "outcome": "minor_discrepancy",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-02",
+          "note": "The formal ratio proof uses unreduced comb counts. The manuscript divides those counts by their greatest common divisor to construct a smaller witness. The formal size proof uses structural induction in place of edge counting, and the path formula uses a named proof of its arity certificate.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/f1c65995c6eeecd62354531edc32394316933f0c/answers/packages/fischer2023-balance.28-locality/docs/paper.tex", "https://github.com/vltanh/phylogenetics-open-questions/blob/f1c65995c6eeecd62354531edc32394316933f0c/answers/packages/fischer2023-balance.28-locality/lean/palomar/CollessLocal/Solution.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the equal-leaf substitution test, comb ratio criterion, mixed- and single-arity soundness arguments, sharp first failures, one-coordinate dispersion changes and propagation along the ancestor path. Exact checks cover 203 shapes, six first-witness tests, 48 path defects and six zero-score asymmetric trees.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/f1c65995c6eeecd62354531edc32394316933f0c/answers/packages/fischer2023-balance.28-locality/docs/paper.tex", "https://doi.org/10.1007/978-3-031-39800-1"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -18137,6 +18785,16 @@
         "date": "2026-12-02",
         "note": "Compared the cited result with the source question. The criterion includes all binary members. Allowing two distinct outdegrees prevents an index in the family from being both local and sound.",
         "evidence": ["https://doi.org/10.1007/978-3-031-39800-1", "https://github.com/vltanh/phylogenetics-open-questions/blob/c1a9d31eb899fc0e42cbc171d7a427ca001eb5f8/answers/packages/fischer2023-balance.28-locality/docs/paper.tex"],
+        "independent": false,
+        "earlier": true
+       },
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "The criterion holds for nonnegative weights on finite rooted trees with a nonempty set of allowed outdegrees at least two and a faithful permutation-invariant dissimilarity. It includes all binary family members. Allowing two distinct outdegrees rules out simultaneous locality and soundness.",
+        "evidence": ["https://doi.org/10.1007/978-3-031-39800-1", "https://github.com/vltanh/phylogenetics-open-questions/blob/f1c65995c6eeecd62354531edc32394316933f0c/answers/packages/fischer2023-balance.28-locality/docs/paper.tex", "https://doi.org/10.1371/journal.pone.0203401"],
         "independent": false,
         "earlier": false
        }
@@ -18390,10 +19048,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Rebuilt the pinned project and audited 583 declarations including 7 Solution targets for standard axioms only. The finite-check suite passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/69b19203baad9cc0f8df96f06684c67c250efe58/answers/packages/mir2018.2-rational-colless-obstruction/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the degree-word injection, same-product parsing, finite block counts, amplification and affine size cancellation. The obstruction concerns rational weights at degrees two, three and four with arbitrary leaf weight.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/a5977a24017bf09442501bd9248efa6a3174f533/answers/packages/mir2018.2-rational-colless-obstruction", "https://github.com/vltanh/phylogenetics-open-questions/pull/29"],
+        "independent": true,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -25287,10 +25971,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Rebuilt the pinned project and audited 343 declarations including 7 Solution targets for standard axioms only. The finite-check suite passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/8377f044af3e6658b1907d6be5bb03049f197584/answers/packages/docker2019.1-common-level-one-trees/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked frame substitution on disjoint taxon supports, the first separating block readout, parity equations and the closed-walk obstruction. The raw-DAG conversion and runtime are analyzed in the manuscript.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/a5977a24017bf09442501bd9248efa6a3174f533/answers/packages/docker2019.1-common-level-one-trees", "https://github.com/vltanh/phylogenetics-open-questions/pull/28"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -25546,10 +26256,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Replayed the pinned library and Palomar build and independently checked all 534 library and Solution declarations, including the 18 listed Solution targets, against Lean’s three standard axioms. The targets cover the marked-core model and counting identities. The manuscript gives their graph-isomorphism interpretation and runtime.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/97211d5ac8a9b4d19401bcd37de0489770d517a8/answers/packages/cardona2020.3-one-component-normal/lean", "https://github.com/vltanh/phylogenetics-open-questions/actions/runs/46281454176"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the marked core construction, collapse and restoration of incomparable parents, the two-permutation extremal count and the rooted recurrence and its decreasing fuel.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/97211d5ac8a9b4d19401bcd37de0489770d517a8/answers/packages/cardona2020.3-one-component-normal", "https://github.com/vltanh/phylogenetics-open-questions/pull/12"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -28488,10 +29224,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Rebuilt the pinned project and audited 174 declarations including 15 Solution targets for standard axioms only. The finite-check suite passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/69b19203baad9cc0f8df96f06684c67c250efe58/answers/packages/lindeberg2025.4-overlap-lca-witnesses/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked ancestor exclusion, the clique of private obstructions, maximal intersections and the suffix-mask recurrence. The sharp construction is a regular DAG and the stated running time is for fixed overlap.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/a5977a24017bf09442501bd9248efa6a3174f533/answers/packages/lindeberg2025.4-overlap-lca-witnesses", "https://github.com/vltanh/phylogenetics-open-questions/pull/29"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -28557,10 +29319,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Rebuilt the pinned project and audited 174 declarations including 15 Solution targets for standard axioms only. The finite-check suite passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/69b19203baad9cc0f8df96f06684c67c250efe58/answers/packages/lindeberg2025.4-overlap-lca-witnesses/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked ancestor exclusion, the clique of private obstructions, maximal intersections and the suffix-mask recurrence. The sharp construction is a regular DAG and the stated running time is for fixed overlap.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/a5977a24017bf09442501bd9248efa6a3174f533/answers/packages/lindeberg2025.4-overlap-lca-witnesses", "https://github.com/vltanh/phylogenetics-open-questions/pull/29"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -28684,10 +29472,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Rebuilt the pinned project and audited 174 declarations including 15 Solution targets for standard axioms only. The finite-check suite passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/69b19203baad9cc0f8df96f06684c67c250efe58/answers/packages/lindeberg2025.4-overlap-lca-witnesses/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked ancestor exclusion, the clique of private obstructions, maximal intersections and the suffix-mask recurrence. The sharp construction is a regular DAG and the stated running time is for fixed overlap.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/a5977a24017bf09442501bd9248efa6a3174f533/answers/packages/lindeberg2025.4-overlap-lca-witnesses", "https://github.com/vltanh/phylogenetics-open-questions/pull/29"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -29230,10 +30044,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "Rebuilt the pinned Lean package and checked axioms for 141 declarations including 8 Solution targets. The finite check suite also passed. Lean covers the stated robust-orientation construction and budget equivalence. Complexity consequences use the cited published results.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/45c21cccdcd8fc25caa902897a3ed5c2ca95e943/answers/packages/docker2026.3-robust-orientations/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked mixed-path endpoint feasibility, the budget count and degree-two coherence at the old endpoints. The equivalence between the exact constructed budget and base budget at most one follows by reversing whole paths.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/45c21cccdcd8fc25caa902897a3ed5c2ca95e943/answers/packages/docker2026.3-robust-orientations", "https://github.com/vltanh/phylogenetics-open-questions/pull/22"],
+        "independent": true,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
