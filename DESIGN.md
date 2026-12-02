@@ -396,8 +396,11 @@ checks: outcome, checker, kind, date, note and evidence. A question formalized i
 line of stages (Type-checked, Statement faithful) under where the paper poses it. Mathematics in the
 texts is set by KaTeX, and the path of a draft links to its package. The switches above narrow them by
 hub, each hub's segment led by its dot, by part, by kind and, once some question is not open, by
-status, each segment with its count. A pinned paper takes their place, with a switch that names it beside "All papers"; the
-panel's "Questions" button, its count beside its name, goes to them. The question an address
+status, each segment with its count. The questions are those of the papers in focus: every paper,
+or those of what is pinned (a paper, an author, a venue, a publisher, an institution, a country, a
+link between two authors), narrowed by the search to the papers it matches; while some are in focus,
+a switch names them beside "All papers". A single paper in focus shows its questions whole, without
+the switches. The panel's "Questions" button, its count beside its name, goes to them. The question an address
 names is marked with a tint that settles.
 
 ### Byline (signature)

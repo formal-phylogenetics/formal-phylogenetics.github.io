@@ -33,9 +33,12 @@ checked: the kernel and the type by Lean, the others by AI unless a reviewer is 
 when, and the evidence. A question formalized in Lean shows its own line of stages. Their mathematics, written in TeX between dollar signs, is set with
 [KaTeX](https://katex.org), read from jsDelivr only when a text holds some, and the path of a draft
 links to its package. Switches narrow them by hub, by part (open problems, further work), by
-kind (theoretical, experimental) and, once some question is not open, by status. A pinned paper
-shows its own, and its panel goes to them; a switch shows all papers again. A question's id is its
-address.
+kind (theoretical, experimental) and, once some question is not open, by status. The questions are
+those of the papers in focus: every paper when nothing is pinned; the pinned paper; the papers of a
+pinned author, venue, publisher, institution or country, or those two linked authors share; each
+narrowed by the search to the papers it matches, so that `is:starred` alone keeps the starred papers.
+A switch names them beside "All papers", which shows every paper without letting them go, and a
+pinned paper's panel goes to its questions. A question's id is its address.
 A method is named by its name and year, a theory paper by its authors and year. Colour is the hub, shape the kind of paper (round for a method, square for theory), fill the
 status, and size whether it is starred: a starred paper, on the shorter route through the field,
 is drawn larger, first in its year, and named over its row where the name has room, as a map names
@@ -54,9 +57,7 @@ title, authors, year, venue and the institutions of its byline; fields narrow it
 `field:word` or `field:"several words"`: `author`, `institution`, `country`, `venue`, `publisher`,
 `year` (a year, or a span such as `1999-2004`, `2010-` or `-1990`), `hub`, `kind`, `status`,
 `title`, and `is:starred`, which keeps the starred entries and which the switch beside the search
-writes. Among the open questions, the words match a question, where it is posed, what is known of
-it now and its paper; `status` reads the question's status and its paper's, and the fields
-`author`, `venue`, `title`, `year` and `is:starred` read the paper that poses it. An author with an institution or a country finds the papers whose byline places that author
+writes. The open questions follow the papers the search matches. An author with an institution or a country finds the papers whose byline places that author
 there. The advanced form beside the search writes the same fields.
 
 The panel of an author gives the institutions their papers in the collection place them at, with

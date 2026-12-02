@@ -3,7 +3,6 @@ import {
   CATALOGUE,
   CHEVRON,
   KATEX,
-  STATUS,
   esc,
   fold,
   hubStyle,
@@ -11,7 +10,6 @@ import {
 } from "./base.js";
 import { readQuestions, readWorks } from "./data.js";
 import { pagerHtml, tagHtml } from "./lists.js";
-import { yearSpan } from "./query.js";
 
 // The open questions: the questions the papers of the catalogs pose (site/questions/<hub>.json of
 // phylogenetics-open-questions, or the copy in data/questions/), each
@@ -357,11 +355,11 @@ function papersHtml(papers, questionsOfPaper) {
   return html;
 }
 
-// The section, drawn into its element, and what it is asked: to follow the search and the pinned
-// entry, and to bring a question into view. The questions are read when the section comes near, or
-// when a question is asked for. onReveal clears the search; onDraw is told of each drawing, to join
-// the tags of its entries to them.
-export function questionsView(section, m, { onReveal, onDraw }) {
+// The section, drawn into its element, and what it is asked: to show the questions of the papers in
+// focus, which the page gives as what is pinned narrowed by the search, and to bring a question into
+// view. The questions are read when the section comes near, or when a question is asked for. onDraw
+// is told of each drawing, to join the tags of its entries to them.
+export function questionsView(section, m, { onDraw }) {
   // each drawing: its mathematics set, then the page told
   const drawn = (el) => {
     setMath(el);
@@ -395,7 +393,7 @@ export function questionsView(section, m, { onReveal, onDraw }) {
           `<button type="button" data-${name}="${esc(v)}" aria-pressed="${i === 0}"${style ? ` class="hub-c" style="${style}"` : ""}>${esc(text)}<span class="q-n"></span></button>`,
       )
       .join("")}</div></div>`;
-  section.innerHTML = `<p class="q-about">The questions the papers of the catalogs pose, each where its authors pose it: the open problems a paper leaves, then the further work it proposes. A pinned paper shows its own. An answer's stages are marked hollow until checked: the kernel and the type by Lean, the others by AI unless a reviewer is named.</p>
+  section.innerHTML = `<p class="q-about">The questions the papers of the catalogs pose, each where its authors pose it: the open problems a paper leaves, then the further work it proposes. They are those of the papers in focus: all of them, or those of what is pinned, narrowed by the search. An answer's stages are marked hollow until checked: the kernel and the type by Lean, the others by AI unless a reviewer is named.</p>
     <div class="q-filters">
       <div class="q-filter" data-filter="show" hidden><span id="q-show-label">Show</span><div class="q-seg" role="group" aria-labelledby="q-show-label"><button type="button" data-show="paper" aria-pressed="true"><span class="q-pname"></span><span class="q-n"></span></button><button type="button" data-show="all" aria-pressed="false">All papers<span class="q-n"></span></button></div></div>
       ${seg("hub", "Hub", [["", "All"], ...rows.map((r) => [r.key, r.label, hubStyle(r.h)])])}
@@ -419,7 +417,6 @@ export function questionsView(section, m, { onReveal, onDraw }) {
 
   const pick = { hub: "", part: "", kind: "", state: "" };
   const at = { page: 0, text: null };
-  let query = null;
   // the papers with questions, and each question, once read
   let papers = null;
   let all = null;
@@ -427,7 +424,10 @@ export function questionsView(section, m, { onReveal, onDraw }) {
   // the pages of the questions shown, as last cut: the papers on each
   let pages = [];
   // the pinned entry, its paper once read, and whether the section shows it or all papers
-  const pin = { e: null, p: null, all: false };
+  // the papers in focus, as the page gives them (null: every paper), named for the switch; the
+  // switch can show all papers without letting the focus go
+  const focus = { set: null, label: "", all: false };
+  const inFocus = (x) => focus.all || !focus.set || focus.set.has(x.p.e);
 
   let reading = null;
   const load = () => {
@@ -506,45 +506,6 @@ export function questionsView(section, m, { onReveal, onDraw }) {
   ).observe(section);
 
   // the search, as it reads a question: its words anywhere, and the fields it can answer
-  const holds = (hay, v) => v.every((w) => hay.includes(w));
-  const searched = (x) => {
-    if (!query || !query.on) return true;
-    if (!query.words.every((w) => x.hay.includes(w))) return false;
-    const { p, q } = x;
-    return query.fields.every(({ f, v, raw }) => {
-      switch (f) {
-        case "author":
-          return holds(
-            fold(Array.isArray(p.authors) ? p.authors.join(" ") : p.authors),
-            v,
-          );
-        case "venue":
-          return holds(fold(p.venue), v);
-        case "title":
-          return holds(fold(`${p.title} ${q.text}`), v);
-        case "hub":
-          return holds(fold(`${p.r.title} ${p.r.h.name.replace(/-/g, " ")}`), v);
-        // the question's status, or that of its paper's formalization
-        case "status":
-          return holds(
-            fold(`${STATE[q.state || "open"]} ${STATUS[p.e.status]}`),
-            v,
-          );
-        case "kind":
-          return holds(q.kind, v);
-        // is:starred keeps the questions of the starred papers
-        case "is":
-          return !holds("starred", v) || p.e.starred;
-        case "year": {
-          const span = yearSpan(raw);
-          const y = parseInt(p.year, 10);
-          return Boolean(span && y && y >= span[0] && y <= span[1]);
-        }
-        default:
-          return false;
-      }
-    });
-  };
   const kept = (x, but) =>
     NAMES.every((name) => name === but || !pick[name] || valueOf[name](x) === pick[name]);
 
@@ -555,20 +516,12 @@ export function questionsView(section, m, { onReveal, onDraw }) {
   const n = (x) => x.toLocaleString("en");
 
   // the pinned paper: its questions, open problems then further work
-  const drawPinned = () => {
-    body.innerHTML = pin.p
-      ? papersHtml([pin.p], (p) => partsHtml(p.list, p.url))
-      : '<p class="empty q-wait">Reading the questions…</p>';
-    drawn(body);
-  };
-
-  // all papers: the questions the search and the switches keep, a page at a time
   const drawAll = () => {
     if (!papers) {
       body.innerHTML = '<p class="empty q-wait">Reading the questions…</p>';
       return;
     }
-    const found = all.filter(searched);
+    const found = all.filter(inFocus);
     // each switch counts what the others keep
     for (const name of NAMES) {
       const count = { "": 0 };
@@ -603,7 +556,7 @@ export function questionsView(section, m, { onReveal, onDraw }) {
     if (at.page >= pages.length) at.page = Math.max(0, pages.length - 1);
     const mine = pages[at.page] || [];
     if (!mine.length) {
-      body.innerHTML = `<p class="empty q-none">${query && query.on ? "No question matches the search." : "No question fits the switches."}</p>`;
+      body.innerHTML = `<p class="empty q-none">${focus.set && !focus.all && !found.length ? "No paper in focus poses a question." : "No question fits the switches."}</p>`;
       drawn(body);
       return;
     }
@@ -628,35 +581,34 @@ export function questionsView(section, m, { onReveal, onDraw }) {
     drawn(body);
   };
 
-  const paperMode = () => Boolean(pin.p && pin.p.list.length);
+  // the switches, and the switch between the papers in focus and all papers while some are in
+  // focus; a single paper in focus shows its questions whole, without the switches
   const draw = () => {
-    const mode = paperMode() && !pin.all ? "paper" : "all";
-    showSeg.hidden = !paperMode();
+    const narrowed = Boolean(focus.set);
+    const single = narrowed && !focus.all && focus.set.size === 1;
+    showSeg.hidden = !narrowed;
     for (const name of NAMES)
-      filters.querySelector(`[data-filter="${name}"]`).hidden =
-        mode === "paper" || !useful.has(name);
-    if (paperMode()) {
-      showSeg.querySelector(".q-pname").textContent = pin.e.name;
-      showSeg.querySelector('[data-show="paper"] .q-n').textContent = n(
-        pin.p.list.length,
-      );
-      showSeg.querySelector('[data-show="all"] .q-n').textContent = all
-        ? n(all.length)
+      filters.querySelector(`[data-filter="${name}"]`).hidden = single || !useful.has(name);
+    if (narrowed) {
+      showSeg.querySelector(".q-pname").textContent = focus.label;
+      showSeg.querySelector('[data-show="paper"] .q-n').textContent = all
+        ? n(all.filter((x) => focus.set.has(x.p.e)).length)
         : "";
+      showSeg.querySelector('[data-show="all"] .q-n').textContent = all ? n(all.length) : "";
       for (const b of showSeg.querySelectorAll("[data-show]"))
-        b.setAttribute(
-          "aria-pressed",
-          String((b.dataset.show === "all") === pin.all),
-        );
+        b.setAttribute("aria-pressed", String((b.dataset.show === "all") === focus.all));
     }
-    if (mode === "paper") drawPinned();
-    else drawAll();
+    if (single) for (const name of NAMES) pick[name] = "";
+    drawAll();
   };
 
   filters.addEventListener("click", (ev) => {
     const b = ev.target.closest("button");
     if (!b) return;
-    if (b.dataset.show) pin.all = b.dataset.show === "all";
+    if (b.dataset.show) {
+      focus.all = b.dataset.show === "all";
+      at.page = 0;
+    }
     else
       for (const name of NAMES)
         if (name in b.dataset) {
@@ -702,32 +654,25 @@ export function questionsView(section, m, { onReveal, onDraw }) {
     const r = el.getBoundingClientRect();
     scrollTo({ top: scrollY + r.top - innerHeight / 3, behavior: how });
   };
-  // a question named in the section or in the address: among the pinned paper's own when it is
-  // one of them, and otherwise on its page among all papers, the switches and the search cleared
-  // when they hide it
+  // a question named in the section or in the address: on its page among the papers in focus, or
+  // among all papers when its paper is not in focus, the switches cleared when they hide it
   const reveal = (id, smoothly = true) =>
     load().then(() => {
       const how = smoothly ? smooth() : "auto";
       const x = byId.get(id);
       if (!x) return false;
-      if (paperMode() && pin.e === x.p.e && !pin.all) {
-        draw();
-      } else {
-        if (!kept(x)) {
-          for (const name of NAMES) {
-            pick[name] = "";
-            paintPressed(name);
-          }
+      if (!kept(x))
+        for (const name of NAMES) {
+          pick[name] = "";
+          paintPressed(name);
         }
-        if (!searched(x) && onReveal) onReveal();
-        pin.all = true;
+      if (!inFocus(x)) focus.all = true;
+      draw();
+      const holding = pages.findIndex((ps) => ps.includes(x.p));
+      if (holding < 0) return false;
+      if (holding !== at.page) {
+        at.page = holding;
         draw();
-        const holding = pages.findIndex((ps) => ps.includes(x.p));
-        if (holding < 0) return false;
-        if (holding !== at.page) {
-          at.page = holding;
-          draw();
-        }
       }
       const el = body.querySelector(`[id="${CSS.escape(id)}"]`);
       if (!el) return false;
@@ -768,32 +713,17 @@ export function questionsView(section, m, { onReveal, onDraw }) {
 
   draw();
   return {
-    search(q) {
-      query = q;
-      // a new search pages from the first page
-      const text = q
-        ? `${q.words.join(" ")}|${q.fields.map((x) => `${x.f}:${x.raw}`).join(" ")}`
-        : "";
-      if (at.text !== text) at.page = 0;
-      at.text = text;
-      if (papers && (!paperMode() || pin.all)) drawAll();
+    // the papers in focus (null: every paper) and their name, from the first page
+    focus(set, label) {
+      focus.set = set;
+      focus.label = label;
+      focus.all = false;
+      at.page = 0;
+      if (papers) draw();
     },
-    // the pinned entry: its questions, once read, shown in place of all papers
-    pin(e) {
-      if (e === pin.e) return;
-      pin.e = e;
-      pin.p = null;
-      pin.all = false;
-      if (!e) return draw();
-      Promise.all([questionsOf(e), readWorks()]).then(([list, works]) => {
-        if (pin.e !== e) return;
-        pin.p = list && list.length ? paperOf(e, works[e.key], list) : null;
-        draw();
-      });
-    },
-    // the pinned paper's questions, in view
+    // the questions of the papers in focus, in view
     showPinned() {
-      pin.all = false;
+      focus.all = false;
       draw();
       section.scrollIntoView({ block: "start", behavior: smooth() });
     },

@@ -529,10 +529,6 @@ export async function main() {
   // the open questions, in their section after the lists, read when they come near
   const qsEl = document.querySelector("#questions > .q-main");
   const questions = questionsView(qsEl, m, {
-    onReveal() {
-      q.value = "";
-      filter();
-    },
     // the tags of a page of questions joined to their entries, those of the page before parted
     onDraw(root) {
       untag(root, true);
@@ -817,7 +813,7 @@ export async function main() {
     selectGroup(g);
     pinAll();
     markLists(g);
-    if (ui.questions) ui.questions.pin(ui.selected);
+    refocus();
   };
   ui.pickGroup = (g) => ui.selectGroup(sameGroup(ui.group, g) ? null : g);
   const select = ui.select;
@@ -826,7 +822,7 @@ export async function main() {
     select(e, from);
     pinAll();
     if (e) markLists(null);
-    if (ui.questions) ui.questions.pin(e);
+    refocus();
     if (from === "panel") topOfPanel();
   };
   // a pick inside the panel changes it in place: its top comes back into view when it was passed
@@ -1038,10 +1034,41 @@ export async function main() {
     else if (on && !any) els.note.textContent = "No entry matches the search.";
     else if (els.note.textContent === "No entry matches the search.")
       els.note.textContent = calm;
-    questions.search(query);
+    refocus();
     paintStar();
     if (adv.hidden === false && document.activeElement === q) fillForm();
   };
+  // The papers in focus: those of what is pinned (a paper; the entries of an author, a venue, a
+  // publisher, an institution or a country; those two authors share), every paper when nothing is,
+  // narrowed by the search to the papers it matches. The questions are those of the papers in focus.
+  function refocus() {
+    const nameOf = (x) => (x && (x.name || (x.who && x.who.name))) || "";
+    let set = null;
+    let label = "";
+    if (ui.selected) {
+      set = new Set([ui.selected]);
+      label = ui.selected.name;
+    } else if (ui.group) {
+      const g = ui.group;
+      set = new Set(g.kind === "link" ? linkEntries(g) : g.entries || []);
+      label = g.kind === "link" ? `${nameOf(g.a)} and ${nameOf(g.b)}` : nameOf(g);
+    }
+    if (query.on) {
+      const starred =
+        !query.words.length && query.fields.length === 1 && query.fields[0].f === "is";
+      if (set) set = new Set([...set].filter((e) => e.matched));
+      else {
+        set = new Set();
+        for (const h of m.hubs) for (const e of h.entries) if (e.matched) set.add(e);
+      }
+      label = label
+        ? `${label}, matching the search`
+        : starred
+          ? "Starred papers"
+          : "Papers matching the search";
+    }
+    if (ui.questions) ui.questions.focus(set, label);
+  }
   // the catalogs often shorten the authors to "et al.": the full lists in works.json join what
   // the search reads, once it is first used
   let widened = null;
