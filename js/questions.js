@@ -1,5 +1,7 @@
 import {
   ARROW,
+  CATALOGUE,
+  KATEX,
   STATUS,
   esc,
   fold,
@@ -75,6 +77,48 @@ const byline = (authors) => {
   return `${names[0]} et al.`;
 };
 
+// A text of the questions as HTML: its mathematics, written in TeX between dollar signs, kept for
+// KaTeX to set, and the path of a package of the questions' repository linked to the package.
+const PACKAGE = /answers\/packages\/[\w.-]*[\w-]/g;
+export const rich = (text) =>
+  String(text || "")
+    .split(/(\$[^$\n]+\$)/)
+    .map((part, i) =>
+      i % 2
+        ? `<span class="tex">${esc(part.slice(1, -1))}</span>`
+        : esc(part).replace(
+            PACKAGE,
+            (path) =>
+              `<a class="q-path" href="${CATALOGUE}/tree/main/${path}" target="_blank" rel="noopener">${path}</a>`,
+          ),
+    )
+    .join("");
+
+// the mathematics under an element, set once KaTeX has come; the TeX stays as written when it
+// cannot be read
+let katex = null;
+export function setMath(root) {
+  const spans = [...root.querySelectorAll(".tex:not(.set)")];
+  if (!spans.length) return;
+  if (!katex) {
+    const sheet = document.createElement("link");
+    sheet.rel = "stylesheet";
+    sheet.href = `${KATEX}/dist/katex.min.css`;
+    document.head.append(sheet);
+    katex = import(`${KATEX}/+esm`).then((m) => m.default);
+  }
+  katex.then(
+    (k) => {
+      for (const el of spans) {
+        if (el.classList.contains("set")) continue;
+        k.render(el.textContent, el, { throwOnError: false });
+        el.classList.add("set");
+      }
+    },
+    () => {},
+  );
+}
+
 // a label and its arrow, the arrow kept on the line of the last word
 const arrowed = (label) => {
   const at = String(label).lastIndexOf(" ");
@@ -95,9 +139,9 @@ function sinceHtml(q) {
       ? "draft"
       : [byline(w.authors), w.year].filter(Boolean).join(", ");
     const title = w.url ? ext(w.url, w.title) : esc(w.title);
-    return `<li>${w.shows ? `<p class="q-shows">${esc(w.shows)}</p>` : ""}<p class="q-work">${title}${who ? `<span class="q-who">${esc(who)}</span>` : ""}</p></li>`;
+    return `<li>${w.shows ? `<p class="q-shows">${rich(w.shows)}</p>` : ""}<p class="q-work">${title}${who ? `<span class="q-who">${esc(who)}</span>` : ""}</p></li>`;
   };
-  return `<div class="q-since">${state ? `<p class="q-state">${esc(state)}</p>` : ""}${q.answer ? `<p class="q-answer">${esc(q.answer)}</p>` : ""}${works.length ? `<ul class="q-works">${works.map(work).join("")}</ul>` : ""}</div>`;
+  return `<div class="q-since">${state ? `<p class="q-state">${esc(state)}</p>` : ""}${q.answer ? `<p class="q-answer">${rich(q.answer)}</p>` : ""}${works.length ? `<ul class="q-works">${works.map(work).join("")}</ul>` : ""}</div>`;
 }
 
 // a question: hung on its number in its paper, which links to it and names its id; its text, and
@@ -111,7 +155,7 @@ function itemHtml(q, url) {
   const num = q.id
     ? `<a class="q-id" href="#${esc(q.id)}" title="${esc(q.id)}" aria-label="Question ${esc(q.id)}">${esc(q.id.split(".").pop())}</a>`
     : "";
-  return `<li class="q-item${q.state ? ` s-${esc(q.state)}` : ""}"${q.id ? ` id="${esc(q.id)}"` : ""}>${num}<div class="q-ask"><p class="q-text">${esc(q.text)}</p>${where.length ? `<p class="q-meta">${where.map((x) => `<span>${x}</span>`).join("")}</p>` : ""}</div>${sinceHtml(q)}</li>`;
+  return `<li class="q-item${q.state ? ` s-${esc(q.state)}` : ""}"${q.id ? ` id="${esc(q.id)}"` : ""}>${num}<div class="q-ask"><p class="q-text">${rich(q.text)}</p>${where.length ? `<p class="q-meta">${where.map((x) => `<span>${x}</span>`).join("")}</p>` : ""}</div>${sinceHtml(q)}</li>`;
 }
 
 // a paper: its title, a link to it, its authors, venue and year, and its entry
@@ -166,6 +210,11 @@ function papersHtml(papers, questionsOfPaper) {
 // when a question is asked for. onReveal clears the search; onDraw is told of each drawing, to join
 // the tags of its entries to them.
 export function questionsView(section, m, { onReveal, onDraw }) {
+  // each drawing: its mathematics set, then the page told
+  const drawn = (el) => {
+    setMath(el);
+    onDraw(el);
+  };
   const rows = m.hubs.map((h) => ({
     h,
     key: h.name,
@@ -352,7 +401,7 @@ export function questionsView(section, m, { onReveal, onDraw }) {
     body.innerHTML = pin.p
       ? papersHtml([pin.p], (p) => partsHtml(p.list, p.url))
       : '<p class="empty q-wait">Reading the questions…</p>';
-    onDraw(body);
+    drawn(body);
   };
 
   // all papers: the questions the search and the switches keep, a page at a time
@@ -397,7 +446,7 @@ export function questionsView(section, m, { onReveal, onDraw }) {
     const mine = pages[at.page] || [];
     if (!mine.length) {
       body.innerHTML = `<p class="empty q-none">${query && query.on ? "No question matches the search." : "No question fits the switches."}</p>`;
-      onDraw(body);
+      drawn(body);
       return;
     }
     const before = pages
@@ -418,7 +467,7 @@ export function questionsView(section, m, { onReveal, onDraw }) {
     body.innerHTML = `${bar("above")}${papersHtml(mine, (p) =>
       partsHtml(p.found, p.url),
     )}${bar("below")}`;
-    onDraw(body);
+    drawn(body);
   };
 
   const paperMode = () => Boolean(pin.p && pin.p.list.length);

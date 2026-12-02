@@ -25,7 +25,9 @@ the papers pose, a page at a time, under their hubs and families, each under the
 it, with where the paper poses it: a paper's open problems, then the further work it proposes; a
 page never splits a paper's questions. A question settled or advanced since gives its status
 (partial, claimed, solved), what is known now, and the works that settle or advance it, a draft
-among them named as one. Switches narrow them by hub, by part (open problems, further work), by
+among them named as one. Their mathematics, written in TeX between dollar signs, is set with
+[KaTeX](https://katex.org), read from jsDelivr only when a text holds some, and the path of a draft
+links to its package. Switches narrow them by hub, by part (open problems, further work), by
 kind (theoretical, experimental) and, once some question is not open, by status. A pinned paper
 shows its own, and its panel goes to them; a switch shows all papers again. A question's id is its
 address.

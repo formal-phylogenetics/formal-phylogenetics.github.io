@@ -5,9 +5,13 @@ export const ROOT = "lean4-phylogenetics";
 export const RAW = (repo, path) =>
   `https://raw.githubusercontent.com/${ORG}/${repo}/main/${path}`;
 
-// a file of the open questions, as their repository writes them for the page
+// the repository of the open questions, and a file of it as it writes them for the page
+export const CATALOGUE = "https://github.com/vltanh/phylogenetics-open-questions";
 export const QUESTIONS = (file) =>
   `https://raw.githubusercontent.com/vltanh/phylogenetics-open-questions/main/site/questions/${file}`;
+
+// KaTeX, which sets the mathematics of the questions; read only when a text holds some
+export const KATEX = "https://cdn.jsdelivr.net/npm/katex@0.19.1";
 
 // the reader of TOML; index.html preloads the same address
 export const TOML = "https://cdn.jsdelivr.net/npm/smol-toml@1.9.1/+esm";

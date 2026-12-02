@@ -1026,6 +1026,18 @@ a:hover {
 .p-sec h3 span {
   letter-spacing: 0;
 }
+/* the mathematics of the questions, set by KaTeX at the size of the text around it, and the path of a
+   package of the questions' repository, broken anywhere on a narrow page */
+.q-text .katex,
+.q-answer .katex,
+.q-shows .katex,
+.p-aq-text .katex {
+  font-size: 1.04em;
+}
+.q-path {
+  overflow-wrap: anywhere;
+  color: inherit;
+}
 /* the questions of other papers that a paper answers: the question's id, how the paper bears on it,
    and the question in two lines */
 .p-aq {

@@ -15,7 +15,7 @@ import { readProfiles, readWork } from "./data.js";
 import { fieldText } from "./query.js";
 import { tagHtml } from "./lists.js";
 import { linkEntries } from "./people.js";
-import { answeredBy, questionsOf } from "./questions.js";
+import { answeredBy, questionsOf, rich, setMath } from "./questions.js";
 
 // how an answer bears on a question it answers
 const BEARS = {
@@ -308,9 +308,10 @@ export function renderPanel(ui) {
     el.innerHTML = `<h3>Answers questions <span>${list.length}</span></h3><ul class="p-aq">${list
       .map(
         (q) =>
-          `<li><p class="p-aq-head"><a class="p-aq-id" href="#${esc(q.id)}">${esc(q.id)}</a><span class="p-aq-how">${esc(BEARS[q.type] || "")}</span></p><p class="p-aq-text">${esc(q.text)}</p></li>`,
+          `<li><p class="p-aq-head"><a class="p-aq-id" href="#${esc(q.id)}">${esc(q.id)}</a><span class="p-aq-how">${esc(BEARS[q.type] || "")}</span></p><p class="p-aq-text">${rich(q.text)}</p></li>`,
       )
       .join("")}</ul>`;
+    setMath(el);
     el.hidden = false;
   });
   for (const b of p.querySelectorAll(".p-more")) {
