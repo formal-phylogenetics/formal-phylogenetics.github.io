@@ -29,7 +29,7 @@ closed until its label is clicked. Each answer, numbered and led by how it bears
 gives the works it rests on (a draft among them named as one), who made it, and two lines of the stages
 through which it is checked: "Paper" (math reviewed, answers the question) and "Lean", linked to its
 formalization (statement faithful, kernel-checked, proof faithful), each stage marked hollow until
-checked. A line opens to each stage's checks: who checked, whether a person, an AI or a machine,
+checked: the kernel and the type by Lean, the others by AI unless a reviewer is named after them. A line opens to each stage's checks: who checked, whether a person, an AI or a machine,
 when, and the evidence. A question formalized in Lean shows its own line of stages. Their mathematics, written in TeX between dollar signs, is set with
 [KaTeX](https://katex.org), read from jsDelivr only when a text holds some, and the path of a draft
 links to its package. Switches narrow them by hub, by part (open problems, further work), by

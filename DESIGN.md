@@ -389,7 +389,8 @@ Math reviewed and Answers the question; and "Lean", linked to the package, State
 Kernel-checked and Proof faithful (a line for each formalization, its makers under it when they
 differ; "Lean · not formalized" when there is none). Each stage is led by a mark drawn in ink,
 hollow until checked, solid once a check passed, half for a minor discrepancy, crossed for a
-failure, with the kinds of checker (human, AI, machine) after a checked stage's name. A line opens
+failure; a stage a person checked has the reviewer's name after it, while Lean's and AI checks go
+unnamed, the section's introduction saying who checks what. A line opens
 on its chevron, or anywhere outside its link, to list each stage with what it checks and its
 checks: outcome, checker, kind, date, note and evidence. A question formalized in Lean shows its own
 line of stages (Type-checked, Statement faithful) under where the paper poses it. Mathematics in the

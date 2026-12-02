@@ -2648,8 +2648,12 @@ a.q-title:hover {
 .q-st:not(.s-none) {
   color: var(--ink-2);
 }
+.q-kind::before {
+  content: "\00a0· ";
+  word-spacing: 0.14em;
+  color: var(--ink-4);
+}
 .q-kind {
-  margin-left: 2px;
   color: var(--ink-3);
 }
 .q-mark {

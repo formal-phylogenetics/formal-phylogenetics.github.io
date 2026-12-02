@@ -177,7 +177,7 @@ const markOf = (state) =>
   `<svg class="q-mark m-${state}" viewBox="0 0 12 12" aria-hidden="true">${MARKS[state]}</svg>`;
 
 // where a stage stands: its current checks, a failure or a substantive discrepancy first, then a
-// pass, then a minor discrepancy; with the kinds of those who checked it
+// pass, then a minor discrepancy; with the kinds of those who checked it and the people among them
 function standing(checks) {
   const now = (checks || []).filter((c) => !c.earlier);
   const has = (o) => now.some((c) => c.outcome === o);
@@ -190,7 +190,8 @@ function standing(checks) {
           ? "minor_discrepancy"
           : "none";
   const kinds = [...new Set(now.map((c) => KIND[c.type]).filter(Boolean))];
-  return { state, kinds };
+  const people = [...new Set(now.filter((c) => c.type === "human").map((c) => c.by))];
+  return { state, kinds, people };
 }
 
 // the people and tools behind a record, as "by …, directed by …", each name kept whole
@@ -224,8 +225,8 @@ const checkHtml = (c) => {
   return `<div class="q-chk${c.earlier ? " old" : ""}"><p class="q-cf">${facts.map((x) => `<span>${esc(x)}</span>`).join("")}</p>${c.note ? `<p class="q-cnote">${rich(c.note)}</p>` : ""}${proof ? `<p class="q-cev">${proof}</p>` : ""}</div>`;
 };
 
-// A line of stages: what it is about, then each stage's mark and name (and, once checked, the kinds
-// of checker), then a button that opens under the line each stage with its checks. A click on the
+// A line of stages: what it is about, then each stage's mark and name (and the reviewers, when a
+// person checked it; Lean and AI checks go unnamed here), then a button that opens under the line each stage with its checks. A click on the
 // line, outside its link, opens it too.
 function checksHtml(lead, stages, checks, name = "") {
   const row = stages
@@ -237,7 +238,8 @@ function checksHtml(lead, stages, checks, name = "") {
         i === stages.length - 1
           ? `<button type="button" class="q-open" aria-expanded="false">${CHEVRON}<span class="q-hide">Who checked the ${esc(name)} stages</span></button>`
           : "";
-      return `<span class="q-st s-${s.state}" title="${esc(`${label}: ${said}`)}">${markOf(s.state)}${esc(label)}${kinds ? `<span class="q-kind">${esc(kinds)}</span>` : ""}<span class="q-hide">: ${esc(said)}${kinds ? `, ${esc(kinds)}` : ""};</span>${open}</span>`;
+      const people = s.people.join(", ");
+      return `<span class="q-st s-${s.state}" title="${esc(`${label}: ${said}`)}">${markOf(s.state)}${esc(label)}${people ? `<span class="q-kind">${esc(people)}</span>` : ""}<span class="q-hide">: ${esc(said)}${kinds ? `, ${esc(kinds)}` : ""};</span>${open}</span>`;
     })
     .join("");
   const list = stages
@@ -393,7 +395,7 @@ export function questionsView(section, m, { onReveal, onDraw }) {
           `<button type="button" data-${name}="${esc(v)}" aria-pressed="${i === 0}"${style ? ` class="hub-c" style="${style}"` : ""}>${esc(text)}<span class="q-n"></span></button>`,
       )
       .join("")}</div></div>`;
-  section.innerHTML = `<p class="q-about">The questions the papers of the catalogs pose, each where its authors pose it: the open problems a paper leaves, then the further work it proposes. A pinned paper shows its own.</p>
+  section.innerHTML = `<p class="q-about">The questions the papers of the catalogs pose, each where its authors pose it: the open problems a paper leaves, then the further work it proposes. A pinned paper shows its own. An answer's stages are marked hollow until checked: the kernel and the type by Lean, the others by AI unless a reviewer is named.</p>
     <div class="q-filters">
       <div class="q-filter" data-filter="show" hidden><span id="q-show-label">Show</span><div class="q-seg" role="group" aria-labelledby="q-show-label"><button type="button" data-show="paper" aria-pressed="true"><span class="q-pname"></span><span class="q-n"></span></button><button type="button" data-show="all" aria-pressed="false">All papers<span class="q-n"></span></button></div></div>
       ${seg("hub", "Hub", [["", "All"], ...rows.map((r) => [r.key, r.label, hubStyle(r.h)])])}
