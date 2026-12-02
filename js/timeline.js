@@ -1,4 +1,4 @@
-import { fmt, glyph, hubStyle, short, svgEl, yearOf } from "./base.js";
+import { fmt, glyph, glyphBox, hubStyle, short, svgEl, yearOf } from "./base.js";
 import { placeAt } from "./card.js";
 import { linkPainter } from "./links.js";
 
@@ -39,9 +39,9 @@ export function moveGlyph(e) {
     e.node.setAttribute("cx", fmt(e.px));
     e.node.setAttribute("cy", fmt(e.py));
   } else {
-    const s = e.r * 1.7;
-    e.node.setAttribute("x", fmt(e.px - s / 2));
-    e.node.setAttribute("y", fmt(e.py - s / 2));
+    const box = glyphBox(e.kind, e.px, e.py, e.r);
+    e.node.setAttribute("x", box.x);
+    e.node.setAttribute("y", box.y);
   }
 }
 

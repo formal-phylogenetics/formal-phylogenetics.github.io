@@ -7,7 +7,8 @@
 // gives the header and the footer.
 //
 // One visual language throughout: colour is the hub; shape is the kind of paper, round for a
-// method and square for theory; fill is the status, solid once formalized, half while in progress.
+// method, square for theory, a diamond for an evaluation and a bar for a survey; fill is the
+// status, solid once formalized, half while in progress.
 //
 // The parts are in js/: base.js, data.js, timeline.js, links.js (with links-worker.js), card.js,
 // people.js, network.js, panel.js, lists.js, questions.js and page.js.

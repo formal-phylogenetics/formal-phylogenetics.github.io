@@ -67,6 +67,8 @@ export function shell(app) {
           <span class="key" id="key-citations" aria-label="Legend">
             <span class="k-item"><i class="sw k-method"></i>method</span>
             <span class="k-item"><i class="sw k-theory"></i>theory</span>
+            <span class="k-item"><i class="sw k-evaluation"></i>evaluation</span>
+            <span class="k-item"><i class="sw k-survey"></i>survey</span>
             <span class="k-item"><i class="sw s-formalized"></i>formalized</span>
             <span class="k-item"><i class="ln out"></i>cites</span>
             <span class="k-item"><i class="ln in"></i>cited by</span>

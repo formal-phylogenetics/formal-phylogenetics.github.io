@@ -622,6 +622,18 @@ a:hover {
 .sw.k-theory {
   border-radius: 1.5px;
 }
+.sw.k-evaluation {
+  width: 7px;
+  height: 7px;
+  margin: 0 1px;
+  border-radius: 1.5px;
+  transform: rotate(45deg);
+}
+.sw.k-survey {
+  width: 12px;
+  height: 7px;
+  border-radius: 1.5px;
+}
 .sw.s-formalized {
   background: var(--ink-3);
 }
@@ -1256,6 +1268,12 @@ a:hover {
 .glyph.s-partial {
   stroke-dasharray: 2 1.5;
 }
+/* an evaluation: its square turned on its corner, about its own centre, wherever it glides */
+.glyph.k-evaluation {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: rotate(45deg);
+}
 
 .off:not(.glyph) {
   opacity: 0.08 !important;
@@ -1717,6 +1735,18 @@ a:hover {
 .tag.k-theory::before {
   border-radius: 1.5px;
 }
+.tag.k-evaluation::before {
+  width: 7px;
+  height: 7px;
+  margin: 0 0.5px;
+  border-radius: 1.5px;
+  transform: rotate(45deg);
+}
+.tag.k-survey::before {
+  width: 11px;
+  height: 6px;
+  border-radius: 1.5px;
+}
 .tag.s-formalized {
   border-color: color-mix(in oklab, var(--c) 45%, var(--rule));
   background: color-mix(in oklab, var(--c) 11%, var(--card));
@@ -1726,6 +1756,9 @@ a:hover {
 }
 .tag.s-in-progress::before {
   background: linear-gradient(90deg, var(--c) 50%, transparent 50%);
+}
+.tag.k-evaluation.s-in-progress::before {
+  background: linear-gradient(45deg, var(--c) 50%, transparent 50%);
 }
 .tag.s-partial::before {
   border-style: dotted;
