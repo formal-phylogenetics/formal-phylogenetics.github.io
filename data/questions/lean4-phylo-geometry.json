@@ -1869,18 +1869,18 @@
    "tag": "problem",
    "state": "claimed",
    "at": "Section 3, Example 3.2, p. 64",
-   "answer": "Vistal cell boundary components can have arbitrarily high algebraic degree. The manuscript constructs global CAT(0) cubical corridors with nested-radical boundaries whose component degrees grow as powers of two.",
+   "answer": "A draft on GitHub constructs an actual vistal boundary of irreducible height degree $2^{d-2}$ in dimension $d$ for every $d\\ge3$. The manuscript supplies the geometric interpretation of the algebraic degree.",
    "by": [
     {
      "relation": "resolution",
-     "scope": "Scope not yet recorded.",
+     "scope": "The construction proves that degrees of genuine vistal boundary components are unbounded as dimension grows. The manuscript proves the geometric realization and connects the field-degree calculation to the boundary.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Exponential degree of vistal boundaries",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/miller2015.1-vistal-degree",
-       "shows": "Claimed full resolution of miller2015.1. A fixed rational source in a CAT(0) complex of $d$ maximal unit cubes, of maximum dimension $d$, has a genuine vistal boundary with irreducible height degree $2^{d-2}$, for every $d$ at least 3. Compiled Lean certificates cover the concrete cube attachments, radial folds and reverse path, exact edge minimum, and actual rational-function/AdjoinRoot field tower.",
+       "shows": "For every $d\\ge3$ a finite CAT(0) unit-cube complex of dimension $d$ and a rational source have a genuine vistal boundary whose height has irreducible degree $2^{d-2}$ over the other coordinates.",
        "draft": true
       }
      ],
@@ -1914,7 +1914,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The construction proves that degrees of genuine vistal boundary components are unbounded as dimension grows. The manuscript proves the geometric realization and connects the field-degree calculation to the boundary.",
+        "evidence": ["https://doi.org/10.1016/j.aam.2015.04.002", "https://github.com/vltanh/phylogenetics-open-questions/blob/4f921ad2083e53e0fb0cf7e9428ca5c19843b5e8/answers/packages/miller2015.1-vistal-degree/docs/paper.tex"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -2135,17 +2148,18 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 5, Example 5.5, p. 85",
+   "answer": "A draft on GitHub proves refinement for level-symmetric species trees and invariant gene-tree laws. It also bounds extraneous edge lengths under a quantitative approximate symmetry condition. The unrestricted refinement question remains open.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "Scope not yet recorded.",
+     "scope": "The result covers arbitrarily many levels with invariant law or sample risk, including matched-parameter gene-tree laws. It leaves general asymmetric species trees and demographic parameters open.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Symmetry forces refinement of gene-tree means",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/miller2015.6-symmetric-mean-refinement",
-       "shows": "Partial result for miller2015.6. The unrestricted population refinement conjecture remains open. An all-height symmetry class of miller2015.6: exact compatible-orbit clade classification, fixed-tree characterization, finite and population risk bridges, and quantitative coordinate-symmetry bound. Source-reviewed uncompiled draft.",
+       "shows": "For a rooted species tree with uniform branching at each level, the only nonempty clades compatible with all their images under the tree's automorphisms are its own clades. An invariant squared-distance risk with a unique minimizer therefore has a mean with no extraneous clades.",
        "draft": true
       }
      ],
@@ -2179,7 +2193,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The result covers arbitrarily many levels with invariant law or sample risk, including matched-parameter gene-tree laws. It leaves general asymmetric species trees and demographic parameters open.",
+        "evidence": ["https://doi.org/10.1016/j.aam.2015.04.002", "https://github.com/vltanh/phylogenetics-open-questions/blob/4f921ad2083e53e0fb0cf7e9428ca5c19843b5e8/answers/packages/miller2015.6-symmetric-mean-refinement/docs/paper.tex"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -2341,17 +2368,18 @@
    "tag": "direction",
    "state": "partial",
    "at": "Section 7.2 (Extension to Incorporate Tree Uncertainty), p. 242",
+   "answer": "A draft on GitHub gives sharp bounds for the pooled mean using study means and variances on metric spiders and extends the result to products. General BHV meta-analysis and statistical calibration remain open.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "Scope not yet recorded.",
+     "scope": "The exact identification and extremizers cover the stated spider and product geometries. General BHV meta-analysis and calibrated confidence sets for arbitrary study inputs remain open.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Sharp uncertainty bounds for pooling phylogenetic trees near polytomies",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/willis2019.3-uncertainty-pooling",
-       "shows": "Partial result for willis2019.3. General BHV meta-analysis and statistical calibration remain open. Sharp identification from study means and variances on spiders with at least three rays, three-atom extremizers, universal folded-score sufficiency, calibrated-score transfer, and products with varying page counts. Source-reviewed uncompiled draft for willis2019.3.",
+       "shows": "For weighted study laws on a metric spider, their individual Fréchet means and variances determine the exact interval of possible pooled means. At most three atoms per study suffice to attain any point of the interval.",
        "draft": true
       }
      ],
@@ -2385,7 +2413,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The exact identification and extremizers cover the stated spider and product geometries. General BHV meta-analysis and calibrated confidence sets for arbitrary study inputs remain open.",
+        "evidence": ["https://doi.org/10.1080/01621459.2017.1395342", "https://github.com/vltanh/phylogenetics-open-questions/blob/4f921ad2083e53e0fb0cf7e9428ca5c19843b5e8/answers/packages/willis2019.3-uncertainty-pooling/docs/paper.tex"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -2609,18 +2650,18 @@
    "tag": "problem",
    "state": "claimed",
    "at": "Methods, subsection Orderings, p. 11",
-   "answer": "A draft proves the exact compatible tip-ordering count $C(T) = 2^{n-1}(n-1)! / \\prod_v(n_v-1)$ for every rooted binary tree, by an injective terminal-birth map into actual tip permutations. For complete balanced trees on $n = 2^h$ tips it proves $n!/2^{n-1} \\le C(T) \\le n!$, establishing factorial-scale growth. The classical history hook-length formula is explicitly credited; the general software encoder and sampler probability model are outside the Lean scope.",
+   "answer": "A draft on GitHub gives an exact count for every rooted binary topology with distinct tips. On complete balanced trees it proves a factorial lower bound up to an exponential factor.",
    "by": [
     {
      "relation": "resolution",
-     "scope": "Scope not yet recorded.",
+     "scope": "The bijection identifies compatible terminal-attachment orders with oriented internal-vertex orderings and proves the balanced-tree growth conjecture. The hook-length identity used in the count is classical.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "Counting compatible Phylo2Vec orderings by a hook-length formula",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/penn2023.5-compatible-orderings",
-       "shows": "An exact count for compatible terminal-attachment permutations of every rooted binary tree with distinguishable tips, with explicit factorial-scale bounds for complete balanced trees and a proved injective correspondence from recursive birth descriptions to actual tip permutations.",
+       "shows": "For a rooted binary tree with $n$ distinct tips, the number of compatible terminal-attachment orders is $2^{n-1}(n-1)!/\\prod_v(n_v-1)$, where $n_v$ is the number of tips below internal vertex $v$. The formula gives factorial-scale growth on complete balanced trees.",
        "draft": true
       }
      ],
@@ -2654,7 +2695,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The bijection identifies compatible terminal-attachment orders with oriented internal-vertex orderings and proves the balanced-tree growth conjecture. The hook-length identity used in the count is classical.",
+        "evidence": ["https://doi.org/10.1093/gbe/evad213", "https://github.com/vltanh/phylogenetics-open-questions/blob/4f921ad2083e53e0fb0cf7e9428ca5c19843b5e8/answers/packages/penn2023.5-compatible-orderings/docs/paper.tex"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -2663,20 +2717,49 @@
    "text": "Reduce further the cost of computing the continuous objective and its gradient (an expectation over all ordered trees, $O(n^5)$ for the full Jacobian), which remains well above that of the FastME greedy approach.",
    "kind": "theoretical",
    "tag": "direction",
-   "state": "claimed",
+   "state": "solved",
    "at": "Methods, subsection Computational Complexity, p. 14",
-   "answer": "An exact reversible adjoint for the GradME scalar objective returns all coordinate partials in cubic arithmetic and quadratic storage. The original code already used reverse-mode differentiation. The new result removes the intermediate-matrix history for both rooting conventions.",
+   "answer": "The original GradME implementation already uses reverse differentiation of the cubic objective, which gives cubic arithmetic for the full gradient. A draft on GitHub gives a reversible recurrence that also reduces the working storage to quadratic size, including simplex boundaries.",
    "by": [
     {
      "relation": "resolution",
-     "scope": "Scope not yet recorded.",
+     "scope": "The scalar objective and all derivatives can be evaluated with cubic arithmetic by reverse differentiation. This improves the coordinatewise quintic derivative estimate. It does not bound the memory of a reversible implementation or the runtime of the full optimizer.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Leaping through Tree Space: Continuous Phylogenetic Inference for Rooted and Unrooted Trees",
+       "url": "https://doi.org/10.1093/gbe/evad213",
+       "authors": "Penn et al.",
+       "year": "2023",
+       "shows": "The paper gives a cubic scalar-objective recurrence and points to automatic differentiation. Its implementation applies reverse differentiation to the recurrence. The standard constant-factor arithmetic bound for scalar reverse differentiation therefore gives a cubic full gradient."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The scalar objective and all derivatives can be evaluated with cubic arithmetic by reverse differentiation. This improves the coordinatewise quintic derivative estimate. It does not bound the memory of a reversible implementation or the runtime of the full optimizer.",
+        "evidence": ["https://doi.org/10.1093/gbe/evad213", "https://github.com/Neclow/GradME/blob/852bff7e83f5bd8efc0d42f3e13edbca0e73ac9a/bme_jax/optim.py", "https://github.com/Neclow/GradME/blob/852bff7e83f5bd8efc0d42f3e13edbca0e73ac9a/bme_jax/loss.py", "https://doi.org/10.1137/1.9780898717761"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "extension",
+     "scope": "The inverse recurrence recovers the previous layer during the reverse sweep and avoids storing all intermediate matrices. That adds a storage bound to the cubic arithmetic available through reverse differentiation.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Claimed: reversible cubic differentiation of GradME",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/penn2023.6-reversible-gradient",
-       "shows": "Claimed explicit GradME value and full-gradient evaluator with cubic scalar arithmetic and quadratic storage, valid on all stochastic row boundaries. Cubic reverse-AD time is prior work; the contribution is the concrete inverse, adjoint, and storage proof. All 30 Lean targets passed the pinned build and local Comparator.",
+       "shows": "The explicit reversible evaluation computes the GradME value and full gradient in $O(n^3)$ scalar operations and $O(n^2)$ storage, including zero weights and deterministic simplex vertices.",
        "draft": true
       }
      ],
@@ -2710,7 +2793,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The inverse recurrence recovers the previous layer during the reverse sweep and avoids storing all intermediate matrices. That adds a storage bound to the cubic arithmetic available through reverse differentiation.",
+        "evidence": ["https://doi.org/10.1093/gbe/evad213", "https://github.com/vltanh/phylogenetics-open-questions/blob/4f921ad2083e53e0fb0cf7e9428ca5c19843b5e8/answers/packages/penn2023.6-reversible-gradient/docs/paper.tex", "https://github.com/Neclow/GradME/blob/852bff7e83f5bd8efc0d42f3e13edbca0e73ac9a/bme_jax/optim.py", "https://github.com/Neclow/GradME/blob/852bff7e83f5bd8efc0d42f3e13edbca0e73ac9a/bme_jax/loss.py", "https://doi.org/10.1137/1.9780898717761"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   }
@@ -2767,18 +2863,18 @@
    "tag": "direction",
    "state": "partial",
    "at": "Section 6 (Conclusion), p. 2737",
-   "answer": "Products of metric spiders admit exact nested Fréchet-centered coordinate flats of each rank, with a finite-sample stability bound away from a partly sticky boundary. The unrestricted BHV higher-dimensional problem remains open.",
+   "answer": "A draft on GitHub gives optimal nested, centered geodesically convex flats on products of metric spiders. It establishes a restricted solution and shows why unrestricted higher-dimensional PCA needs other candidates.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "Scope not yet recorded.",
+     "scope": "The construction optimizes over centered coordinate flats on products of spiders. A diagonal example rules out a uniform approximation bound to unrestricted PCA for this family.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Exact nested PCA on products of metric spiders",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/nye2011.2-coordinate-flats",
-       "shows": "Partial answer to nye2011.2: moment-reduced mean-centered product-flat PCA, nestedness and partly sticky boundary witness. All 24 Lean targets passed local verification.",
+       "shows": "For a product of finite metric spiders, ray moments determine the best coordinate lines through the product Fréchet mean. Sorting their improvements gives optimal nested geodesically convex coordinate flats within this centered family.",
        "draft": true
       }
      ],
@@ -2812,7 +2908,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The construction optimizes over centered coordinate flats on products of spiders. A diagonal example rules out a uniform approximation bound to unrestricted PCA for this family.",
+        "evidence": ["https://doi.org/10.1214/11-AOS915", "https://github.com/vltanh/phylogenetics-open-questions/blob/4f921ad2083e53e0fb0cf7e9428ca5c19843b5e8/answers/packages/nye2011.2-coordinate-flats/docs/paper.tex"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -2830,17 +2939,18 @@
    "tag": "direction",
    "state": "partial",
    "at": "Section 6 (Conclusion), p. 2737",
+   "answer": "A draft on GitHub derives principal-line sampling laws on the rooted three-taxon coalescent tripod. It identifies a discontinuity at $\\log(4/3)$ and gives a recentered score with pointwise-valid inference.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "Scope not yet recorded.",
+     "scope": "The sampling laws concern independent error-free loci for a fixed rooted triple with a common population-size scale. Larger tree spaces and uniform inference across the transition remain open.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "Coalescent sampling laws for principal lines",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/nye2011.4-coalescent-principal-lines",
-       "shows": "Partial progress on nye2011.4: exact three-taxon MSC PCA sampling laws, consensus-threshold two-atom law, bootstrap instability, and symmetry-preserving repairs. Complete source-reviewed, uncompiled Lean interfaces.",
+       "shows": "For the rooted three-taxon multispecies coalescent, the optimized principal-line score with a majority-consensus anchor has a two-atom limit at internode length $\\log(4/3)$. Recentering the projected coordinates gives a consistent score and a bootstrap valid at each fixed internode length.",
        "draft": true
       }
      ],
@@ -2874,7 +2984,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The sampling laws concern independent error-free loci for a fixed rooted triple with a common population-size scale. Larger tree spaces and uniform inference across the transition remain open.",
+        "evidence": ["https://doi.org/10.1214/11-AOS915", "https://github.com/vltanh/phylogenetics-open-questions/blob/4f921ad2083e53e0fb0cf7e9428ca5c19843b5e8/answers/packages/nye2011.4-coalescent-principal-lines/docs/paper.tex"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   }
@@ -3182,18 +3305,18 @@
    "tag": "direction",
    "state": "partial",
    "at": "Section 4.2 (Further Research), p. 314",
-   "answer": "The manuscript gives a normalized likelihood model on finite metric spiders and independent products, with exact orientation and location characterizations. A corresponding model for general phylogenetic treespace remains open.",
+   "answer": "A draft on GitHub gives a normalized principal-geodesic model on finite metric spiders, with estimation and rank selection for independent products. A probability model for unrestricted BHV treespace remains open.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "Scope not yet recorded.",
+     "scope": "The model gives a proper likelihood and estimation results for finite spiders and independent products at the stated rates. It leaves arbitrary branching configurations in full tree space outside its scope.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "A normalized probabilistic model for principal geodesics in branching tree space",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/nye2014.3-probabilistic-principal-geodesics",
-       "shows": "Partial answer to nye2014.3. The manuscript gives a normalized finite metric-spider likelihood and independent-product rank selection. Lean verifies 31 algebraic and conditional targets.",
+       "shows": "A normalized density on a finite metric spider penalizes squared distance from a full line and squared displacement along it. The draft profiles a unique axial location for each ray pair and gives nested likelihood-based coordinate rank selection on independent spider products.",
        "draft": true
       }
      ],
@@ -3227,7 +3350,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The model gives a proper likelihood and estimation results for finite spiders and independent products at the stated rates. It leaves arbitrary branching configurations in full tree space outside its scope.",
+        "evidence": ["https://doi.org/10.1109/TCBB.2014.2309599", "https://github.com/vltanh/phylogenetics-open-questions/blob/4f921ad2083e53e0fb0cf7e9428ca5c19843b5e8/answers/packages/nye2014.3-probabilistic-principal-geodesics/docs/paper.tex"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   }
@@ -3649,18 +3785,18 @@
    "tag": "problem",
    "state": "claimed",
    "at": "Section 4 (Fermat–Weber points within treespaces), Conjecture 23, p. 1243",
-   "answer": "Draft disproves the universal conjecture while retaining essentiality: every positive ultrametric with at least three distance levels is the unique ambient median of an essential sample with the same distance order. Includes an explicit four-taxon counterexample, a global objective-gap theorem, and perturbation stability. Lean and sandboxed Comparator/NanoDa verification pass.",
+   "answer": "A draft on GitHub gives an essential four-taxon sample with a unique nonstar tropical median. The construction works for every positive ultrametric with at least three distinct distance levels.",
    "by": [
     {
      "relation": "resolution",
-     "scope": "Scope not yet recorded.",
+     "scope": "The four-taxon example has a nonstar ultrametric as its unique ambient minimizer, hence also as its only tree-space minimizer. The construction verifies essentiality, so it refutes the stated conjecture.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "Nonstar unique tropical medians of essential ultrametric samples",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/lin2018.1-essential-ultrametric-medians",
-       "shows": "A partition construction prescribes unique ambient tropical Fermat-Weber points. Every positive ultrametric with at least three distinct distance levels is the unique ambient median of an essential sample of ultrametrics with the same distance order. An explicit four-taxon sample contradicts Lin and Yoshida's universal star-only Conjecture 23, retaining essentiality and proving the stronger ambient uniqueness. A global linear objective gap and a perturbation guarantee are included.",
+       "shows": "Lowering each distinct distance level in turn constructs an essential sample for which the source positive ultrametric is the unique ambient tropical Fermat–Weber point. This works whenever the ultrametric has at least three distinct distance levels.",
        "draft": true
       }
      ],
@@ -3704,7 +3840,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The four-taxon example has a nonstar ultrametric as its unique ambient minimizer, hence also as its only tree-space minimizer. The construction verifies essentiality, so it refutes the stated conjecture.",
+        "evidence": ["https://doi.org/10.1137/16M1071122", "https://github.com/vltanh/phylogenetics-open-questions/blob/7e0624ebfe07246a84ab26cf66e84e6dd86f1565/answers/packages/lin2018.1-essential-ultrametric-medians/docs/paper.tex"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -4025,17 +4174,18 @@
    "tag": "direction",
    "state": "partial",
    "at": "Sect. 7 Discussion, p. 596",
+   "answer": "Published alternatives include Metropolis–Hastings for tropical principal components and perturbation proposals that leave the observed trees. A draft on GitHub shows why any sampler confined to observed rows can miss exact fits. A general comparison of full-space samplers remains open.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "Scope not yet recorded.",
+     "scope": "The obstruction applies to any sampling weights on the observed-row support for the tropical-polytope objective. It leaves unrestricted proposal efficiency and Stiefel tropical PCA open.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "Sampling-domain barriers and certified fitting for tropical principal polytopes",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/yoshida2019.3-certified-sampling",
-       "shows": "Partial result. Exact cyclic tropical-regression residual, all-k observed-row support obstruction, constructive zero-error fitting for a fixed four-leaf caterpillar topology, and Bellman certificates for optimal observed-row fitting.",
+       "shows": "For the tropical moment-curve examples, every omitted observation contributes positive residual to a polytope generated only by observed rows. Synthetic generators achieve zero loss. The draft also gives exact fitting and optimality certificates in the structured cases treated.",
        "draft": true
       }
      ],
@@ -4069,7 +4219,78 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The obstruction applies to any sampling weights on the observed-row support for the tropical-polytope objective. It leaves unrestricted proposal efficiency and Stiefel tropical PCA open.",
+        "evidence": ["https://doi.org/10.1007/s11538-018-0493-4", "https://github.com/vltanh/phylogenetics-open-questions/blob/7e0624ebfe07246a84ab26cf66e84e6dd86f1565/answers/packages/yoshida2019.3-certified-sampling/docs/paper.tex"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "This gives a concrete nonuniform sampling alternative. It does not establish a general accuracy guarantee against uniform sampling.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Estimating Tropical Principal Components Using Metropolis Hasting Algorithm",
+       "url": "https://doi.org/10.1007/978-3-319-96418-8_32",
+       "authors": "Qiwen Kang and Ruriko Yoshida",
+       "year": "2018",
+       "shows": "Kang and Yoshida implement a Metropolis–Hastings estimator for tropical principal components on phylogenetic trees and apply it to a coelacanth genome data set."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. This gives a concrete nonuniform sampling alternative. It does not establish a general accuracy guarantee against uniform sampling.",
+        "evidence": ["https://doi.org/10.1007/s11538-018-0493-4", "https://doi.org/10.1007/978-3-319-96418-8_32", "https://polytopes.net/research/publications.php"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "The heuristic broadens the sampling domain for tropical principal polytopes. It gives no general optimality or mixing guarantee.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Tropical Principal Component Analysis on the Space of Phylogenetic Trees",
+       "url": "https://doi.org/10.1093/bioinformatics/btaa564",
+       "authors": "Page, Yoshida, Zhang",
+       "year": "2020",
+       "shows": "Page, Yoshida and Zhang propose equidistant-tree candidates by perturbing branch lengths and leaf labels rather than selecting only observed trees."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The heuristic broadens the sampling domain for tropical principal polytopes. It gives no general optimality or mixing guarantee.",
+        "evidence": ["https://doi.org/10.1007/s11538-018-0493-4", "https://doi.org/10.1093/bioinformatics/btaa564"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -4227,18 +4448,18 @@
    "tag": "problem",
    "state": "claimed",
    "at": "Section 3, Conjecture 3.6, p. 4593",
-   "answer": "A draft on GitHub refutes the existential claim in Conjecture 3.6 at $t = 2$ for every taxon count at least four. Five positive binary ultrametrics of one topology have a unique tropical Fermat–Weber point outside every optimal principal segment. The exact projection loss doubles when the segment must contain the median.",
+   "answer": "A draft on GitHub refutes Conjecture 3.6 for every count of at least four taxa. All optimal principal segments in its examples omit the unique median.",
    "by": [
     {
      "relation": "resolution",
-     "scope": "Scope not yet recorded.",
+     "scope": "A principal segment already violates the universal containment requirement. The median is unique even in the ambient space, and the lower bound permits generators anywhere in that space.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Optimal tropical principal segments can exclude the unique median",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/page2020.1-pca-median-obstruction",
-       "shows": "A parametric counterexample to Page-Yoshida-Zhang Conjecture 3.6. Five distinct positive binary ultrametrics of one topology have a unique ambient Fermat-Weber tree excluded by every optimal tropical principal segment. Exact loss h versus 2h with median containment. Fixed-coordinate lifting gives every taxon count at least four. All 18 Challenge targets passed Lake and Lean's default-kernel Comparator.",
+       "shows": "For every $n\\ge4$, five positive binary ultrametrics of one topology have a unique tropical median excluded by every globally optimal principal segment. In the examples the projection loss rises from $h$ to $2h$ when median containment is required.",
        "draft": true
       }
      ],
@@ -4272,7 +4493,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. A principal segment already violates the universal containment requirement. The median is unique even in the ambient space, and the lower bound permits generators anywhere in that space.",
+        "evidence": ["https://doi.org/10.1093/bioinformatics/btaa564", "https://github.com/vltanh/phylogenetics-open-questions/blob/7e0624ebfe07246a84ab26cf66e84e6dd86f1565/answers/packages/page2020.1-pca-median-obstruction/docs/paper.tex"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -4604,17 +4838,18 @@
    "tag": "direction",
    "state": "partial",
    "at": "Section 4 (Conclusions), p. 28",
+   "answer": "A draft on GitHub gives an exact, certifiable proportional least-squares line search along a specified tropical segment. It leaves optimization across topologies and exact posterior sampling open.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "Scope not yet recorded.",
+     "scope": "The algorithm solves the inner optimization on a prescribed segment, including tied breakpoints and zero weights under the stated assumptions. Global topology optimization and posterior sampling remain open.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "Exact proportional least-squares search along tropical tree segments",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/bhatt2026.4-certified-line-search",
-       "shows": "Partial result for bhatt2026.4: exact weighted tropical-segment move optimization with rational whole-interval certificates. Source-reviewed, uncompiled Lean draft; global topology and posterior-sampling questions remain open.",
+       "shows": "Sorting tropical breakpoints and updating a fixed set of sums optimizes the proportional least-squares fit on a specified segment in $O(m\\log m)$ arithmetic operations and comparisons for $m$ distance coordinates. Rational inputs give an exact fit and a whole-interval certificate.",
        "draft": true
       }
      ],
@@ -4648,7 +4883,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The algorithm solves the inner optimization on a prescribed segment, including tied breakpoints and zero weights under the stated assumptions. Global topology optimization and posterior sampling remain open.",
+        "evidence": ["https://doi.org/10.1007/s11538-026-01773-6", "https://github.com/vltanh/phylogenetics-open-questions/blob/7e0624ebfe07246a84ab26cf66e84e6dd86f1565/answers/packages/bhatt2026.4-certified-line-search/docs/paper.tex"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -4754,17 +5002,18 @@
    "tag": "direction",
    "state": "partial",
    "at": "Sect. 6 (Discussion, Future Work), p. 28 of the online-first PDF",
+   "answer": "A draft on GitHub proves that a radial kernel valid across all taxon counts must be constant at positive distances. It gives exact kernel and energy counterexamples and describes a feature-based alternative. Fixed-size classifications and other tropical inference methods remain open.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "Scope not yet recorded.",
+     "scope": "The draft addresses radial kernels and energy statistics for tropical tree distances. The all-taxa result leaves some fixed-size classifications and the broader program for tropical inference open.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "Partial: tropical radial kernels and energy statistics",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/monod2026.3-kernel-obstructions",
-       "shows": "Explicit strict-caterpillar realizations, an all-taxa constant-plus-nugget characterization, and finite phylogenetic kernel/energy obstructions. Source-reviewed, uncompiled draft. Generic ambient embedding and classical continuous kernel restrictions are credited prior work.",
+       "shows": "Explicit embeddings into positive rooted caterpillars characterize the radial positive-semidefinite profiles valid at all taxon counts. They also supply fixed-size kernel and energy counterexamples and transfer the classical continuous-profile restriction to each fixed count of at least seven taxa.",
        "draft": true
       }
      ],
@@ -4798,7 +5047,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The draft addresses radial kernels and energy statistics for tropical tree distances. The all-taxa result leaves some fixed-size classifications and the broader program for tropical inference open.",
+        "evidence": ["https://doi.org/10.1007/s10013-026-00795-w", "https://github.com/vltanh/phylogenetics-open-questions/blob/7e0624ebfe07246a84ab26cf66e84e6dd86f1565/answers/packages/monod2026.3-kernel-obstructions/docs/paper.tex"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -4878,18 +5140,18 @@
    "tag": "direction",
    "state": "partial",
    "at": "Sect. 6 (Discussion, Future Work), p. 28 of the online-first PDF",
-   "answer": "Global star means are proved for exchangeable ultrametric laws of finite second moment and an explicit robust class of finite clock-tree samples. General nonexchangeable laws and nonclock perturbations remain open.",
+   "answer": "A draft on GitHub proves a unique star mean for every label-exchangeable ultrametric law with finite second moment. It also certifies stickiness for an open class of binary clock-tree samples. General laws and partially resolved strata remain open.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "Scope not yet recorded.",
+     "scope": "The star result covers exchangeable population laws and a class of clock-tree samples. It leaves partially resolved strata, general nonexchangeable laws and nonclock perturbations open.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Global star means for exchangeable ultrametric laws",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/monod2026.5-sticky-star-means",
-       "shows": "Result status: Partial. Every label-exchangeable ultrametric probability law on at least three taxa with finite second moment has a unique global star squared tropical Frechet mean. Positive nonstar mass gives the explicit linear gap $E[R]/(3n(n-1)(n-2))$. The package also proves an open finite-sample fully binary clock-tree family with a quantitative perturbation certificate. The pinned build and local axiom audit passed.",
+       "shows": "Every label-exchangeable ultrametric law on at least three taxa with a finite tropical second moment has the star as its unique squared tropical Fréchet mean. There is also an open class of fully binary clock-tree samples with a certified star mean.",
        "draft": true
       }
      ],
@@ -4923,7 +5185,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The star result covers exchangeable population laws and a class of clock-tree samples. It leaves partially resolved strata, general nonexchangeable laws and nonclock perturbations open.",
+        "evidence": ["https://doi.org/10.1007/s10013-026-00795-w", "https://github.com/vltanh/phylogenetics-open-questions/blob/7e0624ebfe07246a84ab26cf66e84e6dd86f1565/answers/packages/monod2026.5-sticky-star-means/docs/paper.tex"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -4943,37 +5218,94 @@
    "tag": "problem",
    "state": "partial",
    "at": "Summary, p. 74",
-   "answer": "Algebraic statistics has made the tensor-product structure Kim foresaw precise: the model variety of a tree is built from those of its small star subtrees and flattenings. A broader account of how estimation geometry changes with the number of taxa has not been given.",
+   "answer": "For group-based models, the Fourier-coordinate ideal can be assembled from the small star subtrees. General Markov flattenings give a set-theoretic assembly, and equivariant models have a full ideal generated by vertex flattenings. These constructions describe model equations as taxa are added. A general comparison of likelihood geometry across taxon counts remains open.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "Scope not yet recorded.",
+     "scope": "This is an exact scheme-level relation between the star and general tree models. The effect on likelihood regions and estimator behavior is outside the result.",
      "publication": "published",
-     "check": "unchecked",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "On the ideals of equivariant tree models",
+       "url": "https://doi.org/10.1007/s00208-008-0320-6",
+       "authors": "Jan Draisma, Jochen Kuttler",
+       "year": "2009",
+       "shows": "For equivariant tree models, the full ideal of a tree is generated by the ideals of its flattenings at the vertices."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. This is an exact scheme-level relation between the star and general tree models. The effect on likelihood regions and estimator behavior is outside the result.",
+        "evidence": ["https://doi.org/10.1006/mpev.2000.0816", "https://doi.org/10.1007/s00208-008-0320-6"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "The paper relates varieties with different taxon counts through tensor flattenings. For arbitrary state counts the general construction is set-theoretic.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Phylogenetic Ideals and Varieties for the General Markov Model",
+       "url": "https://doi.org/10.1016/j.aam.2006.10.002",
+       "authors": "Allman, Rhodes",
+       "year": "2008",
+       "shows": "Allman and Rhodes construct set-theoretic equations from node flattenings of the general Markov model. On binary trees the reduction uses the three-leaf model. For two states on binary trees the edge minors generate the entire ideal."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The paper relates varieties with different taxon counts through tensor flattenings. For arbitrary state counts the general construction is set-theoretic.",
+        "evidence": ["https://doi.org/10.1006/mpev.2000.0816", "https://doi.org/10.1016/j.aam.2006.10.002"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "The local-to-global construction explains the algebraic structure across taxon counts for the group-based family. It does not compare the full geometry of likelihood estimation.",
+     "publication": "published",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Toric Ideals of Phylogenetic Invariants",
        "url": "https://doi.org/10.1089/cmb.2005.12.204",
        "authors": "Sturmfels, Sullivant",
        "year": "2005",
-       "shows": "Treats pattern probabilities as tensors and shows that the invariants of a group-based model on any tree are obtained by gluing those of the star trees at its interior nodes."
-      },
-      {
-       "title": "Phylogenetic Ideals and Varieties for the General Markov Model",
-       "url": "https://doi.org/10.1016/j.aam.2006.10.002",
-       "authors": "Allman, Rhodes",
-       "year": "2008",
-       "shows": "Reduces the phylogenetic ideal of the general Markov model on any tree to edge flattenings and the ideal of the 3-leaf tree."
-      },
-      {
-       "title": "On the ideals of equivariant tree models",
-       "url": "https://doi.org/10.1007/s00208-008-0320-6",
-       "authors": "Jan Draisma, Jochen Kuttler",
-       "year": "2009",
-       "shows": "Shows that the equations of an equivariant tree model on any tree are determined by those of the model on star trees (claws)."
+       "shows": "For group-based models with the stated friendly labelling, the Fourier-coordinate tree ideal is generated by extensions of the vertex-star ideals and quadratic edge relations."
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The local-to-global construction explains the algebraic structure across taxon counts for the group-based family. It does not compare the full geometry of likelihood estimation.",
+        "evidence": ["https://doi.org/10.1006/mpev.2000.0816", "https://doi.org/10.1089/cmb.2005.12.204"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -5082,44 +5414,123 @@
    "tag": "problem",
    "state": "partial",
    "at": "Phylogenetic Invariants, p. 67",
-   "answer": "Codimension-many equations suffice locally: at the biologically meaningful points of the Kimura 3-parameter model, and on a neighbourhood of the general no-evolution points for every equivariant model. Invariants describe only the Zariski closure. An exact description of the model also needs inequalities, which are known for group-based models and for the general Markov model with mildly restricted parameters. Generators of the full ideal are still unknown for some models, such as the general Markov model.",
+   "answer": "The number of equations can equal the codimension locally. This holds at the positive Kimura three-parameter points treated by Casanellas and Fernández-Sánchez and near general no-evolution points of equivariant models. The stochastic models also need inequalities. Exact descriptions are known in the stated group-based and nonsingular general Markov settings, while the minimal equation count in general remains open.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "Scope not yet recorded.",
+     "scope": "The complete-intersection result is local around the stated points. It does not assert a global equation count or characterize the entire stochastic image.",
      "publication": "published",
-     "check": "unchecked",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Local equations for equivariant evolutionary models",
+       "url": "https://doi.org/10.1016/j.aim.2017.05.003",
+       "authors": "Marta Casanellas, Jesús Fernández-Sánchez, Mateusz Michałek",
+       "year": "2017",
+       "shows": "For equivariant models on phylogenetic trees, the construction gives codimension-many equations that define the variety scheme-theoretically on a Zariski-open neighborhood of general no-evolution points."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The complete-intersection result is local around the stated points. It does not assert a global equation count or characterize the entire stochastic image.",
+        "evidence": ["https://doi.org/10.1006/mpev.2000.0816", "https://doi.org/10.1016/j.aim.2017.05.003"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "The example shows why invariant equations alone can admit points outside the model. The complete inequalities address the stated group-based setting.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Fourier Transform Inequalities for Phylogenetic Trees",
+       "url": "https://doi.org/10.1109/TCBB.2008.68",
+       "authors": "Frederick A. Matsen",
+       "year": "2009",
+       "shows": "A quartet distribution with a negative internal length can satisfy the tree's algebraic invariants. The paper gives edge-parameter inequalities which, with the invariants in Fourier coordinates, characterize the associated group-based models under its assumptions."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The example shows why invariant equations alone can admit points outside the model. The complete inequalities address the stated group-based setting.",
+        "evidence": ["https://doi.org/10.1006/mpev.2000.0816", "https://doi.org/10.1109/TCBB.2008.68"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "The result supplies exact model membership within the nonsingular regime. It does not determine the smallest global set of equations for the associated variety.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "A Semialgebraic Description of the General Markov Model on Phylogenetic Trees",
+       "url": "https://doi.org/10.1137/120901568",
+       "authors": "Allman, Rhodes, Taylor",
+       "year": "2014",
+       "shows": "Allman, Rhodes and Taylor characterize distributions from nonsingular stochastic parameters on a general Markov tree by equalities and inequalities in observed distributions."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The result supplies exact model membership within the nonsingular regime. It does not determine the smallest global set of equations for the associated variety.",
+        "evidence": ["https://doi.org/10.1006/mpev.2000.0816", "https://doi.org/10.1137/120901568"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "This attains the codimension lower bound in a neighborhood of those points. It does not give a global minimal generating set.",
+     "publication": "published",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Geometry of the Kimura 3-parameter model",
        "url": "https://doi.org/10.1016/j.aam.2007.09.003",
        "authors": "Marta Casanellas, Jesús Fernández-Sánchez",
        "year": "2008",
-       "shows": "Proves that biologically meaningful points of the Kimura 3-parameter variety are smooth and gives an algorithm for a minimal generating set of the localized ideal there, a local complete intersection with as many equations as the codimension."
-      },
-      {
-       "title": "Local equations for equivariant evolutionary models",
-       "url": "https://doi.org/10.1016/j.aim.2017.05.003",
-       "authors": "Marta Casanellas, Jesús Fernández-Sánchez, Mateusz Michałek",
-       "year": "2017",
-       "shows": "For any tree and any equivariant model, gives explicit low-degree equations, a local complete intersection, that define the phylogenetic variety on a Zariski-open neighbourhood of the no-evolution points."
-      },
-      {
-       "title": "Fourier Transform Inequalities for Phylogenetic Trees",
-       "url": "https://doi.org/10.1109/TCBB.2008.68",
-       "authors": "Frederick A. Matsen",
-       "year": "2009",
-       "shows": "Shows that phylogenetic invariants alone do not cut out the model (a quartet distribution with a negative internal edge satisfies all known equations) and gives complete sets of edge-parameter inequalities for group-based models."
-      },
-      {
-       "title": "A Semialgebraic Description of the General Markov Model on Phylogenetic Trees",
-       "url": "https://doi.org/10.1137/120901568",
-       "authors": "Allman, Rhodes, Taylor",
-       "year": "2014",
-       "shows": "Characterises the distributions arising from the general Markov model on a tree, with nonsingular parameters, by polynomial equalities together with inequalities."
+       "shows": "For positive points of the Kimura three-parameter variety on a trivalent tree, the constructed equations give a local complete intersection. The number of equations equals the codimension."
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. This attains the codimension lower bound in a neighborhood of those points. It does not give a global minimal generating set.",
+        "evidence": ["https://doi.org/10.1006/mpev.2000.0816", "https://doi.org/10.1016/j.aam.2007.09.003"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   }
@@ -7204,23 +7615,36 @@
    "tag": "problem",
    "state": "solved",
    "at": "Computing the nni-distance, p. 465; Conclusion, p. 467",
-   "answer": "Computing the NNI distance is NP-complete, for labelled and for unlabelled trees.",
+   "answer": "DasGupta and colleagues prove NP-completeness of deciding whether NNI distance is at most a given bound for both distinctly leaf-labelled and unlabelled trees.",
    "by": [
     {
      "relation": "resolution",
-     "scope": "Scope not yet recorded.",
+     "scope": "The two reductions settle both label conventions in the question. They classify the decision version of exact NNI distance.",
      "publication": "published",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "On computing the nearest neighbor interchange distance",
        "url": "https://doi.org/10.1090/dimacs/055/09",
        "authors": "DasGupta, He, Jiang, Li, Tromp, Zhang",
        "year": "2000",
-       "shows": "Proves that computing the NNI distance between two labelled trees is NP-complete, and that it is also NP-complete for unlabelled trees."
+       "shows": "The bounded-distance decision problem for unweighted nearest-neighbor interchange is NP-complete for trees with unique leaf labels and for trees without leaf labels."
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The two reductions settle both label conventions in the question. They classify the decision version of exact NNI distance.",
+        "evidence": ["https://doi.org/10.1006/jtbi.1996.0188", "https://doi.org/10.1090/dimacs/055/09", "https://ir.cwi.nl/pub/1119"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -7231,30 +7655,36 @@
    "tag": "problem",
    "state": "solved",
    "at": "Computing the nni-distance, p. 466",
-   "answer": "The phenomenon that a shortest NNI path may have to break a shared split was the basis of the NP-completeness proof of DasGupta et al.",
+   "answer": "The NNI hardness reduction uses the phenomenon behind Lemma 3. Rearrangements can break common structure to save work over a long sequence of local swaps. Collienne and colleagues discuss this connection in their comparison with ranked NNI.",
    "by": [
     {
      "relation": "resolution",
-     "scope": "Scope not yet recorded.",
+     "scope": "This exploits the same shortest-path phenomenon as the original example, using the cost of reorganizing or moving subtrees to distinguish yes and no instances. The reduction does not apply the numerical threshold of Lemma 3 verbatim.",
      "publication": "published",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "On computing the nearest neighbor interchange distance",
        "url": "https://doi.org/10.1090/dimacs/055/09",
        "authors": "DasGupta, He, Jiang, Li, Tromp, Zhang",
        "year": "2000",
-       "shows": "Proves NP-completeness of the NNI distance."
-      },
-      {
-       "title": "Computing Nearest Neighbour Interchange Distances Between Ranked Phylogenetic Trees",
-       "url": "https://doi.org/10.1007/s00285-021-01567-5",
-       "authors": "Collienne, Gavryushkin",
-       "year": "2021",
-       "shows": "States that the idea DasGupta et al. used to prove NP-hardness of the NNI distance stems from the Li-Tromp-Zhang result that shortest NNI paths need not preserve shared clusters."
+       "shows": "The exact-cover reduction constructs trees in which an inexpensive NNI sequence has to combine the intended subtrees before transporting them across a long part of the tree. Changing common tree structure can therefore be necessary in an optimum."
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. This exploits the same shortest-path phenomenon as the original example, using the cost of reorganizing or moving subtrees to distinguish yes and no instances. The reduction does not apply the numerical threshold of Lemma 3 verbatim.",
+        "evidence": ["https://doi.org/10.1006/jtbi.1996.0188", "https://doi.org/10.1090/dimacs/055/09", "https://ir.cwi.nl/pub/1119", "https://doi.org/10.1007/s00285-021-01567-5"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -7472,23 +7902,36 @@
    "tag": "problem",
    "state": "solved",
    "at": "Section 5 (Final remarks), p. 146",
-   "answer": "MASN is NP-hard already for two phylogenetic networks, whose level must then be unbounded, since bounded level is polynomial; for two nested networks it can be solved efficiently.",
+   "answer": "Jansson and Sung prove NP-hardness for two input networks, even if one is a binary tree. Their algorithm for the nested class is a separate tractable restriction.",
    "by": [
     {
      "relation": "resolution",
-     "scope": "Scope not yet recorded.",
+     "scope": "The reduction uses the maximum agreement subnetwork definition in the question and allows unbounded level. It gives the requested hardness for the two-network class.",
      "publication": "published",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "The maximum agreement of two nested phylogenetic networks",
        "url": "https://doi.org/10.1007/978-3-540-30551-4_51",
        "authors": "Jansson, Sung",
        "year": "2004",
-       "shows": "Proves that MASN is NP-hard already for two phylogenetic networks (whose level is then unbounded), and solves it in polynomial time for two nested networks."
+       "shows": "The paired-network maximum agreement subnetwork problem is NP-hard even if one input is a binary tree. The same work gives an efficient algorithm for two nested networks."
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The reduction uses the maximum agreement subnetwork definition in the question and allows unbounded level. It gives the requested hardness for the two-network class.",
+        "evidence": ["https://doi.org/10.1016/j.entcs.2003.12.009", "https://doi.org/10.1007/978-3-540-30551-4_51", "https://www.df.lth.se/~jj/Publications/nested12_NTTCS2008_corrected090224.pdf"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -7536,39 +7979,125 @@
    "text": "Can the result (constant-ratio approximation, MAXSNP-completeness of MAF on k trees) be extended to bounded-degree trees? Preliminary research suggests it can.",
    "kind": "theoretical",
    "tag": "problem",
-   "state": "claimed",
+   "state": "partial",
    "at": "Section 4 (Conclusion), p. 244",
-   "answer": "Constant-ratio approximations are published for two trees of bounded or arbitrary degree; for more than two non-binary trees only a preprint claims one, and the same authors' 2018 journal paper still says no approximation algorithm is known for multiple multifurcating trees.",
+   "answer": "The binary hardness reduction still applies when the allowed degree is bounded. Constant-factor approximation is published for pairs of bounded-degree rooted trees and for pairs of unrooted trees of arbitrary degree. A preprint claims constant factors for multiple multifurcating trees.",
    "by": [
     {
-     "relation": "resolution",
-     "scope": "Scope not yet recorded.",
+     "relation": "partial_answer",
+     "scope": "The original reduction already gives the lower bound. Membership through a bounded-degree approximation algorithm is a separate part for multiple multifurcating inputs.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Approximating the Maximum Agreement Forest on k trees",
+       "url": "https://doi.org/10.1016/j.ipl.2004.11.004",
+       "authors": "Chataigner",
+       "year": "2005",
+       "shows": "The paper proves MAXSNP-hardness for rooted binary collections. The same reduction proves hardness when the permitted maximum outdegree is any fixed number at least two, since its instances remain in the larger class."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The original reduction already gives the lower bound. Membership through a bounded-degree approximation algorithm is a separate part for multiple multifurcating inputs.",
+        "evidence": ["https://doi.org/10.1016/j.ipl.2004.11.004"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "The algorithms in this preprint address the approximation part for the broader input class. A subsequent journal paper by overlapping authors treats the parameterized rooted problem.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Algorithms for maximum agreement forest of multiple general trees",
        "url": "https://arxiv.org/abs/1411.0062",
        "authors": "Shi, Chen, Feng, Ding, Wang",
        "year": "2014",
-       "shows": "Claims a 3-approximation for MAF on any number of rooted trees of arbitrary degree and a 4-approximation for unrooted ones, which would extend the constant-ratio result to bounded-degree trees."
-      },
-      {
-       "title": "The maximum agreement forest problem: Approximation algorithms and computational experiments",
-       "url": "https://doi.org/10.1016/j.tcs.2006.12.011",
-       "authors": "Rodrigues, Sagot, Wakabayashi",
-       "year": "2007",
-       "shows": "Gives a (d+1)-approximation for MAF on two rooted trees of maximum out-degree d, a constant ratio for bounded-degree pairs of trees."
-      },
+       "shows": "The preprint gives a three-approximation for multiple rooted multifurcating trees and a four-approximation for multiple unrooted multifurcating trees under its order-gap objective."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The algorithms in this preprint address the approximation part for the broader input class. A subsequent journal paper by overlapping authors treats the parameterized rooted problem.",
+        "evidence": ["https://doi.org/10.1016/j.ipl.2004.11.004", "https://arxiv.org/abs/1411.0062", "https://doi.org/10.1016/j.jcss.2018.03.002"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "The result covers a different orientation and two input trees. It gives no guarantee for an arbitrary collection of rooted bounded-degree trees.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
       {
        "title": "Parameterized and approximation algorithms for maximum agreement forest in multifurcating trees",
        "url": "https://doi.org/10.1016/j.tcs.2014.10.031",
        "authors": "Chen, Fan, Sze",
        "year": "2015",
-       "shows": "Gives a 3-approximation for MAF on two unrooted trees of arbitrary degree."
+       "shows": "Chen and colleagues give a polynomial-time three-approximation for the cut-count version of agreement forest on two unrooted trees with no degree bound."
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The result covers a different orientation and two input trees. It gives no guarantee for an arbitrary collection of rooted bounded-degree trees.",
+        "evidence": ["https://doi.org/10.1016/j.ipl.2004.11.004", "https://doi.org/10.1016/j.tcs.2014.10.031"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "The ratio is constant for fixed degree. The result is for pairs, and it does not extend the algorithm to arbitrary numbers of inputs.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "The maximum agreement forest problem: Approximation algorithms and computational experiments",
+       "url": "https://doi.org/10.1016/j.tcs.2006.12.011",
+       "authors": "Rodrigues, Sagot, Wakabayashi",
+       "year": "2007",
+       "shows": "For two rooted trees of maximum outdegree $d$, Rodrigues, Sagot and Wakabayashi give a polynomial-time $(d+1)$-approximation."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The ratio is constant for fixed degree. The result is for pairs, and it does not extend the algorithm to arbitrary numbers of inputs.",
+        "evidence": ["https://doi.org/10.1016/j.ipl.2004.11.004", "https://doi.org/10.1016/j.tcs.2006.12.011"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   }
@@ -8507,34 +9036,37 @@
    "tag": "direction",
    "state": "partial",
    "at": "Section 5 (Conclusion), p. 10",
+   "answer": "Shi, Chen, Feng and Wang lower the rooted branching base from three to 2.42 for arbitrarily many trees, with a larger polynomial factor. The analogous improvement below four for arbitrarily many unrooted binary trees remains open.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "Improves the rooted exponential dependence for arbitrarily many binary input trees, with a larger polynomial factor. The unrooted arbitrary-m input target remains open.",
+     "scope": "The later published algorithm improves the rooted exponential base for arbitrarily many trees. Its polynomial dependence is larger, and it gives no corresponding improvement for arbitrary numbers of unrooted trees.",
      "publication": "published",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "A parameterized algorithm for the Maximum Agreement Forest problem on multiple rooted multifurcating trees",
        "url": "https://doi.org/10.1016/j.jcss.2018.03.002",
        "authors": "Shi et al.",
-       "year": "2018"
-      },
-      {
-       "title": "Parameterized Algorithms for the Maximum Agreement Forest Problem on Multiple Rooted Multifurcating Trees",
-       "url": "https://arxiv.org/pdf/1608.02709#page=24",
-       "authors": "Feng Shi, Jianer Chen, Qilong Feng, Jianxin Wang",
-       "year": "2016"
-      },
-      {
-       "title": "A Kernel for the Maximum Agreement Forest Problem on Multiple Binary Phylogenetic Trees",
-       "url": "https://doi.org/10.7155/jgaa.v30i1.3194",
-       "authors": "Kelk, Meuwese, van Iersel",
-       "year": "2026"
+       "year": "2018",
+       "shows": "With one component in every input tree, the order-gap parameter is $K-1$, giving the stated $O(2.42^{K-1}m^3n^4)$ bound."
       }
      ],
      "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/shi2014-parameterized.1-rooted-maf",
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The later published algorithm improves the rooted exponential base for arbitrarily many trees. Its polynomial dependence is larger, and it gives no corresponding improvement for arbitrary numbers of unrooted trees.",
+        "evidence": ["https://doi.org/10.1016/j.tcs.2013.12.025", "https://github.com/vltanh/phylogenetics-open-questions/blob/70ec093a247c16eba21bb694100405da6e993d60/answers/packages/shi2014-parameterized.1-rooted-maf/README.md", "https://doi.org/10.1016/j.jcss.2018.03.002"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   }
@@ -8708,73 +9240,18 @@
    "tag": "problem",
    "state": "claimed",
    "at": "Section 5, Remark 1, p. 717",
-   "answer": "A draft gives the maximum $4n - 10 - \\lfloor (n+1)/7 \\rfloor$ for every $n \\ge 4$ and all equality cases: only 4- and 5-cycles, no edge joining cycles, and $\\lfloor (n+1)/7 \\rfloor$ ordinary internal vertices. It includes constructions at every order, the three-taxon case and near-extremal bounds. Lean verifies the optimization on an inductive block-tree grammar; the graph interpretation uses the source paper's neighborhood-counting formula.",
+   "answer": "A draft on GitHub gives the maximum LST neighborhood size $4n-10-\\lfloor(n+1)/7\\rfloor$ for $n\\ge4$. Equality requires only four- and five-cycles, no edge joining cycles, and $\\lfloor(n+1)/7\\rfloor$ internal vertices outside cycles.",
    "by": [
     {
      "relation": "resolution",
-     "scope": "Scope not yet recorded.",
+     "scope": "The bound and all equality cases are derived from the published LST count and the block-tree representation. The construction attains them at every order.",
      "publication": "draft",
-     "check": "unchecked",
-     "works": [
-      {
-       "title": "The largest LST neighborhoods of level-1 networks",
-       "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/huber2015-spaces.1-largest-lst-neighborhoods/variants/pr-6",
-       "shows": "The exact maximum of the published LST neighborhood-count objective over concrete cubic-cactus blob trees is 4n-10-floor((n+1)/7), for every n at least four. Equality means that all cycles have length four or five, no two cycles are linked by an edge, and there are floor((n+1)/7) tree vertices. A recursive construction realizes every order. A stability inequality and a seven-residue classification strengthen the result.",
-       "draft": true
-      }
-     ],
-     "credits": [
-      {
-       "name": "OpenAI ChatGPT",
-       "role": "by",
-       "type": "ai"
-      },
-      {
-       "name": "OpenAI Codex",
-       "role": "by",
-       "type": "ai"
-      },
-      {
-       "name": "The-Anh Vu-Le",
-       "role": "directed by",
-       "type": "human"
-      }
-     ],
-     "lean": [
-      {
-       "name": "LSTExtremum",
-       "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/huber2015-spaces.1-largest-lst-neighborhoods/variants/pr-6/lean",
-       "credits": [
-        {
-         "name": "OpenAI ChatGPT",
-         "role": "by",
-         "type": "ai"
-        },
-        {
-         "name": "OpenAI Codex",
-         "role": "by",
-         "type": "ai"
-        },
-        {
-         "name": "The-Anh Vu-Le",
-         "role": "directed by",
-         "type": "human"
-        }
-       ]
-      }
-     ],
-     "stages": {}
-    },
-    {
-     "relation": "resolution",
-     "scope": "Scope not yet recorded.",
-     "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "Largest LST neighborhoods of level-1 phylogenetic networks",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/huber2015-spaces.1-largest-lst-neighborhoods",
-       "shows": "Sharp all-order maximum, complete equality characterization, constructive attainment, stability and the three-taxon boundary are proved on an inductive block-tree grammar. Original graph/block correspondence and the published LST cardinality formula are external background.",
+       "shows": "The maximum LST neighborhood on an unrooted binary level-one network with $n\\ge4$ leaves is $4n-10-\\lfloor(n+1)/7\\rfloor$. The extremizers have only four- or five-cycles, no edge joining cycles, and exactly $\\lfloor(n+1)/7\\rfloor$ internal vertices outside cycles.",
        "draft": true
       }
      ],
@@ -8818,7 +9295,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The bound and all equality cases are derived from the published LST count and the block-tree representation. The construction attains them at every order.",
+        "evidence": ["https://doi.org/10.1007/s00285-015-0899-7", "https://github.com/vltanh/phylogenetics-open-questions/blob/7e0624ebfe07246a84ab26cf66e84e6dd86f1565/answers/packages/huber2015-spaces.1-largest-lst-neighborhoods/docs/paper.tex"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -9974,18 +10464,18 @@
    "tag": "problem",
    "state": "claimed",
    "at": "Sect. 4, after Corollary 2, p. 2039",
-   "answer": "Under the source triangle-free one-nested conventions, split multiplicities identify the independently contracted nonpendant bridges of the canonical support cactus and determine the network. Unpublished complete characterization remains claimed.",
+   "answer": "The published split-support theorem reconstructs a canonical representative up to partial resolution. A draft on GitHub proves that split multiplicities recover the choices of which eligible bridges were contracted, determining the original network.",
    "by": [
     {
      "relation": "resolution",
-     "scope": "Scope not yet recorded.",
+     "scope": "The result characterizes and reconstructs every network in a one-nested split-support class using its multiset under the source conventions. The manuscript supplies the reduction to the published canonical cactus construction.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "Split multiplicities and one-nested networks",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/gambette2017-uprooted.1-split-multiplicities",
-       "shows": "Kernel-checked formal statements for actual graph contraction and bond counts, structural bridge-shore separation from degrees and induced-edge sparsity, redundant cuts from literal cycle-port data, and exact support-preserving contraction recovery. The mathematical draft applies this criterion to the one-nested multiset split-equivalence question. Canonical cactus extraction and class/isomorphism interpretation remain explicit boundaries.",
+       "shows": "Starting from the canonical maximally partially resolved representative of a split support, contracting any subset of eligible nonpendant bridges reduces exactly their corresponding multiplicities by one. The multiplicities recover the chosen contractions and hence the network.",
        "draft": true
       }
      ],
@@ -10019,7 +10509,49 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The result characterizes and reconstructs every network in a one-nested split-support class using its multiset under the source conventions. The manuscript supplies the reduction to the published canonical cactus construction.",
+        "evidence": ["https://doi.org/10.1007/s11538-017-0318-x", "https://github.com/vltanh/phylogenetics-open-questions/blob/7e0624ebfe07246a84ab26cf66e84e6dd86f1565/answers/packages/gambette2017-uprooted.1-split-multiplicities/docs/paper.tex"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "This is the set-of-splits version. It identifies the representative that must be refined by a multiplicity theorem.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Uprooted Phylogenetic Networks",
+       "url": "https://doi.org/10.1007/s11538-017-0318-x",
+       "authors": "Gambette, Huber, Scholz",
+       "year": "2017",
+       "shows": "The published split-equivalence result reconstructs the maximally partially resolved representative of an admissible split system and describes equivalence up to partial resolution."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. This is the set-of-splits version. It identifies the representative that must be refined by a multiplicity theorem.",
+        "evidence": ["https://doi.org/10.1007/s11538-017-0318-x"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -10454,59 +10986,58 @@
    "tag": "problem",
    "state": "partial",
    "at": "Sect. 6.2, p. 113; Sect. 7 (Discussion), p. 114",
-   "answer": "Rooted forms of the tier, level and NNI measures have been defined and studied: the base tier is computable in linear time, deciding whether the base level is at most $k$ is NP-complete, and the rooted NNI measure lies between the leaf-addition and covering-subtree measures without equalling either. The paper gives the rooted edge-addition measure itself and shows it can exceed the leaf measure there; that edges can always be added, and the bounds $l(N) \\le e(N) \\le 2l(N)$, remain its Conjecture 6.6. The spanning-tree measure $m(N)$ counts the vertices outside a largest subtree with leaf set $X$, so its rooted form is the covering-subtree measure, computable in polynomial time, though no work connects the two.",
+   "answer": "Rooted analogues are available for tier, level, NNI proximity and directed arc addition. Base tier is computable in linear time, while deciding a fixed positive base-level bound is NP-complete. A preprint places rooted NNI between leaf addition and the covering-subtree deficit. The arc-addition and leaf measures can differ substantially.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "Scope not yet recorded.",
-     "publication": "published",
-     "check": "unchecked",
+     "scope": "The companion manuscript proves finite directed arc augmentation and shows that the gap from leaf surplus can be unbounded, even at fixed leaf count.",
+     "publication": "draft",
+     "check": "independently_checked",
      "works": [
       {
-       "title": "Which Phylogenetic Networks are Level-k Networks with Additional Arcs? Structure and Algorithms",
-       "url": "https://arxiv.org/abs/2505.11947",
-       "authors": "Takatora Suzuki, Momoko Hayamizu",
-       "year": "2025",
-       "shows": "Defines support networks, base tier and base level for rooted networks, the rooted forms of Fischer and Francis's tier and level measures, gives a linear-time algorithm for the base tier, and shows that tier and level need not agree in the rooted case."
-      },
-      {
-       "title": "Recognizing Level-k-Based Phylogenetic Networks is NP-Complete",
-       "url": "https://doi.org/10.1007/s11538-026-01789-y",
-       "authors": "Suzuki",
-       "year": "2026",
-       "shows": "Proves that deciding whether a rooted network's base level is at most $k$ is NP-complete for every fixed $k \\ge 1$."
-      },
-      {
-       "title": "The nearest neighbor interchange proximity measure for the tree-basedness of rooted binary phylogenetic networks",
-       "url": "https://arxiv.org/abs/2610.23426",
-       "authors": "Martin Frohn, Takatora Suzuki",
-       "year": "2026",
-       "shows": "Defines the rooted NNI proximity measure and proves that it differs from all known rooted proximity measures, with no approximation guarantees between them."
+       "title": "Finite augmentation and unbounded gaps at leaf surplus one",
+       "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/fischer2020-treebased.5-arc-addition-counterexample",
+       "shows": "For nontrivial rooted networks the companion manuscript proves $\\ell(N)\\le e(N)\\le |V(N)|-2$. For each positive leaf count it constructs networks of leaf surplus one with arbitrarily large exact arc-addition distance.",
+       "draft": true
       }
      ],
-     "stages": {}
-    }
-   ]
-  },
-  {
-   "id": "fischer2020-treebased.5",
-   "text": "Conjecture 6.6: every rooted phylogenetic network $N$ can be made a tree-based rooted phylogenetic network on the same leaf set by adding directed edges, and $\\ell(N) \\le e(N) \\le 2\\ell(N)$.",
-   "kind": "theoretical",
-   "tag": "problem",
-   "state": "claimed",
-   "at": "Sect. 6.2, Conjecture 6.6, p. 113",
-   "answer": "Conjecture 6.6 is false: a binary, one-leaf, eleven-vertex network has leaf surplus 1 and requires exactly 3 directed arc additions. The companion manuscript separately proves augmentation existence and the general lower bound and gives an unbounded family.",
-   "by": [
+     "credits": [
+      {
+       "name": "OpenAI ChatGPT",
+       "role": "by",
+       "type": "ai"
+      },
+      {
+       "name": "The-Anh Vu-Le",
+       "role": "directed by",
+       "type": "human"
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The companion manuscript proves finite directed arc augmentation and shows that the gap from leaf surplus can be unbounded, even at fixed leaf count.",
+        "evidence": ["https://doi.org/10.1016/j.dam.2019.12.019", "https://github.com/vltanh/phylogenetics-open-questions/blob/70ec093a247c16eba21bb694100405da6e993d60/answers/packages/fischer2020-treebased.5-arc-addition-counterexample/docs/extensions.tex"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
     {
-     "relation": "resolution",
-     "scope": "Scope not yet recorded.",
+     "relation": "partial_answer",
+     "scope": "The binary example separates the rooted directed arc distance from leaf surplus by three versus one and refutes the proposed upper factor.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "An ordered-antichain obstruction to tree-based arc augmentation",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/fischer2020-treebased.5-arc-addition-counterexample",
-       "shows": "A kernel-checked proof of a general ordered-antichain obstruction and an eleven-vertex binary counterexample to the upper inequality in Fischer-Francis Conjecture 6.6. The counterexample has leaf surplus one and requires exactly three legal arc additions. The bound quantifies over arbitrary legal sequences, including subdivisions of previously added arcs. All three configured targets passed the pinned build and axiom audit.",
+       "shows": "An explicit eleven-vertex binary network with one labelled leaf has leaf surplus $\\ell(N)=1$ and directed arc-addition distance $e(N)=3$. The lower bound allows additions on previously inserted arcs.",
        "draft": true
       }
      ],
@@ -10540,7 +11071,245 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The binary example separates the rooted directed arc distance from leaf surplus by three versus one and refutes the proposed upper factor.",
+        "evidence": ["https://doi.org/10.1016/j.dam.2019.12.019", "https://github.com/vltanh/phylogenetics-open-questions/blob/70ec093a247c16eba21bb694100405da6e993d60/answers/packages/fischer2020-treebased.5-arc-addition-counterexample/docs/paper.tex"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "This settles the decision complexity for the rooted level measure at each fixed positive level.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Recognizing Level-k-Based Phylogenetic Networks is NP-Complete",
+       "url": "https://doi.org/10.1007/s11538-026-01789-y",
+       "authors": "Suzuki",
+       "year": "2026",
+       "shows": "For every fixed integer $k\\ge1$, Suzuki proves NP-completeness of deciding if a rooted binary network has base level at most $k$."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. This settles the decision complexity for the rooted level measure at each fixed positive level.",
+        "evidence": ["https://doi.org/10.1016/j.dam.2019.12.019", "https://doi.org/10.1007/s11538-026-01789-y"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "The paper defines and studies the directed arc-addition analogue. Its example shows that the two rooted quantities need not coincide.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "How tree-based is my network? Proximity measures for unrooted phylogenetic networks",
+       "url": "https://doi.org/10.1016/j.dam.2019.12.019",
+       "authors": "Fischer, Francis",
+       "year": "2020",
+       "shows": "A one-leaf rooted network in the source paper has leaf surplus one and needs exactly two directed arc additions to become tree-based."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The paper defines and studies the directed arc-addition analogue. Its example shows that the two rooted quantities need not coincide.",
+        "evidence": ["https://doi.org/10.1016/j.dam.2019.12.019"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "This gives a rooted NNI analogue and comparison bounds on rooted binary networks. It does not give rooted analogues for the full list.",
+     "publication": "draft",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "The nearest neighbor interchange proximity measure for the tree-basedness of rooted binary phylogenetic networks",
+       "url": "https://arxiv.org/abs/2610.23426",
+       "authors": "Martin Frohn, Takatora Suzuki",
+       "year": "2026",
+       "shows": "Frohn and Suzuki define the minimum number of rooted NNI moves to reach a tree-based network. Their preprint places it between the rooted leaf-addition measure and the covering-subtree deficit."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. This gives a rooted NNI analogue and comparison bounds on rooted binary networks. It does not give rooted analogues for the full list.",
+        "evidence": ["https://doi.org/10.1016/j.dam.2019.12.019", "https://arxiv.org/abs/2610.23426"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "The two rooted measures are analogues of the tier and level measures. The result does not lift all the other unrooted measures.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Which Phylogenetic Networks are Level-k Networks with Additional Arcs? Structure and Algorithms",
+       "url": "https://arxiv.org/abs/2505.11947",
+       "authors": "Takatora Suzuki, Momoko Hayamizu",
+       "year": "2025",
+       "shows": "Suzuki and Hayamizu define rooted base tier and base level by minimizing over spanning support subnetworks with the same root and leaf set. Their algorithm computes base tier in linear time."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The two rooted measures are analogues of the tier and level measures. The result does not lift all the other unrooted measures.",
+        "evidence": ["https://doi.org/10.1016/j.dam.2019.12.019", "https://arxiv.org/abs/2505.11947", "https://doi.org/10.4230/LIPIcs.WABI.2025.19"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "fischer2020-treebased.5",
+   "text": "Conjecture 6.6: every rooted phylogenetic network $N$ can be made a tree-based rooted phylogenetic network on the same leaf set by adding directed edges, and $\\ell(N) \\le e(N) \\le 2\\ell(N)$.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "state": "claimed",
+   "at": "Sect. 6.2, Conjecture 6.6, p. 113",
+   "answer": "A draft on GitHub gives an eleven-vertex binary network with leaf surplus one that requires exactly three directed arc additions, disproving the conjectured upper bound. A companion manuscript proves finite augmentation and the lower inequality, and gives an unbounded family at leaf surplus one.",
+   "by": [
+    {
+     "relation": "resolution",
+     "scope": "The instance refutes the upper inequality $e(N)\\le 2\\ell(N)$ in Conjecture 6.6. Its optimal three-arc augmentation preserves the leaf set.",
+     "publication": "draft",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "An ordered-antichain obstruction to tree-based arc augmentation",
+       "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/fischer2020-treebased.5-arc-addition-counterexample",
+       "shows": "An explicit eleven-vertex binary network with one labelled leaf has leaf surplus $\\ell(N)=1$ and directed arc-addition distance $e(N)=3$. The lower bound allows additions on previously inserted arcs.",
+       "draft": true
+      }
+     ],
+     "credits": [
+      {
+       "name": "OpenAI ChatGPT",
+       "role": "by",
+       "type": "ai"
+      },
+      {
+       "name": "The-Anh Vu-Le",
+       "role": "directed by",
+       "type": "human"
+      }
+     ],
+     "lean": [
+      {
+       "name": "RootedArcAddition",
+       "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/fischer2020-treebased.5-arc-addition-counterexample/lean",
+       "credits": [
+        {
+         "name": "OpenAI ChatGPT",
+         "role": "by",
+         "type": "ai"
+        },
+        {
+         "name": "The-Anh Vu-Le",
+         "role": "directed by",
+         "type": "human"
+        }
+       ]
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The instance refutes the upper inequality $e(N)\\le 2\\ell(N)$ in Conjecture 6.6. Its optimal three-arc augmentation preserves the leaf set.",
+        "evidence": ["https://doi.org/10.1016/j.dam.2019.12.019", "https://github.com/vltanh/phylogenetics-open-questions/blob/70ec093a247c16eba21bb694100405da6e993d60/answers/packages/fischer2020-treebased.5-arc-addition-counterexample/docs/paper.tex"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "extension",
+     "scope": "The companion manuscript proves the existence and lower-bound parts of the original conjecture, and strengthens the counterexample to unbounded separation at fixed leaf surplus. The general augmentation algorithm is in the manuscript.",
+     "publication": "draft",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Finite augmentation and unbounded gaps at leaf surplus one",
+       "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/fischer2020-treebased.5-arc-addition-counterexample",
+       "shows": "For nontrivial rooted networks the companion manuscript proves $\\ell(N)\\le e(N)\\le |V(N)|-2$. For each positive leaf count it constructs networks of leaf surplus one with arbitrarily large exact arc-addition distance.",
+       "draft": true
+      }
+     ],
+     "credits": [
+      {
+       "name": "OpenAI ChatGPT",
+       "role": "by",
+       "type": "ai"
+      },
+      {
+       "name": "The-Anh Vu-Le",
+       "role": "directed by",
+       "type": "human"
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The companion manuscript proves the existence and lower-bound parts of the original conjecture, and strengthens the counterexample to unbounded separation at fixed leaf surplus. The general augmentation algorithm is in the manuscript.",
+        "evidence": ["https://doi.org/10.1016/j.dam.2019.12.019", "https://github.com/vltanh/phylogenetics-open-questions/blob/70ec093a247c16eba21bb694100405da6e993d60/answers/packages/fischer2020-treebased.5-arc-addition-counterexample/docs/extensions.tex"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -10560,18 +11329,18 @@
    "tag": "problem",
    "state": "claimed",
    "at": "Section 6 (Facets), p. 1257; restated in Section 8 (Applications and further investigation), p. 1261",
-   "answer": "For $N \\ge 4$ the two-taxon upper split face of $\\mathrm{BME}(N,k)$ is a facet exactly below the tree endpoint $k = N-3$.",
+   "answer": "Durell and Forcey establish the endpoint behavior and the five-taxon intermediate case. A draft on GitHub proves that the two-taxon split face is a facet precisely for $k<N-3$ at every $N\\ge4$.",
    "by": [
     {
      "relation": "resolution",
-     "scope": "Scope not yet recorded.",
+     "scope": "The draft classifies the face at every order and bridge count in the question. The construction covers the intermediate bridge counts beyond the published small examples.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "Two-taxon split facets of BME network polytopes",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/durell2020.1-two-taxon-split-facets",
-       "shows": "A uniform real affine-normal certificate for explicitly defined BME points, preserved by pendant-cherry extension. It supplies the new rank argument for the two-taxon split-facet conjecture of Durell and Forcey. For $N \\ge 4$ and $0 \\le k \\le N-3$, the face $x_{ij} = 2^k$ is a facet exactly when $k < N-3$. The graph interpretation, $N=4$ case, tree endpoint and published nesting theorem are disclosed background bridges, not custom Lean axioms.",
+       "shows": "For $N\\ge4$ and $0\\le k\\le N-3$, the two-taxon split face of $\\mathrm{BME}(N,k)$ is a facet exactly when $k<N-3$. The proof transfers a family of affine-normal certificates across orders and bridge counts.",
        "draft": true
       }
      ],
@@ -10615,7 +11384,49 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The draft classifies the face at every order and bridge count in the question. The construction covers the intermediate bridge counts beyond the published small examples.",
+        "evidence": ["https://doi.org/10.1007/s00285-019-01458-w", "https://github.com/vltanh/phylogenetics-open-questions/blob/7e0624ebfe07246a84ab26cf66e84e6dd86f1565/answers/packages/durell2020.1-two-taxon-split-facets/docs/paper.tex"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "This covers the known endpoint comparison and the explicitly computed intermediate case with five taxa. It does not characterize all intermediate orders.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Level-1 phylogenetic networks and their balanced minimum evolution polytopes",
+       "url": "https://doi.org/10.1007/s00285-019-01458-w",
+       "authors": "Durell, Forcey",
+       "year": "2020",
+       "shows": "Durell and Forcey establish the two-taxon split facet in $\\mathrm{BME}(5,1)$ and describe the endpoint behavior. They also verify the lower coordinate facets of $\\mathrm{BME}(5,1)$."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. This covers the known endpoint comparison and the explicitly computed intermediate case with five taxa. It does not characterize all intermediate orders.",
+        "evidence": ["https://doi.org/10.1007/s00285-019-01458-w"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -10626,18 +11437,18 @@
    "tag": "problem",
    "state": "claimed",
    "at": "Section 6 (Facets), pp. 1257–1258; restated in Section 8, p. 1261",
-   "answer": "The $x_{ij} = 0$ face of $\\mathrm{BME}(N,k)$ is a facet for $N \\ge 5$ and $0 \\le k \\le N-4$. The four-taxon tour exception and the tree endpoint are classified separately.",
+   "answer": "Durell and Forcey verify the five-taxon intermediate case. A draft on GitHub proves that every zero-coordinate lower face is a facet for $N\\ge5$ and $k\\le N-4$. For $N=4,k=0$ the face is a vertex, and the tree endpoint has a different lower inequality.",
    "by": [
     {
      "relation": "resolution",
-     "scope": "Scope not yet recorded.",
+     "scope": "The draft classifies all zero-coordinate lower faces, including the four-taxon exception. The published tree-endpoint lower facets concern an inequality with right-hand side one.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "Lower coordinate facets of BME network polytopes",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/durell2020.2-lower-bound-facets",
-       "shows": "A uniform real affine-normal certificate for explicitly defined BME points, preserved by pendant-cherry extension. It supplies the new rank argument for the lower-facet conjecture of Durell and Forcey: every zero coordinate face is a facet for $N \\ge 5$ and $0 \\le k \\le N-4$. The graph interpretation and published nesting theorem are disclosed background bridges, not custom Lean axioms.",
+       "shows": "Every zero-coordinate face is a facet of $\\mathrm{BME}(N,k)$ for $N\\ge5$ and $0\\le k\\le N-4$. At $N=4,k=0$ the lower face is a vertex of the triangle. The tree endpoint uses the different lower bound $x_{ij}\\ge1$.",
        "draft": true
       }
      ],
@@ -10681,7 +11492,49 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The draft classifies all zero-coordinate lower faces, including the four-taxon exception. The published tree-endpoint lower facets concern an inequality with right-hand side one.",
+        "evidence": ["https://doi.org/10.1007/s00285-019-01458-w", "https://github.com/vltanh/phylogenetics-open-questions/blob/7e0624ebfe07246a84ab26cf66e84e6dd86f1565/answers/packages/durell2020.2-lower-bound-facets/docs/paper.tex"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "Theorem 19 verifies each lower coordinate facet at five taxa and one bridge. It does not settle the general intermediate case.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Level-1 phylogenetic networks and their balanced minimum evolution polytopes",
+       "url": "https://doi.org/10.1007/s00285-019-01458-w",
+       "authors": "Durell, Forcey",
+       "year": "2020",
+       "shows": "Durell and Forcey establish the two-taxon split facet in $\\mathrm{BME}(5,1)$ and describe the endpoint behavior. They also verify the lower coordinate facets of $\\mathrm{BME}(5,1)$."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. Theorem 19 verifies each lower coordinate facet at five taxa and one bridge. It does not settle the general intermediate case.",
+        "evidence": ["https://doi.org/10.1007/s00285-019-01458-w"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -11683,23 +12536,36 @@
    "tag": "problem",
    "state": "solved",
    "at": "Section 7.2 (Future research), p. 32",
-   "answer": "A new branching rule, the split rule of the split-or-decompose technique, lowers the caterpillar uMAF branching algorithm from $O^*(2.49^k)$ to $O^*(2.4634^k)$.",
+   "answer": "Mestel, Chaplick, Kelk and Meuwese use their split rule to improve the unrooted caterpillar algorithm to $O^*(2.4634^k)$, below the earlier $2.49^k$ base.",
    "by": [
     {
      "relation": "resolution",
-     "scope": "Scope not yet recorded.",
+     "scope": "The new rule directly improves the earlier branching base for the same input class and parameter.",
      "publication": "published",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Split-or-decompose: Improved FPT branching algorithms for maximum agreement forests",
        "url": "https://arxiv.org/abs/2409.18634",
        "authors": "Mestel et al.",
        "year": "2024",
-       "shows": "Lemma 11 strengthens the caterpillar branching algorithm with the new split branching rule and obtains running time $O^*(2.4634^k)$ for uMAF on two unrooted caterpillars, below $2.49^k$."
+       "shows": "Applying the split rule to two unrooted caterpillars gives an $O^*(2.4634^k)$ algorithm for maximum agreement forest, with $k$ measuring the required cuts."
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The new rule directly improves the earlier branching base for the same input class and parameter.",
+        "evidence": ["https://arxiv.org/abs/2307.12176", "https://arxiv.org/abs/2409.18634", "https://doi.org/10.1016/j.jcss.2026.103800"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -11710,28 +12576,37 @@
    "tag": "direction",
    "state": "partial",
    "at": "Section 7.2 (Future research), p. 32",
+   "answer": "Mestel and colleagues improve general unrooted two-tree MAF to $O^*(2.846^k)$. Their general split rule also improves caterpillars. The paper develops the rule in the general setting first.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "Theorem 10 surpasses the $3^k$ general bound. Lemma 11 gives a shared rule but applies the new general rule to caterpillars, whereas the original discussion suggested drawing insights in the opposite direction.",
-     "publication": "draft",
-     "check": "unchecked",
+     "scope": "The general bound beats the earlier base of three. The paper develops the split rule for general trees and then applies it to caterpillars, leaving the proposed derivation from caterpillar-specific ideas open.",
+     "publication": "published",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Split-or-decompose: Improved FPT branching algorithms for maximum agreement forests",
        "url": "https://arxiv.org/abs/2409.18634",
        "authors": "Mestel et al.",
-       "year": "2024"
-      },
-      {
-       "title": "Split-or-decompose: Improved FPT branching algorithms for maximum agreement forests",
-       "url": "https://arxiv.org/abs/2409.18634",
-       "authors": "Mestel et al.",
-       "year": "2024"
+       "year": "2024",
+       "shows": "Proves the $O^*(2.846^k)$ bound for two general unrooted binary trees and applies its split rule to sharpen the caterpillar bound."
       }
      ],
      "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/kelk2023.5-general-branching",
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The general bound beats the earlier base of three. The paper develops the split rule for general trees and then applies it to caterpillars, leaving the proposed derivation from caterpillar-specific ideas open.",
+        "evidence": ["https://arxiv.org/abs/2307.12176", "https://doi.org/10.1016/j.jcss.2026.103800", "https://github.com/vltanh/phylogenetics-open-questions/blob/70ec093a247c16eba21bb694100405da6e993d60/answers/packages/kelk2023.5-general-branching/README.md"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -11885,23 +12760,36 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 7 (Future work), pp. 26-27",
-   "answer": "For rooted MAF on two binary trees, a preprint embeds the split-or-decompose solver in a balanced divide-and-conquer framework and lowers the exponential base from 2.3391 to 1.7743, and to golden ratio + eps for every fixed eps > 0. The branching factors of the split-or-decompose rules themselves are unchanged. No improvement of the unrooted 2.846 bound was found. Whether the golden-ratio limit is inherent, and whether the method extends to unrooted, multifurcating or multiple-tree inputs, is left open.",
+   "answer": "A preprint gives rooted two-tree running times of $O^*(1.7743^{k^*})$ and $O^*((\\varphi+\\epsilon)^{k^*})$ for each fixed positive $\\epsilon$, using the split-or-decompose solver inside balanced divide and conquer. The unrooted bound and the original local branching rules remain as before.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "Scope not yet recorded.",
+     "scope": "The preprint lowers the total exponential base by using the earlier rooted solver as a subroutine. It does not sharpen an individual split-or-decompose branching rule or give an unrooted improvement.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Balanced Divide and Conquer for Rooted Maximum Agreement Forests",
        "url": "https://arxiv.org/abs/2611.27160",
        "authors": "Feng Shi, Yexin Peng, Xin Zeng, Jingyi Liu, Qilong Feng, Jianxin Wang",
        "year": "2026",
-       "shows": "Using the split-or-decompose $O^*(2.3391^k)$ rMAF solver as a subroutine, a balanced divide-and-conquer framework lowers the rooted two-tree MAF running time to $O^*(1.7743^k)$ and, for every fixed $\\epsilon > 0$, to $O^*((\\phi+\\epsilon)^k)$ with $\\phi$ the golden ratio."
+       "shows": "For two rooted binary trees, the optimal forest can be computed in $O^*(1.7743^{k^*})$ time, where $k^*$ is its order minus one. For each fixed $\\epsilon>0$, repeated composition gives $O^*((\\varphi+\\epsilon)^{k^*})$, where $\\varphi$ is the golden ratio."
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The preprint lowers the total exponential base by using the earlier rooted solver as a subroutine. It does not sharpen an individual split-or-decompose branching rule or give an unrooted improvement.",
+        "evidence": ["https://arxiv.org/abs/2409.18634", "https://arxiv.org/abs/2611.27160", "https://arxiv.org/pdf/2611.27160v1"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },

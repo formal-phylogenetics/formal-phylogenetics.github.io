@@ -14,47 +14,18 @@
    "tag": "direction",
    "state": "partial",
    "at": "Discussion, p. 394",
-   "answer": "Maximum compatibility can reconstruct a tree directly from binary characters by selecting a largest compatible set of split columns. Exact algorithms exploit patterns of conflict between columns. Extensions to more general raw attributes or clustering require separate criteria.",
+   "answer": "Published maximum compatibility work recovers a strict consensus from complete binary attributes. A draft on GitHub computes its forced splits with one flow on bipartite conflict graphs and extends the approach using a supplied deletion set.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "This gives a concrete tree reconstruction method using binary attributes directly. It concerns maximum compatibility for those characters and does not settle general clustering from raw attributes.",
-     "publication": "published",
-     "check": "independently_checked",
-     "works": [
-      {
-       "title": "A practical exact maximum compatibility algorithm for reconstruction of recent evolutionary history",
-       "url": "https://doi.org/10.1186/s12859-017-1520-4",
-       "authors": "Joshua L. Cherry",
-       "year": "2017",
-       "shows": "Cherry represents variable binary characters by their splits and seeks a largest weighted set of mutually compatible columns. Bounds and conflict reductions accelerate an exact search. The paper applies the method to simulated and observed sequences."
-      }
-     ],
-     "stages": {
-      "fit": [
-       {
-        "outcome": "passed",
-        "by": "OpenAI Codex",
-        "type": "ai",
-        "date": "2026-12-02",
-        "note": "Compared the cited result with the source question. This gives a concrete tree reconstruction method using binary attributes directly. It concerns maximum compatibility for those characters and does not settle general clustering from raw attributes.",
-        "evidence": ["https://homepages.inf.ed.ac.uk/opb/homepagefiles/phylogeny-scans/manuscripts.pdf", "https://doi.org/10.1186/s12859-017-1520-4", "https://pmc.ncbi.nlm.nih.gov/articles/PMC5324209/"],
-        "independent": true,
-        "earlier": false
-       }
-      ]
-     }
-    },
-    {
-     "relation": "extension",
-     "scope": "Scope not yet recorded.",
+     "scope": "This computes the strict consensus of optimal trees from complete binary attributes in the stated conflict-graph classes and gives constrained scores for queried splits. General attribute data and clustering remain outside its scope.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "A strict consensus from raw binary attributes",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/buneman1971.2-raw-attribute-backbone",
-       "shows": "Forced, optional and excluded splits across maximum-compatible binary character trees through residual cut closure, branching and constrained scores.",
+       "shows": "For complete positive-weight binary attributes with a bipartite conflict graph, one maximum flow and two residual searches classify all observed splits across maximum-compatible solutions. A supplied $k$-vertex deletion set to bipartite yields a procedure using at most $2^k$ flows and returning one optimal tree.",
        "draft": true
       }
      ],
@@ -88,7 +59,49 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. This computes the strict consensus of optimal trees from complete binary attributes in the stated conflict-graph classes and gives constrained scores for queried splits. General attribute data and clustering remain outside its scope.",
+        "evidence": ["https://homepages.inf.ed.ac.uk/opb/homepagefiles/phylogeny-scans/manuscripts.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4292b6ed5649e41d3ca9956bce1d485a45f6f23/answers/packages/buneman1971.2-raw-attribute-backbone/docs/paper.tex", "https://doi.org/10.1186/s12859-017-1520-4"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "This gives a concrete tree reconstruction method using binary attributes directly. It concerns maximum compatibility for those characters and does not settle general clustering from raw attributes.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "A practical exact maximum compatibility algorithm for reconstruction of recent evolutionary history",
+       "url": "https://doi.org/10.1186/s12859-017-1520-4",
+       "authors": "Joshua L. Cherry",
+       "year": "2017",
+       "shows": "Cherry represents variable binary characters by their splits and seeks a largest weighted set of mutually compatible columns. Bounds and conflict reductions accelerate an exact search. The paper applies the method to simulated and observed sequences."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. This gives a concrete tree reconstruction method using binary attributes directly. It concerns maximum compatibility for those characters and does not settle general clustering from raw attributes.",
+        "evidence": ["https://homepages.inf.ed.ac.uk/opb/homepagefiles/phylogeny-scans/manuscripts.pdf", "https://doi.org/10.1186/s12859-017-1520-4", "https://pmc.ncbi.nlm.nih.gov/articles/PMC5324209/"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   }
@@ -1082,17 +1095,18 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 5(a) (Generality of the problem), p. 115",
+   "answer": "A draft on GitHub gives sufficient conditions for connected maximum-likelihood regions on the continuous frequency simplex. The answer depends on whether the region includes ties and on the model strata under consideration.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "Scope not yet recorded.",
+     "scope": "The argument covers continuous multinomial frequency space under the stated model and attainment hypotheses. Overlap, tie handling and finite alignment grids require additional assumptions or separate treatment.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "Connected maximum-likelihood regions",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/yang2000.2-connected-likelihood-regions",
-       "shows": "Path connectedness of attained finite multinomial ML regions over connected distribution cores, including zero supports, strict competitors, arbitrary distribution selectors, and literal finite generative models. Catalogue yang2000.2 remains Partial; log-Voronoi convexity is credited prior art.",
+       "shows": "The frequency vectors with an attained finite global maximum-likelihood fit in a path-connected set of model distributions form a path-connected region. Strict winners have a related result under connectedness of the exclusive distribution core and the stated attainment assumptions.",
        "draft": true
       }
      ],
@@ -1126,7 +1140,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The argument covers continuous multinomial frequency space under the stated model and attainment hypotheses. Overlap, tie handling and finite alignment grids require additional assumptions or separate treatment.",
+        "evidence": ["https://doi.org/10.1098/rspb.2000.0974", "https://github.com/vltanh/phylogenetics-open-questions/blob/8451bac37271d77c208c9e8c01056d2c2f24d136/answers/packages/yang2000.2-connected-likelihood-regions/docs/paper.tex", "https://doi.org/10.2140/astat.2021.12.75"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -1137,30 +1164,65 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 5(b) (The case of four character states), pp. 115–116",
-   "answer": "For the JC69 clock triple, the critical points of a binary tree's likelihood are the roots of an explicit degree-11 polynomial. When the site-pattern frequencies satisfy explicit linear inequalities (the pattern that supports the tree's cherry exceeds the others by a set margin), that tree's likelihood has a unique maximum with a positive internal branch, so the binary tree has a higher likelihood than the star tree. The exact boundaries of the sample-space partition, and when the star tree is the ML tree, are not determined.",
+   "answer": "A resultant reduces the interior likelihood equations for each fixed JC69 clock topology to a polynomial in one variable. A second paper gives sufficient inequalities for an interior optimum for a specified topology, using symbolic computation and a curve-plotting check. The full partition into the three resolved regions and the star region remains open.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "Scope not yet recorded.",
+     "scope": "The result gives a sufficient restricted region for the comparison with the star. It leaves the exact boundaries and the general maximum-likelihood star region open.",
      "publication": "published",
-     "check": "unchecked",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "A computation of maximum likelihood for 4-states-triplets under Jukes-Cantor and MC: following Chor-Hendy-Snir model",
+       "url": "https://doi.org/10.5206/mt.v6i1.24152",
+       "authors": "Maria Emilia Alonso, Ernesto Casillas Alvarez",
+       "year": "2026",
+       "shows": "Alonso and Casillas Alvarez give explicit frequency inequalities under which the likelihood on the specified resolved clock topology has a unique interior maximum, hence exceeds its star boundary. The sign analysis uses symbolic computations and assumes the curve plots detect all relevant one-dimensional components."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The result gives a sufficient restricted region for the comparison with the star. It leaves the exact boundaries and the general maximum-likelihood star region open.",
+        "evidence": ["https://doi.org/10.1098/rspb.2000.0974", "https://doi.org/10.5206/mt.v6i1.24152"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "The reduction helps compare candidate optima for a given data set. It does not describe the boundaries of the star and resolved regions.",
+     "publication": "published",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Maximum Likelihood Jukes-Cantor Triplets: Analytic Solutions",
        "url": "https://doi.org/10.1093/molbev/msj069",
        "authors": "Benny Chor, Michael D. Hendy, Sagi Snir",
        "year": "2006",
-       "shows": "For the JC69 rooted triple under a molecular clock, all critical points of the likelihood of a binary tree are the roots of one explicit degree-11 polynomial, so the ML branch lengths that Yang thought not analytically obtainable can be computed exactly; it does not write down the boundaries between the binary-tree and star-tree regions."
-      },
-      {
-       "title": "A computation of maximum likelihood for 4-states-triplets under Jukes-Cantor and MC: following Chor-Hendy-Snir model",
-       "url": "https://doi.org/10.5206/mt.v6i1.24152",
-       "authors": "Maria Emilia Alonso, Ernesto Casillas Alvarez",
-       "year": "2026",
-       "shows": "Proves that the likelihood of the JC69 clock triple has a unique maximum depending analytically on the data, under explicit inequalities on the data frequencies, as conjectured by Chor, Hendy and Snir."
+       "shows": "Chor, Hendy and Snir eliminate one branch parameter of the resolved rooted clock topology to obtain a degree-eleven polynomial. Its admissible roots give the interior likelihood candidates."
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The reduction helps compare candidate optima for a given data set. It does not describe the boundaries of the star and resolved regions.",
+        "evidence": ["https://doi.org/10.1098/rspb.2000.0974", "https://doi.org/10.1093/molbev/msj069"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -1596,7 +1658,7 @@
    "tag": "direction",
    "state": "solved",
    "at": "Sect. 5 Discussion and future work, p. 301",
-   "answer": "Baste and colleagues give explicit dynamic programs for unrooted compatibility and strict compatibility, each taking $2^{O(k^2)}N$ time for $k$ input trees and total input size $N$.",
+   "answer": "Baste, Paul, Sau and Scornavacca give a published $2^{O(k^2)}N$ algorithm. A draft on GitHub gives a degree-sensitive quartet algorithm that improves the bound on binary and other fixed-degree inputs.",
    "by": [
     {
      "relation": "resolution",
@@ -1629,14 +1691,14 @@
     },
     {
      "relation": "extension",
-     "scope": "Baste et al. supply the explicit general FPT answer. The draft gives a degree-sensitive representative-quartet construction.",
+     "scope": "The published algorithm already gives an explicit parameter dependence for arbitrary degrees. The draft improves the bound to $2^{O(k\\log(2+k))}N$ for binary inputs, where ordinary compatibility and strict agreement coincide. The linear factor uses a published treewidth approximation.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "Compatibility of bounded-degree unrooted trees by representative quartets",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/bryant2006.1-representative-quartet-compatibility",
-       "shows": "Bounded-degree encoding and width transfer for unrooted compatibility, with a bag-topology dynamic program and witness reconstruction.",
+       "shows": "Representative quartets and restriction tables decide ordinary unrooted tree compatibility and construct a witness in $2^{O(k\\Delta\\log(2+k\\Delta))}N$ time for $k$ input trees of total size $N$ and maximum degree $\\Delta$.",
        "draft": true
       }
      ],
@@ -1670,7 +1732,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The published algorithm already gives an explicit parameter dependence for arbitrary degrees. The draft improves the bound to $2^{O(k\\log(2+k))}N$ for binary inputs, where ordinary compatibility and strict agreement coincide. The linear factor uses a published treewidth approximation.",
+        "evidence": ["https://doi.org/10.1016/j.tcs.2005.10.033", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4292b6ed5649e41d3ca9956bce1d485a45f6f23/answers/packages/bryant2006.1-representative-quartet-compatibility/docs/paper.tex", "https://doi.org/10.1007/s11538-017-0260-y"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -2032,18 +2107,18 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 3.1 (Remark), p. 86",
-   "answer": "Our draft derives exact finite-history probabilities for sunflower coverage with a common core and arbitrarily many disjoint private sets, plus monotonicity bounds. Arbitrary overlapping coverage remains open. Lean verifies the history counts and projection deductions; graph/history correspondence and operation counting are paper-level.",
+   "answer": "A draft on GitHub computes the exact random-tree decisiveness probability for sunflower taxon coverage and gives lower bounds for more general covers with a common core.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "Scope not yet recorded.",
+     "scope": "The exact probability and polynomial arithmetic algorithm apply to sunflower coverage. The lower bound applies to covers with a common core of at least three taxa. General covers need not have such a core.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Exact random-tree decisiveness for sunflower taxon coverage",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/steel2010.2-sunflower-decisiveness",
-       "shows": "Exact finite insertion-history counts for arbitrarily many disjoint private taxon sets over a common core, yielding an exact random-tree decisiveness probability through the classical graph/insertion correspondence and published two-set criterion. The finite count reduces to occupancy-polynomial convolution and has a sharp nonzero-capacity criterion. The Lean draft proves the explicit finite-history identities and abstract projection deductions. It does not formalize phylogenetic graphs, the graph/history bridge, or the operation count.",
+       "shows": "For any number of loci with a common core of at least three taxa and disjoint private sets, an insertion-history formula gives the exact probability of decisiveness for a uniform unrooted binary tree. Replacing overlapping private coverage by a disjoint allocation gives a lower bound for arbitrary covers with a common core.",
        "draft": true
       }
      ],
@@ -2077,7 +2152,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The exact probability and polynomial arithmetic algorithm apply to sunflower coverage. The lower bound applies to covers with a common core of at least three taxa. General covers need not have such a core.",
+        "evidence": ["https://doi.org/10.1016/j.aml.2009.08.009", "https://github.com/vltanh/phylogenetics-open-questions/blob/8451bac37271d77c208c9e8c01056d2c2f24d136/answers/packages/steel2010.2-sunflower-decisiveness/docs/paper.tex"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   }
@@ -2471,17 +2559,18 @@
    "tag": "direction",
    "state": "partial",
    "at": "Section 5 (Related Work), closing paragraph, p. 1147",
+   "answer": "A draft on GitHub gives a tractability boundary on common-anchor instances. Caterpillars admit a fixed-parameter algorithm in the duplication budget, while allowing two cherries makes single-duplication feasibility NP-complete.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "Scope not yet recorded.",
+     "scope": "The manuscript gives an algorithmic and hardness boundary for the common-anchor family. Its broader approximation lower bound has no fixed cherry cap, and other structural restrictions remain unclassified.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "The complexity jump from one cherry to two in MUL-tree reconstruction",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/guillemot2011.2-cherry-complexity-boundary",
-       "shows": "Question guillemot2011.2. Source-reviewed uncompiled Lean draft: an unrestricted common-anchor/dichromatic-number characterization, anchor-only normal form, two-cherry hardness reduction, approximation-factor transfer, and actual-tree/word display and cost bridge.",
+       "shows": "On common-anchor triplet inputs the minimum number of duplications is the dichromatic number of the associated digraph minus one, with zero as a floor. On that class, one-cherry reconstruction is fixed-parameter tractable in the duplication budget. With two cherries allowed, feasibility with one duplication is NP-complete.",
        "draft": true
       }
      ],
@@ -2515,7 +2604,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The manuscript gives an algorithmic and hardness boundary for the common-anchor family. Its broader approximation lower bound has no fixed cherry cap, and other structural restrictions remain unclassified.",
+        "evidence": ["https://doi.org/10.1109/tcbb.2010.77", "https://github.com/vltanh/phylogenetics-open-questions/blob/edf3363d95af1d57e2e0f1b1aabbda814c8b2f3b/answers/packages/guillemot2011.2-cherry-complexity-boundary/docs/paper.tex"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   }
@@ -2544,18 +2646,18 @@
    "tag": "problem",
    "state": "claimed",
    "at": "§3.4 Generalized Balanced Minimum Evolution, Conjecture 3.4.7, p. 44 (PDF p. 53)",
-   "answer": "Complete unpublished six-taxon counterexample to Conjecture 3.4.7: generalized minimum evolution has exact safety radius one half but a different unique optimal topology from BME on a strict metric. Weights 6 on trivial splits and 7 on nontrivial splits; global minimization over all branch lengths. No complete published answer verified.",
+   "answer": "A draft on GitHub gives a six-taxon criterion in the conjectured class with safety radius one half and a strict metric on which its unique optimum differs from BME.",
    "by": [
     {
      "relation": "resolution",
-     "scope": "Scope not yet recorded.",
+     "scope": "The strict-metric example refutes the conjecture for the generalized split-weight class. The separate characterization of criteria normalized to ordinary total tree length has different hypotheses.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "Optimal safety radius does not characterize balanced minimum evolution",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/kleinman2012.1-optimal-radius-nonuniqueness",
-       "shows": "Kernel-checked Lean formalization of a concrete permutation-invariant six-taxon counterexample in Kleinman's generalized BME-like class, with exact radius one half, plus a generic weighted-observation separation characterization.",
+       "shows": "On six taxa, a relabelling-invariant BME-like criterion with trivial split weight six and nontrivial split weight seven has exact safety radius one half. On a strict metric, its unique optimal topology differs from the BME optimum.",
        "draft": true
       }
      ],
@@ -2589,7 +2691,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The strict-metric example refutes the conjecture for the generalized split-weight class. The separate characterization of criteria normalized to ordinary total tree length has different hypotheses.",
+        "evidence": ["https://www.semanticscholar.org/paper/5d88e2120969cd0fe10017ad8f664f24c2044ff0", "https://github.com/vltanh/phylogenetics-open-questions/blob/edf3363d95af1d57e2e0f1b1aabbda814c8b2f3b/answers/packages/kleinman2012.1-optimal-radius-nonuniqueness/docs/paper.tex"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -2607,18 +2722,18 @@
    "tag": "problem",
    "state": "claimed",
    "at": "§3.6 Robustness of Traveling Salesman for Kalmanson Metrics, Conjecture 3.6.9, p. 50 (PDF p. 59)",
-   "answer": "Five-taxon permutation-closed circular split-system family has minimum directed split difference one but exact recovery radius one third for the normalized strictly consistent tour-average criterion. A strict-metric midpoint proves that every deterministic exact-support method has radius at most one third, refuting Conjecture 3.6.9.",
+   "answer": "A draft on GitHub gives a five-taxon permutation-closed circular family whose exact recovery radius is one third, compared with the conjectured one half.",
    "by": [
     {
      "relation": "resolution",
-     "scope": "Scope not yet recorded.",
+     "scope": "The family is closed under permutation and consists of circular split systems as required. The strict metric ambiguity also applies to rules outside the canonical criterion.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "Split separation does not determine the recovery radius of circular systems",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/kleinman2012.3-circular-radius-counterexample",
-       "shows": "Verified unpublished counterexample to Kleinman Conjecture 3.6.9: a permutation-closed five-taxon family has minimum split difference one and optimal exact-support radius 1/3, including a strict-metric universal upper bound.",
+       "shows": "The permutation orbit of one five-taxon circular split system has split separation predicting radius one half. Its canonical minimum-evolution criterion has exact radius one third. A strict metric ambiguity bounds every reconstruction rule on this orbit by one third.",
        "draft": true
       }
      ],
@@ -2652,7 +2767,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The family is closed under permutation and consists of circular split systems as required. The strict metric ambiguity also applies to rules outside the canonical criterion.",
+        "evidence": ["https://www.semanticscholar.org/paper/5d88e2120969cd0fe10017ad8f664f24c2044ff0", "https://github.com/vltanh/phylogenetics-open-questions/blob/edf3363d95af1d57e2e0f1b1aabbda814c8b2f3b/answers/packages/kleinman2012.3-circular-radius-counterexample/docs/paper.tex"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -2802,18 +2930,18 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 5 (Conclusion and Open Problems), item 4, p. 10",
-   "answer": "Lean verifies static pair scores, finite sorted edge permutations, prefix connectivity, a compatible obstruction family for every tie order, exact counts and retained fraction, the least-cluster score and exact reflective recovery. The general optimal finite-N bound remains open.",
+   "answer": "A draft on GitHub proves that the refined-closeness FastTree algorithm is exact on reflective triplet sets and has no constant approximation guarantee in general. The tight finite-size worst-case ratio remains open.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "Scope not yet recorded.",
+     "scope": "This determines the reflective factor exactly and rules out a constant-factor guarantee for general inputs. The tight dependence on the number of taxa remains open.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "FastTree: reflective exactness and compatible approximation obstruction",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/tazehkand2012.4-fasttree-approximation",
-       "shows": "Question tazehkand2012.4. The published static refined-closeness heuristic exactly recovers every reflective input, for every tie order, but has no constant approximation factor even on compatible input. Exact finite-N general worst case remains open. Pinned Lean build and Comparator passed.",
+       "shows": "The refined-closeness FastTree algorithm recovers the full triplet relation of a rooted binary tree from its reflective triplet set, regardless of tie order. On a family of compatible but incomplete sets its returned fraction of the optimum tends to zero for every tie order.",
        "draft": true
       }
      ],
@@ -2847,7 +2975,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. This determines the reflective factor exactly and rules out a constant-factor guarantee for general inputs. The tight dependence on the number of taxa remains open.",
+        "evidence": ["https://arxiv.org/abs/1205.3532", "https://github.com/vltanh/phylogenetics-open-questions/blob/8451bac37271d77c208c9e8c01056d2c2f24d136/answers/packages/tazehkand2012.4-fasttree-approximation/docs/paper.tex"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   }
@@ -3457,18 +3598,18 @@
    "tag": "problem",
    "state": "partial",
    "at": "§8 Remarks and questions, p. 105",
-   "answer": "Chordal cord graphs lasso a fixed binary tree exactly when the branch condition holds. The package gives tight shelling and reconstruction certificates. General nonchordal and nonbinary cases remain open.",
+   "answer": "A draft on GitHub characterizes lassos for chordal observations of a fixed binary tree and extracts a minimum-size shellable strong lasso. Nonchordal observations and nonbinary trees remain open in general.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "Scope not yet recorded.",
+     "scope": "The result applies to observations whose cord graph is chordal for a fixed binary source tree. Quartet observations can give nonchordal graphs for which coverage alone fails.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "Chordal subset lassos for a fixed binary tree",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/dress2012.4-chordal-subset-lassos",
-       "shows": "Partial answer to dress2012.4. Claimed all-size equivalence of ordinary coverage and triplet coverage for a fixed binary tree with chordal observed cords; tight 2n-3-cord shelling extraction and four-point uniqueness. The graph-independent tree branch interface and standard external bridges are explicit. The pinned Lean build and local target axiom audit passed.",
+       "shows": "For a given binary tree with a chordal graph of observed leaf pairs, local branch-pair coverage is equivalent to being a triplet cover, an edge-weight lasso or a strong lasso. Every such cover contains a shellable strong lasso of size $2n-3$.",
        "draft": true
       }
      ],
@@ -3502,7 +3643,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The result applies to observations whose cord graph is chordal for a fixed binary source tree. Quartet observations can give nonchordal graphs for which coverage alone fails.",
+        "evidence": ["https://doi.org/10.1007/s00285-011-0450-4", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4292b6ed5649e41d3ca9956bce1d485a45f6f23/answers/packages/dress2012.4-chordal-subset-lassos/docs/paper.tex"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   }
@@ -4456,18 +4610,18 @@
    "tag": "problem",
    "state": "claimed",
    "at": "Section 4, Remark after Corollary 4.3, p. 77",
-   "answer": "An eight-vertex graph refutes sufficiency of a strict 2-tree decomposition. A 21-vertex Hall obstruction persists at the necessary triangle count.",
+   "answer": "A draft on GitHub gives a counterexample with four triangle blocks and eight vertices. A second example shows that the natural global triangle-count condition alone does not repair the criterion.",
    "by": [
     {
      "relation": "resolution",
-     "scope": "Scope not yet recorded.",
+     "scope": "The eight-vertex graph meets the strict 2-tree decomposition and intersection hypotheses literally. Its triangle deficit rules out realization as the cover graph in the question.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "Strict 2-tree decompositions do not guarantee triplet-cover realization",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/grunewald2018.1-realization-obstruction",
-       "shows": "Claimed negative answer to grunewald2018.1. Literal eight-vertex and count-repaired 21-vertex graph certificates, binary-shape capacity bounds, a Hall witness and the pair-deleted Hall equivalence. The complete tree-median implication is an explicitly declared literature input, not a Lean axiom. The pinned Lean build passed. All twelve Solution targets passed the standard-axiom audit.",
+       "shows": "Attaching a private vertex to each edge of a four-cycle gives a 2-connected eight-vertex graph with a strict decomposition into four triangles. Its four triangles cannot support the six interior vertices of a binary eight-leaf tree. A second example fails the Hall surplus condition despite meeting the total triangle count.",
        "draft": true
       }
      ],
@@ -4501,7 +4655,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The eight-vertex graph meets the strict 2-tree decomposition and intersection hypotheses literally. Its triangle deficit rules out realization as the cover graph in the question.",
+        "evidence": ["https://doi.org/10.1016/j.aam.2018.04.002", "https://github.com/vltanh/phylogenetics-open-questions/blob/edf3363d95af1d57e2e0f1b1aabbda814c8b2f3b/answers/packages/grunewald2018.1-realization-obstruction/docs/paper.tex"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   }
@@ -5888,18 +6055,18 @@
    "tag": "problem",
    "state": "claimed",
    "at": "Section 8 (Discussion), p. 201",
-   "answer": "Enumerating the omitted color of each locus and solving surjective list assignments by matching gives a deterministic $O^*(4^k)$ decision algorithm.",
+   "answer": "A draft on GitHub improves the cited locus-parameter bound to $O^*(4^k)$, with polynomial working space and a witness when the coverage is not decisive.",
    "by": [
     {
      "relation": "resolution",
-     "scope": "Scope not yet recorded.",
+     "scope": "The bound improves the cited doubly exponential locus dependence to single exponential for arbitrary coverage patterns. It works directly with the loci and does not expand them into quartets.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "Decisiveness in single-exponential time in the number of loci",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/parvini2020.4-single-exponential-loci",
-       "shows": "Complete proof draft of the omitted-color and Hall characterization for arbitrary incidence data and allowed-color lists, giving a deterministic $O^*(4^k)$ decisiveness algorithm. Compilation and Comparator checking have not been run.",
+       "shows": "Decisiveness for $k$ loci can be decided in deterministic $O^*(4^k)$ time with polynomial working space. The algorithm branches on one omitted color per locus and reduces each branch to surjective list assignment. A feasible branch produces a four-part witness of non-decisiveness.",
        "draft": true
       }
      ],
@@ -5933,7 +6100,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The bound improves the cited doubly exponential locus dependence to single exponential for arbitrary coverage patterns. It works directly with the loci and does not expand them into quartets.",
+        "evidence": ["https://doi.org/10.1007/978-3-030-57821-3_17", "https://github.com/vltanh/phylogenetics-open-questions/blob/8451bac37271d77c208c9e8c01056d2c2f24d136/answers/packages/parvini2020.4-single-exponential-loci/docs/paper.tex"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   }
@@ -5946,18 +6126,18 @@
    "tag": "problem",
    "state": "claimed",
    "at": "Section 3 (Concluding Discussion), direction 1, p. 561",
-   "answer": "The draft gives a regular associatively stable ordinary-split consensus and proves an outgroup transfer that rules out regular split extension stability under the stated refinement convention. All 25 Lean targets passed. The transfer uses the published rooted obstruction.",
+   "answer": "A draft on GitHub constructs associative split-Pareto consensus. Under the direct split-set inclusion definition on restrictions, it also rules out regular split-extension-stable consensus by applying the published rooted obstruction.",
    "by": [
     {
      "relation": "resolution",
-     "scope": "Scope not yet recorded.",
+     "scope": "This answers both alternatives under the stated split-restriction convention. The batching rule is associative for all nonempty profiles. The outgroup obstruction already applies on six taxa to binary inputs of positive even profile length.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "Split-Pareto consensus: associative construction and extension obstruction",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/delucchi2020.1-split-pareto-consensus",
-       "shows": "Claimed resolution of both alternatives of delucchi2020.1 under the explicit split-refinement extension convention. The associative construction is regular, retains exactly common edge splits, and satisfies arbitrary nonempty batching. An actual outgroup-map transfer excludes regular split extension stability using the published rooted obstruction. All 25 Solution targets passed the pinned build and standard axiom audit.",
+       "shows": "A regular associative consensus on rooted phylogenetic trees preserves exactly the common ordinary edge splits and preserves rooted unanimity. With extension stability defined by ordinary split-set inclusion on every taxon restriction, a fixed outgroup transfers the published rooted impossibility to this setting.",
        "draft": true
       }
      ],
@@ -5991,7 +6171,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. This answers both alternatives under the stated split-restriction convention. The batching rule is associative for all nonempty profiles. The outgroup obstruction already applies on six taxa to binary inputs of positive even profile length.",
+        "evidence": ["https://doi.org/10.1093/sysbio/syz071", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4292b6ed5649e41d3ca9956bce1d485a45f6f23/answers/packages/delucchi2020.1-split-pareto-consensus/docs/paper.tex"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -6009,17 +6202,18 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 3 (Concluding Discussion), direction 3, p. 561",
+   "answer": "A draft on GitHub gives associative Pareto consensus with shared randomness and proves obstructions for independent composition and exact marginal restriction under stated axioms. Weaker probabilistic extension conditions remain open.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "Scope not yet recorded.",
+     "scope": "The draft gives different answers for independent calls, shared randomness and exact marginal restriction. The impossibility for independent calls uses the published rooted-triple obstruction when the deterministic regularity and Pareto requirements are imposed. Weaker probabilistic extension couplings remain open.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Probabilistic consensus: independence, shared randomness and restriction",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/delucchi2020.3-probabilistic-consensus",
-       "shows": "Seven pathwise theorems for joint grouping and taxon-restriction stability using persistent occurrence priorities.",
+       "shows": "Persistent shared random priorities give a neutral-in-law Pareto rule with pathwise associative batching. Independent associative composition forces a commutative unanimous finite operation to be deterministic. Exact marginal restriction conflicts with probability-one rooted-triple Pareto for anonymous, neutral-in-law, repetition-invariant rules.",
        "draft": true
       }
      ],
@@ -6043,7 +6237,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The draft gives different answers for independent calls, shared randomness and exact marginal restriction. The impossibility for independent calls uses the published rooted-triple obstruction when the deterministic regularity and Pareto requirements are imposed. Weaker probabilistic extension couplings remain open.",
+        "evidence": ["https://doi.org/10.1093/sysbio/syz071", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4292b6ed5649e41d3ca9956bce1d485a45f6f23/answers/packages/delucchi2020.3-probabilistic-consensus/docs/paper.tex"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -6235,18 +6442,18 @@
    "tag": "problem",
    "state": "claimed",
    "at": "Conclusions, p. 19",
-   "answer": "An exact solver finds a maximum feasible kernel for complete unrooted binary inputs with the four-leaf retention floor. The decision problem is NP-complete under guaranteed feasibility and fixed-parameter tractable in total deletions.",
+   "answer": "A draft on GitHub gives an exact parameterized algorithm for maximizing retained leaf occurrences and proves NP-completeness of the decision version, even for binary inputs with a fixed retention floor.",
    "by": [
     {
      "relation": "resolution",
-     "scope": "Scope not yet recorded.",
+     "scope": "This gives exact optimization for the source unrooted terrace-kernel model through decision and witness recovery. The rooted hard problem and the rooted algorithm are published ingredients.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Maximum terrace kernels: exact reduction and NP-completeness",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/habib2024.6-maximum-kernel",
-       "shows": "Literal finite hierarchy and split-restriction proofs for an exact rooted-to-unrooted reduction with a retained-taxon floor. Budgets, optimum loss and every optimal solution are preserved. A second equivalence reduces unrooted decisions with $b<|U|$ and $q+b\\le|U|$ to rooted instances at a common surviving outgroup. Published rooted AST-LR hardness and corrected FPT algorithms give the paper complexity consequences; those complexity results are external to the Lean targets.",
+       "shows": "Maximum-size terrace kernel is NP-complete in decision form, even for binary inputs promised a feasible kernel with a fixed retained-taxon floor. The size optimization is fixed-parameter tractable in the number of deleted leaf occurrences, using exact reductions to corrected rooted AST-LR.",
        "draft": true
       }
      ],
@@ -6270,7 +6477,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. This gives exact optimization for the source unrooted terrace-kernel model through decision and witness recovery. The rooted hard problem and the rooted algorithm are published ingredients.",
+        "evidence": ["https://doi.org/10.1186/s12862-024-02309-z", "https://github.com/vltanh/phylogenetics-open-questions/blob/edf3363d95af1d57e2e0f1b1aabbda814c8b2f3b/answers/packages/habib2024.6-maximum-kernel/docs/paper.tex"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -6613,18 +6833,18 @@
    "tag": "problem",
    "state": "claimed",
    "at": "Section 1.3 (Omega(nm) Time is Needed for the Phylogeny Problem), p. 24",
-   "answer": "For $n \\ge 4$ and $m \\ge n-1$, distinct-row binary perfect-phylogeny recognition requires at least $(n-2)m-1$ rooted or $(n-2)m-2$ unrooted entry queries on an explicit positive instance. Finite randomized mixtures with error at most $\\epsilon$ require the corresponding expected bound times $1-2\\epsilon$. Rooted feasibility with distinct rows forces $n \\le m+1$. Lean and NanoDa verify the finite statements; novelty review is pending. Draft proves the distinct-row dense entry-query lower bound throughout the nontrivial range $n \\ge 3$, $m \\ge n - 1$: an explicit compatible matrix forces at least $m(n-2)-1$ queries, with a finite-uniform-seed randomized extension. It also proves $n \\le m+1$ for compatible distinct rows and separates the trivial dimensional regimes. Lean verifies the full argument in the laminar-column formulation; its classical tree equivalence is cited background. Independent priority and mathematical review remain pending.",
+   "answer": "Two drafts on GitHub give $\\Omega(nm)$ entry-query lower bounds for the distinct-row problem in its nontrivial dimension range. One includes an unknown ancestor and arbitrary finite random seed probabilities. The directed-model treatment includes three-row instances and positive certificates.",
    "by": [
     {
      "relation": "resolution",
-     "scope": "Scope not yet recorded.",
+     "scope": "This manuscript covers the known-zero-ancestor model down to three rows. It distinguishes the constant-answer dimension regimes and describes positive certificates.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "Distinct-row lower bounds for directed perfect phylogeny",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/gusfield1991.1-distinct-row-query-lower-bound/variants/gusfield1991.1-distinct-row-query-complexity",
-       "shows": "All numbered paper results: explicit distinct-row compatible input, exact m(n-2)-1 sensitive-cell count, promise-preserving flips, adaptive deterministic and finite-seed randomized query bounds, and complete dimensional regime. Compatibility is laminarity; its classical tree-realization equivalence is cited background.",
+       "shows": "For directed perfect phylogeny with distinct rows, every deterministic algorithm must query at least $m(n-2)-1$ entries of an explicit compatible input for $n\\ge3$ and $m\\ge n-1$. The same critical cells yield certificate and finite-uniform-seed bounded-error lower bounds.",
        "draft": true
       }
      ],
@@ -6668,18 +6888,31 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. This manuscript covers the known-zero-ancestor model down to three rows. It distinguishes the constant-answer dimension regimes and describes positive certificates.",
+        "evidence": ["https://doi.org/10.1002/net.3230210104", "https://github.com/vltanh/phylogenetics-open-questions/blob/edf3363d95af1d57e2e0f1b1aabbda814c8b2f3b/answers/packages/gusfield1991.1-distinct-row-query-lower-bound/variants/gusfield1991.1-distinct-row-query-complexity/docs/paper.tex"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     },
     {
      "relation": "resolution",
-     "scope": "Scope not yet recorded.",
+     "scope": "The rooted construction gives the requested asymptotic lower bound under the distinct-row promise. The manuscript also treats the unknown ancestor and arbitrary finite seed probabilities.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "Distinct taxa do not reduce the entry-query complexity of perfect phylogeny",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/gusfield1991.1-distinct-row-query-lower-bound",
-       "shows": "Explicit distinct-row binary matrices with $(n-2)m-1$ promise-preserving sensitive entries for rooted compatibility and $(n-2)m-2$ for unrooted compatibility, for every $n\\ge 4$ and $m\\ge n-1$. The resulting adaptive decision-tree lower bounds answer the distinct-object question in Section 1.3 of Gusfield (1991). Finite randomized mixtures with error $\\epsilon$ retain the factor $1-2\\epsilon$ in expected queries.",
+       "shows": "For $n\\ge4$ and $m\\ge n-1$, a distinct-row positive input requires $(n-2)m-1$ deterministic entry queries in the known-zero-ancestor model and $(n-2)m-2$ in the unknown-ancestor model. Finite randomized mixtures have the same bounds scaled by $1-2\\varepsilon$ for maximum error $\\varepsilon$.",
        "draft": true
       }
      ],
@@ -6723,7 +6956,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The rooted construction gives the requested asymptotic lower bound under the distinct-row promise. The manuscript also treats the unknown ancestor and arbitrary finite seed probabilities.",
+        "evidence": ["https://doi.org/10.1002/net.3230210104", "https://github.com/vltanh/phylogenetics-open-questions/blob/edf3363d95af1d57e2e0f1b1aabbda814c8b2f3b/answers/packages/gusfield1991.1-distinct-row-query-lower-bound/docs/paper.tex"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   }
@@ -7060,17 +7306,18 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 5 (Conclusions), p. 186",
+   "answer": "A draft on GitHub gives a superpolynomial output-size lower bound even on a path and an enumeration algorithm for bounded slope variation. The general processor-parameter bound remains open.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "Explicit output on paths precludes time polynomial jointly in m and p. Polynomially bounded slope variation allows a processor-independent exponent of m. A general bound with an arbitrary prefactor depending on p and width remains unresolved here.",
+     "scope": "The width-one output bound rules out jointly polynomial explicit enumeration. The construction grows $p$ with $m$, so it leaves a bound of the form $f(p,w)m^{g(w)}$ open. The positive result assumes bounded slope variation.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "Explicit parametric allocation diagrams on paths and bounded slope ranges",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/bodlaender2000.1-parametric-output",
-       "shows": "Width-one module graphs with $m$ processors and $m$ modules can require $m^{\\Omega(\\log m)}$ distinct optimal affine cost pieces, by an envelope-preserving reduction from parametric shortest paths. On a width-$w$ decomposition, when each term has slopes in a translate of a common lattice and $S$ is the sum of local slope ranges in lattice units, an optimal allocation per piece can be enumerated with $O(S+1)$ static allocation oracle calls.",
+       "shows": "A width-one path with $m$ modules and $p=m$ processors can have $m^{\\Omega(\\log m)}$ optimal affine pieces. For slopes on a common lattice with total normalized range $S$, the draft enumerates the pieces with $O(S+1)$ calls to the static optimizer.",
        "draft": true
       }
      ],
@@ -7086,7 +7333,20 @@
        "type": "human"
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The width-one output bound rules out jointly polynomial explicit enumeration. The construction grows $p$ with $m$, so it leaves a bound of the form $f(p,w)m^{g(w)}$ open. The positive result assumes bounded slope variation.",
+        "evidence": ["https://doi.org/10.1016/S0304-3975(98)00342-9", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4292b6ed5649e41d3ca9956bce1d485a45f6f23/answers/packages/bodlaender2000.1-parametric-output/README.md", "https://arxiv.org/abs/1811.05115"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -7153,18 +7413,18 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 4 (Future work), p. 172",
-   "answer": "Lean proves a finite uniqueness bound independent of the number of sites for compatible binary matrices conditioned on a minimum allele count. It verifies the exponential envelope and the private-mutation ambiguity example. The unfiltered coalescent question remains open.",
+   "answer": "A draft on GitHub proves high-probability uniqueness for frequency-filtered compatible haplotypes with uniform random pairing. It leaves the original unfiltered coalescent sample-size conjecture open.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "Scope not yet recorded.",
+     "scope": "The bound is conditional on frequency filtering and uniform random pairing of compatible haplotypes. It is uniform in site count. The unfiltered coalescent conjecture remains open.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "A site-count-independent uniqueness bound for frequency-filtered perfect-phylogeny haplotyping",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/gusfield2002.3-frequency-filtered-uniqueness",
-       "shows": "Uniform finite-sample uniqueness bound for any compatible binary matrix with an allele-count floor, via disjoint minimal state shores and exact random-matching counts. Includes an exponential envelope and private-mutation ambiguity. Manually audited Lean draft; kernel and Comparator not run.",
+       "shows": "For compatible binary haplotypes paired uniformly into $n$ individuals, a minimum allele count $s>0$ gives the nonuniqueness upper bound $\\lfloor2n/s\\rfloor\\exp[-s(s-1)/(2(2n-1))]$. The estimate falls exponentially for a fixed positive minimum allele fraction.",
        "draft": true
       }
      ],
@@ -7198,7 +7458,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The bound is conditional on frequency filtering and uniform random pairing of compatible haplotypes. It is uniform in site count. The unfiltered coalescent conjecture remains open.",
+        "evidence": ["https://doi.org/10.1145/565196.565218", "https://github.com/vltanh/phylogenetics-open-questions/blob/edf3363d95af1d57e2e0f1b1aabbda814c8b2f3b/answers/packages/gusfield2002.3-frequency-filtered-uniqueness/docs/paper.tex"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -7564,30 +7837,94 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 5 (Conclusion), p. 311; also Section 1.1, p. 302, and Section 3, p. 306",
-   "answer": "PH(*,2) is polynomial on several structured classes of compatibility graphs, but its general complexity is still open, as is that of MPPH(*,2), for which only the clique case is known.",
+   "answer": "For at most two ambiguous entries per column, the compatibility graphs have a clique-and-cycle decomposition. Polynomial algorithms are known for structured compatibility graphs in parsimony haplotyping and for clique compatibility in minimum perfect phylogeny haplotyping. Both unrestricted complexity questions remain open.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "Scope not yet recorded.",
+     "scope": "The structural characterization explains the bounded-treewidth restrictions used in tractable cases. It does not classify the complexity on all compatibility graphs.",
      "publication": "published",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Graphs of separability at most 2",
        "url": "https://doi.org/10.1016/j.dam.2011.01.016",
        "authors": "Ferdinando Cicalese, Martin Milanič",
        "year": "2012",
-       "shows": "Characterizes the compatibility graphs of (*,2)-bounded instances as the graphs of separability at most 2, built from cliques and cycles by pasting along edges, and shows that for them bounded treewidth is equivalent to bounded clique number; with their 2008 report this makes PH(*,2) polynomial on compatibility graphs of bounded treewidth."
-      },
+       "shows": "Cicalese and Milanič characterize the compatibility graphs as graphs of separability at most two. The connected graphs in this class are obtained from cliques and cycles by pasting along vertices or edges. Bounded clique number gives bounded treewidth within the class."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The structural characterization explains the bounded-treewidth restrictions used in tractable cases. It does not classify the complexity on all compatibility graphs.",
+        "evidence": ["https://doi.org/10.1109/tcbb.2007.70232", "https://doi.org/10.1016/j.dam.2011.01.016"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "This covers the single-clique case of the suggested approach. The problem for arbitrary compatibility graphs remains open.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Shorelines of Islands of Tractability: Algorithms for Parsimony and Minimum Perfect Phylogeny Haplotyping Problems",
+       "url": "https://doi.org/10.1109/tcbb.2007.70232",
+       "authors": "van Iersel et al.",
+       "year": "2008",
+       "shows": "With at most two ambiguous entries in every column and a clique compatibility graph, van Iersel and colleagues solve minimum perfect phylogeny haplotyping in polynomial time."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. This covers the single-clique case of the suggested approach. The problem for arbitrary compatibility graphs remains open.",
+        "evidence": ["https://doi.org/10.1109/tcbb.2007.70232"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "The algorithm handles the stated structured classes with two ambiguous entries allowed per column. It does not settle general PH or give a general MPPH algorithm.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
       {
        "title": "Tractable Cases of (*,2)-Bounded Parsimony Haplotyping",
        "url": "https://doi.org/10.1109/tcbb.2014.2352031",
        "authors": "Judith Keijsper, Tim Oosterwijk",
        "year": "2015",
-       "shows": "Proves PH(*,2) polynomial-time solvable when the compatibility graph is pasted along a bounded number of edges from cliques, trees and circuits (or graphs of bounded clique number), and leaves the general PH(*,2) open."
+       "shows": "Keijsper and Oosterwijk solve parsimony haplotyping in polynomial time on the specified compatibility graphs obtained by a bounded number of edge pastes from cliques and bounded-clique-number pieces."
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The algorithm handles the stated structured classes with two ambiguous entries allowed per column. It does not settle general PH or give a general MPPH algorithm.",
+        "evidence": ["https://doi.org/10.1109/tcbb.2007.70232", "https://doi.org/10.1109/tcbb.2014.2352031"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -7598,18 +7935,18 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 5 (Conclusion), p. 311",
-   "answer": "For distinct nontrivial rows, the draft gives an executable greedy PH algorithm with a strict $3\\ell/4+1$ guarantee, hence $5/2$ for PH(*,2), and a strict $\\ell+1$ comparison for any used feasible PH/MPPH resolution. Lean proves termination, actual output correctness and the approximation bound without a matching-certificate assumption. General mixed inputs and the PTAS question remain unresolved here.",
+   "answer": "A draft on GitHub improves the PH approximation bound for distinct nontrivial genotypes at column bound two. The PTAS questions and the corresponding special-case MPPH algorithm remain open.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "Scope not yet recorded.",
+     "scope": "At two heterozygous entries per column, the matching construction improves the PH guarantee on distinct nontrivial rows. The result gives no PTAS and does not give an improved algorithm for MPPH.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "A general haplotype lower bound from small cuts",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/vaniersel2008.10-haplotype-cut-certificates",
-       "shows": "Unrestricted integral LB_sha for actual distinct nontrivial genotypes, with the small-cut basis proved internally. Executable greedy constructor: termination, resolution correctness, matching invariants and strict 3ell/4+1 guarantee for its actual output against every nonempty competing resolution. All library and Solution declarations audited. Runtime complexity, optimizer existence, mixed-input ratio and perfect-phylogeny predicate remain outside Lean.",
+       "shows": "For $n>0$ distinct nontrivial genotypes with at most $\\ell$ heterozygous entries per column, any resolving set of $q$ haplotypes satisfies $2n\\le(\\ell+1)(q-1)$, regardless of the compatibility graph. The draft also gives a constructive PH matching guarantee strictly below $3\\ell/4+1$ times optimum.",
        "draft": true
       }
      ],
@@ -7653,7 +7990,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. At two heterozygous entries per column, the matching construction improves the PH guarantee on distinct nontrivial rows. The result gives no PTAS and does not give an improved algorithm for MPPH.",
+        "evidence": ["https://doi.org/10.1109/tcbb.2007.70232", "https://github.com/vltanh/phylogenetics-open-questions/blob/8451bac37271d77c208c9e8c01056d2c2f24d136/answers/packages/vaniersel2008.10-haplotype-cut-certificates/docs/paper.tex"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -7692,18 +8042,18 @@
    "tag": "problem",
    "state": "claimed",
    "at": "Section 5 (Conclusion), p. 311",
-   "answer": "The draft proves a universal factor-two guarantee for unrooted four-gamete MPPH and a cubic decision kernel after coordinate and row reduction.",
+   "answer": "A draft on GitHub gives a universal factor-two approximation for feasible MPPH instances in the unrooted four-gamete model, using a published feasibility solver.",
    "by": [
     {
      "relation": "resolution",
-     "scope": "Scope not yet recorded.",
+     "scope": "The universal factor two meets or improves the proposed PH comparison for row bounds at least two. The linear-time implementation uses a published PPH feasibility oracle.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "Claimed: a universal two-approximation for MPPH",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/vaniersel2008.7-two-approx-mpph",
-       "shows": "Claimed resolution of vaniersel2008.7 through optimum-preserving column compression, actual compatible-row and split bounds, a factor-two algorithm and a cubic decision kernel.",
+       "shows": "Removing homogeneous columns and identifying equal or complementary columns reduces any feasible unrooted MPPH instance to $d$ distinct informative columns. A perfect-phylogeny feasibility solver gives a resolution with at most $d+1\\le2\\,\\mathrm{OPT}-2$ haplotypes when $\\mathrm{OPT}\\ge2$, and exactly one when $\\mathrm{OPT}=1$.",
        "draft": true
       }
      ],
@@ -7737,7 +8087,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The universal factor two meets or improves the proposed PH comparison for row bounds at least two. The linear-time implementation uses a published PPH feasibility oracle.",
+        "evidence": ["https://doi.org/10.1109/tcbb.2007.70232", "https://github.com/vltanh/phylogenetics-open-questions/blob/8451bac37271d77c208c9e8c01056d2c2f24d136/answers/packages/vaniersel2008.7-two-approx-mpph/docs/paper.tex"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -7762,18 +8125,18 @@
    "tag": "problem",
    "state": "claimed",
    "at": "Section 4 (approximation algorithms), before Lemma 8, p. 308",
-   "answer": "The draft proves LB_sha for all distinct nontrivial genotype instances, without a compatibility-clique hypothesis: $2n \\le (\\ell+1)(q-1)$. It constructs the needed small-cut certificate internally and derives stronger approximation guarantees.",
+   "answer": "A draft on GitHub extends the clique haplotype lower bound to arbitrary compatibility graphs for distinct nontrivial genotypes. It applies to both ordinary and perfect-phylogeny resolutions.",
    "by": [
     {
      "relation": "resolution",
-     "scope": "Scope not yet recorded.",
+     "scope": "The small-cut argument removes the clique hypothesis from the lower bound under the original distinct nontrivial genotype assumptions. Since it applies to every resolving set, it also applies to perfect-phylogeny resolutions.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "A general haplotype lower bound from small cuts",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/vaniersel2008.10-haplotype-cut-certificates",
-       "shows": "Unrestricted integral LB_sha for actual distinct nontrivial genotypes, with the small-cut basis proved internally. Executable greedy constructor: termination, resolution correctness, matching invariants and strict 3ell/4+1 guarantee for its actual output against every nonempty competing resolution. All library and Solution declarations audited. Runtime complexity, optimizer existence, mixed-input ratio and perfect-phylogeny predicate remain outside Lean.",
+       "shows": "For $n>0$ distinct nontrivial genotypes with at most $\\ell$ heterozygous entries per column, any resolving set of $q$ haplotypes satisfies $2n\\le(\\ell+1)(q-1)$, regardless of the compatibility graph. The draft also gives a constructive PH matching guarantee strictly below $3\\ell/4+1$ times optimum.",
        "draft": true
       }
      ],
@@ -7817,7 +8180,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The small-cut argument removes the clique hypothesis from the lower bound under the original distinct nontrivial genotype assumptions. Since it applies to every resolving set, it also applies to perfect-phylogeny resolutions.",
+        "evidence": ["https://doi.org/10.1109/tcbb.2007.70232", "https://github.com/vltanh/phylogenetics-open-questions/blob/8451bac37271d77c208c9e8c01056d2c2f24d136/answers/packages/vaniersel2008.10-haplotype-cut-certificates/docs/paper.tex"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   }
@@ -7895,18 +8271,18 @@
    "tag": "problem",
    "state": "claimed",
    "at": "Section 4.3.1 (Smaller ILPs), p. 394",
-   "answer": "The verified sparse construction gives connected binary partition-intersection graphs with exactly $2^r$ legal minimal separators of one pair, two observations per row, and a star completion. The verified dense construction gives exact exponential legal separator counts, distinct rows, and a parent-tree completion while making missingness arbitrarily small in every row and column. These results obstruct polynomial total-time explicit enumeration for fixed state count. The underlying graph construction is classical. Compatibility-decision complexity and implicit representations are outside scope.",
+   "answer": "Two drafts on GitHub give compatible binary instances with exponentially many legal minimal separators. One has sparse observations per row. The other retains the obstruction with arbitrarily little missing data in each row and column.",
    "by": [
     {
      "relation": "resolution",
-     "scope": "Scope not yet recorded.",
+     "scope": "The low-missingness construction separately refutes the extension of the explicit enumeration bound. It uses both states for every character and exhibits a compatible completion.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "Exponentially many legal separators in compatible binary data with arbitrarily low missingness",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/gusfield2010.2-missing-data-separators/variants/gusfield2010.2-dense-missing-data-separators",
-       "shows": "Explicit binary partial matrices with distinct rows and an explicit perfect-phylogeny completion have exactly $2^q$ minimal separators of a specified pair, all legal and of size below the number of characters. Marker padding makes every individual row and column arbitrarily complete with dimensions linear in $q$. The Lean build and axiom audit passed.",
+       "shows": "A compatible binary matrix with distinct rows can have exponentially many legal minimal separators even when the missing fraction is arbitrarily small in each individual row and column.",
        "draft": true
       }
      ],
@@ -7940,18 +8316,31 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The low-missingness construction separately refutes the extension of the explicit enumeration bound. It uses both states for every character and exhibits a compatible completion.",
+        "evidence": ["https://doi.org/10.1089/cmb.2009.0200", "https://github.com/vltanh/phylogenetics-open-questions/blob/edf3363d95af1d57e2e0f1b1aabbda814c8b2f3b/answers/packages/gusfield2010.2-missing-data-separators/variants/gusfield2010.2-dense-missing-data-separators/docs/paper.tex", "https://doi.org/10.3390/a3020197"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     },
     {
      "relation": "resolution",
-     "scope": "Scope not yet recorded.",
+     "scope": "The exponential output rules out the complete-data bound for explicitly listing all legal minimal separators, even with a binary perfect completion. The result concerns enumeration.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "An exponential output-size obstruction for legal separators with missing character data",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/gusfield2010.2-missing-data-separators",
-       "shows": "Kernel-checked Lean formalization for an explicit binary partial-character family with $2r+2$ columns, $5r+2$ rows, a convex star completion, and exactly $2^r$ legal minimal separators of one distinguished pair. Includes the literal matrix-to-graph identity and arbitrary-deleted-set separation criterion.",
+       "shows": "A compatible binary partial matrix with $2r+2$ characters and $5r+2$ taxa has exactly $2^r$ minimal separators of a specified pair in its partition-intersection graph. All are legal, every row observes exactly two characters, and the graph is connected.",
        "draft": true
       }
      ],
@@ -7995,7 +8384,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The exponential output rules out the complete-data bound for explicitly listing all legal minimal separators, even with a binary perfect completion. The result concerns enumeration.",
+        "evidence": ["https://doi.org/10.1089/cmb.2009.0200", "https://github.com/vltanh/phylogenetics-open-questions/blob/edf3363d95af1d57e2e0f1b1aabbda814c8b2f3b/answers/packages/gusfield2010.2-missing-data-separators/docs/paper.tex"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -8177,17 +8579,18 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 9 (Concluding remarks), p. 65",
+   "answer": "A draft on GitHub gives a polynomial algorithm for uniqueness of a labelled inclusion-minimal cograph sandwich and produces two witnesses when uniqueness fails. The interval case remains open here.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "Scope not yet recorded.",
+     "scope": "The method solves the labelled inclusion-minimal cograph case. The original question also asks about interval sandwiches.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "Unique minimal cograph sandwiches",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/habib2013.1-cograph-sandwich-uniqueness",
-       "shows": "A compiled and axiom-audited Lean formalization of the finite-set forced-core criterion, exact feasibility-query reduction, minimal-completion self-reduction, constructive second minimal witness, and explicit P4-free cograph specialization. This addresses the cograph inclusion-minimal portion of question habib2013.1. Polynomial cograph feasibility is established background, not re-formalized here.",
+       "shows": "The labelled inclusion-minimal cograph sandwich is unique exactly when the edge intersection of all feasible completions is feasible. Polynomial cograph sandwich feasibility lets the algorithm find that intersection and construct two distinct minimal completions when uniqueness fails.",
        "draft": true
       }
      ],
@@ -8221,7 +8624,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The method solves the labelled inclusion-minimal cograph case. The original question also asks about interval sandwiches.",
+        "evidence": ["https://doi.org/10.1016/j.tcs.2012.12.048", "https://github.com/vltanh/phylogenetics-open-questions/blob/edf3363d95af1d57e2e0f1b1aabbda814c8b2f3b/answers/packages/habib2013.1-cograph-sandwich-uniqueness/docs/paper.tex"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   }
@@ -8650,17 +9066,18 @@
    "tag": "direction",
    "state": "partial",
    "at": "§5 (Discussion), p. 291; see also §4.3, p. 290",
+   "answer": "A draft on GitHub gives rejection-free exact uniform sampling and a polynomial specialization for at most two distinct nonzero frequency profiles. The general exact methods remain exponential.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "Scope not yet recorded.",
+     "scope": "The samples are exactly uniform under the stated constraints. The special frequency class has polynomial sampling, while unrestricted practical scaling remains open.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Exact counting and uniform sampling for perfect-phylogeny mixtures",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/pradhan2018.2-exact-subset-sampling",
-       "shows": "Partial answer to pradhan2018.2. Exact local child-set counting and uniform sampling: ranked inclusion-exclusion on DAGs; actual root-component restriction/gluing, active-subset coefficient transport, and exact deconvolution on arbitrary fixed-root ancestry graphs, including equal and zero profiles. Factorial rejection separation and exact marginal probabilities. Complete agent-reviewed proof-script draft; no Lean compilation or kernel audit. Structural continuation: a genuine two-positive-profile tree/chain/bundle bijection, arbitrary-zero graft product, polynomial exact sampler retaining all labels, and classical Lah/Prüfer enumeration explicitly outside Lean targets.",
+       "shows": "Subset counting gives exact uniform sampling of perfect-phylogeny mixtures with an observed root, including repeated and zero frequency profiles. The general procedures are single exponential. A separate polynomial procedure handles at most two distinct nonzero profiles and any number of zero-profile labels.",
        "draft": true
       }
      ],
@@ -8694,7 +9111,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The samples are exactly uniform under the stated constraints. The special frequency class has polynomial sampling, while unrestricted practical scaling remains open.",
+        "evidence": ["https://doi.org/10.1007/978-3-030-00834-5_16", "https://github.com/vltanh/phylogenetics-open-questions/blob/8451bac37271d77c208c9e8c01056d2c2f24d136/answers/packages/pradhan2018.2-exact-subset-sampling/docs/paper.tex"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -8767,17 +9197,18 @@
    "tag": "problem",
    "state": "claimed",
    "at": "Section 8 (Discussion), p. 22",
+   "answer": "A draft on GitHub gives a sharp quadratic worst case for the smaller-component totals of both algorithms and a finer upper bound in terms of the initial cycle rank.",
    "by": [
     {
      "relation": "resolution",
-     "scope": "Sharp worst-case asymptotic over permitted orders for both specified algorithms. Distribution-specific expectations, particular implementations and the actual number of edge scans are outside this conclusion.",
+     "scope": "This gives a sharp asymptotic worst-case answer across the permissible processing orders for both algorithms. The bound counts component sizes at the cut. A search that finds a replacement early can inspect fewer vertices or edges.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "Quadratic worst-case smaller-component totals in BuildNT and PPSS",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/fernandezbaca2019.1-quadratic-splits",
-       "shows": "Over allowed processing orders, compatible binary BuildNT profiles and five-taxon PPSS matrices of size $\\Theta(k)$ have total smaller-tree size $\\Theta(k^2)$. All executions satisfy the cycle-rank bound $N \\lfloor \\log_2 N \\rfloor + rN/2$.",
+       "shows": "For BuildNT and PPSS the total smaller-component size is at most $mN/2$ on an initial graph with $N$ vertices and $m$ edges. Sparse compatible inputs attain quadratic growth under legal processing orders. A second upper bound is $N\\lfloor\\log_2 N\\rfloor+rN/2$, where $r$ is the initial cycle rank.",
        "draft": true
       }
      ],
@@ -8793,7 +9224,20 @@
        "type": "human"
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. This gives a sharp asymptotic worst-case answer across the permissible processing orders for both algorithms. The bound counts component sizes at the cut. A search that finds a replacement early can inspect fewer vertices or edges.",
+        "evidence": ["https://doi.org/10.3390/a12030053", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4292b6ed5649e41d3ca9956bce1d485a45f6f23/answers/packages/fernandezbaca2019.1-quadratic-splits/README.md"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -8809,19 +9253,20 @@
    "text": "Do good spanning forests always exist and, if so, can they be constructed and maintained efficiently?",
    "kind": "theoretical",
    "tag": "problem",
-   "state": "claimed",
+   "state": "partial",
    "at": "Section 8 (Discussion), p. 22",
+   "answer": "A draft on GitHub rules out a universal positive fraction of suitable vertices. It also gives exact binary maintenance and shows static hardness for the marked-leaf objective on general profiles.",
    "by": [
     {
-     "relation": "resolution",
-     "scope": "Scope not yet recorded.",
+     "relation": "partial_answer",
+     "scope": "This rules out a universal positive marked-leaf fraction and gives exact results for an explicit per-batch objective. The online bound applies to binary BuildNT profiles. The original discussion leaves the threshold and other whole-run forest objectives unspecified.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "Good spanning forests in phylogenetic compatibility",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/fernandezbaca2019.3-good-forest-characterization",
-       "shows": "Claimed precise answer to fernandezbaca2019.3: exact graph characterizations, static hardness, rooted-triple obstruction, and online binary optimum maintenance via an explicit monotone-cost reduction to the published decremental MSF theorem.",
+       "shows": "Compatible rooted triples can force zero semi-universal vertices to have forest degree one at each nonterminal batch. Under the marked-leaf objective, exact static optimization is NP-hard for general profiles, and binary BuildNT profiles admit $O(M\\log^2 M)$ total maintenance of an optimal forest.",
        "draft": true
       }
      ],
@@ -8855,7 +9300,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. This rules out a universal positive marked-leaf fraction and gives exact results for an explicit per-batch objective. The online bound applies to binary BuildNT profiles. The original discussion leaves the threshold and other whole-run forest objectives unspecified.",
+        "evidence": ["https://doi.org/10.3390/a12030053", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4292b6ed5649e41d3ca9956bce1d485a45f6f23/answers/packages/fernandezbaca2019.3-good-forest-characterization/docs/paper.tex", "https://doi.org/10.1016/j.ipl.2005.10.011"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -9081,18 +9539,18 @@
    "tag": "problem",
    "state": "claimed",
    "at": "Section 7 (Discussion), p. 388",
-   "answer": "Our unpublished fixed-method performance answer: coefficient-only deterministic geometric quartet reconstruction has worst-case ratio infimum zero on distinct unit observations covering every taxon; the broader randomized coefficient-only class has optimal worst-case expected ratio one third. Root3689 original14 targets/whole82 declarations/con-ron9043/NanoDa/Lean passed. Full tree packing, lifting, averaging and spectral recovery proofs retain manuscript boundaries; no verified complete literature answer.",
+   "answer": "A draft on GitHub gives a zero worst-case ratio for deterministic coefficient-only geometric reconstruction and a one-third upper bound for randomized estimators with the same information. It also proves recovery for the uncapped algorithm on sign-consistent inputs.",
    "by": [
     {
      "relation": "resolution",
-     "scope": "Scope not yet recorded.",
+     "scope": "The guarantee applies to the geometric pipeline when rounding uses only the aggregate coefficients and the stated auxiliary data. Uniform relabelling achieves one third in the broader coefficient-only estimator class. A rounding rule that rereads individual quartets has additional information.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "What the geometric quartet objective retains",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/bendor1998.4-geometric-quartet-guarantees",
-       "shows": "Claimed negative fixed-method answer matching Ben-Dor1998 Sections3.1/4.2/4.3/7. All14 original finite/algebraic targets and42 headers preserved under original4.37rc1 pins; root3689 full build, all82 private/generated declarations standard-three only, actual con-ron9043/NanoDa/Lean accepted. Only two sum-body parentheses fix shared-definition parsing; original intended model and proof routes retained. Full prefix-tree/unit-lift/packing/permutation/spectral/recovery arguments remain manuscript, explicitly outside the Lean core. General quartet UGC resistance and sampled-data guarantees are distinct.",
+       "shows": "A deterministic reconstruction using only the aggregated SDP coefficients, taxon labels and record count has worst-case approximation ratio zero. Randomized estimators with that information have worst-case expected ratio at most one third. The uncapped geometric algorithm is exact on sign-consistent input and has a spectral certificate for approximate split recovery.",
        "draft": true
       }
      ],
@@ -9126,7 +9584,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The guarantee applies to the geometric pipeline when rounding uses only the aggregate coefficients and the stated auxiliary data. Uniform relabelling achieves one third in the broader coefficient-only estimator class. A rounding rule that rereads individual quartets has additional information.",
+        "evidence": ["https://doi.org/10.1089/cmb.1998.5.377", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4292b6ed5649e41d3ca9956bce1d485a45f6f23/answers/packages/bendor1998.4-geometric-quartet-guarantees/docs/paper.tex"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -9870,18 +10341,18 @@
    "tag": "problem",
    "state": "claimed",
    "at": "Sect. 3.1, after Theorem 3.1, p. 255",
-   "answer": "The $O_d(n^{d+2})$ signed-weight quartet-optimization bound extends to every fixed $d \\ge 4$ on rooted weak hierarchies, with exact infeasibility handling. Together with the published degree-three case, this answers the source fixed-degree conjecture. Unpublished result remains claimed.",
+   "answer": "Bryant and Steel prove the bound for degrees three and four. A draft on GitHub proves the $O_d(n^{d+2})$ arithmetic bound for each fixed $d\\ge4$ under the broader rooted weak-hierarchy condition.",
    "by": [
     {
      "relation": "resolution",
-     "scope": "Scope not yet recorded.",
+     "scope": "Rooting the source split system at a fixed taxon gives a rooted weak hierarchy. The draft preserves the published exponent for every larger fixed degree, including degree five.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Fixed-degree quartet optimization from weak hierarchies",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/bryant2001.1-degree-five-optimization",
-       "shows": "For every fixed $d \\ge 4$, rooted-weak-hierarchy quartet optimization takes $O_d(n^{d+2})$ arithmetic operations. Together with the published degree-three case this answers Bryant–Steel’s original all-fixed-degree question. The new finite proofs bound Natarajan dimension, count all $r$-child decompositions by $O_r(n^{r+1})$, and enumerate the exact table through prefix traces. Signed rational weights and infeasibility are supported by the cited published quartet dynamic program.",
+       "shows": "For every fixed $d\\ge4$, an exact algorithm optimizes signed rational quartet weights on degree-bounded trees in $O_d(n^{d+2})$ arithmetic operations under a rooted weak hierarchy. It detects infeasibility and returns an optimal tree when one exists.",
        "draft": true
       }
      ],
@@ -9915,7 +10386,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. Rooting the source split system at a fixed taxon gives a rooted weak hierarchy. The draft preserves the published exponent for every larger fixed degree, including degree five.",
+        "evidence": ["https://doi.org/10.1006/jagm.2000.1133", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4292b6ed5649e41d3ca9956bce1d485a45f6f23/answers/packages/bryant2001.1-degree-five-optimization/docs/paper.tex"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   }
@@ -12988,18 +13472,18 @@
    "tag": "direction",
    "state": "claimed",
    "at": "Section 2, end (after the proof of Theorem 2.4), p. 171",
-   "answer": "Our unpublished negative quadratic-error extension answer unless $\\mathrm{P}=\\mathrm{NP}$: complete unweighted MQI is NP-hard under every fixed $n^{1+\\epsilon}$ error promise with a supplied witness. Additive decoding and a conditional sufficiently-large logarithmic-power ETH extension are included. Root3688 all11 original targets/whole113 declarations/con-ron6899/NanoDa/Lean pass with every original Lean file byte-identical. Tree specialization, NP reductions and ETH asymptotics retain manuscript proofs; original108675 finite pairs pass. No verified complete literature answer.",
+   "answer": "A draft on GitHub proves promised-instance hardness already at $n^{1+\\varepsilon}$ errors for each fixed $\\varepsilon>0$, including the proposed quadratic regime.",
    "by": [
     {
      "relation": "resolution",
-     "scope": "Scope not yet recorded.",
+     "scope": "This rules out the proposed extension from the linear-error guarantee to the quadratic-error regime, subject to the usual complexity assumption. It also covers every fixed superlinear polynomial error budget.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "Hardness of minimum quartet inconsistency above a linear error budget",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/wu2006.1-superlinear-quartet-errors",
-       "shows": "Hardness under a supplied near-perfect tree, canonical outgroup grafts, decoding, additive hardness and conditional polylogarithmic error promises.",
+       "shows": "For every fixed $\\varepsilon>0$, complete minimum quartet inconsistency is NP-hard even when given a tree with at most $n^{1+\\varepsilon}$ errors. The reduction gives a unit-weight input with one topology per four-set and recovers the source optimum from the output optimum.",
        "draft": true
       }
      ],
@@ -13033,7 +13517,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. This rules out the proposed extension from the linear-error guarantee to the quadratic-error regime, subject to the usual complexity assumption. It also covers every fixed superlinear polynomial error budget.",
+        "evidence": ["https://doi.org/10.1016/j.ipl.2006.05.013", "https://github.com/vltanh/phylogenetics-open-questions/blob/8451bac37271d77c208c9e8c01056d2c2f24d136/answers/packages/wu2006.1-superlinear-quartet-errors/docs/paper.tex"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   }
@@ -13161,22 +13658,37 @@
    "tag": "direction",
    "state": "partial",
    "at": "Section 7 (Conclusions), p. 385",
+   "answer": "Z3's published νZ interface can express the original maximum quartet consistency objective in one native optimization call. A comparative benchmark remains open.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "A direct semantics-preserving integration is available via Eq. (24). Improved performance on the original quartet benchmarks has not been shown in this comparison.",
+     "scope": "The source's Eq. (24) maps to weighted soft constraints while preserving the quartet optimum and ties. Better performance on matched quartet benchmarks remains untested.",
      "publication": "published",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "νZ - An Optimizing SMT Solver",
        "url": "https://doi.org/10.1007/978-3-662-46681-0_14",
        "authors": "Nikolaj Bjørner, Anh-Dung Phan, Lars Fleckenstein",
-       "year": "2015"
+       "year": "2015",
+       "shows": "Bjørner, Phan and Fleckenstein implement native optimization in Z3 through νZ. Its interface accepts linear arithmetic objectives and weighted soft constraints together with hard SMT constraints and returns an optimal model when the optimum is attained."
       }
      ],
      "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/morgado2010.4-native-optimization",
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The source's Eq. (24) maps to weighted soft constraints while preserving the quartet optimum and ties. Better performance on matched quartet benchmarks remains untested.",
+        "evidence": ["https://doi.org/10.3233/fi-2010-311", "https://github.com/vltanh/phylogenetics-open-questions/blob/8451bac37271d77c208c9e8c01056d2c2f24d136/answers/packages/morgado2010.4-native-optimization/README.md", "https://doi.org/10.1007/978-3-662-46681-0_14", "https://backend.orbit.dtu.dk/ws/portalfiles/portal/110977246/Bj_rner_Phan_Fleckenstein_Unknown_Z_An_Optimizing_SMT_Solver_1.pdf"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -13194,22 +13706,37 @@
    "tag": "direction",
    "state": "solved",
    "at": "Section 7 (Conclusions), p. 385",
+   "answer": "The published νZ extension of Z3 supplies native optimization over SMT formulas, including weighted soft constraints and linear arithmetic objectives.",
    "by": [
     {
      "relation": "resolution",
-     "scope": "An implemented SMT solver with a native optimization interface exists, including soft constraints and bounded linear integer objectives.",
+     "scope": "The implemented Z3 extension supplies native optimization for SMT, including the soft constraints and linear integer objectives requested in this setting.",
      "publication": "published",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "νZ - An Optimizing SMT Solver",
        "url": "https://doi.org/10.1007/978-3-662-46681-0_14",
        "authors": "Nikolaj Bjørner, Anh-Dung Phan, Lars Fleckenstein",
-       "year": "2015"
+       "year": "2015",
+       "shows": "Bjørner, Phan and Fleckenstein implement native optimization in Z3 through νZ. Its interface accepts linear arithmetic objectives and weighted soft constraints together with hard SMT constraints and returns an optimal model when the optimum is attained."
       }
      ],
      "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/morgado2010.4-native-optimization",
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The implemented Z3 extension supplies native optimization for SMT, including the soft constraints and linear integer objectives requested in this setting.",
+        "evidence": ["https://doi.org/10.3233/fi-2010-311", "https://github.com/vltanh/phylogenetics-open-questions/blob/8451bac37271d77c208c9e8c01056d2c2f24d136/answers/packages/morgado2010.4-native-optimization/README.md", "https://doi.org/10.1007/978-3-662-46681-0_14", "https://backend.orbit.dtu.dk/ws/portalfiles/portal/110977246/Bj_rner_Phan_Fleckenstein_Unknown_Z_An_Optimizing_SMT_Solver_1.pdf"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   }
@@ -13512,17 +14039,18 @@
    "tag": "direction",
    "state": "partial",
    "at": "§4 (Conclusion and Further Work), p. 716; see also §1 (Introduction), p. 705",
+   "answer": "A draft on GitHub shows that the exact-ratio Quartets MaxCut rule can miss the optimum on compatible input, even on arbitrarily large unweighted instances. Guarantees for heuristic implementations remain open.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "Scope not yet recorded.",
+     "scope": "The examples apply to the exact-ratio split rule. Approximate or randomized implementations may choose another cut. A tight worst-case guarantee and running-time analysis are outside the result.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "A compatible-input obstruction for exact-ratio Quartets MaxCut",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/qmc.2-compatible-ratio-obstruction",
-       "shows": "Partial result for catalogue qmc.2. The exact good-edge/bad-edge-ratio cut rule has a unique bad split on compatible unweighted thin quartet inputs. The explicit six-taxon seed extends to every $n$ at least six with forced agreement ratio two thirds. A sharp weighted threshold and a concrete integer class-replacement recurrence give a worst-case upper barrier $(7-\\sqrt{33})/2$. The statements use explicit compatible split systems and concrete quartet classes. This is an agent-reviewed Lean source draft, not compiled or kernel checked; actual stochastic QMC implementations and the tight worst-case ratio are outside the claim.",
+       "shows": "The exact good-edge to bad-edge ratio rule of Quartets MaxCut can force an incompatible split even when all requested quartets are displayed by one tree. A six-taxon example yields two of three quartets, and a family of arbitrarily large thin compatible instances gives a limiting ratio below 0.628.",
        "draft": true
       }
      ],
@@ -13556,7 +14084,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The examples apply to the exact-ratio split rule. Approximate or randomized implementations may choose another cut. A tight worst-case guarantee and running-time analysis are outside the result.",
+        "evidence": ["https://doi.org/10.1109/TCBB.2008.133", "https://github.com/vltanh/phylogenetics-open-questions/blob/8451bac37271d77c208c9e8c01056d2c2f24d136/answers/packages/qmc.2-compatible-ratio-obstruction/docs/paper.tex"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -13781,17 +14322,18 @@
    "tag": "direction",
    "state": "partial",
    "at": "Section 4 (Conclusion), p. 284",
+   "answer": "A draft on GitHub gives exact fixed-parameter delay for quartet enumeration near a common taxon. The result covers all binary solutions in that regime and leaves cBetweenness and other parameter regimes open.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "Scope not yet recorded.",
+     "scope": "The algorithm enumerates all binary solutions in the near-common-taxon regime. General quartet instances and the separate cBetweenness problem remain open in this draft.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "Quartet enumeration near a common taxon",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/bonet2012.1-near-anchored-enumeration",
-       "shows": "A source-reviewed uncompiled Lean draft for a $2^k$ rooted-triple reduction and a polynomial-space fixed-parameter-delay enumerator, parameterized by quartets omitting one taxon. Theorems expose published BUILD and binary-prefix identification contracts explicitly.",
+       "shows": "If all but $k$ distinct required quartets contain one common taxon, feasibility uses at most $2^k$ BUILD calls. An enumeration procedure streams every compatible binary tree once, with fixed-parameter delay and polynomial space.",
        "draft": true
       }
      ],
@@ -13825,7 +14367,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The algorithm enumerates all binary solutions in the near-common-taxon regime. General quartet instances and the separate cBetweenness problem remain open in this draft.",
+        "evidence": ["https://doi.org/10.1109/tcbb.2011.108", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4292b6ed5649e41d3ca9956bce1d485a45f6f23/answers/packages/bonet2012.1-near-anchored-enumeration/docs/paper.tex"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -14193,18 +14748,18 @@
    "tag": "direction",
    "state": "partial",
    "at": "Summary and Conclusion, p. 241",
-   "answer": "The specified positive metric quartet weights determine balanced six-leaf and caterpillar seven-leaf lengths up to scale. A six-leaf caterpillar family has a positive ambiguity interval. The arbitrary-tree case remains open.",
+   "answer": "A draft on GitHub proves rigidity up to scale for two tree-shape classes and exhibits distinct positive six-leaf caterpillars with identical weighted quartet profiles.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "Scope not yet recorded.",
+     "scope": "The draft identifies concrete rigid and nonrigid shapes for the source weighting. Its ambiguity examples have weighted fit one despite nonproportional edge lengths. The general classification remains open.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "Metric rigidity and ambiguity of normalized quartet profiles",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/wqmc.3-weighted-fit",
-       "shows": "A positive nonhomothetic six-caterpillar fibre with all normalized weights 2I/(P+2I) constant, complete rigidity up to scale for positive balanced-six trees and seven-caterpillars, and raw local attachment inverses. A bounded contribution to catalogue question wqmc.3; the original metric-weight attribution remains unverified.",
+       "shows": "Complete normalized quartet profiles determine positive balanced six-leaf trees and positive seven-leaf caterpillars up to common scale. A one-parameter family of positive six-leaf caterpillars shares the same profile without being proportional.",
        "draft": true
       }
      ],
@@ -14238,7 +14793,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The draft identifies concrete rigid and nonrigid shapes for the source weighting. Its ambiguity examples have weighted fit one despite nonproportional edge lengths. The general classification remains open.",
+        "evidence": ["https://doi.org/10.1093/sysbio/syu087", "https://github.com/vltanh/phylogenetics-open-questions/blob/8451bac37271d77c208c9e8c01056d2c2f24d136/answers/packages/wqmc.3-weighted-fit/docs/paper.tex"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   }
@@ -14336,17 +14904,18 @@
    "tag": "problem",
    "state": "claimed",
    "at": "Section 7 (Conclusion), p. 16",
+   "answer": "A draft on GitHub establishes NP-completeness for every positive rational unresolved-quartet penalty. At zero penalty the star is optimal. At penalties of at least one half, three input trees suffice for hardness.",
    "by": [
     {
      "relation": "resolution",
-     "scope": "Scope not yet recorded.",
+     "scope": "The draft classifies every nonnegative rational penalty in the stated loss model. The positive-penalty hardness also holds with the penalty as part of the input. The three-tree bound uses the stronger reduction for penalties at least one half.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Every positive rational unresolved-quartet penalty makes exact consensus NP-complete",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/lafond2019.3-unresolved-quartet-penalty",
-       "shows": "For every fixed positive rational penalty, full binary-input quartet consensus with arbitrary multifurcating outputs is NP-complete. At zero the star is optimal. For $p \\ge 1/2$ three observations suffice for hardness and either of two inputs is optimal. Lean checks both Kemeny reductions against the full quartet score. Polynomial size, NP membership and the distinct-input extension are proved in the manuscript. Source Kemeny hardness comes from the cited literature.",
+       "shows": "For every fixed positive rational unresolved-quartet penalty $p$, threshold decision for quartet consensus is NP-complete even with binary input trees on the same taxa and arbitrary multifurcating outputs. At $p=0$ the star attains zero loss. For $p\\ge1/2$ three input trees suffice for hardness.",
        "draft": true
       }
      ],
@@ -14380,7 +14949,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The draft classifies every nonnegative rational penalty in the stated loss model. The positive-penalty hardness also holds with the penalty as part of the input. The three-tree bound uses the stronger reduction for penalties at least one half.",
+        "evidence": ["https://doi.org/10.1016/j.tcs.2018.10.005", "https://github.com/vltanh/phylogenetics-open-questions/blob/8451bac37271d77c208c9e8c01056d2c2f24d136/answers/packages/lafond2019.3-unresolved-quartet-penalty/paper.tex"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -20297,18 +20879,18 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 2, Conjecture 2.8, p. 1741",
-   "answer": "The five-leaf pattern has a sharp all-host-size maximum at even trees with an exact equality classification. The general all-pattern conjecture remains open.",
+   "answer": "A draft on GitHub proves finite even-tree optimality for the five-leaf pattern at every host size and characterizes equality. The general all-pattern conjecture remains open.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "Scope not yet recorded.",
+     "scope": "This treats the five-leaf pattern at every finite host size and characterizes all maximizers. The original statement asks for all even patterns.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Exact five-leaf balance certificate for all finite host sizes",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/czabarka2017.2-even-five-subsequences",
-       "shows": "Partial solution to czabarka2017.2. A polynomial balance certificate gives a sharp universal upper envelope for the five-leaf even-tree pattern and establishes exact maximality for the E5 pattern at every finite host size, with a complete recursive equality classification. The general all-k finite even-tree conjecture remains open.",
+       "shows": "The recursively balanced binary tree $E_n$ maximizes the number of induced copies of $E_5$ at every host size. Equality holds exactly when every vertex with at least five descendant leaves has two child counts differing by at most one.",
        "draft": true
       }
      ],
@@ -20342,7 +20924,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. This treats the five-leaf pattern at every finite host size and characterizes all maximizers. The original statement asks for all even patterns.",
+        "evidence": ["https://doi.org/10.1137/16m1060741", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4292b6ed5649e41d3ca9956bce1d485a45f6f23/answers/packages/czabarka2017.2-even-five-subsequences/docs/all-size-theorem.md"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -20827,17 +21422,18 @@
    "tag": "problem",
    "state": "claimed",
    "at": "§5 Concluding remarks, p. 1638",
+   "answer": "A draft on GitHub shows that the companion linear-excess counterexamples lie strictly in the proposed intermediate interval at every leaf count of at least four.",
    "by": [
     {
      "relation": "resolution",
-     "scope": "Scope not yet recorded.",
+     "scope": "The draft proves the strict interval comparisons for every leaf count in the companion construction. It uses that manuscript for the nonisomorphic networks and their equal leaf-deletion decks.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "The intermediate-excess leaf-reconstruction question (2019)",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/erdos2019-all.1-intermediate-excess",
-       "shows": "Dependent Claimed solution of erdos2019-all.1: the $4r-10$ leaf-deck counterexamples in the draft answers/packages/erdos2019-all.2-linear-cfi-counterexamples lie strictly inside the intermediate excess interval proposed in 2019, for every $r\\ge 4$. The graph and deck proof is imported from the draft answers/packages/erdos2019-all.2-linear-cfi-counterexamples. All three arithmetic and corollary targets passed the pinned Lean build and standard axiom audit.",
+       "shows": "For every $r\\ge4$, the companion linear-excess family has $3<|E|-|V|=4r-10<2^{r-1}(r-1)-2r$. Its two networks at each size therefore give a counterexample inside the proposed interval.",
        "draft": true
       }
      ],
@@ -20871,7 +21467,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The draft proves the strict interval comparisons for every leaf count in the companion construction. It uses that manuscript for the nonisomorphic networks and their equal leaf-deletion decks.",
+        "evidence": ["https://doi.org/10.1007/s00285-019-01405-9", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4292b6ed5649e41d3ca9956bce1d485a45f6f23/answers/packages/erdos2019-all.1-intermediate-excess/docs/paper.tex"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -20882,17 +21491,18 @@
    "tag": "problem",
    "state": "claimed",
    "at": "§5 Concluding remarks, p. 1638",
+   "answer": "A draft on GitHub constructs simple binary counterexamples with $|E|-|V|=4r-10$ for every $r\\ge4$, using the classical Cai–Fürer–Immerman parity gadget.",
    "by": [
     {
      "relation": "resolution",
-     "scope": "Scope not yet recorded.",
+     "scope": "The construction works within the ordinary uncoloured network model. The two networks become isomorphic after deleting the corresponding leaf and suppressing its parent, and the full networks are nonisomorphic.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "Linear-size counterexamples to leaf reconstructibility",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/erdos2019-all.2-linear-cfi-counterexamples",
-       "shows": "Claimed affirmative solution to erdos2019-all.2. For every r at least four, explicit simple binary networks on the same r labels are nonisomorphic but have isomorphic ordinary leaf-deleted, suppressed cards, with 10r-20 vertices, 14r-30 edges and excess 4r-10. The construction uses the classical CFI gadget; the proof includes literal uncoloured graph recognition, exact card maps, degrees, connectedness and absence of internal bridges. All fifteen Solution targets passed the pinned Lean build and standard axiom audit.",
+       "shows": "For every $r\\ge4$, a chain of parity gadgets produces two nonisomorphic simple binary phylogenetic networks with identical labelled leaf-deletion decks and exact excess $4r-10$.",
        "draft": true
       }
      ],
@@ -20936,7 +21546,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The construction works within the ordinary uncoloured network model. The two networks become isomorphic after deleting the corresponding leaf and suppressing its parent, and the full networks are nonisomorphic.",
+        "evidence": ["https://doi.org/10.1007/s00285-019-01405-9", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4292b6ed5649e41d3ca9956bce1d485a45f6f23/answers/packages/erdos2019-all.2-linear-cfi-counterexamples/docs/paper.tex", "https://doi.org/10.1007/BF01305232"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -21054,18 +21677,18 @@
    "tag": "problem",
    "state": "claimed",
    "at": "Section 2 (Statement of results), p. 6; Conclusion, Question 1, p. 18",
-   "answer": "The draft gives the exact ternary inducibility 59/416, with a finite quartic upper bound and equality exactly for four identical complete ternary branches at a reachable centre.",
+   "answer": "Dossou-Olory and Wagner obtain the lower bound $59/416$ and a larger upper bound. A draft on GitHub gives the matching upper bound and characterizes equality in its finite bound.",
    "by": [
     {
      "relation": "resolution",
-     "scope": "Scope not yet recorded.",
+     "scope": "The finite bound holds for all ternary hosts and matches the published attaining sequence in the limit. Finite equality requires the specified centroid structure.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "Exact ternary inducibility of the star quartet",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/dossouolory2019-inducibility.2-ternary-star-quartet",
-       "shows": "Claimed exact ternary inducibility $I_3(Q_4)=59/416$, with a sharp finite bound, a complete finite equality characterization by constructive centre moves, branch domination, and a quantitative centroid quartic certificate. The pinned Lean build and axiom audit passed for not been compiled or kernel-checked.",
+       "shows": "The ternary inducibility of the four-leaf pattern with a three-leaf star and a leaf at the root is $59/416$. A sharp finite upper bound is attained by the family with four identical complete ternary branches at a suitable centre.",
        "draft": true
       }
      ],
@@ -21099,7 +21722,49 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The finite bound holds for all ternary hosts and matches the published attaining sequence in the limit. Finite equality requires the specified centroid structure.",
+        "evidence": ["https://doi.org/10.23638/DMTCS-21-4-13", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4292b6ed5649e41d3ca9956bce1d485a45f6f23/answers/packages/dossouolory2019-inducibility.2-ternary-star-quartet/docs/paper.tex"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "These are the original lower and upper bounds for the same pattern in ternary hosts. There is a gap between the two published bounds.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "On the Inducibility of Small Trees",
+       "url": "https://doi.org/10.23638/DMTCS-21-4-13",
+       "authors": "Dossou-Olory, Wagner",
+       "year": "2019",
+       "shows": "Dossou-Olory and Wagner construct ternary hosts with limiting density $59/416$ and compute a density upper bound of $73848853/514606225$ from the 500-leaf optimum."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. These are the original lower and upper bounds for the same pattern in ternary hosts. There is a gap between the two published bounds.",
+        "evidence": ["https://doi.org/10.23638/DMTCS-21-4-13"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -21269,18 +21934,18 @@
    "tag": "problem",
    "state": "claimed",
    "at": "Section 1 (Introduction and previous results), p. 3",
-   "answer": "Four-leaf ternary tree inducibility is$4/7$ for maximum outdegree four and$18/31$ for every maximum outdegree $d \\ge 5$, also$18/31$ without a uniform degree bound. Complete four-ary/five-ary trees attain the respective limits. Published ternary-host$6/13$ and general convergence background are credited.",
+   "answer": "A draft on GitHub determines $I_d(E_4^3)$ as $4/7$ for degree four and $18/31$ for every degree at least five, including unrestricted rooted topological hosts.",
    "by": [
     {
      "relation": "resolution",
-     "scope": "Scope not yet recorded.",
+     "scope": "The upper bounds and attaining sequences cover every host degree above three. The two exact values reflect the change at degree five.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "Four-leaf ternary inducibility beyond ternary hosts",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/dossouolory2019-inducibility.8-four-leaf-branching",
-       "shows": "Claimed exact inducibility of the rooted tree $E_4^3$, with a cherry and two leaf branches: $4/7$ in maximum-outdegree-four hosts and $18/31$ for every maximum outdegree at least five, including unrestricted topological hosts. Includes finite bounds, root equality constraints, exact deficit accounting, complete four-ary and five-ary counts, and ordinary density limits. The pinned complete build, all 16 original Comparator targets with both kernels and the enforcing 154-declaration audit pass. The unpublished mathematical status remains Claimed.",
+       "shows": "For the four-leaf pattern with a cherry and two leaves at the root, $I_4(E_4^3)=4/7$ and $I_d(E_4^3)=18/31$ for every $d\\ge5$. Complete four-ary and five-ary trees respectively attain these limits. The latter bound holds without a fixed host degree bound.",
        "draft": true
       }
      ],
@@ -21314,7 +21979,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The upper bounds and attaining sequences cover every host degree above three. The two exact values reflect the change at degree five.",
+        "evidence": ["https://doi.org/10.23638/DMTCS-21-4-13", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4292b6ed5649e41d3ca9956bce1d485a45f6f23/answers/packages/dossouolory2019-inducibility.8-four-leaf-branching/docs/paper.tex"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   }
@@ -21801,18 +22479,18 @@
    "tag": "problem",
    "state": "claimed",
    "at": "Section 4.1 (Site Consistency), p. 469",
-   "answer": "Our unpublished $O(nm)$ raw-matrix site-consistency algorithm for zero-rooted galled-tree data, with positive-weight optimum, exact optimal-set counts and marginals. Original 12 Lean targets verified in root batch3682, full347-declaration audit and con-ron/NanoDa/Lean accepted. Recognition, disk embedding and imperative runtime retain manuscript arguments. The full2006chapter has not been independently verified as a complete raw-matrix literature resolution.",
+   "answer": "A draft on GitHub gives a raw-matrix $O(nm)$ algorithm for zero-rooted galled-tree data, with weighted deletions and a separate counting pass. Earlier published work gives the bound once the conflict graph is available.",
    "by": [
     {
      "relation": "resolution",
-     "scope": "The current main audit supports the matrix-linear result. Asano et al.'s accessible follow-up leaves the cost of constructing the conflict graph separate.",
+     "scope": "The draft starts with the raw matrix, computes the consecutive-ones order and returns a minimum deletion set. Unit costs give the original conjecture. Counting uses potentially large integers.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "Weighted site consistency from a consecutive-ones ordering",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/gusfield2004-fine.1-weighted-site-consistency",
-       "shows": "Claimed complete mathematical raw-matrix answer; 12 original Lean targets and all36 target headers retained. Root3682 full original4.37rc1 build, whole347 public/private/generated declarations standard-three only, con-ron5323/NanoDa/Lean accepted. All3 original value/count/marginal gaps proved by forced outer strip, longest proper interval, disjoint choice bijection and marked-context induction. Recursive gall/arm and finite interval core formalized; raw-matrix preprocessing, arbitrary-network embedding and imperative runtime retain manuscript arguments. All512 raw matrices,1024 interval families and140 weighted cases pass. Full2006chapter unverified, so no complete Literature/Solved certification.",
+       "shows": "A consecutive-ones order for the binary column supports gives an $O(nm)$-time minimum deletion-cost algorithm on a raw $n$-by-$m$ matrix for word-sized scores. The source's zero-rooted galled-tree matrices satisfy this property. A second pass counts optima and per-column retention using $O(nm)$ arithmetic operations.",
        "draft": true
       }
      ],
@@ -21846,7 +22524,49 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The draft starts with the raw matrix, computes the consecutive-ones order and returns a minimum deletion set. Unit costs give the original conjecture. Counting uses potentially large integers.",
+        "evidence": ["https://doi.org/10.1287/ijoc.1040.0099", "https://github.com/vltanh/phylogenetics-open-questions/blob/edf3363d95af1d57e2e0f1b1aabbda814c8b2f3b/answers/packages/gusfield2004-fine.1-weighted-site-consistency/docs/paper.tex", "https://bioinfo.uib.es/~cesc/recerca/publicacions/jmda-template.pdf"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "This covers the optimization after construction of the conflict graph. The cited follow-up distinguishes that step from the cost of obtaining the graph from a raw matrix.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Site Consistency in Phylogenetic Networks with Recombination",
+       "url": "https://www.cs.upc.edu/~valiente/#book-chapters",
+       "authors": "Tetsuo Asano, Patricia Evans, Ryuhei Uehara, Gabriel Valiente",
+       "year": "2006",
+       "shows": "Asano, Evans, Uehara and Valiente give a site-consistency algorithm for galled-tree data. The authors' follow-up attributes an $O(nm)$ bound to the chapter when the conflict graph is supplied."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. This covers the optimization after construction of the conflict graph. The cited follow-up distinguishes that step from the cost of obtaining the graph from a raw matrix.",
+        "evidence": ["https://doi.org/10.1287/ijoc.1040.0099", "https://www.cs.upc.edu/~valiente/#book-chapters", "https://bioinfo.uib.es/~cesc/recerca/publicacions/jmda-template.pdf"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -22164,18 +22884,18 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 2.3, p. 294",
-   "answer": "Lean proves $k! \\le 8 \\cdot g_k$ for $k \\ge 2$ and $g_k \\le (256 \\cdot k)^k$ for $k \\ge 1$ in the original unlabelled directed-multigraph model. The manuscript applies Stirling to derive $\\log(g_k)=k \\log(k)+O(k)$. The exponential factor and exact counting formula remain open.",
+   "answer": "A draft on GitHub proves $\\log g_k=k\\log k+O(k)$ for the original generator class. The bounds leave an exponential-factor gap.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "Scope not yet recorded.",
+     "scope": "The bounds determine the leading logarithmic coefficient for the source generator class. The exponential factor and exact enumeration are still open.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "The logarithmic growth of level-k network generators",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/gambette2009.1-generator-growth",
-       "shows": "Verified Lean proofs of $k! \\le 8g_k$ ($k\\ge 2$) and $g_k \\le (256k)^k$ ($k\\ge 1$), with explicit source multigraph/isomorphism bridges, port counting, and a two-caterpillar construction. The standard Stirling consequence is outside formal scope.",
+       "shows": "For the original unlabelled directed multigraph generators, $k!\\le8g_k$ for $k\\ge2$ and $g_k\\le(256k)^k$ for $k\\ge1$. In particular $\\log g_k=k\\log k+O(k)$.",
        "draft": true
       }
      ],
@@ -22209,7 +22929,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The bounds determine the leading logarithmic coefficient for the source generator class. The exponential factor and exact enumeration are still open.",
+        "evidence": ["https://doi.org/10.1007/978-3-642-02441-2_26", "https://github.com/vltanh/phylogenetics-open-questions/blob/edf3363d95af1d57e2e0f1b1aabbda814c8b2f3b/answers/packages/gambette2009.1-generator-growth/docs/paper.tex"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -23832,18 +24565,18 @@
    "tag": "direction",
    "state": "claimed",
    "at": "Sect. 8 (Conclusions and Future Directions), p. 230",
-   "answer": "Dense nonbinary triplet tables reduce to the published binary SN-set algorithm by expanding each unresolved triplet to its three resolutions. This preserves the closed sets and yields cubic time with quadratic auxiliary space. A deterministic crossing-mask query lower bound matches the cubic order.",
+   "answer": "A draft on GitHub reduces closed-set computation from quintic to cubic time and gives a matching deterministic lower bound in the dense mask-query model.",
    "by": [
     {
      "relation": "resolution",
-     "scope": "Scope not yet recorded.",
+     "scope": "The algorithm computes the closed sets in the dense-triplet setting of the source question. The query lower bound applies to arbitrary dense tables given by individual masks.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "Closed sets of nonbinary triplet systems in optimal cubic time",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/huber2018-hierarchies.5-cubic-closed-sets",
-       "shows": "Complete mathematical draft answer to catalogue question huber2018-hierarchies.5. Exact star-to-three-resolutions expansion preserves all generalized SN-sets and seed closures. The credited binary SN-tree algorithm yields cubic time with a quadratic-workspace implementation. A crossing-support adversary gives an exact binomial-product query lower bound and hence cubic worst-case complexity. The finite Lean proofs passed the pinned build, axiom audit and default-kernel Comparator check.",
+       "shows": "All generalized SN-sets for a dense nonbinary triplet table can be computed in $O(n^3)$ time and $O(n^2)$ auxiliary space. After preprocessing a seed closure takes time linear in its input and output sizes. A mask-query adversary gives the matching deterministic cubic lower bound.",
        "draft": true
       }
      ],
@@ -23877,7 +24610,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The algorithm computes the closed sets in the dense-triplet setting of the source question. The query lower bound applies to arbitrary dense tables given by individual masks.",
+        "evidence": ["https://doi.org/10.1007/s00357-018-9279-5", "https://github.com/vltanh/phylogenetics-open-questions/blob/edf3363d95af1d57e2e0f1b1aabbda814c8b2f3b/answers/packages/huber2018-hierarchies.5-cubic-closed-sets/docs/paper.tex"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -24489,18 +25235,18 @@
    "tag": "problem",
    "state": "claimed",
    "at": "Section 5 (Conclusion), p. 145",
-   "answer": "Concrete two-frame substitution yields one-switch rooted-triple observations, reducing common-tree feasibility for every finite family of rooted binary level-one networks to parity constraints. The package provides a graph solver and counting and cost extensions. Lean verifies structural parity equivalence. Raw-DAG conversion and classical tree encoding are attributed background.",
+   "answer": "A draft on GitHub gives a polynomial-time algorithm for two or more rooted binary level-one networks by compiling rooted-triple agreement into parity constraints.",
    "by": [
     {
      "relation": "resolution",
-     "scope": "Scope not yet recorded.",
+     "scope": "The algorithm covers the two-input decision problem, including nested galls, and extends to any finite number of rooted binary level-one networks on one taxon set.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "checked",
      "works": [
       {
        "title": "Common displayed trees of level-one networks",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/docker2019.1-common-level-one-trees",
-       "shows": "A draft formalization of the exact parity reduction for common displayed trees of arbitrarily many rooted binary level-one networks, represented by their concrete recursive two-frame block decompositions. The actual binary tree obtained by substitution is interpreted by a finite restriction algebra. Disjoint child taxa imply that a rooted-triple readout is constant or depends on one block switch. Equality of readouts becomes signed Boolean equations. The draft also characterizes active switches and proves odd-walk obstructions. Lean compilation and kernel verification have not been run.",
+       "shows": "Common-Tree-Containment for rooted binary level-one networks is polynomial-time solvable. Each rooted triple in a displayed tree depends on at most one gall switch, so agreement across networks reduces to signed Boolean parity constraints. A satisfying assignment yields a common displayed tree.",
        "draft": true
       }
      ],
@@ -24544,7 +25290,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The algorithm covers the two-input decision problem, including nested galls, and extends to any finite number of rooted binary level-one networks on one taxon set.",
+        "evidence": ["https://doi.org/10.1016/j.tcs.2019.09.003", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4292b6ed5649e41d3ca9956bce1d485a45f6f23/answers/packages/docker2019.1-common-level-one-trees/docs/paper.tex"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -27113,17 +27872,18 @@
    "tag": "problem",
    "state": "claimed",
    "at": "Section 7 (Discussion), first listed problem, p. 23",
+   "answer": "A draft on GitHub gives fixed-parameter recognition by level using a bounded-width decomposition and a coloring of leaf-ending induced paths.",
    "by": [
     {
      "relation": "resolution",
-     "scope": "Scope not yet recorded.",
+     "scope": "The running time is fixed-parameter tractable in level and linear in network size at fixed level. It permits arbitrarily many leaves and blocks and arbitrary reticulation indegree.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Recognizing forest-based networks of bounded level",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/lafond2024.1-forest-based-level",
-       "shows": "Bounded-level recognition. Lean verifies the principal decomposition, coloring, state count and DP rules. Runtime analysis in the paper.",
+       "shows": "If each block contains at most $k$ reticulation vertices, an induced-path coloring and a tree-decomposition dynamic program recognize forest-basedness in $2^{O((k+1)\\log(k+2))}(|V|+|A|)$ time.",
        "draft": true
       }
      ],
@@ -27157,7 +27917,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The running time is fixed-parameter tractable in level and linear in network size at fixed level. It permits arbitrarily many leaves and blocks and arbitrary reticulation indegree.",
+        "evidence": ["https://arxiv.org/abs/2408.06489", "https://github.com/vltanh/phylogenetics-open-questions/blob/8451bac37271d77c208c9e8c01056d2c2f24d136/answers/packages/lafond2024.1-forest-based-level/paper.tex"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -28151,17 +28924,18 @@
    "tag": "problem",
    "state": "partial",
    "at": "§7 Discussion, Open problems, p. 18",
+   "answer": "A draft on GitHub proves that the eight-leaf star needs six sequences and gives an exhaustive recurrence and quantitative bounds for general trees. The star formula from nine leaves onward remains open.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "Scope not yet recorded.",
+     "scope": "The result adds the eight-leaf star case and an exact general recurrence whose request family can be exponential. The all-orders equality for stars with nine or more leaves remains open.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Covering induced phylogenies by shortest cherry-picking sequences",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/kollmann2026.1-cherry-picking-covers",
-       "shows": "Polynomial one-sequence recognition and exact ordinary minimum-cover DP for arbitrary multifurcating phylogenies and specified restrictions. Universal lower bound $(9-\\sqrt{33})n/6-1$. The eight-leaf star has minimum six: Lean verifies five-to-six sandwich and reduction to two explicit finite Boolean obstructions; independent exhaustive C++ and Python computations discharge both externally. The $n-2$ star conjecture remains open for $n \\ge 9$.",
+       "shows": "An incidence test and exact subset recurrence compute ordinary cherry-picking cover numbers by enumerating required induced subtrees. The draft gives a linear-in-leaf-count lower bound for general phylogenies and establishes that the eight-leaf star requires six sequences.",
        "draft": true
       }
      ],
@@ -28195,7 +28969,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The result adds the eight-leaf star case and an exact general recurrence whose request family can be exponential. The all-orders equality for stars with nine or more leaves remains open.",
+        "evidence": ["https://arxiv.org/abs/2608.19916", "https://github.com/vltanh/phylogenetics-open-questions/blob/edf3363d95af1d57e2e0f1b1aabbda814c8b2f3b/answers/packages/kollmann2026.1-cherry-picking-covers/paper.tex"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -28401,18 +29188,18 @@
    "tag": "problem",
    "state": "claimed",
    "at": "Section 6 (Conclusion), question (Q3), p. 30",
-   "answer": "Uniform $q$-subdivision gives an exact reduction from non-transitive $st$-orientation: for every fixed $q \\ge 2$, exactly-$q$ reversal robustness is NP-complete even on subdivisions of cubic graphs. Lean proves all candidate orientations coherent, the exact-$q$ existence equivalence, finite acyclicity semantics, simplicity and sizes. A stronger theorem scales every at-most reversal budget by the path length. Source NP-completeness and standard complexity deductions are external to Lean.",
+   "answer": "A draft on GitHub gives NP-completeness for every fixed $q\\ge2$, even on uniform length-$q$ subdivisions of cubic graphs.",
    "by": [
     {
      "relation": "resolution",
-     "scope": "Scope not yet recorded.",
+     "scope": "The reduction preserves the designated source and sink and handles exactly the number of distinct reversals in the question. At-most reversal budgets are treated by a separate scaling result.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Uniform subdivision and robust st-orientations",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/docker2026.3-robust-orientations",
-       "shows": "The explicit graph construction replacing every edge by a path of length ell scales at-most reversal budgets by ell. Every st-orientation with designated old source and sink is coherent on the replacement paths. For an acyclic base orientation, safety against exactly ell reversals after subdivision is equivalent to safety against at most one reversal before subdivision. This gives a finite reduction answering Docker and Linz's Question 3, using their cited NP-completeness theorem as an external complexity result.",
+       "shows": "For each fixed $q\\ge2$, deciding whether an acyclic $st$-orientation stays acyclic after every reversal of exactly $q$ distinct arcs is NP-complete. The reduction replaces each edge of a cubic instance of non-transitive $st$-orientation by a path of length $q$.",
        "draft": true
       }
      ],
@@ -28446,7 +29233,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The reduction preserves the designated source and sink and handles exactly the number of distinct reversals in the question. At-most reversal budgets are treated by a separate scaling result.",
+        "evidence": ["https://arxiv.org/abs/2608.28654", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4292b6ed5649e41d3ca9956bce1d485a45f6f23/answers/packages/docker2026.3-robust-orientations/docs/paper.tex"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },

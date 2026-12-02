@@ -464,17 +464,18 @@
    "tag": "problem",
    "state": "claimed",
    "at": "Section 4.3 (Discussion of Simulation Results), p. 1743 (PDF p. 6)",
+   "answer": "A draft on GitHub proves the conjectured $f^{-2}$ locus dependence for NJst at every fixed taxon count with error-free gene trees. A logarithmic-in-taxa upper bound uniform over all shapes remains open.",
    "by": [
     {
      "relation": "resolution",
-     "scope": "Scope not yet recorded.",
+     "scope": "The result proves the conjectured inverse-square short-branch requirement at every fixed taxon count with independent exact gene trees. The constant can depend on the taxon count.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Short internal branches and the number of loci required by neighbor joining on mean internode distances",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/shekhar2018.1-njst-short-branch",
-       "shows": "For fixed $n\\ge 4$, the worst-case NJst locus requirement under the standard MSC with independent error-free full gene trees is $\\Theta_n(f^{-2} \\log(1/\\delta))$ for small $f$ and $\\delta$. Lean proves bounds for complete NJ traces under published population additivity and the signed bridge gap, plus the quartet and conditional graft-testing bounds. The manuscript supplies the coalescent identification and a shape-dependent bound. A taxon-uniform $O(f^{-2} \\log n)$ result remains open.",
+       "shows": "For each fixed number of species $n\\ge4$, the worst-case locus requirement for NJst is $\\Theta_n(f^{-2}\\log(1/\\delta))$ at small shortest internal length $f$ and error probability $\\delta$. The proof assumes independent, fully observed error-free gene trees under the multispecies coalescent and gives an additional upper bound based on species-tree shape.",
        "draft": true
       }
      ],
@@ -508,7 +509,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The result proves the conjectured inverse-square short-branch requirement at every fixed taxon count with independent exact gene trees. The constant can depend on the taxon count.",
+        "evidence": ["https://doi.org/10.1109/TCBB.2017.2757930", "https://github.com/vltanh/phylogenetics-open-questions/blob/3cbdcf5414d868b9f06bf7475d101c6ce101b572/answers/packages/shekhar2018.1-njst-short-branch/paper.tex"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -627,18 +641,18 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 4.4 (Practical Implications), p. 1743 (PDF p. 6)",
-   "answer": "An $f^{-2}$ lower bound holds for three taxa even with weighted gene trees under gamma variation in locus rates. For complete unrooted gene topologies, ASTRAL supplies an upper bound and a separate draft gives a matching short-branch exponent at every fixed taxon count. The joint minimax dependence on $n$ and $f$ remains open here.",
+   "answer": "ASTRAL has an upper bound from gene topologies, and separate results give an $f^{-2}$ lower bound in a three-taxon weighted model and matching short-branch dependence for full unrooted topologies at any fixed taxon count. The joint minimax dependence on taxon count and branch length remains open.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "Scope not yet recorded.",
+     "scope": "The upper bound for NJst and the testing lower bound for full unrooted gene topologies match in the short-branch exponent at fixed taxon count. They leave the joint minimax dependence on taxon count and branch length open.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Short internal branches and the number of loci required by neighbor joining on mean internode distances",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/shekhar2018.1-njst-short-branch",
-       "shows": "For fixed $n\\ge 4$, the worst-case NJst locus requirement under the standard MSC with independent error-free full gene trees is $\\Theta_n(f^{-2} \\log(1/\\delta))$ for small $f$ and $\\delta$. Lean proves bounds for complete NJ traces under published population additivity and the signed bridge gap, plus the quartet and conditional graft-testing bounds. The manuscript supplies the coalescent identification and a shape-dependent bound. A taxon-uniform $O(f^{-2} \\log n)$ result remains open.",
+       "shows": "For each fixed number of species $n\\ge4$, the worst-case locus requirement for NJst is $\\Theta_n(f^{-2}\\log(1/\\delta))$ at small shortest internal length $f$ and error probability $\\delta$. The proof assumes independent, fully observed error-free gene trees under the multispecies coalescent and gives an additional upper bound based on species-tree shape.",
        "draft": true
       }
      ],
@@ -672,7 +686,49 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The upper bound for NJst and the testing lower bound for full unrooted gene topologies match in the short-branch exponent at fixed taxon count. They leave the joint minimax dependence on taxon count and branch length open.",
+        "evidence": ["https://doi.org/10.1109/TCBB.2017.2757930", "https://github.com/vltanh/phylogenetics-open-questions/blob/3cbdcf5414d868b9f06bf7475d101c6ce101b572/answers/packages/shekhar2018.1-njst-short-branch/paper.tex"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "The theorem supplies an upper bound for a particular estimator. It does not give the joint minimax rate over methods.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Species Tree Estimation Using ASTRAL: How Many Genes Are Enough?",
+       "url": "https://doi.org/10.1109/TCBB.2017.2757930",
+       "authors": "Shekhar, Roch, Mirarab",
+       "year": "2018",
+       "shows": "With independent exact gene-tree topologies under the multispecies coalescent, ASTRAL* has a sufficient bound of order $f^{-2}(\\log n+\\log(1/\\delta))$ in the regime of a small shortest internal branch $f$."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The theorem supplies an upper bound for a particular estimator. It does not give the joint minimax rate over methods.",
+        "evidence": ["https://doi.org/10.1109/TCBB.2017.2757930"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     },
     {
      "relation": "partial_answer",
@@ -820,17 +876,18 @@
    "tag": "direction",
    "state": "partial",
    "at": "Section 4.3 (Discussion of Simulation Results), pp. 1742–1743 (PDF pp. 5–6)",
+   "answer": "A draft on GitHub bounds NJst’s locus demand in terms of sibling clade sizes along the ancestral paths. The comparative dependence of NJst and ASTRAL on shape and branch lengths remains open.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "Scope not yet recorded.",
+     "scope": "The additional upper bound for NJst depends on the sizes of sibling clades along ancestral paths. It supplies a shape-sensitive guarantee without characterizing the relative performance of NJst and ASTRAL.",
      "publication": "draft",
-     "check": "unchecked",
+     "check": "independently_checked",
      "works": [
       {
        "title": "Short internal branches and the number of loci required by neighbor joining on mean internode distances",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/shekhar2018.1-njst-short-branch",
-       "shows": "For fixed $n\\ge 4$, the worst-case NJst locus requirement under the standard MSC with independent error-free full gene trees is $\\Theta_n(f^{-2} \\log(1/\\delta))$ for small $f$ and $\\delta$. Lean proves bounds for complete NJ traces under published population additivity and the signed bridge gap, plus the quartet and conditional graft-testing bounds. The manuscript supplies the coalescent identification and a shape-dependent bound. A taxon-uniform $O(f^{-2} \\log n)$ result remains open.",
+       "shows": "For each fixed number of species $n\\ge4$, the worst-case locus requirement for NJst is $\\Theta_n(f^{-2}\\log(1/\\delta))$ at small shortest internal length $f$ and error probability $\\delta$. The proof assumes independent, fully observed error-free gene trees under the multispecies coalescent and gives an additional upper bound based on species-tree shape.",
        "draft": true
       }
      ],
@@ -864,7 +921,20 @@
        ]
       }
      ],
-     "stages": {}
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Compared the cited result with the source question. The additional upper bound for NJst depends on the sizes of sibling clades along ancestral paths. It supplies a shape-sensitive guarantee without characterizing the relative performance of NJst and ASTRAL.",
+        "evidence": ["https://doi.org/10.1109/TCBB.2017.2757930", "https://github.com/vltanh/phylogenetics-open-questions/blob/3cbdcf5414d868b9f06bf7475d101c6ce101b572/answers/packages/shekhar2018.1-njst-short-branch/paper.tex"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
     }
    ]
   }
