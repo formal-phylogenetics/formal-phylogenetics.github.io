@@ -265,7 +265,8 @@ beside the cover; below it the stage (timeline or graphs) and the panel of the
 pinned item, then the search bar with its tabs, then the lists. Spacing follows a 4px base scale
 (s1–s7: 4, 8, 12, 16, 24, 32, 48px): tight inside a group, one step more between groups, more
 above a section label than below it. Text inside wide containers keeps a readable width (a byline
-at most 62rem, a question at most 33rem, where the paper poses it beside it where the page is wide), so
+at most 62rem, a question at most 27rem beside its answers where the page is wide and 33rem
+otherwise), so
 years and counts stay near the names they belong to; the rows of the lists run the width of the
 page, each lit across on hover so its count reads with its name.
 Breakpoints at 1180px (where a question is posed beside it or under it), 1100px (the panel
@@ -301,9 +302,12 @@ method, a square with 1.5px corners for theory, filled to show the status. In th
 has two sizes: a radius of 5.2px for a starred paper and 3px for every other.
 
 ### Named Rules
-**The Mark Grammar Rule.** Round is a method, square is theory; solid is formalized, half is in
-progress, dotted is partly covered, hollow is to do; large is starred. These shapes, fills and sizes
-mean nothing else anywhere on the site.
+**The Mark Grammar Rule.** An entry's mark, in its hub's colour, stands for the entry: round is a
+method, square is theory; solid is formalized, half is in progress, dotted is partly covered, hollow
+is to do; large is starred. These shapes, fills and sizes mean nothing else for an entry. The one
+other mark is a stage's, drawn in ink and set only beside the name of a stage of a question or an
+answer: hollow is not checked, solid is passed, half is a minor discrepancy, crossed is a failure or
+a substantive discrepancy.
 
 ## Components
 
@@ -368,13 +372,28 @@ their hubs (the hub's name in Literata after its dot, as a hub's row has it) and
 muted label in a column of their own, as in the list of the hubs). Each paper is its citation, its
 title in Literata with a link to it, its authors as a reference shortens them, venue and year, and
 its entry tag; under it its questions in two parts, each under its Label and count, "Open
-problems" and then "Further work". Each question is at most 33rem and hung on its number in the
+problems" and then "Further work". Each question is at most 27rem beside its answers where the
+page is wide (33rem otherwise) and hung on its number in the
 paper, in Ink Muted, which links to it and names its id on hover; under it, where the paper poses
 it, linked, with "experimental", the parts separated by a faint "·" that ends the line where it
-wraps. Beside a question settled or advanced since, in a column of at most 26rem where the page
+wraps. Beside a question settled or advanced since, in a column of at most 36rem where the page
 is wide and under it elsewhere: its status in semibold, what is known now in Body Small, Ink
-Secondary, and the works that settle or advance it, each what it shows and then the work, a link
-with its authors and year (or "draft"), in Ink Muted. The switches above narrow them by
+Secondary, and the answers that settle or advance it under their Label "Answers" and count, a
+chevron after it: the list is closed until the label is clicked, the label lit on hover. Each
+answer, a step (24px) from the next, is hung on its number in Ink Muted and led in semibold by how
+it bears on the question ("Settles it", "Answers it in part", "Goes beyond it"); under that the
+works it rests on, each what it shows and then the work, a link with its authors and year (or
+"draft"), in Ink Muted; who made it ("by …", "directed by …", each name kept whole); then two lines of stages,
+each led in semibold by what it is about, the stages in a column of their own beside it: "Paper",
+Math reviewed and Answers the question; and "Lean", linked to the package, Statement faithful,
+Kernel-checked and Proof faithful (a line for each formalization, its makers under it when they
+differ; "Lean · not formalized" when there is none). Each stage is led by a mark drawn in ink,
+hollow until checked, solid once a check passed, half for a minor discrepancy, crossed for a
+failure, with the kinds of checker (human, AI, machine) after a checked stage's name. A line opens
+on its chevron, or anywhere outside its link, to list each stage with what it checks and its
+checks: outcome, checker, kind, date, note and evidence. A question formalized in Lean shows its own
+line of stages (Type-checked, Statement faithful) under where the paper poses it. Mathematics in the
+texts is set by KaTeX, and the path of a draft links to its package. The switches above narrow them by
 hub, each hub's segment led by its dot, by part, by kind and, once some question is not open, by
 status, each segment with its count. A pinned paper takes their place, with a switch that names it beside "All papers"; the
 panel's "Questions" button, its count beside its name, goes to them. The question an address

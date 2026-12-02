@@ -2504,6 +2504,251 @@ a.q-title:hover {
   word-spacing: 0.14em;
   color: var(--ink-4);
 }
+/* an answer: its works, then who made it, its Lean formalizations, and the strip of its stages */
+/* the answers, under their label and count, each hung on its number and led by how it bears on
+   the question */
+.q-since > .q-answers {
+  margin: var(--s4) 0 0;
+}
+/* the answers' label opens and closes their list, which is closed until asked for */
+.q-since > .q-answers {
+  margin: var(--s4) 0 0 -4px;
+}
+.q-answers {
+  gap: var(--s1);
+  padding: 2px 4px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  font-family: inherit;
+  cursor: pointer;
+}
+.q-answers:hover {
+  color: var(--ink-2);
+  background: color-mix(in oklab, var(--ink) 5%, transparent);
+}
+.q-answers:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+.q-answers .chev {
+  align-self: center;
+  width: 0.72rem;
+  height: 0.72rem;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.q-answers[aria-expanded="true"] .chev {
+  transform: rotate(90deg);
+}
+.q-answers + .q-works {
+  gap: var(--s5);
+  margin-top: var(--s2);
+}
+.q-answers + .q-works[hidden] {
+  display: none;
+}
+/* an answer hung on its number and led by how it bears on the question */
+.q-ans {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+}
+.q-an {
+  padding-top: 0.05rem;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+.q-ab {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  min-width: 0;
+}
+.q-rel {
+  margin: 0;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.q-name {
+  white-space: nowrap;
+}
+.q-cred {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--ink-3);
+}
+.q-cred > span:has(+ span)::after {
+  content: "\00a0· ";
+  word-spacing: 0.14em;
+  color: var(--ink-4);
+}
+/* the lines of stages: "Paper", then each Lean formalization, its "Lean" linked; each stage a mark
+   and its name; a line opens on its chevron, or on a click anywhere outside its link, to list each
+   stage with its checks */
+.q-lines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  margin-top: var(--s1);
+}
+.q-row {
+  display: grid;
+  grid-template-columns: minmax(2.6rem, max-content) minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: var(--s3);
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 -4px;
+  padding: 1px 4px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--ink-3);
+  cursor: pointer;
+}
+.q-row:hover {
+  color: var(--ink-2);
+  background: color-mix(in oklab, var(--ink) 5%, transparent);
+}
+.q-row.q-none {
+  cursor: default;
+}
+.q-row.q-none:hover {
+  color: var(--ink-3);
+  background: none;
+}
+.q-k {
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.q-sts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--s3);
+  row-gap: var(--s1);
+}
+.q-k a {
+  color: var(--ink-2);
+  text-decoration-color: var(--ink-4);
+}
+.q-k a:hover {
+  color: var(--ink);
+  text-decoration-color: currentColor;
+}
+.q-made {
+  margin-left: calc(2.6rem + var(--s3));
+}
+.q-st {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+  white-space: nowrap;
+}
+.q-st:not(.s-none) {
+  color: var(--ink-2);
+}
+.q-kind {
+  margin-left: 2px;
+  color: var(--ink-3);
+}
+.q-mark {
+  flex: none;
+  width: 0.78rem;
+  height: 0.78rem;
+}
+.q-open {
+  display: inline-flex;
+  align-items: center;
+  margin: 0 0 0 var(--s1);
+  padding: 2px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.q-open:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+.q-open .chev {
+  width: 0.72rem;
+  height: 0.72rem;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.q-checks.open .chev {
+  transform: rotate(90deg);
+}
+.q-hide {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.q-stages {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  margin: var(--s2) 0 var(--s2) calc(2.6rem + var(--s3));
+  padding: 0;
+  list-style: none;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--ink-3);
+}
+.q-stages[hidden] {
+  display: none;
+}
+.q-sh {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--s2);
+  margin: 0;
+}
+.q-sh > .q-mark {
+  margin-top: 0.17rem;
+}
+.q-sn {
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.q-cn::before {
+  content: "\00a0· ";
+  word-spacing: 0.14em;
+  color: var(--ink-4);
+}
+.q-cn {
+  white-space: nowrap;
+}
+.q-chk {
+  margin: 0 0 0 calc(0.78rem + var(--s2));
+}
+.q-cf,
+.q-cnote,
+.q-cev {
+  margin: 0;
+}
+.q-cf > span:has(+ span)::after {
+  content: "\00a0· ";
+  word-spacing: 0.14em;
+  color: var(--ink-4);
+}
+.q-cf > span:first-child {
+  color: var(--ink-2);
+}
+.q-cnote {
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+.q-chk.old {
+  opacity: 0.7;
+}
+.q-chk + .q-chk {
+  margin-top: var(--s1);
+}
 /* a status other than open: partial or claimed a step lighter; solved lighter again, its question
    with it */
 .q-item.s-partial .q-state,
@@ -2529,7 +2774,7 @@ a.q-title:hover {
 
 @media (min-width: 1180px) {
   .q-item {
-    grid-template-columns: 2.2rem minmax(0, 33rem) var(--s6) minmax(0, 26rem);
+    grid-template-columns: 2.2rem minmax(0, 27rem) var(--s6) minmax(0, 36rem);
     grid-template-areas: "id ask . since";
   }
   .q-since {

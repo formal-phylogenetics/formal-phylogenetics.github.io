@@ -1,6 +1,7 @@
 import {
   ARROW,
   CATALOGUE,
+  CHEVRON,
   KATEX,
   STATUS,
   esc,
@@ -128,21 +129,170 @@ const arrowed = (label) => {
 const ext = (url, label, cls = "") =>
   `<a${cls ? ` class="${cls}"` : ""} href="${esc(url)}" target="_blank" rel="noopener">${arrowed(label)}</a>`;
 
+// The stages through which a question or an answer is checked, each named by what a check of it
+// establishes, with a longer line for the opened list. An answer is checked as mathematics and as
+// an answer to its question; each of its Lean formalizations, and a question's own, stage by stage.
+const STAGES = {
+  paper: [
+    ["paper", "Math reviewed", "The solution, reviewed as mathematics"],
+    ["fit", "Answers the question", "It answers the question as far as it claims"],
+  ],
+  lean: [
+    ["statement", "Statement faithful", "The Lean statements say what the result says"],
+    ["kernel", "Kernel-checked", "Lean's kernel accepts the proofs, their axioms audited"],
+    ["proof", "Proof faithful", "The Lean proof follows the manuscript's argument"],
+  ],
+  question: [
+    ["elaboration", "Type-checked", "Lean accepts the statement"],
+    ["statement", "Statement faithful", "The Lean statement says what the question asks"],
+  ],
+};
+const OUTCOME = {
+  passed: "passed",
+  minor_discrepancy: "minor discrepancy",
+  substantive_discrepancy: "substantive discrepancy",
+  failed: "failed",
+};
+const KIND = { human: "human", ai: "AI", machine: "machine" };
+// how an answer bears on its question, leading the answer
+const BEARS = {
+  resolution: "Settles it",
+  partial_answer: "Answers it in part",
+  correction: "Corrects a claim on it",
+  alternative_proof: "Proves it another way",
+  extension: "Goes beyond it",
+};
+
+// A stage's mark, drawn in ink: hollow while unchecked, solid once a check passed, half for a minor
+// discrepancy, crossed for a failure or a substantive discrepancy.
+const MARKS = {
+  none: '<circle cx="6" cy="6" r="3.6" fill="none" stroke="currentColor" stroke-width="1.2"/>',
+  passed: '<circle cx="6" cy="6" r="4.2" fill="currentColor"/>',
+  minor_discrepancy:
+    '<circle cx="6" cy="6" r="3.6" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M6 2.4a3.6 3.6 0 0 0 0 7.2z" fill="currentColor"/>',
+  problem:
+    '<circle cx="6" cy="6" r="3.6" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M4.2 4.2l3.6 3.6M7.8 4.2l-3.6 3.6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>',
+};
+const markOf = (state) =>
+  `<svg class="q-mark m-${state}" viewBox="0 0 12 12" aria-hidden="true">${MARKS[state]}</svg>`;
+
+// where a stage stands: its current checks, a failure or a substantive discrepancy first, then a
+// pass, then a minor discrepancy; with the kinds of those who checked it
+function standing(checks) {
+  const now = (checks || []).filter((c) => !c.earlier);
+  const has = (o) => now.some((c) => c.outcome === o);
+  const state =
+    has("failed") || has("substantive_discrepancy")
+      ? "problem"
+      : has("passed")
+        ? "passed"
+        : has("minor_discrepancy")
+          ? "minor_discrepancy"
+          : "none";
+  const kinds = [...new Set(now.map((c) => KIND[c.type]).filter(Boolean))];
+  return { state, kinds };
+}
+
+// the people and tools behind a record, as "by …, directed by …", each name kept whole
+const creditHtml = (credits) => {
+  const roles = new Map();
+  for (const c of credits || []) {
+    if (!roles.has(c.role)) roles.set(c.role, []);
+    roles.get(c.role).push(c.name);
+  }
+  return [...roles]
+    .map(
+      ([role, names]) =>
+        `<span>${esc(role)} ${names.map((n) => `<span class="q-name">${esc(n)}</span>`).join(", ")}</span>`,
+    )
+    .join("");
+};
+
+// a stage's check, in the opened list: the outcome, who checked and of what kind, when, what they
+// noted, and the evidence linked
+const checkHtml = (c) => {
+  const facts = [
+    OUTCOME[c.outcome] || c.outcome,
+    `${c.by}${c.type ? ` (${KIND[c.type] || c.type})` : ""}`,
+    c.date,
+    c.independent ? "independent" : "",
+    c.earlier ? "of an earlier revision" : "",
+  ].filter(Boolean);
+  const proof = (c.evidence || [])
+    .map((x) => (/^https?:\/\//.test(x) ? ext(x, "Evidence") : `<span>${rich(x)}</span>`))
+    .join(" ");
+  return `<div class="q-chk${c.earlier ? " old" : ""}"><p class="q-cf">${facts.map((x) => `<span>${esc(x)}</span>`).join("")}</p>${c.note ? `<p class="q-cnote">${rich(c.note)}</p>` : ""}${proof ? `<p class="q-cev">${proof}</p>` : ""}</div>`;
+};
+
+// A line of stages: what it is about, then each stage's mark and name (and, once checked, the kinds
+// of checker), then a button that opens under the line each stage with its checks. A click on the
+// line, outside its link, opens it too.
+function checksHtml(lead, stages, checks, name = "") {
+  const row = stages
+    .map(([key, label], i) => {
+      const s = standing(checks[key]);
+      const said = s.state === "none" ? "not checked" : OUTCOME[s.state] || "problem";
+      const kinds = s.kinds.join(", ");
+      const open =
+        i === stages.length - 1
+          ? `<button type="button" class="q-open" aria-expanded="false">${CHEVRON}<span class="q-hide">Who checked the ${esc(name)} stages</span></button>`
+          : "";
+      return `<span class="q-st s-${s.state}" title="${esc(`${label}: ${said}`)}">${markOf(s.state)}${esc(label)}${kinds ? `<span class="q-kind">${esc(kinds)}</span>` : ""}<span class="q-hide">: ${esc(said)}${kinds ? `, ${esc(kinds)}` : ""};</span>${open}</span>`;
+    })
+    .join("");
+  const list = stages
+    .map(([key, label, what]) => {
+      const found = checks[key] || [];
+      const head = `<p class="q-sh">${markOf(standing(found).state)}<span><span class="q-sn">${esc(label)}</span> <span class="q-sw">${esc(what)}</span>${found.length ? "" : '<span class="q-cn">not checked</span>'}</span></p>`;
+      return `<li>${head}${found.map(checkHtml).join("")}</li>`;
+    })
+    .join("");
+  return `<div class="q-checks"><p class="q-row"><span class="q-k">${lead}</span><span class="q-sts">${row}</span></p><ol class="q-stages" hidden>${list}</ol></div>`;
+}
+
+// a Lean formalization's line, "Lean" linked to its package, and under it who made it when they
+// are not those who made its answer
+const leanHtml = (l, stages, made = "") => {
+  const credits = creditHtml(l.credits);
+  return `${checksHtml(ext(l.url, "Lean"), stages, l.stages || {}, "Lean")}${credits && credits !== made ? `<p class="q-cred q-made">${credits}</p>` : ""}`;
+};
+
+// an answer under a question, hung on its number and led by how it bears on the question: the works
+// it rests on, each what it shows and then the work, a draft named as one; who made it; then a line
+// of its stages as mathematics, and a line for each Lean formalization
+function answerHtml(a, n) {
+  const works = (a.works || [])
+    .filter((w) => w && w.title)
+    .map((w) => {
+      const who = w.draft
+        ? "draft"
+        : [byline(w.authors), w.year].filter(Boolean).join(", ");
+      const title = w.url ? ext(w.url, w.title) : esc(w.title);
+      return `${w.shows ? `<p class="q-shows">${rich(w.shows)}</p>` : ""}<p class="q-work">${title}${who ? `<span class="q-who">${esc(who)}</span>` : ""}</p>`;
+    })
+    .join("");
+  const credits = creditHtml(a.credits);
+  const lean = a.lean || [];
+  const made = `${works}${credits || a.package ? `<p class="q-cred">${credits}${a.package ? `<span>${ext(a.package, "Source comparison")}</span>` : ""}</p>` : ""}`;
+  const paper = checksHtml("Paper", STAGES.paper, a.stages || {}, "paper");
+  const formal = lean.length
+    ? lean.map((l) => leanHtml(l, STAGES.lean, credits)).join("")
+    : '<p class="q-row q-none"><span class="q-k">Lean</span><span>not formalized</span></p>';
+  return `<li class="q-ans"><span class="q-an">${n}</span><div class="q-ab">${BEARS[a.relation] ? `<p class="q-rel">${BEARS[a.relation]}</p>` : ""}${made}<div class="q-lines">${paper}${formal}</div></div></li>`;
+}
+
 // what has happened to a question since: its status when it is not open, what is known now, and
-// the works that settle or advance it, each what it shows and then the work, a draft named as one
+// the answers that settle or advance it
 function sinceHtml(q) {
   const state = q.state && q.state !== "open" ? STATE[q.state] : "";
-  const works = (q.by || []).filter((w) => w && w.title);
-  if (!state && !q.answer && !works.length) return "";
-  const work = (w) => {
-    const who = w.draft
-      ? "draft"
-      : [byline(w.authors), w.year].filter(Boolean).join(", ");
-    const title = w.url ? ext(w.url, w.title) : esc(w.title);
-    return `<li>${w.shows ? `<p class="q-shows">${rich(w.shows)}</p>` : ""}<p class="q-work">${title}${who ? `<span class="q-who">${esc(who)}</span>` : ""}</p></li>`;
-  };
-  return `<div class="q-since">${state ? `<p class="q-state">${esc(state)}</p>` : ""}${q.answer ? `<p class="q-answer">${rich(q.answer)}</p>` : ""}${works.length ? `<ul class="q-works">${works.map(work).join("")}</ul>` : ""}</div>`;
+  const answers = (q.by || []).filter((a) => a && a.works && a.works.length);
+  if (!state && !q.answer && !answers.length) return "";
+  return `<div class="q-since">${state ? `<p class="q-state">${esc(state)}</p>` : ""}${q.answer ? `<p class="q-answer">${rich(q.answer)}</p>` : ""}${answers.length ? `<button type="button" class="q-part q-answers" aria-expanded="false">Answers<span class="q-n">${answers.length}</span>${CHEVRON}</button><ol class="q-works" hidden>${answers.map((a, i) => answerHtml(a, i + 1)).join("")}</ol>` : ""}</div>`;
 }
+
+// a question's own Lean formalization: its line of stages
+const questionLeanHtml = (q) =>
+  (q.lean || []).map((l) => leanHtml(l, STAGES.question)).join("");
 
 // a question: hung on its number in its paper, which links to it and names its id; its text, and
 // under it where the paper poses it and its kind when it asks for an experiment; then what has
@@ -155,7 +305,7 @@ function itemHtml(q, url) {
   const num = q.id
     ? `<a class="q-id" href="#${esc(q.id)}" title="${esc(q.id)}" aria-label="Question ${esc(q.id)}">${esc(q.id.split(".").pop())}</a>`
     : "";
-  return `<li class="q-item${q.state ? ` s-${esc(q.state)}` : ""}"${q.id ? ` id="${esc(q.id)}"` : ""}>${num}<div class="q-ask"><p class="q-text">${rich(q.text)}</p>${where.length ? `<p class="q-meta">${where.map((x) => `<span>${x}</span>`).join("")}</p>` : ""}</div>${sinceHtml(q)}</li>`;
+  return `<li class="q-item${q.state ? ` s-${esc(q.state)}` : ""}"${q.id ? ` id="${esc(q.id)}"` : ""}>${num}<div class="q-ask"><p class="q-text">${rich(q.text)}</p>${where.length ? `<p class="q-meta">${where.map((x) => `<span>${x}</span>`).join("")}</p>` : ""}${questionLeanHtml(q)}</div>${sinceHtml(q)}</li>`;
 }
 
 // a paper: its title, a link to it, its authors, venue and year, and its entry
@@ -321,11 +471,17 @@ export function questionsView(section, m, { onReveal, onDraw }) {
                     PARTS[partOf(q)],
                     STATE[q.state || "open"],
                     q.answer,
-                    ...(q.by || []).flatMap((w) => [
-                      w.title,
-                      Array.isArray(w.authors) ? w.authors.join(" ") : w.authors,
-                      w.year,
-                      w.shows,
+                    ...(q.by || []).flatMap((a) => [
+                      ...(a.works || []).flatMap((w) => [
+                        w.title,
+                        Array.isArray(w.authors)
+                          ? w.authors.join(" ")
+                          : w.authors,
+                        w.year,
+                        w.shows,
+                      ]),
+                      ...(a.credits || []).map((c) => c.name),
+                      ...(a.lean || []).map((l) => l.name),
                     ]),
                   ].join(" "),
                 )} ${about}`,
@@ -576,6 +732,27 @@ export function questionsView(section, m, { onReveal, onDraw }) {
       mark(el, how);
       return true;
     });
+  // a question's answers open and close on their label
+  section.addEventListener("click", (ev) => {
+    const label = ev.target.closest(".q-answers");
+    if (!label) return;
+    const list = label.nextElementSibling;
+    const open = list.hidden;
+    list.hidden = !open;
+    label.setAttribute("aria-expanded", String(open));
+  });
+  // a line of stages opens and closes its list, on its button or anywhere on it outside its link
+  section.addEventListener("click", (ev) => {
+    const row = ev.target.closest(".q-row");
+    if (!row || ev.target.closest("a")) return;
+    const button = row.querySelector(".q-open");
+    const list = row.nextElementSibling;
+    if (!button || !list) return;
+    const open = list.hidden;
+    list.hidden = !open;
+    button.setAttribute("aria-expanded", String(open));
+    row.parentElement.classList.toggle("open", open);
+  });
   section.addEventListener("click", (ev) => {
     const a = ev.target.closest('a[href^="#"]');
     if (!a || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey)

@@ -24,8 +24,13 @@ countries, which open to their institutions and these to their authors. Last com
 the papers pose, a page at a time, under their hubs and families, each under the paper that poses
 it, with where the paper poses it: a paper's open problems, then the further work it proposes; a
 page never splits a paper's questions. A question settled or advanced since gives its status
-(partial, claimed, solved), what is known now, and the works that settle or advance it, a draft
-among them named as one. Their mathematics, written in TeX between dollar signs, is set with
+(partial, claimed, solved), what is known now, and the answers that settle or advance it, a list
+closed until its label is clicked. Each answer, numbered and led by how it bears on the question,
+gives the works it rests on (a draft among them named as one), who made it, and two lines of the stages
+through which it is checked: "Paper" (math reviewed, answers the question) and "Lean", linked to its
+formalization (statement faithful, kernel-checked, proof faithful), each stage marked hollow until
+checked. A line opens to each stage's checks: who checked, whether a person, an AI or a machine,
+when, and the evidence. A question formalized in Lean shows its own line of stages. Their mathematics, written in TeX between dollar signs, is set with
 [KaTeX](https://katex.org), read from jsDelivr only when a text holds some, and the path of a draft
 links to its package. Switches narrow them by hub, by part (open problems, further work), by
 kind (theoretical, experimental) and, once some question is not open, by status. A pinned paper
