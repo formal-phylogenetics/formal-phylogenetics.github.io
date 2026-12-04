@@ -84,7 +84,62 @@
    "text": "By breaking down collections of phylogenetic trees into quartets, QNet might be used as the basis for new methods constructing supertrees and supernetworks.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Discussion (concluding paragraph), p. 538"
+   "state": "solved",
+   "at": "Discussion (concluding paragraph), p. 538",
+   "answer": "SuperQ implements the proposed QNet-based supernetwork, and quartet-joining gives a related tree-fitting procedure with consistency for complete tree-induced quartet weights.",
+   "by": [
+    {
+     "relation": "resolution",
+     "scope": "SuperQ is the requested implemented QNet-derived quartet supernetwork method for overlapping tree sets. Quartet-joining supplies a related weighted-quartet tree method, with exact recovery when the aggregated quartet function is fully tree-induced. Arbitrarily sparse or conflicting input is outside that exact-recovery corollary.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "QNet: An Agglomerative Method for the Construction of Phylogenetic Networks from Weighted Quartets",
+       "url": "https://doi.org/10.1093/molbev/msl180",
+       "authors": "Grünewald et al.",
+       "year": "2007",
+       "shows": "Proposes using induced quartets from collections of phylogenetic trees for QNet-based supertrees and supernetworks."
+      },
+      {
+       "title": "SuperQ: Computing Supernetworks from Quartets",
+       "url": "https://doi.org/10.1109/TCBB.2013.8",
+       "authors": "Stefan Grünewald, Andreas Spillner, Sarah Bastkowski, Anja Bögershausen, Vincent Moulton",
+       "year": "2013",
+       "shows": "Develops and tests the direct QNet adaptation for weighted partial input trees."
+      },
+      {
+       "title": "From Trees to Networks and Back",
+       "url": "https://ueaeprints.uea.ac.uk/id/eprint/49692/",
+       "authors": "Sarah Bastkowski",
+       "year": "2013",
+       "shows": "Spells out the five steps, the treatment of unobserved supports and the nonnegative least-squares fit."
+      },
+      {
+       "title": "Consistency of the QNet algorithm for generating planar split networks from weighted quartets",
+       "url": "https://doi.org/10.1016/j.dam.2008.06.038",
+       "authors": "Stefan Grünewald, Vincent Moulton, Andreas Spillner",
+       "year": "2009",
+       "shows": "Defines quartet-joining and proves exact recovery for QNet on a circularly induced weight function and quartet-joining on a tree-induced one."
+      }
+     ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/qnet.2-quartet-supertrees-and-networks",
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-03",
+        "note": "Checked the SuperQ workflow and its restricted least-squares fit, and Corollary 6.1 of the quartet-joining paper. The exact result applies to a tree-induced quartet weight function. The stated length-preserving restrictions yield that function when every four-set is covered and the weights are kept on a common scale.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/1180", "https://doi.org/10.1093/molbev/msl180", "https://doi.org/10.1109/TCBB.2013.8", "https://ueaeprints.uea.ac.uk/id/eprint/49692/", "https://doi.org/10.1016/j.dam.2008.06.038", "https://doi.org/10.1007/978-3-540-87361-7_24", "https://spectre-suite-of-phylogenetic-tools-for-reticulate-evolution.readthedocs.io/en/latest/superq.html", "https://github.com/vltanh/phylogenetics-open-questions/blob/0c2ede2a881da3310512e3f2321561ecab81fb5b/answers/packages/qnet.2-quartet-supertrees-and-networks/README.md"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    }
+   ]
   }
  ],
  "lean4-phylo-network/durand2011": [
@@ -191,14 +246,14 @@
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "This characterizes rate-uniform filtering in the paired-cherry Jukes–Cantor quartet model. A general rule for unequal pendants, larger networks and other substitution models remains open.",
+     "scope": "At positive paired-cherry Jukes–Cantor quartet lengths, one percentage works at every positive rate exactly when it is $100/3$ and the internal length is at least $(a+b)/6$. Finite nonnegative admissible mixtures preserve the separation. Arbitrary pendant lengths, networks and other substitution models remain open.",
      "publication": "draft",
      "check": "checked",
      "works": [
       {
        "title": "A sharp rate-uniform threshold for QuartetSuite",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/yang2014-quartetbased.3-rate-uniform-threshold",
-       "shows": "For a Jukes–Cantor quartet with pendants $(a,a,b,b)$ paired within the two true cherries and internal length $s$, the draft proves that one fixed percentage separates the true and false splits at every positive mutation rate exactly when $s\\ge(a+b)/6$. The percentage must be $100/3$. It gives the feasible interval at each parameter point and an asymmetric example where the corresponding mean-pendant inequality fails.",
+       "shows": "For a Jukes–Cantor quartet with positive pendant lengths paired within the two true cherries, the population split filter succeeds at every positive common rate exactly when the percentage is $100/3$ and the internal length is at least $(a+b)/6$, where $a,b$ are the two pendant lengths. The percentage also separates any nonzero finite nonnegative mixture of admissible laws on the same split.",
        "draft": true
       }
      ],
@@ -229,11 +284,71 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Lean verifies the literal quartet and trivial weights, the exact interval, the sharp all-rate iff, the switched-candidate polynomial certificate and the finite-mixture bound with minima taken after mixing.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/a6d84778ae99c0ddbfb8363cd3befa18ba8ecda8/answers/packages/yang2014-quartetbased.3-rate-uniform-threshold/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/a6d84778ae99c0ddbfb8363cd3befa18ba8ecda8/answers/packages/yang2014-quartetbased.3-rate-uniform-threshold/lean/RateThreshold/Defs.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/a6d84778ae99c0ddbfb8363cd3befa18ba8ecda8/answers/packages/yang2014-quartetbased.3-rate-uniform-threshold/lean/RateThreshold/BalancedRates.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-04",
+          "note": "Lean, NanoDa and verified Con-Ron accepted all 36 original targets. The standalone archive rebuilt successfully.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/a6d84778ae99c0ddbfb8363cd3befa18ba8ecda8/answers/packages/yang2014-quartetbased.3-rate-uniform-threshold/lean/palomar/RateThreshold/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/a6d84778ae99c0ddbfb8363cd3befa18ba8ecda8/answers/packages/yang2014-quartetbased.3-rate-uniform-threshold/lean/palomar/RateThreshold/Solution.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "proof": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Checked the direct site law, exact sign certificate, saturation and the slope of the actual normalizer. Verified the comparison of the mixture normalizer with the sums of the per-component lower and upper bounds.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/a6d84778ae99c0ddbfb8363cd3befa18ba8ecda8/answers/packages/yang2014-quartetbased.3-rate-uniform-threshold/lean/RateThreshold/BalancedModel.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/a6d84778ae99c0ddbfb8363cd3befa18ba8ecda8/answers/packages/yang2014-quartetbased.3-rate-uniform-threshold/lean/RateThreshold/BalancedCertificate.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/a6d84778ae99c0ddbfb8363cd3befa18ba8ecda8/answers/packages/yang2014-quartetbased.3-rate-uniform-threshold/lean/RateThreshold/BalancedRates.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/a6d84778ae99c0ddbfb8363cd3befa18ba8ecda8/answers/packages/yang2014-quartetbased.3-rate-uniform-threshold/lean/RateThreshold/BalancedMixtures.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked literal quartet and triplet events, parameter saturation, the equal right slopes at the candidate minimum and the endpoint interpolation in the switched case. Exact rational checks covered candidate switches, ties and minima taken after mixing.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/a6d84778ae99c0ddbfb8363cd3befa18ba8ecda8/answers/packages/yang2014-quartetbased.3-rate-uniform-threshold/docs/paper.pdf", "https://doi.org/10.1186/1752-0509-8-21"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked the percentage filter and the trivial-split normalization in the primary paper. The result covers paired-cherry quartets at all rates and finite mixtures of admissible laws. The larger-network and arbitrary-model questions remain open.",
+        "evidence": ["https://doi.org/10.1186/1752-0509-8-21", "https://github.com/vltanh/phylogenetics-open-questions/blob/a6d84778ae99c0ddbfb8363cd3befa18ba8ecda8/answers/packages/yang2014-quartetbased.3-rate-uniform-threshold/docs/paper.pdf"],
+        "independent": false,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -242,7 +357,7 @@
         "note": "Compared the cited result with the source question. This characterizes rate-uniform filtering in the paired-cherry Jukes–Cantor quartet model. A general rule for unequal pendants, larger networks and other substitution models remains open.",
         "evidence": ["https://doi.org/10.1186/1752-0509-8-21", "https://github.com/vltanh/phylogenetics-open-questions/blob/7da1ad306779a3f11f847620a6e6f1f8427200f7/answers/packages/yang2014-quartetbased.3-rate-uniform-threshold/docs/paper.tex"],
         "independent": false,
-        "earlier": false
+        "earlier": true
        }
       ]
      }
@@ -467,7 +582,75 @@
    "text": "Develop a statistical test to decide when empirical quartet concordance factors are close enough to treelike to doubt the presence of a 4-cycle, the first obstacle to turning the identifiability proof into a network construction method for noisy data.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Sect. 10 (Discussion), p. 529; also Sect. 1 (Introduction), p. 496"
+   "state": "solved",
+   "at": "Sect. 10 (Discussion), p. 529; also Sect. 1 (Introduction), p. 496",
+   "answer": "NANUQ tests treelike quartet counts. TINNiK and NANUQ+ use a broader equality-line cut test that includes anomalous $3_2$-cycles and tests Baños’s Big Cycle criterion. The test distinguishes four-cycles generically under the stated NMSC assumptions.",
+   "by": [
+    {
+     "relation": "resolution",
+     "scope": "Resolves the first challenge in §10 as a statistical decision on empirical counts at four fixed taxa. The $T_3$ test assesses treelike fit with all induced $3_2$ factors assumed treelike for its four-cycle interpretation. The cut test supplies the more general level-1 criterion, subject to generic parameters for the converse. A failure to reject means insufficient evidence for a four-cycle. The published tests use approximate finite-count calibration, and Baños’s identical $3_2$ and $4_1$ factors in Examples 6–7 exclude a universal single-quartet classification. The second §10 challenge of reconstruction with erroneous quartet calls is separate.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Identifying Species Network Features from Gene Tree Quartets Under the Coalescent Model",
+       "url": "https://doi.org/10.1007/s11538-018-0485-4",
+       "authors": "Baños",
+       "year": "2019",
+       "shows": "The Cycle property is failure of equality of the two smallest CFs. The Big Cycle property requires all three CFs to differ and is generically equivalent to a four-cycle in the induced level-1 quartet. Examples 6 and 7 give identical non-tree-like CFs from a $3_2$-cycle and a $4_1$-cycle. The Discussion asks for a test on noisy empirical CFs."
+      },
+      {
+       "title": "Hypothesis Testing Near Singularities and Boundaries",
+       "url": "https://doi.org/10.1214/19-EJS1576",
+       "authors": "Mitchell, Allman, Rhodes",
+       "year": "2019",
+       "shows": "Defines the three-spoke $T_3$ null and derives and evaluates sampling approximations for its trinomial likelihood-ratio test near the star singularity."
+      },
+      {
+       "title": "NANUQ: A Method for Inferring Species Networks from Gene Trees Under the Coalescent Model",
+       "url": "https://doi.org/10.1186/s13015-019-0159-2",
+       "authors": "Allman, Baños, Rhodes",
+       "year": "2019",
+       "shows": "Uses a star test to gate the inference and $T_3$ to assess a tree-like quartet, giving a four-cycle call after rejecting the tree-like null with a resolved signal. The consistency theorem assumes tree-like CFs for all induced $3_2$ quartets."
+      },
+      {
+       "title": "TINNiK: Inference of the Tree of Blobs of a Species Network Under the Coalescent Model",
+       "url": "https://doi.org/10.1186/s13015-024-00266-2",
+       "authors": "Allman, Baños, Mitchell, Rhodes",
+       "year": "2024",
+       "shows": "Tests the union of all equality lines against a trinomial alternative using a likelihood ratio. This includes anomalous $3_2$ vectors in the null. In the proof of Theorem 4 the per-quartet decisions are consistent for generic network parameters and a suitable sequence of levels tending to zero."
+      },
+      {
+       "title": "NANUQ+: A Divide-and-Conquer Approach to Network Estimation",
+       "url": "https://doi.org/10.1186/s13015-025-00274-w",
+       "authors": "Allman et al.",
+       "year": "2025",
+       "shows": "Uses the cut test in a statistically consistent estimator for binary level-1 networks with generic parameters and independent NMSC gene trees, with 2- and 3-cycles contracted and 4-cycle hybrid edges undirected. Its theorem permits the $T_3$ test in the absence of anomalous quartets."
+      },
+      {
+       "title": "MSCquartets 1.0: Quartet Methods for Species Trees and Networks Under the Multispecies Coalescent Model in R",
+       "url": "https://doi.org/10.1093/bioinformatics/btaa868",
+       "authors": "Rhodes et al.",
+       "year": "2021",
+       "shows": "Documents the original software implementation of the per-quartet tree test and the NANUQ workflow."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-03",
+        "note": "Checked Baños’s Big Cycle criterion and indistinguishable quartet examples, NANUQ’s three-spoke null, the equality-line null and consistency proof in TINNiK, and the level-1 guarantee in NANUQ+. The review covers the fixed-quartet testing problem with its model and calibration assumptions.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/1168", "https://doi.org/10.1007/s11538-018-0485-4", "https://doi.org/10.1214/19-EJS1576", "https://doi.org/10.1186/s13015-019-0159-2", "https://doi.org/10.1186/s13015-024-00266-2", "https://doi.org/10.1186/s13015-025-00274-w", "https://doi.org/10.1093/bioinformatics/btaa868", "https://github.com/vltanh/phylogenetics-open-questions/blob/81f161dab8d67adff63e7f08ced6e588cd971e3c/answers/literature--banos2019.1--quartet-cycle-tests.json"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "banos2019.2",
@@ -624,6 +807,16 @@
         "evidence": ["https://doi.org/10.1186/s13015-019-0159-2", "https://doi.org/10.1186/s13015-025-00274-w", "https://link.springer.com/article/10.1186/s13015-025-00274-w"],
         "independent": true,
         "earlier": false
+       },
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "This implements the final inference step in the NANUQ workflow through quantitative cycle resolution.",
+        "evidence": ["https://doi.org/10.1186/s13015-025-00274-w", "https://github.com/vltanh/phylogenetics-open-questions/blob/737b1596c8834e0a4121ebb21d89bcc9d0ec8775/answers/literature--nanuq.1.json"],
+        "independent": true,
+        "earlier": false
        }
       ]
      }
@@ -748,10 +941,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "The pinned build and standard-axiom audit passed for 151 declarations including 22 Solution targets. The finite checks also passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/4065b571b81c64e8b854ea3178dc7deb24bbbc5f/answers/packages/nanuq.3-dependent-quartet-evidence/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked predictable fixed-axis betting, factorial wealth, finite stopping, FDR and crossing bounds, and the closed-cut selection obstructions. The guarantees use the stated conditional equality assumption.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/e50ea8208e3fc111dbd3d0e82224837210e700cc/answers/packages/nanuq.3-dependent-quartet-evidence", "https://github.com/vltanh/phylogenetics-open-questions/pull/59"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -760,6 +979,16 @@
         "date": "2026-12-02",
         "note": "Compared the cited result with the source question. The method handles cut-quartet testing, including the star as part of the composite null. It leaves separate star testing, test power, and the downstream reconstruction error open.",
         "evidence": ["https://doi.org/10.1186/s13015-019-0159-2", "https://github.com/vltanh/phylogenetics-open-questions/blob/a7feb651604540558b4dd6d7400fc920e54912e6/answers/packages/nanuq.3-dependent-quartet-evidence/docs/paper.tex", "https://doi.org/10.1111/rssb.12489"],
+        "independent": false,
+        "earlier": false
+       },
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "The method handles cut-quartet testing, including the star as part of the composite null. It leaves separate star testing, test power, and the downstream reconstruction error open.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/e50ea8208e3fc111dbd3d0e82224837210e700cc/answers/packages/nanuq.3-dependent-quartet-evidence", "https://github.com/vltanh/phylogenetics-open-questions/pull/59"],
         "independent": false,
         "earlier": false
        }
@@ -816,14 +1045,14 @@
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "This speeds up the $3|4$ weighting stage for sparse sextet inputs supplied by the caller. It leaves alignment preprocessing and dense reconstruction open. The exposed dense-output bound applies when every positive weight must be listed.",
+     "scope": "Exact output-sensitive evaluation of the QS-Net septet formula and a polynomial certificate bound for positive full splits with at least four taxa on each side. The general runtime questions for alignment preprocessing and dense reconstruction remain open.",
      "publication": "draft",
      "check": "checked",
      "works": [
       {
        "title": "Sparse QS-Net septet evaluation and certificates for positive full splits",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/qs-net.1-sparse-septet-evaluation",
-       "shows": "The draft replaces QS-Net's dense $3\\mid4$ split-weight scan by exact sparse evaluation. Given positive rational sextet weights supported on $s$ distinct six-taxon sets, it streams all positive septet weights using $O(n+s+s(n-6))$ expected dictionary and arithmetic operations and $O(n+s)$ working storage. Constant positive sextet weights make all $35\\binom{n}{7}$ septet outputs positive.",
+       "shows": "Given positive rational sextet weights on $s$ distinct six-taxon supports, the algorithm streams every positive QS-Net $3\\mid4$ weight exactly once using $O(n+s+s(n-6))$ expected dictionary and arithmetic operations and $O(n+s)$ working storage. Constant positive sextet weights make all $35\\binom{n}{7}$ outputs positive. An anchored certificate decodes each positive full split with at least four taxa on each side and bounds their number by $\\binom{n-1}{2}\\binom{n-3}{4}$.",
        "draft": true
       }
      ],
@@ -854,11 +1083,71 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Lean verifies the original seven-term formula’s exact sparse omission, unique ownership, count bounds, the four-sextet star and literal three-column witness, and the anchored decoder and certificate bounds for positive balanced full splits.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/d272bbd6601941b47301a3eb0c6c35962a5d5256/answers/packages/qs-net.1-sparse-septet-evaluation/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/d272bbd6601941b47301a3eb0c6c35962a5d5256/answers/packages/qs-net.1-sparse-septet-evaluation/lean/SparseSeptet/Defs.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/d272bbd6601941b47301a3eb0c6c35962a5d5256/answers/packages/qs-net.1-sparse-septet-evaluation/lean/SparseSeptet/FullDefs.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-04",
+          "note": "Lean, NanoDa and verified Con-Ron accepted all 45 original targets. The standalone archive rebuilt successfully.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/d272bbd6601941b47301a3eb0c6c35962a5d5256/answers/packages/qs-net.1-sparse-septet-evaluation/lean/palomar/SparseSeptet/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/d272bbd6601941b47301a3eb0c6c35962a5d5256/answers/packages/qs-net.1-sparse-septet-evaluation/lean/palomar/SparseSeptet/Solution.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "proof": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Checked the supports and ownership of actual source keys, the signed star formula, the site-count bridge, the positive-gap implications, the anchored certificate count, and the finite probe bounds.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/d272bbd6601941b47301a3eb0c6c35962a5d5256/answers/packages/qs-net.1-sparse-septet-evaluation/lean/SparseSeptet/Main.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/d272bbd6601941b47301a3eb0c6c35962a5d5256/answers/packages/qs-net.1-sparse-septet-evaluation/lean/SparseSeptet/Full.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked support ownership and the output lower bound, all eight directed gaps in the full-split formula, the minimizing anchored decoder and the certificate count. Exact enumeration agreed with every anchor on three additional ten-taxon tables.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/d272bbd6601941b47301a3eb0c6c35962a5d5256/answers/packages/qs-net.1-sparse-septet-evaluation/docs/paper.pdf", "https://doi.org/10.3389/fgene.2019.00607"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked the source formula and all 72 coefficient rows in the pinned implementation. The three-column example refutes the article’s six-taxon zero-extension rationale. The released implementation starts from seven-taxon weights.",
+        "evidence": ["https://doi.org/10.3389/fgene.2019.00607", "https://github.com/Tmyiri/QS-Net/tree/d121ba9cea8105caed4bd0836ec23f8347935646/cpp", "https://github.com/vltanh/phylogenetics-open-questions/blob/d272bbd6601941b47301a3eb0c6c35962a5d5256/answers/packages/qs-net.1-sparse-septet-evaluation/docs/paper.pdf"],
+        "independent": false,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -867,7 +1156,7 @@
         "note": "Compared the cited result with the source question. This speeds up the $3|4$ weighting stage for sparse sextet inputs supplied by the caller. It leaves alignment preprocessing and dense reconstruction open. The exposed dense-output bound applies when every positive weight must be listed.",
         "evidence": ["https://doi.org/10.3389/fgene.2019.00607", "https://github.com/vltanh/phylogenetics-open-questions/blob/7da1ad306779a3f11f847620a6e6f1f8427200f7/answers/packages/qs-net.1-sparse-septet-evaluation/docs/paper.tex", "https://github.com/Tmyiri/QS-Net/tree/d121ba9cea8105caed4bd0836ec23f8347935646/cpp"],
         "independent": false,
-        "earlier": false
+        "earlier": true
        }
       ]
      }
@@ -1652,14 +1941,14 @@
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "This is an exact sensitivity analysis of population quartet probabilities under a specified conditional error model. It gives no empirical estimate of the error cap and does not couple errors across overlapping quartets.",
+     "scope": "Sharp local thresholds and attaining three-state channels, exact coordinate-box margins, and a complete classification of stochastic channels preserving the tree or cut locus. Estimating the error cap and calibrating whole-network tests remain open.",
      "publication": "draft",
      "check": "checked",
      "works": [
       {
        "title": "Sharp error budgets for quartet reticulation signals",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/nanuq-plus.3-sharp-error-regions",
-       "shows": "The draft models misclassified gene trees for one quartet by an unknown confusion matrix subject to a per-topology error cap. The minimum cap compatible with a true tree equals the gap between the two smallest observed concordance factors. For the cut-quartet equality locus it equals the smaller of the two adjacent gaps. The draft constructs attaining channels and classifies the channels preserving either locus.",
+       "shows": "For a single quartet under an unknown stochastic channel with a per-topology error cap, the smallest cap compatible with a true tree is the gap between the two smallest observed concordance factors. The cut locus uses the smaller adjacent gap. A radius η in coordinate uncertainty reduces both margins by 2η, with a floor of zero. All channels preserving either full locus are characterized by collapse or scaled permutation, with sharp identity-centered error cutoffs of 2/3 and 1/2 respectively.",
        "draft": true
       }
      ],
@@ -1690,11 +1979,71 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Lean verifies the exact finite channel and truncated-spoke models, the sharp margins and their coordinate-box corrections, the positive four-cycle inverse, and the complete preserver classification with its sharp error cutoffs.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/70d948fd9814d7a8951e01504c4bbcae8ed015c3/answers/packages/nanuq-plus.3-sharp-error-regions/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/70d948fd9814d7a8951e01504c4bbcae8ed015c3/answers/packages/nanuq-plus.3-sharp-error-regions/lean/QuartetErrors/Defs.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/70d948fd9814d7a8951e01504c4bbcae8ed015c3/answers/packages/nanuq-plus.3-sharp-error-regions/lean/QuartetErrors/Preservers.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-04",
+          "note": "Lean, NanoDa and verified Con-Ron accepted all 24 original targets. The standalone archive rebuilt successfully.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/70d948fd9814d7a8951e01504c4bbcae8ed015c3/answers/packages/nanuq-plus.3-sharp-error-regions/lean/palomar/QuartetErrors/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/70d948fd9814d7a8951e01504c4bbcae8ed015c3/answers/packages/nanuq-plus.3-sharp-error-regions/lean/palomar/QuartetErrors/Solution.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "proof": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Checked the attaining channel, the line assignments and both directions of the preserver classification, including singular channels, exact probes and attainment at each cutoff.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/70d948fd9814d7a8951e01504c4bbcae8ed015c3/answers/packages/nanuq-plus.3-sharp-error-regions/lean/QuartetErrors/Channel.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/70d948fd9814d7a8951e01504c4bbcae8ed015c3/answers/packages/nanuq-plus.3-sharp-error-regions/lean/QuartetErrors/Margins.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/70d948fd9814d7a8951e01504c4bbcae8ed015c3/answers/packages/nanuq-plus.3-sharp-error-regions/lean/QuartetErrors/FourCycle.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/70d948fd9814d7a8951e01504c4bbcae8ed015c3/answers/packages/nanuq-plus.3-sharp-error-regions/lean/QuartetErrors/Preservers.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked surviving mass, the interval criterion, sorted and unsorted box inequalities, the positive inverse and classifications through the equality-line argument. Exact transport and direct affine-segment checks agreed with both implementations.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/70d948fd9814d7a8951e01504c4bbcae8ed015c3/answers/packages/nanuq-plus.3-sharp-error-regions/docs/paper.pdf", "https://doi.org/10.1186/s13015-025-00274-w", "https://arxiv.org/abs/1711.10545"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked the tree and cut null loci in NANUQ and NANUQ+ and the coordinate permutation in Baños’s four-cycle formula. The sharp thresholds concern a single quartet under an assumed conditional cap.",
+        "evidence": ["https://doi.org/10.1186/s13015-025-00274-w", "https://arxiv.org/abs/1711.10545", "https://github.com/vltanh/phylogenetics-open-questions/blob/70d948fd9814d7a8951e01504c4bbcae8ed015c3/answers/packages/nanuq-plus.3-sharp-error-regions/docs/paper.pdf"],
+        "independent": false,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -1703,7 +2052,7 @@
         "note": "Compared the cited result with the source question. This is an exact sensitivity analysis of population quartet probabilities under a specified conditional error model. It gives no empirical estimate of the error cap and does not couple errors across overlapping quartets.",
         "evidence": ["https://doi.org/10.1186/s13015-025-00274-w", "https://github.com/vltanh/phylogenetics-open-questions/blob/7da1ad306779a3f11f847620a6e6f1f8427200f7/answers/packages/nanuq-plus.3-sharp-error-regions/docs/paper.tex"],
         "independent": false,
-        "earlier": false
+        "earlier": true
        }
       ]
      }
@@ -2295,7 +2644,62 @@
    "text": "Elucidate properties of constrained phylogenetic networks more complex than galled-trees through structural properties of the conflict graph.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 9 (Future Work and Open Questions), pp. 11–12"
+   "state": "solved",
+   "at": "Section 9 (Future Work and Open Questions), pp. 11–12",
+   "answer": "Conflict components give the mutation sets of blobs in a fully decomposed recombination network. The published construction specifies when componentwise optima also give a global optimum.",
+   "by": [
+    {
+     "relation": "resolution",
+     "scope": "Binary infinite-sites networks with a fixed ancestor and either single-crossover or unrestricted multiple-crossover recombination. The conflict graph identifies the mutation sets of the blobs in a fully decomposed realization and gives a canonical attachment tree under the efficiency hypothesis. The example and optimality criteria specify when this structural decomposition can be used to minimize recombination events globally.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Efficient reconstruction of phylogenetic networks with constrained recombination",
+       "url": "https://doi.org/10.1109/csb.2003.1227337",
+       "authors": "Gusfield, Eddhu, Langley",
+       "year": "2003",
+       "shows": "Defines the binary infinite-sites network and the conflict graph relative to an all-zero ancestor, then asks how that graph controls networks beyond node-disjoint cycles."
+      },
+      {
+       "title": "A Fundamental Decomposition Theory for Phylogenetic Networks and Incompatible Characters",
+       "url": "https://doi.org/10.1007/11415770_17",
+       "authors": "Dan Gusfield and Vikas Bansal",
+       "year": "2005",
+       "shows": "Gives the one-blob-per-component existence theorem and constructs the independent attachment tree."
+      },
+      {
+       "title": "A Decomposition Theory for Phylogenetic Networks and Incompatible Characters",
+       "url": "https://doi.org/10.1089/cmb.2006.0137",
+       "authors": "Dan Gusfield, Vikas Bansal, Vineet Bafna and Yun S. Song",
+       "year": "2007",
+       "shows": "Proves componentwise optimality among fully decomposed realizations, a canonical contracted tree, sufficient conditions for global optimality, and counterexamples to unconditional global optimality."
+      }
+     ],
+     "credits": [
+      {
+       "name": "The-Anh Vu-Le",
+       "role": "directed by",
+       "type": "human"
+      }
+     ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/gusfield2003.2-network-decomposition",
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked Theorem 1 on conflict components, the contraction argument, and the scope of the exact fully decomposed construction for a prescribed ancestor.",
+        "evidence": ["https://doi.org/10.1109/csb.2003.1227337", "https://doi.org/10.1007/11415770_17", "https://doi.org/10.1089/cmb.2006.0137", "https://github.com/vltanh/phylogenetics-open-questions/blob/28b375434eb7248044314c3a8db35a6df3fe180e/answers/packages/gusfield2003.2-network-decomposition/README.md"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    }
+   ]
   }
  ],
  "lean4-phylo-network/neighbor-net": [
@@ -2438,14 +2842,144 @@
    "text": "Design network methods that produce collections of splits other than circular ones, for evolutionary histories that planar splits graphs are not general enough to represent.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Discussion, p. 264"
+   "state": "solved",
+   "at": "Discussion, p. 264",
+   "by": [
+    {
+     "relation": "resolution",
+     "scope": "Gives a reconstruction method for flat split systems beyond circular taxon arrangements. On four taxa it can retain all three pairings when they have positive weight and a singleton split has zero weight.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "FlatNJ: A Novel Network-Based Approach to Visualize Evolutionary and Biogeographical Relationships",
+       "url": "https://doi.org/10.1093/sysbio/syu001",
+       "authors": "Monika Balvočiūtė, Andreas Spillner, and Vincent Moulton",
+       "year": "2014",
+       "shows": "An agglomerative method takes weighted 4-splits. The planar signal can place taxa in the interior and can support splits outside the circular class. Its input uses both $1|3$ and $2|2$ splits on four taxa."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the line-separable definition, exact consistency scope, and the four-taxon rule retaining all but one minimum-weight split.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/1122", "https://doi.org/10.1093/molbev/msh018", "https://doi.org/10.1093/sysbio/syu001"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "resolution",
+     "scope": "The question asks for methods capable of reporting weighted splits outside Neighbor-Net's circular class. Quartet-Net gives both an exact reconstruction theorem under induced 2-weakly compatible input and a published split output whose restriction contains all three quartet resolutions, which no circular order can realize. The result concerns implicit split systems. Recovery of the events or parental histories in a recombination network is the separate question neighbor-net.4.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Quartet-Net: A Quartet-Based Method to Reconstruct Phylogenetic Networks",
+       "url": "https://doi.org/10.1093/molbev/mst040",
+       "authors": "Yang, Grünewald, Wan",
+       "year": "2013",
+       "shows": "The algorithm extends partial splits, prunes zero-weight candidates, and recovers the full weighted system for triplet and quartet weights induced by a 2-weakly compatible system. This class extends weak compatibility and includes noncircular systems."
+      },
+      {
+       "title": "Quartet-based methods to reconstruct phylogenetic networks",
+       "url": "https://doi.org/10.1186/1752-0509-8-21",
+       "authors": "Yang et al.",
+       "year": "2014",
+       "shows": "The reported Quartet-Net split output includes $ab|cdefg$, $acefg|bd$, and $adefg|bc$. Restricted to $\\{a,b,c,d\\}$, these give $ab|cd$, $ac|bd$, and $ad|bc$. Each was recovered in all 100 simulated runs."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked reconstruction for weights induced by a 2-weakly compatible system and the three observed splits whose restrictions exhaust the quartet pairings, which no circular order can realize.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/1122", "https://doi.org/10.1093/molbev/msh018", "https://doi.org/10.1093/molbev/mst040", "https://doi.org/10.1186/1752-0509-8-21"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "neighbor-net.4",
    "text": "Unravel the composite of gene and segment histories represented by a splits graph into a complete reconstruction of the recombination history.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Discussion, last paragraph, p. 264"
+   "state": "solved",
+   "at": "Discussion, last paragraph, p. 264",
+   "answer": "A pooled Neighbor-Net graph cannot identify genomic order or a unique complete recombination history. Published methods recover partial or compatible scenarios from ordered alignments and rooted segment trees.",
+   "by": [
+    {
+     "relation": "resolution",
+     "scope": "Gives a negative resolution to complete inversion of the pooled Neighbor-Net summary. Even ordinary Hamming data identify no order of individual sites, and under ClonalOrigin some conversions have identical local genealogies even with positions retained. Reconstruction with richer inputs aims at compatible or statistically supported scenarios and does not recover a unique complete history in the general setting.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Neighbor-Net: An Agglomerative Method for the Construction of Phylogenetic Networks",
+       "url": "https://doi.org/10.1093/molbev/msh018",
+       "authors": "Bryant, Moulton",
+       "year": "2004",
+       "shows": "Describes distance-based split graphs as a composite of segment histories and asks how to proceed toward reconstructing the history."
+      },
+      {
+       "title": "Inferring Ancestral Recombination Graphs from Bacterial Genomic Data",
+       "url": "https://doi.org/10.1534/genetics.116.193425",
+       "authors": "Timothy G. Vaughan, David Welch, Alexei J. Drummond, Patrick J. Biggs, Tessy George, Nigel P. French",
+       "year": "2017",
+       "shows": "Proves the relevant likelihood factorization and explains the noninjective map from ancestral recombination graphs to local trees in this model."
+      },
+      {
+       "title": "A general and efficient representation of ancestral recombination graphs",
+       "url": "https://doi.org/10.1093/genetics/iyae100",
+       "authors": "Yan Wong, Anastasia Ignatieva, Jere Koskela, Gregor Gorjanc, Anthony W. Wohns, Jerome Kelleher",
+       "year": "2024",
+       "shows": "Shows event-time ambiguity and the loss of explicit recombination information under successive simplification while retaining the marginal genealogies."
+      },
+      {
+       "title": "Computing recombination networks from binary sequences",
+       "url": "https://doi.org/10.1093/bioinformatics/bti1126",
+       "authors": "Daniel H. Huson, Tobias H. Kloepper",
+       "year": "2005",
+       "shows": "Uses an infinite-sites binary alignment and splits incompatibility components to search for local parsimonious explanations. The code can leave some components unresolved and interpreting crossover positions requires physical column order."
+      },
+      {
+       "title": "Espalier: Efficient Tree Reconciliation and Ancestral Recombination Graphs Reconstruction Using Maximum Agreement Forests",
+       "url": "https://doi.org/10.1093/sysbio/syad040",
+       "authors": "David A. Rasmussen, Fangfang Guo",
+       "year": "2023",
+       "shows": "Uses ordered genomic intervals, sequence likelihood, and rooted local trees to reconcile segment histories and impute compatible recombination events. Full timing assembly requires time-calibrated trees."
+      }
+     ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/neighbor-net.4-recombination-history",
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-03",
+        "note": "Checked that pooled Hamming distances are invariant under a common site permutation. Vaughan et al.’s likelihood factors through interval-specific local trees and gives nonidentifiable histories. Split-based and local-tree methods with positional input recover constrained or supported scenarios.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/1177", "https://doi.org/10.1093/molbev/msh018", "https://doi.org/10.1534/genetics.116.193425", "https://doi.org/10.1093/genetics/iyae100", "https://doi.org/10.1093/bioinformatics/bti1126", "https://doi.org/10.1093/sysbio/syad040", "https://github.com/vltanh/phylogenetics-open-questions/blob/02a94e9b07d64e9a1212d1c8554cf324e949dcac/answers/packages/neighbor-net.4-recombination-history/README.md"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    }
+   ]
   }
  ],
  "lean4-phylo-network/gusfield2004-optimal": [
@@ -2915,10 +3449,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "The pinned build and standard-axiom audit passed for 89 declarations including 8 Solution targets. The finite checks also passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/2a9ae581dc5f668a6658d4cd40533300f338c373/answers/packages/huson2005.3-exact-incompatibility-tests/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the exact joint null rejection envelope for incompatible splits, the independent-noise products and the fixed-circle triangulation recurrence. The significance guarantee uses the supplied noise model.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/b363d52f9cf0545f9e9f36166cb771231956a146/answers/packages/huson2005.3-exact-incompatibility-tests", "https://github.com/vltanh/phylogenetics-open-questions/pull/120"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -2927,6 +3487,16 @@
         "date": "2026-12-02",
         "note": "Compared the cited result with the source question. The envelope and power bound require the assumed observed-split noise experiment. Their application to actual NeighborNet estimates and adequate power for the original test remain open.",
         "evidence": ["https://doi.org/10.1093/molbev/msj030", "https://github.com/vltanh/phylogenetics-open-questions/blob/ef63caf8c0f7f2264e98124166f234940e4196cf/answers/packages/huson2005.3-exact-incompatibility-tests/docs/paper.tex"],
+        "independent": false,
+        "earlier": false
+       },
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "The envelope and power bound require the assumed observed-split noise experiment. Their application to actual NeighborNet estimates and adequate power for the original test remain open.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/b363d52f9cf0545f9e9f36166cb771231956a146/answers/packages/huson2005.3-exact-incompatibility-tests", "https://github.com/vltanh/phylogenetics-open-questions/pull/120"],
         "independent": false,
         "earlier": false
        }
@@ -3414,10 +3984,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "The pinned build and standard-axiom audit passed for 456 declarations including 16 Solution targets. The finite checks also passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/3cad2229f095ea6738e9edb115ae9474415d8af8/answers/packages/althaus2008.3-linked-parsimony/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked preservation of unchanged vertices, attaining per-site and min-plus history scores, and witness extraction for a nonnegative directed cost matrix with a zero diagonal. The literal enumeration and subdivision argument are in the manuscript.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/34e894e7ec095e9dfbb87f4168819b5768a3935d/answers/packages/althaus2008.3-linked-parsimony", "https://github.com/vltanh/phylogenetics-open-questions/pull/98"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -3426,6 +4022,16 @@
         "date": "2026-12-02",
         "note": "Compared the cited result with the source question. The draft solves the linked-site reconstruction problem for every prescribed reticulation count on rooted binary topologies. The global topology search is exponential and the scoring bound applies to a single candidate.",
         "evidence": ["https://doi.org/10.1007/978-3-540-68552-4_21", "https://github.com/vltanh/phylogenetics-open-questions/blob/8b725215a273ad264d20cf7bcc98235162cabef5/answers/packages/althaus2008.3-linked-parsimony/docs/paper.tex", "https://d-nb.info/1051324181/34"],
+        "independent": false,
+        "earlier": false
+       },
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "The draft solves the linked-site reconstruction problem for every prescribed reticulation count on rooted binary topologies. The global topology search is exponential and the scoring bound applies to a single candidate.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/34e894e7ec095e9dfbb87f4168819b5768a3935d/answers/packages/althaus2008.3-linked-parsimony", "https://github.com/vltanh/phylogenetics-open-questions/pull/98"],
         "independent": false,
         "earlier": false
        }
@@ -3495,10 +4101,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "The pinned build and standard-axiom audit passed for 456 declarations including 16 Solution targets. The finite checks also passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/3cad2229f095ea6738e9edb115ae9474415d8af8/answers/packages/althaus2008.3-linked-parsimony/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked preservation of unchanged vertices, attaining per-site and min-plus history scores, and witness extraction for a nonnegative directed cost matrix with a zero diagonal. The literal enumeration and subdivision argument are in the manuscript.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/34e894e7ec095e9dfbb87f4168819b5768a3935d/answers/packages/althaus2008.3-linked-parsimony", "https://github.com/vltanh/phylogenetics-open-questions/pull/98"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -3507,6 +4139,16 @@
         "date": "2026-12-02",
         "note": "Compared the cited result with the source question. The draft allows any nonnegative rational mutation matrix on a finite alphabet, including asymmetric costs and costs that fail the triangle inequality. Its equivalence for the subdivision-permitted model assumes a common zero-diagonal matrix.",
         "evidence": ["https://doi.org/10.1007/978-3-540-68552-4_21", "https://github.com/vltanh/phylogenetics-open-questions/blob/8b725215a273ad264d20cf7bcc98235162cabef5/answers/packages/althaus2008.3-linked-parsimony/docs/paper.tex", "https://d-nb.info/1051324181/34"],
+        "independent": false,
+        "earlier": false
+       },
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "The draft allows any nonnegative rational mutation matrix on a finite alphabet, including asymmetric costs and costs that fail the triangle inequality. Its equivalence for the subdivision-permitted model assumes a common zero-diagonal matrix.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/34e894e7ec095e9dfbb87f4168819b5768a3935d/answers/packages/althaus2008.3-linked-parsimony", "https://github.com/vltanh/phylogenetics-open-questions/pull/98"],
         "independent": false,
         "earlier": false
        }
@@ -4916,7 +5558,7 @@
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "The reduction establishes APX-completeness for level one, including on distinct unweighted observations. The sharp special-family threshold is conditional, and the manuscript does not prove unconditional APX-completeness at the other positive levels.",
+     "scope": "Distinct-unweighted MaxCL-1 is APX-complete by an L-reduction with constants (17, 1). The instance has 9m triplets and optimum 8m plus the source ordering optimum. Higher fixed levels and the dense-input case remain open.",
      "publication": "draft",
      "check": "checked",
      "works": [
@@ -4954,11 +5596,71 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Lean verifies the actual distinct triplet set, unrestricted score and injective-order repair on gall codes, the canonical witness, occurrence formulas and approximation inequalities. The manuscript gives the graph realization and the external hardness transfers, including weight rounding.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/f66c074cda76b154f27191c4ed28c6912314b2ab/answers/packages/vaniersel2009-uniqueness.6-weighted-level-one-hardness/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/f66c074cda76b154f27191c4ed28c6912314b2ab/answers/packages/vaniersel2009-uniqueness.6-weighted-level-one-hardness/lean/TripletHardness/UnweightedDefs.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/f66c074cda76b154f27191c4ed28c6912314b2ab/answers/packages/vaniersel2009-uniqueness.6-weighted-level-one-hardness/lean/TripletHardness/UnweightedMain.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-04",
+          "note": "Lean, NanoDa, and verified Con-Ron accepted all 18 original targets. The standalone source archive rebuilt successfully.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/f66c074cda76b154f27191c4ed28c6912314b2ab/answers/packages/vaniersel2009-uniqueness.6-weighted-level-one-hardness/lean/palomar/TripletHardness/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/f66c074cda76b154f27191c4ed28c6912314b2ab/answers/packages/vaniersel2009-uniqueness.6-weighted-level-one-hardness/lean/palomar/TripletHardness/Solution.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "proof": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Checked unordered cherries, disjoint observations, the bound on defective blocks, rank refinement, exact canonical score, degree counts and the approximation guarantee.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/f66c074cda76b154f27191c4ed28c6912314b2ab/answers/packages/vaniersel2009-uniqueness.6-weighted-level-one-hardness/lean/TripletHardness/UnweightedBridge.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/f66c074cda76b154f27191c4ed28c6912314b2ab/answers/packages/vaniersel2009-uniqueness.6-weighted-level-one-hardness/lean/TripletHardness/UnweightedMain.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/f66c074cda76b154f27191c4ed28c6912314b2ab/answers/packages/vaniersel2009-uniqueness.6-weighted-level-one-hardness/lean/TripletHardness/UnweightedOccurrences.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked the private scaffold, first-split synchronization, exact loss transfer and the degree-three and weighted hardness implications. Literal switching checks covered 3,504 competitor DAGs and a separate calculation checked 17,280 rounded ordering scores.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/f66c074cda76b154f27191c4ed28c6912314b2ab/answers/packages/vaniersel2009-uniqueness.6-weighted-level-one-hardness/docs/paper.pdf", "https://doi.org/10.1142/S0219720009004308", "https://doi.org/10.1007/3-540-44666-4_18", "https://doi.org/10.1137/090756144"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "The source asks for APX-completeness at positive levels. This gives it at level one for a set of distinct observations with unit weight.",
+        "evidence": ["https://doi.org/10.1142/S0219720009004308", "https://github.com/vltanh/phylogenetics-open-questions/blob/f66c074cda76b154f27191c4ed28c6912314b2ab/answers/packages/vaniersel2009-uniqueness.6-weighted-level-one-hardness/docs/paper.pdf", "https://doi.org/10.1016/0022-0000(91)90023-X"],
+        "independent": false,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -4967,7 +5669,7 @@
         "note": "Compared the cited result with the source question. The reduction establishes APX-completeness for level one, including on distinct unweighted observations. The sharp special-family threshold is conditional, and the manuscript does not prove unconditional APX-completeness at the other positive levels.",
         "evidence": ["https://doi.org/10.1142/s0219720009004308", "https://github.com/vltanh/phylogenetics-open-questions/blob/f55813cbbe2fdb662a019d00ccccdcd07be5cd4c/answers/packages/vaniersel2009-uniqueness.6-weighted-level-one-hardness/docs/paper.tex"],
         "independent": false,
-        "earlier": false
+        "earlier": true
        }
       ]
      }
@@ -5704,10 +6406,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "The pinned build and standard-axiom audit passed for 340 declarations including 22 Solution targets. The finite checks also passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/4065b571b81c64e8b854ea3178dc7deb24bbbc5f/answers/packages/byrka2010.1-full-triplet-dp/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the represented triplet counts, side dynamic program, inductive optimality and literal level-2 probes. The manuscript proves the graph-to-generator correspondence and running-time bound for this finite-size problem.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/e50ea8208e3fc111dbd3d0e82224837210e700cc/answers/packages/byrka2010.1-full-triplet-dp", "https://github.com/vltanh/phylogenetics-open-questions/pull/51"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -5716,6 +6444,16 @@
         "date": "2026-12-02",
         "note": "Compared the cited result with the source question. The recurrence compresses all ordered attachments on each generator side to an exact finite side optimization. The result provides a finite algorithm and returns an optimal structure for each size. The independent limiting paper supplies the sharp asymptotic fraction.",
         "evidence": ["https://doi.org/10.1016/j.jda.2009.01.004", "https://github.com/vltanh/phylogenetics-open-questions/blob/f55813cbbe2fdb662a019d00ccccdcd07be5cd4c/answers/packages/byrka2010.1-full-triplet-dp/docs/paper.tex"],
+        "independent": false,
+        "earlier": false
+       },
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "The recurrence compresses all ordered attachments on each generator side to an exact finite side optimization. The result provides a finite algorithm and returns an optimal structure for each size. The independent limiting paper supplies the sharp asymptotic fraction.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/e50ea8208e3fc111dbd3d0e82224837210e700cc/answers/packages/byrka2010.1-full-triplet-dp", "https://github.com/vltanh/phylogenetics-open-questions/pull/51"],
         "independent": false,
         "earlier": false
        }
@@ -7190,10 +7928,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "The pinned build and standard-axiom audit passed for 162 declarations including 15 Solution targets. The finite checks also passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/4065b571b81c64e8b854ea3178dc7deb24bbbc5f/answers/packages/gambette2012-quartets.1-quartet-oracle/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked bridge, restriction, suppression and trace lemmas against the source's vertex-disjoint paths. The manuscript proves the fixed-level parameter bound for the oracle and its topology table.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/e50ea8208e3fc111dbd3d0e82224837210e700cc/answers/packages/gambette2012-quartets.1-quartet-oracle", "https://github.com/vltanh/phylogenetics-open-questions/pull/51"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -7202,6 +7966,16 @@
         "date": "2026-12-02",
         "note": "Compared the cited result with the source question. At fixed $k$, the running time is $O(N+n^4)$ and matches explicit output size in the worst case. The construction is an elementary table-based algorithm. Its exponential dependence on $k$ leaves open a uniform fourth-power bound for growing level.",
         "evidence": ["https://doi.org/10.1142/s0219720012500047", "https://github.com/vltanh/phylogenetics-open-questions/blob/bac5c61815308467c210fa1786231e6fe2d3c154/answers/packages/gambette2012-quartets.1-quartet-oracle/docs/paper.tex", "https://doi.org/10.1142/S0219720012500047", "https://igm.univ-mlv.fr/~gambette/2010GambetteBerryPaul.pdf"],
+        "independent": false,
+        "earlier": false
+       },
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "At fixed $k$, the running time is $O(N+n^4)$ and matches explicit output size in the worst case. The construction is an elementary table-based algorithm. Its exponential dependence on $k$ leaves open a uniform fourth-power bound for growing level.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/e50ea8208e3fc111dbd3d0e82224837210e700cc/answers/packages/gambette2012-quartets.1-quartet-oracle", "https://github.com/vltanh/phylogenetics-open-questions/pull/51"],
         "independent": false,
         "earlier": false
        }
@@ -8056,7 +8830,55 @@
    "text": "Develop ways to construct networks from noisy trinet data, for instance by combining trinet and triplet approaches or filtering out seemingly incorrect trinets, and systematic approaches to build at least low-level networks from trinets.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 6 (Discussion), p. 1726"
+   "state": "solved",
+   "at": "Section 6 (Discussion), p. 1726",
+   "answer": "TriLoNet assembles binary level-1 networks from dense trinet tables with conflicting entries by relaxing cut-arc tests and voting on local components. Its published simulations replace trinet topologies directly and compare with a triplet-based method. Later procedures also assemble level-2 or dated networks from uncertain trinet inputs.",
+   "by": [
+    {
+     "relation": "resolution",
+     "scope": "TriLoNet meets the request for a method that assembles a low-level network from noisy trinet data. It accepts a dense level-1 table with contradictory entries and has published topology-replacement tests. The exact recovery theorem requires the full correct table. Joint use of trinets and triplets and a guaranteed error filter were suggested directions beyond the demonstrated assembly method.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "TriLoNet: Piecing Together Small Networks to Reconstruct Reticulate Evolutionary Histories",
+       "url": "https://doi.org/10.1093/molbev/msw068",
+       "authors": "Oldman et al.",
+       "year": "2016",
+       "shows": "Polynomial level-1 assembly tolerates contradictory entries in dense input and has a dedicated simulated topology-replacement evaluation. Theorem B concerns the complete exact induced table."
+      },
+      {
+       "title": "An Algorithm for Reconstructing Level-2 Phylogenetic Networks from Trinets",
+       "url": "https://doi.org/10.1016/j.ipl.2022.106300",
+       "authors": "van Iersel et al.",
+       "year": "2022",
+       "shows": "The level-2 procedure extends thresholded cut-arc assembly to observations with multiplicities and uses generator-side support. The stated exact recovery theorem uses the correct table."
+      },
+      {
+       "title": "A divide-and-conquer method for scalable phylogenetic network inference from multilocus data",
+       "url": "https://doi.org/10.1093/bioinformatics/btz359",
+       "authors": "Zhu et al.",
+       "year": "2019",
+       "shows": "A dated-subnetwork merger implemented in PhyloNet was evaluated on estimated trinet topologies from simulated multilocus data as well as height-only perturbations."
+      }
+     ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/vaniersel2014.7-noisy-trinets",
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-03",
+        "note": "Checked Steps B1–B3, Theorem B, and the topology-replacement experiments in Figures 2–3. A dense inconsistent input is admissible. Exact recovery assumes the complete correct table. The sources also document level-two and dated-network approaches under their own input assumptions.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/1141", "https://doi.org/10.1007/s00285-013-0683-5", "https://doi.org/10.1093/molbev/msw068", "https://doi.org/10.1016/j.ipl.2022.106300", "https://doi.org/10.1093/bioinformatics/btz359", "https://github.com/vltanh/phylogenetics-open-questions/tree/5aeb25dca48dedf2dc04ca7d8f9eba9591659910/answers/packages/vaniersel2014.7-noisy-trinets"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    }
+   ]
   }
  ],
  "lean4-phylo-network/willems2014": [
@@ -9340,10 +10162,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "The pinned build and standard-axiom audit passed for 279 declarations including 18 Solution targets. The finite checks also passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/3cad2229f095ea6738e9edb115ae9474415d8af8/answers/packages/pardi2015.2-nelp-recognition/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the funnel-free caterpillar reduction from positive Equal-Subset-Sum, root-prefix equivalence and saturated path-count recurrence. Selecting a representative of every indistinguishability class remains open.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/34e894e7ec095e9dfbb87f4168819b5768a3935d/answers/packages/pardi2015.2-nelp-recognition", "https://github.com/vltanh/phylogenetics-open-questions/pull/99"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -9352,6 +10200,16 @@
         "date": "2026-12-02",
         "note": "Compared the cited result with the source question. This gives a complexity classification and exact test for a property used in canonical inference. It tests a given network and its length sets. A search or construction returning exactly one representative per indistinguishability class remains open.",
         "evidence": ["https://doi.org/10.1371/journal.pcbi.1004135", "https://github.com/vltanh/phylogenetics-open-questions/blob/f3b65f99f6156fa4628ed87b1108b3b8e772fe06/answers/packages/pardi2015.2-nelp-recognition/docs/paper.tex", "https://doi.org/10.1016/0020-0190(92)90226-L"],
+        "independent": false,
+        "earlier": false
+       },
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "This gives a complexity classification and exact test for a property used in canonical inference. It tests a given network and its length sets. A search or construction returning exactly one representative per indistinguishability class remains open.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/34e894e7ec095e9dfbb87f4168819b5768a3935d/answers/packages/pardi2015.2-nelp-recognition", "https://github.com/vltanh/phylogenetics-open-questions/pull/99"],
         "independent": false,
         "earlier": false
        }
@@ -9793,7 +10651,7 @@
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "The decompositions and recurrence apply to specified internal structures. Proving that they enumerate the entire class of networks realizing a prescribed dense compatible binet profile remains open in the draft.",
+     "scope": "Parallel and serial decomposition, preservation of the binet signature, insertion and deletion recovery, and a finite recurrence for decorated bracketings in the rooted level-1 grammar. Counting the entire network fibre needs the graph-fibre bijection and assembly surjectivity.",
      "publication": "draft",
      "check": "checked",
      "works": [
@@ -9841,11 +10699,71 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Lean verifies the explicit structural maps, the component and signature identities, the insertion and slot formulas, and the actual decorated-word recurrence. The network grammar is from the cited graph literature. The global fibre and sampling claims remain proposed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/afda4b4aca60aba5f6adfab88cfe5c38df26f158/answers/packages/vaniersel2017.2-binet-realization-counts/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/afda4b4aca60aba5f6adfab88cfe5c38df26f158/answers/packages/vaniersel2017.2-binet-realization-counts/lean/BinetCounts/BridgeDefs.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/afda4b4aca60aba5f6adfab88cfe5c38df26f158/answers/packages/vaniersel2017.2-binet-realization-counts/lean/BinetCounts/Main.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-04",
+          "note": "Lean, NanoDa and verified Con-Ron accepted all 22 original targets. The standalone archive rebuilt successfully.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/afda4b4aca60aba5f6adfab88cfe5c38df26f158/answers/packages/vaniersel2017.2-binet-realization-counts/lean/palomar/BinetCounts/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/afda4b4aca60aba5f6adfab88cfe5c38df26f158/answers/packages/vaniersel2017.2-binet-realization-counts/lean/palomar/BinetCounts/Solution.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "proof": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Checked the path lifting for components, serial inverses, insertion positions and the dependent root-cut bijection used in the finite cardinality recurrence.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/afda4b4aca60aba5f6adfab88cfe5c38df26f158/answers/packages/vaniersel2017.2-binet-realization-counts/lean/BinetCounts/ParallelBridge.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/afda4b4aca60aba5f6adfab88cfe5c38df26f158/answers/packages/vaniersel2017.2-binet-realization-counts/lean/BinetCounts/SeriesBridge.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/afda4b4aca60aba5f6adfab88cfe5c38df26f158/answers/packages/vaniersel2017.2-binet-realization-counts/lean/BinetCounts/Assemblies.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/afda4b4aca60aba5f6adfab88cfe5c38df26f158/answers/packages/vaniersel2017.2-binet-realization-counts/lean/BinetCounts/SerialCounts.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked the published root-component conventions, the relation across gall attachments, the two inverse decompositions, fresh-leaf recovery and the decorated word cut. Independent lowest-stable-ancestor restrictions agreed with the grammar through five taxa.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/afda4b4aca60aba5f6adfab88cfe5c38df26f158/answers/packages/vaniersel2017.2-binet-realization-counts/docs/paper.pdf", "https://doi.org/10.1007/s11538-017-0275-4", "https://arxiv.org/abs/1909.10460v3"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "The source asks to count all binary level-1 networks displaying a dense compatible binet collection. The verified structural results concern explicit factors and bracketings. The full prescribed-profile count remains open.",
+        "evidence": ["https://doi.org/10.1007/s11538-017-0275-4", "https://github.com/vltanh/phylogenetics-open-questions/blob/afda4b4aca60aba5f6adfab88cfe5c38df26f158/answers/packages/vaniersel2017.2-binet-realization-counts/docs/paper.pdf", "https://arxiv.org/abs/1909.10460v3"],
+        "independent": false,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -9854,7 +10772,7 @@
         "note": "Compared the cited result with the source question. The decompositions and recurrence apply to specified internal structures. Proving that they enumerate the entire class of networks realizing a prescribed dense compatible binet profile remains open in the draft.",
         "evidence": ["https://doi.org/10.1007/s11538-017-0275-4", "https://github.com/vltanh/phylogenetics-open-questions/blob/a5b6b343bbce77333100cb97948c97aa2a07eeec/answers/packages/vaniersel2017.2-binet-realization-counts/docs/paper.tex"],
         "independent": false,
-        "earlier": false
+        "earlier": true
        }
       ]
      }
@@ -9886,7 +10804,7 @@
       {
        "title": "The one-third binet guarantee remains sharp on dense thin inputs",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/vaniersel2017.4-thin-binet-obstructions",
-       "shows": "The draft proves the one-third guaranteed fraction of input binets is asymptotically sharp even for thin collections. For every $\\epsilon>0$ and all sufficiently large $n$, there is an input with exactly one binet on every taxon pair for which no binary network, at any level, agrees with as many as $(1/3+\\epsilon)\\binom{n}{2}$ binets.",
+       "shows": "The manuscript proves the one-third guaranteed fraction of input binets is asymptotically sharp even for thin collections. For every $\\epsilon>0$ and all sufficiently large $n$, there is an input with exactly one binet on every taxon pair for which no binary network, at any level, agrees with as many as $(1/3+\\epsilon)\\binom{n}{2}$ binets.",
        "draft": true
       }
      ],
@@ -9927,11 +10845,71 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-03",
+          "note": "Lean verifies the prefix-code cover, finite exponential moment and obstruction, and its asymptotic form for a larger expression class. The published graph reduction and matching lower guarantee supply the manuscript’s network statement.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/bc1e02e9b1a3d10bceb60c778781cfb2b0b3f7bb/answers/packages/vaniersel2017.4-thin-binet-obstructions/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/tree/bc1e02e9b1a3d10bceb60c778781cfb2b0b3f7bb/answers/packages/vaniersel2017.4-thin-binet-obstructions/lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-03",
+          "note": "Lean, NanoDa and verified Con-Ron accepted all 12 targets under the pinned project. The independent dependency scan checked the transitive axioms.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/bc1e02e9b1a3d10bceb60c778781cfb2b0b3f7bb/answers/packages/vaniersel2017.4-thin-binet-obstructions/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "proof": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-03",
+          "note": "Checked the finite sum product and union bound, the stack decoding with arbitrary suffix, the code-length upper bound, the positive logarithmic margin and the final strict inequality at the integer threshold.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/bc1e02e9b1a3d10bceb60c778781cfb2b0b3f7bb/answers/packages/vaniersel2017.4-thin-binet-obstructions/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/tree/bc1e02e9b1a3d10bceb60c778781cfb2b0b3f7bb/answers/packages/vaniersel2017.4-thin-binet-obstructions/lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-03",
+        "note": "Checked Section 8’s two questions and the applications of Theorems 3 and 7 and Lemma 4. The matching input subset is thin, so triangle reduction retains its agreements. Prefix codes cover the larger expression class with repeated leaf labels. Expanding the product of coordinate sums gives the exact finite moment. Code entropy is lower order than the number of pairs. The independent checks replayed 24 moment identities, 66 counting bounds, 10,465 prefix roundtrips and three large integer certificates.",
+        "evidence": ["https://doi.org/10.1007/s11538-017-0275-4", "https://github.com/vltanh/phylogenetics-open-questions/tree/bc1e02e9b1a3d10bceb60c778781cfb2b0b3f7bb/answers/packages/vaniersel2017.4-thin-binet-obstructions/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/tree/bc1e02e9b1a3d10bceb60c778781cfb2b0b3f7bb/answers/packages/vaniersel2017.4-thin-binet-obstructions/checks/verify.py"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-03",
+        "note": "This settles the thin-input guarantee in terms of the fraction of the whole collection. The separate approximation question, which measures the output against the optimum compatible subset, remains open.",
+        "evidence": ["https://doi.org/10.1007/s11538-017-0275-4", "https://github.com/vltanh/phylogenetics-open-questions/tree/bc1e02e9b1a3d10bceb60c778781cfb2b0b3f7bb/answers/packages/vaniersel2017.4-thin-binet-obstructions/docs/paper.pdf"],
+        "independent": false,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -9940,7 +10918,7 @@
         "note": "Compared the cited result with the source question. This settles the thin-input guarantee in terms of the fraction of the whole collection. The separate approximation question, which measures the output against the optimum compatible subset, remains open.",
         "evidence": ["https://doi.org/10.1007/s11538-017-0275-4", "https://github.com/vltanh/phylogenetics-open-questions/blob/a5b6b343bbce77333100cb97948c97aa2a07eeec/answers/packages/vaniersel2017.4-thin-binet-obstructions/docs/paper.tex"],
         "independent": false,
-        "earlier": false
+        "earlier": true
        }
       ]
      }
@@ -10516,10 +11494,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "The pinned Lean build, standard-axiom audit of 365 declarations including 14 Solution targets, and independent finite checks passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/97d000c08078a928c9cc8051ad8916525914471e/answers/packages/huber2018.3-anchored-cycle-compatibility/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the constrained cactus reduction to common-order Betweenness, a closed incompatible seven-quarnet instance and its exact best-five witness. The manuscript supplies the graph correspondence and complexity reduction.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/737b1596c8834e0a4121ebb21d89bcc9d0ec8775/answers/packages/huber2018.3-anchored-cycle-compatibility", "https://github.com/vltanh/phylogenetics-open-questions/pull/49"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -10528,6 +11532,16 @@
         "date": "2026-12-02",
         "note": "Compared the cited result with the source question. The characterization and algorithm require cycle-only quarnets with a common anchor. The incompatible seven-quarnet example satisfies all three published closure rules, so those tests are insufficient for these sparse inputs. General missing-data systems remain open.",
         "evidence": ["https://doi.org/10.1007/s11538-018-0450-2", "https://github.com/vltanh/phylogenetics-open-questions/blob/f3b65f99f6156fa4628ed87b1108b3b8e772fe06/answers/packages/huber2018.3-anchored-cycle-compatibility/docs/paper.tex", "https://doi.org/10.1137/0208008"],
+        "independent": false,
+        "earlier": false
+       },
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "The characterization and algorithm require cycle-only quarnets with a common anchor. The incompatible seven-quarnet example satisfies all three published closure rules, so those tests are insufficient for these sparse inputs. General missing-data systems remain open.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/737b1596c8834e0a4121ebb21d89bcc9d0ec8775/answers/packages/huber2018.3-anchored-cycle-compatibility", "https://github.com/vltanh/phylogenetics-open-questions/pull/49"],
         "independent": false,
         "earlier": false
        }
@@ -14356,10 +15370,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "The pinned build and standard-axiom audit passed for 302 declarations including 24 Solution targets. The finite checks also passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/4065b571b81c64e8b854ea3178dc7deb24bbbc5f/answers/packages/li2014.3-minimal-shared-clusters/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked safe incidence components, the literal quotient, the contraction diamond and refinement, and the maximum-length interpretation. With zero weights, weight ties can have different candidate counts.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/e50ea8208e3fc111dbd3d0e82224837210e700cc/answers/packages/li2014.3-minimal-shared-clusters", "https://github.com/vltanh/phylogenetics-open-questions/pull/52"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -14368,6 +15408,16 @@
         "date": "2026-12-02",
         "note": "Compared the cited result with the source question. The overlap-graph algorithm solves the two-tree task without a degree bound. It treats the source's soft-polytomy model, where a cluster is a union of siblings at a node, and gives a constructive length-optimal sequence.",
         "evidence": ["https://www.semanticscholar.org/paper/a25db09a8961cb37e1d9aa5c3f2d4b11383fdf62", "https://github.com/vltanh/phylogenetics-open-questions/blob/3cfd7f924c75f92835f9486e654709e75a96fcf8/answers/packages/li2014.3-minimal-shared-clusters/docs/paper.tex", "https://dalspaceb.library.dal.ca/server/api/core/bitstreams/fe7f80da-348a-4971-8193-d08e4fba8475/content"],
+        "independent": false,
+        "earlier": false
+       },
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "The overlap-graph algorithm solves the two-tree task without a degree bound. It treats the source's soft-polytomy model, where a cluster is a union of siblings at a node, and gives a constructive length-optimal sequence.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/e50ea8208e3fc111dbd3d0e82224837210e700cc/answers/packages/li2014.3-minimal-shared-clusters", "https://github.com/vltanh/phylogenetics-open-questions/pull/52"],
         "independent": false,
         "earlier": false
        }
@@ -14414,10 +15464,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "The pinned build and standard-axiom audit passed for 231 declarations including 29 Solution targets. The finite checks also passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/4065b571b81c64e8b854ea3178dc7deb24bbbc5f/answers/packages/li2014.3-minimal-shared-clusters/variants/li2014.3-soft-cluster-reduction/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked sibling-union equivalence, pair closure, compatible-pair exchange and actual quotient reductions. The hierarchy count proves longest length for every greedy order. Runtime is analyzed in the paper.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/e50ea8208e3fc111dbd3d0e82224837210e700cc/answers/packages/li2014.3-minimal-shared-clusters/variants/li2014.3-soft-cluster-reduction", "https://github.com/vltanh/phylogenetics-open-questions/pull/51"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -14426,6 +15502,16 @@
         "date": "2026-12-02",
         "note": "Compared the cited result with the source question. The pair-closure and exchange arguments give an independent polynomial solution to the two-tree task and also apply to multiple input trees. The two-tree overlap-graph answer gives a faster bound for finding one cluster.",
         "evidence": ["https://www.semanticscholar.org/paper/a25db09a8961cb37e1d9aa5c3f2d4b11383fdf62", "https://github.com/vltanh/phylogenetics-open-questions/blob/3cfd7f924c75f92835f9486e654709e75a96fcf8/answers/packages/li2014.3-minimal-shared-clusters/variants/li2014.3-soft-cluster-reduction/docs/paper.tex", "https://dalspaceb.library.dal.ca/server/api/core/bitstreams/fe7f80da-348a-4971-8193-d08e4fba8475/content"],
+        "independent": false,
+        "earlier": false
+       },
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "The pair-closure and exchange arguments give an independent polynomial solution to the two-tree task and also apply to multiple input trees. The two-tree overlap-graph answer gives a faster bound for finding one cluster.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/e50ea8208e3fc111dbd3d0e82224837210e700cc/answers/packages/li2014.3-minimal-shared-clusters/variants/li2014.3-soft-cluster-reduction", "https://github.com/vltanh/phylogenetics-open-questions/pull/51"],
         "independent": false,
         "earlier": false
        }
@@ -15245,7 +16331,7 @@
    "tag": "direction",
    "state": "solved",
    "at": "Section 7 (Conclusions, Future Outlooks), p. 17:16",
-   "answer": "Wawerka and coauthors give the requested duplication-only conflict-resolution algorithm in their journal paper. They optimize over the displayed trees of the supported binary tree-child networks.",
+   "answer": "The journal algorithm computes an optimal relaxed duplication scenario on a rooted binary gene tree and tree-child network in $O(|G||N|)$ time. Branching on conflicting choices gives the exact optimum over displayed trees and may require exponentially many switchings. This handles the duplication-only objective named in the conference paper. Joint duplication–loss cost is a separate problem.",
    "by": [
     {
      "relation": "resolution",
@@ -15258,11 +16344,33 @@
        "url": "https://doi.org/10.1186/s13015-022-00218-8",
        "authors": "Wawerka et al.",
        "year": "2022",
-       "shows": "Wawerka and coauthors adapt their conflict-resolution dynamic program and branching search to optimal displayed trees under duplication cost in the supported binary tree-child network model."
+       "shows": "The duplication-cost recurrences give an optimal relaxed scenario for the supported tree-child networks. The earlier conflict-resolution branching framework converts this bound to an optimum over displayed trees."
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-03",
+        "note": "Checked Problem 21, the minimum duplication-score recurrences and the relaxed-scenario lower bound. A switching with compatible reticulation choices gives a displayed tree, and branching on the conflicting pair preserves the minimum over both choices.",
+        "evidence": ["https://doi.org/10.1186/s13015-022-00218-8"],
+        "independent": true,
+        "earlier": false
+       }
+      ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-03",
+        "note": "Problem 21 and the following recurrences adapt the original lower-bound and branching framework to the duplication cost. This covers the duplication-only target named in the conference paper.",
+        "evidence": ["https://doi.org/10.1186/s13015-022-00218-8"],
+        "independent": true,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -15271,7 +16379,7 @@
         "note": "Compared the cited result with the source question. Problem 21 and the following recurrences adapt the original lower-bound and branching framework to the duplication cost. This covers the duplication-only target named in the conference paper.",
         "evidence": ["https://doi.org/10.4230/lipics.wabi.2021.17", "https://doi.org/10.1186/s13015-022-00218-8"],
         "independent": true,
-        "earlier": false
+        "earlier": true
        }
       ]
      }
@@ -15797,11 +16905,33 @@
        "url": "https://doi.org/10.1186/s13015-022-00218-8",
        "authors": "Wawerka et al.",
        "year": "2022",
-       "shows": "Wawerka and coauthors adapt their conflict-resolution dynamic program and branching search to optimal displayed trees under duplication cost in the supported binary tree-child network model."
+       "shows": "The duplication-cost recurrences give an optimal relaxed scenario for the supported tree-child networks. The earlier conflict-resolution branching framework converts this bound to an optimum over displayed trees."
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-03",
+        "note": "Checked Problem 21, the minimum duplication-score recurrences and the relaxed-scenario lower bound. A switching with compatible reticulation choices gives a displayed tree, and branching on the conflicting pair preserves the minimum over both choices.",
+        "evidence": ["https://doi.org/10.1186/s13015-022-00218-8"],
+        "independent": true,
+        "earlier": false
+       }
+      ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Problem 21 and Eqs. (14)–(21) give the duplication score and dynamic program. The authors apply the branch-and-bound framework from Theorems 12–13 to choose an optimal displayed tree in the supported tree-child setting. Their conclusion leaves the combined duplication–loss objective for further work.",
+        "evidence": ["https://doi.org/10.1186/s13015-022-00218-8"],
+        "independent": true,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -15810,7 +16940,7 @@
         "note": "Compared the cited result with the source question. The journal paper’s extension applies to duplication alone. Its concluding combined duplication–loss question requires an additional loss recurrence and certificate.",
         "evidence": ["https://doi.org/10.1186/s13015-022-00218-8"],
         "independent": true,
-        "earlier": false
+        "earlier": true
        }
       ]
      }
@@ -16767,7 +17897,7 @@
    "tag": "direction",
    "state": "solved",
    "at": "Section 5 (Conclusions and future research), p. 2609",
-   "answer": "Snir and Tuller's published NET-HMM uses a Markov chain on the network's displayed trees. The tree state determines each column's emission distribution, and dependence between successive state choices induces dependence among columns.",
+   "answer": "The published NET-HMM uses a Markov chain on network-tree states and phylogenetic emissions conditional on the active state. Its likelihood allows dependence between neighboring alignment columns, implementing the HMM construction proposed in the original question.",
    "by": [
     {
      "relation": "resolution",
@@ -16780,12 +17910,34 @@
        "url": "https://doi.org/10.1142/s021972000900428x",
        "authors": "Snir, Tuller",
        "year": "2009",
-       "shows": "Snir and Tuller's NET-HMM models alignment sites with a Markov chain on the network's tree states. A column's emission likelihood is calculated on its corresponding tree. Summing over state paths gives the alignment likelihood, and decoding infers the sequence of tree states."
+       "shows": "Introduces displayed-tree hidden states, tree-based emissions, and path-sum and Viterbi evaluation. The first emission must multiply the initial transition, as required by the stated model and the forward recurrence."
       }
      ],
      "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/jin2006.2-net-hmm",
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-03",
+        "note": "Checked the displayed-tree hidden states, the emission for a column on its tree, and the forward and Viterbi recursions. The initial transition carries no tree at its source. The first emission from the first tree belongs in the initial factor. Printed equation (2) omits that factor, which would otherwise give an alignment of one column a likelihood independent of the column.",
+        "evidence": ["https://doi.org/10.1093/bioinformatics/btl452", "https://doi.org/10.1142/S021972000900428X", "https://github.com/vltanh/phylogenetics-open-questions/tree/0569cf490d66dde1a7bf896d12813b6675786390/answers/packages/jin2006.2-net-hmm"],
+        "independent": true,
+        "earlier": false
+       }
+      ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-03",
+        "note": "The transition probabilities provide the dependence among columns requested by Jin et al. The model uses displayed network trees as hidden states and their phylogenetic likelihoods as emissions.",
+        "evidence": ["https://doi.org/10.1093/bioinformatics/btl452", "https://doi.org/10.1142/S021972000900428X", "https://github.com/vltanh/phylogenetics-open-questions/tree/0569cf490d66dde1a7bf896d12813b6675786390/answers/packages/jin2006.2-net-hmm"],
+        "independent": true,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -16794,7 +17946,7 @@
         "note": "Compared the cited result with the source question. The transition probabilities provide the dependence among columns requested by Jin et al. The model uses displayed network trees as hidden states and their phylogenetic likelihoods as emissions.",
         "evidence": ["https://doi.org/10.1093/bioinformatics/btl452", "https://github.com/vltanh/phylogenetics-open-questions/blob/f3b65f99f6156fa4628ed87b1108b3b8e772fe06/answers/packages/jin2006.2-net-hmm/README.md", "https://doi.org/10.1142/s021972000900428x", "https://doi.org/10.1142/S021972000900428X"],
         "independent": true,
-        "earlier": false
+        "earlier": true
        }
       ]
      }
@@ -17044,6 +18196,20 @@
        "authors": "Wen, Yu, Nakhleh",
        "year": "2016",
        "shows": "Wen, Yu and Nakhleh give a reversible-jump Bayesian method for the network multispecies coalescent with a Poisson prior on the number of reticulations. Network estimates with differing reticulation counts can be compared by their posterior support."
+      },
+      {
+       "title": "Bayesian Inference of Reticulate Phylogenies Under the Multispecies Network Coalescent",
+       "url": "https://doi.org/10.1371/journal.pgen.1006006",
+       "authors": "Wen, Yu, Nakhleh",
+       "year": "2016",
+       "shows": "Defines and demonstrates a network posterior sampler with topology, parameter, and dimension-changing reticulation proposals."
+      },
+      {
+       "title": "Maximum Likelihood Inference of Reticulate Evolutionary Histories",
+       "url": "https://doi.org/10.1073/pnas.1407950111",
+       "authors": "Yu et al.",
+       "year": "2014",
+       "shows": "The observed gene-tree topology probability is the common likelihood component. The 2014 discussion requests a distribution of networks in place of a hill-climbing point estimate."
       }
      ],
      "stages": {
@@ -17052,11 +18218,21 @@
         "outcome": "passed",
         "by": "OpenAI Codex",
         "type": "ai",
+        "date": "2026-12-03",
+        "note": "The Poisson prior penalizes reticulation count alongside the topology and continuous parameter priors. Posterior comparisons depend on the prior and model; they carry no general true-count guarantee.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/1149", "https://doi.org/10.1371/journal.pgen.1002660", "https://doi.org/10.1371/journal.pgen.1006006", "https://doi.org/10.1073/pnas.1407950111", "https://doi.org/10.1371/journal.pgen.1006598", "https://github.com/NakhlehLab/PhyloNet/blob/09c08553734bdf2bdb23d8f21a81956cd7c3f89d/src/edu/rice/cs/bioinfo/programs/phylonet/algos/MCMCtopo/core/MC3Organizer.java#L165-L183", "https://github.com/vltanh/phylogenetics-open-questions/tree/f060e94937cb8de99a113023ba7e8657c908351a/answers/packages/yu2014.2-network-posterior"],
+        "independent": true,
+        "earlier": false
+       },
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
         "date": "2026-12-02",
         "note": "Compared the cited result with the source question. The prior and the likelihood trade off fit and complexity. Posterior support depends on the prior and on the coalescent and observation model. This is not a proof that any procedure selects the true reticulation count in general.",
         "evidence": ["https://doi.org/10.1371/journal.pgen.1002660", "https://doi.org/10.1371/journal.pgen.1006006"],
         "independent": true,
-        "earlier": false
+        "earlier": true
        }
       ]
      }
@@ -17126,7 +18302,47 @@
    "text": "Use the joint density of gene-tree coalescence times and topology, a sum over paths through the network, in maximum likelihood or Bayesian frameworks to infer species networks in general, beyond networks whose reticulation nodes have a single extant descendant.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Discussion, Using coalescence times versus topologies to infer species networks, p. 8"
+   "state": "solved",
+   "at": "Discussion, Using coalescence times versus topologies to infer species networks, p. 8",
+   "answer": "Yu, Dong, Liu and Nakhleh (2014, Eqs. 2–5) derive the joint gene-tree topology and coalescence-time density on a rooted species network and use it in maximum likelihood inference. Figure 2 applies the method to a hybridization ancestral to two extant taxa. Wen and Nakhleh (2018, Eqs. 2–4) use the corresponding density in a Bayesian analysis that jointly samples gene genealogies and the network from sequences.",
+   "by": [
+    {
+     "relation": "resolution",
+     "scope": "The 2014 history sum in Eqs. 4–5 implements the path-summed joint density requested in 2012. It applies with independent, recombination-free loci under the multispecies network coalescent on the stated rooted binary network model, allows multiple reticulations and multiple descendants below a reticulation, and enters the likelihood in Eqs. 2–3. Figure 2 shows use with a hybridization ancestral to C and D. The ML topology search is heuristic. Wen and Nakhleh's Bayesian implementation samples the joint posterior using multilocus alignments.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Maximum Likelihood Inference of Reticulate Evolutionary Histories",
+       "url": "https://doi.org/10.1073/pnas.1407950111",
+       "authors": "Yu et al.",
+       "year": "2014",
+       "shows": "Derives the history-summed density and uses it in ML inference. The Fig. 2 reticulation is ancestral to the C–D split."
+      },
+      {
+       "title": "Coestimating Reticulate Phylogenies and Gene Trees from Multilocus Sequence Data",
+       "url": "https://doi.org/10.1093/sysbio/syx085",
+       "authors": "Wen, Nakhleh",
+       "year": "2018",
+       "shows": "Uses the time-and-topology density, with population sizes and times in mutation units, in joint posterior sampling from sequence alignments."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-03",
+        "note": "Checked the history-summed joint density in Yu et al. and its network example with a reticulation ancestral to a two-species clade. Wen and Nakhleh use timed latent gene trees and population sizes in a joint sequence posterior. The ML density and search algorithm have different guarantees.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/1184", "https://doi.org/10.1371/journal.pgen.1002660", "https://doi.org/10.1073/pnas.1407950111", "https://doi.org/10.1093/sysbio/syx085", "https://github.com/vltanh/phylogenetics-open-questions/blob/c55f5e407483fd43d044dfe9c4668bf32fb41b90/answers/literature--yu2012.2-dated-gene-tree-likelihood.json"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "yu2012.3",
@@ -17216,7 +18432,48 @@
    "text": "Develop algorithms that directly search the space of species networks, to automate the search for optimal networks instead of requiring a set of candidate networks for model selection.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Discussion, Searching for networks, pp. 9–10"
+   "state": "solved",
+   "at": "Discussion, Searching for networks, pp. 9–10",
+   "answer": "Yu et al. (2014) and PhyloNet give a direct heuristic search over rooted species-network topologies under the original gene-tree topology likelihood. The procedure proposes new network topologies and fits their branch lengths and inheritance probabilities subject to a reticulation bound. It returns the best networks found in the search.",
+   "by": [
+    {
+     "relation": "resolution",
+     "scope": "The 2014 method supplies an automated search over species-network topologies using the same gene-tree topology likelihood as the original article. PhyloNet generates candidates under a reticulation bound and returns the best networks found by a finite heuristic search. This answers the search request without implying a global optimum or uniquely identifiable topology.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Maximum Likelihood Inference of Reticulate Evolutionary Histories",
+       "url": "https://doi.org/10.1073/pnas.1407950111",
+       "authors": "Yu et al.",
+       "year": "2014",
+       "shows": "Topology-only likelihood evaluation uses the 2012 probability mass function. Local topology edits within and between reticulation-count layers and heuristic continuous fitting produce fitted networks from gene trees without a prescribed candidate list."
+      },
+      {
+       "title": "Inferring Phylogenetic Networks Using PhyloNet",
+       "url": "https://doi.org/10.1093/sysbio/syy015",
+       "authors": "Dingqiao Wen, Yun Yu, Jiafan Zhu, and Luay Nakhleh",
+       "year": "2018",
+       "shows": "InferNetwork_ML returns fitted network topologies and likelihood scores. A maximum reticulation count limits the search, and optional model-complexity procedures compare reticulation counts."
+      }
+     ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/yu2012.6-direct-network-search",
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked reuse of the 2012 topology-only probability in Equation (2), four edit types, and continuous parameter fitting. The pinned PhyloNet source uses the topology-only command path, an internally seeded search and a reticulation cap.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/1128", "https://doi.org/10.1371/journal.pgen.1002660", "https://github.com/vltanh/phylogenetics-open-questions/tree/8cb9ce744906f9341bb8e9f3cd7e487c33fb6ebc/answers/packages/yu2012.6-direct-network-search", "https://doi.org/10.1073/pnas.1407950111", "https://doi.org/10.1093/sysbio/syy015"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    }
+   ]
   }
  ],
  "lean4-phylo-network/jones2013": [
@@ -17529,7 +18786,54 @@
    "text": "Develop Bayesian approaches to phylogenetic network inference that compute a distribution of networks, with modern MCMC techniques replacing hill climbing, because several histories can have similar likelihoods.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Discussion, p. 16453"
+   "state": "solved",
+   "at": "Discussion, p. 16453",
+   "answer": "Wen, Yu and Nakhleh implement reversible-jump MCMC in PhyloNet to sample the posterior of species-network topologies, branch lengths and inheritance probabilities from gene-tree topologies under the multispecies network coalescent. The chain changes reticulation counts and reports topology frequencies and credible sets.",
+   "by": [
+    {
+     "relation": "resolution",
+     "scope": "The published RJMCMC sampler uses the 2014 gene-tree topology likelihood as its observation model and samples a posterior over unknown network topology, reticulation count and continuous parameters. It directly implements the requested alternative to hill climbing. A separate sequence-data likelihood and the resolution of topologies that induce the same gene-tree distribution are distinct questions.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Bayesian Inference of Reticulate Phylogenies Under the Multispecies Network Coalescent",
+       "url": "https://doi.org/10.1371/journal.pgen.1006006",
+       "authors": "Wen, Yu, Nakhleh",
+       "year": "2016",
+       "shows": "Wen, Yu and Nakhleh give a reversible-jump Bayesian method for the network multispecies coalescent with a Poisson prior on the number of reticulations. Network estimates with differing reticulation counts can be compared by their posterior support."
+      },
+      {
+       "title": "Bayesian Inference of Reticulate Phylogenies Under the Multispecies Network Coalescent",
+       "url": "https://doi.org/10.1371/journal.pgen.1006006",
+       "authors": "Wen, Yu, Nakhleh",
+       "year": "2016",
+       "shows": "Defines and demonstrates a network posterior sampler with topology, parameter, and dimension-changing reticulation proposals."
+      },
+      {
+       "title": "Maximum Likelihood Inference of Reticulate Evolutionary Histories",
+       "url": "https://doi.org/10.1073/pnas.1407950111",
+       "authors": "Yu et al.",
+       "year": "2014",
+       "shows": "The observed gene-tree topology probability is the common likelihood component. The 2014 discussion requests a distribution of networks in place of a hill-climbing point estimate."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-03",
+        "note": "Checked the locuswise topology probability, inherited reticulation parameters, posterior and dimension-changing moves in Wen et al. The pinned PhyloNet command dispatches to the full topology likelihood under its default mode. The cold-chain summary prints topology credible sets.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/1149", "https://doi.org/10.1073/pnas.1407950111", "https://doi.org/10.1371/journal.pgen.1006006", "https://doi.org/10.1371/journal.pgen.1006598", "https://github.com/NakhlehLab/PhyloNet/blob/09c08553734bdf2bdb23d8f21a81956cd7c3f89d/src/edu/rice/cs/bioinfo/programs/phylonet/algos/MCMCtopo/core/MC3Organizer.java#L165-L183", "https://github.com/vltanh/phylogenetics-open-questions/tree/f060e94937cb8de99a113023ba7e8657c908351a/answers/packages/yu2014.2-network-posterior"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "yu2014.3",
@@ -17761,7 +19065,40 @@
    "text": "Devise a principled prior on phylogenetic networks that captures the growth of networks as a birth-death model captures the growth of a tree.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Discussion, p. 11"
+   "state": "solved",
+   "at": "Discussion, p. 11",
+   "answer": "Zhang, Ogilvie, Drummond and Stadler (2018, p. 505, Eq. 1) give a forward-time birth–hybridization prior on rooted ultrametric species networks. Its rates describe speciation and merger of two extant lineages into one. SpeciesNetwork uses the density for Bayesian inference under the multispecies network coalescent. The stated prior uses contemporaneous, completely sampled tips without a separate extinction process.",
+   "by": [
+    {
+     "relation": "resolution",
+     "scope": "Zhang et al. (2018, p. 505, Eq. 1 and Fig. 1a) model the growth requested by Wen et al. Starting with one lineage at the origin, each lineage splits at rate $\\lambda$ and each pair of lineages merges at rate $\\nu$. The event history determines the ranked topology, age distribution and number of reticulations in the density used by SpeciesNetwork. The model with $\\nu=0$ is the pure-birth tree process. This provides a process-based prior for binary, ultrametric networks under full extant sampling. The paper leaves extinction and incomplete sampling to further work.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Bayesian Inference of Species Networks from Multilocus Sequence Data",
+       "url": "https://doi.org/10.1093/molbev/msx307",
+       "authors": "Zhang et al.",
+       "year": "2018",
+       "shows": "A branching process with homoploid hybridization gives a normalized network prior with a varying number of reticulations."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-03",
+        "note": "Checked Wen et al.’s process-prior request and the event rates, network-history density and implementation in Zhang et al. The prior allows a varying reticulation count under a fully sampled birth–hybridization process with ultrametric binary networks.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/1181", "https://doi.org/10.1371/journal.pgen.1006006", "https://doi.org/10.1093/molbev/msx307", "https://github.com/vltanh/phylogenetics-open-questions/blob/6b24fa69f69284d5c7fc7f55ebdce000dba6dc52/answers/literature--jones2017-bayesian.1.json"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "wen2016.3",
@@ -21210,7 +22547,7 @@
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "This gives an exponential worst-case sampling obstruction for an internal attachment. Both networks share the same tree of blobs, and the result concerns practical recovery of structure within the blob.",
+     "scope": "Two binary networks share the same star tree of blobs. A distinguishing internal attachment is reached with probability 2⁻ʳ. All common observation channels incur the stated rare-route lower bound, while the specified quartet has Θ(4ʳ) sample complexity at error 1/8. General practical identifiability within a blob remains open.",
      "publication": "draft",
      "check": "independently_checked",
      "works": [
@@ -21248,11 +22585,71 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Lean verifies the single-blob graph, fair-bit route law, metric contraction and quartet lengths, arbitrary-channel lower bound and fixed-quartet testing bounds. The manuscript gives the one-lineage interpretation for continuous network coalescent and sequence data.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/5765633074c3a7a54e60f3ae597638e996263bc8/answers/packages/tinnik.3-rare-route-barrier/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/5765633074c3a7a54e60f3ae597638e996263bc8/answers/packages/tinnik.3-rare-route-barrier/lean/RareRoute/Model.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/5765633074c3a7a54e60f3ae597638e996263bc8/answers/packages/tinnik.3-rare-route-barrier/lean/RareRoute/Graph.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/5765633074c3a7a54e60f3ae597638e996263bc8/answers/packages/tinnik.3-rare-route-barrier/lean/RareRoute/Quartet.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-04",
+          "note": "Lean, NanoDa, and verified Con-Ron accepted all 37 original targets. The standalone source archive rebuilt successfully.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/5765633074c3a7a54e60f3ae597638e996263bc8/answers/packages/tinnik.3-rare-route-barrier/lean/palomar/RareRoute/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/5765633074c3a7a54e60f3ae597638e996263bc8/answers/packages/tinnik.3-rare-route-barrier/lean/palomar/RareRoute/Solution.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "proof": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Checked exact bridge deletion, the fair-bit pushforward, equality of the common metric trees, calculation of the induced quartet laws and the product affinity bounds.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/5765633074c3a7a54e60f3ae597638e996263bc8/answers/packages/tinnik.3-rare-route-barrier/lean/RareRoute/Graph.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/5765633074c3a7a54e60f3ae597638e996263bc8/answers/packages/tinnik.3-rare-route-barrier/lean/RareRoute/BitLaw.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/5765633074c3a7a54e60f3ae597638e996263bc8/answers/packages/tinnik.3-rare-route-barrier/lean/RareRoute/Distances.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/5765633074c3a7a54e60f3ae597638e996263bc8/answers/packages/tinnik.3-rare-route-barrier/lean/RareRoute/Quartet.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked the connected ear construction, time assignment, matched routes, quartet lengths, exact likelihood ratio and sample bounds. Independent enumeration covered 8,190 route assignments and 13,116 ordered outcomes.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/5765633074c3a7a54e60f3ae597638e996263bc8/answers/packages/tinnik.3-rare-route-barrier/docs/paper.pdf", "https://doi.org/10.1186/s13015-024-00266-2", "https://doi.org/10.1371/journal.pcbi.1004135"],
+        "independent": true,
+        "earlier": false
+       }
+      ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "The source asks when internal blob structure can be inferred in the presence of noise. This gives a sampling obstruction even when the tree of blobs is known.",
+        "evidence": ["https://doi.org/10.1186/s13015-024-00266-2", "https://github.com/vltanh/phylogenetics-open-questions/blob/5765633074c3a7a54e60f3ae597638e996263bc8/answers/packages/tinnik.3-rare-route-barrier/docs/paper.pdf", "https://doi.org/10.1371/journal.pcbi.1004135", "https://doi.org/10.1007/s00026-026-00830-0"],
+        "independent": true,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -21261,7 +22658,7 @@
         "note": "Compared the cited result with the source question. This gives an exponential worst-case sampling obstruction for an internal attachment. Both networks share the same tree of blobs, and the result concerns practical recovery of structure within the blob.",
         "evidence": ["https://doi.org/10.1186/s13015-024-00266-2", "https://github.com/vltanh/phylogenetics-open-questions/blob/a7feb651604540558b4dd6d7400fc920e54912e6/answers/packages/tinnik.3-rare-route-barrier/docs/paper.tex"],
         "independent": true,
-        "earlier": false
+        "earlier": true
        }
       ]
      }
@@ -21505,10 +22902,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "The pinned Lean build, standard-axiom audit of 175 declarations including 18 Solution targets, and independent finite checks passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/97d000c08078a928c9cc8051ad8916525914471e/answers/packages/tinnik.6-dirichlet-correlated-identifiability/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked finite exchangeable routing and edge-mixture polynomials and the noncut witnesses. The manuscript supplies the network closure argument for population tree-of-blobs recovery under the specified correlated model.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/737b1596c8834e0a4121ebb21d89bcc9d0ec8775/answers/packages/tinnik.6-dirichlet-correlated-identifiability", "https://github.com/vltanh/phylogenetics-open-questions/pull/49"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -21517,6 +22940,16 @@
         "date": "2026-12-02",
         "note": "Compared the cited result with the source question. Published work treats the displayed-tree and common-inheritance endpoints. The draft theorem applies to fixed intermediate and mixed correlation laws in the population setting.",
         "evidence": ["https://doi.org/10.1186/s13015-024-00266-2", "https://github.com/vltanh/phylogenetics-open-questions/blob/a7feb651604540558b4dd6d7400fc920e54912e6/answers/packages/tinnik.6-dirichlet-correlated-identifiability/docs/paper.tex", "https://doi.org/10.1007/s11538-025-01545-8"],
+        "independent": false,
+        "earlier": false
+       },
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Published work treats the displayed-tree and common-inheritance endpoints. The draft theorem applies to fixed intermediate and mixed correlation laws in the population setting.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/737b1596c8834e0a4121ebb21d89bcc9d0ec8775/answers/packages/tinnik.6-dirichlet-correlated-identifiability", "https://github.com/vltanh/phylogenetics-open-questions/pull/49"],
         "independent": false,
         "earlier": false
        }
@@ -22039,14 +23472,14 @@
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "The result gives a pointwise phase classification for one network shape and shows how widespread anomalies can be along its inheritance coordinate. Prevalence over a prior on networks and classification of other shapes remain open.",
+     "scope": "The phase diagram treats one ultrametric $3_2$ network under Jukes–Cantor and the stated routing mixture. It determines how wide the interval can be along the inheritance coordinate. Classifying other shapes and estimating prevalence under a joint distribution on networks and parameters remain open.",
      "publication": "draft",
      "check": "checked",
      "works": [
       {
        "title": "Exact inheritance intervals for logDet anomalies",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/rhodes2025.6-logdet-anomalies",
-       "shows": "For a single $3_2$-cycle under a constant-clock Jukes–Cantor model, the draft gives an exact inheritance-probability interval for logDet anomaly, and a threshold as common and independent inheritance are mixed. For every fixed correlation strictly below common inheritance, finite population rates exist for which the anomaly interval has length arbitrarily close to one.",
+       "shows": "For the specified ultrametric $3_2$ network under Jukes–Cantor, the first-merger pair law gives the exact interval of inheritance probabilities that cause a logDet anomaly. For a locus-level mixture of common and independent routing, the same calculation gives the exact threshold in the mixture weight. At every fixed positive clock, shared rate and ancestral rate, any mixture below fully common inheritance admits positive finite rates that make the interval arbitrarily close to full length.",
        "draft": true
       }
      ],
@@ -22077,11 +23510,59 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-03",
+          "note": "The 34 original target statements use the same graph and first-merger pair law as the manuscript. The verified targets cover the exact interval and the constructive finite-rate theorem. The full stochastic process, sampling consistency, and the probability interpretation of interval length are given in the manuscript.",
+          "evidence": ["https://doi.org/10.1016/j.aam.2024.102804", "https://doi.org/10.1007/s00285-022-01734-2", "https://github.com/vltanh/phylogenetics-open-questions/tree/97fb0d57f57246b0a75df4b87d9932336625002e/answers/packages/rhodes2025.6-logdet-anomalies/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/tree/97fb0d57f57246b0a75df4b87d9932336625002e/answers/packages/rhodes2025.6-logdet-anomalies/lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-03",
+          "note": "The pinned build passed. The transitive axiom scan reported: Checked 187 declarations, including 34 targets. Lean, NanoDa and verified con-ron accepted all 34 targets.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/97fb0d57f57246b0a75df4b87d9932336625002e/answers/packages/rhodes2025.6-logdet-anomalies/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-03",
+        "note": "Checked the two literal switchings and the four pair-routing outcomes, the discounted first-merger formula, and the logDet ordering. The completed square gives the phase threshold, and the finite-rate construction preserves the clock and shared and ancestral rates. The computational rerun passed 720 independent integral comparisons, 96 exact-rational phase cases, and 25 exact routing-weight cases.",
+        "evidence": ["https://doi.org/10.1016/j.aam.2024.102804", "https://doi.org/10.1007/s00285-022-01734-2", "https://github.com/vltanh/phylogenetics-open-questions/tree/97fb0d57f57246b0a75df4b87d9932336625002e/answers/packages/rhodes2025.6-logdet-anomalies/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/tree/97fb0d57f57246b0a75df4b87d9932336625002e/answers/packages/rhodes2025.6-logdet-anomalies/checks"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-03",
+        "note": "The draft supplies an exact anomaly region for the specified network and routing law from Definition 16. The original question also asks for a classification across network shapes and prevalence across networks. The catalogue relationship stays partial.",
+        "evidence": ["https://doi.org/10.1016/j.aam.2024.102804", "https://doi.org/10.1007/s00285-022-01734-2", "https://github.com/vltanh/phylogenetics-open-questions/tree/97fb0d57f57246b0a75df4b87d9932336625002e/answers/packages/rhodes2025.6-logdet-anomalies/docs/paper.pdf"],
+        "independent": false,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -22090,7 +23571,7 @@
         "note": "Compared the cited result with the source question. The result gives a pointwise phase classification for one network shape and shows how widespread anomalies can be along its inheritance coordinate. Prevalence over a prior on networks and classification of other shapes remain open.",
         "evidence": ["https://doi.org/10.1016/j.aam.2024.102804", "https://github.com/vltanh/phylogenetics-open-questions/blob/063e212c25174f6a49b53046fdb5e81e7c61c3a6/answers/packages/rhodes2025.6-logdet-anomalies/docs/paper.tex", "https://github.com/vltanh/phylogenetics-open-questions/blob/063e212c25174f6a49b53046fdb5e81e7c61c3a6/answers/packages/rhodes2025.6-logdet-anomalies/checks/verify_graph.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/063e212c25174f6a49b53046fdb5e81e7c61c3a6/answers/packages/rhodes2025.6-logdet-anomalies/checks/verify_hazards.py"],
         "independent": false,
-        "earlier": false
+        "earlier": true
        }
       ]
      }

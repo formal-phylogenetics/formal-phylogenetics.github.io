@@ -1043,7 +1043,144 @@
    "text": "Are there generic techniques for speeding up SQS, as opposed to speed-ups such as the sparse-high search that are tailored to the base phylogenetic method?",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 5 (Conclusions), p. 193"
+   "state": "claimed",
+   "at": "Section 5 (Conclusions), p. 193",
+   "answer": "A draft gives a generic threshold sweep that returns the exhaustive SQS winner and takes $O(n^2\\log n)$ after computing the distances for bounded-degree stopping prefixes and a fixed number of candidates. The sweep can still examine quartically many quartets on dense prefixes.",
+   "by": [
+    {
+     "relation": "resolution",
+     "scope": "Gives a generic exact selector that accelerates SQS on sparse threshold prefixes regardless of how candidates were generated. Its early exits preserve all tied-diameter and tied-candidate decisions under the shared observed-distance threshold and quartet-inference conventions. The guarantee applies after computing the empirical distances, leaves candidate-generation costs outside its scope, and has quadratically many pair distances and quartic worst-case quartet work.",
+     "publication": "draft",
+     "check": "checked",
+     "works": [
+      {
+       "title": "Absolute Convergence: True Trees from Short Sequences",
+       "url": "https://dl.acm.org/doi/10.5555/365411.365443",
+       "authors": "Warnow, Moret, St. John",
+       "year": "2001",
+       "shows": "Defines maximum agreement through short empirical diameters with deterministic candidate-index ties, gives an additional $O(n^4p)$ bound and asks for a generic runtime improvement. The new sweep preserves the returned index, so the original statistical result continues to apply on exactly its original hypotheses."
+      },
+      {
+       "title": "A Few Logs Suffice to Build (Almost) All Trees: Part II",
+       "url": "https://doi.org/10.1016/S0304-3975(99)00028-6",
+       "authors": "Erdős, Steel, Székely, Warnow",
+       "year": "1999",
+       "shows": "Uses a sparse search over thresholds in the specific WAM construction, providing the base-dependent comparison named by the question."
+      },
+      {
+       "title": "Constrained Incremental Tree Building: New Absolute Fast Converging Phylogeny Estimation Methods with Improved Scalability and Accuracy",
+       "url": "https://doi.org/10.1186/s13015-019-0136-9",
+       "authors": "Zhang, Rao, Warnow",
+       "year": "2019",
+       "shows": "Retains the original SQS criterion while changing candidate generation. Its polynomial-time statement for SQS is compatible with the draft's more detailed output-dependent bound."
+      },
+      {
+       "title": "Arboricity and Subgraph Listing Algorithms",
+       "url": "https://doi.org/10.1137/0214017",
+       "authors": "Norishige Chiba and Takao Nishizeki",
+       "year": "1985",
+       "shows": "Provides sparsity-sensitive enumeration on a fixed graph. The draft uses an edge order tied to dissimilarities so clique verification can end once the original SQS winner is determined."
+      },
+      {
+       "title": "The LCA Problem Revisited",
+       "url": "https://doi.org/10.1007/10719839_9",
+       "authors": "Michael A. Bender and Martín Farach-Colton",
+       "year": "2000",
+       "shows": "Supplies the query bound for checking a candidate's quartet on a tree with unit edge lengths."
+      }
+     ],
+     "credits": [
+      {
+       "name": "The-Anh Vu-Le",
+       "role": "directed by",
+       "type": "human"
+      }
+     ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/warnow2001.3-exact-sqs-stream",
+     "lean": [
+      {
+       "name": "SQSStream",
+       "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/warnow2001.3-exact-sqs-stream/lean",
+       "credits": [
+        {
+         "name": "The-Anh Vu-Le",
+         "role": "directed by",
+         "type": "human"
+        },
+        {
+         "name": "OpenAI Codex",
+         "role": "by",
+         "type": "ai"
+        }
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-03",
+          "note": "The seven original signatures cover the last-edge characterization, unique emission, equality to diameter, the active sets on both sides of a level, the batch failure tie and the final winner. The formal sweep takes complete ranked batches and a fixed Boolean agreement table. The manuscript links these to tree quartet comparisons and supplies the complexity analysis.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/9187a43571b29e975efc8fb3f50829e5532a28c4/answers/packages/warnow2001.3-exact-sqs-stream/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/tree/9187a43571b29e975efc8fb3f50829e5532a28c4/answers/packages/warnow2001.3-exact-sqs-stream/LEAN.md", "https://github.com/vltanh/phylogenetics-open-questions/tree/9187a43571b29e975efc8fb3f50829e5532a28c4/answers/packages/warnow2001.3-exact-sqs-stream/lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-03",
+          "note": "The pinned project and the unpacked source archive built. The transitive scan checked 77 declarations and found only permitted standard axioms. Lean, NanoDa and verified con-ron accepted all seven original targets.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/9187a43571b29e975efc8fb3f50829e5532a28c4/answers/packages/warnow2001.3-exact-sqs-stream/lean", "https://github.com/vltanh/phylogenetics-open-questions/tree/9187a43571b29e975efc8fb3f50829e5532a28c4/answers/packages/warnow2001.3-exact-sqs-stream/palomar-source.zip"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "proof": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-03",
+          "note": "The solution proves the last-edge lemma by the six edges of a four-set. Its sweep invariant places every remaining conflict of an active candidate inside the ordered suffix. Removing the head batch partitions active candidates into those failing at this level and those whose first conflict is later. This proves the exhaustive maximizer and index tie at each exit.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/9187a43571b29e975efc8fb3f50829e5532a28c4/answers/packages/warnow2001.3-exact-sqs-stream/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/tree/9187a43571b29e975efc8fb3f50829e5532a28c4/answers/packages/warnow2001.3-exact-sqs-stream/lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ]
+       }
+      }
+     ],
+     "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-03",
+        "note": "Checked the last-edge uniqueness argument, the threshold invariant before and after a complete batch, and each early exit. The work bound charges each scanned neighbor, common-neighbor pair and active-candidate query. The sparse family emits one quartet per block and the dense additive family forces all compact-subtree quartets before a separator. The reference implementation matched exhaustive enumeration on 400 inputs. The absolute-fast-convergence statement follows pointwise under the original hypotheses.",
+        "evidence": ["https://stjohn.github.io/research/soda01-theory.pdf", "https://github.com/vltanh/phylogenetics-open-questions/tree/9187a43571b29e975efc8fb3f50829e5532a28c4/answers/packages/warnow2001.3-exact-sqs-stream/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/tree/9187a43571b29e975efc8fb3f50829e5532a28c4/answers/packages/warnow2001.3-exact-sqs-stream/checks/verify.py"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-03",
+        "note": "Gives a generic exact selector that accelerates SQS on sparse threshold prefixes regardless of how candidates were generated. Its early exits preserve all tied-diameter and tied-candidate decisions under the shared observed-distance threshold and quartet-inference conventions. The guarantee applies after computing the empirical distances, leaves candidate-generation costs outside its scope, and has quadratically many pair distances and quartic worst-case quartet work. The discrete thresholds evaluate Definition 7 via the predecessor of the first conflict. The selector preserves the source’s smallest-index tie rule.",
+        "evidence": ["https://stjohn.github.io/research/soda01-theory.pdf", "https://github.com/vltanh/phylogenetics-open-questions/tree/9187a43571b29e975efc8fb3f50829e5532a28c4/answers/packages/warnow2001.3-exact-sqs-stream/docs/paper.pdf"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
+    }
+   ]
   }
  ],
  "lean4-phylo-statistics/nakhleh2001": [
@@ -4303,7 +4440,7 @@
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "The model redraws rates independently across populations and loci. The bound concentrates locus averages and allows dependence among sites of a locus. Rate correlation across populations and a general optimal weighting rule fall outside the claim.",
+     "scope": "Independent finite population-rate draws preserve the METAL tree metric and give an explicit finite-sample bound for deterministic locus weights. The original question remains open for useful correlated rate models.",
      "publication": "draft",
      "check": "checked",
      "works": [
@@ -4341,11 +4478,71 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-03",
+          "note": "Lean verifies the finite rate expectations, exact internal-edge collapse criterion, distance and edge margins, weighted-locus concentration, stability, and neighbor-joining shift identities. The manuscript invokes the MSC, reversible spectral representation, and the classical neighbor-joining safety theorem.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/dcb84d77820086dd305d7e812bffb9299292c1e9/answers/packages/metal.1-random-rates/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/dcb84d77820086dd305d7e812bffb9299292c1e9/answers/packages/metal.1-random-rates/docs/PROOF_MAP.md", "https://github.com/vltanh/phylogenetics-open-questions/blob/dcb84d77820086dd305d7e812bffb9299292c1e9/answers/packages/metal.1-random-rates/lean/RandomRates/Concentration.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-03",
+          "note": "Lean, NanoDa, and verified Con-Ron accepted all 32 targets. The standalone source archive rebuilt successfully.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/dcb84d77820086dd305d7e812bffb9299292c1e9/answers/packages/metal.1-random-rates/lean/palomar/RandomRates/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/dcb84d77820086dd305d7e812bffb9299292c1e9/answers/packages/metal.1-random-rates/lean/palomar/RandomRates/Solution.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "proof": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-03",
+          "note": "Checked the finite coalescent recurrence, gain decomposition and telescoping path construction, sub-Gaussian closure for independent weighted locus averages, the JC tail coefficient, and the pendant-shift invariance of the neighbor-joining criterion.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/dcb84d77820086dd305d7e812bffb9299292c1e9/answers/packages/metal.1-random-rates/lean/RandomRates/Edges.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/dcb84d77820086dd305d7e812bffb9299292c1e9/answers/packages/metal.1-random-rates/lean/RandomRates/Paths.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/dcb84d77820086dd305d7e812bffb9299292c1e9/answers/packages/metal.1-random-rates/lean/RandomRates/Concentration.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/dcb84d77820086dd305d7e812bffb9299292c1e9/answers/packages/metal.1-random-rates/lean/RandomRates/NeighborJoining.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-03",
+        "note": "Checked the two-lineage continuation, path factorization, exact edge collapse criterion, concentration constant, and use of the neighbor-joining safety theorem. Exact checks covered 122 trees, 1,183 pair correlations, and 57,488 rate environments.",
+        "evidence": ["https://doi.org/10.1109/TCBB.2014.2361685", "https://github.com/vltanh/phylogenetics-open-questions/blob/dcb84d77820086dd305d7e812bffb9299292c1e9/answers/packages/metal.1-random-rates/docs/paper.pdf", "https://arxiv.org/html/1806.04974#S7", "https://doi.org/10.1007/PL00008277"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-03",
+        "note": "The conference version asks for the same extension of METAL to mutation rates varying across gene trees. The independent finite subclass yields the stated correlation and sample bounds.",
+        "evidence": ["https://gautamdasarathy.com/files/isit14_dnr.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/dcb84d77820086dd305d7e812bffb9299292c1e9/answers/packages/metal.1-random-rates/docs/paper.pdf"],
+        "independent": false,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -4354,7 +4551,7 @@
         "note": "Compared the cited result with the source question. The model redraws rates independently across populations and loci. The bound concentrates locus averages and allows dependence among sites of a locus. Rate correlation across populations and a general optimal weighting rule fall outside the claim.",
         "evidence": ["https://doi.org/10.1109/isit.2014.6875191", "https://github.com/vltanh/phylogenetics-open-questions/blob/24443dcdab6df33d3a5c66002e5636887edb129c/answers/packages/metal.1-random-rates/docs/paper.tex"],
         "independent": false,
-        "earlier": false
+        "earlier": true
        }
       ]
      }
@@ -5206,18 +5403,18 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 'A fourth model?', pp. 227–228",
-   "answer": "A draft on GitHub gives sharp binomial calibration for a related parsimony test with varying frequencies and edge lengths. The test compares the selected winner with a runner-up. The original fixed-topology test remains open.",
+   "answer": "A draft on GitHub proves sharp binomial-tail calibration for varying frequencies and edge lengths when the test selects a winner and compares it with the runner-up. Cavender’s test fixes the null topology and requires both rivals to beat it.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "Character frequencies and edge retentions may vary between observations, including choices based on earlier characters. Cavender's specified-topology rival statistic still needs a separate calibration.",
+     "scope": "The result calibrates the margin of a selected incorrect quartet against its runner-up under heterogeneous stationary binary laws conditioned on nonconstant characters. Cavender’s fixed-topology test requires both rivals to beat the null topology and remains outside this result.",
      "publication": "draft",
      "check": "checked",
      "works": [
       {
        "title": "Exact parsimony calibration for heterogeneous binary quartets",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/cavender1981.4-filtered-parsimony-calibration",
-       "shows": "Stationary asymmetric binary quartets conditioned on nonconstant characters give each wrong split conditional support at most $1/3$. The selected-winner versus runner-up rule has sharp binomial-tail calibration under the stated conditional character model.",
+       "shows": "Under stationary asymmetric binary quartet laws conditioned on nonconstant characters, the combined probability of both incorrect split patterns is at most $1/3$. The selected-winner margin has sharp binomial-tail calibration in the closed parameter model, including the stated history-dependent conditional laws.",
        "draft": true
       }
      ],
@@ -5248,11 +5445,59 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-03",
+          "note": "The sixteen frozen theorem statements and mathematical definitions are preserved. The shared model adds the decision procedure for the original predicate on integer parsimony scores. The selected-winner rule and fixed sample size match the manuscript.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/ab7e88af01c5522a151a5b7d30ea43e2b4b253fa/cavender1981.4-filtered-parsimony-calibration/lean", "https://github.com/vltanh/phylogenetics-open-questions/tree/380a9eae68e4e04cfc3556fe5234b62c743f529a/answers/packages/cavender1981.4-filtered-parsimony-calibration/lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-03",
+          "note": "The pinned project and source archive build. The transitive axiom check passed for 266 declarations. Lean, NanoDa, and verified con-ron accepted all sixteen original targets.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/380a9eae68e4e04cfc3556fe5234b62c743f529a/answers/packages/cavender1981.4-filtered-parsimony-calibration/lean", "https://github.com/vltanh/phylogenetics-open-questions/tree/380a9eae68e4e04cfc3556fe5234b62c743f529a/answers/packages/cavender1981.4-filtered-parsimony-calibration/submission.zip"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-03",
+        "note": "Checked the 32 retention corners, the bound on the combined incorrect-split probability, the actual parsimony scores, and the adaptive binomial argument. The closed-model example attains the selected-winner bound. Copying a single observation shows why the marginal law alone is insufficient.",
+        "evidence": ["https://doi.org/10.1016/0025-5564(81)90087-0", "https://doi.org/10.1093/sysbio/34.2.152", "https://doi.org/10.1007/s00285-016-1055-8", "https://github.com/vltanh/phylogenetics-open-questions/tree/380a9eae68e4e04cfc3556fe5234b62c743f529a/answers/packages/cavender1981.4-filtered-parsimony-calibration/docs/paper.pdf"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-03",
+        "note": "The result calibrates the margin of a selected incorrect quartet against its runner-up under heterogeneous stationary binary laws conditioned on nonconstant characters. Cavender’s fixed-topology test requires both rivals to beat the null topology and remains outside this result.",
+        "evidence": ["https://doi.org/10.1016/0025-5564(81)90087-0", "https://github.com/vltanh/phylogenetics-open-questions/tree/380a9eae68e4e04cfc3556fe5234b62c743f529a/answers/packages/cavender1981.4-filtered-parsimony-calibration/docs/paper.pdf"],
+        "independent": false,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -5261,7 +5506,7 @@
         "note": "Compared the cited result with the source question. Character frequencies and edge retentions may vary between observations, including choices based on earlier characters. Cavender's specified-topology rival statistic still needs a separate calibration.",
         "evidence": ["https://doi.org/10.1016/0025-5564(81)90087-0", "https://github.com/vltanh/phylogenetics-open-questions/blob/ef63caf8c0f7f2264e98124166f234940e4196cf/answers/packages/cavender1981.4-filtered-parsimony-calibration/docs/paper.tex"],
         "independent": false,
-        "earlier": false
+        "earlier": true
        }
       ]
      }
@@ -5592,10 +5837,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "The pinned build and standard-axiom audit passed for 244 declarations including 19 Solution targets. The finite checks also passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/bb413d6c72ced1ab2072b0d7509ec8b09708bc94/answers/packages/yang1994-statistical.3-star-ls-obstruction/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the pendant normal equations, sharp crossing-split classifier and eight-taxon example. A wrong topology beats all stars under unweighted OLS. The true topology still fits exactly, and ML is a separate comparison.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/20dc9f335d90106b7f3d4d51264406722a9388ca/answers/packages/yang1994-statistical.3-star-ls-obstruction", "https://github.com/vltanh/phylogenetics-open-questions/pull/65"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -5604,6 +5875,16 @@
         "date": "2026-12-02",
         "note": "Compared the cited result with the source question. This supplies a counterexample for unweighted ordinary least squares with exact additive distances. The broader comparison with maximum likelihood remains open in this result.",
         "evidence": ["https://doi.org/10.2307/2413672", "https://github.com/vltanh/phylogenetics-open-questions/blob/bb7c8aed85e3ec3f9a5db7b230e360d0cde7b828/answers/packages/yang1994-statistical.3-star-ls-obstruction/docs/paper.tex", "https://doi.org/10.1093/oxfordjournals.molbev.a040205"],
+        "independent": false,
+        "earlier": false
+       },
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "This supplies a counterexample for unweighted ordinary least squares with exact additive distances. The broader comparison with maximum likelihood remains open in this result.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/20dc9f335d90106b7f3d4d51264406722a9388ca/answers/packages/yang1994-statistical.3-star-ls-obstruction", "https://github.com/vltanh/phylogenetics-open-questions/pull/65"],
         "independent": false,
         "earlier": false
        }
@@ -6331,7 +6612,107 @@
    "text": "Are there better approaches than tree-space pruning heuristics followed by hill climbing in cases where multiple ML points are not a problem?",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Conclusions, p. 1539"
+   "state": "solved",
+   "at": "Conclusions, p. 1539",
+   "answer": "Interval bounds certify global objective values on compact branch regions and can identify a winning topology when its score separates. JC69 quartets provide published examples. The same method applies to compact CFN fidelities.",
+   "by": [
+    {
+     "relation": "resolution",
+     "scope": "Published JC69 calculations compare the star and all three quartet resolutions on the positive finite boxes in Table 2. Applying interval bounds to the unlogged polynomial likelihood on compact CFN fidelity cubes is a derived application. The guarantee is objective accuracy and separation, regardless of whether a maximizer lies on the boundary.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Applications of Interval Methods to Phylogenetics",
+       "url": "https://doi.org/10.1017/CBO9780511610684.024",
+       "authors": "Raazesh Sainudiin, Ruriko Yoshida",
+       "year": "2005",
+       "shows": "Gives interval extensions, cutoff by a feasible value, interval Newton refinement, and a uniqueness verification for the remaining box when applicable. Section 20.3.3 starts from one or several search boxes. Section 20.4 demonstrates the method on unclocked JC69."
+      },
+      {
+       "title": "Enclosing the Maximum Likelihood of the Simplest DNA Model Evolving on Fixed Topologies: Towards a Rigorous Framework for Phylogenetic Inference",
+       "url": "https://hdl.handle.net/1813/32255",
+       "authors": "Raazesh Sainudiin",
+       "year": "2004",
+       "shows": "Computes global likelihood enclosures for three resolved unrooted quartet topologies and the star, each on the finite positive branch-length box listed in Table 2. The objective enclosures certify the winning topology in that example. Section 6 also describes sharing the incumbent across topology boxes."
+      }
+     ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/chor2000-likelihood.4-certified-global-search",
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Published JC69 calculations compare the star and all three quartet resolutions on the positive finite boxes in Table 2. Applying interval bounds to the unlogged polynomial likelihood on compact CFN fidelity cubes is a derived application. The guarantee is objective accuracy and separation, regardless of whether a maximizer lies on the boundary.",
+        "evidence": ["https://doi.org/10.1093/oxfordjournals.molbev.a026252", "https://doi.org/10.1017/CBO9780511610684.024", "https://hdl.handle.net/1813/32255", "https://github.com/vltanh/phylogenetics-open-questions/blob/f9958a5c97bb087e8ce5fad9d48d248f44b05998/answers/packages/chor2000-likelihood.4-certified-global-search/README.md"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "extension",
+     "scope": "The upper bound removes a topology only when it is below an attained score. The rate clock and the topology family delimit the comparison.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Upper bounds on maximum likelihood for phylogenetic trees",
+       "url": "https://doi.org/10.1093/bioinformatics/btg1062",
+       "authors": "Michael D. Hendy, Barbara R. Holland",
+       "year": "2003",
+       "shows": "Derives a cherry-based upper bound for the clocked symmetric binary model that lets candidate topologies be safely removed when their bound is below a feasible likelihood. Five-leaf simulations compare how many of the 105 rooted candidates this excludes."
+      }
+     ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/chor2000-likelihood.4-certified-global-search",
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "The upper bound removes a topology only when it is below an attained score. The rate clock and the topology family delimit the comparison.",
+        "evidence": ["https://doi.org/10.1093/oxfordjournals.molbev.a026252", "https://doi.org/10.1093/bioinformatics/btg1062", "https://github.com/vltanh/phylogenetics-open-questions/blob/f9958a5c97bb087e8ce5fad9d48d248f44b05998/answers/packages/chor2000-likelihood.4-certified-global-search/README.md"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "extension",
+     "scope": "Hill, Roch and Rodriguez give a separate exact classification for generic three-leaf CFN data. The classification includes boundary configurations attaining the compact optimum.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Maximum Likelihood Estimation for Unrooted 3-Leaf Trees: An Analytic Solution for the CFN Model",
+       "url": "https://doi.org/10.1007/s11538-024-01340-x",
+       "authors": "Max Hill, Sebastien Roch, Jose Israel Rodriguez",
+       "year": "2024",
+       "shows": "For generic data on the unrooted three-leaf CFN tree, Hill, Roch and Rodriguez give a closed-form classification. The finite maximizing branch lengths, when they exist, are unique. The other cases have families of maximizing points in the compactified model with infinite lengths."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Hill, Roch and Rodriguez give a separate exact classification for generic three-leaf CFN data. The classification includes boundary configurations attaining the compact optimum.",
+        "evidence": ["https://doi.org/10.1093/oxfordjournals.molbev.a026252", "https://doi.org/10.1007/s11538-024-01340-x", "https://link.springer.com/article/10.1007/s11538-024-01340-x", "https://github.com/vltanh/phylogenetics-open-questions/blob/f9958a5c97bb087e8ce5fad9d48d248f44b05998/answers/packages/chor2000-likelihood.4-certified-global-search/README.md"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "chor2000-likelihood.5",
@@ -7891,18 +8272,18 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 5.1, p. 406",
-   "answer": "A draft on GitHub gives exact bootstrap and normalized profile support in a constrained quartet model. They can differ by nearly two thirds, so a uniform approximation fails there.",
+   "answer": "A draft on GitHub gives exact profile likelihood and bootstrap support for quartets with a known common pendant fidelity. For informative-only alignments, the one-sided gap has supremum $2/3$ at every positive alignment length over the model parameters and data. Typical-data asymptotics with unrestricted branch fitting remain open.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "The finite-sample obstruction concerns quartets with fixed known pendant fidelity and profiles only the internal edge. It leaves typical-data asymptotics with unrestricted branch estimation open.",
+     "scope": "The uniform approximation fails on informative alignments in the constrained quartet model with a known common pendant fidelity. The internal fidelity is the only fitted edge parameter. Typical-data asymptotics with unrestricted branch fitting and the Bayesian comparison remain open.",
      "publication": "draft",
      "check": "checked",
      "works": [
       {
        "title": "Exact bootstrap calibration for a constrained CFN quartet model",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/britton2007.2-exact-bootstrap-calibration",
-       "shows": "For CFN quartets with known common pendant fidelity, exact profile and bootstrap calculations give a supremum of $2/3$ for bootstrap support minus normalized profile support at every alignment length.",
+       "shows": "For binary symmetric quartets with known common pendant fidelity and a prescribed interval for the fitted internal fidelity, a clipped analytic optimizer and the topology selector give exact bootstrap support. For informative-only alignments, the supremum of bootstrap minus normalized profile support over this family is $2/3$ at every positive alignment length. A fixed parameter choice also gives an exponential separation of the two support deficits along a family of alignments.",
        "draft": true
       }
      ],
@@ -7933,11 +8314,59 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-03",
+          "note": "The 31 original target statements use the same explicit quartet model and tie convention. The Challenge imports the shared definitions. The formalization checks the finite informative recursion and its binomial specialization. The manuscript and executable tests cover the all-pattern count loop.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/efe10f617949f5e089f5a34b91d1df8e9ea47209/answers/packages/britton2007.2-exact-bootstrap-calibration/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/tree/efe10f617949f5e089f5a34b91d1df8e9ea47209/answers/packages/britton2007.2-exact-bootstrap-calibration/lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-03",
+          "note": "The pinned Lean project and standalone archive built. The transitive axiom scan checked 174 declarations. Lean, NanoDa and verified con-ron accepted all 31 original targets.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/efe10f617949f5e089f5a34b91d1df8e9ea47209/answers/packages/britton2007.2-exact-bootstrap-calibration/lean", "https://github.com/vltanh/phylogenetics-open-questions/tree/efe10f617949f5e089f5a34b91d1df8e9ea47209/answers/packages/britton2007.2-exact-bootstrap-calibration/submission.zip"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-03",
+        "note": "Checked the eight complement-pair classes, the support-line proof of the clipped optimizer, the star tie and informative plurality cases, and the central binomial event used for the exponential bound. The exact checker reran 15 pattern, 2,373 selector, 375 all-pattern bootstrap, 164 informative-recursion and 160 discrepancy checks.",
+        "evidence": ["https://doi.org/10.1093/imammb/dqm008", "https://doi.org/10.1080/10635150500481648", "https://github.com/vltanh/phylogenetics-open-questions/tree/efe10f617949f5e089f5a34b91d1df8e9ea47209/answers/packages/britton2007.2-exact-bootstrap-calibration/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/tree/efe10f617949f5e089f5a34b91d1df8e9ea47209/answers/packages/britton2007.2-exact-bootstrap-calibration/checks/verify.py"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-03",
+        "note": "Section 5.1 compares conditional nonparametric bootstrap support for the observed maximum-likelihood topology with its normalized profile likelihood. The draft gives a sharp uniform discrepancy under its stated quartet restrictions. The question of calibrated approximation for typical data under unrestricted estimation is separate.",
+        "evidence": ["https://doi.org/10.1093/imammb/dqm008", "https://github.com/vltanh/phylogenetics-open-questions/tree/efe10f617949f5e089f5a34b91d1df8e9ea47209/answers/packages/britton2007.2-exact-bootstrap-calibration/docs/paper.pdf"],
+        "independent": false,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -7946,7 +8375,7 @@
         "note": "Compared the cited result with the source question. The finite-sample obstruction concerns quartets with fixed known pendant fidelity and profiles only the internal edge. It leaves typical-data asymptotics with unrestricted branch estimation open.",
         "evidence": ["https://doi.org/10.1093/imammb/dqm008", "https://github.com/vltanh/phylogenetics-open-questions/blob/ef63caf8c0f7f2264e98124166f234940e4196cf/answers/packages/britton2007.2-exact-bootstrap-calibration/docs/paper.tex"],
         "independent": false,
-        "earlier": false
+        "earlier": true
        }
       ]
      }
@@ -8856,14 +9285,14 @@
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "The finite-sample bound proves the proposed rate for the stated single-class Markov models. The argument allows general Markov fits and treats ties as errors. Rate mixtures remain outside the result.",
+     "scope": "Proves the proposed shrinking-edge rate for single-class Markov fits on fixed finite trees, including ties with a wrong topology. The fitted family must contain truth. The across-site rate-mixture case remains open.",
      "publication": "draft",
      "check": "checked",
      "works": [
       {
        "title": "Maximum-likelihood consistency above the root-N edge scale",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/susko2011.3-shrinking-edge-consistency",
-       "shows": "The draft bounds the probability that a wrong topology matches or exceeds the true likelihood. It assumes a fixed finite taxon set and stationary, irreducible, reversible continuous-time Markov truth with bounded total length and pendant lengths bounded below. If the minimum internal length $s_N$ tends to zero and $Ns_N^2$ diverges for $N$ sites, the probability of correct topology tends to one.",
+       "shows": "For a fixed binary tree under a stationary, irreducible, reversible continuous-time Markov model, suppose the total true length is bounded and true pendant lengths are positive. If the minimum internal length $s_N$ tends to zero and $Ns_N^2$ diverges for $N$ iid sites, the probability that any wrong topology attains at least the true likelihood in a single-class Markov fit tends to zero.",
        "draft": true
       }
      ],
@@ -8894,11 +9323,71 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Lean verifies the finite likelihood and sampling bounds, symmetric quartet rates, general Markov determinant identities, and a full-pattern bound with explicit quartet witness hypotheses. The manuscript uses quartet restriction and CTMC determinant identities to derive the fixed-tree application.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/d54325ed3ad4c3309f418e7bb8f43b4ea0c7d5fd/answers/packages/susko2011.3-shrinking-edge-consistency/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/d54325ed3ad4c3309f418e7bb8f43b4ea0c7d5fd/answers/packages/susko2011.3-shrinking-edge-consistency/lean/ShrinkingEdge/GeneralDefs.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/d54325ed3ad4c3309f418e7bb8f43b4ea0c7d5fd/answers/packages/susko2011.3-shrinking-edge-consistency/lean/ShrinkingEdge/GeneralMain.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-04",
+          "note": "Lean, NanoDa and verified Con-Ron accepted all 53 original targets. The standalone archive rebuilt successfully.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/d54325ed3ad4c3309f418e7bb8f43b4ea0c7d5fd/answers/packages/susko2011.3-shrinking-edge-consistency/lean/palomar/ShrinkingEdge/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/d54325ed3ad4c3309f418e7bb8f43b4ea0c7d5fd/answers/packages/susko2011.3-shrinking-edge-consistency/lean/palomar/ShrinkingEdge/Solution.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "proof": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Checked the sample expectation and exact Pearson moment, determinant separation, and the transfer from quartet marginal distance to the full likelihood event.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/d54325ed3ad4c3309f418e7bb8f43b4ea0c7d5fd/answers/packages/susko2011.3-shrinking-edge-consistency/lean/ShrinkingEdge/Sampling.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/d54325ed3ad4c3309f418e7bb8f43b4ea0c7d5fd/answers/packages/susko2011.3-shrinking-edge-consistency/lean/ShrinkingEdge/GeneralSeparation.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/d54325ed3ad4c3309f418e7bb8f43b4ea0c7d5fd/answers/packages/susko2011.3-shrinking-edge-consistency/lean/ShrinkingEdge/GeneralMain.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked likelihood localization via affinity and Pearson risk, the determinant gap including singular wrong fits, and the induced quartet witness for the full pattern law. Checked the uniform CTMC signal bound in the minimum internal length.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/d54325ed3ad4c3309f418e7bb8f43b4ea0c7d5fd/answers/packages/susko2011.3-shrinking-edge-consistency/docs/paper.pdf", "https://doi.org/10.2202/1544-6115.1626", "https://doi.org/10.1016/0893-9659(94)90024-8", "https://doi.org/10.1155/S1687120004020283"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Susko asks whether consistency holds above the root-N edge scale. The proof answers this for single-class Markov fits, including fixed binary CTMC truth with several shrinking edges. Rate mixtures discussed in the source remain open.",
+        "evidence": ["https://doi.org/10.2202/1544-6115.1626", "https://github.com/vltanh/phylogenetics-open-questions/blob/d54325ed3ad4c3309f418e7bb8f43b4ea0c7d5fd/answers/packages/susko2011.3-shrinking-edge-consistency/docs/paper.pdf"],
+        "independent": false,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -8907,7 +9396,7 @@
         "note": "Compared the cited result with the source question. The finite-sample bound proves the proposed rate for the stated single-class Markov models. The argument allows general Markov fits and treats ties as errors. Rate mixtures remain outside the result.",
         "evidence": ["https://doi.org/10.2202/1544-6115.1626", "https://github.com/vltanh/phylogenetics-open-questions/blob/bb7c8aed85e3ec3f9a5db7b230e360d0cde7b828/answers/packages/susko2011.3-shrinking-edge-consistency/docs/paper.tex"],
         "independent": false,
-        "earlier": false
+        "earlier": true
        }
       ]
      }
@@ -9023,14 +9512,14 @@
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "The theorem covers unordered multistate maximum compatibility under the stated sampling and signal conditions. The proof uses a necessary pairwise condition and verifies joint compatibility for the recovered family. The multistate parsimony comparison remains open here.",
+     "scope": "Exact recovery of the entire compatible family and its unknown size under two balanced anchors and pairwise independent uniform noise. A separate six-taxon calculation gives an exact parsimony bias. A simultaneous comparison for growing taxon counts remains open.",
      "publication": "draft",
      "check": "independently_checked",
      "works": [
       {
        "title": "Recovering multistate compatible characters by state-pair counts",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/scotland2015.1-multistate-compatibility-recovery",
-       "shows": "The draft recovers an unknown jointly compatible signal set among uniform multistate noise columns. It requires two signal columns containing each state sufficiently often, and pairwise independence among noise columns. A graph based on state-pair counts identifies the entire signal set and certifies it is the unique largest compatible family on the stated high-probability event.",
+       "shows": "A graph based on state-pair counts recovers an entire jointly compatible signal family and its unknown size among uniform multistate noise columns. The failure bound assumes two signal columns in which each state occurs sufficiently often and pairwise independence of the noise columns. A separate calculation gives the expected parsimony score difference between two fixed six-taxon tree shapes.",
        "draft": true
       }
      ],
@@ -9061,11 +9550,71 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Lean verifies the finite support and anchor counts, the acyclic incidence-graph edge bound, the deterministic unknown-size classifier and its finite failure bound. The tree-convexity criterion and the six-taxon parsimony calculation are in the manuscript.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/84b30b54c70126e6bfd0efc526fecc9afaed599e/answers/packages/scotland2015.1-multistate-compatibility-recovery/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/84b30b54c70126e6bfd0efc526fecc9afaed599e/answers/packages/scotland2015.1-multistate-compatibility-recovery/lean/MultistateRecovery/Defs.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/84b30b54c70126e6bfd0efc526fecc9afaed599e/answers/packages/scotland2015.1-multistate-compatibility-recovery/lean/MultistateRecovery/Targets.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-04",
+          "note": "Lean, NanoDa and verified Con-Ron accepted all 16 original targets. The standalone archive rebuilt successfully.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/84b30b54c70126e6bfd0efc526fecc9afaed599e/answers/packages/scotland2015.1-multistate-compatibility-recovery/lean/palomar/MultistateRecovery/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/84b30b54c70126e6bfd0efc526fecc9afaed599e/answers/packages/scotland2015.1-multistate-compatibility-recovery/lean/palomar/MultistateRecovery/Solution.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "proof": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Checked the support fibres, their integer bound, the incidence graph, maximum feasible family and the weighted finite failure probability for the actual degree classifier.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/84b30b54c70126e6bfd0efc526fecc9afaed599e/answers/packages/scotland2015.1-multistate-compatibility-recovery/lean/MultistateRecovery/Counting.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/84b30b54c70126e6bfd0efc526fecc9afaed599e/answers/packages/scotland2015.1-multistate-compatibility-recovery/lean/MultistateRecovery/Recovery.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/84b30b54c70126e6bfd0efc526fecc9afaed599e/answers/packages/scotland2015.1-multistate-compatibility-recovery/lean/MultistateRecovery/Probability.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked the forest edge bound, row-product budget, two-anchor degree gap and the pairwise marginals in the union bound. Independently minimized the six-taxon scores over internal state assignments for all 203 leaf partitions.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/84b30b54c70126e6bfd0efc526fecc9afaed599e/answers/packages/scotland2015.1-multistate-compatibility-recovery/docs/paper.pdf", "https://doi.org/10.1093/sysbio/syv008", "https://doi.org/10.1186/1748-7188-8-11"],
+        "independent": true,
+        "earlier": false
+       }
+      ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Scotland and Steel ask for a multistate extension of both the compatibility and parsimony results. Balanced anchors give exact compatibility recovery. The parsimony result concerns fixed six-taxon shapes, and the simultaneous growing-taxon comparison remains open.",
+        "evidence": ["https://doi.org/10.1093/sysbio/syv008", "https://github.com/vltanh/phylogenetics-open-questions/blob/84b30b54c70126e6bfd0efc526fecc9afaed599e/answers/packages/scotland2015.1-multistate-compatibility-recovery/docs/paper.pdf"],
+        "independent": true,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -9074,7 +9623,7 @@
         "note": "Compared the cited result with the source question. The theorem covers unordered multistate maximum compatibility under the stated sampling and signal conditions. The proof uses a necessary pairwise condition and verifies joint compatibility for the recovered family. The multistate parsimony comparison remains open here.",
         "evidence": ["https://doi.org/10.1093/sysbio/syv008", "https://github.com/vltanh/phylogenetics-open-questions/blob/bb7c8aed85e3ec3f9a5db7b230e360d0cde7b828/answers/packages/scotland2015.1-multistate-compatibility-recovery/docs/paper.tex"],
         "independent": true,
-        "earlier": false
+        "earlier": true
        }
       ]
      }
@@ -9130,11 +9679,71 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-03",
+          "note": "The verified result models Fitch trees and independent uniform binary noise on balanced pendant quartets. The manuscript uses the classical interpretation of Fitch costs and the backbone split count to give one signal character per internal split.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/556b17cf818a001a81301b51578c106757d80b4f/answers/packages/scotland2015.2-noise-local-obstruction/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/tree/556b17cf818a001a81301b51578c106757d80b4f/answers/packages/scotland2015.2-noise-local-obstruction/lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-03",
+          "note": "Lean, NanoDa and verified Con-Ron accepted all 20 targets under the pinned project. The independent dependency scan checked the transitive axioms.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/556b17cf818a001a81301b51578c106757d80b4f/answers/packages/scotland2015.2-noise-local-obstruction/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "proof": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-03",
+          "note": "Checked the grafted cost difference, equality of leaf multisets under local changes, the finite counting equivalence, the canonical signal and the exact observed-repair gain. The global bound uses a restriction to the proved local pairing family.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/556b17cf818a001a81301b51578c106757d80b4f/answers/packages/scotland2015.2-noise-local-obstruction/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/tree/556b17cf818a001a81301b51578c106757d80b4f/answers/packages/scotland2015.2-noise-local-obstruction/lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-03",
+        "note": "A quartet’s root Fitch set is the same for all three pairings. Each two-versus-two character gives one vote to exactly one pairing. Against the source’s two signal votes, a competitor wins precisely when all three noise characters favor the same alternative. There are eight such blocks per alternative, and disjoint quartet taxa give independent local failures. Choosing each pairing from observed vote totals yields one step of improvement per defeated source quartet. The checker reproduced all 4,096 blocks, 2,304 grafted score comparisons and four full-split constructions.",
+        "evidence": ["https://doi.org/10.1093/sysbio/syv008", "https://doi.org/10.1016/j.ympev.2014.07.010", "https://doi.org/10.2307/2412116", "https://github.com/vltanh/phylogenetics-open-questions/tree/556b17cf818a001a81301b51578c106757d80b4f/answers/packages/scotland2015.2-noise-local-obstruction/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/tree/556b17cf818a001a81301b51578c106757d80b4f/answers/packages/scotland2015.2-noise-local-obstruction/checks/verify.py"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-03",
+        "note": "The result proves a high-probability failure for a structured growing-taxon family, with enough signal to encode every split. Other generating topologies and the general regime in the source remain open here.",
+        "evidence": ["https://doi.org/10.1093/sysbio/syv008", "https://doi.org/10.1016/j.ympev.2014.07.010", "https://doi.org/10.2307/2412116", "https://github.com/vltanh/phylogenetics-open-questions/tree/556b17cf818a001a81301b51578c106757d80b4f/answers/packages/scotland2015.2-noise-local-obstruction/docs/paper.pdf"],
+        "independent": false,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -10279,7 +10888,53 @@
    "text": "Extend the method to more complex models in which the effective population size varies among branches or as a function of time, which would modify the $p_{uv}(T)$ terms without changing the general algorithm.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Discussion, Generalizations, p. 35"
+   "state": "solved",
+   "at": "Discussion, Generalizations, p. 35",
+   "by": [
+    {
+     "relation": "resolution",
+     "scope": "Equations (2.1)–(2.2) of Griffiths and Tavaré provide the exact replacement for each finite-branch $p_{uv}$ in Degnan and Salter's equation (12), using that branch's integrated inverse effective size in consistent units. A common rate multiplier for all pairs preserves uniform choice of the next pair, so the coalescent-history enumeration and all compatible-order weights still apply. Completion above the root is almost sure when the ancestral clock diverges. This covers deterministic sizes that vary between branches, within branches, or both under the same unranked, neutral Kingman species-tree model.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "The Age of a Mutation in a General Coalescent Tree",
+       "url": "https://doi.org/10.1080/15326349808807471",
+       "authors": "Robert C. Griffiths and Simon Tavaré",
+       "year": "1998",
+       "shows": "The time change is the integral of reciprocal relative population size. The explicit transition law for $u$ entering lineages and $v$ exiting lineages equals the homogeneous transition law at that integrated time. Each currently available pair has equal probability of being next."
+      },
+      {
+       "title": "Gene Tree Distributions Under the Coalescent Process",
+       "url": "https://doi.org/10.1111/j.0014-3820.2005.tb00891.x",
+       "authors": "Degnan, Salter",
+       "year": "2005",
+       "shows": "The unranked gene tree probability is a sum over feasible coalescent histories. Each history uses branchwise lineage-count factors and conditional combinatorial weights for the allowed orders of mergers. The question asks how to replace the lineage-count factors when population size varies."
+      },
+      {
+       "title": "Bayesian Inference of Species Trees from Multilocus Data",
+       "url": "https://doi.org/10.1093/molbev/msp274",
+       "authors": "Heled, Drummond",
+       "year": "2010",
+       "shows": "The species-tree likelihood of an embedded, timed gene tree factors over branches with population size functions specific to those branches. The branch factors use the integrated reciprocal size in the waiting and censoring terms. The implementation includes separate constant sizes and a piecewise-linear model."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-03",
+        "note": "Checked Griffiths–Tavaré's rates and lineage transition factors against Degnan–Salter's history sum. Under the deterministic cumulative hazard, pair choice is still uniform and the conditional order weights are the same. Infinite ancestral completion requires a divergent final clock.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/1140", "https://doi.org/10.1111/j.0014-3820.2005.tb00891.x", "https://doi.org/10.1080/15326349808807471", "https://doi.org/10.1093/molbev/msp274", "https://github.com/vltanh/phylogenetics-open-questions/tree/ea4e3187a58fa371ab875d5ed2340fc8edde9661/answers/packages/degnan2005.1-variable-population-clock"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "degnan2005.2",
@@ -10330,10 +10985,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "The pinned Lean build and standard-axiom audit passed for 119 declarations, including 14 Solution targets. The finite checks passed. Lean, NanoDa and verified con-ron accepted the targets through Comparator.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/dacfae4d36a39b5540939e0531d0b4cf3cb35258/answers/packages/degnan2005.2-sampling-consistency/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the first-merge derivative operators, the zero-rate cases and exact rate classification for finite unmarked homogeneous binary merger processes started from singletons. The continuous-time semigroup and the full Degnan–Salter enumeration weights are outside this result.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/dacfae4d36a39b5540939e0531d0b4cf3cb35258/answers/packages/degnan2005.2-sampling-consistency", "https://github.com/vltanh/phylogenetics-open-questions/pull/132"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -10342,6 +11023,16 @@
         "date": "2026-12-02",
         "note": "Compared the cited result with the source question. The classification gives a constraint on similarity-based merger rates when the process on partitions must be Markov and sampling-consistent. Other ways to retain lineage similarity are outside this result.",
         "evidence": ["https://doi.org/10.1111/j.0014-3820.2005.tb00891.x", "https://github.com/vltanh/phylogenetics-open-questions/blob/c0a109a045457aa8134a58791a50c036f98f881b/answers/packages/degnan2005.2-sampling-consistency/docs/paper.tex"],
+        "independent": false,
+        "earlier": false
+       },
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "The classification gives a constraint on similarity-based merger rates when the process on partitions must be Markov and sampling-consistent. Other ways to retain lineage similarity are outside this result.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/dacfae4d36a39b5540939e0531d0b4cf3cb35258/answers/packages/degnan2005.2-sampling-consistency", "https://github.com/vltanh/phylogenetics-open-questions/pull/132"],
         "independent": false,
         "earlier": false
        }
@@ -10503,14 +11194,130 @@
    "text": "For trees with much more than 20 taxa, and for applications such as species tree inference that evaluate many trees, approximate the gene tree probability (eq. 12), for example by importance sampling on the set of coalescent histories or by parallel evaluation over a partition of the histories.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Discussion, Computational Considerations, p. 36"
+   "state": "solved",
+   "at": "Discussion, Computational Considerations, p. 36",
+   "answer": "Pei and Wu’s STELLS2 approximates the probability of a specified gene-tree topology using compact ancestral configurations and applies it to repeated evaluations in one-sample-per-species searches at up to 40 simulated species. Truszkowski, Scornavacca and Pardi give an exact polynomial-time algorithm for concordant topologies.",
+   "by": [
+    {
+     "relation": "resolution",
+     "scope": "STELLS2 supplies the requested approximation for a specified topology under the same model as Eq. (12), including the original one-sample-per-species case. Its recurrence is deterministic and uses grouped ancestral configurations. The published 40-species result is an end-to-end search benchmark on simulated data. The number of compact configurations can still be exponential, and the probability comparison reports empirical correlations on smaller trees. A uniform error guarantee, an importance sampler over complete histories and a parallel implementation of the exact sum are outside the demonstrated scope. Exact polynomial computation in the cited companion result is restricted to concordant topologies.",
+     "publication": "published",
+     "check": "checked",
+     "works": [
+      {
+       "title": "Gene Tree Distributions Under the Coalescent Process",
+       "url": "https://doi.org/10.1111/j.0014-3820.2005.tb00891.x",
+       "authors": "Degnan, Salter",
+       "year": "2005",
+       "shows": "Equation (12) computes the probability of a specified topology by summing over its compatible coalescent histories. The model takes a fixed species tree with coalescent lengths and one sampled lineage per species. The Discussion proposes approximating the same quantity for larger trees and repeated evaluations, giving history importance sampling as an example and discussing parallel exact evaluation separately."
+      },
+      {
+       "title": "STELLS2: Fast and Accurate Coalescent-Based Maximum Likelihood Inference of Species Trees from Gene Tree Topologies",
+       "url": "https://doi.org/10.1093/bioinformatics/btx079",
+       "authors": "Pei, Wu",
+       "year": "2017",
+       "shows": "The gene-tree input is a rooted leaf-labeled topology. Compact ancestral configurations keep counts by maximal gene subtrees, and the recurrence uses an approximate topology coefficient when propagating each count vector. The inference search uses the product of the approximate gene-tree probabilities. Figure 2 benchmarks one sample per species at 10, 20, 30 and 40 species. Figure 4 reports Pearson correlations with the original exact STELLS for sampled topologies at 4 to 10 species."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the distinction between exact Kingman transitions and the heuristic topology factor in the compact-configuration recurrence, the unique root completion, and the comparisons against exact STELLS. The reported agreement is empirical.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/1125", "https://doi.org/10.1111/j.0014-3820.2005.tb00891.x", "https://doi.org/10.1093/bioinformatics/btx079"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "Computes an exact probability in the specified concordant case. The general question also asks for arbitrary gene-tree topologies.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Computing the probability of gene trees concordant with the species tree in the multispecies coalescent",
+       "url": "https://doi.org/10.1016/j.tpb.2020.12.002",
+       "authors": "Truszkowski, Scornavacca, Pardi",
+       "year": "2021",
+       "shows": "Algorithm 2 computes the exact probability of a specified monophyletically concordant gene topology in polynomial time. A monophyletically concordant topology for one sample per species is the unique topology agreeing with the species tree."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the monophyletic concordance condition, the single-sample specialization, and Algorithm 2 with Proposition 1.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/1125", "https://doi.org/10.1111/j.0014-3820.2005.tb00891.x", "https://doi.org/10.1016/j.tpb.2020.12.002"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "degnan2005.5",
    "text": "Determine the probability of a gene tree when intraspecific sampling is considered, that is, when more than one gene is sampled per species.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Discussion, Conclusions, p. 36"
+   "state": "solved",
+   "at": "Discussion, Conclusions, p. 36",
+   "answer": "Wu’s STELLS and CompactCH algorithms compute the exact probability of a specified rooted gene-tree topology with multiple labeled samples assigned to the same species. CompactCH runs in polynomial time in the number of samples for a fixed number of populations.",
+   "by": [
+    {
+     "relation": "resolution",
+     "scope": "Retains the original rooted binary species tree, Kingman coalescence within populations, and exact unranked gene-tree probability at one locus. The extension gives each terminal population a prescribed set of labeled sampled copies and permits coalescences on terminal branches. For example, with two copies $a_1,a_2$ in A and one copy $b$ in B, the topology $(a_1a_2)b$ has probability $(1-e^{-t_A})+e^{-t_A}/3$ for terminal coalescent length $t_A$. This combines the event that the two A copies merge before the species divergence with the event that they meet first among three lineages in the root population. The published computation conditions on the known map from copies to populations and on the specified species-tree lengths.",
+     "publication": "published",
+     "check": "checked",
+     "works": [
+      {
+       "title": "Gene Tree Distributions Under the Coalescent Process",
+       "url": "https://doi.org/10.1111/j.0014-3820.2005.tb00891.x",
+       "authors": "Degnan, Salter",
+       "year": "2005",
+       "shows": "Treats the species tree and branch lengths as fixed. Equation (12) sums the probabilities of compatible coalescent histories for a specified labeled gene-tree topology, with no gene-tree times or ranking given. The formula is implemented for one sampled lineage per population and the Conclusions ask for the extension to intraspecific sampling."
+      },
+      {
+       "title": "Coalescent-Based Species Tree Inference from Gene Tree Topologies Under Incomplete Lineage Sorting by Maximum Likelihood",
+       "url": "https://doi.org/10.1111/j.1558-5646.2011.01476.x",
+       "authors": "Wu",
+       "year": "2012",
+       "shows": "Figure 1 uses two separately labeled lineages from population A. The leaf initialization places all sampled lineages of a population into the configuration of mass one. The same branch transition rule applies to its terminal branch, allowing those samples to coalesce there. Equation (7) computes the exact probability after the infinite root branch."
+      },
+      {
+       "title": "An algorithm for computing the gene tree probability under the multispecies coalescent and its application in the inference of population tree",
+       "url": "https://doi.org/10.1093/bioinformatics/btw261",
+       "authors": "Wu",
+       "year": "2016",
+       "shows": "Figure 1 starts with three labeled samples from A, two from B and one from C. A coalescence of two A copies occurs on the terminal branch of A in the displayed history. The proof of Lemma 3.1 makes the terminal lower count the number of samples mapped to the species. Equation (5) groups the terms of the history sum. Equations (6)–(9) compute the coefficient that retains the topology-specific counts, and Theorem 3.2 proves polynomial runtime for a fixed number of populations."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked multi-lineage terminal initialization, the labeled-topology conformity recurrence and root completion, and CompactCH's group coefficient and fixed-population runtime bound. The three-lineage example follows by conditioning on the terminal coalescence.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/1120", "https://doi.org/10.1111/j.0014-3820.2005.tb00891.x", "https://doi.org/10.1111/j.1558-5646.2011.01476.x", "https://doi.org/10.1093/bioinformatics/btw261"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
+    }
+   ]
   }
  ],
  "lean4-phylo-statistics/degnan2006": [
@@ -10573,10 +11380,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "The pinned Lean build, standard-axiom audit of 154 declarations including 16 Solution targets, and independent finite checks passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/97d000c08078a928c9cc8051ad8916525914471e/answers/packages/degnan2006.1-yule-anomaly-frequency/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the relative-density, ranking and conditional moment identities. The stopped Yule distribution and the link to the continuous-time multispecies coalescent are supplied in the manuscript.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/737b1596c8834e0a4121ebb21d89bcc9d0ec8775/answers/packages/degnan2006.1-yule-anomaly-frequency", "https://github.com/vltanh/phylogenetics-open-questions/pull/46"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -10585,6 +11418,16 @@
         "date": "2026-12-02",
         "note": "Compared the cited result with the source question. The bounds average over an explicit stopped-Yule model and apply at finite speciation rates. They do not compute the exact anomaly frequency or calibrate rates to biological data.",
         "evidence": ["https://doi.org/10.1371/journal.pgen.0020068", "https://github.com/vltanh/phylogenetics-open-questions/blob/fe0da0877b0ae9a752c7511f1c088e4f3d5fcdc7/answers/packages/degnan2006.1-yule-anomaly-frequency/docs/paper.tex", "https://github.com/vltanh/phylogenetics-open-questions/blob/fe0da0877b0ae9a752c7511f1c088e4f3d5fcdc7/answers/packages/degnan2006.1-yule-anomaly-frequency/checks/verify.py"],
+        "independent": false,
+        "earlier": false
+       },
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "The bounds average over an explicit stopped-Yule model and apply at finite speciation rates. They do not compute the exact anomaly frequency or calibrate rates to biological data.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/737b1596c8834e0a4121ebb21d89bcc9d0ec8775/answers/packages/degnan2006.1-yule-anomaly-frequency", "https://github.com/vltanh/phylogenetics-open-questions/pull/46"],
         "independent": false,
         "earlier": false
        }
@@ -10696,7 +11539,76 @@
    "text": "Identify the procedures for combining data on multiple loci that are best able to overcome anomalous gene trees in species tree inference (candidate strategies: sampling multiple individuals per species, or inferring all three-taxon species trees and assembling them).",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Discussion, final paragraph, pp. 0767–0768"
+   "state": "partial",
+   "at": "Discussion, final paragraph, pp. 0767–0768",
+   "answer": "Rooted-triple consensus consistently recovers rooted species trees from true gene topologies with one lineage per species even in the anomaly zone. With exact coalescence times GLASS is also consistent, and at fixed loci increasing individuals alone can leave a positive error probability. Multi-allele quartet methods and sampling comparisons give additional guarantees under their stated conditions.",
+   "by": [
+    {
+     "relation": "partial_answer",
+     "scope": "Settles the consistency of the original rooted-triplet proposal under the standard coalescent with known gene trees. It also identifies validated methods using exact coalescence times or multiple alleles, a limit to increasing the number of samples at fixed loci, and some directly compared error rates. Optimal procedures across practical sequencing budgets, genealogical estimation errors, and species trees remain outside these comparisons.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Discordance of Species Trees with Their Most Likely Gene Trees",
+       "url": "https://doi.org/10.1371/journal.pgen.0020068",
+       "authors": "Degnan, Rosenberg",
+       "year": "2006",
+       "shows": "Proposes multiple individuals or combining three-species trees and notes a limitation of extra sampling for short ancestral branches."
+      },
+      {
+       "title": "Rooted Triple Consensus and Anomalous Gene Trees",
+       "url": "https://doi.org/10.1186/1471-2148-8-118",
+       "authors": "Ewing et al.",
+       "year": "2008",
+       "shows": "Implements plurality over rooted three-species trees and heuristic assembly, and benchmarks them against extended majority-rule consensus with known and estimated gene trees in specified simulations."
+      },
+      {
+       "title": "Properties of Consensus Methods for Inferring Species Trees from Gene Trees",
+       "url": "https://doi.org/10.1093/sysbio/syp008",
+       "authors": "Degnan et al.",
+       "year": "2009",
+       "shows": "Proves population identification and statistical consistency of the rooted-triple consensus for a fixed binary species tree, with known rooted gene trees and independent loci under the multispecies coalescent."
+      },
+      {
+       "title": "Incomplete Lineage Sorting: Consistent Phylogeny Estimation from Multiple Loci",
+       "url": "https://doi.org/10.1109/TCBB.2008.66",
+       "authors": "Mossel, Roch",
+       "year": "2010",
+       "shows": "Proves consistency with exact interallelic coalescence times including in the anomaly zone. Gives a finite-gene error upper bound controlled by the shortest branch and a saturation result for sampling more alleles at fixed loci."
+      },
+      {
+       "title": "AN ANALYTICAL COMPARISON OF MULTILOCUS METHODS UNDER THE MULTISPECIES COALESCENT: THE THREE-TAXON CASE",
+       "url": "https://doi.org/10.1142/9789814447973_0029",
+       "authors": "Roch",
+       "year": "2012",
+       "shows": "Compares exact timed-gene-tree inputs on three species with a common population size. The failure exponent for likelihood or GLASS is linear in the short branch, while the topology plurality exponent is quadratic near zero."
+      },
+      {
+       "title": "Multi-Allele Species Reconstruction Using ASTRAL",
+       "url": "https://doi.org/10.1016/j.ympev.2018.10.033",
+       "authors": "Rabiee, Sayyari, Mirarab",
+       "year": "2019",
+       "shows": "Proves a multi-allele quartet-score consistency argument for unrooted recovery under the stated input conditions. In the specified fixed-effort simulations, more loci with fewer individuals give lower average topological error."
+      }
+     ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/degnan2006.3-anomaly-resistant-methods",
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-03",
+        "note": "Checked R* population identification and consistency for known independent gene trees, GLASS with exact coalescence times, and the three-taxon short-branch error exponents. ASTRAL's fixed-effort comparisons concern the tested sampling regimes. The proposed general comparison of practical procedures remains open.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/1153", "https://doi.org/10.1371/journal.pgen.0020068", "https://doi.org/10.1186/1471-2148-8-118", "https://doi.org/10.1093/sysbio/syp008", "https://doi.org/10.1109/TCBB.2008.66", "https://doi.org/10.1142/9789814447973_0029", "https://doi.org/10.1016/j.ympev.2018.10.033", "https://github.com/vltanh/phylogenetics-open-questions/tree/353b330500e08f6000c6f2d134216ba8d0a66284/answers/packages/degnan2006.3-anomaly-resistant-methods"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    }
+   ]
   }
  ],
  "lean4-phylo-statistics/slatkin2006": [
@@ -10804,7 +11716,53 @@
    "text": "Develop probabilistic (ML and Bayesian) species-tree methods that explicitly incorporate the coalescent, as alternatives to concatenation in settings with substantial incomplete lineage sorting.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Discussion, p. 24"
+   "state": "solved",
+   "at": "Discussion, p. 24",
+   "by": [
+    {
+     "relation": "resolution",
+     "scope": "The proposal asks for ML and Bayesian species-tree methods that use the coalescent rather than fitting a single genealogy to concatenated loci. STEM gives an ML method for input metric gene trees, the three-species example implements a sequence-marginal ML calculation, and *BEAST implements a full Bayesian sequence model. The simulations cited document targeted performance where coalescent discordance matters. Input requirements, demographic assumptions and numerical scale differ across the methods.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "STEM: Species Tree Estimation Using Maximum Likelihood for Gene Trees Under Coalescence",
+       "url": "https://doi.org/10.1093/bioinformatics/btp079",
+       "authors": "Kubatko, Carstens, Knowles",
+       "year": "2009",
+       "shows": "STEM uses the product of coalescent densities for sampled metric gene trees. It computes the Maximum Tree under its supplied population-size and rate scaling, and reports simulations over a four-taxon varying-short-branch setting against concatenation."
+      },
+      {
+       "title": "Complexity of the simplest species tree problem",
+       "url": "https://doi.org/10.1093/molbev/msab009",
+       "authors": "Tianqi Zhu and Ziheng Yang",
+       "year": "2021",
+       "shows": "For three species and one sampled sequence per species per locus under a molecular clock, the sequence likelihood sums gene tree topologies and integrates coalescent times and is numerically maximized for each candidate species tree."
+      },
+      {
+       "title": "Bayesian Inference of Species Trees from Multilocus Data",
+       "url": "https://doi.org/10.1093/molbev/msp274",
+       "authors": "Heled, Drummond",
+       "year": "2010",
+       "shows": "The Bayesian posterior integrates uncertainty in one locus genealogy per alignment through the species tree and its population parameters. The rapid-radiation simulations demonstrate a coalescent alternative under appreciable lineage sorting and discuss sampling differences from the supermatrix analysis."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-03",
+        "note": "Checked STEM's metric gene-tree likelihood and Maximum Tree under the supplied scaling, equation (5) for three-species sequence-marginal ML, and the joint gene-tree and species-tree posterior in *BEAST. The simulations evaluate specified short-branch and rapid-radiation scenarios.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/1148", "https://doi.org/10.1080/10635150601146041", "https://doi.org/10.1093/bioinformatics/btp079", "https://doi.org/10.1093/molbev/msab009", "https://doi.org/10.1093/molbev/msp274", "https://github.com/vltanh/phylogenetics-open-questions/tree/ea2bf008fe675028ffd2f8403e6a729e45c1e46d/answers/packages/kubatko2007.4-coalescent-alternatives"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    }
+   ]
   }
  ],
  "lean4-phylo-statistics/rosenberg2008": [
@@ -12598,11 +13556,59 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-02",
+          "note": "The 62 Solution targets preserve the scoped definitions and theorem statements of the formal model. Checked the 15-cell caterpillar law, paired-root affinity, independent-locus testing, and representative restriction for large trees with identical isolated clade grafts. The parameter-free upper rule and parameter-dependent minimax comparison use separate hypotheses.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/de018057abdb81debd6b178e453ffb1d96920f55/answers/packages/allman2011.2-rooting-sample-complexity", "https://github.com/vltanh/phylogenetics-open-questions/tree/de018057abdb81debd6b178e453ffb1d96920f55/answers/packages/allman2011.2-rooting-sample-complexity/lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "The pinned Lean build and standard-axiom audit passed for 277 declarations including 62 Solution targets. The independent finite and source checks also passed. Lean, NanoDa and verified con-ron accepted the targets through Comparator.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/de018057abdb81debd6b178e453ffb1d96920f55/answers/packages/allman2011.2-rooting-sample-complexity/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the 15-cell caterpillar law, paired-root affinity, independent-locus testing, and representative restriction for large trees with identical isolated clade grafts. The parameter-free upper rule and parameter-dependent minimax comparison use separate hypotheses.",
+        "evidence": ["https://doi.org/10.1007/s00285-010-0355-7", "https://github.com/vltanh/phylogenetics-open-questions/tree/de018057abdb81debd6b178e453ffb1d96920f55/answers/packages/allman2011.2-rooting-sample-complexity"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "The matching bounds cover the explicit three-length family and the two tested root possibilities. They do not classify necessary and sufficient sample sizes on every rooted tree.",
+        "evidence": ["https://doi.org/10.1007/s00285-010-0355-7", "https://github.com/vltanh/phylogenetics-open-questions/tree/de018057abdb81debd6b178e453ffb1d96920f55/answers/packages/allman2011.2-rooting-sample-complexity"],
+        "independent": false,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -12900,11 +13906,71 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-03",
+          "note": "Lean verifies the deterministic coefficient and exponent inequalities, explicit horizons for all three population regimes, and the exact fixed-ratio reversal. The manuscript derives the coefficients by coalescent conditioning and applies Cramér’s theorem. Larger taxon sets remain open.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/3829746e8c088bd82ed5863d894dbfccab11f21d/answers/packages/roch2012.5-population-size-phase/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/tree/3829746e8c088bd82ed5863d894dbfccab11f21d/answers/packages/roch2012.5-population-size-phase/lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-03",
+          "note": "Lean, NanoDa and verified Con-Ron accepted all 11 targets under the pinned project. The independent dependency scan checked the transitive axioms.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/3829746e8c088bd82ed5863d894dbfccab11f21d/answers/packages/roch2012.5-population-size-phase/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "proof": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-03",
+          "note": "Checked the uniform positive lower bound and nonempty infimum, the opposite bounds needed above and below the threshold, the separate finite estimate at the threshold, and the rational exponential inequalities for the reversal.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/3829746e8c088bd82ed5863d894dbfccab11f21d/answers/packages/roch2012.5-population-size-phase/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/tree/3829746e8c088bd82ed5863d894dbfccab11f21d/answers/packages/roch2012.5-population-size-phase/lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-03",
+        "note": "Checked Roch’s three-taxon model, Claim 3.3 and Section 4. With one lineage per taxon, the internal merger and the three possible first root pairs give the displayed moment-generating function. The comparison with the plurality coefficient uses a witness below and at the ratio of two and a uniform bound over tilts above it. The rational example at ratio 201/100 and length eight reverses the eventual ordering. The reference checks covered 84 moment-generating function and derivative enclosures, 24 independent integral checks, 18 minimum enclosures and 17 phase certificates.",
+        "evidence": ["https://doi.org/10.1142/9789814447973_0029", "https://github.com/vltanh/phylogenetics-open-questions/tree/3829746e8c088bd82ed5863d894dbfccab11f21d/answers/packages/roch2012.5-population-size-phase/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/tree/3829746e8c088bd82ed5863d894dbfccab11f21d/answers/packages/roch2012.5-population-size-phase/checks/verify.py"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-03",
+        "note": "This settles the eventual comparison for varying positive population sizes on three taxa. An intermediate-length example reverses the long-branch ranking. Larger taxon sets remain open.",
+        "evidence": ["https://doi.org/10.1142/9789814447973_0029", "https://github.com/vltanh/phylogenetics-open-questions/tree/3829746e8c088bd82ed5863d894dbfccab11f21d/answers/packages/roch2012.5-population-size-phase/docs/paper.pdf"],
+        "independent": false,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -13066,11 +14132,59 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-03",
+          "note": "The 21 original theorem signatures are preserved. Comparator treats the 15 copied definitions as shared definitions, and the source check verifies their matching bodies. The finite-kernel model and explicit families are formalized. The probability-space and Jukes–Cantor derivation are in the manuscript.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/141047a93f2e1f8ea2589878a28ced42bf7197c4/answers/packages/heled2012.2-population-calibration", "https://github.com/vltanh/phylogenetics-open-questions/tree/141047a93f2e1f8ea2589878a28ced42bf7197c4/answers/packages/heled2012.2-population-calibration/lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-03",
+          "note": "The pinned build and enforcing axiom audit passed from the archive proof source, covering 95 declarations. Lean, NanoDa and verified con-ron accepted all 21 original targets. Exact-rational checks passed for 372 branch-size laws and 3,348 kernel cases.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/141047a93f2e1f8ea2589878a28ced42bf7197c4/answers/packages/heled2012.2-population-calibration/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-03",
+        "note": "Checked Section 2.2 and Table 2 against the conditional coalescent kernel. Independent branch draws and exponential split age give the stated within/between covariance and shifted harmonic response. The sum of squares is strict for nonconstant positive finite laws, and the two-point constructions concern the ratio of calibrated sizes.",
+        "evidence": ["https://doi.org/10.1016/j.tpb.2011.12.007", "https://github.com/vltanh/phylogenetics-open-questions/tree/141047a93f2e1f8ea2589878a28ced42bf7197c4/answers/packages/heled2012.2-population-calibration"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-03",
+        "note": "The obstruction concerns the specified two-species random-size model. It rules out a uniform geometric-mean approximation there and leaves the original simulation settings to be assessed separately.",
+        "evidence": ["https://doi.org/10.1016/j.tpb.2011.12.007", "https://github.com/vltanh/phylogenetics-open-questions/tree/141047a93f2e1f8ea2589878a28ced42bf7197c4/answers/packages/heled2012.2-population-calibration"],
+        "independent": false,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -13151,10 +14265,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "The pinned build and standard-axiom audit passed for 350 declarations including 30 Solution targets. The finite checks also passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/bb413d6c72ced1ab2072b0d7509ec8b09708bc94/answers/packages/degnan2013.1-unrooted-metric-density/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the explicit root suppression inverse, deterministic rate potentials, pivot, column scaling and pushforward measure. The manuscript supplies the general shear determinant and area formula.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/20dc9f335d90106b7f3d4d51264406722a9388ca/answers/packages/degnan2013.1-unrooted-metric-density", "https://github.com/vltanh/phylogenetics-open-questions/pull/63"],
+        "independent": true,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -13163,6 +14303,16 @@
         "date": "2026-12-02",
         "note": "Compared the cited result with the source question. This specifies the reference measure and an explicit density for known lineage-shared rates. Lineage-specific stochastic rates and estimated edge lengths are outside the model.",
         "evidence": ["https://doi.org/10.1093/sysbio/syt023", "https://github.com/vltanh/phylogenetics-open-questions/blob/c0a109a045457aa8134a58791a50c036f98f881b/answers/packages/degnan2013.1-unrooted-metric-density/docs/paper.tex"],
+        "independent": true,
+        "earlier": false
+       },
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "This specifies the reference measure and an explicit density for known lineage-shared rates. Lineage-specific stochastic rates and estimated edge lengths are outside the model.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/20dc9f335d90106b7f3d4d51264406722a9388ca/answers/packages/degnan2013.1-unrooted-metric-density", "https://github.com/vltanh/phylogenetics-open-questions/pull/63"],
         "independent": true,
         "earlier": false
        }
@@ -13318,10 +14468,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "The pinned Lean build, standard-axiom audit of 182 declarations including 20 Solution targets, and independent finite checks passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/97d000c08078a928c9cc8051ad8916525914471e/answers/packages/degnan2013.3-nni-search-obstruction/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the persistence and one-replacement bounds and the exact finite convolution, tail and margin transfer. The manuscript supplies the independent-locus coalescent distribution and coupling to a unique mode.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/737b1596c8834e0a4121ebb21d89bcc9d0ec8775/answers/packages/degnan2013.3-nni-search-obstruction", "https://github.com/vltanh/phylogenetics-open-questions/pull/46"],
+        "independent": true,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -13330,6 +14506,16 @@
         "date": "2026-12-02",
         "note": "Compared the cited result with the source question. The certificate is a one-sided lower-tail bound and yields counterexamples to restricting the search to neighborhoods of sampled gene trees. The complete distance distribution remains open.",
         "evidence": ["https://doi.org/10.1093/sysbio/syt023", "https://github.com/vltanh/phylogenetics-open-questions/blob/c0a109a045457aa8134a58791a50c036f98f881b/answers/packages/degnan2013.3-nni-search-obstruction/docs/paper.tex"],
+        "independent": true,
+        "earlier": false
+       },
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "The certificate is a one-sided lower-tail bound and yields counterexamples to restricting the search to neighborhoods of sampled gene trees. The complete distance distribution remains open.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/737b1596c8834e0a4121ebb21d89bcc9d0ec8775/answers/packages/degnan2013.3-nni-search-obstruction", "https://github.com/vltanh/phylogenetics-open-questions/pull/46"],
         "independent": true,
         "earlier": false
        }
@@ -13477,10 +14663,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "The pinned Lean build, standard-axiom audit of 86 declarations including 16 Solution targets, and independent finite checks passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/97d000c08078a928c9cc8051ad8916525914471e/answers/packages/disanto2014.1-ranked-anomaly-classification/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the token and hazard identities, the integral and exchange lemmas, and the six-taxon witness and gap. The manuscript's cut argument gives the classification and strict mode comparison.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/737b1596c8834e0a4121ebb21d89bcc9d0ec8775/answers/packages/disanto2014.1-ranked-anomaly-classification", "https://github.com/vltanh/phylogenetics-open-questions/pull/46"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -13489,6 +14701,16 @@
         "date": "2026-12-02",
         "note": "Compared the cited result with the source question. The criterion covers all ranked binary species trees in the stated common-clock, single-lineage model. A positive test can return an anomalous adjacent rank exchange preserving the unranked topology.",
         "evidence": ["https://doi.org/10.1109/TCBB.2014.2343977", "https://github.com/vltanh/phylogenetics-open-questions/blob/c0a109a045457aa8134a58791a50c036f98f881b/answers/packages/disanto2014.1-ranked-anomaly-classification/EXTENSIONS.md"],
+        "independent": false,
+        "earlier": false
+       },
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "The criterion covers all ranked binary species trees in the stated common-clock, single-lineage model. A positive test can return an anomalous adjacent rank exchange preserving the unranked topology.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/737b1596c8834e0a4121ebb21d89bcc9d0ec8775/answers/packages/disanto2014.1-ranked-anomaly-classification", "https://github.com/vltanh/phylogenetics-open-questions/pull/46"],
         "independent": false,
         "earlier": false
        }
@@ -15724,10 +16946,48 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-02",
+          "note": "The library uses the published capacity-label representation and Catalan prefix-composition cardinality. The smallest count and characterization of all second-best shapes are outside this result.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/1a34735a9/answers/packages/disanto2019-enumeration.3-compact-history-extrema", "https://github.com/vltanh/phylogenetics-open-questions/tree/1a34735a9/answers/packages/disanto2019-enumeration.3-compact-history-extrema/lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "The pinned Lean build and standard-axiom audit passed for 282 declarations including all 6 Solution targets. The independent finite and source checks passed. Lean, NanoDa and verified con-ron accepted the targets through Comparator.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/1a34735a9/answers/packages/disanto2019-enumeration.3-compact-history-extrema/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the postorder prefix injection, the obstruction from a second cherry, and the matching insertion and deletion maps for the balanced four-leaf core. These give the global maximum and exact second-largest value for matching rooted binary gene and species trees.",
+        "evidence": ["https://doi.org/10.1007/s00285-018-1271-5", "https://github.com/vltanh/phylogenetics-open-questions/tree/1a34735a9/answers/packages/disanto2019-enumeration.3-compact-history-extrema"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -15736,6 +16996,16 @@
         "date": "2026-12-02",
         "note": "Compared the cited result with the source question. This determines the maximizing topologies and the best count off the maximum. The minimizing topologies remain open.",
         "evidence": ["https://doi.org/10.1007/s00285-018-1271-5", "https://github.com/vltanh/phylogenetics-open-questions/blob/c0a109a045457aa8134a58791a50c036f98f881b/answers/packages/disanto2019-enumeration.3-compact-history-extrema/docs/paper.tex"],
+        "independent": false,
+        "earlier": false
+       },
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "This determines the maximizing topologies and the best count off the maximum. The minimizing topologies remain open.",
+        "evidence": ["https://doi.org/10.1007/s00285-018-1271-5", "https://github.com/vltanh/phylogenetics-open-questions/tree/1a34735a9/answers/packages/disanto2019-enumeration.3-compact-history-extrema"],
         "independent": false,
         "earlier": false
        }
@@ -16168,19 +17438,20 @@
    "tag": "problem",
    "state": "claimed",
    "at": "Section 10.3 (Extensions), first paragraph, p. 80",
-   "answer": "A draft on GitHub counts labelled histories through a root configuration by splitting the event order into completed and uncompleted mergers and multiplying two hook-length counts.",
+   "answer": "A draft on GitHub associates the chosen root configuration with the descendant-closed set of completed events. Multiplying the forest hook-length counts on that set and its complement gives exactly the number of labelled histories whose path visits the configuration.",
    "by": [
     {
      "relation": "resolution",
-     "scope": "The formula counts discrete histories through a specified lattice vertex. It also applies to specified vertices of the nonmatching root lattice.",
+     "scope": "The formula counts discrete labelled histories whose path visits a specified feasible root configuration, with one sampled lineage per species and the stated rooted binary tree model. It also counts saturated paths through a specified vertex of the nonmatching root lattice.",
      "publication": "draft",
      "check": "checked",
      "works": [
       {
-       "title": "A forest hook formula for histories through a specified ancestral configuration",
-       "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/lappo2021.1-frontier-counts",
-       "shows": "The draft identifies a specified matching root configuration with an ideal of the forest of eligible gene mergers. Every compatible labelled history orders the completed events first and the other events second. The number of histories through the configuration is the product of the forest hook-length counts on the two induced orders.",
-       "draft": true
+       "title": "A lattice structure for ancestral configurations arising from the relationship between gene trees and species trees",
+       "url": "https://doi.org/10.1016/j.dam.2023.09.033",
+       "authors": "Lappo, Rosenberg",
+       "year": "2024",
+       "shows": "The published path–history correspondence and the nonmatching root-lattice description give the event model. Section 10.3 asks for the count at a specified vertex."
       }
      ],
      "credits": [
@@ -16195,8 +17466,87 @@
        "type": "human"
       }
      ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/lappo2021.1-frontier-counts",
+     "lean": [
+      {
+       "name": "FrontierHistories",
+       "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/lappo2021.1-frontier-counts/lean",
+       "credits": [
+        {
+         "name": "OpenAI Codex",
+         "role": "by",
+         "type": "ai"
+        },
+        {
+         "name": "The-Anh Vu-Le",
+         "role": "directed by",
+         "type": "human"
+        }
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-03",
+          "note": "Lean verifies the bijection between histories through an ideal and pairs of histories in the two induced orders. It proves the hook identity for decomposed forest schedules and applies the two factors given the schedule equivalences used in the manuscript.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/6ef13a57a10c352029f418e1bb7176d56085db33/answers/packages/lappo2021.1-frontier-counts/README.md#paths-through-a-given-configuration", "https://github.com/vltanh/phylogenetics-open-questions/blob/6ef13a57a10c352029f418e1bb7176d56085db33/answers/packages/lappo2021.1-frontier-counts/lean/FrontierHistories/Prefix.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/6ef13a57a10c352029f418e1bb7176d56085db33/answers/packages/lappo2021.1-frontier-counts/lean/FrontierHistories/Forest.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-03",
+          "note": "Lean, NanoDa and verified Con-Ron accepted all six targets. The independent dependency scan checked 113 declarations.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/6ef13a57a10c352029f418e1bb7176d56085db33/answers/packages/lappo2021.1-frontier-counts/lean/FrontierHistories/Prefix.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/6ef13a57a10c352029f418e1bb7176d56085db33/answers/packages/lappo2021.1-frontier-counts/lean/FrontierHistories/Forest.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "proof": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-03",
+          "note": "Checked the unique cut position, both concatenation and splitting inverses, and the factorial cancellation against the descendant hook product, including empty forests. The manuscript supplies the event-forest and schedule correspondences.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/6ef13a57a10c352029f418e1bb7176d56085db33/answers/packages/lappo2021.1-frontier-counts/README.md#paths-through-a-given-configuration", "https://github.com/vltanh/phylogenetics-open-questions/blob/6ef13a57a10c352029f418e1bb7176d56085db33/answers/packages/lappo2021.1-frontier-counts/lean/FrontierHistories/Prefix.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/6ef13a57a10c352029f418e1bb7176d56085db33/answers/packages/lappo2021.1-frontier-counts/lean/FrontierHistories/Forest.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ]
+       }
+      }
+     ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-03",
+        "note": "Checked Lappo and Rosenberg’s Section 10.3 question, the path–history correspondence, and the nonmatching lattice scope. A completed set is an ideal and places no remaining event before any completed event. The two induced orders are rooted forests. Disjoint components interleave by choosing positions and each component root is forced last. The checker compared the product with explicit paths from individual lineage mergers at every visited configuration in 1,690 cases.",
+        "evidence": ["https://doi.org/10.1016/j.dam.2023.09.033", "https://github.com/vltanh/phylogenetics-open-questions/blob/6ef13a57a10c352029f418e1bb7176d56085db33/answers/packages/lappo2021.1-frontier-counts/README.md#paths-through-a-given-configuration", "https://github.com/vltanh/phylogenetics-open-questions/blob/6ef13a57a10c352029f418e1bb7176d56085db33/answers/packages/lappo2021.1-frontier-counts/check.py"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-03",
+        "note": "The formula counts discrete labelled histories whose path visits a specified feasible root configuration, with one sampled lineage per species and the stated rooted binary tree model. It also counts saturated paths through a specified vertex of the nonmatching root lattice.",
+        "evidence": ["https://doi.org/10.1016/j.dam.2023.09.033", "https://github.com/vltanh/phylogenetics-open-questions/blob/6ef13a57a10c352029f418e1bb7176d56085db33/answers/packages/lappo2021.1-frontier-counts/README.md#paths-through-a-given-configuration"],
+        "independent": false,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -16205,7 +17555,7 @@
         "note": "Compared the cited result with the source question. The formula counts discrete histories through a specified lattice vertex. It also applies to specified vertices of the nonmatching root lattice.",
         "evidence": ["https://doi.org/10.1016/j.dam.2023.09.033", "https://github.com/vltanh/phylogenetics-open-questions/blob/c0a109a045457aa8134a58791a50c036f98f881b/answers/packages/lappo2021.1-frontier-counts/README.md"],
         "independent": false,
-        "earlier": false
+        "earlier": true
        }
       ]
      }
@@ -17805,11 +19155,71 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-03",
+          "note": "Lean verifies the finite partition likelihood, column bounds, weighted common supersequence characterization, equality conditions, threshold equivalence and conditional rational K80 example. The manuscript supplies the Markov model interpretation, positive-length limit, published binary-SCS hardness and K80 transition formula.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/edfbbf8d853b71016c81cb49c82395f22ed4acd2/answers/packages/denton2012.3-weighted-supersequence/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/tree/edfbbf8d853b71016c81cb49c82395f22ed4acd2/answers/packages/denton2012.3-weighted-supersequence/lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-03",
+          "note": "Lean, NanoDa and verified Con-Ron accepted all 40 targets under the pinned project. The independent dependency scan checked the transitive axioms.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/edfbbf8d853b71016c81cb49c82395f22ed4acd2/answers/packages/denton2012.3-weighted-supersequence/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "proof": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-03",
+          "note": "Checked the disjoint-block product, column refinement and subsequence maps, both inequalities for the optimum, and the equality criteria for shared and separate cut parameters. Checked the finite threshold reduction and the explicit transition-matrix hypotheses for the reversible-model counterexample.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/edfbbf8d853b71016c81cb49c82395f22ed4acd2/answers/packages/denton2012.3-weighted-supersequence/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/tree/edfbbf8d853b71016c81cb49c82395f22ed4acd2/answers/packages/denton2012.3-weighted-supersequence/lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-03",
+        "note": "Checked Denton and Wheeler’s computational question on p. 519 and the potential-homology question on p. 525. Cut partitions make the column likelihood a mixture of independent block probabilities. Splitting mixed columns into monotypic columns improves or preserves their weight, and a weighted common supersequence realizes the optimum on any fixed topology at zero branch lengths. The exact checks covered 462 pruning and partition comparisons, 65 unrestricted alignment optima, 7,329 finite partition and equality cases, and the K80 example.",
+        "evidence": ["https://doi.org/10.1111/j.1096-0031.2012.00402.x", "https://github.com/vltanh/phylogenetics-open-questions/tree/edfbbf8d853b71016c81cb49c82395f22ed4acd2/answers/packages/denton2012.3-weighted-supersequence/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/tree/edfbbf8d853b71016c81cb49c82395f22ed4acd2/answers/packages/denton2012.3-weighted-supersequence/checks/verify.py"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-03",
+        "note": "The equivalence explains the computational behavior of the identity-alignment objective in the specified substitution model. The original biological interpretation of the inferred columns as potential homologues remains open.",
+        "evidence": ["https://doi.org/10.1111/j.1096-0031.2012.00402.x", "https://github.com/vltanh/phylogenetics-open-questions/tree/edfbbf8d853b71016c81cb49c82395f22ed4acd2/answers/packages/denton2012.3-weighted-supersequence/docs/paper.pdf"],
+        "independent": false,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -17936,7 +19346,7 @@
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "The theorem handles arbitrary diameter with balanced insertion and deletion rates and a known common substitution eigenfunction. The unequal-rate case on arbitrary-height trees remains open.",
+     "scope": "Polynomial-length reconstruction of the unrooted topology at arbitrary height, with equal insertion and deletion rates on each edge and independent stationary substitutions under a known common eigenfunction. The rates may vary by edge.",
      "publication": "draft",
      "check": "independently_checked",
      "works": [
@@ -17964,11 +19374,71 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Lean verifies finite marking laws, exact block moments, the tip-letter pushforward, countable mixtures and the full risk bound given the history moments and observed-state projection. The manuscript supplies the continuous-time model argument and applies the published topology theorem.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/ffcde9581997811b73bf99529fcb95a171f9bde5/answers/packages/daskalakis2013.1-critical-height-reconstruction/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/ffcde9581997811b73bf99529fcb95a171f9bde5/answers/packages/daskalakis2013.1-critical-height-reconstruction/lean/CriticalHeight/TensorDefs.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/ffcde9581997811b73bf99529fcb95a171f9bde5/answers/packages/daskalakis2013.1-critical-height-reconstruction/lean/CriticalHeight/DiscreteDefs.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/ffcde9581997811b73bf99529fcb95a171f9bde5/answers/packages/daskalakis2013.1-critical-height-reconstruction/lean/CriticalHeight/ModelCertificate.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-04",
+          "note": "Lean, NanoDa, and verified Con-Ron accepted all 43 original targets. The standalone archive rebuilt successfully.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/ffcde9581997811b73bf99529fcb95a171f9bde5/answers/packages/daskalakis2013.1-critical-height-reconstruction/lean/palomar/CriticalHeight/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/ffcde9581997811b73bf99529fcb95a171f9bde5/answers/packages/daskalakis2013.1-critical-height-reconstruction/lean/palomar/CriticalHeight/Solution.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "proof": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Checked the normalized product laws, stationarity identities, mixed and fourth moments, observed-state pushforward, convergent infinite sums and conditional risk calculation.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/ffcde9581997811b73bf99529fcb95a171f9bde5/answers/packages/daskalakis2013.1-critical-height-reconstruction/lean/CriticalHeight/BlockMoments.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/ffcde9581997811b73bf99529fcb95a171f9bde5/answers/packages/daskalakis2013.1-critical-height-reconstruction/lean/CriticalHeight/RetainedMoments.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/ffcde9581997811b73bf99529fcb95a171f9bde5/answers/packages/daskalakis2013.1-critical-height-reconstruction/lean/CriticalHeight/DiscreteProbability.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/ffcde9581997811b73bf99529fcb95a171f9bde5/answers/packages/daskalakis2013.1-critical-height-reconstruction/lean/CriticalHeight/ModelCertificate.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked the critical prefix moments, homology sandwich, conditioning and block separation, all four risk terms, and the distorted-distance threshold for topology recovery. Independent site substitutions are explicit in the model.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/ffcde9581997811b73bf99529fcb95a171f9bde5/answers/packages/daskalakis2013.1-critical-height-reconstruction/docs/paper.pdf", "https://doi.org/10.1214/12-AAP852", "https://doi.org/10.1137/09075576X"],
+        "independent": true,
+        "earlier": false
+       }
+      ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Daskalakis and Roch ask for general bounded-edge trees under indels. The draft removes the height bound in the critical-rate model and specifies the substitution assumptions.",
+        "evidence": ["https://doi.org/10.1214/12-AAP852", "https://github.com/vltanh/phylogenetics-open-questions/blob/ffcde9581997811b73bf99529fcb95a171f9bde5/answers/packages/daskalakis2013.1-critical-height-reconstruction/docs/paper.pdf", "https://doi.org/10.1137/09075576X", "https://doi.org/10.1145/3313276.3316345"],
+        "independent": true,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -17977,7 +19447,7 @@
         "note": "Compared the cited result with the source question. The theorem handles arbitrary diameter with balanced insertion and deletion rates and a known common substitution eigenfunction. The unequal-rate case on arbitrary-height trees remains open.",
         "evidence": ["https://doi.org/10.1214/12-aap852", "https://github.com/vltanh/phylogenetics-open-questions/blob/22b93db7c0a80ae3d4bc4708842540050ba5fd23/answers/packages/daskalakis2013.1-critical-height-reconstruction/docs/paper.tex", "https://doi.org/10.1145/3313276.3316345"],
         "independent": true,
-        "earlier": false
+        "earlier": true
        }
       ]
      }
@@ -18233,7 +19703,7 @@
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "This extends the length-only obstruction to bounded word lengths and fixed taxon count. The model also distinguishes which fixed-root-length pairs retain overlap. Growing word lengths remain outside the result.",
+     "scope": "At equilibrium, complete global counts of all words up to any fixed length have positive overlap for any two fixed TKF91 trees with positive pendant edges. The result also covers fixed root length at equal rates or matching labelled tip depths.",
      "publication": "draft",
      "check": "checked",
      "works": [
@@ -18271,11 +19741,71 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Lean verifies the explicit central binomial bound, finite and countable shifted-binomial law normalization, local mass and overlap bounds under stated history hypotheses, and word-reader and protected-replacement identities. The manuscript supplies the continuous-time model, Euler construction, tag and moment estimates, and asymptotic conclusion.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/bc34fc52d1454c5edcd5b99b7eaef255cb3ccbc4/answers/packages/fan2020.1-fixed-k-indel-obstruction/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/bc34fc52d1454c5edcd5b99b7eaef255cb3ccbc4/answers/packages/fan2020.1-fixed-k-indel-obstruction/lean/IndelSpectra/WordWalk.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/bc34fc52d1454c5edcd5b99b7eaef255cb3ccbc4/answers/packages/fan2020.1-fixed-k-indel-obstruction/lean/IndelSpectra/CountableSmoothing.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-04",
+          "note": "Lean, NanoDa and verified Con-Ron accepted all 89 original targets. The standalone archive rebuilt successfully.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/bc34fc52d1454c5edcd5b99b7eaef255cb3ccbc4/answers/packages/fan2020.1-fixed-k-indel-obstruction/lean/palomar/IndelSpectra/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/bc34fc52d1454c5edcd5b99b7eaef255cb3ccbc4/answers/packages/fan2020.1-fixed-k-indel-obstruction/lean/palomar/IndelSpectra/Solution.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "proof": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Checked parity and reflection in the binomial estimate, the finite product pushforward, exchange of convergent history and observation sums, and pointwise lower bounds on the common integer box.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/bc34fc52d1454c5edcd5b99b7eaef255cb3ccbc4/answers/packages/fan2020.1-fixed-k-indel-obstruction/lean/IndelSpectra/CentralBinomial.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/bc34fc52d1454c5edcd5b99b7eaef255cb3ccbc4/answers/packages/fan2020.1-fixed-k-indel-obstruction/lean/IndelSpectra/ShiftedBinomial.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/bc34fc52d1454c5edcd5b99b7eaef255cb3ccbc4/answers/packages/fan2020.1-fixed-k-indel-obstruction/lean/IndelSpectra/CountableSmoothing.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked the stationary single-leaf family marginals, uniform pendant full support, integer circulation projection, bounded-context template replacements, central-window concentration, equilibrium conditioning and the fixed-length separation test.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/bc34fc52d1454c5edcd5b99b7eaef255cb3ccbc4/answers/packages/fan2020.1-fixed-k-indel-obstruction/docs/paper.pdf", "https://doi.org/10.1007/s11538-020-00801-3", "https://doi.org/10.1214/22-AAP1805", "https://arxiv.org/html/2410.09620v2"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "The draft extends the original length-only obstruction to fixed global word spectra under the same equilibrium long-sequence experiment. It uses independent family blocks and a direct lattice bound.",
+        "evidence": ["https://doi.org/10.1007/s11538-020-00801-3", "https://github.com/vltanh/phylogenetics-open-questions/blob/bc34fc52d1454c5edcd5b99b7eaef255cb3ccbc4/answers/packages/fan2020.1-fixed-k-indel-obstruction/docs/paper.pdf", "https://doi.org/10.1214/22-AAP1805"],
+        "independent": false,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -18284,7 +19814,7 @@
         "note": "Compared the cited result with the source question. This extends the length-only obstruction to bounded word lengths and fixed taxon count. The model also distinguishes which fixed-root-length pairs retain overlap. Growing word lengths remain outside the result.",
         "evidence": ["https://doi.org/10.1007/s11538-020-00801-3", "https://github.com/vltanh/phylogenetics-open-questions/blob/c31ddc308387b2a8e50c10c1a50eb0a718d88b35/answers/packages/fan2020.1-fixed-k-indel-obstruction/docs/paper.tex", "https://doi.org/10.1214/22-AAP1805"],
         "independent": false,
-        "earlier": false
+        "earlier": true
        }
       ]
      }
@@ -18482,7 +20012,118 @@
    "text": "Whether the impossibility result for phylogeny reconstruction from k-mer counts in the fixed-length CFN model extends to k-mers observed under the TKF91 or other indel models, or whether the covariance information available under indels yields consistent tree estimators from k-mers.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 1 (Introduction), p. 2; Section 3 (Main Result), p. 5"
+   "state": "partial",
+   "at": "Section 1 (Introduction), p. 2; Section 3 (Main Result), p. 5",
+   "by": [
+    {
+     "relation": "partial_answer",
+     "scope": "For TKF91 in the equilibrium long-sequence limit, the full joint law of fixed-length global word counts retains positive overlap, including the information in their covariances. The result covers fixed numbers of independent loci and fixed candidate trees with positive pendant lengths.",
+     "publication": "draft",
+     "check": "checked",
+     "works": [
+      {
+       "title": "Global word spectra under TKF91",
+       "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/fan2020.1-fixed-k-indel-obstruction",
+       "shows": "For TKF91 as the insertion-to-deletion ratio approaches one at equilibrium, the laws of whole-sequence counts of all words up to a fixed length have positive overlap between any two fixed trees with positive pendant lengths. The obstruction persists with bounded endpoint data and any fixed number of independent loci.",
+       "draft": true
+      }
+     ],
+     "credits": [
+      {
+       "name": "OpenAI Codex",
+       "role": "by",
+       "type": "ai"
+      },
+      {
+       "name": "The-Anh Vu-Le",
+       "role": "directed by",
+       "type": "human"
+      }
+     ],
+     "lean": [
+      {
+       "name": "IndelSpectra",
+       "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/fan2020.1-fixed-k-indel-obstruction/lean",
+       "credits": [
+        {
+         "name": "OpenAI Codex",
+         "role": "by",
+         "type": "ai"
+        },
+        {
+         "name": "The-Anh Vu-Le",
+         "role": "directed by",
+         "type": "human"
+        }
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Lean verifies the explicit central binomial bound, finite and countable shifted-binomial law normalization, local mass and overlap bounds under stated history hypotheses, and word-reader and protected-replacement identities. The manuscript supplies the continuous-time model, Euler construction, tag and moment estimates, and asymptotic conclusion.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/bc34fc52d1454c5edcd5b99b7eaef255cb3ccbc4/answers/packages/fan2020.1-fixed-k-indel-obstruction/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/bc34fc52d1454c5edcd5b99b7eaef255cb3ccbc4/answers/packages/fan2020.1-fixed-k-indel-obstruction/lean/IndelSpectra/WordWalk.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/bc34fc52d1454c5edcd5b99b7eaef255cb3ccbc4/answers/packages/fan2020.1-fixed-k-indel-obstruction/lean/IndelSpectra/CountableSmoothing.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-04",
+          "note": "Lean, NanoDa and verified Con-Ron accepted all 89 original targets. The standalone archive rebuilt successfully.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/bc34fc52d1454c5edcd5b99b7eaef255cb3ccbc4/answers/packages/fan2020.1-fixed-k-indel-obstruction/lean/palomar/IndelSpectra/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/bc34fc52d1454c5edcd5b99b7eaef255cb3ccbc4/answers/packages/fan2020.1-fixed-k-indel-obstruction/lean/palomar/IndelSpectra/Solution.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "proof": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Checked parity and reflection in the binomial estimate, the finite product pushforward, exchange of convergent history and observation sums, and pointwise lower bounds on the common integer box.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/bc34fc52d1454c5edcd5b99b7eaef255cb3ccbc4/answers/packages/fan2020.1-fixed-k-indel-obstruction/lean/IndelSpectra/CentralBinomial.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/bc34fc52d1454c5edcd5b99b7eaef255cb3ccbc4/answers/packages/fan2020.1-fixed-k-indel-obstruction/lean/IndelSpectra/ShiftedBinomial.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/bc34fc52d1454c5edcd5b99b7eaef255cb3ccbc4/answers/packages/fan2020.1-fixed-k-indel-obstruction/lean/IndelSpectra/CountableSmoothing.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ]
+       }
+      }
+     ],
+     "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked the stationary single-leaf family marginals, uniform pendant full support, integer circulation projection, bounded-context template replacements, central-window concentration, equilibrium conditioning and the fixed-length separation test.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/bc34fc52d1454c5edcd5b99b7eaef255cb3ccbc4/answers/packages/fan2020.1-fixed-k-indel-obstruction/docs/paper.pdf", "https://doi.org/10.1007/s11538-020-00801-3", "https://doi.org/10.1214/22-AAP1805", "https://arxiv.org/html/2410.09620v2"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "This gives the global fixed-word TKF91 obstruction identified as open by Xue, Legried and Fan in the equilibrium long-sequence regime. Their positive results use independent samples to learn the observation laws.",
+        "evidence": ["https://arxiv.org/html/2410.09620v2", "https://github.com/vltanh/phylogenetics-open-questions/blob/bc34fc52d1454c5edcd5b99b7eaef255cb3ccbc4/answers/packages/fan2020.1-fixed-k-indel-obstruction/docs/paper.pdf", "https://doi.org/10.1214/22-AAP1805"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "xue2026.6",
@@ -19560,7 +21201,73 @@
    "text": "How should the results of many related neutrality tests (several loci, species and geographical locations) be pieced together and an overall significance level computed?",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Hypothesis Testing, p. 104"
+   "state": "solved",
+   "at": "Hypothesis Testing, p. 104",
+   "answer": "Exact marginal neutrality p-values from Ewens's conditional sampling law can be merged into one finite-sample valid p-value under arbitrary dependence. When fixed discrete null score marginals are available, a compact linear program gives the sharp worst-case significance for a sum of the scores.",
+   "by": [
+    {
+     "relation": "resolution",
+     "scope": "For the intersection of the neutral sampling nulls of the pre-specified tests, each p-value can be made super-uniform by exact finite enumeration under Eq. (30) conditional on its own sample size and allele count. The geometric merger then controls type-I error without imposing independence across loci, populations, or species. The sharp integer-score procedure requires marginal score laws under the same probability model used for the merged test. If conditioning on the full vector of observed allele counts, the marginal laws must be justified under that joint conditioning. The result assumes the local null calibrations are valid.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "The sampling theory of selectively neutral alleles",
+       "url": "https://doi.org/10.1016/0040-5809(72)90035-4",
+       "authors": "Ewens",
+       "year": "1972",
+       "shows": "Under the neutral sampling null, conditions on sample size and the number of observed alleles to eliminate the mutation parameter. The resulting finite law can calibrate a chosen deviation score from the allele counts."
+      },
+      {
+       "title": "Testing Neutrality in Subdivided Populations",
+       "url": "https://doi.org/10.1093/genetics/100.3.533",
+       "authors": "Montgomery Slatkin",
+       "year": "1982",
+       "shows": "Reports that simulations supported treating deme-level Ewens tests as approximately independent under weak gene flow and illustrates the gain from combining the tests."
+      },
+      {
+       "title": "Combining p-values via averaging",
+       "url": "https://doi.org/10.1093/biomet/asaa027",
+       "authors": "Vladimir Vovk and Ruodu Wang",
+       "year": "2020",
+       "shows": "For every joint dependence structure, the geometric mean of valid marginal p-values multiplied by e and capped at one is a valid merged p-value."
+      },
+      {
+       "title": "Extremal Probability Bounds in Combinatorial Optimization",
+       "url": "https://doi.org/10.1137/21M1442504",
+       "authors": "Divya Padmanabhan, Selin Damla Ahipasaoglu, Arjun Ramachandra, and Karthik Natarajan",
+       "year": "2022",
+       "shows": "A compact linear program finds the sharp upper probability that a sum of bounded integer-valued scores reaches a specified threshold, over every joint law with the supplied finite marginals."
+      }
+     ],
+     "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-03",
+        "note": "Ewens’s equation (30) removes the nuisance parameter by conditioning on the observed allele count. Exact discrete tails under these local nulls are super-uniform. Vovk and Wang justify the e-scaled geometric mean for arbitrary dependence. With fixed bounded integer score marginals, the LP in Corollary 2.2 maximizes the inclusive sum tail. Its value at the observed score is super-uniform, since the first score that passes a significance cutoff has a worst-case tail at most that cutoff. Slatkin’s combination uses a separate weak-migration approximation.",
+        "evidence": ["https://doi.org/10.1016/0040-5809(72)90035-4", "https://pubmed.ncbi.nlm.nih.gov/17246070/", "https://sas.uwaterloo.ca/~wang/papers/2019Vovk-Wang-BIOM.pdf#page=7", "https://www.arjunramachandra.com/_files/ugd/fca0b4_9e9f1d3e9c6e41bb90335fe4e69d2462.pdf"],
+        "independent": true,
+        "earlier": false
+       }
+      ],
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-03",
+        "note": "For the intersection of the neutral sampling nulls of the pre-specified tests, each p-value can be made super-uniform by exact finite enumeration under Eq. (30) conditional on its own sample size and allele count. The geometric merger then controls type-I error without imposing independence across loci, populations, or species. The sharp integer-score procedure requires marginal score laws under the same probability model used for the merged test. If conditioning on the full vector of observed allele counts, the marginal laws must be justified under that joint conditioning. The result assumes the local null calibrations are valid.",
+        "evidence": ["https://doi.org/10.1016/0040-5809(72)90035-4", "https://pubmed.ncbi.nlm.nih.gov/17246070/", "https://sas.uwaterloo.ca/~wang/papers/2019Vovk-Wang-BIOM.pdf#page=7", "https://www.arjunramachandra.com/_files/ugd/fca0b4_9e9f1d3e9c6e41bb90335fe4e69d2462.pdf"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "ewens1972.3",
@@ -20050,7 +21757,7 @@
    "tag": "direction",
    "state": "solved",
    "at": "Section 10 (Related problems), p. 155",
-   "answer": "Neutral diploid gene-copy genealogies have been analysed as finite chains and scaling limits. One model uses fixed two-sex mating pairs. A later model allows multiple partners and simultaneous mergers. Pedigree ancestry of individuals is a different observable with its own time scale.",
+   "answer": "Neutral diploid gene-copy genealogies have finite ancestral-chain models and coalescent limits. Möhle and Sagitov treat fixed two-sex mating couples. Birkner, Liu and Sturm allow distinct parents with multiple partners, and recover the Kingman limit for their diploid Wright–Fisher model without selfing on the scale of $2N$ generations.",
    "by": [
     {
      "relation": "resolution",
@@ -20063,12 +21770,48 @@
        "url": "https://doi.org/10.1007/s00285-003-0218-6",
        "authors": "Martin Möhle, Serik Sagitov",
        "year": "2003",
-       "shows": "Möhle and Sagitov track gene copies, diploid individuals and mating couples in nested partitions. They give a finite ancestral chain and its coalescent limit under conditions on offspring moments, including Kingman and multiple-merger examples."
+       "shows": "Tracks genes, individuals and couples in a two-sex model with exchangeable reproduction and gives convergence under its offspring-moment assumptions."
+      },
+      {
+       "title": "Coalescent results for diploid exchangeable population models",
+       "url": "https://doi.org/10.1214/18-EJP175",
+       "authors": "Matthias Birkner, Huili Liu, Anja Sturm",
+       "year": "2018",
+       "shows": "Tracks homologs within diploid individuals, identifies a limiting merger law and recovers Kingman’s coalescent for diploid Wright–Fisher reproduction without selfing."
+      },
+      {
+       "title": "Recent common ancestors of all present-day individuals",
+       "url": "https://www.stat.yale.edu/~jtc5/papers/CommonAncestors/AAP_99_CommonAncestors_paper.pdf#page=2",
+       "authors": "Joseph T. Chang",
+       "year": "1999",
+       "shows": "Treats the time until the entire population has a common pedigree ancestor when each individual has two independently sampled parents."
       }
      ],
      "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/tavare1984.2-diploid-ancestry",
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-03",
+        "note": "Checked the finite chain for fixed two-sex mating couples, the broader exchangeable parental array, and Proposition 2.1 giving the Kingman limit at the 2N-generation scale without selfing. The pedigree ancestry of Chang’s model is a distinct observable.",
+        "evidence": ["https://doi.org/10.1007/s00285-003-0218-6", "https://doi.org/10.1214/18-EJP175", "https://www.stat.yale.edu/~jtc5/papers/CommonAncestors/AAP_99_CommonAncestors_paper.pdf#page=2"],
+        "independent": true,
+        "earlier": false
+       }
+      ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-03",
+        "note": "The finite chain and scaling limit give the requested single-locus diploid genealogy in a model with random mating and exchangeable reproduction.",
+        "evidence": ["https://doi.org/10.1007/s00285-003-0218-6", "https://doi.org/10.1214/18-EJP175", "https://www.stat.yale.edu/~jtc5/papers/CommonAncestors/AAP_99_CommonAncestors_paper.pdf#page=2"],
+        "independent": true,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -20077,7 +21820,7 @@
         "note": "Compared the cited result with the source question. The finite chain and scaling limit give the requested single-locus diploid genealogy in a model with random mating and exchangeable reproduction.",
         "evidence": ["https://doi.org/10.1016/0040-5809(84)90027-3", "https://doi.org/10.1007/s00285-003-0218-6", "https://github.com/vltanh/phylogenetics-open-questions/blob/5025f41dc17f3c78549e346dcf410c4bcd581aac/answers/packages/tavare1984.2-diploid-ancestry/README.md"],
         "independent": true,
-        "earlier": false
+        "earlier": true
        }
       ]
      }
@@ -20162,12 +21905,48 @@
        "url": "https://doi.org/10.1093/genetics/145.2.519",
        "authors": "Claudia Neuhauser, Stephen M Krone",
        "year": "1997",
-       "shows": "Neuhauser and Krone embed a random sample's gene genealogy in a branching and coalescing graph for a large haploid population under selection and mutation. They analyse examples and describe the graph for several finite-selection-class models."
+       "shows": "Traces potential parents backward under weak directional selection and uses inherited types and mutation events to recover the sample ancestry."
+      },
+      {
+       "title": "Coalescent",
+       "url": "https://www.columbia.edu/cu/simontavare/STpapers-pdf/NT01.pdf#page=2",
+       "authors": "C. Neuhauser, S. Tavaré",
+       "year": "2001",
+       "shows": "Describes the branching and coalescing lines of the graph and the forward choice of parent at a selective event."
+      },
+      {
+       "title": "Ancestral Processes with Selection",
+       "url": "https://doi.org/10.1006/tpbi.1997.1299",
+       "authors": "Stephen M Krone, Claudia Neuhauser",
+       "year": "1997",
+       "shows": "Uses the graph to compute identity-by-descent probabilities and study the common-ancestor time under selection and mutation."
       }
      ],
      "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/tavare1984.3-selection-graph",
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-03",
+        "note": "Verified the large-population weak-selection genealogy for a fixed haploid sample at one locus. Per potential lineage the branching rate is one half the scaled selection coefficient, and the coalescence rate per unordered pair is one. Propagating types and mutation through the graph resolves the realized parents.",
+        "evidence": ["https://doi.org/10.1093/genetics/145.2.519", "https://doi.org/10.1006/tpbi.1997.1299", "https://www.columbia.edu/cu/simontavare/STpapers-pdf/NT01.pdf#page=2"],
+        "independent": true,
+        "earlier": false
+       }
+      ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-03",
+        "note": "The graph and the actual-parent rule give the requested genealogy under an explicit selective reproduction model.",
+        "evidence": ["https://doi.org/10.1093/genetics/145.2.519", "https://doi.org/10.1006/tpbi.1997.1299", "https://www.columbia.edu/cu/simontavare/STpapers-pdf/NT01.pdf#page=2"],
+        "independent": true,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -20176,7 +21955,7 @@
         "note": "Compared the cited result with the source question. The graph and the actual-parent rule give the requested genealogy under an explicit selective reproduction model.",
         "evidence": ["https://doi.org/10.1016/0040-5809(84)90027-3", "https://doi.org/10.1093/genetics/145.2.519", "https://github.com/vltanh/phylogenetics-open-questions/blob/5025f41dc17f3c78549e346dcf410c4bcd581aac/answers/packages/tavare1984.3-selection-graph/README.md"],
         "independent": true,
-        "earlier": false
+        "earlier": true
        }
       ]
      }
@@ -20233,10 +22012,39 @@
        "authors": "Robert C. Griffiths, Dario Spanò",
        "year": "2010",
        "shows": "Griffiths and Spanò assign a unit Dirichlet parameter to every surviving original family and a mutation parameter to the aggregate new mass of each allele. Labelling the original families by the initial frequencies and summing their masses by type recovers the transition density."
+      },
+      {
+       "title": "A transition function expansion for a diffusion model with selection",
+       "url": "https://doi.org/10.1214/aoap/1019737667",
+       "authors": "A. D. Barbour, S. N. Ethier, R. C. Griffiths",
+       "year": "2000",
+       "shows": "Gives the neutral finite-time transition kernel as a pure-death mixture of multinomial–Dirichlet kernels."
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-03",
+        "note": "Checked the conditional joint Dirichlet law on page 10 and Eq. (2.23). Grouping the old families by the categories of their multinomial founder labels adds the Dirichlet parameters and gives the finite-time transition density. Barbour, Ethier and Griffiths’ Theorem 1.1 gives the same neutral mixture.",
+        "evidence": ["https://arxiv.org/pdf/1003.4650#page=10", "https://doi.org/10.1214/aoap/1019737667", "https://www.columbia.edu/cu/simontavare/STpapers-pdf/T84a.pdf#page=31"],
+        "independent": true,
+        "earlier": false
+       }
+      ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-03",
+        "note": "The genealogy gives the requested derivation and makes both sets of frequency contributions explicit under parent-independent mutation.",
+        "evidence": ["https://arxiv.org/pdf/1003.4650#page=10", "https://doi.org/10.1214/aoap/1019737667", "https://www.columbia.edu/cu/simontavare/STpapers-pdf/T84a.pdf#page=31"],
+        "independent": true,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -20245,7 +22053,7 @@
         "note": "Compared the cited result with the source question. The genealogy gives the requested derivation and makes both sets of frequency contributions explicit under parent-independent mutation.",
         "evidence": ["https://doi.org/10.1016/0040-5809(84)90027-3", "https://doi.org/10.1017/CBO9781139107174.017", "https://github.com/vltanh/phylogenetics-open-questions/blob/5025f41dc17f3c78549e346dcf410c4bcd581aac/answers/packages/tavare1984.4-family-frequencies/README.md", "https://arxiv.org/pdf/1003.4650#page=10"],
         "independent": true,
-        "earlier": false
+        "earlier": true
        }
       ]
      }
@@ -20264,7 +22072,29 @@
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-03",
+        "note": "Checked the generator on monomials, the increment of the Dirichlet density and the resulting pure-death recursion. The finite kernels converge to the identity, and the pure-death holding times define the entrance law. Summing the m unit old-family parameters gives a Beta law with second parameter m.",
+        "evidence": ["https://arxiv.org/pdf/1003.4650#page=10", "https://doi.org/10.1214/aoap/1019737667", "https://github.com/vltanh/phylogenetics-open-questions/tree/d865b1407cc6d71c9bb3d0756d2d15a19122a41b/answers/packages/tavare1984.4-family-frequencies"],
+        "independent": true,
+        "earlier": false
+       }
+      ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-03",
+        "note": "The generator argument recovers the neutral kernel independently of the eigenfunction expansion, and the aggregation identifies the contribution of the mutation-derived families.",
+        "evidence": ["https://www.columbia.edu/cu/simontavare/STpapers-pdf/T84a.pdf#page=31", "https://arxiv.org/pdf/1003.4650#page=10", "https://github.com/vltanh/phylogenetics-open-questions/tree/d865b1407cc6d71c9bb3d0756d2d15a19122a41b/answers/packages/tavare1984.4-family-frequencies"],
+        "independent": true,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -21076,6 +22906,16 @@
         "outcome": "passed",
         "by": "OpenAI Codex",
         "type": "ai",
+        "date": "2026-12-03",
+        "note": "Checked Corollary 16, the beta range, the scale and equation (33). The uniform convergence is in probability for the stated strongly sampling-consistent ordered trees. The Brownian case is the specialization at beta equal to minus three halves.",
+        "evidence": ["https://www.stat.berkeley.edu/~aldous/Papers/me69.pdf", "https://doi.org/10.1214/07-AOP377", "https://github.com/vltanh/phylogenetics-open-questions/tree/398c83424676c6704ad68640ce88ec72c23b1367/answers/packages/aldous1996.6-beta-height-process"],
+        "independent": true,
+        "earlier": false
+       },
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
         "date": "2026-12-02",
         "note": "Compared the cited result with the source question. The height function identifies the process asked for, throughout the stated beta range and with the Brownian case at $\\beta=-3/2$.",
         "evidence": ["https://www.stat.berkeley.edu/~aldous/Papers/me69.pdf", "https://doi.org/10.1214/07-AOP377", "https://arxiv.org/abs/math/0604350v2"],
@@ -21125,11 +22965,59 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-03",
+          "note": "The eight target headers agree with the frozen PR. The published stochastic convergence is an explicit premise. Lean proves the deterministic grid transfer, its convergence consequences and stability under vanishing perturbations.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/398c83424676c6704ad68640ce88ec72c23b1367/answers/packages/aldous1996.6-beta-height-process", "https://github.com/vltanh/phylogenetics-open-questions/tree/398c83424676c6704ad68640ce88ec72c23b1367/answers/packages/aldous1996.6-beta-height-process/lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-03",
+          "note": "The pinned build and enforcing axiom audit passed, covering 50 declarations. Lean, NanoDa and verified con-ron accepted all 8 original Comparator targets. The 6,927 independent exact rational grid checks also passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/398c83424676c6704ad68640ce88ec72c23b1367/answers/packages/aldous1996.6-beta-height-process/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-03",
+        "note": "The time change sends each original knot i/n to i/(n+1) and keeps the affine interpolation on each cell. Its displacement tends uniformly to zero. The perturbation and observable arguments use continuity of the limiting curve and convergence in measure.",
+        "evidence": ["https://www.stat.berkeley.edu/~aldous/Papers/me69.pdf", "https://doi.org/10.1214/07-AOP377", "https://github.com/vltanh/phylogenetics-open-questions/tree/398c83424676c6704ad68640ce88ec72c23b1367/answers/packages/aldous1996.6-beta-height-process"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-03",
+        "note": "The draft gives the grid and scaling correspondence and distinguishes convergence in probability under the compatible coupling from convergence in distribution of the marginal trees.",
+        "evidence": ["https://www.stat.berkeley.edu/~aldous/Papers/me69.pdf", "https://doi.org/10.1214/07-AOP377", "https://github.com/vltanh/phylogenetics-open-questions/tree/398c83424676c6704ad68640ce88ec72c23b1367/answers/packages/aldous1996.6-beta-height-process"],
+        "independent": false,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -21265,10 +23153,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "The pinned build and standard-axiom audit passed for 374 declarations including 8 Solution targets. The finite checks also passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/4065b571b81c64e8b854ea3178dc7deb24bbbc5f/answers/packages/mckenzie2000.1-cherry-uncertainty/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the local pair construction and both directions of the certificate dynamic program. The manuscript applies the rooted common-hierarchy characterization and derives the conditional noncoverage test.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/e50ea8208e3fc111dbd3d0e82224837210e700cc/answers/packages/mckenzie2000.1-cherry-uncertainty", "https://github.com/vltanh/phylogenetics-open-questions/pull/57"],
+        "independent": true,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -21277,6 +23191,16 @@
         "date": "2026-12-02",
         "note": "Compared the cited result with the source question. The algorithm handles uncertainty represented by contractions and binary refinements. Estimator-specific coverage and correction for systematic reconstruction bias remain outside the theorem.",
         "evidence": ["https://doi.org/10.1016/s0025-5564(99)00060-7", "https://github.com/vltanh/phylogenetics-open-questions/blob/690078e4ee54cae364796fd629c76d1dd38f6705/answers/packages/mckenzie2000.1-cherry-uncertainty/docs/paper.tex"],
+        "independent": true,
+        "earlier": false
+       },
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "The algorithm handles uncertainty represented by contractions and binary refinements. Estimator-specific coverage and correction for systematic reconstruction bias remain outside the theorem.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/e50ea8208e3fc111dbd3d0e82224837210e700cc/answers/packages/mckenzie2000.1-cherry-uncertainty", "https://github.com/vltanh/phylogenetics-open-questions/pull/57"],
         "independent": true,
         "earlier": false
        }

@@ -5,7 +5,66 @@
    "text": "Extend evolutionary parsimony to other choices of substitution operators, to find other invariants for the cases in which the null hypothesis fails for two or more of the equations under the transition/transversion operators.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Discussion, p. 186"
+   "state": "solved",
+   "at": "Discussion, p. 186",
+   "answer": "Nguyen and Speed derived complete linear-invariant bases for fixed transversion ratios that need not be equal. Under a single general Markov model with nonsingular transitions, a positive root distribution and positive internal-edge transitions, the 5-by-5 minors of the quartet flattenings distinguish the split without the transversion constraints.",
+   "by": [
+    {
+     "relation": "resolution",
+     "scope": "Directly supplies replacement linear contrasts when transversions are unequal but their two ratios are shared across the specified operator family. The linear equalities remain valid for site-specific transition matrices within that family on the same topology. For a single general Markov pattern law satisfying (C1)–(C3), the polynomial alternative distinguishes the true quartet even when the old equalities fail. A finite alignment still needs statistical calibration. Arbitrary mixtures of site laws need separate hypotheses for the polynomial tests.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "A derivation of all linear invariants for a nonbalanced transversion model",
+       "url": "https://doi.org/10.1007/BF00160261",
+       "authors": "Trang Nguyen and T. P. Speed",
+       "year": "1992",
+       "shows": "Allows two fixed transversion ratios and two additional constraints ensuring multiplicative closure. Derives every linear invariant for a rooted topology, with arbitrary edge and site matrices in the specified semigroup. For unrooted quartets under common-stationary reversible operators, the weak quartet spaces have 12 common model invariants and two extra contrasts for each pair of competing topologies. The balanced case recovers Lake's contrasts."
+      },
+      {
+       "title": "Limitations of the Evolutionary Parsimony Method of Phylogenetic Analysis",
+       "url": "https://doi.org/10.1093/oxfordjournals.molbev.a040588",
+       "authors": "Li Jin and Masatoshi Nei",
+       "year": "1990",
+       "shows": "Identifies failure of the original invariants when two transversions from the same nucleotide have unequal rates and distinguishes model failure from inaccurately selecting a tree under the original chi-square test."
+      },
+      {
+       "title": "Parsimony and the rank of a flattening matrix",
+       "url": "https://doi.org/10.1007/s00285-023-01875-y",
+       "authors": "Jandre Snyman, Colin Fox, and David Bryant",
+       "year": "2023",
+       "shows": "With a positive root distribution, nonsingular edge matrices, and strictly positive entries on internal edges, a resolved quartet’s edge split has flattening rank four for DNA and the two wrong quartet flattenings have rank sixteen. Their 5-by-5 minors therefore distinguish the correct split for an unmixed site-pattern law."
+      }
+     ],
+     "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-03",
+        "note": "Nguyen and Speed’s two fixed transversion ratios and two closure constraints give a multiplicatively closed operator family. Under the weak unrooted conditions they derive 12 shared invariants and two additional linear contrasts for each pair of topologies. Under Snyman, Fox and Bryant’s conditions (C1)–(C3), a binary quartet has vertex-cut sizes one and two for its displayed and alternative splits respectively. The exact ranks are therefore 4 and 16, so the 5-by-5 minor test for rank at most four is specific to a single admissible pattern law.",
+        "evidence": ["https://doi.org/10.1093/oxfordjournals.molbev.a040433", "https://link.springer.com/article/10.1007/BF00160261", "https://digicoll.lib.berkeley.edu/record/85535", "https://academic.oup.com/mbe/article/7/1/82/1047150", "https://link.springer.com/article/10.1007/s00285-023-01875-y"],
+        "independent": true,
+        "earlier": false
+       }
+      ],
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-03",
+        "note": "Directly supplies replacement linear contrasts when transversions are unequal but their two ratios are shared across the specified operator family. The linear equalities remain valid for site-specific transition matrices within that family on the same topology. For a single general Markov pattern law satisfying (C1)–(C3), the polynomial alternative distinguishes the true quartet even when the old equalities fail. A finite alignment still needs statistical calibration. Arbitrary mixtures of site laws need separate hypotheses for the polynomial tests.",
+        "evidence": ["https://doi.org/10.1093/oxfordjournals.molbev.a040433", "https://link.springer.com/article/10.1007/BF00160261", "https://digicoll.lib.berkeley.edu/record/85535", "https://academic.oup.com/mbe/article/7/1/82/1047150", "https://link.springer.com/article/10.1007/s00285-023-01875-y"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    }
+   ]
   }
  ],
  "lean4-phylo-algebraic/cavender1987": [
@@ -477,14 +536,161 @@
    "text": "Extend the two-state framework analytically to four-state (nucleotide) characters with unequal transition probabilities, beyond recoding the four states as two.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Discussion, first and second paragraphs, p. 307"
+   "state": "solved",
+   "at": "Discussion, first and second paragraphs, p. 307",
+   "answer": "Steel, Hendy, Székely and Erdős gave a joint four-state Hadamard inversion for Kimura's three-substitution-type model. It allows different probabilities for the transition and two transversion types on each branch and recovers the edge-split parameters from joint relative nucleotide patterns when the Fourier factors are positive.",
+   "by": [
+    {
+     "relation": "resolution",
+     "scope": "This extends the two-state model of the 1989 Discussion to joint four-state nucleotide patterns. A pair of binary subsets relative to a reference leaf encodes each four-state pattern up to common translation and retains dependence between the two coordinates. The 1992 inversion allows different probabilities for transitions and the two transversion types on each edge, with state symmetry within each type, independent edge increments and positive Fourier factors. Taking a single binary coordinate recovers the parity framework of the 1989 paper. An edge with zero substitution in all three types has zero spectrum entries.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Spectral analysis and a closest tree method for genetic sequences",
+       "url": "https://doi.org/10.1016/0893-9659(92)90016-3",
+       "authors": "M. A. Steel, M. D. Hendy, L. A. Székely, P. L. Erdős",
+       "year": "1992",
+       "shows": "The joint spectrum uses the Kronecker square of the binary Hadamard matrix. Under positive edge Fourier factors, the inverse log transform recovers the three edge coordinates at the two single-component split indices and the joint split index. Finite continuous-time Kimura 3ST satisfies positivity."
+      },
+      {
+       "title": "A Fourier inversion formula for evolutionary trees",
+       "url": "https://doi.org/10.1016/0893-9659(93)90004-7",
+       "authors": "Székely et al.",
+       "year": "1993",
+       "shows": "The joint forward and inverse formulas specialize to the Klein four-group nucleotide model. Edge increments are independent across edges in that specialization, while the two binary coordinates of an increment may be dependent on an edge."
+      }
+     ],
+     "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-03",
+        "note": "Checked the two-coordinate leaf encoding, Theorem 1 and the positive Fourier-factor condition. Independent edge increments give a product in the transform domain. The logarithm adds the edge contributions, and inversion recovers the joint spectrum for the symmetric Kimura substitution types.",
+        "evidence": ["https://doi.org/10.1016/0893-9659(92)90016-3", "https://doi.org/10.1016/0893-9659(93)90004-7"],
+        "independent": true,
+        "earlier": false
+       }
+      ],
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-03",
+        "note": "This extends the two-state model of the 1989 Discussion to joint four-state nucleotide patterns. A pair of binary subsets relative to a reference leaf encodes each four-state pattern up to common translation and retains dependence between the two coordinates. The 1992 inversion allows different probabilities for transitions and the two transversion types on each edge, with state symmetry within each type, independent edge increments and positive Fourier factors. Taking a single binary coordinate recovers the parity framework of the 1989 paper. An edge with zero substitution in all three types has zero spectrum entries.",
+        "evidence": ["https://doi.org/10.1016/0893-9659(92)90016-3", "https://doi.org/10.1016/0893-9659(93)90004-7"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "hendy1989.3",
    "text": "Extend the model, which assumes an equal probability of change at every site, to rate variation across sites (the covarion hypothesis), in particular when the relative site rates vary through the tree.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Discussion, third paragraph, p. 307"
+   "state": "solved",
+   "at": "Discussion, third paragraph, p. 307",
+   "answer": "Tuffley and Steel's covarion model lets site rates switch along a tree and gives exact probabilities for Hendy and Penny's binary site partitions by summing over hidden states. Penny and coauthors give the four-state construction, and Galtier's model allows switching among several rate categories.",
+   "by": [
+    {
+     "relation": "resolution",
+     "scope": "Settles the requested forward-model extension. The published hidden on/off generator specializes to the original symmetric two-state process in the all-on boundary, and summing complementary leaf patterns gives precisely Hendy and Penny's partition frequencies when rates switch along branches. Published likelihood extensions also allow multiple rate categories. The construction requires specified substitution and switching processes, and the cited topology-identifiability result concerns at least three observable states.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Modeling the Covarion Hypothesis of Nucleotide Substitution",
+       "url": "https://doi.org/10.1016/S0025-5564(97)00081-3",
+       "authors": "Tuffley, Steel",
+       "year": "1998",
+       "shows": "Gives the exact joint-state Markov generator, edge transition matrices and site-pattern summation for a finite observable alphabet, including the symmetric binary case. Provides the conditions for pairwise equivalence to a static rate mixture and a separate multi-group comparison."
+      },
+      {
+       "title": "Mathematical Elegance with Biochemical Realism: The Covarion Model of Molecular Evolution",
+       "url": "https://doi.org/10.1007/s002390010258",
+       "authors": "David Penny, Bennet J. McComish, Michael A. Charleston and Michael D. Hendy",
+       "year": "2001",
+       "shows": "The originating authors and coauthors give an explicit Kimura 3ST covarion model with on/off changes within lineages and compute its transition matrices by exponentiation."
+      },
+      {
+       "title": "Maximum-Likelihood Phylogenetic Analysis Under a Covarion-like Model",
+       "url": "https://doi.org/10.1093/oxfordjournals.molbev.a003868",
+       "authors": "Galtier",
+       "year": "2001",
+       "shows": "Gives pruning and exact matrix exponentiation for multiple changing rate categories, with a mixture of switching and permanently assigned rate classes."
+      },
+      {
+       "title": "Markov-Modulated Markov Chains and the Covarion Process of Molecular Evolution",
+       "url": "https://doi.org/10.1089/cmb.2004.11.727",
+       "authors": "Galtier, Jean-Marie",
+       "year": "2004",
+       "shows": "Uses smaller modulated generator matrices to compute the joint-state transition matrix exactly."
+      },
+      {
+       "title": "Testing a Covariotide Model of DNA Substitution",
+       "url": "https://doi.org/10.1093/oxfordjournals.molbev.a004128",
+       "authors": "Huelsenbeck",
+       "year": "2002",
+       "shows": "Implements the covariotide likelihood with hidden on/off states and optional additional site-specific or Gamma rate variation among sites."
+      },
+      {
+       "title": "The Identifiability of Tree Topology for Phylogenetic Models, Including Covarion and Mixture Models",
+       "url": "https://doi.org/10.1089/cmb.2006.13.1101",
+       "authors": "Allman, Rhodes",
+       "year": "2006",
+       "shows": "Establishes generic topology identifiability from full patterns for the Tuffley–Steel covarion model with at least three observable states."
+      },
+      {
+       "title": "Hadamard Conjugations and Modeling Sequence Evolution with Unequal Rates across Sites",
+       "url": "https://doi.org/10.1006/mpev.1997.0405",
+       "authors": "Peter J. Waddell, David Penny and Terry Moore",
+       "year": "1997",
+       "shows": "Extends Hadamard conjugation to a known static rate distribution by averaging over a common multiplier for all edges at a site."
+      },
+      {
+       "title": "A Hidden Markov Model Approach to Variation Among Sites in Rate of Evolution",
+       "url": "https://doi.org/10.1093/oxfordjournals.molbev.a025575",
+       "authors": "Felsenstein, Churchill",
+       "year": "1996",
+       "shows": "Allows correlated rate categories at neighboring alignment positions while retaining one multiplier for all branches at a given site."
+      }
+     ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/hendy1989.3-covarion-spectrum",
+     "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-03",
+        "note": "Checked the two-block switching generator, stationary root mixture and tip projection by summing the two complementary visible patterns. Setting the on-to-off rate to zero with a positive return rate recovers the symmetric binary transition model below saturation. The pairwise equivalence in Theorem 6 is a separate issue from computing the full binary distribution.",
+        "evidence": ["https://doi.org/10.2307/2992396", "https://www.math.canterbury.ac.nz/~m.steel/Non_UC/files/research/covarion.pdf#page=5", "https://doi.org/10.1007/s002390010258", "https://doi.org/10.1093/oxfordjournals.molbev.a003868"],
+        "independent": true,
+        "earlier": false
+       }
+      ],
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-03",
+        "note": "Settles the requested forward-model extension. The published hidden on/off generator specializes to the original symmetric two-state process in the all-on boundary, and summing complementary leaf patterns gives precisely Hendy and Penny's partition frequencies when rates switch along branches. Published likelihood extensions also allow multiple rate categories. The construction requires specified substitution and switching processes, and the cited topology-identifiability result concerns at least three observable states.",
+        "evidence": ["https://doi.org/10.2307/2992396", "https://www.math.canterbury.ac.nz/~m.steel/Non_UC/files/research/covarion.pdf#page=5", "https://doi.org/10.1007/s002390010258", "https://doi.org/10.1093/oxfordjournals.molbev.a003868"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "hendy1989.4",
@@ -848,7 +1054,67 @@
    "text": "Extend the general model to sites whose evolutionary processes depend on each other, for example by assigning 16 Markov matrices to each branch, one for each pair of adjacent bases (an idea the authors do not pursue).",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 2 (The General Model), p. 545"
+   "state": "solved",
+   "at": "Section 2 (The General Model), p. 545",
+   "answer": "Hwang and Green give a rooted phylogenetic model in which the central base’s substitution probabilities depend on the two flanking bases at each time step. Baele et al. parameterize the sixteen contexts explicitly. A full-sequence continuous-time model and corresponding tree likelihood also exist.",
+   "by": [
+    {
+     "relation": "resolution",
+     "scope": "The published models extend the aligned, substitution-only tree model to dependent sites and realize the two-flank example. The continuous-time full-sequence likelihood is exponential in alignment length in its direct representation. The source does not require efficient exact inference for all alignments.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Bayesian Markov chain Monte Carlo sequence analysis reveals varying neutral substitution patterns in mammalian evolution",
+       "url": "https://doi.org/10.1073/pnas.0404142101",
+       "authors": "Dick G. Hwang, Phil Green",
+       "year": "2004",
+       "shows": "Uses a model on a rooted tree whose substitution probabilities depend on the two flanking nucleotides, branch and position. Intermediate time steps allow the context to change along an edge. The model conditions on the alignment and assigned indel locations."
+      },
+      {
+       "title": "Make the most of your samples: Bayes factor estimators for high-dimensional models of sequence evolution",
+       "url": "https://doi.org/10.1186/1471-2105-14-85",
+       "authors": "Guy Baele, Philippe Lemey, Stijn Vansteelandt",
+       "year": "2013",
+       "shows": "Gives the transition probabilities for the sixteen flank contexts and describes fixed-context and subdivided branches and uses one step per branch in its application. The fitted model shares parameters across lineages and ties reverse-complement events."
+      },
+      {
+       "title": "Enabling Inference for Context-Dependent Models of Mutation by Bounding the Propagation of Dependency",
+       "url": "https://doi.org/10.1089/cmb.2021.0644",
+       "authors": "Frederick A. Matsen IV, Peter L. Ralph",
+       "year": "2022",
+       "shows": "Defines a continuous-time Markov process on complete sequences with local transition rules and gives phylogenetic pruning on sequence states, with bounds for truncating context in practical inference."
+      }
+     ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/navidi1993.1-dependent-sites",
+     "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-03",
+        "note": "Checked the sixteen matrices proposed on Navidi et al.’s p. 545. Hwang and Green use the context immediately before each discrete step, conditional on the alignment and assigned indel locations. Baele et al. give the sixteen context-dependent probability tables, with shared branch parameters and reverse-complement constraints in their application. The product of the site rows for a given parent sequence is normalized. Matsen and Ralph define a full-sequence continuous-time generator and a tree likelihood, and give bounds for truncating the dependence window.",
+        "evidence": ["https://doi.org/10.2307/2532566", "https://doi.org/10.1073/pnas.0404142101", "https://link.springer.com/article/10.1186/1471-2105-14-85", "https://pmc.ncbi.nlm.nih.gov/articles/PMC9419934/"],
+        "independent": true,
+        "earlier": false
+       }
+      ],
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-03",
+        "note": "The published models extend the aligned, substitution-only tree model to dependent sites and realize the two-flank example. The continuous-time full-sequence likelihood is exponential in alignment length in its direct representation. The source does not require efficient exact inference for all alignments.",
+        "evidence": ["https://doi.org/10.2307/2532566", "https://doi.org/10.1073/pnas.0404142101", "https://link.springer.com/article/10.1186/1471-2105-14-85", "https://pmc.ncbi.nlm.nih.gov/articles/PMC9419934/"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "navidi1993.2",
@@ -1159,11 +1425,71 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-03",
+          "note": "Lean verifies the twelve specified cherry minors, the five-equation chart, the pivot inverse and normalized section, the regular local obstruction, and the positive witnesses in the stated asymmetric quartet model. The result addresses the chart and the defined minors, leaving the entire phylogenetic ideal and unrestricted rational elimination open.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/9ead17b3fe8252887ff03a20f060075c2dc4df97/answers/packages/ferretti1995.3-cherry-invariant-correction/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/tree/9ead17b3fe8252887ff03a20f060075c2dc4df97/answers/packages/ferretti1995.3-cherry-invariant-correction/lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-03",
+          "note": "Lean, NanoDa and verified Con-Ron accepted all 28 targets under the pinned project. The independent dependency scan checked the transitive axioms.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/9ead17b3fe8252887ff03a20f060075c2dc4df97/answers/packages/ferretti1995.3-cherry-invariant-correction/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "proof": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-03",
+          "note": "Checked anchor cancellation in an integral domain, the pivot inverse, derivatives and Euler homogeneity, the normalized regular-elimination argument, and the exact positive source-model perturbation.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/9ead17b3fe8252887ff03a20f060075c2dc4df97/answers/packages/ferretti1995.3-cherry-invariant-correction/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/tree/9ead17b3fe8252887ff03a20f060075c2dc4df97/answers/packages/ferretti1995.3-cherry-invariant-correction/lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-03",
+        "note": "Checked all four transcriptions against Ferretti and Sankoff’s Section 5.3. The row, column and crossing syzygies yield the five-equation chart once both anchor differences and c are nonzero. The triangular Jacobian makes every syzygy coefficient vanish at a common zero, including modulo normalization. The normalized section proves algebraic independence and the source-model witness separates the four source equations from the fifth. Replayed 33 symbolic syzygies, 120 rational completions and 90 positive perturbations.",
+        "evidence": ["https://doi.org/10.1006/jtbi.1995.0052", "https://github.com/vltanh/phylogenetics-open-questions/tree/9ead17b3fe8252887ff03a20f060075c2dc4df97/answers/packages/ferretti1995.3-cherry-invariant-correction/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/tree/9ead17b3fe8252887ff03a20f060075c2dc4df97/answers/packages/ferretti1995.3-cherry-invariant-correction/checks/verify.py"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-03",
+        "note": "The witnesses correct the four-quadratic reduction that motivates the question. They concern regular local elimination, while the literal request allows arbitrary rational dependencies.",
+        "evidence": ["https://doi.org/10.1006/jtbi.1995.0052", "https://github.com/vltanh/phylogenetics-open-questions/tree/9ead17b3fe8252887ff03a20f060075c2dc4df97/answers/packages/ferretti1995.3-cherry-invariant-correction/docs/paper.pdf"],
+        "independent": false,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -2159,7 +2485,141 @@
    "text": "Use the continuous symmetries of the rate matrix and of the branching operator (Lie symmetries and representation theory) to analyse the tree structure of general phylogenetic branching processes beyond the Kimura model, including its generalizations.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "p. L84 (after equation (13)); concluding remarks, p. L88"
+   "state": "solved",
+   "at": "p. L84 (after equation (13)); concluding remarks, p. L88",
+   "answer": "The branching intertwiner and character-table construction extend to all finite Abelian group-based models with a uniform root. For the general Markov model, a different affine-group representation gives reduced matrices whose ranks identify the tree's splits at generic parameters. Polynomial Markov invariants give a second representation-theoretic approach to general Markov quartets.",
+   "by": [
+    {
+     "relation": "resolution",
+     "scope": "The finite Abelian family preserves the branching intertwiner and Fourier reduction, with a uniform root and compatible logarithms for inversion. General Markov subflattening identifies splits away from the rank-drop locus. Identity edge matrices and a positive root can give the same rank on displayed and nondisplayed splits.",
+     "publication": "published",
+     "check": "checked",
+     "works": [
+      {
+       "title": "U(1) × U(1) × U(1) symmetry of the Kimura 3ST model and phylogenetic branching processes",
+       "url": "https://doi.org/10.1088/0305-4470/37/8/l01",
+       "authors": "Bashford et al.",
+       "year": "2004",
+       "shows": "Defines the copy-at-branching map and its intertwining with the permutation generators of Kimura 3ST. The outlook asks to use the rate and branching symmetries on other models. It identifies an Abelian permutation case, including a directional three-state cyclic example."
+      },
+      {
+       "title": "A tensorial approach to the inversion of group-based phylogenetic models",
+       "url": "https://doi.org/10.1186/s12862-014-0236-6",
+       "authors": "Jeremy G. Sumner, Peter D. Jarvis and Barbara R. Holland",
+       "year": "2014",
+       "shows": "Uses the same branching map to lift permutation generators and collect the effect of each edge on the corresponding descendant tensor factors. The product decomposition of a finite Abelian group supplies the character basis and an inverse Fourier linear map on the logged coordinates. The inverse uses a uniform stationary root and logarithms of the potentially complex Fourier entries. Real generator spectra, as in the symmetric subclass, give positive entries on the supported coordinates and remove this logarithm ambiguity."
+      },
+      {
+       "title": "Dimensional Reduction for the General Markov Model on Phylogenetic Trees",
+       "url": "https://doi.org/10.1007/s11538-017-0249-6",
+       "authors": "Jeremy G. Sumner",
+       "year": "2017",
+       "shows": "Conjugates each unit-column-sum matrix to affine block form. A reduced representation of the product of affine groups acts bilinearly on the subflattening of a split. The proof uses the copy-at-divergence tensor: adding a copy on the same side repeats rows or columns, while placing it across the split contributes to the generic rank bound. Theorem 2 separates displayed and nondisplayed splits using dimensions linear in the size of each side for a fixed alphabet."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked copying-map intertwining and Abelian inversion under the uniform root and compatible logarithms. The affine subflattening ranks are generic in model parameters, with the split count given by binary-character parsimony.",
+        "evidence": ["https://doi.org/10.1088/0305-4470/37/8/l01", "https://doi.org/10.1186/s12862-014-0236-6", "https://doi.org/10.1007/s11538-017-0249-6"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "Gives representation-theoretic counts for relative invariants under general Markov leaf actions.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Markov invariants, plethysms, and phylogenetics",
+       "url": "https://doi.org/10.1016/j.jtbi.2008.04.001",
+       "authors": "Jeremy G. Sumner, Michael A. Charleston, Lars S. Jermiin and Peter D. Jarvis",
+       "year": "2008",
+       "shows": "Theorem 1(ii) counts the one-dimensional polynomial constituents of the invertible unit-column-sum action for arbitrary state count, leaf count and degree via symmetric-group multiplicities. The associated Markov polynomials are relative invariants, transforming by powers of the determinants of the leaf transition matrices."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Gives representation-theoretic counts for relative invariants under general Markov leaf actions.",
+        "evidence": ["https://doi.org/10.1088/0305-4470/37/8/l01", "https://doi.org/10.1016/j.jtbi.2008.04.001"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "Gives a second representation-theoretic tree criterion on four-state quartets in its stated positivity regime.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Markov invariants and the isotropy subgroup of a quartet tree",
+       "url": "https://doi.org/10.1016/j.jtbi.2009.01.021",
+       "authors": "Jeremy G. Sumner and Peter D. Jarvis",
+       "year": "2009",
+       "shows": "Decomposes the degree-five quartet invariants under the full leaf permutation group and the stabilizer of the displayed split. The resulting squangle vanishes for its own split, and the evaluations on the other splits have the topology-specific signs away from degeneracy. Positive root masses, positive internal transition entries and positive pendant determinants make the sign comparison strict for the off-split evaluations."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Gives a second representation-theoretic tree criterion on four-state quartets in its stated positivity regime.",
+        "evidence": ["https://doi.org/10.1088/0305-4470/37/8/l01", "https://doi.org/10.1016/j.jtbi.2009.01.021"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "Supplies explicit invariant constructions beyond Abelian rate models for the noncommutative strand-symmetric case.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Matrix group structure and Markov invariants in the strand symmetric phylogenetic substitution model",
+       "url": "https://doi.org/10.1007/s00285-015-0951-7",
+       "authors": "Peter D. Jarvis and Jeremy G. Sumner",
+       "year": "2016",
+       "shows": "The complement symmetry splits the four-state space into two two-dimensional blocks, even though the generator algebra is noncommutative. The quadratic invariant count for $L$ leaves is $(3^L+(-1)^L)/2$, as confirmed by the abstract correction. The paper constructs those polynomials explicitly using the block representations and exhibits the two-leaf block determinants."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Supplies explicit invariant constructions beyond Abelian rate models for the noncommutative strand-symmetric case.",
+        "evidence": ["https://doi.org/10.1088/0305-4470/37/8/l01", "https://doi.org/10.1007/s00285-015-0951-7"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "bashford2003.2",
@@ -2517,11 +2977,71 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-03",
+          "note": "Lean verifies the common stationary-parameter criterion and all three determinant cases, the hidden-path sum, total-variation bounds, conditional recovery, and the positive commuting-star obstruction. The joint-law necessity statement assumes positive parent-state masses and observation of every original vertex. General Markov families and leaf-only necessity remain open.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/9d442d4fcc9837e43e2b6cffe303fedf0d87691b/answers/packages/eriksson2004.6-subdivision-closure/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/tree/9d442d4fcc9837e43e2b6cffe303fedf0d87691b/answers/packages/eriksson2004.6-subdivision-closure/lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-03",
+          "note": "Lean, NanoDa and verified Con-Ron accepted all 18 targets under the pinned project. The independent dependency scan checked the transitive axioms.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/9d442d4fcc9837e43e2b6cffe303fedf0d87691b/answers/packages/eriksson2004.6-subdivision-closure/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "proof": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-03",
+          "note": "Checked the simultaneous compactness argument, the separate negative and symmetric boundary cases, the stochastic matrix power identity, the error bound under adding a vertex, and exact recoverability on the positive observed star.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/9d442d4fcc9837e43e2b6cffe303fedf0d87691b/answers/packages/eriksson2004.6-subdivision-closure/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/tree/9d442d4fcc9837e43e2b6cffe303fedf0d87691b/answers/packages/eriksson2004.6-subdivision-closure/lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-03",
+        "note": "Checked Eriksson’s introduction and the single-matrix embedding criterion credited to Kendall in Baake and Sumner. A convergent subsequence of the shared base yields a common stationary parameter. Inside the negative unit interval, a nonzero limiting power forces a bounded exponent, while the minus-one boundary forces symmetry. The approximation constructions use geometric and parity grids. Finite path summation gives literal edge powers and conditioning recovers edge entries. The independent checks covered 225 normal-form and power cases, 600 hidden path sums, 56 construction coordinates, 84 total-variation bounds and 1,344 recovery inequalities.",
+        "evidence": ["https://doi.org/10.1145/1005285.1005308", "https://doi.org/10.1007/s00285-024-02112-w", "https://github.com/vltanh/phylogenetics-open-questions/tree/9d442d4fcc9837e43e2b6cffe303fedf0d87691b/answers/packages/eriksson2004.6-subdivision-closure/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/tree/9d442d4fcc9837e43e2b6cffe303fedf0d87691b/answers/packages/eriksson2004.6-subdivision-closure/checks/verify.py"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-03",
+        "note": "The classification concerns hidden subdivisions with a shared normalized binary transition matrix. Higher state counts and the source's relaxation of row sums require separate analysis.",
+        "evidence": ["https://doi.org/10.1145/1005285.1005308", "https://doi.org/10.1007/s00285-024-02112-w", "https://github.com/vltanh/phylogenetics-open-questions/tree/9d442d4fcc9837e43e2b6cffe303fedf0d87691b/answers/packages/eriksson2004.6-subdivision-closure/docs/paper.pdf"],
+        "independent": false,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -2950,7 +3470,83 @@
    "text": "How can exponentially many polynomials in exponentially many indeterminates be evaluated for exponentially many trees, so that a phylogeny recovery method based on invariants becomes practical?",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 8 (Conclusion), p. 227"
+   "state": "solved",
+   "at": "Section 8 (Conclusion), p. 227",
+   "answer": "Singular-value scores on fixed-size quartet flattenings and polynomial quartet assembly give a practical route to unrooted topology under nondegenerate single-tree Markov models. Published methods have tested these scores and assembled full trees without enumerating the ideal generators.",
+   "by": [
+    {
+     "relation": "resolution",
+     "scope": "Resolves the requested practical recovery of topology by assembling local rank tests, the direction suggested in Section 8. It gives polynomial reconstruction for nondegenerate single-tree Markov models, including the Jukes–Cantor and Kimura models, and points to tested finite-data implementations. The result concerns topology recovery. Explicit enumeration of every invariant and topology would entail exponential output, and the rank tests alone do not establish goodness of fit for a specified stochastic model.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Toric Ideals of Phylogenetic Invariants",
+       "url": "https://doi.org/10.1089/cmb.2005.12.204",
+       "authors": "Sturmfels, Sullivant",
+       "year": "2005",
+       "shows": "Frames the complexity question as making reconstruction practical and explicitly suggests assembling trees from local split rank conditions."
+      },
+      {
+       "title": "Tree Construction Using Singular Value Decomposition",
+       "url": "https://doi.org/10.1017/CBO9780511610684.023",
+       "authors": "Eriksson",
+       "year": "2005",
+       "shows": "Builds a tree by joining pairs of leaf blocks using singular-value distances for their splits, bounds the number of decompositions, and illustrates sparse implementation and reconstruction."
+      },
+      {
+       "title": "Parsimony and the rank of a flattening matrix",
+       "url": "https://doi.org/10.1007/s00285-023-01875-y",
+       "authors": "Jandre Snyman, Colin Fox, David Bryant",
+       "year": "2023",
+       "shows": "Gives the exact rank of a marginal flattening on disjoint vertex subsets in terms of their minimum vertex separator under explicit Markov hypotheses. On a quartet this gives rank 4 versus 16 for DNA."
+      },
+      {
+       "title": "Phylogenetic Invariants: From the General Markov to Equivariant Models",
+       "url": "https://doi.org/10.1137/24m1644821",
+       "authors": "Casanellas, Fernández-Sánchez",
+       "year": "2025",
+       "shows": "Relates the ordinary flattening rank test to the Fourier edge minors for Kimura 3-parameter quartets and to the thin-flattening rank tests for equivariant models under the stated marginal rank conditions."
+      },
+      {
+       "title": "Extension Operations on Sets of Leaf-Labeled Trees",
+       "url": "https://doi.org/10.1006/aama.1995.1020",
+       "authors": "David Bryant, Mike Steel",
+       "year": "1995",
+       "shows": "Provides common-leaf quartet conversion to rooted triples and an $O(mn)$ algorithm on $m$ triples and $n$ leaves, with uniqueness when OneTree returns a binary tree."
+      },
+      {
+       "title": "Invariant Versus Classical Quartet Inference When Evolution Is Heterogeneous Across Sites and Lineages",
+       "url": "https://doi.org/10.1093/sysbio/syv086",
+       "authors": "Fernández-Sánchez, Casanellas",
+       "year": "2016",
+       "shows": "Computes quartet weights by singular-value distances after row and column normalization of four-taxon flattenings. Tests the weights on simulations and quartets from an eight-species yeast alignment."
+      },
+      {
+       "title": "Designing Weights for Quartet-Based Methods When Data are Heterogeneous Across Lineages",
+       "url": "https://doi.org/10.1007/s11538-023-01167-y",
+       "authors": "Marta Casanellas, Jesús Fernández-Sánchez, Marina Garrote-López, Marc Sabaté-Vidales",
+       "year": "2023",
+       "shows": "Combines invariant-based quartet weights with full-tree assembly, evaluates the combinations on 12-taxon simulations, and provides software and timings."
+      }
+     ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/sturmfels2005.6-local-rank-reconstruction",
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-03",
+        "note": "Checked the exact separator-rank theorem under conditions (C1)–(C3), including positive internal transitions, the rank-four versus rank-sixteen quartet calculation, and the polynomial assembly from compatible quartet calls. The implementations report empirical quartet scores and reconstructions.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/1152", "https://doi.org/10.1089/cmb.2005.12.204", "https://doi.org/10.1017/CBO9780511610684.023", "https://doi.org/10.1007/s00285-023-01875-y", "https://doi.org/10.1137/24m1644821", "https://doi.org/10.1006/aama.1995.1020", "https://doi.org/10.1093/sysbio/syv086", "https://doi.org/10.1007/s11538-023-01167-y", "https://github.com/vltanh/phylogenetics-open-questions/tree/5c7d32296b8f1167504ef87d2f22f108ba05a229/answers/packages/sturmfels2005.6-local-rank-reconstruction"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "sturmfels2005.7",
@@ -4877,7 +5473,95 @@
    "text": "Find faster numerical methods for computing the least-squares canonical decomposition of a three-way data array.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section I (Introduction), 'Application to Statistics', p. 101"
+   "state": "solved",
+   "at": "Section I (Introduction), 'Application to Statistics', p. 101",
+   "answer": "Published structured damped Gauss–Newton and randomized alternating least-squares methods accelerate the fixed-component three-way fit in documented regimes. Arbitrary exact global fitting can fail to attain its optimum and is NP-hard already at one component when a best fit exists.",
+   "by": [
+    {
+     "relation": "resolution",
+     "scope": "Answers the numerical speed request for the same fixed-R real three-way least-squares objective through structured exact damped updates and cheaper randomized alternating block solves, with benchmarks in order three. The algorithmic speedups concern iterations and given numerical regimes. They do not guarantee a globally optimal fit, and an optimum may fail to exist.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Three-way arrays: rank and uniqueness of trilinear decompositions, with application to arithmetic complexity and statistics",
+       "url": "https://doi.org/10.1016/0024-3795(77)90069-6",
+       "authors": "Kruskal",
+       "year": "1977",
+       "shows": "Defines the triple product and asks for faster numerical fitting at fixed component count R."
+      },
+      {
+       "title": "Low Complexity Damped Gauss–Newton Algorithms for CANDECOMP/PARAFAC",
+       "url": "https://doi.org/10.1137/100808034",
+       "authors": "Anh-Huy Phan, Petr Tichavský, and Andrzej Cichocki",
+       "year": "2013",
+       "shows": "Represents the damped Gauss–Newton system by a block diagonal matrix and a low-rank update. With three modes, the reduced coupled solve has dimension 3R². Reports total-runtime improvements on noisy 100×100×100 tensors."
+      },
+      {
+       "title": "A Practical Randomized CP Tensor Decomposition",
+       "url": "https://doi.org/10.1137/17M1112303",
+       "authors": "Casey Battaglino, Grey Ballard, and Tamara G. Kolda",
+       "year": "2018",
+       "shows": "Accelerates alternating least squares using sampled Khatri–Rao rows and tensor fibers. Analyzes arithmetic per sweep and benchmarks dense third-order arrays."
+      },
+      {
+       "title": "Fast Exact Leverage Score Sampling from Khatri–Rao Products with Applications to Tensor Decomposition",
+       "url": "https://proceedings.neurips.cc/paper_files/paper/2023/file/959f70ee50044bed305e48e3484005a7-Paper-Conference.pdf",
+       "authors": "Vivek Bharadwaj, Osman Asif Malik, Riley Murray, Laura Grigori, Aydın Buluç, and James Demmel",
+       "year": "2023",
+       "shows": "Samples exact leverage probabilities for the ALS design and bounds the original residual of a sketched linear block solve relative to the exact optimum of that block."
+      },
+      {
+       "title": "Tensor Rank and the Ill-Posedness of the Best Low-Rank Approximation Problem",
+       "url": "https://doi.org/10.1137/06066518X",
+       "authors": "Vin de Silva and Lek-Heng Lim",
+       "year": "2008",
+       "shows": "No real 2×2×2 tensor of rank three admits a best rank-two Frobenius approximation. Nonattainment occurs on positive-volume sets in all order-three shapes with each mode dimension at least two."
+      },
+      {
+       "title": "Most Tensor Problems Are NP-Hard",
+       "url": "https://doi.org/10.1145/2512329",
+       "authors": "Christopher J. Hillar and Lek-Heng Lim",
+       "year": "2013",
+       "shows": "Computing a globally best real rank-one Frobenius approximation to a real order-three tensor is NP-hard."
+      }
+     ],
+     "credits": [
+      {
+       "name": "The-Anh Vu-Le",
+       "role": "directed by",
+       "type": "human"
+      }
+     ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/kruskal1977.2-faster-cp",
+     "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-03",
+        "note": "Checked Kruskal’s fixed-component least-squares objective. Phan et al. recover the same damped Gauss–Newton step at fixed damping via a reduced system of size three times the squared component count, and report timings with separately controlled damping. Battaglino et al. sample rows of the Khatri–Rao design and report per-iteration timings with convergence checks disabled. Bharadwaj et al. bound the residual on the original fixed block with high probability. De Silva and Lim establish nonattainment for some rank-two fits; Hillar and Lim establish rank-one computational hardness.",
+        "evidence": ["https://doi.org/10.1016/0024-3795(77)90069-6", "https://library.utia.cas.cz/separaty/2014/SI/tichavsky-0391019.pdf", "https://arxiv.org/abs/1701.06600", "https://proceedings.neurips.cc/paper_files/paper/2023/file/959f70ee50044bed305e48e3484005a7-Paper-Conference.pdf", "https://www.stat.uchicago.edu/~lekheng/work/simax.pdf", "https://doi.org/10.1145/2512329"],
+        "independent": true,
+        "earlier": false
+       }
+      ],
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-03",
+        "note": "Answers the numerical speed request for the same fixed-R real three-way least-squares objective through structured exact damped updates and cheaper randomized alternating block solves, with benchmarks in order three. The algorithmic speedups concern iterations and given numerical regimes. They do not guarantee a globally optimal fit, and an optimum may fail to exist.",
+        "evidence": ["https://doi.org/10.1016/0024-3795(77)90069-6", "https://library.utia.cas.cz/separaty/2014/SI/tichavsky-0391019.pdf", "https://arxiv.org/abs/1701.06600", "https://proceedings.neurips.cc/paper_files/paper/2023/file/959f70ee50044bed305e48e3484005a7-Paper-Conference.pdf", "https://www.stat.uchicago.edu/~lekheng/work/simax.pdf", "https://doi.org/10.1145/2512329"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "kruskal1977.3",
@@ -10924,10 +11608,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "The pinned build and standard-axiom audit passed for 211 declarations including 25 Solution targets. The finite checks also passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/3cad2229f095ea6738e9edb115ae9474415d8af8/answers/packages/xu2023.3-pairwise-logdet-obstruction/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the literal triangle and four-cycle switching paths, pair cancellation, open feasibility and fourth-order separation. The obstruction concerns nonclock fixed-edge displayed-tree mixtures under JC.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/34e894e7ec095e9dfbb87f4168819b5768a3935d/answers/packages/xu2023.3-pairwise-logdet-obstruction", "https://github.com/vltanh/phylogenetics-open-questions/pull/89"],
+        "independent": true,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -10936,6 +11646,16 @@
         "date": "2026-12-02",
         "note": "Compared the cited result with the source question. The collision refutes population identification from pairwise logDet in the nonclock fixed-edge displayed-tree model. Ultrametric coalescent and distance-set models lie outside the construction.",
         "evidence": ["https://doi.org/10.1007/s00285-022-01847-8", "https://github.com/vltanh/phylogenetics-open-questions/blob/a7feb651604540558b4dd6d7400fc920e54912e6/answers/packages/xu2023.3-pairwise-logdet-obstruction/docs/paper.tex", "https://doi.org/10.1016/j.aam.2024.102804", "https://doi.org/10.1007/s00285-022-01734-2"],
+        "independent": true,
+        "earlier": false
+       },
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "The collision refutes population identification from pairwise logDet in the nonclock fixed-edge displayed-tree model. Ultrametric coalescent and distance-set models lie outside the construction.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/34e894e7ec095e9dfbb87f4168819b5768a3935d/answers/packages/xu2023.3-pairwise-logdet-obstruction", "https://github.com/vltanh/phylogenetics-open-questions/pull/89"],
         "independent": true,
         "earlier": false
        }
@@ -11149,10 +11869,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "The pinned Lean build, standard-axiom audit of 98 declarations including 24 Solution targets, and independent finite checks passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/97d000c08078a928c9cc8051ad8916525914471e/answers/packages/xu2023.5-generic-distance-split-realization/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked finite separator identities and the nonzero mean-distance quartet polynomial. The manuscript establishes the generic network application with the specified hybrid-edge lengths and the pointwise two-topology restriction.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/737b1596c8834e0a4121ebb21d89bcc9d0ec8775/answers/packages/xu2023.5-generic-distance-split-realization", "https://github.com/vltanh/phylogenetics-open-questions/pull/49"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -11161,6 +11907,16 @@
         "date": "2026-12-02",
         "note": "Compared the cited result with the source question. This gives a generic realization at any level in the binary case, with pointwise results when each quartet displays at most two topologies. The unrestricted conjecture includes exceptional parameter points and nonbinary networks.",
         "evidence": ["https://doi.org/10.1007/s00285-022-01847-8", "https://github.com/vltanh/phylogenetics-open-questions/blob/a7feb651604540558b4dd6d7400fc920e54912e6/answers/packages/xu2023.5-generic-distance-split-realization/docs/paper.tex", "https://doi.org/10.1016/j.aam.2024.102804"],
+        "independent": false,
+        "earlier": false
+       },
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "This gives a generic realization at any level in the binary case, with pointwise results when each quartet displays at most two topologies. The unrestricted conjecture includes exceptional parameter points and nonbinary networks.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/737b1596c8834e0a4121ebb21d89bcc9d0ec8775/answers/packages/xu2023.5-generic-distance-split-realization", "https://github.com/vltanh/phylogenetics-open-questions/pull/49"],
         "independent": false,
         "earlier": false
        }
@@ -12197,11 +12953,59 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-03",
+          "note": "All 12 original theorem statements match after normalizing operator spacing and renaming one reserved binder. The Lean statements use the explicit CFN moment map and the necessary ultrametric condition for arbitrary competing clock roots. The probability interpretation and published six-taxon reduction are cited background.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/4d3f841d1d6a4c52f24e40b91ad596f8120ac461/matsen2008.4-clock-mixture-certificate/lean", "https://github.com/vltanh/phylogenetics-open-questions/tree/2e1bab4a87cbe8eae0b129d32c5c1f4b9c18f75b/answers/packages/matsen2008.4-clock-mixture-certificate/lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-03",
+          "note": "The pinned Lean build and transitive axiom check passed across 158 declarations. Lean, NanoDa and verified con-ron accepted all 12 targets. Independent exact tests included 507 competing mixtures, 120 central-root mixtures and 2,048 perturbation corners.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/2e1bab4a87cbe8eae0b129d32c5c1f4b9c18f75b/answers/packages/matsen2008.4-clock-mixture-certificate/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-03",
+        "note": "Checked the pairing in Figure 1 and the conditional reduction in Theorem 28. The common split gives the even-moment factorization. Ultrametric pair similarities force the peak types, and the quartet identities rule out the crossed matching. The perturbation claim uses strict inequalities. The source family has central-edge roots.",
+        "evidence": ["https://doi.org/10.1007/s11538-007-9293-y", "https://github.com/vltanh/phylogenetics-open-questions/tree/2e1bab4a87cbe8eae0b129d32c5c1f4b9c18f75b/answers/packages/matsen2008.4-clock-mixture-certificate"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-03",
+        "note": "The crossed competitor can use arbitrary clock roots. The guarantee leaves other source roots, within-class rate mixtures and general reversible substitution models open.",
+        "evidence": ["https://doi.org/10.1007/s11538-007-9293-y", "https://github.com/vltanh/phylogenetics-open-questions/tree/4d3f841d1d6a4c52f24e40b91ad596f8120ac461/matsen2008.4-clock-mixture-certificate"],
+        "independent": false,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -12379,7 +13183,7 @@
    "by": [
     {
      "relation": "resolution",
-     "scope": "An unequal-frequency model supplies the requested example beyond Jukes–Cantor. The two fitted trees use contracted edges, and the equality extends to the polynomial varieties by density.",
+     "scope": "An unequal-frequency F81 model supplies the requested example beyond Jukes–Cantor. The two fitted trees use contracted edges. Taking Zariski closures gives containment of the corresponding model varieties.",
      "publication": "draft",
      "check": "checked",
      "works": [
@@ -12427,11 +13231,59 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-02",
+          "note": "The thirteen original targets cover the finite five-mass algebra, emission injectivity, local fibre and finite attachment. The manuscript gives the quartet-topology construction, the continuous-time model interpretation and the variety argument. Information-losing attachments can enlarge the local fibre.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/04445ff5e916acb160c026ae62bf8640441a6a29/answers/packages/allman2011-mixtures.4-equal-input-contractions", "https://github.com/vltanh/phylogenetics-open-questions/tree/04445ff5e916acb160c026ae62bf8640441a6a29/answers/packages/allman2011-mixtures.4-equal-input-contractions/lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "The pinned Lean build and standard-axiom audit passed for 122 declarations including all 13 Solution targets. The independent finite and source checks passed. Lean, NanoDa and verified con-ron accepted the targets through Comparator.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/04445ff5e916acb160c026ae62bf8640441a6a29/answers/packages/allman2011-mixtures.4-equal-input-contractions/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the two-contraction mixture, exact admissible intervals and inverse, emission injectivity for the stated positive frequencies, and identical conditional attachments. Unequal-frequency F81 answers the source's existential question. Taking Zariski closures gives containment of the model varieties.",
+        "evidence": ["https://doi.org/10.1109/TCBB.2010.79", "https://github.com/vltanh/phylogenetics-open-questions/tree/04445ff5e916acb160c026ae62bf8640441a6a29/answers/packages/allman2011-mixtures.4-equal-input-contractions"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "An unequal-frequency F81 model supplies the requested example beyond Jukes–Cantor. The two fitted trees use contracted edges. Taking Zariski closures gives containment of the corresponding model varieties.",
+        "evidence": ["https://doi.org/10.1109/TCBB.2010.79", "https://github.com/vltanh/phylogenetics-open-questions/tree/04445ff5e916acb160c026ae62bf8640441a6a29/answers/packages/allman2011-mixtures.4-equal-input-contractions"],
+        "independent": false,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -12440,7 +13292,7 @@
         "note": "Compared the cited result with the source question. An unequal-frequency model supplies the requested example beyond Jukes–Cantor. The two fitted trees use contracted edges, and the equality extends to the polynomial varieties by density.",
         "evidence": ["https://doi.org/10.1109/TCBB.2010.79", "https://github.com/vltanh/phylogenetics-open-questions/blob/5ddf13e16ccc8c2f23bb2d396c410b3ef8f3a940/answers/packages/allman2011-mixtures.4-equal-input-contractions/docs/paper.tex", "https://doi.org/10.1093/sysbio/sys064", "https://doi.org/10.1007/s00285-016-1055-8"],
         "independent": false,
-        "earlier": false
+        "earlier": true
        }
       ]
      }

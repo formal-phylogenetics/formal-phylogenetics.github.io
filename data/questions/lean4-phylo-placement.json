@@ -237,7 +237,61 @@
    "text": "Build on pplacer to extend the utility of phylogenetic placement, in particular by automating the selection of appropriate reference sequences and the assignment of taxonomic names from placements (of which only a preliminary version exists).",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Conclusions, pp. 11–12"
+   "state": "solved",
+   "at": "Conclusions, p. 12",
+   "answer": "PhyloSift automates marker-reference pruning and translates pplacer placements into taxonomic mass using an existing taxonomy. The pplacer suite also supports exact fixed-size ADCL selection on a given tree and placement-based classification on a rooted, labeled reference. TIPP reports per-query taxonomic names at supported ranks.",
+   "by": [
+    {
+     "relation": "resolution",
+     "scope": "The conclusion of the source proposes automating reference choice and naming from placements. PhyloSift supplies both stages in one pplacer workflow for marker genes, reporting taxonomic mass over samples. TIPP shows a pplacer-based per-query assignment with support thresholds. Pplacer’s own guppy classify maps each placement to the least common taxonomic ancestor of the leaves in its smallest containing clade on a rooted, labeled reference. Together these methods cover reference choice using a stated criterion and assignment using supplied names. ADCL optimality is for the chosen budget, tree and demand measure. The methods require a candidate collection and an existing taxonomy. Limited support can yield coarser assignments or leave a query unclassified.",
+     "publication": "published",
+     "check": "checked",
+     "works": [
+      {
+       "title": "PhyloSift: Phylogenetic Analysis of Genomes and Metagenomes",
+       "url": "https://doi.org/10.7717/peerj.243",
+       "authors": "Darling et al.",
+       "year": "2014",
+       "shows": "PhyloSift automatically recruits and aligns homologs from newly sequenced genomes, infers marker-gene reference trees, and prunes nearly redundant leaves to favor phylogenetic diversity subject to a minimum pair distance, by default 0.01 substitutions/site for the placement reference. This is a separate step from selecting representatives for the initial similarity search. For each gene-tree edge, it identifies the closest NCBI taxonomy splits in Hamming distance over shared leaves. It apportions each read’s pplacer placement weight equally across equally close taxonomic locations, treats highly ambiguous edge mappings as unclassifiable, and sums the resulting taxonomic mass across reads and markers."
+      },
+      {
+       "title": "Minimizing the Average Distance to a Closest Leaf in a Phylogenetic Tree",
+       "url": "https://doi.org/10.1093/sysbio/syt044",
+       "authors": "Matsen, Gallagher, McCoy",
+       "year": "2013",
+       "shows": "Given a branch-length tree $T$ with $n$ candidate leaves and a chosen budget $0<k<n$, the exact algorithm chooses $k$ leaves $X$ minimizing $\\int_T \\min_{\\ell\\in X} d_T(x,\\ell)\\,d\\mu(x)$. The demand mass $\\mu$ can be uniform on candidate leaves or derived from placement locations and their weights. The authors implemented these choices in the pplacer suite’s rppr min_adcl_tree and rppr min_adcl commands. The published implementation uses floating-point comparisons."
+      },
+      {
+       "title": "TIPP: Taxonomic Identification and Phylogenetic Profiling",
+       "url": "https://doi.org/10.1093/bioinformatics/btu721",
+       "authors": "Nguyen et al.",
+       "year": "2014",
+       "shows": "For each query assigned to a marker, TIPP combines pplacer likelihood weight ratios across alternative supported alignments to a supplied taxonomy-constrained reference. Each taxon receives the summed weight on and below its incoming edge. TIPP reports names supported at its threshold, by default 0.95, and can abstain at finer ranks."
+      },
+      {
+       "title": "TIPP2: Metagenomic Taxonomic Profiling Using Phylogenetic Markers",
+       "url": "https://doi.org/10.1093/bioinformatics/btab023",
+       "authors": "Shah et al.",
+       "year": "2021",
+       "shows": "TIPP2 retains the placement-based classification stage and constructs a larger marker reference package using marker retrievability, length filtering and selection of one or two genomes per genus, then fits taxonomy-constrained marker trees."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-03",
+        "note": "Checked the pplacer conclusion, PhyloSift’s marker pruning and Hamming split map, and TIPP’s alignment-weighted placement support. The closest-leaf algorithm has a separate demand-weighted objective on a fixed input tree. Taxonomic output uses existing labels and the method’s support rules.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/1170", "https://doi.org/10.1186/1471-2105-11-538", "https://doi.org/10.7717/peerj.243", "https://doi.org/10.1093/sysbio/syt044", "https://doi.org/10.1093/bioinformatics/btu721", "https://doi.org/10.1093/bioinformatics/btab023", "https://matsen.github.io/pplacer/generated_rst/rppr_min_adcl.html", "https://matsen.github.io/pplacer/generated_rst/rppr_min_adcl_tree.html", "https://matsen.github.io/pplacer/generated_rst/guppy_classify.html", "https://github.com/vltanh/phylogenetics-open-questions/blob/ba8cc11d962c10ab0d192cacf5f7e4f307802da6/answers/literature--pplacer.2-reference-selection-classification.json"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
+    }
+   ]
   }
  ],
  "lean4-phylo-placement/epa": [
@@ -246,7 +300,68 @@
    "text": "Align query sequences to the reference alignment as part of placement: ideally place and align each query simultaneously to its insertion edge, via a tree-dependent alignment procedure for short reads closely integrated with the placement process.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Conclusion, p. 301"
+   "state": "solved",
+   "at": "Conclusion, p. 301",
+   "answer": "PaPaRa scores alignments separately for each insertion edge and traces the winning alignment. PAGAN2 implements placement driven by candidate-specific graph alignments and can return both the grafted tree and the extended alignment.",
+   "by": [
+    {
+     "relation": "resolution",
+     "scope": "Resolves the operational request on p. 301 for a tree-dependent procedure that integrates unaligned short-read placement and alignment to the insertion edge. PaPaRa gives the edge-conditioned score and traceback. PAGAN2 also outputs the grafted tree and the extended alignment, and the graft above a selected nonroot node names its insertion edge. These methods use their own alignment-derived criteria with a given reference scaffold. An exact joint optimizer of EPA likelihood over alignments and continuous attachment parameters is a separate objective.",
+     "publication": "published",
+     "check": "checked",
+     "works": [
+      {
+       "title": "Performance, Accuracy, and Web Server for Evolutionary Placement of Short Sequence Reads under Maximum Likelihood",
+       "url": "https://doi.org/10.1093/sysbio/syr010",
+       "authors": "Berger, Krompass, Stamatakis",
+       "year": "2011",
+       "shows": "Poses joint or closely integrated tree-dependent alignment and edge placement for an unaligned short read given a reference alignment and tree. The EPA experiments themselves supply an alignment before evaluating insertion edges."
+      },
+      {
+       "title": "Aligning Short Reads to Reference Alignments and Trees",
+       "url": "https://doi.org/10.1093/bioinformatics/btr320",
+       "authors": "Berger, Stamatakis",
+       "year": "2011",
+       "shows": "Computes one alignment-optimum score per reference edge and traces the alignment for the winning edge. Minimizing the score first within each edge and then across edges optimizes its own score over edge and alignment together. The performance experiment forwards the selected alignment to a separate EPA calculation."
+      },
+      {
+       "title": "Accurate Extension of Multiple Sequence Alignments Using a Phylogeny-Aware Graph Algorithm",
+       "url": "https://doi.org/10.1093/bioinformatics/bts198",
+       "authors": "Löytynoja, Vilella, Goldman",
+       "year": "2012",
+       "shows": "Builds ancestral sequence graphs from the input reference alignment and tree, selects targets for new queries, and reinserts the extended subtrees into the alignment tree while preserving reference homology. The published free experiment uses an Exonerate target heuristic. The pinned PAGAN2 source gives an additional native graph-scoring mode and the parent-edge graft."
+      },
+      {
+       "title": "HmmUFOtu: An HMM and Phylogenetic Placement Based Ultra-Fast Taxonomic Assignment and OTU Picking Tool for Microbiome Amplicon Sequencing Studies",
+       "url": "https://doi.org/10.1186/s13059-018-1450-0",
+       "authors": "Zheng et al.",
+       "year": "2018",
+       "shows": "Fits a query alignment to the reference MSA profile before the SEP stage uses that alignment to seed and optimize placements. Branch optimization concerns the attachment and branch parameters of the already aligned read."
+      },
+      {
+       "title": "EPA-ng: Massively Parallel Evolutionary Placement of Genetic Sequences",
+       "url": "https://doi.org/10.1093/sysbio/syy054",
+       "authors": "Barbera et al.",
+       "year": "2019",
+       "shows": "Its input includes aligned query sequences. The neotrop benchmark aligns the queries to the reference MSA in a separate PaPaRa step, then EPA-ng ranks branches using those alignments."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-03",
+        "note": "Checked PaPaRa’s edgewise alignment recurrence and the winning-edge traceback. In the pinned PAGAN2 native code, each candidate gets a temporary query alignment and normalized match score, and an accepted nonroot graft retains the reference topology. EPA-ng and HMMUFOTU use a previously fitted alignment for their placement step.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/1159", "https://doi.org/10.1093/sysbio/syr010", "https://doi.org/10.1093/bioinformatics/btr320", "https://doi.org/10.1093/bioinformatics/bts198", "https://doi.org/10.1186/s13059-018-1450-0", "https://doi.org/10.1093/sysbio/syy054", "https://github.com/ariloytynoja/pagan2-msa/blob/6fb25bab860b1e526a0a3867483df5931b1ce7cb/src/main/reads_aligner.cpp#L3522-L3603", "https://github.com/ariloytynoja/pagan2-msa/blob/6fb25bab860b1e526a0a3867483df5931b1ce7cb/src/main/reads_aligner.cpp#L711-L875", "https://github.com/sim82/papara_nt/blob/242b717d5e64ff5614dd3f365bcbd809f3d991af/papara.cpp#L1219-L1253", "https://github.com/vltanh/phylogenetics-open-questions/blob/5b1e39b3417ccfe987db63c69da826dd14b16f0f/answers/literature--epa.1-edge-conditioned-alignment.json"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "epa.2",
@@ -654,10 +769,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "The pinned build and standard-axiom audit passed for 152 declarations including 15 Solution targets. The finite checks also passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/bb413d6c72ced1ab2072b0d7509ec8b09708bc94/answers/packages/matsen2013-closest-leaf.3-ultrametric-pam/arbitrary-exchange-traps/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the explicit weighted-star cost and all smaller exchange gaps. The constructed unique optimum requires changing every selected leaf. General trap classification remains open.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/20dc9f335d90106b7f3d4d51264406722a9388ca/answers/packages/matsen2013-closest-leaf.3-ultrametric-pam/arbitrary-exchange-traps", "https://github.com/vltanh/phylogenetics-open-questions/pull/71"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -666,6 +807,16 @@
         "date": "2026-12-02",
         "note": "Compared the cited result with the source question. The improving selection is the unique global optimum. The construction shows a sharp exchange-size obstruction for weighted nonclock stars. It leaves the classification of traps on general trees open.",
         "evidence": ["https://doi.org/10.1093/sysbio/syt044", "https://github.com/vltanh/phylogenetics-open-questions/blob/bd683ddd51611963de553050ff934d752fa71c4e/answers/packages/matsen2013-closest-leaf.3-ultrametric-pam/arbitrary-exchange-traps/docs/paper.tex"],
+        "independent": false,
+        "earlier": false
+       },
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "The improving selection is the unique global optimum. The construction shows a sharp exchange-size obstruction for weighted nonclock stars. It leaves the classification of traps on general trees open.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/20dc9f335d90106b7f3d4d51264406722a9388ca/answers/packages/matsen2013-closest-leaf.3-ultrametric-pam/arbitrary-exchange-traps", "https://github.com/vltanh/phylogenetics-open-questions/pull/71"],
         "independent": false,
         "earlier": false
        }
@@ -1001,11 +1152,59 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-03",
+          "note": "The 24 original theorem signatures are preserved. The formalization proves uniqueness for the stated distinct reference radii and constructs positive-length collisions for common radii. The six-reference theorem is a uniqueness result. The exact interpolation prototype uses k+1 reference distances.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/73d539e9bb422c859bfb84a1abb7e7bc55ad4976/answers/packages/misa.7-hidden-cherry-identifiability", "https://github.com/vltanh/phylogenetics-open-questions/tree/73d539e9bb422c859bfb84a1abb7e7bc55ad4976/answers/packages/misa.7-hidden-cherry-identifiability/lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-03",
+          "note": "The pinned build and enforcing axiom audit passed from the rebuilt source archive, covering 105 declarations. Lean, NanoDa and verified con-ron accepted all 24 original targets. All 414 independent numerical and algebraic checks passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/73d539e9bb422c859bfb84a1abb7e7bc55ad4976/answers/packages/misa.7-hidden-cherry-identifiability/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-03",
+        "note": "Checked the attenuation substitution in the source’s equation (4), the pendant product and stem inverse, and the Rolle induction for six nonnegative slopes. The equal-radius counterexample retains the constituent mutual distance and satisfies the source’s divergence bound. The proof concerns a known attachment point.",
+        "evidence": ["https://doi.org/10.1093/bioinformatics/btaa489", "https://github.com/vltanh/phylogenetics-open-questions/tree/73d539e9bb422c859bfb84a1abb7e7bc55ad4976/answers/packages/misa.7-hidden-cherry-identifiability"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-03",
+        "note": "The uniqueness theorem assumes a two-constituent hidden cherry with a known attachment point and distinct reference distances from that point. The equal-radius examples rule out a guarantee based on reference count alone. General placements and unknown attachment points remain open.",
+        "evidence": ["https://doi.org/10.1093/bioinformatics/btaa489", "https://github.com/vltanh/phylogenetics-open-questions/tree/73d539e9bb422c859bfb84a1abb7e7bc55ad4976/answers/packages/misa.7-hidden-cherry-identifiability"],
+        "independent": false,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -1682,7 +1881,54 @@
    "text": "Parallelize the steps of RAPPAS, whose implementation is single-threaded, to obtain even faster placements.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 4.1 (Advantages of alignment-free placements), p. 3310"
+   "state": "solved",
+   "at": "Section 4.1 (Advantages of alignment-free placements), p. 3310",
+   "answer": "The official successor EPIK places independent queries in parallel over a shared phylo-k-mer database, with benchmarked scaling through 16 threads. IPK builds the database separately. The original Java release’s thread option applies to ancestral reconstruction during preprocessing.",
+   "by": [
+    {
+     "relation": "resolution",
+     "scope": "The published successor supplies the proposed parallel alignment-free placement on a fixed reference. It requires an IPK-format database and an OpenMP build, and can use the unfiltered database. Rounding and optional database filtering can affect the results relative to the Java predecessor. The deployment is multithreaded query scoring. Legacy Java placement and the IPK v0.5.1 branch-enumeration loop are serial, while their RAxML-NG ancestral reconstruction can use multiple threads. Parallel scaling numbers concern placement after loading and the separate single-thread timing comparison concerns placement after database construction.",
+     "publication": "published",
+     "check": "checked",
+     "works": [
+      {
+       "title": "EPIK: Precise and Scalable Evolutionary Placement with Informative k-Mers",
+       "url": "https://doi.org/10.1093/bioinformatics/btad692",
+       "authors": "Romashchenko et al.",
+       "year": "2023",
+       "shows": "With a fixed index, each query scores branches by summing its phylo-k-mer log scores with a threshold floor. Supplementary §S4 assigns disjoint sets of queries in a batch to workers with private scoring arrays and a shared read-only database. Source v0.2.0 schedules distinct sequences dynamically with OpenMP and writes the completed batch to jplace sequentially. On three datasets, Fig. S2 reports good-to-moderate strong scaling through 16 threads on 100,000 queries and good weak scaling through 16 at 10,000 queries per thread. These comparisons with EPA-ng exclude EPIK database loading. Section 4.1 reports small rounding differences between unfiltered EPIK and RAPPAS."
+      },
+      {
+       "title": "EPIK: Precise and Scalable Evolutionary Placement with Informative k-Mers",
+       "url": "https://doi.org/10.1093/bioinformatics/btad692",
+       "authors": "Romashchenko et al.",
+       "year": "2023",
+       "shows": "In separate single-thread runs, EPIK placed ten million queries against D652 in 29 minutes versus 6 hours 49 minutes for RAPPAS, excluding database construction. IPK accelerates database construction by using a divide-and-conquer enumeration algorithm and supports in-memory and on-disk indexing. The single-thread comparisons measure changes in implementation and algorithms, with the database needed by each placer already built."
+      },
+      {
+       "title": "Rapid Alignment-Free Phylogenetic Identification of Metagenomic Sequences",
+       "url": "https://doi.org/10.1093/bioinformatics/btz068",
+       "authors": "Linard, Swenson, Pardi",
+       "year": "2019",
+       "shows": "RAPPAS separates reference preprocessing from query placement and uses the query’s weighted phylo-k-mer votes against its fixed database to rank edges. Section 4.1 proposes parallelization for faster placement. The last tagged Java release v1.22 still iterates serially over queries. Its build-phase threads option configures RAxML-NG ancestral reconstruction, and the maintainers direct users to EPIK for the successor workflow."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-03",
+        "note": "Checked EPIK’s pinned OpenMP query loop, private arrays, shared read-only index, and sequential batch output. Figure S2 gives strong and weak scaling through 16 threads; its original single-thread comparison and IPK database construction measure separate work.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/1183", "https://doi.org/10.1093/bioinformatics/btz068", "https://doi.org/10.1093/bioinformatics/btad692", "https://pmc-oa-opendata.s3.amazonaws.com/PMC10701097.1/btad692_supplementary_data.pdf", "https://github.com/phylo42/EPIK/blob/a63077805f50cbccae51770142b6b6549b81a43a/epik/src/epik/place.cpp#L201-L267", "https://github.com/phylo42/EPIK/blob/a63077805f50cbccae51770142b6b6549b81a43a/epik/src/epik/place.cpp#L320-L339", "https://github.com/phylo42/EPIK/blob/a63077805f50cbccae51770142b6b6549b81a43a/epik/src/epik/main.cpp#L263-L294", "https://github.com/phylo42/IPK/blob/588ed02b4e4c13d5637a247b20db680cf300c83e/ipk/src/db_builder.cpp#L600-L620", "https://github.com/phylo42/IPK/blob/588ed02b4e4c13d5637a247b20db680cf300c83e/ipk/src/ar.cpp#L660-L674", "https://github.com/phylo42/RAPPAS/blob/a4386853c63a798b5cbf66800a8a47b86d4bfbba/README.md", "https://github.com/phylo42/RAPPAS/blob/a4386853c63a798b5cbf66800a8a47b86d4bfbba/src/core/algos/PlacementProcess.java#L559-L590", "https://github.com/vltanh/phylogenetics-open-questions/blob/c69a77518b9cae0b2754231ae6728a74b85aa438/answers/literature--rappas.1-parallel-phylo-kmers.json"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "rappas.2",
@@ -3315,11 +3561,47 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "The pinned build and standard-axiom audit passed for 196 declarations including 15 Solution targets. The finite checks also passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/bb413d6c72ced1ab2072b0d7509ec8b09708bc94/answers/packages/evans2012.1-conditional-kr-normalization/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the balanced pooled cut score, sharp normalization, budget convolution and integral gap construction. The fixed observed finite pool governs the normalization.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/20dc9f335d90106b7f3d4d51264406722a9388ca/answers/packages/evans2012.1-conditional-kr-normalization", "https://github.com/vltanh/phylogenetics-open-questions/pull/70"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "The denominator has an exact finite-pool interpretation. A common biological interpretation across different pools and trees remains open.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/20dc9f335d90106b7f3d4d51264406722a9388ca/answers/packages/evans2012.1-conditional-kr-normalization", "https://github.com/vltanh/phylogenetics-open-questions/pull/70"],
+        "independent": false,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -3643,10 +3925,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "The pinned build and standard-axiom audit passed for 173 declarations including 21 Solution targets. The finite checks also passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/bb413d6c72ced1ab2072b0d7509ec8b09708bc94/answers/packages/zhang2013.4-ptp-optimization/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the actual binary cut witnesses, countwise extrema by monotone merge, same-rate domination and exact work count. The objective is the original fixed-tree, two-rate PTP model.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/20dc9f335d90106b7f3d4d51264406722a9388ca/answers/packages/zhang2013.4-ptp-optimization", "https://github.com/vltanh/phylogenetics-open-questions/pull/64"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -3655,6 +3963,16 @@
         "date": "2026-12-02",
         "note": "Compared the cited result with the source question. This exactly optimizes the original two-global-rate PTP objective on a fixed rooted binary tree. The endpoint summary does not determine the objective for multiple separately fitted coalescent rates, and the result does not address GMYC.",
         "evidence": ["https://doi.org/10.1093/bioinformatics/btt499", "https://github.com/vltanh/phylogenetics-open-questions/blob/a96ad2adf6736caa072cc7a902d21fe8d337c077/answers/packages/zhang2013.4-ptp-optimization/docs/paper.tex"],
+        "independent": false,
+        "earlier": false
+       },
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "This exactly optimizes the original two-global-rate PTP objective on a fixed rooted binary tree. The endpoint summary does not determine the objective for multiple separately fitted coalescent rates, and the result does not address GMYC.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/20dc9f335d90106b7f3d4d51264406722a9388ca/answers/packages/zhang2013.4-ptp-optimization", "https://github.com/vltanh/phylogenetics-open-questions/pull/64"],
         "independent": false,
         "earlier": false
        }
@@ -3871,10 +4189,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "The pinned build and standard-axiom audit passed for 89 declarations including 10 Solution targets. The finite checks also passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/4065b571b81c64e8b854ea3178dc7deb24bbbc5f/answers/packages/mccoy2013.1-bwpd-rarefaction/covariance/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the labelled-subset bijection, disjoint and nested hypergeometric moments, edge-sum covariance and conditional Chebyshev bound for fixed observed placements sampled without replacement.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/e50ea8208e3fc111dbd3d0e82224837210e700cc/answers/packages/mccoy2013.1-bwpd-rarefaction/covariance", "https://github.com/vltanh/phylogenetics-open-questions/pull/62"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -3883,6 +4227,16 @@
         "date": "2026-12-02",
         "note": "Compared the cited result with the source question. Choosing descendant-side cuts of a rooted reference tree gives the required laminar family. The direct calculation takes $O(E^2m^2)$ arithmetic operations for $E$ edges and depth $m$ once cut sizes are known. It concerns conditional sampling variation.",
         "evidence": ["https://doi.org/10.7717/peerj.157", "https://github.com/vltanh/phylogenetics-open-questions/blob/bd683ddd51611963de553050ff934d752fa71c4e/answers/packages/mccoy2013.1-bwpd-rarefaction/covariance/docs/paper.tex", "https://matsen.fredhutch.org/papers/mccoy2013abundance.pdf#page=8", "https://doi.org/10.1111/2041-210X.12042"],
+        "independent": false,
+        "earlier": false
+       },
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Choosing descendant-side cuts of a rooted reference tree gives the required laminar family. The direct calculation takes $O(E^2m^2)$ arithmetic operations for $E$ edges and depth $m$ once cut sizes are known. It concerns conditional sampling variation.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/e50ea8208e3fc111dbd3d0e82224837210e700cc/answers/packages/mccoy2013.1-bwpd-rarefaction/covariance", "https://github.com/vltanh/phylogenetics-open-questions/pull/62"],
         "independent": false,
         "earlier": false
        }
@@ -3929,10 +4283,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "The pinned build and standard-axiom audit passed for 154 declarations including 22 Solution targets. The finite checks also passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/bb413d6c72ced1ab2072b0d7509ec8b09708bc94/answers/packages/mccoy2013.1-bwpd-rarefaction/variants/pr-67/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the labelled three-cell partition, double covariance and variance sums and telescoping balance tails. The finite population and observed placements are fixed.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/20dc9f335d90106b7f3d4d51264406722a9388ca/answers/packages/mccoy2013.1-bwpd-rarefaction/variants/pr-67", "https://github.com/vltanh/phylogenetics-open-questions/pull/67"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -3941,6 +4321,16 @@
         "date": "2026-12-02",
         "note": "Compared the cited result with the source question. The extra results apply to arbitrary edge scores on laminar split families and to the occupied-edge convention at exponent zero. They extend fixed-population rarefaction calculations. Uncertain placements and nonlinear whole-tree transforms are outside this scope.",
         "evidence": ["https://doi.org/10.7717/peerj.157", "https://github.com/vltanh/phylogenetics-open-questions/blob/bd683ddd51611963de553050ff934d752fa71c4e/answers/packages/mccoy2013.1-bwpd-rarefaction/variants/pr-67/docs/paper.tex", "https://matsen.fredhutch.org/papers/mccoy2013abundance.pdf#page=8", "https://doi.org/10.1111/2041-210X.12042"],
+        "independent": false,
+        "earlier": false
+       },
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "The extra results apply to arbitrary edge scores on laminar split families and to the occupied-edge convention at exponent zero. They extend fixed-population rarefaction calculations. Uncertain placements and nonlinear whole-tree transforms are outside this scope.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/20dc9f335d90106b7f3d4d51264406722a9388ca/answers/packages/mccoy2013.1-bwpd-rarefaction/variants/pr-67", "https://github.com/vltanh/phylogenetics-open-questions/pull/67"],
         "independent": false,
         "earlier": false
        }
@@ -4061,10 +4451,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "The pinned Lean build and standard-axiom audit passed for 175 declarations, including 17 Solution targets. The finite checks passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/dacfae4d36a39b5540939e0531d0b4cf3cb35258/answers/packages/nipperess2013.1-nonlinear-hill-rarefaction/variants/nipperess2013.1-nonlinear-rarefaction/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the actual fixed-size subset convolution, deterministic clock-tree normalization, product moment recurrence and Jensen equality exactly when sample entropy is constant. The result concerns realized order-one rarefaction on clock trees.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/dacfae4d36a39b5540939e0531d0b4cf3cb35258/answers/packages/nipperess2013.1-nonlinear-hill-rarefaction/variants/nipperess2013.1-nonlinear-rarefaction", "https://github.com/vltanh/phylogenetics-open-questions/pull/138"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -4073,6 +4489,16 @@
         "date": "2026-12-02",
         "note": "Compared the cited result with the source question. This proof gives the exact order-one mean and variance under the fixed clock normalization. Order two and the sample-dependent nonclock normalization are treated separately.",
         "evidence": ["https://doi.org/10.1111/2041-210X.12042", "https://github.com/vltanh/phylogenetics-open-questions/blob/556a90e5c3f0292450ae8d863c41bd2af7bd8216/answers/packages/nipperess2013.1-nonlinear-hill-rarefaction/variants/nipperess2013.1-nonlinear-rarefaction/docs/paper.tex", "https://github.com/vltanh/phylogenetics-open-questions/blob/556a90e5c3f0292450ae8d863c41bd2af7bd8216/answers/packages/nipperess2013.1-nonlinear-hill-rarefaction/variants/nipperess2013.1-nonlinear-rarefaction/checks/verify.py"],
+        "independent": false,
+        "earlier": false
+       },
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "This proof gives the exact order-one mean and variance under the fixed clock normalization. Order two and the sample-dependent nonclock normalization are treated separately.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/dacfae4d36a39b5540939e0531d0b4cf3cb35258/answers/packages/nipperess2013.1-nonlinear-hill-rarefaction/variants/nipperess2013.1-nonlinear-rarefaction", "https://github.com/vltanh/phylogenetics-open-questions/pull/138"],
         "independent": false,
         "earlier": false
        }
@@ -4124,11 +4550,59 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-03",
+          "note": "All 40 original target signatures and the pinned Comparator configuration are preserved. The proofs cover the subset transform, the packed score and the mass-conditioned formulas for orders one and two. The operation budget uses a recurrence in real arithmetic. The order-one Python results use floating-point evaluation.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/7ebf920fd57f3a654a84d8c32ac27e19538e2424/answers/packages/nipperess2013.1-nonlinear-hill-rarefaction", "https://github.com/vltanh/phylogenetics-open-questions/tree/7ebf920fd57f3a654a84d8c32ac27e19538e2424/answers/packages/nipperess2013.1-nonlinear-hill-rarefaction/lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-03",
+          "note": "The pinned Lean build and enforcing axiom audit passed from a clean export of the committed proof, covering 300 declarations. Lean, NanoDa and verified con-ron accepted all 40 original Comparator targets. The 216 clock cases, 341 additional packed or conditioned cases and the large-count overflow regression passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/7ebf920fd57f3a654a84d8c32ac27e19538e2424/answers/packages/nipperess2013.1-nonlinear-hill-rarefaction/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-03",
+        "note": "Checked Chao, Chiu and Jost’s mean branch-length normalization and Nipperess and Matsen’s rarefaction question. The convolution counts labelled subsets, the integer packing recovers sample mass and squared-count score, and conditioning on sample mass yields the order-one moments under the stated positive-path assumptions. The direct mean differs from transforming the expected collision score even for counts two and one.",
+        "evidence": ["https://doi.org/10.1111/2041-210X.12042", "https://doi.org/10.1098/rstb.2010.0272", "https://github.com/vltanh/phylogenetics-open-questions/tree/7ebf920fd57f3a654a84d8c32ac27e19538e2424/answers/packages/nipperess2013.1-nonlinear-hill-rarefaction"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-03",
+        "note": "This addresses the two nonlinear orders singled out in the question, with a rational-length condition in the nonclock algorithms. Results for the larger family of abundance-sensitive PD indices remain open here.",
+        "evidence": ["https://doi.org/10.1111/2041-210X.12042", "https://github.com/vltanh/phylogenetics-open-questions/tree/7ebf920fd57f3a654a84d8c32ac27e19538e2424/answers/packages/nipperess2013.1-nonlinear-hill-rarefaction"],
+        "independent": false,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -4222,11 +4696,59 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-03",
+          "note": "All 20 original targets retain uniform finite-subset sampling, the two exact inverses, the positive lower-bound instances for fixed observations, and the arbitrary-size rooted shape ambiguity. The shape proofs use actual descendant cut sets. Arithmetic costs and finite enumeration are manuscript or executable-check results.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/e0945dc49fc52d8d9de096b1c730f7d8a2d6e0ca/answers/packages/nipperess2013.2-rarefaction-spectrum", "https://github.com/vltanh/phylogenetics-open-questions/tree/e0945dc49fc52d8d9de096b1c730f7d8a2d6e0ca/answers/packages/nipperess2013.2-rarefaction-spectrum/lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-03",
+          "note": "The pinned build and axiom audit passed from the rebuilt source archive. The audit checked 288 local declarations. Lean, NanoDa and verified con-ron accepted all 20 original Comparator targets. The 2,117 exact finite comparisons also passed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/e0945dc49fc52d8d9de096b1c730f7d8a2d6e0ca/answers/packages/nipperess2013.2-rarefaction-spectrum/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-03",
+        "note": "Checked the marked-tree snip formulas, inactive cuts and balanced splits against the primary source. Binomial deficits at descending large sample depths give a triangular inverse, with total observed length supplying the last unrooted coefficient. A positive nullspace perturbation is realized on a marked path. The rooted shape witnesses agree on both mean curves and do not settle variance or approximate inversion.",
+        "evidence": ["https://doi.org/10.1111/2041-210X.12042", "https://doi.org/10.1111/2041-210X.12247", "https://github.com/vltanh/phylogenetics-open-questions/tree/e0945dc49fc52d8d9de096b1c730f7d8a2d6e0ca/answers/packages/nipperess2013.2-rarefaction-spectrum"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-03",
+        "note": "The characterization applies to a fixed finite marked population and recovers the spectra from finitely many well-chosen sample depths. Different shapes can have the same curves. Sampling uncertainty and variance are separate.",
+        "evidence": ["https://doi.org/10.1111/2041-210X.12042", "https://github.com/vltanh/phylogenetics-open-questions/tree/e0945dc49fc52d8d9de096b1c730f7d8a2d6e0ca/answers/packages/nipperess2013.2-rarefaction-spectrum"],
+        "independent": false,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -4594,10 +5116,36 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "The pinned build and standard-axiom audit passed for 147 declarations including 12 Solution targets. The finite checks also passed. Comparator also accepted every target with Lean, NanoDa and verified con-ron.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/b363d52f9cf0545f9e9f36166cb771231956a146/answers/packages/tipp.3-robust-marker-aggregation/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the calibrated cut distance, sharp corruption and erasure condition, and ratio recovery with supplied path certificates. The executable path producer and finite-read inference remain separate.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/b363d52f9cf0545f9e9f36166cb771231956a146/answers/packages/tipp.3-robust-marker-aggregation", "https://github.com/vltanh/phylogenetics-open-questions/pull/121"],
+        "independent": true,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -4606,6 +5154,16 @@
         "date": "2026-12-02",
         "note": "Compared the cited result with the source question. The aggregation method applies to exact conditional marker profiles with known supports and efficiencies and positive true abundances. Sampling noise, unknown efficiencies and true zero abundances are outside the model.",
         "evidence": ["https://doi.org/10.1093/bioinformatics/btu721", "https://github.com/vltanh/phylogenetics-open-questions/blob/a96ad2adf6736caa072cc7a902d21fe8d337c077/answers/packages/tipp.3-robust-marker-aggregation/docs/paper.tex"],
+        "independent": true,
+        "earlier": false
+       },
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "The aggregation method applies to exact conditional marker profiles with known supports and efficiencies and positive true abundances. Sampling noise, unknown efficiencies and true zero abundances are outside the model.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/b363d52f9cf0545f9e9f36166cb771231956a146/answers/packages/tipp.3-robust-marker-aggregation", "https://github.com/vltanh/phylogenetics-open-questions/pull/121"],
         "independent": true,
         "earlier": false
        }
@@ -4857,10 +5415,48 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-02",
+          "note": "The 20 Solution targets preserve the scoped definitions and theorem statements of the formal model. Checked the OLS between-group decomposition, star scatter objective, the exact finite count encoding used by the hardness argument, and the affine-line algorithm for a fixed budget. The Lean scope covers finite algebra and equivalence; complexity classes are treated in the manuscript.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/142bfcaae9fe4b02982af4305b172ccd4cb75c94/answers/packages/washburne2017.5-simultaneous-factors", "https://github.com/vltanh/phylogenetics-open-questions/tree/142bfcaae9fe4b02982af4305b172ccd4cb75c94/answers/packages/washburne2017.5-simultaneous-factors/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-02",
+          "note": "The pinned Lean build and standard-axiom audit passed for 197 declarations including 20 Solution targets. The independent finite and source checks also passed. Lean, NanoDa and verified con-ron accepted the targets through Comparator.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/tree/142bfcaae9fe4b02982af4305b172ccd4cb75c94/answers/packages/washburne2017.5-simultaneous-factors/lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "Checked the OLS between-group decomposition, star scatter objective, the exact finite count encoding used by the hardness argument, and the affine-line algorithm for a fixed budget. The Lean scope covers finite algebra and equivalence; complexity classes are treated in the manuscript.",
+        "evidence": ["https://doi.org/10.7717/peerj.2969", "https://github.com/vltanh/phylogenetics-open-questions/tree/142bfcaae9fe4b02982af4305b172ccd4cb75c94/answers/packages/washburne2017.5-simultaneous-factors"],
+        "independent": true,
+        "earlier": false
+       }
+      ],
       "fit": [
        {
         "outcome": "passed",
@@ -4869,6 +5465,16 @@
         "date": "2026-12-02",
         "note": "Compared the cited result with the source question. This gives a joint objective for fixed least squares and an exact algorithm for the affine-line star case. The hardness result covers growing metadata dimension. Nonlinear deviance objectives and statistical testing after selecting factors remain open.",
         "evidence": ["https://doi.org/10.7717/peerj.2969", "https://github.com/vltanh/phylogenetics-open-questions/blob/a96ad2adf6736caa072cc7a902d21fe8d337c077/answers/packages/washburne2017.5-simultaneous-factors/docs/paper.tex"],
+        "independent": true,
+        "earlier": false
+       },
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-02",
+        "note": "This gives a joint objective for fixed least squares and an exact algorithm for the affine-line star case. The hardness result covers growing metadata dimension. Nonlinear deviance objectives and statistical testing after selecting factors remain open.",
+        "evidence": ["https://doi.org/10.7717/peerj.2969", "https://github.com/vltanh/phylogenetics-open-questions/tree/142bfcaae9fe4b02982af4305b172ccd4cb75c94/answers/packages/washburne2017.5-simultaneous-factors"],
         "independent": true,
         "earlier": false
        }

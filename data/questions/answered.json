@@ -15,6 +15,12 @@
    "paper": "lean4-phylo-statistics/chang1996-inconsistency"
   },
   {
+   "id": "hendy1989.3",
+   "type": "resolution",
+   "text": "Extend the model, which assumes an equal probability of change at every site, to rate variation across sites (the covarion hypothesis), in particular when the relative site rates vary through the tree.",
+   "paper": "lean4-phylo-algebraic/hendy1989"
+  },
+  {
    "id": "kim2000.2",
    "type": "partial_answer",
    "text": "Can two different tree topologies yield exactly the same character-pattern probabilities when no internal edge has length zero, that is, do tree model manifolds intersect nontrivially in the character simplex (the question to which, the author says, many questions on estimability and consistency reduce; the paper cites Chang (1996) for a separable class and Steel et al. (1994) for mixtures)?",
@@ -299,6 +305,12 @@
    "type": "extension",
    "text": "Find all phylogenetic invariants for the general Markov model of DNA site substitution on a 3-taxon tree (a set-theoretic characterization by Friedland is reported).",
    "paper": "lean4-phylo-combinatorics/steel2007-challenges"
+  },
+  {
+   "id": "sturmfels2005.6",
+   "type": "resolution",
+   "text": "How can exponentially many polynomials in exponentially many indeterminates be evaluated for exponentially many trees, so that a phylogeny recovery method based on invariants becomes practical?",
+   "paper": "lean4-phylo-algebraic/sturmfels2005"
   }
  ],
  "lean4-phylo-algebraic/chai2011": [
@@ -447,6 +459,22 @@
    "type": "partial_answer",
    "text": "The tree of blobs is conjectured to be identifiable from many other data types, such as distance sets, the logdet distance and other distances.",
    "paper": "lean4-phylo-algebraic/xu2023"
+  }
+ ],
+ "lean4-phylo-algebraic/eriksson2005": [
+  {
+   "id": "sturmfels2005.6",
+   "type": "resolution",
+   "text": "How can exponentially many polynomials in exponentially many indeterminates be evaluated for exponentially many trees, so that a phylogeny recovery method based on invariants becomes practical?",
+   "paper": "lean4-phylo-algebraic/sturmfels2005"
+  }
+ ],
+ "lean4-phylo-algebraic/fernandezsanchez2016": [
+  {
+   "id": "sturmfels2005.6",
+   "type": "resolution",
+   "text": "How can exponentially many polynomials in exponentially many indeterminates be evaluated for exponentially many trees, so that a phylogeny recovery method based on invariants becomes practical?",
+   "paper": "lean4-phylo-algebraic/sturmfels2005"
   }
  ],
  "lean4-phylo-algebraic/gross2021": [
@@ -869,6 +897,12 @@
  ],
  "lean4-phylo-algebraic/szekely1993-fourier": [
   {
+   "id": "hendy1989.2",
+   "type": "resolution",
+   "text": "Extend the two-state framework analytically to four-state (nucleotide) characters with unequal transition probabilities, beyond recoding the four states as two.",
+   "paper": "lean4-phylo-algebraic/hendy1989"
+  },
+  {
    "id": "hendy1993.1",
    "type": "resolution",
    "text": "Find a mechanism relating the partitions of four-state character data (up to four subsets per site) directly to the edge bipartitions of trees, so that spectral analysis applies to four-state characters without recoding them as two-state ones.",
@@ -957,6 +991,22 @@
    "paper": "lean4-phylo-alignment/pevzner1992"
   }
  ],
+ "lean4-phylo-alignment/bali-phy": [
+  {
+   "id": "hein2003.4",
+   "type": "resolution",
+   "text": "Formulate models in which positions of a sequence evolve at different rates, and ways to calculate the relevant probabilities in such models, for statistical alignment to be of widespread use.",
+   "paper": "lean4-phylo-alignment/hein2003"
+  }
+ ],
+ "lean4-phylo-alignment/carrillo1988": [
+  {
+   "id": "clustalw.1",
+   "type": "resolution",
+   "text": "Develop and evaluate an iterative or stochastic refinement method that can revise residue correspondences fixed early by progressive multiple sequence alignment.",
+   "paper": "lean4-phylo-alignment/clustalw"
+  }
+ ],
  "lean4-phylo-alignment/demaio2021": [
   {
    "id": "holmes2005.1",
@@ -1033,6 +1083,22 @@
    "paper": "lean4-phylo-alignment/thorne1992"
   }
  ],
+ "lean4-phylo-alignment/famsa": [
+  {
+   "id": "fasttree2.4",
+   "type": "resolution",
+   "text": "Combining Fast Statistical Alignment's $O(NL)$ representation with fast guide tree construction should make it possible to build progressive multiple sequence alignments with millions of sequences.",
+   "paper": "lean4-phylo-gene-tree/fasttree2"
+  }
+ ],
+ "lean4-phylo-alignment/famsa2": [
+  {
+   "id": "fasttree2.4",
+   "type": "resolution",
+   "text": "Combining Fast Statistical Alignment's $O(NL)$ representation with fast guide tree construction should make it possible to build progressive multiple sequence alignments with millions of sequences.",
+   "paper": "lean4-phylo-gene-tree/fasttree2"
+  }
+ ],
  "lean4-phylo-alignment/fernandezbaca2004": [
   {
    "id": "gusfield1996.1",
@@ -1042,6 +1108,24 @@
   }
  ],
  "lean4-phylo-alignment/fleissner2005": [
+  {
+   "id": "hein2003.3",
+   "type": "partial_answer",
+   "text": "Relax the TKF assumption that every insertion and deletion is one residue long, formulating a model with longer indels and a way to compute its probabilities.",
+   "paper": "lean4-phylo-alignment/hein2003"
+  },
+  {
+   "id": "lunter2003.1",
+   "type": "resolution",
+   "text": "Extend the one-state recursion for statistical alignment on trees to an evolutionary model that inserts and deletes whole subsequences rather than single nucleotides (as in Thorne et al. 1992), which is expected to align better.",
+   "paper": "lean4-phylo-alignment/lunter2003"
+  },
+  {
+   "id": "salter2001.3",
+   "type": "partial_answer",
+   "text": "Adapt the annealing algorithm to substitution models with site-to-site rate variation and to models that incorporate a process of insertion and deletion.",
+   "paper": "lean4-phylo-gene-tree/salter2001"
+  },
   {
    "id": "thorne1992.8",
    "type": "partial_answer",
@@ -1058,6 +1142,12 @@
   }
  ],
  "lean4-phylo-alignment/fsa": [
+  {
+   "id": "fasttree2.4",
+   "type": "resolution",
+   "text": "Combining Fast Statistical Alignment's $O(NL)$ representation with fast guide tree construction should make it possible to build progressive multiple sequence alignments with millions of sequences.",
+   "paper": "lean4-phylo-gene-tree/fasttree2"
+  },
   {
    "id": "probcons.3",
    "type": "partial_answer",
@@ -1093,6 +1183,14 @@
    "paper": "lean4-phylo-alignment/carrillo1988"
   }
  ],
+ "lean4-phylo-alignment/gupta2021": [
+  {
+   "id": "hein2003.2",
+   "type": "resolution",
+   "text": "Find radically different methods for statistical multiple alignment of more than six or seven sequences, beyond the reach of the exact recursions.",
+   "paper": "lean4-phylo-alignment/hein2003"
+  }
+ ],
  "lean4-phylo-alignment/gusfield1993": [
   {
    "id": "carrillo1988.5",
@@ -1101,12 +1199,38 @@
    "paper": "lean4-phylo-alignment/carrillo1988"
   }
  ],
+ "lean4-phylo-alignment/gusfield1996": [
+  {
+   "id": "waterman1992.2",
+   "type": "resolution",
+   "text": "Find a parametric alignment method for the two-dimensional parameter space that runs in time $O(nm \\cdot \\#\\mathrm{polygons})$, improving on $O(nm \\sum \\|P_i\\|)$.",
+   "paper": "lean4-phylo-alignment/waterman1992"
+  }
+ ],
  "lean4-phylo-alignment/hein2003": [
+  {
+   "id": "hein2001.1",
+   "type": "resolution",
+   "text": "Give the $O(l^k)$ algorithm for the probability of $k$ sequences on a binary tree under the TKF model in the general case, using the geometric tails of the $p$-functions so that only 0 or 1 character of the leaf sequences is added at a time.",
+   "paper": "lean4-phylo-alignment/hein2001"
+  },
   {
    "id": "holmes2001.4",
    "type": "resolution",
    "text": "Improve the links model with local alignment, affine-type gaps and some form of profiling or mutation-rate heterogeneity, for instance through Thorne et al.'s fast and slow mutation zones and links spanning several residues.",
    "paper": "lean4-phylo-alignment/holmes2001"
+  },
+  {
+   "id": "holmes2001.5",
+   "type": "resolution",
+   "text": "Use fast and slow mutation zones to build a local alignment algorithm, flanking a slow (alignable) zone with two very fast (unalignable) zones.",
+   "paper": "lean4-phylo-alignment/holmes2001"
+  },
+  {
+   "id": "thorne1991.6",
+   "type": "resolution",
+   "text": "Find and represent multiple sequence alignments within the maximum likelihood framework, possibly with sequence graphs.",
+   "paper": "lean4-phylo-alignment/thorne1991"
   }
  ],
  "lean4-phylo-alignment/heineman2025": [
@@ -1131,9 +1255,27 @@
    "type": "resolution",
    "text": "Handle many more than ten strings with a related stochastic method that samples definite strings for the internal nodes of the tree, treating the problem as an iterated three-descendant problem (a stochastic version of the method of Sankoff et al. 1976).",
    "paper": "lean4-phylo-alignment/allison1994"
+  },
+  {
+   "id": "hein2000.6",
+   "type": "resolution",
+   "text": "Obtain a practical statistical multiple alignment method from the TKF91 likelihood for many sequences on a tree, using methods other than dynamic programming such as Markov chain Monte Carlo.",
+   "paper": "lean4-phylo-alignment/hein2000"
+  },
+  {
+   "id": "hein2001.3",
+   "type": "resolution",
+   "text": "Develop Markov chain Monte Carlo methods for statistical alignment of larger numbers of sequences related by a tree under the TKF model.",
+   "paper": "lean4-phylo-alignment/hein2001"
   }
  ],
  "lean4-phylo-alignment/holmes2020": [
+  {
+   "id": "hein2000.4",
+   "type": "extension",
+   "text": "Incorporate indels longer than one residue into the TKF91 model, with longer deletions modelled so that the whole process stays time reversible.",
+   "paper": "lean4-phylo-alignment/hein2000"
+  },
   {
    "id": "holmes2005.1",
    "type": "partial_answer",
@@ -1151,6 +1293,14 @@
    "type": "partial_answer",
    "text": "Find time-parameterized transducers that solve the transducer Chapman–Kolmogorov equation $T_t T_u \\equiv T_{t+u}$ and so may be appropriate for Felsenstein recursions.",
    "paper": "lean4-phylo-gene-tree/westesson2011"
+  }
+ ],
+ "lean4-phylo-alignment/kececioglu1993": [
+  {
+   "id": "morgenstern1999.1",
+   "type": "resolution",
+   "text": "Study a more general notion of alignment that has the standard (matrix) alignment and the consistent-equivalence-relation alignment as its two extreme cases and gives more transparent proofs of the basic facts; announced for a forthcoming paper 'What really are alignments?'.",
+   "paper": "lean4-phylo-alignment/morgenstern1999"
   }
  ],
  "lean4-phylo-alignment/kececioglu2004": [
@@ -1181,6 +1331,22 @@
    "type": "alternative_proof",
    "text": "Generalize the bounds from pairwise (two-dimensional) projections to projections of any dimension less than N.",
    "paper": "lean4-phylo-alignment/carrillo1988"
+  }
+ ],
+ "lean4-phylo-alignment/lee2002": [
+  {
+   "id": "morgenstern1999.1",
+   "type": "resolution",
+   "text": "Study a more general notion of alignment that has the standard (matrix) alignment and the consistent-equivalence-relation alignment as its two extreme cases and gives more transparent proofs of the basic facts; announced for a forthcoming paper 'What really are alignments?'.",
+   "paper": "lean4-phylo-alignment/morgenstern1999"
+  }
+ ],
+ "lean4-phylo-alignment/lee2003": [
+  {
+   "id": "lee2002.5",
+   "type": "resolution",
+   "text": "Develop novel graph algorithms on the PO-MSA representation for finding biologically interesting features in sequence data.",
+   "paper": "lean4-phylo-alignment/lee2002"
   }
  ],
  "lean4-phylo-alignment/lember2009": [
@@ -1223,6 +1389,18 @@
  ],
  "lean4-phylo-alignment/lunter2003": [
   {
+   "id": "hein2001.1",
+   "type": "extension",
+   "text": "Give the $O(l^k)$ algorithm for the probability of $k$ sequences on a binary tree under the TKF model in the general case, using the geometric tails of the $p$-functions so that only 0 or 1 character of the leaf sequences is added at a time.",
+   "paper": "lean4-phylo-alignment/hein2001"
+  },
+  {
+   "id": "hein2003.2",
+   "type": "resolution",
+   "text": "Find radically different methods for statistical multiple alignment of more than six or seven sequences, beyond the reach of the exact recursions.",
+   "paper": "lean4-phylo-alignment/hein2003"
+  },
+  {
    "id": "miklos2002.2",
    "type": "partial_answer",
    "text": "Determine how much of the dynamic programming table (the alignment space) must be explored by a sampler to get a good prediction of the total likelihood, which likely depends on the sampling strategy.",
@@ -1257,10 +1435,42 @@
  ],
  "lean4-phylo-alignment/lunter2005": [
   {
+   "id": "hein2000.6",
+   "type": "extension",
+   "text": "Obtain a practical statistical multiple alignment method from the TKF91 likelihood for many sequences on a tree, using methods other than dynamic programming such as Markov chain Monte Carlo.",
+   "paper": "lean4-phylo-alignment/hein2000"
+  },
+  {
+   "id": "hein2001.3",
+   "type": "extension",
+   "text": "Develop Markov chain Monte Carlo methods for statistical alignment of larger numbers of sequences related by a tree under the TKF model.",
+   "paper": "lean4-phylo-alignment/hein2001"
+  },
+  {
+   "id": "hein2003.2",
+   "type": "resolution",
+   "text": "Find radically different methods for statistical multiple alignment of more than six or seven sequences, beyond the reach of the exact recursions.",
+   "paper": "lean4-phylo-alignment/hein2003"
+  },
+  {
    "id": "holmes2001.1",
    "type": "resolution",
    "text": "Find a way to sum out the indel histories at internal nodes of the tree, whose intractability forces a maximum likelihood treatment of these artefacts and restricts the Bayesian expressiveness of the method.",
    "paper": "lean4-phylo-alignment/holmes2001"
+  },
+  {
+   "id": "lunter2003-bayesian.1",
+   "type": "resolution",
+   "text": "Combine the peeling-based likelihood under the TKF91 model with a method for sampling multiple sequence alignments under a fixed tree, to obtain full Bayesian co-estimation of phylogeny and alignment.",
+   "paper": "lean4-phylo-alignment/lunter2003-bayesian"
+  }
+ ],
+ "lean4-phylo-alignment/m-coffee": [
+  {
+   "id": "t-coffee.1",
+   "type": "extension",
+   "text": "Extend the T-Coffee library beyond the minimal Lalign plus ClustalW combination, for instance by combining alignments from structural comparisons with sequence alignments, or by incorporating information extracted from multiple alignments.",
+   "paper": "lean4-phylo-alignment/t-coffee"
   }
  ],
  "lean4-phylo-alignment/maiolo2018": [
@@ -1269,6 +1479,14 @@
    "type": "partial_answer",
    "text": "Find an insertion–deletion model, with an associated efficient algorithm for the joint probability of sequences, that maintains a peaked sequence length distribution over time instead of converging to the geometric one.",
    "paper": "lean4-phylo-alignment/miklos2003"
+  }
+ ],
+ "lean4-phylo-alignment/metzler2003": [
+  {
+   "id": "hein2003.3",
+   "type": "resolution",
+   "text": "Relax the TKF assumption that every insertion and deletion is one residue long, formulating a model with longer indels and a way to compute its probabilities.",
+   "paper": "lean4-phylo-alignment/hein2003"
   }
  ],
  "lean4-phylo-alignment/miklos2002": [
@@ -1287,6 +1505,24 @@
    "paper": "lean4-phylo-alignment/hein2000"
   },
   {
+   "id": "hein2000.4",
+   "type": "resolution",
+   "text": "Incorporate indels longer than one residue into the TKF91 model, with longer deletions modelled so that the whole process stays time reversible.",
+   "paper": "lean4-phylo-alignment/hein2000"
+  },
+  {
+   "id": "hein2003.3",
+   "type": "partial_answer",
+   "text": "Relax the TKF assumption that every insertion and deletion is one residue long, formulating a model with longer indels and a way to compute its probabilities.",
+   "paper": "lean4-phylo-alignment/hein2003"
+  },
+  {
+   "id": "lunter2003.1",
+   "type": "resolution",
+   "text": "Extend the one-state recursion for statistical alignment on trees to an evolutionary model that inserts and deletes whole subsequences rather than single nucleotides (as in Thorne et al. 1992), which is expected to align better.",
+   "paper": "lean4-phylo-alignment/lunter2003"
+  },
+  {
    "id": "metzler2003.1",
    "type": "partial_answer",
    "text": "Compute efficiently the probability of each number pair of the homology structure (and hence likelihoods and posterior distributions) under the general insertion–deletion (GID) model, which has no fixed fragmentation and lacks the pair-HMM structure of the FID model.",
@@ -1299,12 +1535,28 @@
    "paper": "lean4-phylo-alignment/thorne1992"
   }
  ],
+ "lean4-phylo-alignment/morgenstern1996": [
+  {
+   "id": "morgenstern1999.1",
+   "type": "resolution",
+   "text": "Study a more general notion of alignment that has the standard (matrix) alignment and the consistent-equivalence-relation alignment as its two extreme cases and gives more transparent proofs of the basic facts; announced for a forthcoming paper 'What really are alignments?'.",
+   "paper": "lean4-phylo-alignment/morgenstern1999"
+  }
+ ],
  "lean4-phylo-alignment/mummals": [
   {
    "id": "eddy1995.1",
    "type": "resolution",
    "text": "Since better log likelihood optima do not always give better alignments, improve the HMM log likelihood objective itself, for instance with more sophisticated Bayesian priors carrying amino-acid substitution and protein-structure information.",
    "paper": "lean4-phylo-alignment/eddy1995"
+  }
+ ],
+ "lean4-phylo-alignment/nute2016": [
+  {
+   "id": "hein2003.2",
+   "type": "resolution",
+   "text": "Find radically different methods for statistical multiple alignment of more than six or seven sequences, beyond the reach of the exact recursions.",
+   "paper": "lean4-phylo-alignment/hein2003"
   }
  ],
  "lean4-phylo-alignment/pachter2004-parametric": [
@@ -1323,10 +1575,40 @@
  ],
  "lean4-phylo-alignment/pagan": [
   {
+   "id": "epa.1",
+   "type": "resolution",
+   "text": "Align query sequences to the reference alignment as part of placement: ideally place and align each query simultaneously to its insertion edge, via a tree-dependent alignment procedure for short reads closely integrated with the placement process.",
+   "paper": "lean4-phylo-placement/epa"
+  },
+  {
    "id": "gonnet1996.1",
    "type": "extension",
    "text": "How can the probabilistic multiple alignment be made robust to errors in the evolutionary tree (EPT), which split one indel across separate subtrees so that it is repeated as indels that may not match; heuristics such as special weighting of indels in the subtrees have not been entirely successful.",
    "paper": "lean4-phylo-alignment/gonnet1996"
+  }
+ ],
+ "lean4-phylo-alignment/papara": [
+  {
+   "id": "epa.1",
+   "type": "resolution",
+   "text": "Align query sequences to the reference alignment as part of placement: ideally place and align each query simultaneously to its insertion edge, via a tree-dependent alignment procedure for short reads closely integrated with the placement process.",
+   "paper": "lean4-phylo-placement/epa"
+  }
+ ],
+ "lean4-phylo-alignment/parttree": [
+  {
+   "id": "fasttree2.2",
+   "type": "partial_answer",
+   "text": "To scale the initial neighbor-joining phase further, it might be possible to use a divide-and-conquer method, as in PartTree, to find clusters of closely related sequences in $O(N \\log(N) L)$ time and obtain at least a partially resolved initial tree.",
+   "paper": "lean4-phylo-gene-tree/fasttree2"
+  }
+ ],
+ "lean4-phylo-alignment/pasta": [
+  {
+   "id": "fasttree2.4",
+   "type": "resolution",
+   "text": "Combining Fast Statistical Alignment's $O(NL)$ representation with fast guide tree construction should make it possible to build progressive multiple sequence alignments with millions of sequences.",
+   "paper": "lean4-phylo-gene-tree/fasttree2"
   }
  ],
  "lean4-phylo-alignment/paten2011": [
@@ -1354,6 +1636,12 @@
   }
  ],
  "lean4-phylo-alignment/pip": [
+  {
+   "id": "hein2000.2",
+   "type": "resolution",
+   "text": "Replace the geometric equilibrium distribution of sequence lengths of the TKF91 process, which the authors find not believable, so that the statistical-alignment homology test rests on a more realistic model.",
+   "paper": "lean4-phylo-alignment/hein2000"
+  },
   {
    "id": "lunter2005.3",
    "type": "partial_answer",
@@ -1417,6 +1705,24 @@
    "type": "partial_answer",
    "text": "How reliable is the history (alignment and phylogeny) reconstructed by the parsimony method, given that bootstrapping cannot be used in a combined phylogeny-alignment method?",
    "paper": "lean4-phylo-alignment/hein1990"
+  },
+  {
+   "id": "hein2003.2",
+   "type": "extension",
+   "text": "Find radically different methods for statistical multiple alignment of more than six or seven sequences, beyond the reach of the exact recursions.",
+   "paper": "lean4-phylo-alignment/hein2003"
+  },
+  {
+   "id": "hein2003.2",
+   "type": "resolution",
+   "text": "Find radically different methods for statistical multiple alignment of more than six or seven sequences, beyond the reach of the exact recursions.",
+   "paper": "lean4-phylo-alignment/hein2003"
+  },
+  {
+   "id": "hein2003.4",
+   "type": "resolution",
+   "text": "Formulate models in which positions of a sequence evolve at different rates, and ways to calculate the relevant probabilities in such models, for statistical alignment to be of widespread use.",
+   "paper": "lean4-phylo-alignment/hein2003"
   }
  ],
  "lean4-phylo-alignment/redelings2007": [
@@ -1449,9 +1755,27 @@
  ],
  "lean4-phylo-alignment/rivas2015": [
   {
+   "id": "hein2000.9",
+   "type": "partial_answer",
+   "text": "Formulate how subsequences can be homologous to subsequences, an analogue of local alignment for statistical alignment, to obtain a practical competitive homology test.",
+   "paper": "lean4-phylo-alignment/hein2000"
+  },
+  {
+   "id": "hein2000.9",
+   "type": "extension",
+   "text": "Formulate how subsequences can be homologous to subsequences, an analogue of local alignment for statistical alignment, to obtain a practical competitive homology test.",
+   "paper": "lean4-phylo-alignment/hein2000"
+  },
+  {
    "id": "holmes2001.4",
    "type": "resolution",
    "text": "Improve the links model with local alignment, affine-type gaps and some form of profiling or mutation-rate heterogeneity, for instance through Thorne et al.'s fast and slow mutation zones and links spanning several residues.",
+   "paper": "lean4-phylo-alignment/holmes2001"
+  },
+  {
+   "id": "holmes2001.5",
+   "type": "resolution",
+   "text": "Use fast and slow mutation zones to build a local alignment algorithm, flanking a slow (alignable) zone with two very fast (unalignable) zones.",
    "paper": "lean4-phylo-alignment/holmes2001"
   },
   {
@@ -1495,6 +1819,14 @@
    "paper": "lean4-phylo-alignment/mafft"
   }
  ],
+ "lean4-phylo-alignment/smith1981": [
+  {
+   "id": "kececioglu1993.6",
+   "type": "resolution",
+   "text": "Build the alignment graph from the set of all significant pairwise local similarities, giving a rigorous way to form multiple alignments from local similarities through maximum weight trace.",
+   "paper": "lean4-phylo-alignment/kececioglu1993"
+  }
+ ],
  "lean4-phylo-alignment/stoye1997": [
   {
    "id": "tonges1996.1",
@@ -1510,6 +1842,12 @@
   }
  ],
  "lean4-phylo-alignment/stoye1998": [
+  {
+   "id": "tonges1996.4",
+   "type": "resolution",
+   "text": "Use the three-sequence method, which matches the median construction of branching points, for doing multiple alignment and phylogeny reconstruction in synchrony.",
+   "paper": "lean4-phylo-alignment/tonges1996"
+  },
   {
    "id": "tonges1996.5",
    "type": "extension",
@@ -1539,12 +1877,32 @@
    "paper": "lean4-phylo-alignment/notredame2007"
   }
  ],
+ "lean4-phylo-alignment/thorne1991": [
+  {
+   "id": "holmes2001.5",
+   "type": "resolution",
+   "text": "Use fast and slow mutation zones to build a local alignment algorithm, flanking a slow (alignable) zone with two very fast (unalignable) zones.",
+   "paper": "lean4-phylo-alignment/holmes2001"
+  }
+ ],
  "lean4-phylo-alignment/thorne1992": [
   {
    "id": "holmes2001.4",
    "type": "resolution",
    "text": "Improve the links model with local alignment, affine-type gaps and some form of profiling or mutation-rate heterogeneity, for instance through Thorne et al.'s fast and slow mutation zones and links spanning several residues.",
    "paper": "lean4-phylo-alignment/holmes2001"
+  },
+  {
+   "id": "holmes2001.5",
+   "type": "resolution",
+   "text": "Use fast and slow mutation zones to build a local alignment algorithm, flanking a slow (alignable) zone with two very fast (unalignable) zones.",
+   "paper": "lean4-phylo-alignment/holmes2001"
+  },
+  {
+   "id": "lunter2003.1",
+   "type": "resolution",
+   "text": "Extend the one-state recursion for statistical alignment on trees to an evolutionary model that inserts and deletes whole subsequences rather than single nucleotides (as in Thorne et al. 1992), which is expected to align better.",
+   "paper": "lean4-phylo-alignment/lunter2003"
   },
   {
    "id": "thorne1991.1",
@@ -1560,6 +1918,12 @@
   }
  ],
  "lean4-phylo-alignment/upp": [
+  {
+   "id": "fasttree2.4",
+   "type": "resolution",
+   "text": "Combining Fast Statistical Alignment's $O(NL)$ representation with fast guide tree construction should make it possible to build progressive multiple sequence alignments with millions of sequences.",
+   "paper": "lean4-phylo-gene-tree/fasttree2"
+  },
   {
    "id": "sepp.1",
    "type": "partial_answer",
@@ -1598,6 +1962,18 @@
   }
  ],
  "lean4-phylo-alignment/zhai2017": [
+  {
+   "id": "hein2003.4",
+   "type": "resolution",
+   "text": "Formulate models in which positions of a sequence evolve at different rates, and ways to calculate the relevant probabilities in such models, for statistical alignment to be of widespread use.",
+   "paper": "lean4-phylo-alignment/hein2003"
+  },
+  {
+   "id": "holmes2001.5",
+   "type": "resolution",
+   "text": "Use fast and slow mutation zones to build a local alignment algorithm, flanking a slow (alignable) zone with two very fast (unalignable) zones.",
+   "paper": "lean4-phylo-alignment/holmes2001"
+  },
   {
    "id": "miklos2003.1",
    "type": "partial_answer",
@@ -1658,6 +2034,12 @@
   }
  ],
  "lean4-phylo-combinatorics/bafna2003": [
+  {
+   "id": "gusfield2002.2",
+   "type": "resolution",
+   "text": "Find simplifications of the complex graph realization algorithms for the special case of the perfect phylogeny haplotyping (PPH) problem, so that it can be implemented practically.",
+   "paper": "lean4-phylo-combinatorics/gusfield2002"
+  },
   {
    "id": "gusfield2002.4",
    "type": "resolution",
@@ -1835,6 +2217,14 @@
    "paper": "lean4-phylo-combinatorics/wqmc"
   }
  ],
+ "lean4-phylo-combinatorics/chung2003": [
+  {
+   "id": "gusfield2002.2",
+   "type": "resolution",
+   "text": "Find simplifications of the complex graph realization algorithms for the special case of the perfect phylogeny haplotyping (PPH) problem, so that it can be implemented practically.",
+   "paper": "lean4-phylo-combinatorics/gusfield2002"
+  }
+ ],
  "lean4-phylo-combinatorics/devlas2023": [
   {
    "id": "bodlaender2000.2",
@@ -1861,6 +2251,12 @@
    "type": "partial_answer",
    "text": "The authors conjecture that $O(nm)$ time is achievable for their PPH algorithm.",
    "paper": "lean4-phylo-combinatorics/bafna2003"
+  },
+  {
+   "id": "gusfield2002.2",
+   "type": "resolution",
+   "text": "Find simplifications of the complex graph realization algorithms for the special case of the perfect phylogeny haplotyping (PPH) problem, so that it can be implemented practically.",
+   "paper": "lean4-phylo-combinatorics/gusfield2002"
   }
  ],
  "lean4-phylo-combinatorics/docker2019": [
@@ -1927,6 +2323,14 @@
    "type": "resolution",
    "text": "If every nonbinary phylogenetic network with at least five leaves is leaf-reconstructible, is every graph reconstructible?",
    "paper": "lean4-phylo-combinatorics/vaniersel2018-leafreconstructibility"
+  }
+ ],
+ "lean4-phylo-combinatorics/eskin2003": [
+  {
+   "id": "gusfield2002.2",
+   "type": "resolution",
+   "text": "Find simplifications of the complex graph realization algorithms for the special case of the perfect phylogeny haplotyping (PPH) problem, so that it can be implemented practically.",
+   "paper": "lean4-phylo-combinatorics/gusfield2002"
   }
  ],
  "lean4-phylo-combinatorics/fischer2025-perfect": [
@@ -2717,6 +3121,14 @@
    "paper": "lean4-phylo-gene-tree/macaulay2023"
   }
  ],
+ "lean4-phylo-gene-tree/drummond2012": [
+  {
+   "id": "beast.1",
+   "type": "resolution",
+   "text": "Enhance the next version of BEAST with (1) birth-death priors for tree shape, (2) faster and more flexible codon-based substitution models, (3) the structured coalescent for subdivided populations with migration, (4) models of continuous character evolution and (5) relaxed clock models based on random local molecular clocks.",
+   "paper": "lean4-phylo-gene-tree/beast"
+  }
+ ],
  "lean4-phylo-gene-tree/eickmeyer2008-geometry": [
   {
    "id": "eickmeyer2008.4",
@@ -2731,6 +3143,22 @@
    "type": "partial_answer",
    "text": "Which phylogenetic methods can efficiently deal with data generated from mixtures of trees?",
    "paper": "lean4-phylo-gene-tree/mossel2005"
+  }
+ ],
+ "lean4-phylo-gene-tree/farris1996": [
+  {
+   "id": "felsenstein1985.3",
+   "type": "resolution",
+   "text": "A jackknife that drops half the characters at random, rather than one at a time, might be made to vary as much as the bootstrap; this possibility is worth exploring, though its advantage over the bootstrap is unclear.",
+   "paper": "lean4-phylo-gene-tree/felsenstein1985"
+  }
+ ],
+ "lean4-phylo-gene-tree/fastdnaml": [
+  {
+   "id": "axml.4",
+   "type": "resolution",
+   "text": "Exploit the greater similarity among successively generated topologies when rearrangements are switched off for additional algorithmic optimizations.",
+   "paper": "lean4-phylo-gene-tree/axml"
   }
  ],
  "lean4-phylo-gene-tree/fasttree": [
@@ -2771,6 +3199,18 @@
    "type": "resolution",
    "text": "The likelihood scheme can be extended in natural directions, such as allowing a fraction of sites to be substitution hot spots with a different rate (altering the iteration method accordingly) and allowing different substitution rates at the three codon positions.",
    "paper": "lean4-phylo-gene-tree/felsenstein1981"
+  },
+  {
+   "id": "hendy1989.3",
+   "type": "resolution",
+   "text": "Extend the model, which assumes an equal probability of change at every site, to rate variation across sites (the covarion hypothesis), in particular when the relative site rates vary through the tree.",
+   "paper": "lean4-phylo-algebraic/hendy1989"
+  },
+  {
+   "id": "mau1999.4",
+   "type": "resolution",
+   "text": "Relax the assumption of independence between sites (e.g. correlated codon positions or general dependent models), which the authors call more difficult.",
+   "paper": "lean4-phylo-gene-tree/mau1999"
   }
  ],
  "lean4-phylo-gene-tree/fischer2009": [
@@ -2827,6 +3267,22 @@
    "paper": "lean4-phylo-gene-tree/wilde2023"
   }
  ],
+ "lean4-phylo-gene-tree/galtier2001": [
+  {
+   "id": "hendy1989.3",
+   "type": "resolution",
+   "text": "Extend the model, which assumes an equal probability of change at every site, to rate variation across sites (the covarion hypothesis), in particular when the relative site rates vary through the tree.",
+   "paper": "lean4-phylo-algebraic/hendy1989"
+  }
+ ],
+ "lean4-phylo-gene-tree/galtier2004": [
+  {
+   "id": "hendy1989.3",
+   "type": "resolution",
+   "text": "Extend the model, which assumes an equal probability of change at every site, to rate variation across sites (the covarion hypothesis), in particular when the relative site rates vary through the tree.",
+   "paper": "lean4-phylo-algebraic/hendy1989"
+  }
+ ],
  "lean4-phylo-gene-tree/gascuel2014": [
   {
    "id": "fischer2009.1",
@@ -2843,7 +3299,21 @@
    "paper": "lean4-phylo-gene-tree/farris1973"
   }
  ],
+ "lean4-phylo-gene-tree/goldman1993": [
+  {
+   "id": "neyman1971.8",
+   "type": "partial_answer",
+   "text": "Test the realism of the two tentative substitution models against plausible alternatives, identifying the points that need modification as a basis for constructing better models.",
+   "paper": "lean4-phylo-gene-tree/neyman1971"
+  }
+ ],
  "lean4-phylo-gene-tree/goldman1994": [
+  {
+   "id": "mau1999.4",
+   "type": "resolution",
+   "text": "Relax the assumption of independence between sites (e.g. correlated codon positions or general dependent models), which the authors call more difficult.",
+   "paper": "lean4-phylo-gene-tree/mau1999"
+  },
   {
    "id": "muse1994.1",
    "type": "partial_answer",
@@ -2903,6 +3373,18 @@
  ],
  "lean4-phylo-gene-tree/hohna2011": [
   {
+   "id": "huelsenbeck2002-potential.1",
+   "type": "resolution",
+   "text": "Convergence and mixing remain important problems for MCMC analysis of phylogeny; develop techniques that improve them and so extend the size and complexity of problems MCMC can handle.",
+   "paper": "lean4-phylo-gene-tree/huelsenbeck2002-potential"
+  },
+  {
+   "id": "huelsenbeck2002-potential.1",
+   "type": "extension",
+   "text": "Convergence and mixing remain important problems for MCMC analysis of phylogeny; develop techniques that improve them and so extend the size and complexity of problems MCMC can handle.",
+   "paper": "lean4-phylo-gene-tree/huelsenbeck2002-potential"
+  },
+  {
    "id": "yang1997-bayesian.1",
    "type": "extension",
    "text": "Modify the nominating function $q_{ij}$ so that the chain preferentially nominates trees of larger posterior probability (for instance weighting NNI neighbours by parsimony tree length or by an approximate conditional log probability), to speed convergence and reduce computation.",
@@ -2917,6 +3399,34 @@
    "paper": "lean4-phylo-gene-tree/huelsenbeck2002-potential"
   }
  ],
+ "lean4-phylo-gene-tree/hordijk2005": [
+  {
+   "id": "molphy.4",
+   "type": "extension",
+   "text": "Tree search by 1-step local rearrangements can miss better trees; more extended rearrangements and/or alternative initial trees may be needed in many real problems.",
+   "paper": "lean4-phylo-gene-tree/molphy"
+  },
+  {
+   "id": "phyml.1",
+   "type": "resolution",
+   "text": "Test more intense topological rearrangements, or introduce some randomness into the search, in the simultaneous hill-climbing algorithm of PHYML.",
+   "paper": "lean4-phylo-gene-tree/phyml"
+  },
+  {
+   "id": "ranwez2002.3",
+   "type": "resolution",
+   "text": "Build and test other combinations of distance-based and maximum likelihood approaches to phylogeny inference.",
+   "paper": "lean4-phylo-gene-tree/ranwez2002"
+  }
+ ],
+ "lean4-phylo-gene-tree/huelsenbeck2002-testing": [
+  {
+   "id": "hendy1989.3",
+   "type": "resolution",
+   "text": "Extend the model, which assumes an equal probability of change at every site, to rate variation across sites (the covarion hypothesis), in particular when the relative site rates vary through the tree.",
+   "paper": "lean4-phylo-algebraic/hendy1989"
+  }
+ ],
  "lean4-phylo-gene-tree/huelsenbeck2004-frequentist": [
   {
    "id": "huelsenbeck2002-potential.2",
@@ -2929,6 +3439,20 @@
    "type": "partial_answer",
    "text": "Is Bayesian phylogenetic analysis more sensitive than other methods, such as maximum likelihood, to model misspecification?",
    "paper": "lean4-phylo-gene-tree/huelsenbeck2002-potential"
+  }
+ ],
+ "lean4-phylo-gene-tree/iqtree": [
+  {
+   "id": "phyml.1",
+   "type": "resolution",
+   "text": "Test more intense topological rearrangements, or introduce some randomness into the search, in the simultaneous hill-climbing algorithm of PHYML.",
+   "paper": "lean4-phylo-gene-tree/phyml"
+  },
+  {
+   "id": "phyml.2",
+   "type": "resolution",
+   "text": "Improve tree search for very large data sets (where MetaPIGA beat PHYML on the 218-taxon set and PHYML beat MetaPIGA on the 500-taxon set), possibly by combining the hill-climbing and genetic-algorithm approaches.",
+   "paper": "lean4-phylo-gene-tree/phyml"
   }
  ],
  "lean4-phylo-gene-tree/jin2026": [
@@ -2965,12 +3489,28 @@
    "paper": "lean4-phylo-alignment/maiolo2018"
   }
  ],
+ "lean4-phylo-gene-tree/kishino1990": [
+  {
+   "id": "felsenstein1981.3",
+   "type": "resolution",
+   "text": "The methodology could in principle be extended to protein sequence data, though the computational effort would be prohibitive.",
+   "paper": "lean4-phylo-gene-tree/felsenstein1981"
+  }
+ ],
  "lean4-phylo-gene-tree/klawitter2026": [
   {
    "id": "huelsenbeck2002-potential.7",
    "type": "partial_answer",
    "text": "How should the posterior probability distribution of trees be summarized, beyond majority-rule consensus trees, credible sets and the maximum posterior probability tree?",
    "paper": "lean4-phylo-gene-tree/huelsenbeck2002-potential"
+  }
+ ],
+ "lean4-phylo-gene-tree/kobert2016": [
+  {
+   "id": "axml.4",
+   "type": "resolution",
+   "text": "Exploit the greater similarity among successively generated topologies when rearrangements are switched off for additional algorithmic optimizations.",
+   "paper": "lean4-phylo-gene-tree/axml"
   }
  ],
  "lean4-phylo-gene-tree/kolaczkowski2008": [
@@ -2987,6 +3527,14 @@
    "paper": "lean4-phylo-gene-tree/wang2007"
   }
  ],
+ "lean4-phylo-gene-tree/kurt2024": [
+  {
+   "id": "fasttree2.2",
+   "type": "partial_answer",
+   "text": "To scale the initial neighbor-joining phase further, it might be possible to use a divide-and-conquer method, as in PartTree, to find clusters of closely related sequences in $O(N \\log(N) L)$ time and obtain at least a partially resolved initial tree.",
+   "paper": "lean4-phylo-gene-tree/fasttree2"
+  }
+ ],
  "lean4-phylo-gene-tree/leimeister2017": [
   {
    "id": "bromberg2016.1",
@@ -3001,6 +3549,14 @@
    "type": "partial_answer",
    "text": "Generalize the Yushmanov-order fitting method to other criteria, for instance the weighted least squares criterion.",
    "paper": "lean4-phylo-gene-tree/makarenkov1997"
+  }
+ ],
+ "lean4-phylo-gene-tree/metapiga2": [
+  {
+   "id": "salter2001.3",
+   "type": "resolution",
+   "text": "Adapt the annealing algorithm to substitution models with site-to-site rate variation and to models that incorporate a process of insertion and deletion.",
+   "paper": "lean4-phylo-gene-tree/salter2001"
   }
  ],
  "lean4-phylo-gene-tree/mihaescu2009": [
@@ -3031,12 +3587,62 @@
    "paper": "lean4-phylo-gene-tree/waddell2024"
   }
  ],
+ "lean4-phylo-gene-tree/phylobayes-mpi": [
+  {
+   "id": "lartillot2004.3",
+   "type": "resolution",
+   "text": "Relaxing the Poisson assumption within classes, for example a codon-level CAT combining one set of codon relative rates with class-specific amino-acid profiles, which requires further algorithmic development because such computations are much slower.",
+   "paper": "lean4-phylo-gene-tree/lartillot2004"
+  }
+ ],
+ "lean4-phylo-gene-tree/phyml3": [
+  {
+   "id": "fasttree2.6",
+   "type": "resolution",
+   "text": "The subtree-skipping heuristic used for maximum-likelihood NNIs might be useful for SPR moves as well.",
+   "paper": "lean4-phylo-gene-tree/fasttree2"
+  },
+  {
+   "id": "phyml.1",
+   "type": "resolution",
+   "text": "Test more intense topological rearrangements, or introduce some randomness into the search, in the simultaneous hill-climbing algorithm of PHYML.",
+   "paper": "lean4-phylo-gene-tree/phyml"
+  },
+  {
+   "id": "phyml.2",
+   "type": "resolution",
+   "text": "Improve tree search for very large data sets (where MetaPIGA beat PHYML on the 218-taxon set and PHYML beat MetaPIGA on the 500-taxon set), possibly by combining the hill-climbing and genetic-algorithm approaches.",
+   "paper": "lean4-phylo-gene-tree/phyml"
+  }
+ ],
  "lean4-phylo-gene-tree/rannala1996": [
   {
    "id": "farris1973.1",
    "type": "partial_answer",
    "text": "Can the tree shape T be estimated directly by maximizing P{T|D}, the integral of P{E|D} over all evolutionary hypotheses E of shape T, without imposing additional assumptions on the stochastic evolutionary model?",
    "paper": "lean4-phylo-gene-tree/farris1973"
+  }
+ ],
+ "lean4-phylo-gene-tree/raxml": [
+  {
+   "id": "phyml.2",
+   "type": "resolution",
+   "text": "Improve tree search for very large data sets (where MetaPIGA beat PHYML on the 218-taxon set and PHYML beat MetaPIGA on the 500-taxon set), possibly by combining the hill-climbing and genetic-algorithm approaches.",
+   "paper": "lean4-phylo-gene-tree/phyml"
+  }
+ ],
+ "lean4-phylo-gene-tree/raxml8": [
+  {
+   "id": "raxml.1",
+   "type": "resolution",
+   "text": "Develop new methods for rapid bootstrapping, since a full analysis needs 100 or 1000 bootstrap replicates, a much heavier burden than inferring a single ML tree.",
+   "paper": "lean4-phylo-gene-tree/raxml"
+  },
+  {
+   "id": "stamatakis2002-accelerating.4",
+   "type": "resolution",
+   "text": "Develop algorithms and concepts, such as CONSENSE, for extracting and using the information in the set of good trees so obtained.",
+   "paper": "lean4-phylo-gene-tree/stamatakis2002-accelerating"
   }
  ],
  "lean4-phylo-gene-tree/ren2026": [
@@ -3075,6 +3681,22 @@
    "paper": "lean4-phylo-gene-tree/zhang2010"
   }
  ],
+ "lean4-phylo-gene-tree/rogers1998": [
+  {
+   "id": "brauer2002.1",
+   "type": "resolution",
+   "text": "Change the branch-length mutation mechanism of GAML dynamically as the population nears an optimum (lowering branch-length mutation to zero, switching to Rogers–Swofford optimization, or locally optimizing swapped branches as Salter and Pearl did), to avoid local optima created by unoptimized branch lengths.",
+   "paper": "lean4-phylo-gene-tree/brauer2002"
+  }
+ ],
+ "lean4-phylo-gene-tree/salter2001": [
+  {
+   "id": "brauer2002.1",
+   "type": "resolution",
+   "text": "Change the branch-length mutation mechanism of GAML dynamically as the population nears an optimum (lowering branch-length mutation to zero, switching to Rogers–Swofford optimization, or locally optimizing swapped branches as Salter and Pearl did), to avoid local optima created by unoptimized branch lengths.",
+   "paper": "lean4-phylo-gene-tree/brauer2002"
+  }
+ ],
  "lean4-phylo-gene-tree/shimodaira1999": [
   {
    "id": "felsenstein1985.2",
@@ -3089,6 +3711,26 @@
    "type": "partial_answer",
    "text": "How to correct bootstrap support for multiple tests when the subsets of species examined are chosen after seeing the result and the tests (the groups on the majority-rule consensus tree) are correlated is left open; the paper simply uses the 95% level.",
    "paper": "lean4-phylo-gene-tree/felsenstein1985"
+  },
+  {
+   "id": "shimodaira1999.2",
+   "type": "partial_answer",
+   "text": "The method for estimating the confidence limit of the topology given in the paper (which is conservative, with coverage above $1 - P^*$ away from the least favorable configuration) should be improved, together with the models of substitution, so as not to give overconfidence to a wrong tree.",
+   "paper": "lean4-phylo-gene-tree/shimodaira1999"
+  },
+  {
+   "id": "stamatakis2002-accelerating.4",
+   "type": "resolution",
+   "text": "Develop algorithms and concepts, such as CONSENSE, for extracting and using the information in the set of good trees so obtained.",
+   "paper": "lean4-phylo-gene-tree/stamatakis2002-accelerating"
+  }
+ ],
+ "lean4-phylo-gene-tree/stamatakis2004": [
+  {
+   "id": "stamatakis2002-accelerating.4",
+   "type": "resolution",
+   "text": "Develop algorithms and concepts, such as CONSENSE, for extracting and using the information in the set of good trees so obtained.",
+   "paper": "lean4-phylo-gene-tree/stamatakis2002-accelerating"
   }
  ],
  "lean4-phylo-gene-tree/steel1994-reconstructing": [
@@ -3131,6 +3773,12 @@
  ],
  "lean4-phylo-gene-tree/tuffley1998": [
   {
+   "id": "hendy1989.3",
+   "type": "resolution",
+   "text": "Extend the model, which assumes an equal probability of change at every site, to rate variation across sites (the covarion hypothesis), in particular when the relative site rates vary through the tree.",
+   "paper": "lean4-phylo-algebraic/hendy1989"
+  },
+  {
    "id": "waddell1997-hadamard.1",
    "type": "partial_answer",
    "text": "When and why do i.i.d. models allowing a continuous distribution of site rates (e.g., Γ or inverse Gaussian) approximate covarion evolution, and why do they often fit data better than other models so far considered?",
@@ -3161,7 +3809,29 @@
    "paper": "lean4-phylo-gene-tree/huelsenbeck2002-testing"
   }
  ],
+ "lean4-phylo-gene-tree/westesson2012": [
+  {
+   "id": "hein2003.2",
+   "type": "resolution",
+   "text": "Find radically different methods for statistical multiple alignment of more than six or seven sequences, beyond the reach of the exact recursions.",
+   "paper": "lean4-phylo-alignment/hein2003"
+  }
+ ],
+ "lean4-phylo-gene-tree/whelan2001": [
+  {
+   "id": "neyman1971.8",
+   "type": "partial_answer",
+   "text": "Test the realism of the two tentative substitution models against plausible alternatives, identifying the points that need modification as a basis for constructing better models.",
+   "paper": "lean4-phylo-gene-tree/neyman1971"
+  }
+ ],
  "lean4-phylo-gene-tree/whidden2015": [
+  {
+   "id": "huelsenbeck2002-potential.1",
+   "type": "resolution",
+   "text": "Convergence and mixing remain important problems for MCMC analysis of phylogeny; develop techniques that improve them and so extend the size and complexity of problems MCMC can handle.",
+   "paper": "lean4-phylo-gene-tree/huelsenbeck2002-potential"
+  },
   {
    "id": "mossel2005.1",
    "type": "partial_answer",
@@ -3209,6 +3879,22 @@
    "type": "partial_answer",
    "text": "Is the insensitivity of the posterior probabilities of trees to the branching rate $\\lambda$ of the Yule prior due to the small number of species studied, or is it a general property of the method?",
    "paper": "lean4-phylo-gene-tree/rannala1996"
+  }
+ ],
+ "lean4-phylo-gene-tree/zhang2019": [
+  {
+   "id": "warnow2001.3",
+   "type": "resolution",
+   "text": "Are there generic techniques for speeding up SQS, as opposed to speed-ups such as the sparse-high search that are tailored to the base phylogenetic method?",
+   "paper": "lean4-phylo-statistics/warnow2001"
+  }
+ ],
+ "lean4-phylo-gene-tree/zhang2024-bayesian": [
+  {
+   "id": "huelsenbeck2002-potential.4",
+   "type": "resolution",
+   "text": "How can the topological results of one analysis, or previous taxonomic work, be formulated as a complex prior on trees for a subsequent analysis, or used as the basis for constructing supertrees?",
+   "paper": "lean4-phylo-gene-tree/huelsenbeck2002-potential"
   }
  ],
  "lean4-phylo-geometry/adams2020": [
@@ -3259,6 +3945,14 @@
    "type": "partial_answer",
    "text": "How best to analyze sets of phylogenetic trees in a statistically rigorous manner, for example by providing confidence intervals for the generated trees.",
    "paper": "lean4-phylo-geometry/owen2011"
+  }
+ ],
+ "lean4-phylo-geometry/barden2018": [
+  {
+   "id": "barden2013.1",
+   "type": "resolution",
+   "text": "Study central limit theorems for Fréchet means on the spaces of phylogenetic trees with more than four leaves, of which this paper's treatment of $T_4$ is presented as a first step.",
+   "paper": "lean4-phylo-geometry/barden2013"
   }
  ],
  "lean4-phylo-geometry/benner2014": [
@@ -3497,12 +4191,26 @@
    "paper": "lean4-phylo-geometry/owen2011-fast"
   }
  ],
+ "lean4-phylo-geometry/nye2011": [
+  {
+   "id": "owen2011-fast.2",
+   "type": "partial_answer",
+   "text": "Use the path space concept and the CAT(0) property as a model for object-oriented data analysis of trees: defining and efficiently computing least-squares 'lines' fitted to sets of trees, and higher-order analogues.",
+   "paper": "lean4-phylo-geometry/owen2011-fast"
+  }
+ ],
  "lean4-phylo-geometry/nye2014": [
   {
    "id": "feragen2013.1",
    "type": "partial_answer",
    "text": "How should principal components be defined and computed in tree-space?",
    "paper": "lean4-phylo-geometry/feragen2013"
+  },
+  {
+   "id": "owen2011-fast.2",
+   "type": "partial_answer",
+   "text": "Use the path space concept and the CAT(0) property as a model for object-oriented data analysis of trees: defining and efficiently computing least-squares 'lines' fitted to sets of trees, and higher-order analogues.",
+   "paper": "lean4-phylo-geometry/owen2011-fast"
   }
  ],
  "lean4-phylo-geometry/nye2017": [
@@ -3511,6 +4219,12 @@
    "type": "partial_answer",
    "text": "How should principal components be defined and computed in tree-space?",
    "paper": "lean4-phylo-geometry/feragen2013"
+  },
+  {
+   "id": "owen2011-fast.2",
+   "type": "partial_answer",
+   "text": "Use the path space concept and the CAT(0) property as a model for object-oriented data analysis of trees: defining and efficiently computing least-squares 'lines' fitted to sets of trees, and higher-order analogues.",
+   "paper": "lean4-phylo-geometry/owen2011-fast"
   }
  ],
  "lean4-phylo-geometry/owen2011-fast": [
@@ -4367,7 +5081,21 @@
    "paper": "lean4-phylo-combinatorics/vaniersel2009-short"
   }
  ],
+ "lean4-phylo-network/nanuq": [
+  {
+   "id": "banos2019.1",
+   "type": "resolution",
+   "text": "Develop a statistical test to decide when empirical quartet concordance factors are close enough to treelike to doubt the presence of a 4-cycle, the first obstacle to turning the identifiability proof into a network construction method for noisy data.",
+   "paper": "lean4-phylo-network/banos2019"
+  }
+ ],
  "lean4-phylo-network/nanuq-plus": [
+  {
+   "id": "banos2019.1",
+   "type": "resolution",
+   "text": "Develop a statistical test to decide when empirical quartet concordance factors are close enough to treelike to doubt the presence of a 4-cycle, the first obstacle to turning the identifiability proof into a network construction method for noisy data.",
+   "paper": "lean4-phylo-network/banos2019"
+  },
   {
    "id": "nanuq.1",
    "type": "resolution",
@@ -4409,6 +5137,14 @@
    "type": "partial_answer",
    "text": "When is a phylogenetic network uniquely determined by the set of all trees it displays?",
    "paper": "lean4-phylo-network/huber2012"
+  }
+ ],
+ "lean4-phylo-network/quartet-net": [
+  {
+   "id": "neighbor-net.3",
+   "type": "resolution",
+   "text": "Design network methods that produce collections of splits other than circular ones, for evolutionary histories that planar splits graphs are not general enough to represent.",
+   "paper": "lean4-phylo-network/neighbor-net"
   }
  ],
  "lean4-phylo-network/rhodes2025": [
@@ -4549,6 +5285,12 @@
    "type": "resolution",
    "text": "Control the computational complexity of repeatedly applying the B-quartet inference rule on large networks; the authors state that minimizing the number of pairs of B-quartets compared gives $O(n^5)$ time.",
    "paper": "lean4-phylo-network/allman2023"
+  },
+  {
+   "id": "banos2019.1",
+   "type": "resolution",
+   "text": "Develop a statistical test to decide when empirical quartet concordance factors are close enough to treelike to doubt the presence of a 4-cycle, the first obstacle to turning the identifiability proof into a network construction method for noisy data.",
+   "paper": "lean4-phylo-network/banos2019"
   }
  ],
  "lean4-phylo-network/to2015": [
@@ -4565,6 +5307,14 @@
    "type": "partial_answer",
    "text": "Do the observations from the test-level simulations (that some parts of the tree of blobs are harder to detect than others, and that many gene trees are needed for accurate hybridization detection under more than low ILS) apply to other data types and inference frameworks?",
    "paper": "lean4-phylo-network/tinnik"
+  }
+ ],
+ "lean4-phylo-network/trilonet": [
+  {
+   "id": "vaniersel2014.7",
+   "type": "resolution",
+   "text": "Develop ways to construct networks from noisy trinet data, for instance by combining trinet and triplet approaches or filtering out seemingly incorrect trinets, and systematic approaches to build at least low-level networks from trinets.",
+   "paper": "lean4-phylo-network/vaniersel2014"
   }
  ],
  "lean4-phylo-network/vaniersel2009": [
@@ -4699,6 +5449,12 @@
    "type": "partial_answer",
    "text": "Can a recoverable level-2 or tree-child network be reconstructed from its set of trinets in polynomial time?",
    "paper": "lean4-phylo-network/vaniersel2014"
+  },
+  {
+   "id": "vaniersel2014.7",
+   "type": "resolution",
+   "text": "Develop ways to construct networks from noisy trinet data, for instance by combining trinet and triplet approaches or filtering out seemingly incorrect trinets, and systematic approaches to build at least low-level networks from trinets.",
+   "paper": "lean4-phylo-network/vaniersel2014"
   }
  ],
  "lean4-phylo-network/wawerka2022": [
@@ -4714,6 +5470,20 @@
    "id": "yu2012.1",
    "type": "partial_answer",
    "text": "How to account for phylogenetic network complexity in model selection remains wide open; the information criteria AIC, AICc and BIC used here have shortcomings, and no method addresses it systematically.",
+   "paper": "lean4-phylo-network/yu2012"
+  },
+  {
+   "id": "yu2014.2",
+   "type": "resolution",
+   "text": "Develop Bayesian approaches to phylogenetic network inference that compute a distribution of networks, with modern MCMC techniques replacing hill climbing, because several histories can have similar likelihoods.",
+   "paper": "lean4-phylo-network/yu2014"
+  }
+ ],
+ "lean4-phylo-network/wen2018": [
+  {
+   "id": "yu2012.2",
+   "type": "resolution",
+   "text": "Use the joint density of gene-tree coalescence times and topology, a sum over paths through the network, in maximum likelihood or Bayesian frameworks to infer species networks in general, beyond networks whose reticulation nodes have a single extant descendant.",
    "paper": "lean4-phylo-network/yu2012"
   }
  ],
@@ -4731,6 +5501,14 @@
    "type": "partial_answer",
    "text": "Characterize the sets of sequences whose evolution can be explained by a tree-child phylogenetic network, give an algorithm to reconstruct such a network, and determine the computational complexity of these problems.",
    "paper": "lean4-phylo-geometry/cardona2009-comparison"
+  }
+ ],
+ "lean4-phylo-network/yang2014-quartetbased": [
+  {
+   "id": "neighbor-net.3",
+   "type": "resolution",
+   "text": "Design network methods that produce collections of splits other than circular ones, for evolutionary histories that planar splits graphs are not general enough to represent.",
+   "paper": "lean4-phylo-network/neighbor-net"
   }
  ],
  "lean4-phylo-network/yu2012": [
@@ -4765,9 +5543,27 @@
    "type": "partial_answer",
    "text": "How to account for phylogenetic network complexity in model selection remains wide open; the information criteria AIC, AICc and BIC used here have shortcomings, and no method addresses it systematically.",
    "paper": "lean4-phylo-network/yu2012"
+  },
+  {
+   "id": "yu2012.2",
+   "type": "resolution",
+   "text": "Use the joint density of gene-tree coalescence times and topology, a sum over paths through the network, in maximum likelihood or Bayesian frameworks to infer species networks in general, beyond networks whose reticulation nodes have a single extant descendant.",
+   "paper": "lean4-phylo-network/yu2012"
+  },
+  {
+   "id": "yu2012.6",
+   "type": "resolution",
+   "text": "Develop algorithms that directly search the space of species networks, to automate the search for optimal networks instead of requiring a set of candidate networks for model selection.",
+   "paper": "lean4-phylo-network/yu2012"
   }
  ],
  "lean4-phylo-network/zhang2018": [
+  {
+   "id": "edwards2007.5",
+   "type": "partial_answer",
+   "text": "Incorporate multiple sequences sampled per species, as well as hybridization, gene flow and lateral gene transfer, into a more general model of species tree inference.",
+   "paper": "lean4-phylo-species-tree/edwards2007"
+  },
   {
    "id": "jones2013.3",
    "type": "partial_answer",
@@ -4785,6 +5581,20 @@
    "type": "partial_answer",
    "text": "Find normalized probability densities on allopolyploid species networks with a varying number of nodes (hybridizations), playing the role that birth–death densities play for species trees, so that Hastings ratios for reversible jumps can be computed without an unnormalized, experimentally tuned prior.",
    "paper": "lean4-phylo-network/jones2017-bayesian"
+  },
+  {
+   "id": "wen2016.2",
+   "type": "resolution",
+   "text": "Devise a principled prior on phylogenetic networks that captures the growth of networks as a birth-death model captures the growth of a tree.",
+   "paper": "lean4-phylo-network/wen2016"
+  }
+ ],
+ "lean4-phylo-network/zhu2019": [
+  {
+   "id": "vaniersel2014.7",
+   "type": "resolution",
+   "text": "Develop ways to construct networks from noisy trinet data, for instance by combining trinet and triplet approaches or filtering out seemingly incorrect trinets, and systematic approaches to build at least low-level networks from trinets.",
+   "paper": "lean4-phylo-network/vaniersel2014"
   }
  ],
  "lean4-phylo-placement/apples": [
@@ -4809,12 +5619,90 @@
    "paper": "lean4-phylo-placement/nipperess2013"
   }
  ],
+ "lean4-phylo-placement/epa": [
+  {
+   "id": "axml.4",
+   "type": "resolution",
+   "text": "Exploit the greater similarity among successively generated topologies when rearrangements are switched off for additional algorithmic optimizations.",
+   "paper": "lean4-phylo-gene-tree/axml"
+  }
+ ],
+ "lean4-phylo-placement/epa-ng": [
+  {
+   "id": "epa.1",
+   "type": "resolution",
+   "text": "Align query sequences to the reference alignment as part of placement: ideally place and align each query simultaneously to its insertion edge, via a tree-dependent alignment procedure for short reads closely integrated with the placement process.",
+   "paper": "lean4-phylo-placement/epa"
+  }
+ ],
+ "lean4-phylo-placement/epik": [
+  {
+   "id": "rappas.1",
+   "type": "resolution",
+   "text": "Parallelize the steps of RAPPAS, whose implementation is single-threaded, to obtain even faster placements.",
+   "paper": "lean4-phylo-placement/rappas"
+  }
+ ],
  "lean4-phylo-placement/evans2012": [
   {
    "id": "pplacer.1",
    "type": "resolution",
    "text": "Extend EDPL from the optimal attachment point on each edge to positional uncertainty along edges by integrating the placement distribution over potential attachment positions.",
    "paper": "lean4-phylo-placement/pplacer"
+  }
+ ],
+ "lean4-phylo-placement/hmmufotu": [
+  {
+   "id": "epa.1",
+   "type": "resolution",
+   "text": "Align query sequences to the reference alignment as part of placement: ideally place and align each query simultaneously to its insertion edge, via a tree-dependent alignment procedure for short reads closely integrated with the placement process.",
+   "paper": "lean4-phylo-placement/epa"
+  }
+ ],
+ "lean4-phylo-placement/maple": [
+  {
+   "id": "axml.4",
+   "type": "resolution",
+   "text": "Exploit the greater similarity among successively generated topologies when rearrangements are switched off for additional algorithmic optimizations.",
+   "paper": "lean4-phylo-gene-tree/axml"
+  },
+  {
+   "id": "fasttree2.6",
+   "type": "resolution",
+   "text": "The subtree-skipping heuristic used for maximum-likelihood NNIs might be useful for SPR moves as well.",
+   "paper": "lean4-phylo-gene-tree/fasttree2"
+  }
+ ],
+ "lean4-phylo-placement/matoptimize": [
+  {
+   "id": "fasttree2.6",
+   "type": "resolution",
+   "text": "The subtree-skipping heuristic used for maximum-likelihood NNIs might be useful for SPR moves as well.",
+   "paper": "lean4-phylo-gene-tree/fasttree2"
+  }
+ ],
+ "lean4-phylo-placement/matsen2013-closest-leaf": [
+  {
+   "id": "pplacer.2",
+   "type": "resolution",
+   "text": "Build on pplacer to extend the utility of phylogenetic placement, in particular by automating the selection of appropriate reference sequences and the assignment of taxonomic names from placements (of which only a preliminary version exists).",
+   "paper": "lean4-phylo-placement/pplacer"
+  }
+ ],
+ "lean4-phylo-placement/phylosift": [
+  {
+   "id": "pplacer.2",
+   "type": "resolution",
+   "text": "Build on pplacer to extend the utility of phylogenetic placement, in particular by automating the selection of appropriate reference sequences and the assignment of taxonomic names from placements (of which only a preliminary version exists).",
+   "paper": "lean4-phylo-placement/pplacer"
+  }
+ ],
+ "lean4-phylo-placement/pplacer": [
+  {
+   "id": "axml.4",
+   "type": "resolution",
+   "text": "Exploit the greater similarity among successively generated topologies when rearrangements are switched off for additional algorithmic optimizations.",
+   "paper": "lean4-phylo-gene-tree/axml"
   }
  ],
  "lean4-phylo-placement/scampp": [
@@ -4833,6 +5721,22 @@
    "paper": "lean4-phylo-placement/pplacer-dc"
   }
  ],
+ "lean4-phylo-placement/tipp": [
+  {
+   "id": "pplacer.2",
+   "type": "resolution",
+   "text": "Build on pplacer to extend the utility of phylogenetic placement, in particular by automating the selection of appropriate reference sequences and the assignment of taxonomic names from placements (of which only a preliminary version exists).",
+   "paper": "lean4-phylo-placement/pplacer"
+  }
+ ],
+ "lean4-phylo-placement/tipp2": [
+  {
+   "id": "pplacer.2",
+   "type": "resolution",
+   "text": "Build on pplacer to extend the utility of phylogenetic placement, in particular by automating the selection of appropriate reference sequences and the assignment of taxonomic names from placements (of which only a preliminary version exists).",
+   "paper": "lean4-phylo-placement/pplacer"
+  }
+ ],
  "lean4-phylo-placement/tipp3": [
   {
    "id": "tipp.1",
@@ -4845,6 +5749,14 @@
    "type": "partial_answer",
    "text": "The authors conjecture that TIPP2 performs well on novel genomes because it detects distant homology through sequence alignment (enhanced by an ensemble of profile HMMs) and phylogenetic placement.",
    "paper": "lean4-phylo-placement/tipp2"
+  }
+ ],
+ "lean4-phylo-species-tree/akerborg2009": [
+  {
+   "id": "arvestad2003.1",
+   "type": "resolution",
+   "text": "Add sequence evolution to the probabilistic gene evolution model: given a species tree and the sequences of a gene family, find gene tree and reconciliation pairs, or a posterior distribution over them, scored by both the gene evolution model and the sequence likelihood.",
+   "paper": "lean4-phylo-species-tree/arvestad2003"
   }
  ],
  "lean4-phylo-species-tree/allman2018-splits": [
@@ -4903,10 +5815,24 @@
  ],
  "lean4-phylo-species-tree/ane2007": [
   {
+   "id": "edwards2007.2",
+   "type": "resolution",
+   "text": "Would other priors that incorporate a correlation among gene trees also benefit Bayesian phylogenetic analysis?",
+   "paper": "lean4-phylo-species-tree/edwards2007"
+  },
+  {
    "id": "maddison1997.5",
    "type": "resolution",
    "text": "Confront the composite, cloudlike nature of genetic history: phylogeny should be treated as a distribution of gene histories rather than a simple tree with sticklike branches.",
    "paper": "lean4-phylo-statistics/maddison1997"
+  }
+ ],
+ "lean4-phylo-species-tree/arvestad2004": [
+  {
+   "id": "arvestad2003.1",
+   "type": "resolution",
+   "text": "Add sequence evolution to the probabilistic gene evolution model: given a species tree and the sequences of a gene family, find gene tree and reconciliation pairs, or a posterior distribution over them, scored by both the gene evolution model and the sequence likelihood.",
+   "paper": "lean4-phylo-species-tree/arvestad2003"
   }
  ],
  "lean4-phylo-species-tree/astral": [
@@ -4923,6 +5849,50 @@
    "paper": "lean4-phylo-statistics/degnan2009-gene"
   }
  ],
+ "lean4-phylo-species-tree/astral-ii": [
+  {
+   "id": "astral.1",
+   "type": "resolution",
+   "text": "Develop less ad hoc ways than adding estimated species trees to enlarge the constrained search space X of bipartitions, to which ASTRAL's default-mode accuracy is limited.",
+   "paper": "lean4-phylo-species-tree/astral"
+  },
+  {
+   "id": "astral.2",
+   "type": "resolution",
+   "text": "Develop algorithmic designs for ASTRAL's optimization with better asymptotic running time than the polynomial bound given.",
+   "paper": "lean4-phylo-species-tree/astral"
+  }
+ ],
+ "lean4-phylo-species-tree/astral-iii": [
+  {
+   "id": "astral.1",
+   "type": "resolution",
+   "text": "Develop less ad hoc ways than adding estimated species trees to enlarge the constrained search space X of bipartitions, to which ASTRAL's default-mode accuracy is limited.",
+   "paper": "lean4-phylo-species-tree/astral"
+  },
+  {
+   "id": "astral.2",
+   "type": "resolution",
+   "text": "Develop algorithmic designs for ASTRAL's optimization with better asymptotic running time than the polynomial bound given.",
+   "paper": "lean4-phylo-species-tree/astral"
+  }
+ ],
+ "lean4-phylo-species-tree/astral-multi": [
+  {
+   "id": "degnan2006.3",
+   "type": "partial_answer",
+   "text": "Identify the procedures for combining data on multiple loci that are best able to overcome anomalous gene trees in species tree inference (candidate strategies: sampling multiple individuals per species, or inferring all three-taxon species trees and assembling them).",
+   "paper": "lean4-phylo-statistics/degnan2006"
+  }
+ ],
+ "lean4-phylo-species-tree/baum1992": [
+  {
+   "id": "ragan1992.2",
+   "type": "resolution",
+   "text": "Develop methods for the relative weighting of trees in MRP, in particular weighting criteria for columns derived from distance or likelihood trees, whose nodes need not correspond to real synapomorphies.",
+   "paper": "lean4-phylo-species-tree/ragan1992"
+  }
+ ],
  "lean4-phylo-species-tree/best": [
   {
    "id": "liu2008.1",
@@ -4931,12 +5901,42 @@
    "paper": "lean4-phylo-species-tree/liu2008"
   }
  ],
+ "lean4-phylo-species-tree/boussau2013": [
+  {
+   "id": "arvestad2003.2",
+   "type": "resolution",
+   "text": "Analyze multiple gene families simultaneously: given sequence data for gene families, find a species tree and gene trees, judged by how well the gene trees reconcile with the species tree and by the likelihood of the induced sequence evolution.",
+   "paper": "lean4-phylo-species-tree/arvestad2003"
+  }
+ ],
+ "lean4-phylo-species-tree/bucky": [
+  {
+   "id": "edwards2007.2",
+   "type": "resolution",
+   "text": "Would other priors that incorporate a correlation among gene trees also benefit Bayesian phylogenetic analysis?",
+   "paper": "lean4-phylo-species-tree/edwards2007"
+  }
+ ],
+ "lean4-phylo-species-tree/castles": [
+  {
+   "id": "mp-est.2",
+   "type": "partial_answer",
+   "text": "Estimate species tree branch lengths directly in units of substitutions per site, rather than coalescent units, by properly modelling mutation rate variation within and among genes.",
+   "paper": "lean4-phylo-species-tree/mp-est"
+  }
+ ],
  "lean4-phylo-species-tree/castles-pro": [
   {
    "id": "castles.7",
    "type": "partial_answer",
    "text": "Explain why the overestimation bias of methods that ignore the coalescent (concatenation, FastME on average patristic distances) affects terminal branches more than internal branches.",
    "paper": "lean4-phylo-species-tree/castles"
+  },
+  {
+   "id": "mp-est.2",
+   "type": "partial_answer",
+   "text": "Estimate species tree branch lengths directly in units of substitutions per site, rather than coalescent units, by properly modelling mutation rate variation within and among genes.",
+   "paper": "lean4-phylo-species-tree/mp-est"
   }
  ],
  "lean4-phylo-species-tree/chan2022": [
@@ -5025,6 +6025,14 @@
    "paper": "lean4-phylo-statistics/roch2012"
   }
  ],
+ "lean4-phylo-species-tree/degnan2009": [
+  {
+   "id": "degnan2006.3",
+   "type": "partial_answer",
+   "text": "Identify the procedures for combining data on multiple loci that are best able to overcome anomalous gene trees in species tree inference (candidate strategies: sampling multiple individuals per species, or inferring all three-taxon species trees and assembling them).",
+   "paper": "lean4-phylo-statistics/degnan2006"
+  }
+ ],
  "lean4-phylo-species-tree/doyon2010": [
   {
    "id": "page1997.1",
@@ -5049,6 +6057,14 @@
    "paper": "lean4-phylo-species-tree/eulenstein1998"
   }
  ],
+ "lean4-phylo-species-tree/ewing2008": [
+  {
+   "id": "degnan2006.3",
+   "type": "partial_answer",
+   "text": "Identify the procedures for combining data on multiple loci that are best able to overcome anomalous gene trees in species tree inference (candidate strategies: sampling multiple individuals per species, or inferring all three-taxon species trees and assembling them).",
+   "paper": "lean4-phylo-statistics/degnan2006"
+  }
+ ],
  "lean4-phylo-species-tree/fleischauer2017": [
   {
    "id": "superfine.1",
@@ -5063,6 +6079,12 @@
    "type": "resolution",
    "text": "Extend BPP's JC69 substitution model to GTR+G and relax the molecular clock, so that species trees can be estimated for distantly related species (BPP currently suits species with sequence divergence below 10%).",
    "paper": "lean4-phylo-species-tree/bpp"
+  },
+  {
+   "id": "rannala2003.3",
+   "type": "resolution",
+   "text": "Relax the assumption of a constant evolutionary rate among sites within a locus and among loci, by incorporating variable rates across loci in the MCMC algorithm.",
+   "paper": "lean4-phylo-species-tree/rannala2003"
   },
   {
    "id": "rannala2017.3",
@@ -5091,6 +6113,14 @@
    "type": "partial_answer",
    "text": "Develop statistical tests for deciding whether data fit a given model based solely on evaluating the polynomials that vanish on the model, that is, decide what statistical significance to attach to the values of phylogenetic invariants at sample data.",
    "paper": "lean4-phylo-algebraic/sturmfels2005"
+  }
+ ],
+ "lean4-phylo-species-tree/glass": [
+  {
+   "id": "degnan2006.3",
+   "type": "partial_answer",
+   "text": "Identify the procedures for combining data on multiple loci that are best able to overcome anomalous gene trees in species tree inference (candidate strategies: sampling multiple individuals per species, or inferring all three-taxon species trees and assembling them).",
+   "paper": "lean4-phylo-statistics/degnan2006"
   }
  ],
  "lean4-phylo-species-tree/gorecki2014": [
@@ -5144,6 +6174,12 @@
   }
  ],
  "lean4-phylo-species-tree/hey2018": [
+  {
+   "id": "edwards2007.5",
+   "type": "partial_answer",
+   "text": "Incorporate multiple sequences sampled per species, as well as hybridization, gene flow and lateral gene transfer, into a more general model of species tree inference.",
+   "paper": "lean4-phylo-species-tree/edwards2007"
+  },
   {
    "id": "starbeast.2",
    "type": "partial_answer",
@@ -5213,6 +6249,18 @@
    "type": "resolution",
    "text": "Use Bayesian analysis to construct large trees by combining the results of smaller and overlapping analyses.",
    "paper": "lean4-phylo-gene-tree/huelsenbeck2001"
+  },
+  {
+   "id": "huelsenbeck2002-potential.4",
+   "type": "partial_answer",
+   "text": "How can the topological results of one analysis, or previous taxonomic work, be formulated as a complex prior on trees for a subsequent analysis, or used as the basis for constructing supertrees?",
+   "paper": "lean4-phylo-gene-tree/huelsenbeck2002-potential"
+  },
+  {
+   "id": "huelsenbeck2002-potential.4",
+   "type": "resolution",
+   "text": "How can the topological results of one analysis, or previous taxonomic work, be formulated as a complex prior on trees for a subsequent analysis, or used as the basis for constructing supertrees?",
+   "paper": "lean4-phylo-gene-tree/huelsenbeck2002-potential"
   }
  ],
  "lean4-phylo-species-tree/lafond2020": [
@@ -5229,6 +6277,22 @@
    "type": "partial_answer",
    "text": "Are coalescent-based species tree methods statistically consistent under realistic models in which taxon presence depends on the gene tree, such as a birth/death-type model where a gene is present only for a clade of the species tree?",
    "paper": "lean4-phylo-statistics/nute2017"
+  }
+ ],
+ "lean4-phylo-species-tree/liu2008": [
+  {
+   "id": "edwards2007.5",
+   "type": "partial_answer",
+   "text": "Incorporate multiple sequences sampled per species, as well as hybridization, gene flow and lateral gene transfer, into a more general model of species tree inference.",
+   "paper": "lean4-phylo-species-tree/edwards2007"
+  }
+ ],
+ "lean4-phylo-species-tree/liu2023-weighted": [
+  {
+   "id": "astrid.2",
+   "type": "resolution",
+   "text": "Develop accurate methods for estimating species trees from distance matrices with missing data, including an extension of FastME to incomplete distance matrices.",
+   "paper": "lean4-phylo-species-tree/astrid"
   }
  ],
  "lean4-phylo-species-tree/markin2021": [
@@ -5255,6 +6319,12 @@
  ],
  "lean4-phylo-species-tree/morel2023": [
   {
+   "id": "astrid.2",
+   "type": "resolution",
+   "text": "Develop accurate methods for estimating species trees from distance matrices with missing data, including an extension of FastME to incomplete distance matrices.",
+   "paper": "lean4-phylo-species-tree/astrid"
+  },
+  {
    "id": "rhodes2020.5",
    "type": "partial_answer",
    "text": "Is U-STAR statistically inconsistent under non-uniform patterns of missing taxa on gene trees? A formal proof would have to show that no distance method of tree construction can overcome the lack of tree fit.",
@@ -5267,6 +6337,14 @@
    "type": "partial_answer",
    "text": "Do computationally tractable maximum-likelihood algorithms exist that consistently infer the species tree while accounting for variation among gene trees?",
    "paper": "lean4-phylo-statistics/degnan2009-gene"
+  }
+ ],
+ "lean4-phylo-species-tree/mscquartets": [
+  {
+   "id": "banos2019.1",
+   "type": "resolution",
+   "text": "Develop a statistical test to decide when empirical quartet concordance factors are close enough to treelike to doubt the presence of a 4-cycle, the first obstacle to turning the identifiability proof into a network construction method for noisy data.",
+   "paper": "lean4-phylo-network/banos2019"
   }
  ],
  "lean4-phylo-species-tree/parsons2026": [
@@ -5291,6 +6369,12 @@
    "type": "partial_answer",
    "text": "Determine precisely how extreme (very long or very short) species tree branch lengths affect the number of gene trees needed to infer the rooted species tree reliably from unrooted gene trees.",
    "paper": "lean4-phylo-statistics/allman2011"
+  },
+  {
+   "id": "colless1982.1",
+   "type": "extension",
+   "text": "If phylogenetic analysis must start from a study group known to be monophyletic, taken from a well-analysed more inclusive group, where does this regress end?",
+   "paper": "lean4-phylo-combinatorics/colless1982"
   },
   {
    "id": "quintet-rooting.1",
@@ -5367,15 +6451,53 @@
    "paper": "lean4-phylo-statistics/roch2015-robustness"
   }
  ],
+ "lean4-phylo-species-tree/speciesrax": [
+  {
+   "id": "edwards2007.5",
+   "type": "partial_answer",
+   "text": "Incorporate multiple sequences sampled per species, as well as hybridization, gene flow and lateral gene transfer, into a more general model of species tree inference.",
+   "paper": "lean4-phylo-species-tree/edwards2007"
+  }
+ ],
  "lean4-phylo-species-tree/starbeast": [
+  {
+   "id": "degnan2005.1",
+   "type": "resolution",
+   "text": "Extend the method to more complex models in which the effective population size varies among branches or as a function of time, which would modify the $p_{uv}(T)$ terms without changing the general algorithm.",
+   "paper": "lean4-phylo-statistics/degnan2005"
+  },
   {
    "id": "degnan2005.3",
    "type": "partial_answer",
    "text": "Treat species trees as random in a Bayesian framework with a prior on species tree topologies and branch lengths, to obtain unconditional gene tree probabilities, expected differences between random gene trees, Bayesian species tree estimates and sets of trees capturing most of the posterior distribution.",
    "paper": "lean4-phylo-statistics/degnan2005"
+  },
+  {
+   "id": "kubatko2007.4",
+   "type": "resolution",
+   "text": "Develop probabilistic (ML and Bayesian) species-tree methods that explicitly incorporate the coalescent, as alternatives to concatenation in settings with substantial incomplete lineage sorting.",
+   "paper": "lean4-phylo-statistics/kubatko2007"
   }
  ],
  "lean4-phylo-species-tree/starbeast2": [
+  {
+   "id": "bpp.2",
+   "type": "resolution",
+   "text": "Extend BPP's JC69 substitution model to GTR+G and relax the molecular clock, so that species trees can be estimated for distantly related species (BPP currently suits species with sequence divergence below 10%).",
+   "paper": "lean4-phylo-species-tree/bpp"
+  },
+  {
+   "id": "mp-est.2",
+   "type": "resolution",
+   "text": "Estimate species tree branch lengths directly in units of substitutions per site, rather than coalescent units, by properly modelling mutation rate variation within and among genes.",
+   "paper": "lean4-phylo-species-tree/mp-est"
+  },
+  {
+   "id": "rannala2017.3",
+   "type": "resolution",
+   "text": "Relax the molecular clock under the MSC by adapting relaxed-clock models so that a rate is assigned to each branch of the species tree for every locus, gene-tree branches in the same species sharing that rate.",
+   "paper": "lean4-phylo-species-tree/rannala2017"
+  },
   {
    "id": "rannala2017.3",
    "type": "partial_answer",
@@ -5384,6 +6506,12 @@
   }
  ],
  "lean4-phylo-species-tree/stells": [
+  {
+   "id": "degnan2005.5",
+   "type": "resolution",
+   "text": "Determine the probability of a gene tree when intraspecific sampling is considered, that is, when more than one gene is sampled per species.",
+   "paper": "lean4-phylo-statistics/degnan2005"
+  },
   {
    "id": "degnan2009-gene.2",
    "type": "partial_answer",
@@ -5395,6 +6523,22 @@
    "type": "resolution",
    "text": "Is there a way of computing gene tree probabilities whose cost does not depend linearly on the number of coalescent histories?",
    "paper": "lean4-phylo-statistics/degnan2009-gene"
+  }
+ ],
+ "lean4-phylo-species-tree/stells2": [
+  {
+   "id": "degnan2005.4",
+   "type": "resolution",
+   "text": "For trees with much more than 20 taxa, and for applications such as species tree inference that evaluate many trees, approximate the gene tree probability (eq. 12), for example by importance sampling on the set of coalescent histories or by parallel evaluation over a partition of the histories.",
+   "paper": "lean4-phylo-statistics/degnan2005"
+  }
+ ],
+ "lean4-phylo-species-tree/stem": [
+  {
+   "id": "kubatko2007.4",
+   "type": "resolution",
+   "text": "Develop probabilistic (ML and Bayesian) species-tree methods that explicitly incorporate the coalescent, as alternatives to concatenation in settings with substantial incomplete lineage sorting.",
+   "paper": "lean4-phylo-statistics/kubatko2007"
   }
  ],
  "lean4-phylo-species-tree/tabatabaee2026": [
@@ -5411,6 +6555,12 @@
    "type": "resolution",
    "text": "Take into account the implications of the species tree for the gene tree, for instance by choosing gene trees with a parsimony criterion that counts the duplications and losses each requires, despite the problem of weighting these events.",
    "paper": "lean4-phylo-species-tree/page1997"
+  },
+  {
+   "id": "page2000.2",
+   "type": "extension",
+   "text": "Compute the cost of a species tree over a set of gene trees for each gene, such as a confidence interval around the optimal gene tree (taking e.g. the minimum cost), and use the fit to the species tree to choose among gene trees that sequence data cannot discriminate.",
+   "paper": "lean4-phylo-species-tree/page2000"
   }
  ],
  "lean4-phylo-species-tree/vernot2008": [
@@ -5491,10 +6641,24 @@
  ],
  "lean4-phylo-species-tree/wilkinson2007": [
   {
+   "id": "baum1992.1",
+   "type": "resolution",
+   "text": "Investigate the mathematical properties of the tree-combination procedure, which defines a new kind of consensus tree, and compare it with other consensus measures.",
+   "paper": "lean4-phylo-species-tree/baum1992"
+  },
+  {
    "id": "binindaemonds2003.1",
    "type": "partial_answer",
    "text": "How do the clades on an MRP supertree relate to properties of those clades in the set of source trees? No such relationship is known, unlike for the consensus methods, so the properties of MRP supertree construction remain obscure.",
    "paper": "lean4-phylo-species-tree/binindaemonds2003"
+  }
+ ],
+ "lean4-phylo-species-tree/wu2016": [
+  {
+   "id": "degnan2005.5",
+   "type": "resolution",
+   "text": "Determine the probability of a gene tree when intraspecific sampling is considered, that is, when more than one gene is sampled per species.",
+   "paper": "lean4-phylo-statistics/degnan2005"
   }
  ],
  "lean4-phylo-species-tree/zaman2026": [
@@ -5512,6 +6676,12 @@
   }
  ],
  "lean4-phylo-species-tree/zhang2011": [
+  {
+   "id": "eulenstein1998.3",
+   "type": "extension",
+   "text": "Relax the basic assumption that exactly one gene from each contemporary species is present in the gene tree.",
+   "paper": "lean4-phylo-species-tree/eulenstein1998"
+  },
   {
    "id": "yu2011.1",
    "type": "partial_answer",
@@ -5568,6 +6738,12 @@
   }
  ],
  "lean4-phylo-statistics/allman2011": [
+  {
+   "id": "colless1982.1",
+   "type": "extension",
+   "text": "If phylogenetic analysis must start from a study group known to be monophyletic, taken from a well-analysed more inclusive group, where does this regress end?",
+   "paper": "lean4-phylo-combinatorics/colless1982"
+  },
   {
    "id": "maddison1997.5",
    "type": "extension",
@@ -5835,6 +7011,22 @@
    "type": "resolution",
    "text": "Do species tree families exist whose number of matching coalescent histories grows even faster than for the lodgepole family?",
    "paper": "lean4-phylo-statistics/disanto2015-coalescent"
+  }
+ ],
+ "lean4-phylo-statistics/erdos1999-part2": [
+  {
+   "id": "warnow2001.3",
+   "type": "resolution",
+   "text": "Are there generic techniques for speeding up SQS, as opposed to speed-ups such as the sparse-high search that are tailored to the base phylogenetic method?",
+   "paper": "lean4-phylo-statistics/warnow2001"
+  }
+ ],
+ "lean4-phylo-statistics/fan2020": [
+  {
+   "id": "holmes2001.5",
+   "type": "resolution",
+   "text": "Use fast and slow mutation zones to build a local alignment algorithm, flanking a slow (alignable) zone with two very fast (unalignable) zones.",
+   "paper": "lean4-phylo-alignment/holmes2001"
   }
  ],
  "lean4-phylo-statistics/ford2005": [
@@ -6139,6 +7331,14 @@
    "paper": "lean4-phylo-species-tree/shekhar2018"
   }
  ],
+ "lean4-phylo-statistics/mitchell2019": [
+  {
+   "id": "banos2019.1",
+   "type": "resolution",
+   "text": "Develop a statistical test to decide when empirical quartet concordance factors are close enough to treelike to doubt the presence of a 4-cycle, the first obstacle to turning the identifiability proof into a network construction method for noisy data.",
+   "paper": "lean4-phylo-network/banos2019"
+  }
+ ],
  "lean4-phylo-statistics/mossel2001": [
   {
    "id": "evans2000.3",
@@ -6395,6 +7595,12 @@
  ],
  "lean4-phylo-statistics/roch2012": [
   {
+   "id": "degnan2006.3",
+   "type": "partial_answer",
+   "text": "Identify the procedures for combining data on multiple loci that are best able to overcome anomalous gene trees in species tree inference (candidate strategies: sampling multiple individuals per species, or inferring all three-taxon species trees and assembling them).",
+   "paper": "lean4-phylo-statistics/degnan2006"
+  },
+  {
    "id": "glass.1",
    "type": "partial_answer",
    "text": "Compare the relative effects of sampling more alleles per population versus more loci on the accuracy of GLASS reconstruction for small numbers of genes and alleles, where useful analytic expressions are hard to obtain (only the asymptotic saturation in alleles, Proposition 4, is settled).",
@@ -6595,6 +7801,14 @@
    "paper": "lean4-phylo-statistics/yang1994-statistical"
   }
  ],
+ "lean4-phylo-statistics/rzhetsky1993": [
+  {
+   "id": "rzhetsky1992.1",
+   "type": "resolution",
+   "text": "Extend the analysis of the statistical properties of the minimum-evolution method (the expected OLS sum of branch lengths being smallest for the true tree) from four sequences to an arbitrary number of sequences, an extension the authors announce as mathematically more complicated and to be presented elsewhere.",
+   "paper": "lean4-phylo-gene-tree/rzhetsky1992"
+  }
+ ],
  "lean4-phylo-statistics/scotland2015": [
   {
    "id": "felsenstein1978.2",
@@ -6693,6 +7907,14 @@
    "type": "partial_answer",
    "text": "Is any standard phylogeny estimation method guaranteed to be statistically consistent when gaps in the alignment are treated as missing data, for sequences evolving with substitutions and indels? (The chapter gives only a partial answer, via monotypic alignments under Jukes–Cantor maximum likelihood.)",
    "paper": "lean4-phylo-alignment/warnow2013"
+  }
+ ],
+ "lean4-phylo-statistics/truszkowski2021": [
+  {
+   "id": "degnan2005.4",
+   "type": "partial_answer",
+   "text": "For trees with much more than 20 taxa, and for applications such as species tree inference that evaluate many trees, approximate the gene tree probability (eq. 12), for example by importance sampling on the set of coalescent histories or by parallel evaluation over a partition of the histories.",
+   "paper": "lean4-phylo-statistics/degnan2005"
   }
  ],
  "lean4-phylo-statistics/xi2015": [
