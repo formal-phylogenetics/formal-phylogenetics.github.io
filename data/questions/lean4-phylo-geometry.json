@@ -3560,19 +3560,27 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 3.2 (Analysis of Variance: Tree-Space PCA), p. 79",
-   "answer": "A draft on GitHub gives an exact first-principal-segment algorithm on finite open books. The general BHV optimization remains outside that algorithm.",
+   "answer": "A finite exact algorithm finds the optimal weighted free-endpoint first principal segment on two-dimensional open books. The unrestricted BHV problem remains open here.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "The algorithm handles degeneracies and all finite page counts in the open-book model. The general BHV principal segment problem remains open in this work.",
+     "scope": "The exact solution covers two-dimensional open books with finitely many pages, arbitrary finite nonnegative weighted samples and free finite endpoints. General BHV and higher-dimensional spines remain open.",
      "publication": "draft",
      "check": "independently_checked",
      "works": [
       {
-       "title": "Exact free-endpoint PCA in two-dimensional open books",
-       "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/feragen2013.2-open-book-pca",
-       "shows": "A finite algebraic search computes a globally optimal weighted principal geodesic segment on a two-dimensional open book with finitely many pages and both endpoints free.",
-       "draft": true
+       "title": "Tree-Space Statistics and Approximations for Large-Scale Analysis of Anatomical Trees",
+       "url": "https://doi.org/10.1007/978-3-642-38868-2_7",
+       "authors": "Feragen et al.",
+       "year": "2013",
+       "shows": "Poses the free-endpoint least-squares objective and gives a data-endpoint approximation."
+      },
+      {
+       "title": "Sticky Central Limit Theorems on Open Books",
+       "url": "https://doi.org/10.1214/12-AAP899",
+       "authors": "Hotz et al.",
+       "year": "2013",
+       "shows": "Defines the open-book space and its folded metric."
       }
      ],
      "credits": [
@@ -3587,6 +3595,7 @@
        "type": "human"
       }
      ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/feragen2013.2-open-book-pca",
      "lean": [
       {
        "name": "BookPCA",
@@ -3602,11 +3611,71 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Lean verifies the squared product metric, line projections, compact attainment, exact quadratic and polynomial reduction, finite global candidate coverage and endpoint recovery. The manuscript justifies the arrangement refinement and degree-six algebraic output.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/8c8e099e3d0eab6ac548338756e39566d0b54f02/answers/packages/feragen2013.2-open-book-pca/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/8c8e099e3d0eab6ac548338756e39566d0b54f02/answers/packages/feragen2013.2-open-book-pca/lean/BookPCA/Geometry.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/8c8e099e3d0eab6ac548338756e39566d0b54f02/answers/packages/feragen2013.2-open-book-pca/lean/BookPCA/Polynomials.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/8c8e099e3d0eab6ac548338756e39566d0b54f02/answers/packages/feragen2013.2-open-book-pca/lean/BookPCA/Global.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-04",
+          "note": "Lean, NanoDa and verified Con-Ron accepted all 35 theorem statements. The standalone archive rebuilt and reproduced the finite checks and exact selected-candidate example.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/8c8e099e3d0eab6ac548338756e39566d0b54f02/answers/packages/feragen2013.2-open-book-pca/lean/palomar/BookPCA/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/8c8e099e3d0eab6ac548338756e39566d0b54f02/answers/packages/feragen2013.2-open-book-pca/lean/palomar/BookPCA/Solution.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "proof": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Checked the literal compact frame optimization, conversion to metric lines, guard feasibility, one-variable derivative proof, finite global optimality and localization to a finite interval.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/8c8e099e3d0eab6ac548338756e39566d0b54f02/answers/packages/feragen2013.2-open-book-pca/lean/BookPCA/Existence.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/8c8e099e3d0eab6ac548338756e39566d0b54f02/answers/packages/feragen2013.2-open-book-pca/lean/BookPCA/Candidates.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/8c8e099e3d0eab6ac548338756e39566d0b54f02/answers/packages/feragen2013.2-open-book-pca/lean/BookPCA/Global.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/8c8e099e3d0eab6ac548338756e39566d0b54f02/answers/packages/feragen2013.2-open-book-pca/lean/BookPCA/Geometry.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked projection at every regime boundary, compactness across missing slope orientations, candidate coverage including zero guards, the degree bound and finite endpoint recovery. Independently checked 18 Euclidean cases and nine multi-page samples against exhaustive regimes and recovered segments.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/8c8e099e3d0eab6ac548338756e39566d0b54f02/answers/packages/feragen2013.2-open-book-pca/docs/paper.pdf", "https://doi.org/10.1007/978-3-642-38868-2_7", "https://www2.compute.dtu.dk/~afhar/papers/strat_stat.pdf", "https://docs.sympy.org/latest/modules/polys/reference.html"],
+        "independent": true,
+        "earlier": false
+       }
+      ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked Feragen Section 3.2, equation (2) and Algorithm 1, the open-book product metric and the prior PCA examples. The result solves the free-endpoint objective in the specified two-dimensional model.",
+        "evidence": ["https://doi.org/10.1007/978-3-642-38868-2_7", "https://doi.org/10.1214/12-AAP899", "https://www2.compute.dtu.dk/~afhar/papers/strat_stat.pdf", "https://doi.org/10.1109/TCBB.2014.2309599", "https://github.com/vltanh/phylogenetics-open-questions/blob/8c8e099e3d0eab6ac548338756e39566d0b54f02/answers/packages/feragen2013.2-open-book-pca/docs/paper.pdf"],
+        "independent": true,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -3615,7 +3684,7 @@
         "note": "Compared the cited result with the source question. The algorithm handles degeneracies and all finite page counts in the open-book model. The general BHV principal segment problem remains open in this work.",
         "evidence": ["https://doi.org/10.1007/978-3-642-38868-2_7", "https://github.com/vltanh/phylogenetics-open-questions/blob/b433ff5eab37af4585ab393f800bfe577c0ec971/answers/packages/feragen2013.2-open-book-pca/docs/paper.tex"],
         "independent": true,
-        "earlier": false
+        "earlier": true
        }
       ]
      }
