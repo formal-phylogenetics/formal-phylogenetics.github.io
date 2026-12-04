@@ -5867,14 +5867,14 @@
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "The star result covers exchangeable population laws and a class of clock-tree samples. It leaves partially resolved strata, general nonexchangeable laws and nonclock perturbations open.",
+     "scope": "Global unique star mean for label-exchangeable ultrametric laws with finite tropical second moment and a robust certificate for ordered-triple clock-tree samples. General nonexchangeable laws, nonclock perturbations and partially resolved mean strata remain open.",
      "publication": "draft",
      "check": "independently_checked",
      "works": [
       {
        "title": "Global star means for exchangeable ultrametric laws",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/monod2026.5-sticky-star-means",
-       "shows": "Every label-exchangeable ultrametric law on at least three taxa with a finite tropical second moment has the star as its unique squared tropical Fréchet mean. There is also an open class of fully binary clock-tree samples with a certified star mean.",
+       "shows": "Every label-exchangeable ultrametric law on at least three taxa with finite tropical second moment has the star as its unique squared tropical Fréchet mean. Its linear gap has coefficient E[R]/(3n(n−1)(n−2)), where R is the input coordinate range. An explicit open class of fully binary clock-tree samples also has a certified star mean.",
        "draft": true
       }
      ],
@@ -5905,11 +5905,71 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Lean verifies the actual squared objective, robust finite margin, ordered-triple averaging, the exchangeable population gap, integrability, all-star equality and uniqueness. The manuscript explains graph realization, openness relative to strict topology cells and projective normalization.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/0cc355f9b197e4d60434af33b065e6d60937ef0e/answers/packages/monod2026.5-sticky-star-means/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/0cc355f9b197e4d60434af33b065e6d60937ef0e/answers/packages/monod2026.5-sticky-star-means/lean/StickyStar/Gap.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/0cc355f9b197e4d60434af33b065e6d60937ef0e/answers/packages/monod2026.5-sticky-star-means/lean/StickyStar/Orbit.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/0cc355f9b197e4d60434af33b065e6d60937ef0e/answers/packages/monod2026.5-sticky-star-means/lean/StickyStar/Population.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-04",
+          "note": "Lean, NanoDa and verified Con-Ron accepted all 38 original target statements. The extracted archive rebuilt and replayed the finite and orbit checks.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/0cc355f9b197e4d60434af33b065e6d60937ef0e/answers/packages/monod2026.5-sticky-star-means/lean/palomar/StickyStar/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/0cc355f9b197e4d60434af33b065e6d60937ef0e/answers/packages/monod2026.5-sticky-star-means/lean/palomar/StickyStar/Solution.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "proof": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Checked the actual residual-coordinate objective, ordered-frame count and double count, permutation transitivity, finite-moment domination and measure-preserving averaging, including all-star laws and the positive-mass approximation bound.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/0cc355f9b197e4d60434af33b065e6d60937ef0e/answers/packages/monod2026.5-sticky-star-means/lean/StickyStar/Gap.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/0cc355f9b197e4d60434af33b065e6d60937ef0e/answers/packages/monod2026.5-sticky-star-means/lean/StickyStar/Orbit.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/0cc355f9b197e4d60434af33b065e6d60937ef0e/answers/packages/monod2026.5-sticky-star-means/lean/StickyStar/Population.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked the extrema support inequality, triangle regrouping, binary-clock realization, finite-group averaging and moment bounds. Independent exact searches covered 44,544 orbit objectives, 786 mixture objectives and 300 perturbed finite objectives.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/0cc355f9b197e4d60434af33b065e6d60937ef0e/answers/packages/monod2026.5-sticky-star-means/docs/paper.pdf", "https://doi.org/10.1007/s10013-026-00795-w", "https://doi.org/10.1016/j.jctb.2005.06.004"],
+        "independent": true,
+        "earlier": false
+       }
+      ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked Monod et al. Section 6, Ferry et al. Sections 3–5 on exact finite-sample optimization, and Talbut–McCormack–Monod Section 8.2 on tree-supported data. The result settles the exchangeable ultrametric population class and gives a sufficient finite-sample stickiness certificate.",
+        "evidence": ["https://doi.org/10.1007/s10013-026-00795-w", "https://doi.org/10.1016/j.jsc.2026.102572", "https://arxiv.org/html/2603.15785v2#S8.SS2", "https://github.com/vltanh/phylogenetics-open-questions/blob/0cc355f9b197e4d60434af33b065e6d60937ef0e/answers/packages/monod2026.5-sticky-star-means/docs/paper.pdf"],
+        "independent": true,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -5918,7 +5978,7 @@
         "note": "Compared the cited result with the source question. The star result covers exchangeable population laws and a class of clock-tree samples. It leaves partially resolved strata, general nonexchangeable laws and nonclock perturbations open.",
         "evidence": ["https://doi.org/10.1007/s10013-026-00795-w", "https://github.com/vltanh/phylogenetics-open-questions/blob/7e0624ebfe07246a84ab26cf66e84e6dd86f1565/answers/packages/monod2026.5-sticky-star-means/docs/paper.tex"],
         "independent": true,
-        "earlier": false
+        "earlier": true
        }
       ]
      }
