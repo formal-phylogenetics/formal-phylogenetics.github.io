@@ -13187,19 +13187,20 @@
    "tag": "problem",
    "state": "partial",
    "at": "Background, subsection 'Reducing the influence of isolated local similarities', p. 3",
-   "answer": "A draft on GitHub accounts for compatible placements and scores that reuse letters. It gives a certified bound on random occurrence after selecting an alignment shape.",
+   "answer": "A calibrated scan bound now accounts for compatible placements and shared-residue scores. The bound covers adaptive selection from a fixed weighted catalogue under independent backgrounds.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "The bound is valid after adaptive selection from the fixed weighted catalogue under independent background sequences. Computing the full scan probability and evaluating the resulting alignment objective on biological data remain open.",
+     "scope": "The bound allows adaptive selection from a predeclared weighted catalogue under independent stationary row backgrounds. Exact scan probabilities, efficient catalogue search and biological evaluation remain open.",
      "publication": "draft",
      "check": "independently_checked",
      "works": [
       {
-       "title": "DIALIGN-T: a calibrated scan objective for consistent fragments",
-       "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/dialign-t.1-consistent-scan-calibration",
-       "shows": "Counting placements that obey DIALIGN-T's consistency constraints and evaluating a generating function for the correlated column scores gives an exact expected scan count and a bound on its tail.",
-       "draft": true
+       "title": "DIALIGN-T: An improved algorithm for segment-based multiple sequence alignment",
+       "url": "https://doi.org/10.1186/1471-2105-6-66",
+       "authors": "Subramanian et al.",
+       "year": "2005",
+       "shows": "Asks for a consistency-aware alignment objective and defines fragment tails over whole random sequences."
       }
      ],
      "credits": [
@@ -13214,6 +13215,7 @@
        "type": "human"
       }
      ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/dialign-t.1-consistent-scan-calibration",
      "lean": [
       {
        "name": "ConsistentScan",
@@ -13229,11 +13231,71 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Lean verifies literal placements, independent product marginals, exact column factorization, finite scan and selection calibration, and the one-column DNA tail-to-Potts identity. The manuscript proves the subdivision reduction and applies the published complexity classification.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/e0ef9da33dcdc89fb387759de56f6b7433de26c9/answers/packages/dialign-t.1-consistent-scan-calibration/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/e0ef9da33dcdc89fb387759de56f6b7433de26c9/answers/packages/dialign-t.1-consistent-scan-calibration/lean/ConsistentScan/Source.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/e0ef9da33dcdc89fb387759de56f6b7433de26c9/answers/packages/dialign-t.1-consistent-scan-calibration/lean/ConsistentScan/Hardness.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/e0ef9da33dcdc89fb387759de56f6b7433de26c9/answers/packages/dialign-t.1-consistent-scan-calibration/lean/ConsistentScan/Main.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-04",
+          "note": "Lean, NanoDa and verified Con-Ron accepted all 27 theorem statements. The standalone archive rebuilt and reproduced the finite checks.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/e0ef9da33dcdc89fb387759de56f6b7433de26c9/answers/packages/dialign-t.1-consistent-scan-calibration/lean/palomar/ConsistentScan/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/e0ef9da33dcdc89fb387759de56f6b7433de26c9/answers/packages/dialign-t.1-consistent-scan-calibration/lean/palomar/ConsistentScan/Solution.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "proof": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Checked literal placement recovery, reindexing along the embedding, shared-site column factorization, finite weighted familywise control, and the exact one-column fragment reduction.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/e0ef9da33dcdc89fb387759de56f6b7433de26c9/answers/packages/dialign-t.1-consistent-scan-calibration/lean/ConsistentScan/Geometry.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/e0ef9da33dcdc89fb387759de56f6b7433de26c9/answers/packages/dialign-t.1-consistent-scan-calibration/lean/ConsistentScan/Marginal.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/e0ef9da33dcdc89fb387759de56f6b7433de26c9/answers/packages/dialign-t.1-consistent-scan-calibration/lean/ConsistentScan/Columns.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/e0ef9da33dcdc89fb387759de56f6b7433de26c9/answers/packages/dialign-t.1-consistent-scan-calibration/lean/ConsistentScan/Calibration.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/e0ef9da33dcdc89fb387759de56f6b7433de26c9/answers/packages/dialign-t.1-consistent-scan-calibration/lean/ConsistentScan/Hardness.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/e0ef9da33dcdc89fb387759de56f6b7433de26c9/answers/packages/dialign-t.1-consistent-scan-calibration/lean/ConsistentScan/Main.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked the exact stars-and-bars count and product marginal, shared-site score law, first moment and weighted adaptive bound. The simple-graph hardness proof subdivides each multigraph edge and applies the Tutte classification at (25, 7/6). Independently checked the scan and Potts formulas on finite examples.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/e0ef9da33dcdc89fb387759de56f6b7433de26c9/answers/packages/dialign-t.1-consistent-scan-calibration/docs/paper.pdf", "https://doi.org/10.1186/1471-2105-6-66", "https://doi.org/10.1093/bioinformatics/btq082", "https://doi.org/10.1016/S0004-3702(99)00059-4", "https://doi.org/10.1017/S0305004100068936", "https://doi.org/10.1093/bioinformatics/btm366"],
+        "independent": true,
+        "earlier": false
+       }
+      ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked the DIALIGN-T Background and full-length probability definition, its successor DIALIGN-TX, and Corel et al.’s incidence graph and order constraints. The result addresses the stated question under the specified null.",
+        "evidence": ["https://doi.org/10.1186/1471-2105-6-66", "https://doi.org/10.1186/1748-7188-3-6", "https://doi.org/10.1093/bioinformatics/btq082", "https://github.com/vltanh/phylogenetics-open-questions/blob/e0ef9da33dcdc89fb387759de56f6b7433de26c9/answers/packages/dialign-t.1-consistent-scan-calibration/docs/paper.pdf"],
+        "independent": true,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -13242,7 +13304,7 @@
         "note": "Compared the cited result with the source question. The bound is valid after adaptive selection from the fixed weighted catalogue under independent background sequences. Computing the full scan probability and evaluating the resulting alignment objective on biological data remain open.",
         "evidence": ["https://doi.org/10.1186/1471-2105-6-66", "https://github.com/vltanh/phylogenetics-open-questions/blob/ef63caf8c0f7f2264e98124166f234940e4196cf/answers/packages/dialign-t.1-consistent-scan-calibration/docs/paper.tex"],
         "independent": true,
-        "earlier": false
+        "earlier": true
        }
       ]
      }
