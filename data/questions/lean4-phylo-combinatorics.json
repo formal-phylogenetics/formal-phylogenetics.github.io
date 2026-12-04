@@ -21076,11 +21076,11 @@
    "tag": "problem",
    "state": "solved",
    "at": "Chapter 14 (Equal weights Colless index / I2 index) fact sheet, p. 156",
-   "answer": "Published split recurrences give the finite mean and variance of the equal-weights Colless index under both tree models. Bauman and Rosenberg's preprint gives Yule formulas. A draft on GitHub gives direct finite sums and Gaussian limits for both laws.",
+   "answer": "Published split recurrences give the finite mean and variance under both models. Bauman and Rosenberg give the Yule mean and the covariance entries needed for the variance. A draft on GitHub gives direct finite sums, Gaussian limits and a consistent threshold test.",
    "by": [
     {
      "relation": "resolution",
-     "scope": "For the equal-weights Colless index, the local toll is $|i-j|/(i+j-2)$ for $i+j>2$, and zero for a cherry. Substitution into the recurrence gives both requested moments under both models. The final normalization is by the number of leaves minus two when at least three leaves are present.",
+     "scope": "Substituting the symmetric toll $|i-j|/(i+j-2)$ for $i+j>2$ and zero for a cherry gives the raw first and second moments in both models. Division by $n-2$ gives the normalized index for $n\\ge 3$.",
      "publication": "published",
      "check": "independently_checked",
      "works": [
@@ -21098,18 +21098,28 @@
         "outcome": "passed",
         "by": "OpenAI Codex",
         "type": "ai",
+        "date": "2026-12-04",
+        "note": "Lemma 1.31 gives exact first and second moment equations under each law. The unnormalized equal-weights toll is symmetric and additive. Normalization gives both requested moments.",
+        "evidence": ["https://portalinvestigacio.uib.es/documentos/618a15fb284ce15c8f46422f", "https://doi.org/10.1007/978-3-031-39800-1_14", "https://arxiv.org/abs/1407.3880"],
+        "independent": true,
+        "earlier": false
+       },
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
         "date": "2026-12-02",
         "note": "Compared the cited result with the source question. For the equal-weights Colless index, the local toll is $|i-j|/(i+j-2)$ for $i+j>2$, and zero for a cherry. Substitution into the recurrence gives both requested moments under both models. The final normalization is by the number of leaves minus two when at least three leaves are present.",
         "evidence": ["https://doi.org/10.1007/978-3-031-39800-1", "https://repositori.uib.cat/items/a6cef9fb-3c0f-44ff-83fd-93c675fb5708", "https://repositori.uib.cat/server/api/core/bitstreams/2957b249-8845-4c35-9919-8f418797d892/content"],
         "independent": true,
-        "earlier": false
+        "earlier": true
        }
       ]
      }
     },
     {
      "relation": "partial_answer",
-     "scope": "This explicit computation covers the Yule model. The uniform labelled case follows from the separate additive split recurrence.",
+     "scope": "Table 2 gives the Yule mean. Theorem 5.11 and Appendix A.10 determine its variance by the full covariance quadratic form. The indices printed in Eq. (6.5) need correction.",
      "publication": "draft",
      "check": "independently_checked",
      "works": [
@@ -21118,7 +21128,7 @@
        "url": "https://arxiv.org/abs/2610.40894",
        "authors": "Bauman, Rosenberg",
        "year": "2026",
-       "shows": "The preprint represents the equal-weights Colless index in the daughter-count basis and derives its exact Yule mean and variance."
+       "shows": "The preprint gives the exact Yule mean. Its daughter-count coefficients and covariance matrix give the exact Yule variance by the full quadratic form."
       }
      ],
      "stages": {
@@ -21127,26 +21137,44 @@
         "outcome": "passed",
         "by": "OpenAI Codex",
         "type": "ai",
+        "date": "2026-12-04",
+        "note": "Table 2 agrees with 98 exact Yule means. Theorem 5.11's covariance entries agree with direct counts. At four leaves the full quadratic form gives variance 2/9. The printed Eq. (6.5) repeats diagonal entries.",
+        "evidence": ["https://arxiv.org/abs/2610.40894v1", "https://github.com/vltanh/phylogenetics-open-questions/blob/a7ce9af728c47e2b9bd108980db312885807fe98/answers/packages/fischer2023-balance.27-equal-weights-colless-laws/docs/paper.pdf", "https://doi.org/10.1007/978-3-031-39800-1_14"],
+        "independent": true,
+        "earlier": false
+       },
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
         "date": "2026-12-02",
         "note": "Compared the cited result with the source question. This explicit computation covers the Yule model. The uniform labelled case follows from the separate additive split recurrence.",
         "evidence": ["https://doi.org/10.1007/978-3-031-39800-1", "https://arxiv.org/abs/2610.40894", "https://arxiv.org/abs/2610.40894v1"],
         "independent": true,
-        "earlier": false
+        "earlier": true
        }
       ]
      }
     },
     {
      "relation": "extension",
-     "scope": "The limiting means fall on opposite sides of one half. The finite moments already follow from the published additive split recurrence, and these limits enable a consistent threshold test.",
+     "scope": "This specializes the published split recurrences to give exact, root-inclusive finite moments. It proves positive-variance Gaussian limits under both models, limiting means on opposite sides of one half, and an inverse-linear error bound for the one-half threshold.",
      "publication": "draft",
      "check": "checked",
      "works": [
       {
-       "title": "Equal-weights Colless moments",
-       "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/fischer2023-balance.27-equal-weights-colless-laws",
-       "shows": "Explicit finite sums and nondegenerate central limit theorems describe the equal-weights Colless statistic under Yule and under uniform labelled sampling.",
-       "draft": true
+       "title": "Tree Balance Indices: A Comprehensive Survey",
+       "url": "https://doi.org/10.1007/978-3-031-39800-1",
+       "authors": "Fischer et al.",
+       "year": "2023",
+       "shows": "Defines the normalized equal-weights Colless index and asks for the finite mean and variance under each law."
+      },
+      {
+       "title": "Basis statistics for phylogenetic tree shape: tree balance formulas beyond expectations",
+       "url": "https://arxiv.org/abs/2610.40894",
+       "authors": "Bauman, Rosenberg",
+       "year": "2026",
+       "shows": "Gives the Yule mean, covariance entries and the daughter-count coefficients."
       }
      ],
      "credits": [
@@ -21161,6 +21189,7 @@
        "type": "human"
       }
      ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/fischer2023-balance.27-equal-weights-colless-laws",
      "lean": [
       {
        "name": "I2Moments",
@@ -21176,11 +21205,71 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Lean verifies the two finite moment formulas, four-leaf variance bounds, exact Yule root toll, both centre bounds, and the positive-variance and threshold-error consequences of moment convergence. The manuscript establishes moment convergence and the Gaussian limits.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/a7ce9af728c47e2b9bd108980db312885807fe98/answers/packages/fischer2023-balance.27-equal-weights-colless-laws/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/a7ce9af728c47e2b9bd108980db312885807fe98/answers/packages/fischer2023-balance.27-equal-weights-colless-laws/lean/I2Moments/Main.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/a7ce9af728c47e2b9bd108980db312885807fe98/answers/packages/fischer2023-balance.27-equal-weights-colless-laws/lean/I2Moments/CatalanLaw.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-04",
+          "note": "Lean, NanoDa and verified Con-Ron accepted eleven targets, including six unchanged original statements. The extracted standalone archive rebuilt.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/a7ce9af728c47e2b9bd108980db312885807fe98/answers/packages/fischer2023-balance.27-equal-weights-colless-laws/lean/palomar/I2Moments/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/a7ce9af728c47e2b9bd108980db312885807fe98/answers/packages/fischer2023-balance.27-equal-weights-colless-laws/lean/palomar/I2Moments/Solution.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "proof": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Checked the finite probability laws, exact normalization and toll, the clade-count formulas, Catalan mass and split of the double sum, and the weighted squared-deviation error bound.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/a7ce9af728c47e2b9bd108980db312885807fe98/answers/packages/fischer2023-balance.27-equal-weights-colless-laws/lean/I2Moments/Branching.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/a7ce9af728c47e2b9bd108980db312885807fe98/answers/packages/fischer2023-balance.27-equal-weights-colless-laws/lean/I2Moments/Clades.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/a7ce9af728c47e2b9bd108980db312885807fe98/answers/packages/fischer2023-balance.27-equal-weights-colless-laws/lean/I2Moments/Main.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/a7ce9af728c47e2b9bd108980db312885807fe98/answers/packages/fischer2023-balance.27-equal-weights-colless-laws/lean/I2Moments/CatalanLaw.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked the clade sums, parity formula, conditioned Galton–Watson and binary-search-tree hypotheses, variance positivity, and threshold bound. Independent enumeration covered 46,232 insertion orders, 146,598 labelled trees and 553 daughter covariance entries.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/a7ce9af728c47e2b9bd108980db312885807fe98/answers/packages/fischer2023-balance.27-equal-weights-colless-laws/docs/paper.pdf", "https://doi.org/10.1214/EJP.v20-3627", "https://arxiv.org/abs/1312.1211", "https://arxiv.org/abs/2610.40894v1", "https://arxiv.org/abs/1407.3880"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked the index and both models in Chapter 14. The finite moment formulas answer the source question and the limit laws extend the finite results.",
+        "evidence": ["https://doi.org/10.1007/978-3-031-39800-1_14", "https://github.com/vltanh/phylogenetics-open-questions/blob/a7ce9af728c47e2b9bd108980db312885807fe98/answers/packages/fischer2023-balance.27-equal-weights-colless-laws/docs/paper.pdf", "https://portalinvestigacio.uib.es/documentos/618a15fb284ce15c8f46422f", "https://arxiv.org/abs/2610.40894v1"],
+        "independent": false,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -21189,7 +21278,7 @@
         "note": "Compared the cited result with the source question. The limiting means fall on opposite sides of one half. The finite moments already follow from the published additive split recurrence, and these limits enable a consistent threshold test.",
         "evidence": ["https://doi.org/10.1007/978-3-031-39800-1", "https://github.com/vltanh/phylogenetics-open-questions/blob/c1a9d31eb899fc0e42cbc171d7a427ca001eb5f8/answers/packages/fischer2023-balance.27-equal-weights-colless-laws/docs/paper.tex", "https://repositori.uib.cat/server/api/core/bitstreams/2957b249-8845-4c35-9919-8f418797d892/content", "https://arxiv.org/abs/2610.40894v1"],
         "independent": false,
-        "earlier": false
+        "earlier": true
        }
       ]
      }
