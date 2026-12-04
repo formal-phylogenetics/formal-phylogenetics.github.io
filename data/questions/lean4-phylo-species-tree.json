@@ -22411,19 +22411,20 @@
    "tag": "problem",
    "state": "partial",
    "at": "Discussion, 'Detecting True Splits in a Tree', p. 634",
-   "answer": "A draft on GitHub gives an exact occupancy condition under which many candidate splits have identical scores and proves that the condition has high probability in a family of models.",
+   "answer": "An exact certificate gives a common score for all sufficiently balanced splits, including true splits, under the specified weighted empirical and Jukes–Cantor sampling conditions. The paper bounds score-only inference in this regime. The full distributions at fixed and unknown tree parameters remain open.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "The results describe concentration at one score in a particular large-taxon regime. General score distributions at fixed and unknown tree parameters remain open.",
+     "scope": "An exact certificate gives a common score for all sufficiently balanced splits, including true splits, under the specified weighted empirical and Jukes–Cantor sampling conditions. The paper bounds score-only inference in this regime. The full distributions at fixed and unknown tree parameters remain open.",
      "publication": "draft",
      "check": "checked",
      "works": [
       {
-       "title": "A common atom in balanced split scores",
-       "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/allman2017.1-split-score-collapse",
-       "shows": "A finite occupancy condition makes the empirical flattening scores of balanced splits identical, including after reweighting or bootstrap. An explicit Jukes–Cantor family yields a large-probability common score atom and an associated sample lower bound.",
-       "draft": true
+       "title": "Split Scores: A Tool to Quantify Phylogenetic Signal in Genome-Scale Data",
+       "url": "https://doi.org/10.1093/sysbio/syw103",
+       "authors": "Allman, Kubatko, Rhodes",
+       "year": "2017",
+       "shows": "Defines the normalized flattening score and asks for the distribution of true split scores."
       }
      ],
      "credits": [
@@ -22438,6 +22439,7 @@
        "type": "human"
       }
      ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/allman2017.1-split-score-collapse",
      "lean": [
       {
        "name": "SplitCollapse",
@@ -22453,11 +22455,71 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Lean verifies the literal restriction certificate, compressed Gram spectrum, conditional JC mixture and score atom, the finite decision bound, and the central-split recovery guarantee. The paper supplies the binary-tree realization, zero-padding invariance and bootstrap interpretation.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/4907fa4014cb539ebc254e30a979c743a16bd4a0/answers/packages/allman2017.1-split-score-collapse/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/4907fa4014cb539ebc254e30a979c743a16bd4a0/answers/packages/allman2017.1-split-score-collapse/lean/SplitCollapse/Spectral.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/4907fa4014cb539ebc254e30a979c743a16bd4a0/answers/packages/allman2017.1-split-score-collapse/lean/SplitCollapse/Collapse.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/4907fa4014cb539ebc254e30a979c743a16bd4a0/answers/packages/allman2017.1-split-score-collapse/lean/SplitCollapse/Hoeffding.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-04",
+          "note": "Lean, NanoDa and verified Con-Ron accepted all 36 theorem statements and their canonical proofs. The extracted archive built and reproduced the exact diagnostic and every retained fixture.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/4907fa4014cb539ebc254e30a979c743a16bd4a0/answers/packages/allman2017.1-split-score-collapse/lean/palomar/SplitCollapse/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/4907fa4014cb539ebc254e30a979c743a16bd4a0/answers/packages/allman2017.1-split-score-collapse/lean/palomar/SplitCollapse/Solution.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "proof": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Checked that the score uses ordered real Gram roots of the actual count flattening, that the conditional leaf law is a literal JC mixture, and that the recovery bound derives from independent bounded measurements and their stated means.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/4907fa4014cb539ebc254e30a979c743a16bd4a0/answers/packages/allman2017.1-split-score-collapse/lean/SplitCollapse/Spectral.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/4907fa4014cb539ebc254e30a979c743a16bd4a0/answers/packages/allman2017.1-split-score-collapse/lean/SplitCollapse/JukesCantor.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/4907fa4014cb539ebc254e30a979c743a16bd4a0/answers/packages/allman2017.1-split-score-collapse/lean/SplitCollapse/FiniteProbability.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/4907fa4014cb539ebc254e30a979c743a16bd4a0/answers/packages/allman2017.1-split-score-collapse/lean/SplitCollapse/Recovery.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/4907fa4014cb539ebc254e30a979c743a16bd4a0/answers/packages/allman2017.1-split-score-collapse/lean/SplitCollapse/Hoeffding.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked both restriction directions, weighted spectra, raw-column collision probabilities, the shared conditional bootstrap law, the two-model exponential bound, JC path constants, and the indicator tail calculation. Independently checked 3,264 exact weighted spectra and 432 restriction tests.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/4907fa4014cb539ebc254e30a979c743a16bd4a0/answers/packages/allman2017.1-split-score-collapse/docs/paper.pdf", "https://doi.org/10.1093/sysbio/syw103", "https://doi.org/10.3389/fgene.2021.664357", "https://doi.org/10.1007/s11538-023-01120-z", "https://doi.org/10.1007/s00285-023-01875-y", "https://doi.org/10.1080/01621459.1963.10500830"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked the split-score definition and the question about true-score distributions in the 2017 Discussion. The exact common atom is a partial answer in the specified finite regime. The full distributions at arbitrary parameters and away from the atom remain open.",
+        "evidence": ["https://doi.org/10.1093/sysbio/syw103", "https://doi.org/10.3389/fgene.2021.664357", "https://doi.org/10.1007/s11538-023-01120-z", "https://github.com/vltanh/phylogenetics-open-questions/blob/4907fa4014cb539ebc254e30a979c743a16bd4a0/answers/packages/allman2017.1-split-score-collapse/docs/paper.pdf"],
+        "independent": false,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -22466,7 +22528,7 @@
         "note": "Compared the cited result with the source question. The results describe concentration at one score in a particular large-taxon regime. General score distributions at fixed and unknown tree parameters remain open.",
         "evidence": ["https://doi.org/10.1093/sysbio/syw103", "https://github.com/vltanh/phylogenetics-open-questions/blob/5ddf13e16ccc8c2f23bb2d396c410b3ef8f3a940/answers/packages/allman2017.1-split-score-collapse/docs/paper.tex"],
         "independent": false,
-        "earlier": false
+        "earlier": true
        }
       ]
      }
