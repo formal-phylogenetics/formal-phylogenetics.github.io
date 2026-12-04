@@ -21187,15 +21187,30 @@
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "The characterization covers arbitrary finite class multiplicities and all ties. It includes explicit likelihood reversals as the species branch length varies. Length-based weights for general supertree estimators are outside this model.",
+     "scope": "The result gives the exact quartet portability criterion for known symmetric gene-topology error and arbitrary finite class multiplicities. General supertree weighting and calibration of gene-error channels remain open.",
      "publication": "draft",
      "check": "checked",
      "works": [
       {
-       "title": "When can a gene weight be reused across ILS levels?",
-       "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/burleigh2006.1-weight-portability",
-       "shows": "The draft studies a quartet multispecies coalescent with known symmetric gene-tree error channels. Across an open interval of branch signals, fixed nonnegative weights preserve the full likelihood maximizing set for every finite panel with repeated locus classes exactly when informative classes have equal fidelity and equal positive weight and uninformative classes have weight zero.",
-       "draft": true
+       "title": "Supertree Bootstrapping Methods for Assessing Phylogenetic Variation among Genes in Genome-Scale Data Sets",
+       "url": "https://doi.org/10.1080/10635150500541722",
+       "authors": "Burleigh, Driskell, Sanderson",
+       "year": "2006",
+       "shows": "Proposes unequal input-tree weighting by gene length or number of variable characters."
+      },
+      {
+       "title": "Fast Coalescent-Based Computation of Local Branch Support from Quartet Frequencies",
+       "url": "https://doi.org/10.1093/molbev/msw079",
+       "authors": "Sayyari, Mirarab",
+       "year": "2016",
+       "shows": "Gives the topology probabilities before gene-tree estimation error."
+      },
+      {
+       "title": "QuCo: Quartet-Based Co-Estimation of Species Trees and Gene Trees",
+       "url": "https://doi.org/10.1093/bioinformatics/btac265",
+       "authors": "Rabiee, Mirarab",
+       "year": "2022",
+       "shows": "Marginalizes over gene quartet topology while estimating species quartet likelihood."
       }
      ],
      "credits": [
@@ -21210,6 +21225,7 @@
        "type": "human"
       }
      ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/burleigh2006.1-weight-portability",
      "lean": [
       {
        "name": "GeneWeights",
@@ -21225,11 +21241,71 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Lean verifies the source-model marginalization and likelihood order, the all-panel interval characterization, exact reversals and posterior amplification, and the finite expected-score identity for the known symmetric channel.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/a5ca75f8f5c2df191628dd97deca05269773fe5b/answers/packages/burleigh2006.1-weight-portability/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/a5ca75f8f5c2df191628dd97deca05269773fe5b/answers/packages/burleigh2006.1-weight-portability/lean/GeneWeights/Defs.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/a5ca75f8f5c2df191628dd97deca05269773fe5b/answers/packages/burleigh2006.1-weight-portability/lean/GeneWeights/Local.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/a5ca75f8f5c2df191628dd97deca05269773fe5b/answers/packages/burleigh2006.1-weight-portability/lean/GeneWeights/Witness.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-04",
+          "note": "Lean, NanoDa and verified Con-Ron accepted all nineteen original target statements. The extracted archive rebuilt and the exact reference program reproduced both reversals and the repeated-panel examples.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/a5ca75f8f5c2df191628dd97deca05269773fe5b/answers/packages/burleigh2006.1-weight-portability/lean/palomar/GeneWeights/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/a5ca75f8f5c2df191628dd97deca05269773fe5b/answers/packages/burleigh2006.1-weight-portability/lean/palomar/GeneWeights/Solution.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "proof": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Checked the full maximizing sets including ties, arbitrary natural multiplicities, all-zero classes, positive competing likelihoods, and the polynomial and posterior formulas.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/a5ca75f8f5c2df191628dd97deca05269773fe5b/answers/packages/burleigh2006.1-weight-portability/lean/GeneWeights/Observation.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/a5ca75f8f5c2df191628dd97deca05269773fe5b/answers/packages/burleigh2006.1-weight-portability/lean/GeneWeights/Rigidity.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/a5ca75f8f5c2df191628dd97deca05269773fe5b/answers/packages/burleigh2006.1-weight-portability/lean/GeneWeights/Panels.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/a5ca75f8f5c2df191628dd97deca05269773fe5b/answers/packages/burleigh2006.1-weight-portability/lean/GeneWeights/Local.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/a5ca75f8f5c2df191628dd97deca05269773fe5b/answers/packages/burleigh2006.1-weight-portability/lean/GeneWeights/Witness.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked exact marginalization, rational density for integer panels, derivative rigidity on an open interval, and the three-gene likelihood and posterior witnesses. Independent arithmetic covered 85,176 latent products, 27,648 portable decisions and 24 local reversals.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/a5ca75f8f5c2df191628dd97deca05269773fe5b/answers/packages/burleigh2006.1-weight-portability/docs/paper.pdf", "https://doi.org/10.1080/10635150500541722", "https://doi.org/10.1093/molbev/msw079", "https://aclanthology.org/C14-1145/", "https://doi.org/10.1016/0167-2681(94)90006-X"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Compared Burleigh–Driskell–Sanderson p. 437 with the exact quartet MSC and known error model. The theorem answers portability of local weights. The broader question concerns whole supertrees.",
+        "evidence": ["https://doi.org/10.1080/10635150500541722", "https://doi.org/10.1093/molbev/msw079", "https://doi.org/10.1093/molbev/msac215", "https://doi.org/10.1093/bioinformatics/btac265", "https://github.com/vltanh/phylogenetics-open-questions/blob/a5ca75f8f5c2df191628dd97deca05269773fe5b/answers/packages/burleigh2006.1-weight-portability/docs/paper.pdf"],
+        "independent": false,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -21238,7 +21314,7 @@
         "note": "Compared the cited result with the source question. The characterization covers arbitrary finite class multiplicities and all ties. It includes explicit likelihood reversals as the species branch length varies. Length-based weights for general supertree estimators are outside this model.",
         "evidence": ["https://doi.org/10.1080/10635150500541722", "https://github.com/vltanh/phylogenetics-open-questions/blob/17d1abdd8db614cf549d2f3db3f847bf3b5790cf/answers/packages/burleigh2006.1-weight-portability/docs/paper.tex"],
         "independent": false,
-        "earlier": false
+        "earlier": true
        }
       ]
      }
