@@ -7865,15 +7865,37 @@
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "Tied times and arbitrary ranked binary refinements are covered. The Euclidean metric lies between $d_1/\\sqrt{n-1}$ and $d_1$, with sharp dimension dependence. A globally optimal Euclidean itinerary or arbitrarily accurate approximation to its length remains open.",
+     "scope": "The exact limit of the natural unit-cost grid is intrinsic L1 distance. The sharp corrected rounding bound and exact chord certificates include tied times and arbitrary ranked binary refinements. A discretization with arbitrarily small error for the original Euclidean metric remains open.",
      "publication": "draft",
      "check": "independently_checked",
      "works": [
       {
-       "title": "The limit of discrete coalescent distances",
-       "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/collienne2021-discrete.5-l1-discretization",
-       "shows": "After correcting for the edges changing ranked topology, the rounded discrete coalescent distances approximate the intrinsic $L^1$ time-tree distance with sharp error at most $(n-1)\\delta$ for mesh $\\delta$. The draft computes the limiting distance in quadratic arithmetic time.",
-       "draft": true
+       "title": "Discrete Coalescent Trees",
+       "url": "https://doi.org/10.1007/s00285-021-01685-0",
+       "authors": "Collienne et al.",
+       "year": "2021",
+       "shows": "Gives the integer shortest-path algorithm and poses a discretization question for real time trees."
+      },
+      {
+       "title": "The Space of Ultrametric Phylogenetic Trees",
+       "url": "https://doi.org/10.1016/j.jtbi.2016.05.001",
+       "authors": "Gavryushkin, Drummond",
+       "year": "2016",
+       "shows": "Defines ranked simplices with equal-time gluing and their piecewise Euclidean metric."
+      },
+      {
+       "title": "Computing Nearest Neighbour Interchange Distances Between Ranked Phylogenetic Trees",
+       "url": "https://doi.org/10.1007/s00285-021-01567-5",
+       "authors": "Collienne, Gavryushkin",
+       "year": "2021",
+       "shows": "Supplies the rank-exchange and nearest-neighbour-interchange schedule."
+      },
+      {
+       "title": "Spaces of Ranked Tree-Child Networks",
+       "url": "https://doi.org/10.1007/s00285-025-02265-2",
+       "authors": "Moulton, Spillner",
+       "year": "2025",
+       "shows": "Identifies ranked trees with maximal partition chains and explains one-partition adjacency."
       }
      ],
      "credits": [
@@ -7888,6 +7910,7 @@
        "type": "human"
       }
      ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/collienne2021-discrete.5-l1-discretization",
      "lean": [
       {
        "name": "TimeTreeLimit",
@@ -7903,11 +7926,71 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Lean verifies rank-staircase conjugacy, expansion into unit DCT walks, finite-walk transfer, quantitative convergence and intrinsic L1 identification, sharp rounding and norm comparison, height clipping and refinement invariance. The metric theorem takes shortestness of the published integer FindPath+ schedule as an explicit premise.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/2e463da7d2cd92272544bf1964dd13662def4409/answers/packages/collienne2021-discrete.5-l1-discretization/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/2e463da7d2cd92272544bf1964dd13662def4409/answers/packages/collienne2021-discrete.5-l1-discretization/lean/TimeTreeLimit/Main.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/2e463da7d2cd92272544bf1964dd13662def4409/answers/packages/collienne2021-discrete.5-l1-discretization/lean/TimeTreeLimit/Metric.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/2e463da7d2cd92272544bf1964dd13662def4409/answers/packages/collienne2021-discrete.5-l1-discretization/lean/TimeTreeLimit/Sharp.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/2e463da7d2cd92272544bf1964dd13662def4409/answers/packages/collienne2021-discrete.5-l1-discretization/lean/TimeTreeLimit/Norms.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-04",
+          "note": "Lean, NanoDa and verified Con-Ron accepted all 125 original theorem statements. Both the canonical modules and the standalone proof replay were audited. The archive rebuilt and reproduced the exact tests.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/2e463da7d2cd92272544bf1964dd13662def4409/answers/packages/collienne2021-discrete.5-l1-discretization/lean/palomar/TimeTreeLimit/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/2e463da7d2cd92272544bf1964dd13662def4409/answers/packages/collienne2021-discrete.5-l1-discretization/lean/palomar/TimeTreeLimit/Solution.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "proof": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Checked the legal integer unit-step induction, the two walk transfers, exact perturbation estimates, the sharp same-chamber constructions and the zero-cost boundary identifications.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/2e463da7d2cd92272544bf1964dd13662def4409/answers/packages/collienne2021-discrete.5-l1-discretization/lean/TimeTreeLimit/Program.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/2e463da7d2cd92272544bf1964dd13662def4409/answers/packages/collienne2021-discrete.5-l1-discretization/lean/TimeTreeLimit/IntegerPaths.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/2e463da7d2cd92272544bf1964dd13662def4409/answers/packages/collienne2021-discrete.5-l1-discretization/lean/TimeTreeLimit/UnitGrid.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/2e463da7d2cd92272544bf1964dd13662def4409/answers/packages/collienne2021-discrete.5-l1-discretization/lean/TimeTreeLimit/Walks.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/2e463da7d2cd92272544bf1964dd13662def4409/answers/packages/collienne2021-discrete.5-l1-discretization/lean/TimeTreeLimit/Sharp.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/2e463da7d2cd92272544bf1964dd13662def4409/answers/packages/collienne2021-discrete.5-l1-discretization/lean/TimeTreeLimit/Quotient.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked the shortest-schedule premise, removable rank staircase, finite-walk lifting and projection, sharp centered error, exact chamber norm bounds and chord upper certificate. Independent partition-event enumeration checked 2,240 exact distances, including 1,637 pairs with tied times.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/2e463da7d2cd92272544bf1964dd13662def4409/answers/packages/collienne2021-discrete.5-l1-discretization/docs/paper.pdf", "https://doi.org/10.1007/s00285-021-01685-0", "https://doi.org/10.1016/j.jtbi.2016.05.001", "https://doi.org/10.1007/s00285-021-01567-5", "https://doi.org/10.1007/s00285-025-02265-2"],
+        "independent": true,
+        "earlier": false
+       }
+      ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Read the discretization question in Collienne et al. Section 5 and the Euclidean gluing in Gavryushkin and Drummond Section 5.1. Reviewed the unit-grid metric and its limitation for Euclidean approximation.",
+        "evidence": ["https://doi.org/10.1007/s00285-021-01685-0", "https://doi.org/10.1016/j.jtbi.2016.05.001", "https://doi.org/10.1007/s00285-025-02265-2", "https://github.com/vltanh/phylogenetics-open-questions/blob/2e463da7d2cd92272544bf1964dd13662def4409/answers/packages/collienne2021-discrete.5-l1-discretization/docs/paper.pdf"],
+        "independent": true,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -7916,7 +7999,7 @@
         "note": "Compared the cited result with the source question. Tied times and arbitrary ranked binary refinements are covered. The Euclidean metric lies between $d_1/\\sqrt{n-1}$ and $d_1$, with sharp dimension dependence. A globally optimal Euclidean itinerary or arbitrarily accurate approximation to its length remains open.",
         "evidence": ["https://doi.org/10.1007/s00285-021-01685-0", "https://github.com/vltanh/phylogenetics-open-questions/blob/17d1abdd8db614cf549d2f3db3f847bf3b5790cf/answers/packages/collienne2021-discrete.5-l1-discretization/docs/paper.tex", "https://pmc.ncbi.nlm.nih.gov/articles/PMC8571255/", "https://doi.org/10.1016/j.jtbi.2016.05.001"],
         "independent": true,
-        "earlier": false
+        "earlier": true
        }
       ]
      }
