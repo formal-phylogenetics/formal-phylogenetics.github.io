@@ -22818,15 +22818,30 @@
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "The inversion uses population site-pattern marginals and, for recovery of an unknown generator from pair differences, two distinct divergence ages. It provides a reconstruction and initializer. Implementing the general-GTR MAPCL likelihood and allowing branch-specific populations remain open.",
+     "scope": "The inverse covers population site-pattern marginals under a homogeneous reversible clock with one common population parameter. Recovering an unknown generator by pair differences needs two distinct ages. The F81 triple inverse covers stars with a nonzero contrast. Extending the full MAPCL posterior remains open.",
      "publication": "draft",
      "check": "checked",
      "works": [
       {
-       "title": "Exact reversible-model reconstruction of population size and speciation times",
-       "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/peng2022.1-reversible-time-reconstruction",
-       "shows": "Under a stationary homogeneous reversible clock process with a common population parameter, matrix-log differences recover the normalized generator. Two spectral rates identify population size and divergence times, with an additional triple contrast in the one-rate F81 case.",
-       "draft": true
+       "title": "Estimation of speciation times under the multispecies coalescent",
+       "url": "https://doi.org/10.1093/bioinformatics/btac679",
+       "authors": "Peng, Swofford, Kubatko",
+       "year": "2022",
+       "shows": "Proposes extending the JC69 MAPCL estimator to GTR and its submodels."
+      },
+      {
+       "title": "Species Tree Inference from Genomic Sequences Using the Log-Det Distance",
+       "url": "https://doi.org/10.1137/18M1194134",
+       "authors": "Allman, Long, Rhodes",
+       "year": "2019",
+       "shows": "Gives reversible spectral pair integration and the constant coalescent correction."
+      },
+      {
+       "title": "Identifiability of speciation times under the multispecies coalescent",
+       "url": "https://doi.org/10.1016/j.jtbi.2024.111927",
+       "authors": "Kubatko, Leonard, Chifman",
+       "year": "2024",
+       "shows": "Establishes JC69 three- and four-taxon time identifiability and gives corresponding estimators."
       }
      ],
      "credits": [
@@ -22841,6 +22856,7 @@
        "type": "human"
       }
      ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/peng2022.1-reversible-time-reconstruction",
      "lean": [
       {
        "name": "ReversibleTimes",
@@ -22856,11 +22872,71 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Lean verifies literal pair and triple pruning and integration, observable marginal and matrix-log identities, the two-rate inverse, and the F81 fibre and third-contrast inverse. MSC sampling consistency and ultrametric tree reconstruction are used in the manuscript.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/dfb98c0914c6c3370620d1d006ee5badc7c1c9ac/answers/packages/peng2022.1-reversible-time-reconstruction/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/dfb98c0914c6c3370620d1d006ee5badc7c1c9ac/answers/packages/peng2022.1-reversible-time-reconstruction/lean/ReversibleTimes/Model.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/dfb98c0914c6c3370620d1d006ee5badc7c1c9ac/answers/packages/peng2022.1-reversible-time-reconstruction/lean/ReversibleTimes/Matrices.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/dfb98c0914c6c3370620d1d006ee5badc7c1c9ac/answers/packages/peng2022.1-reversible-time-reconstruction/lean/ReversibleTimes/F81.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-04",
+          "note": "Lean, NanoDa and verified Con-Ron accepted all 73 targets after renaming the reserved decay-rate binder. The extracted standalone archive rebuilt and reproduced the original and independent checks.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/dfb98c0914c6c3370620d1d006ee5badc7c1c9ac/answers/packages/peng2022.1-reversible-time-reconstruction/lean/palomar/ReversibleTimes/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/dfb98c0914c6c3370620d1d006ee5badc7c1c9ac/answers/packages/peng2022.1-reversible-time-reconstruction/lean/palomar/ReversibleTimes/Solution.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "proof": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Checked stationary pruning, integrability, finite spectral integration, continuous functional calculus, strict monotonicity and the two nested coalescent histories.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/dfb98c0914c6c3370620d1d006ee5badc7c1c9ac/answers/packages/peng2022.1-reversible-time-reconstruction/lean/ReversibleTimes/Histories.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/dfb98c0914c6c3370620d1d006ee5badc7c1c9ac/answers/packages/peng2022.1-reversible-time-reconstruction/lean/ReversibleTimes/Model.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/dfb98c0914c6c3370620d1d006ee5badc7c1c9ac/answers/packages/peng2022.1-reversible-time-reconstruction/lean/ReversibleTimes/Moments.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/dfb98c0914c6c3370620d1d006ee5badc7c1c9ac/answers/packages/peng2022.1-reversible-time-reconstruction/lean/ReversibleTimes/F81.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked the pair resolvent, basis-independent comparison of normalized generators, scalar population inverse, exceptional age-shift fibre and both F81 histories. Independent integration checked 144 pair matrices, including 48 zero-age cases, and 12 full F81 tensors.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/dfb98c0914c6c3370620d1d006ee5badc7c1c9ac/answers/packages/peng2022.1-reversible-time-reconstruction/docs/paper.pdf", "https://doi.org/10.1137/18M1194134", "https://doi.org/10.1016/j.jtbi.2024.111927", "https://doi.org/10.1534/genetics.111.129569", "https://doi.org/10.1016/j.jtbi.2009.12.022"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked the general-GTR proposal in Peng’s Section 4.3, the common spectral correction in Allman et al., the prior JC69 result, and the gamma-rate distinction.",
+        "evidence": ["https://doi.org/10.1093/bioinformatics/btac679", "https://doi.org/10.1137/18M1194134", "https://doi.org/10.1016/j.jtbi.2024.111927", "https://doi.org/10.1016/j.jtbi.2009.12.022", "https://github.com/vltanh/phylogenetics-open-questions/blob/dfb98c0914c6c3370620d1d006ee5badc7c1c9ac/answers/packages/peng2022.1-reversible-time-reconstruction/docs/paper.pdf"],
+        "independent": false,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -22869,7 +22945,7 @@
         "note": "Compared the cited result with the source question. The inversion uses population site-pattern marginals and, for recovery of an unknown generator from pair differences, two distinct divergence ages. It provides a reconstruction and initializer. Implementing the general-GTR MAPCL likelihood and allowing branch-specific populations remain open.",
         "evidence": ["https://doi.org/10.1093/bioinformatics/btac679", "https://github.com/vltanh/phylogenetics-open-questions/blob/ef63caf8c0f7f2264e98124166f234940e4196cf/answers/packages/peng2022.1-reversible-time-reconstruction/docs/paper.tex"],
         "independent": false,
-        "earlier": false
+        "earlier": true
        }
       ]
      }
