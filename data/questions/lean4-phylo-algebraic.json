@@ -706,21 +706,29 @@
    "text": "Determine the number of independent linear invariants of a given tree without deriving them all; for sequentially branching trees the paper finds $n_k = 4(n_{k-1} + 2)$ for $k \\ge 5$, but for nonsequentially branching trees no simple relationship is found, though $n_k$ seems larger than for the sequentially branching tree.",
    "kind": "theoretical",
    "tag": "problem",
-   "state": "partial",
+   "state": "claimed",
    "at": "Section 'The Number of Independent Invariants of Large Trees', p. 223",
-   "answer": "Steel and Fu give the exact shape-independent count $4^n-F_{2n-2}$ for the Jukes–Cantor restriction. A draft gives a bottom-up count of independent homogeneous linear invariants on every rooted binary tree for a specified balanced-transversion model with arbitrary root distribution, and counts the intersection over edge rootings. The convention behind the Fu–Li sequential recurrence still needs to be identified.",
+   "answer": "The balanced-transversion invariant dimension can be computed bottom-up without listing the invariants. The minimum occurs precisely for sequentially branching trees. The corrected recurrence is $I_n=4I_{n-1}+2(n-1)$ and gives 906 invariants at six leaves. A separate recurrence counts the intersection over edge rootings.",
    "by": [
     {
-     "relation": "partial_answer",
-     "scope": "The recursion counts invariants without listing them for a precise rate and root model. Matching the model to the sequential Fu–Li recurrence remains unresolved.",
+     "relation": "resolution",
+     "scope": "The recurrence counts the full linear invariant space on every rooted binary tree in Fu and Li's balanced-transversion model. It corrects the sequential recurrence and the five-leaf 2–3 split example. The same package counts the intersection over all physical edge rootings.",
      "publication": "draft",
      "check": "checked",
      "works": [
       {
-       "title": "Partial: counting balanced-transversion invariants on rooted trees and across rootings",
-       "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/fu1992-construction.1-linear-invariant-count",
-       "shows": "In the stated six-parameter balanced-transversion model the invariant dimension is $4^n-S(T)$, where $S(\\mathrm{leaf})=4$ and $S((L,R))=S(L)S(R)-2|L||R|$. Rooted caterpillars uniquely minimize it. The manuscript also counts invariants common to every edge rooting of an unrooted binary tree.",
-       "draft": true
+       "title": "Construction of linear invariants in phylogenetic inference",
+       "url": "https://doi.org/10.1016/0025-5564(92)90045-x",
+       "authors": "Fu, Li",
+       "year": "1992",
+       "shows": "The source specifies the stochastic semigroup and zero-expectation space. Its printed sequential recurrence and five-leaf figure are corrected here."
+      },
+      {
+       "title": "A derivation of all linear invariants for a nonbalanced transversion model",
+       "url": "https://doi.org/10.1007/BF00160261",
+       "authors": "Trang Nguyen, Terence P. Speed",
+       "year": "1992",
+       "shows": "The balanced specialization has a complete tensor basis and the weak intersection over rootings. The 2–3 split has 308 invariants."
       }
      ],
      "credits": [
@@ -735,6 +743,7 @@
        "type": "human"
       }
      ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/fu1992-construction.1-linear-invariant-count",
      "lean": [
       {
        "name": "TransversionCount",
@@ -750,11 +759,71 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Lean verifies the original matrix constraints, complete invariant basis, general rooted dimension and caterpillar minimum, corrected sequential recurrence and exact examples, the all-edge-rootings basis and count, and the sequential weak closed form.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/a6830fe311165cb75e427f774cd71cb722383f95/answers/packages/fu1992-construction.1-linear-invariant-count/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/a6830fe311165cb75e427f774cd71cb722383f95/answers/packages/fu1992-construction.1-linear-invariant-count/lean/TransversionCount/Main.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/a6830fe311165cb75e427f774cd71cb722383f95/answers/packages/fu1992-construction.1-linear-invariant-count/lean/TransversionCount/Unrooted.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-04",
+          "note": "Lean, NanoDa and verified Con-Ron accepted all 41 statements, including 37 unchanged original targets. The standalone built and returned all six exact requested example counts.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/a6830fe311165cb75e427f774cd71cb722383f95/answers/packages/fu1992-construction.1-linear-invariant-count/lean/palomar/TransversionCount/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/a6830fe311165cb75e427f774cd71cb722383f95/answers/packages/fu1992-construction.1-linear-invariant-count/lean/palomar/TransversionCount/Solution.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "proof": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Checked equivalent stochastic constraints, arbitrary root laws, homogeneous annihilator dimensions, full pattern-coordinate transforms, and exact intersection over physical edge rootings.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/a6830fe311165cb75e427f774cd71cb722383f95/answers/packages/fu1992-construction.1-linear-invariant-count/lean/TransversionCount/Source.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/a6830fe311165cb75e427f774cd71cb722383f95/answers/packages/fu1992-construction.1-linear-invariant-count/lean/TransversionCount/Coordinates.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/a6830fe311165cb75e427f774cd71cb722383f95/answers/packages/fu1992-construction.1-linear-invariant-count/lean/TransversionCount/Unrooted.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/a6830fe311165cb75e427f774cd71cb722383f95/answers/packages/fu1992-construction.1-linear-invariant-count/lean/TransversionCount/Main.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked all seven printed basis matrices, the strict positive span, the scalar merge and caterpillar extremum, and the root-edge transport. Independent exact replay covered 1,715,796 spectrum coordinates and recovered 308 for the 2–3 split, 906 for the six-leaf caterpillar and 16 for the weak quartet.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/a6830fe311165cb75e427f774cd71cb722383f95/answers/packages/fu1992-construction.1-linear-invariant-count/docs/paper.pdf", "https://doi.org/10.1016/0025-5564(92)90045-X", "https://digicoll.lib.berkeley.edu/record/85535/files/301.pdf"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Fu and Li define the fixed-root expected-spectrum annihilator for the same semigroup on pp. 202–208. The recurrence answers the dimension question for all shapes, including nonsequential ones.",
+        "evidence": ["https://doi.org/10.1016/0025-5564(92)90045-X", "https://github.com/vltanh/phylogenetics-open-questions/blob/a6830fe311165cb75e427f774cd71cb722383f95/answers/packages/fu1992-construction.1-linear-invariant-count/docs/paper.pdf", "https://digicoll.lib.berkeley.edu/record/85535/files/301.pdf"],
+        "independent": false,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -763,14 +832,14 @@
         "note": "Compared the cited result with the source question. The recursion counts invariants without listing them for a precise rate and root model. Matching the model to the sequential Fu–Li recurrence remains unresolved.",
         "evidence": ["https://doi.org/10.1016/0025-5564(92)90045-x", "https://github.com/vltanh/phylogenetics-open-questions/blob/bbae762ea2eb4ab741c0f7494dd4d4f7d3cfdd9e/answers/packages/fu1992-construction.1-linear-invariant-count/docs/paper.tex", "https://github.com/vltanh/phylogenetics-open-questions/blob/bbae762ea2eb4ab741c0f7494dd4d4f7d3cfdd9e/answers/packages/fu1992-construction.1-linear-invariant-count/checks/verify.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/bbae762ea2eb4ab741c0f7494dd4d4f7d3cfdd9e/answers/packages/fu1992-construction.1-linear-invariant-count/checks/verify_unrooted.py"],
         "independent": false,
-        "earlier": false
+        "earlier": true
        }
       ]
      }
     },
     {
      "relation": "partial_answer",
-     "scope": "This gives the requested kind of exact count in the Jukes–Cantor restriction. The larger balanced-transversion model can have a different invariant space.",
+     "scope": "This gives an exact count for the equilibrium Jukes–Cantor model on binary trees. The balanced-transversion semigroup in the question has a different invariant space.",
      "publication": "published",
      "check": "independently_checked",
      "works": [
@@ -779,7 +848,7 @@
        "url": "https://doi.org/10.1089/cmb.1995.2.39",
        "authors": "Steel, Fu",
        "year": "1995",
-       "shows": "Steel and Fu give a basis indexed through subforests of a tree. For any binary tree on $n$ leaves the space of homogeneous linear Jukes–Cantor invariants has dimension $4^n-F_{2n-2}$, independent of tree shape."
+       "shows": "Steel and Fu give a basis indexed through subforests of a tree. For any binary tree on $n$ leaves the space of homogeneous linear equilibrium Jukes–Cantor invariants has dimension $4^n-F_{2n-2}$, independent of tree shape."
       }
      ],
      "stages": {
@@ -788,11 +857,21 @@
         "outcome": "passed",
         "by": "OpenAI Codex",
         "type": "ai",
+        "date": "2026-12-04",
+        "note": "The theorem and Lemma 3 give the shape-independent Fibonacci dimension for the equilibrium JC model. Fu and Li's row constraints define the larger source semigroup.",
+        "evidence": ["https://github.com/formal-phylogenetics/lean4-phylo-library/tree/main/papers/lean4-phylo-algebraic/steel1995-classifying", "https://doi.org/10.1016/0025-5564(92)90045-X"],
+        "independent": true,
+        "earlier": false
+       },
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
         "date": "2026-12-02",
         "note": "Compared the cited result with the source question. This gives the requested kind of exact count in the Jukes–Cantor restriction. The larger balanced-transversion model can have a different invariant space.",
         "evidence": ["https://doi.org/10.1016/0025-5564(92)90045-x", "https://doi.org/10.1089/cmb.1995.2.39"],
         "independent": true,
-        "earlier": false
+        "earlier": true
        }
       ]
      }
