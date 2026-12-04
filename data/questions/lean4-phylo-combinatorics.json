@@ -19192,11 +19192,11 @@
    "tag": "problem",
    "state": "solved",
    "at": "Chapter 9 (ŝ-shape statistic) fact sheet, p. 91",
-   "answer": "The shape statistic equals the additive log-size statistic on the binary search tree obtained by deleting its external leaves. Published split recurrences give exact moments under both models. A draft on GitHub gives explicit finite sums and uses the statistic to distinguish the two models.",
+   "answer": "Published split recurrences give the exact moments under Yule and uniform labelled sampling. Deleting external leaves gives the binary-search-tree log-size functional and transfers its limiting laws. The accompanying manuscript gives the explicit finite clade sums and an exponential rate for the model test.",
    "by": [
     {
      "relation": "resolution",
-     "scope": "For the shape statistic, the local toll is $\\log(i+j-1)$ for daughter sizes $i$ and $j$. Substitution into the recurrence gives both requested moments under both models. The root contributes this toll once.",
+     "scope": "Substituting the symmetric toll log(i+j−1) for the two daughter sizes in the published recurrence gives both exact moments under each model. The root contributes once.",
      "publication": "published",
      "check": "independently_checked",
      "works": [
@@ -19214,18 +19214,28 @@
         "outcome": "passed",
         "by": "OpenAI Codex",
         "type": "ai",
+        "date": "2026-12-04",
+        "note": "Lemma 1.31 computes the first and second moments for a binary-recursive index. The daughter distributions and symmetric shape toll give both requested models.",
+        "evidence": ["https://doi.org/10.1007/978-3-031-39800-1_9", "https://repositori.uib.cat/items/a6cef9fb-3c0f-44ff-83fd-93c675fb5708", "https://arxiv.org/abs/1407.3880"],
+        "independent": true,
+        "earlier": false
+       },
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
         "date": "2026-12-02",
         "note": "Compared the cited result with the source question. For the shape statistic, the local toll is $\\log(i+j-1)$ for daughter sizes $i$ and $j$. Substitution into the recurrence gives both requested moments under both models. The root contributes this toll once.",
         "evidence": ["https://doi.org/10.1007/978-3-031-39800-1", "https://repositori.uib.cat/items/a6cef9fb-3c0f-44ff-83fd-93c675fb5708", "https://repositori.uib.cat/server/api/core/bitstreams/2957b249-8845-4c35-9919-8f418797d892/content"],
         "independent": true,
-        "earlier": false
+        "earlier": true
        }
       ]
      }
     },
     {
      "relation": "partial_answer",
-     "scope": "The basis calculation covers the Yule model. The uniform labelled model is outside that computation.",
+     "scope": "The root-inclusive mean and basis covariance contraction give the finite moments under Yule–Harding sampling.",
      "publication": "draft",
      "check": "independently_checked",
      "works": [
@@ -19243,9 +19253,48 @@
         "outcome": "passed",
         "by": "OpenAI Codex",
         "type": "ai",
+        "date": "2026-12-04",
+        "note": "Theorem 6.2 gives the corrected mean, while Equation (6.4) and Theorem 5.10 give the variance with equal log-toll coefficient vectors.",
+        "evidence": ["https://doi.org/10.1007/978-3-031-39800-1_9", "https://arxiv.org/abs/2610.40894v1"],
+        "independent": true,
+        "earlier": false
+       },
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
         "date": "2026-12-02",
         "note": "Compared the cited result with the source question. The basis calculation covers the Yule model. The uniform labelled model is outside that computation.",
         "evidence": ["https://doi.org/10.1007/978-3-031-39800-1", "https://arxiv.org/abs/2610.40894", "https://arxiv.org/abs/2610.40894v1"],
+        "independent": true,
+        "earlier": true
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "The tree-model transfer sends n phylogenetic leaves to n−1 keys and gives the Yule central limit law using Fill's result. It also identifies the shape statistic as the Yule–uniform likelihood-test statistic.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "The mean, variance and limiting distribution of two statistics sensitive to phylogenetic tree balance",
+       "url": "https://doi.org/10.1214/105051606000000547",
+       "authors": "Michael G. B. Blum, Olivier François, Svante Janson",
+       "year": "2006",
+       "shows": "The binary-search-tree correspondence transfers the shape functional to phylogenetic trees under both sampling models. Fill's normal limit gives the Yule limit in leaf coordinates."
+      }
+     ],
+     "stages": {
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Remark 5 identifies the shape-statistic test and Yule limit. Lemmas 1 and 2 prove the model correspondence and the transfer for an additive toll.",
+        "evidence": ["https://doi.org/10.1007/978-3-031-39800-1_9", "https://doi.org/10.1214/105051606000000547", "https://onlinelibrary.wiley.com/doi/10.1002/%28SICI%291098-2418%28199601%298%3A1%3C1%3A%3AAID-RSA1%3E3.0.CO%3B2-1"],
         "independent": true,
         "earlier": false
        }
@@ -19254,7 +19303,7 @@
     },
     {
      "relation": "partial_answer",
-     "scope": "Deleting external leaves maps PDA trees with random ordering to the Catalan model. This gives large-size behavior for the uniform part of the question.",
+     "scope": "Deleting external leaves maps randomly ordered PDA trees to the uniform Catalan model on n−1 keys. The cited laws give asymptotics for the uniform mean and variance and a Gaussian limit.",
      "publication": "published",
      "check": "independently_checked",
      "works": [
@@ -19263,11 +19312,21 @@
        "url": "https://doi.org/10.1016/j.tcs.2004.05.010",
        "authors": "James Allen Fill and Nevin Kapur",
        "year": "2004",
-       "shows": "The additive log-size functional on uniform Catalan trees has a linear leading mean, variance of order size times log size, and a Gaussian limit."
+       "shows": "The Catalan log-size functional has mean c(m+1)−2√(πm)+O(1), variance asymptotic 8(1−log 2)m log m, and a normal limit after centering and variance-standardizing."
       }
      ],
      "stages": {
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Section 4 gives the square-root correction, the variance constant and the standardized normal law. The model correspondence shifts the internal-key count by one.",
+        "evidence": ["https://doi.org/10.1007/978-3-031-39800-1_9", "https://doi.org/10.1016/j.tcs.2004.05.010", "https://doi.org/10.1214/105051606000000547"],
+        "independent": true,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -19276,14 +19335,14 @@
         "note": "Compared the cited result with the source question. Deleting external leaves maps PDA trees with random ordering to the Catalan model. This gives large-size behavior for the uniform part of the question.",
         "evidence": ["https://doi.org/10.1007/978-3-031-39800-1", "https://doi.org/10.1016/j.tcs.2004.05.010"],
         "independent": true,
-        "earlier": false
+        "earlier": true
        }
       ]
      }
     },
     {
      "relation": "partial_answer",
-     "scope": "The displayed sum over proper clades must add the deterministic root term $\\log(n-1)$ for the full statistic. It supplies mean information but leaves the finite variance to another calculation.",
+     "scope": "Proposition 10 gives the proper-clade sum. Adding the deterministic root toll log(n−1) gives the full expectation for n≥2, including for PDA. The upper bound by the Sackin index is valid.",
      "publication": "published",
      "check": "independently_checked",
      "works": [
@@ -19292,7 +19351,7 @@
        "url": "https://doi.org/10.1007/s11538-025-01522-1",
        "authors": "Sean Cleary, Mareike Fischer, Katherine St. John",
        "year": "2025",
-       "shows": "A sum using exchangeable clade counts gives bounds for the uniform-model mean of the shape statistic."
+       "shows": "Exchangeability gives a proper-clade expression for the mean. The deterministic root toll log(n−1) completes the expression for the full statistic. The Sackin index bounds it from above."
       }
      ],
      "stages": {
@@ -19301,25 +19360,35 @@
         "outcome": "passed",
         "by": "OpenAI Codex",
         "type": "ai",
+        "date": "2026-12-04",
+        "note": "The written proper-clade sum omits the root. Proposition 10 and Theorem 12 were checked against the log(k−1) toll, whose value at k=2 also exposes the problem in the lower-bound proof.",
+        "evidence": ["https://doi.org/10.1007/978-3-031-39800-1_9", "https://doi.org/10.1007/s11538-025-01522-1", "https://arxiv.org/abs/2610.40894v1"],
+        "independent": true,
+        "earlier": false
+       },
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
         "date": "2026-12-02",
         "note": "Compared the cited result with the source question. The displayed sum over proper clades must add the deterministic root term $\\log(n-1)$ for the full statistic. It supplies mean information but leaves the finite variance to another calculation.",
         "evidence": ["https://doi.org/10.1007/978-3-031-39800-1", "https://doi.org/10.1007/s11538-025-01522-1"],
         "independent": true,
-        "earlier": false
+        "earlier": true
        }
       ]
      }
     },
     {
      "relation": "extension",
-     "scope": "The moment problem follows from the additive split recurrence for both laws. The explicit external-leaf correspondence and the exponential testing bound extend that calculation.",
+     "scope": "The explicit clade sums give both requested finite moments. The manuscript also proves an exponential error bound for the published equal-prior shape-statistic test.",
      "publication": "draft",
      "check": "checked",
      "works": [
       {
        "title": "The phylogenetic ŝ-shape statistic as a binary-search-tree functional",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/fischer2023-balance.16-shape-functional",
-       "shows": "Deleting external leaves identifies the phylogenetic shape statistic with a binary-search-tree log-size sum, including the root term. The draft gives finite moment sums and an exponentially consistent two-model test.",
+       "shows": "The root-inclusive clade sums give the exact mean and variance of the ŝ-shape statistic in both the Yule and uniform labelled models. Its equal-prior likelihood test has exponentially decreasing errors under both laws.",
        "draft": true
       }
      ],
@@ -19350,11 +19419,71 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Lean verifies both finite moments, the tree-to-skeleton bijection and key-count shift, the pointwise score identity, both plane-shape likelihoods, equal-prior optimality and transfer from a comparison test's two error bounds. The manuscript supplies the cherry enumeration and concentration bounds and cites the limiting laws.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/642e1ca06816db80c41e611209231576efff31ef/answers/packages/fischer2023-balance.16-shape-functional/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/642e1ca06816db80c41e611209231576efff31ef/answers/packages/fischer2023-balance.16-shape-functional/lean/SShape/Main.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-04",
+          "note": "Lean, NanoDa and verified Con-Ron accepted eleven targets including all four exact finite moment and likelihood statements from the draft. The independently extracted archive rebuilt.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/642e1ca06816db80c41e611209231576efff31ef/answers/packages/fischer2023-balance.16-shape-functional/lean/palomar/SShape/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/642e1ca06816db80c41e611209231576efff31ef/answers/packages/fischer2023-balance.16-shape-functional/lean/palomar/SShape/Solution.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "proof": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Checked that the two moment theorems use the exact normalized weights and root toll, and that the test minimizes the sum of the two errors over all deterministic plane-tree classifiers.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/642e1ca06816db80c41e611209231576efff31ef/answers/packages/fischer2023-balance.16-shape-functional/lean/SShape/Main.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/642e1ca06816db80c41e611209231576efff31ef/answers/packages/fischer2023-balance.16-shape-functional/lean/SShape/ClosedForms.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/642e1ca06816db80c41e611209231576efff31ef/answers/packages/fischer2023-balance.16-shape-functional/lean/SShape/MomentProofs.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked the full-clade variance recurrence, threshold and tie rule, weighted Yule martingale and uniform binomial comparison. Independent model constructions matched 46,234 insertion histories, 146,600 labelled PDA trees and 16,384 exact PDA cherry probabilities.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/642e1ca06816db80c41e611209231576efff31ef/answers/packages/fischer2023-balance.16-shape-functional/docs/paper.pdf", "https://doi.org/10.1016/j.tcs.2004.05.010", "https://arxiv.org/abs/2610.40894v1", "https://doi.org/10.1016/j.tpb.2015.11.004", "https://doi.org/10.2748/tmj/1178243286", "https://doi.org/10.1080/01621459.1963.10500830"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "The explicit finite formulas answer the moment question at every leaf count, and the testing theorem extends the published test.",
+        "evidence": ["https://doi.org/10.1007/978-3-031-39800-1_9", "https://github.com/vltanh/phylogenetics-open-questions/blob/642e1ca06816db80c41e611209231576efff31ef/answers/packages/fischer2023-balance.16-shape-functional/docs/paper.pdf", "https://repositori.uib.cat/items/a6cef9fb-3c0f-44ff-83fd-93c675fb5708", "https://doi.org/10.1214/105051606000000547"],
+        "independent": false,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -19363,7 +19492,7 @@
         "note": "Compared the cited result with the source question. The moment problem follows from the additive split recurrence for both laws. The explicit external-leaf correspondence and the exponential testing bound extend that calculation.",
         "evidence": ["https://doi.org/10.1007/978-3-031-39800-1", "https://github.com/vltanh/phylogenetics-open-questions/blob/c1a9d31eb899fc0e42cbc171d7a427ca001eb5f8/answers/packages/fischer2023-balance.16-shape-functional/docs/paper.tex", "https://repositori.uib.cat/server/api/core/bitstreams/2957b249-8845-4c35-9919-8f418797d892/content", "https://onlinelibrary.wiley.com/doi/10.1002/%28SICI%291098-2418%28199601%298%3A1%3C1%3A%3AAID-RSA1%3E3.0.CO%3B2-1", "https://doi.org/10.1016/j.tcs.2004.05.010", "https://arxiv.org/abs/2610.40894v1"],
         "independent": false,
-        "earlier": false
+        "earlier": true
        }
       ]
      }
