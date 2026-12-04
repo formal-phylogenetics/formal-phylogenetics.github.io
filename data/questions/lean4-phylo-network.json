@@ -16044,14 +16044,14 @@
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "The family attains the sharp multiplicative factor $s$ and additive gap $s-1$ when the optimum is positive, using the source’s full binary speciation condition. This compares hybrid-vertex counts for the specified construction.",
+     "scope": "The sharp positive-optimum hybrid-vertex gap applies to this specific terminal-arc fold and its multi-arc-free cleanup. It leaves other optimization criteria and a classification of folding outputs open.",
      "publication": "draft",
      "check": "checked",
      "works": [
       {
        "title": "A sharp parsimony gap for terminal-arc folding of event-labeled gene trees",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/hellmuth2019.3-sharp-folding-gap",
-       "shows": "For every $s\\ge3$, the draft gives a well-behaved binary event-labelled gene tree with two copies per species whose terminal-arc folding has $s$ hybrids although the minimum over multi-arc-free reconciling networks is one.",
+       "shows": "For every $s≥3$, terminal-arc folding can use $s$ hybrid vertices on a binary well-behaved input with exactly two genes per species even though one hybrid is optimal over all finite multi-arc-free reconciliations. The worst-case factor $s$ and additive gap $s-1$ are sharp among inputs with positive optimum.",
        "draft": true
       }
      ],
@@ -16092,11 +16092,71 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Lean verifies the terminal-hybrid counting bound and arbitrary-size two-copy family, including the actual folded and one-hybrid graphs and the full Q² reconciliation obstruction for every zero-hybrid candidate. The manuscript identifies the explicit family with the published folding and cleanup.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/838a2744bb78b2ac36037a37520d50f0ef1bf3d9/answers/packages/hellmuth2019.3-sharp-folding-gap/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/838a2744bb78b2ac36037a37520d50f0ef1bf3d9/answers/packages/hellmuth2019.3-sharp-folding-gap/lean/FoldingGap/Main.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/838a2744bb78b2ac36037a37520d50f0ef1bf3d9/answers/packages/hellmuth2019.3-sharp-folding-gap/lean/FoldingGap/Fold.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/838a2744bb78b2ac36037a37520d50f0ef1bf3d9/answers/packages/hellmuth2019.3-sharp-folding-gap/lean/FoldingGap/Witness.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-04",
+          "note": "Lean, NanoDa and verified Con-Ron accepted both original targets. The extracted archive rebuilt and reproduced all thirteen original folding and reconciliation cases.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/838a2744bb78b2ac36037a37520d50f0ef1bf3d9/answers/packages/hellmuth2019.3-sharp-folding-gap/lean/palomar/FoldingGap/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/838a2744bb78b2ac36037a37520d50f0ef1bf3d9/answers/packages/hellmuth2019.3-sharp-folding-gap/lean/palomar/FoldingGap/Solution.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "proof": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Checked actual indegrees, both same-child Q² alternatives with strict ancestry, the unique-parent path argument and the validity and reconciliation of both explicit networks for every species count.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/838a2744bb78b2ac36037a37520d50f0ef1bf3d9/answers/packages/hellmuth2019.3-sharp-folding-gap/lean/FoldingGap/Defs.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/838a2744bb78b2ac36037a37520d50f0ef1bf3d9/answers/packages/hellmuth2019.3-sharp-folding-gap/lean/FoldingGap/Facts.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/838a2744bb78b2ac36037a37520d50f0ef1bf3d9/answers/packages/hellmuth2019.3-sharp-folding-gap/lean/FoldingGap/Fold.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/838a2744bb78b2ac36037a37520d50f0ef1bf3d9/answers/packages/hellmuth2019.3-sharp-folding-gap/lean/FoldingGap/Witness.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked the injection from terminal hybrids to species, the arbitrary-size gene family and its fixed cleanup, the one-hybrid realization and the unique-parent obstruction. Independent checks covered 58 constructive reconciliations, 493 terminal hybrids and 1,068 zero-hybrid networks.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/838a2744bb78b2ac36037a37520d50f0ef1bf3d9/answers/packages/hellmuth2019.3-sharp-folding-gap/docs/paper.pdf", "https://doi.org/10.1007/s00285-019-01414-8"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked the Outlook, Definitions 2, 5, 7, 8 and 10 and Propositions 3–4 in Hellmuth–Huber–Moulton. The result quantifies the hybrid-vertex gap of their specific terminal-arc fold and multi-arc-free cleanup.",
+        "evidence": ["https://doi.org/10.1007/s00285-019-01414-8", "https://ueaeprints.uea.ac.uk/id/eprint/71822/1/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/838a2744bb78b2ac36037a37520d50f0ef1bf3d9/answers/packages/hellmuth2019.3-sharp-folding-gap/docs/paper.pdf"],
+        "independent": false,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -16105,7 +16165,7 @@
         "note": "Compared the cited result with the source question. The family attains the sharp multiplicative factor $s$ and additive gap $s-1$ when the optimum is positive, using the source’s full binary speciation condition. This compares hybrid-vertex counts for the specified construction.",
         "evidence": ["https://doi.org/10.1007/s00285-019-01414-8", "https://github.com/vltanh/phylogenetics-open-questions/blob/bac5c61815308467c210fa1786231e6fe2d3c154/answers/packages/hellmuth2019.3-sharp-folding-gap/docs/paper.tex", "https://link.springer.com/article/10.1007/s00285-019-01414-8"],
         "independent": false,
-        "earlier": false
+        "earlier": true
        }
       ]
      }
