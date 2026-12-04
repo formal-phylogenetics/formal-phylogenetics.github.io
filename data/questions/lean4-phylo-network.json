@@ -5188,19 +5188,27 @@
    "tag": "problem",
    "state": "claimed",
    "at": "4 Conclusion and Perspectives, p. 287",
-   "answer": "A draft on GitHub gives polynomial construction at any fixed level when each block of the taxon co-occurrence graph has only logarithmically many missing triples. Many triples can be missing between those blocks. Bounding the global omissions by a small positive power of the taxon count still permits NP-hard instances.",
+   "answer": "A polynomial construction at each fixed level follows when each biconnected block of the taxon co-occurrence graph has at most logarithmically many missing triple cells. The total number of missing triples can be cubic. At fixed positive levels, a global bound by any fixed positive power of the taxon count still permits NP-hard instances.",
    "by": [
     {
      "relation": "resolution",
-     "scope": "The local condition gives the requested relaxation of dense input and allows a cubic number of missing triples globally. The hardness result bounds what can be inferred from global near-density alone.",
+     "scope": "Logarithmically many missing triples in each biconnected taxon block suffice at every fixed network level, and missing triples between blocks can be cubic in number. A global positive-power bound on missing triples still allows NP-hardness.",
      "publication": "draft",
      "check": "checked",
      "works": [
       {
-       "title": "Local density for rooted triplet compatibility",
-       "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/to2009.6-local-triplet-density",
-       "shows": "The draft proves that the minimum consistent-network level equals the maximum of the minimum levels for the blocks of the taxon co-occurrence graph. It completes missing triples inside each block and joins the resulting witnesses. The algorithm is polynomial at every fixed level when each block has at most logarithmically many missing triples. In contrast, for every fixed $k\\ge1$ and $\\epsilon>0$, consistency at level at most $k$ is NP-hard with at most $n^\\epsilon$ missing triples even on a complete co-occurrence graph.",
-       "draft": true
+       "title": "Level-k Phylogenetic Networks Are Constructable from a Dense Triplet Set in Polynomial Time",
+       "url": "https://doi.org/10.1007/978-3-642-02441-2_25",
+       "authors": "To, Habib",
+       "year": "2009",
+       "shows": "Introduces the question of relaxing density at fixed level."
+      },
+      {
+       "title": "Constructing a minimum phylogenetic network from a dense triplet set",
+       "url": "https://doi.org/10.1142/s0219720012500138",
+       "authors": "Habib, To",
+       "year": "2012",
+       "shows": "Gives the polynomial dense solver and repeats the relaxation question."
       }
      ],
      "credits": [
@@ -5215,6 +5223,7 @@
        "type": "human"
       }
      ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/to2009.6-local-triplet-density",
      "lean": [
       {
        "name": "TripletDensity",
@@ -5230,11 +5239,71 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Lean verifies unique observed-cell block membership, the overlap bound for distinct blocks, the exact number of completions and their equivalence under cell coverage, and the padding hole count, unique new resolutions and complete co-occurrence graph. The manuscript supplies the restriction, gluing, complexity and hardness results.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/a9f8e8214ac5aa446de319cf4de8317ff44cce31/answers/packages/to2009.6-local-triplet-density/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/a9f8e8214ac5aa446de319cf4de8317ff44cce31/answers/packages/to2009.6-local-triplet-density/lean/TripletDensity/Blocks.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/a9f8e8214ac5aa446de319cf4de8317ff44cce31/answers/packages/to2009.6-local-triplet-density/lean/TripletDensity/Completions.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/a9f8e8214ac5aa446de319cf4de8317ff44cce31/answers/packages/to2009.6-local-triplet-density/lean/TripletDensity/Padding.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-04",
+          "note": "Lean, NanoDa and verified Con-Ron accepted all seven scoped targets, including three unchanged originals. The standalone archive rebuilt and its driver reproduced the exact four- and five-taxon fixtures.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/a9f8e8214ac5aa446de319cf4de8317ff44cce31/answers/packages/to2009.6-local-triplet-density/lean/palomar/TripletDensity/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/a9f8e8214ac5aa446de319cf4de8317ff44cce31/answers/packages/to2009.6-local-triplet-density/lean/palomar/TripletDensity/Solution.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "proof": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Checked the same finite taxa and triplet labels, unique placement by vertex deletion, the completion bijection, and exact preservation of the missing cells under padding.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/a9f8e8214ac5aa446de319cf4de8317ff44cce31/answers/packages/to2009.6-local-triplet-density/lean/TripletDensity/Blocks.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/a9f8e8214ac5aa446de319cf4de8317ff44cce31/answers/packages/to2009.6-local-triplet-density/lean/TripletDensity/Completions.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/a9f8e8214ac5aa446de319cf4de8317ff44cce31/answers/packages/to2009.6-local-triplet-density/lean/TripletDensity/Padding.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked triplet preservation under restriction and articulation gluing, the dense runtime and the largest-dummy padding reduction, including the small-exit normalization. Replayed 2,560 block-deletion oracles and 512 multi-dummy profiles, and assembled 2,000 blocks.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/a9f8e8214ac5aa446de319cf4de8317ff44cce31/answers/packages/to2009.6-local-triplet-density/docs/paper.pdf", "https://doi.org/10.1142/S0219720012500138", "https://doi.org/10.1137/S0097539704446529", "https://doi.org/10.1142/S0219720009004308"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "The blockwise logarithmic condition answers the CPM question by a strict relaxation of density, using the published solver within each block.",
+        "evidence": ["https://doi.org/10.1007/978-3-642-02441-2_25", "https://doi.org/10.1142/S0219720012500138", "https://github.com/vltanh/phylogenetics-open-questions/blob/a9f8e8214ac5aa446de319cf4de8317ff44cce31/answers/packages/to2009.6-local-triplet-density/docs/paper.pdf"],
+        "independent": false,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -5243,7 +5312,7 @@
         "note": "Compared the cited result with the source question. The local condition gives the requested relaxation of dense input and allows a cubic number of missing triples globally. The hardness result bounds what can be inferred from global near-density alone.",
         "evidence": ["https://doi.org/10.1007/978-3-642-02441-2_25", "https://github.com/vltanh/phylogenetics-open-questions/blob/a5b6b343bbce77333100cb97948c97aa2a07eeec/answers/packages/to2009.6-local-triplet-density/docs/paper.tex", "https://doi.org/10.1142/S0219720012500138", "https://doi.org/10.1142/S0219720009004308"],
         "independent": false,
-        "earlier": false
+        "earlier": true
        }
       ]
      }
@@ -7243,7 +7312,128 @@
    "text": "Can the density condition on the triplet set be relaxed while keeping a polynomial-time algorithm that constructs a consistent level-k network, if there is any, for every fixed k?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Conclusion and Perspectives), p. 1250013-29"
+   "state": "claimed",
+   "at": "Section 6 (Conclusion and Perspectives), p. 1250013-29",
+   "answer": "A polynomial construction at each fixed level follows when each biconnected block of the taxon co-occurrence graph has at most logarithmically many missing triple cells. The total number of missing triples can be cubic. At fixed positive levels, a global bound by any fixed positive power of the taxon count still permits NP-hard instances.",
+   "by": [
+    {
+     "relation": "resolution",
+     "scope": "Logarithmically many missing triples in each biconnected taxon block suffice at every fixed network level, and missing triples between blocks can be cubic in number. A global positive-power bound on missing triples still allows NP-hardness.",
+     "publication": "draft",
+     "check": "checked",
+     "works": [
+      {
+       "title": "Level-k Phylogenetic Networks Are Constructable from a Dense Triplet Set in Polynomial Time",
+       "url": "https://doi.org/10.1007/978-3-642-02441-2_25",
+       "authors": "To, Habib",
+       "year": "2009",
+       "shows": "Introduces the question of relaxing density at fixed level."
+      },
+      {
+       "title": "Constructing a minimum phylogenetic network from a dense triplet set",
+       "url": "https://doi.org/10.1142/s0219720012500138",
+       "authors": "Habib, To",
+       "year": "2012",
+       "shows": "Gives the polynomial dense solver and repeats the relaxation question."
+      }
+     ],
+     "credits": [
+      {
+       "name": "OpenAI Codex",
+       "role": "by",
+       "type": "ai"
+      },
+      {
+       "name": "The-Anh Vu-Le",
+       "role": "directed by",
+       "type": "human"
+      }
+     ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/to2009.6-local-triplet-density",
+     "lean": [
+      {
+       "name": "TripletDensity",
+       "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/to2009.6-local-triplet-density/lean",
+       "credits": [
+        {
+         "name": "OpenAI Codex",
+         "role": "by",
+         "type": "ai"
+        },
+        {
+         "name": "The-Anh Vu-Le",
+         "role": "directed by",
+         "type": "human"
+        }
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Lean verifies unique observed-cell block membership, the overlap bound for distinct blocks, the exact number of completions and their equivalence under cell coverage, and the padding hole count, unique new resolutions and complete co-occurrence graph. The manuscript supplies the restriction, gluing, complexity and hardness results.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/a9f8e8214ac5aa446de319cf4de8317ff44cce31/answers/packages/to2009.6-local-triplet-density/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/a9f8e8214ac5aa446de319cf4de8317ff44cce31/answers/packages/to2009.6-local-triplet-density/lean/TripletDensity/Blocks.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/a9f8e8214ac5aa446de319cf4de8317ff44cce31/answers/packages/to2009.6-local-triplet-density/lean/TripletDensity/Completions.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/a9f8e8214ac5aa446de319cf4de8317ff44cce31/answers/packages/to2009.6-local-triplet-density/lean/TripletDensity/Padding.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-04",
+          "note": "Lean, NanoDa and verified Con-Ron accepted all seven scoped targets, including three unchanged originals. The standalone archive rebuilt and its driver reproduced the exact four- and five-taxon fixtures.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/a9f8e8214ac5aa446de319cf4de8317ff44cce31/answers/packages/to2009.6-local-triplet-density/lean/palomar/TripletDensity/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/a9f8e8214ac5aa446de319cf4de8317ff44cce31/answers/packages/to2009.6-local-triplet-density/lean/palomar/TripletDensity/Solution.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "proof": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Checked the same finite taxa and triplet labels, unique placement by vertex deletion, the completion bijection, and exact preservation of the missing cells under padding.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/a9f8e8214ac5aa446de319cf4de8317ff44cce31/answers/packages/to2009.6-local-triplet-density/lean/TripletDensity/Blocks.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/a9f8e8214ac5aa446de319cf4de8317ff44cce31/answers/packages/to2009.6-local-triplet-density/lean/TripletDensity/Completions.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/a9f8e8214ac5aa446de319cf4de8317ff44cce31/answers/packages/to2009.6-local-triplet-density/lean/TripletDensity/Padding.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ]
+       }
+      }
+     ],
+     "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked triplet preservation under restriction and articulation gluing, the dense runtime and the largest-dummy padding reduction, including the small-exit normalization. Replayed 2,560 block-deletion oracles and 512 multi-dummy profiles, and assembled 2,000 blocks.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/a9f8e8214ac5aa446de319cf4de8317ff44cce31/answers/packages/to2009.6-local-triplet-density/docs/paper.pdf", "https://doi.org/10.1142/S0219720012500138", "https://doi.org/10.1137/S0097539704446529", "https://doi.org/10.1142/S0219720009004308"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "The journal conclusion repeats the fixed-level construction question. The same blockwise condition gives polynomial construction or reports infeasibility.",
+        "evidence": ["https://doi.org/10.1142/S0219720012500138", "https://doi.org/10.1007/978-3-642-02441-2_25", "https://github.com/vltanh/phylogenetics-open-questions/blob/a9f8e8214ac5aa446de319cf4de8317ff44cce31/answers/packages/to2009.6-local-triplet-density/docs/paper.pdf"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
+    }
+   ]
   }
  ],
  "lean4-phylo-network/huber2012": [
