@@ -14892,15 +14892,23 @@
    "by": [
     {
      "relation": "resolution",
-     "scope": "The prototype provides a host-date heuristic for pairs of reticulate phylogenies, with exact scoring at each tested timing under the source's event and shortest-distance conventions. The bounded date search returns its best tested timing. Empirical performance has yet to be evaluated.",
+     "scope": "The prototype implements the requested heuristic for pairs of reticulate networks. It returns the best result among the host timings it tests, using exact scoring under the source's event and shortest-distance conventions. Empirical performance on biological data remains open.",
      "publication": "draft",
      "check": "checked",
      "works": [
       {
-       "title": "Exact per-order scoring for reticulate cophylogeny",
-       "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/libeskindhadas2009.3-reticulate-separator-dp",
-       "shows": "The draft extends fixed-host-time scoring to reticulate parasites by giving each shared parasite vertex one variable and using bucket elimination for an exact optimum and witness. With maximum domain size $D$, parasite outdegree at most $d$ and $r$ parasite reticulations, its explicit order gives runtime $\\operatorname{poly}(\\text{input})D^{r+d+1}$. The prototype uses this score in a bounded best-improvement search over candidate host dates.",
-       "draft": true
+       "title": "On the Computational Complexity of the Reticulate Cophylogeny Reconstruction Problem",
+       "url": "https://doi.org/10.1089/cmb.2008.0084",
+       "authors": "Libeskind-Hadas, Charleston",
+       "year": "2009",
+       "shows": "The source defines the event and shortest-distance score and asks for a heuristic for two reticulate networks."
+      },
+      {
+       "title": "Bucket elimination: A unifying framework for reasoning",
+       "url": "https://doi.org/10.1016/S0004-3702(99)00059-4",
+       "authors": "Rina Dechter",
+       "year": "1999",
+       "shows": "Bucket elimination gives the induced-width bound and the assignment reconstruction step."
       }
      ],
      "credits": [
@@ -14915,6 +14923,7 @@
        "type": "human"
       }
      ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/libeskindhadas2009.3-reticulate-separator-dp",
      "lean": [
       {
        "name": "ReticulateDP",
@@ -14930,11 +14939,71 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Lean verifies the concrete host path and event semantics, exact optimization with association witnesses, domain pruning, the full reticulation-last schedule and finite table bounds. The host-date search and operational complexity are treated at the algorithm level.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/44cddbd8ccaab5c7fe5f59882382a960bae910f2/answers/packages/libeskindhadas2009.3-reticulate-separator-dp/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/44cddbd8ccaab5c7fe5f59882382a960bae910f2/answers/packages/libeskindhadas2009.3-reticulate-separator-dp/lean/ReticulateDP/Main.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/44cddbd8ccaab5c7fe5f59882382a960bae910f2/answers/packages/libeskindhadas2009.3-reticulate-separator-dp/lean/ReticulateDP/Semantics.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/44cddbd8ccaab5c7fe5f59882382a960bae910f2/answers/packages/libeskindhadas2009.3-reticulate-separator-dp/lean/ReticulateDP/Schedule.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-04",
+          "note": "Lean, NanoDa and verified Con-Ron accepted all 34 original targets. The extracted standalone archive rebuilt and its solver reproduced all 27 original exhaustive fixtures.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/44cddbd8ccaab5c7fe5f59882382a960bae910f2/answers/packages/libeskindhadas2009.3-reticulate-separator-dp/lean/palomar/ReticulateDP/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/44cddbd8ccaab5c7fe5f59882382a960bae910f2/answers/packages/libeskindhadas2009.3-reticulate-separator-dp/lean/palomar/ReticulateDP/Solution.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "proof": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Checked shared parasite states, shortest host and landing paths, distinct first arcs, persistent domain guards, exact message minimization and reconstruction, the schedule invariant and the table cardinalities.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/44cddbd8ccaab5c7fe5f59882382a960bae910f2/answers/packages/libeskindhadas2009.3-reticulate-separator-dp/lean/ReticulateDP/Host.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/44cddbd8ccaab5c7fe5f59882382a960bae910f2/answers/packages/libeskindhadas2009.3-reticulate-separator-dp/lean/ReticulateDP/Pruning.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/44cddbd8ccaab5c7fe5f59882382a960bae910f2/answers/packages/libeskindhadas2009.3-reticulate-separator-dp/lean/ReticulateDP/Elimination.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/44cddbd8ccaab5c7fe5f59882382a960bae910f2/answers/packages/libeskindhadas2009.3-reticulate-separator-dp/lean/ReticulateDP/Schedule.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/44cddbd8ccaab5c7fe5f59882382a960bae910f2/answers/packages/libeskindhadas2009.3-reticulate-separator-dp/lean/ReticulateDP/Bounds.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked exact factorization, elimination and reconstruction, the reverse topological scope invariant, and the runtime on the explicit time grid. Independent enumeration covered 175 instances, 45,949 assignments and 20,448 graph elimination steps. A date-search fixture improved from 11 to 3 under date search.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/44cddbd8ccaab5c7fe5f59882382a960bae910f2/answers/packages/libeskindhadas2009.3-reticulate-separator-dp/docs/paper.pdf", "https://doi.org/10.1089/cmb.2008.0084", "https://doi.org/10.1016/S0004-3702(99)00059-4", "https://github.com/vltanh/phylogenetics-open-questions/blob/44cddbd8ccaab5c7fe5f59882382a960bae910f2/answers/packages/libeskindhadas2009.3-reticulate-separator-dp/solver/reticulate_dp.py"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Section 5 asks for a heuristic when both histories are reticulate. The bounded search supplies that heuristic, extending the fixed-time scoring formulas in Section 3.1 while retaining the split between fork admissibility and shortest-distance losses.",
+        "evidence": ["https://doi.org/10.1089/cmb.2008.0084", "https://github.com/vltanh/phylogenetics-open-questions/blob/44cddbd8ccaab5c7fe5f59882382a960bae910f2/answers/packages/libeskindhadas2009.3-reticulate-separator-dp/docs/paper.pdf", "https://doi.org/10.1186/1748-7188-5-16"],
+        "independent": false,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -14943,7 +15012,7 @@
         "note": "Compared the cited result with the source question. The prototype provides a host-date heuristic for pairs of reticulate phylogenies, with exact scoring at each tested timing under the source's event and shortest-distance conventions. The bounded date search returns its best tested timing. Empirical performance has yet to be evaluated.",
         "evidence": ["https://doi.org/10.1089/cmb.2008.0084", "https://github.com/vltanh/phylogenetics-open-questions/blob/f3b65f99f6156fa4628ed87b1108b3b8e772fe06/answers/packages/libeskindhadas2009.3-reticulate-separator-dp/docs/paper.tex", "https://doi.org/10.1016/S0004-3702(99)00059-4"],
         "independent": false,
-        "earlier": false
+        "earlier": true
        },
        {
         "outcome": "passed",
