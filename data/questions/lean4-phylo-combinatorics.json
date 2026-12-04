@@ -6150,14 +6150,14 @@
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "The obstruction bound depends on the number of high-state characters as well as their alphabet size. Its splice barrier concerns one construction. A bound depending on the alphabet size alone remains open here.",
+     "scope": "The bound depends on the number of high-state characters as well as their alphabet size. The sharp eight-state threshold concerns the specified interior splice. The gapless four- through seven-state alphabet-only question remains open.",
      "publication": "draft",
      "check": "checked",
      "works": [
       {
        "title": "Compressing low-state characters in local obstructions to perfect phylogeny",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/bordewich2020.13-character-obstructions",
-       "shows": "For gapless characters with at most $r$ states, if $p$ characters have at least four states, an incompatible profile has a witness of size at most $\\max(3,(2^r-1)p)$. A compatible low-state subprofile can be compressed while preserving its interaction with every subset of high-state characters. The draft also proves an eight-state barrier for the interior splice in the published lobster construction.",
+       "shows": "For gapless characters with at most $r$ states and $p$ characters with at least four states, a minimal incompatible profile has at most $\\max(3,(2^r-1)p)$ characters. If the low-state part is compatible, it can be compressed while preserving compatibility with every subset of high-state characters. Eight states are necessary and sufficient to reject the specified interior lobster splice while remaining compatible with both endpoints.",
        "draft": true
       }
      ],
@@ -6188,11 +6188,71 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Lean verifies the exact binary-factor count, the compression reduction and resulting linear bound under three structural hypotheses, and the sixteen-taxon splice witness. The assumptions are the published ternary obstruction theorem and the manuscript lemmas on one-character extension and state-tree factorization. The manuscript proves the last two lemmas and the arbitrary-size sharp splice threshold.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/cc99e64dfc62b854f2cdb07da5481bb4b6e17d5d/answers/packages/bordewich2020.13-character-obstructions/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc99e64dfc62b854f2cdb07da5481bb4b6e17d5d/answers/packages/bordewich2020.13-character-obstructions/lean/CharacterObstructions/Factors.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc99e64dfc62b854f2cdb07da5481bb4b6e17d5d/answers/packages/bordewich2020.13-character-obstructions/lean/CharacterObstructions/Compression.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc99e64dfc62b854f2cdb07da5481bb4b6e17d5d/answers/packages/bordewich2020.13-character-obstructions/lean/CharacterObstructions/Splice.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-04",
+          "note": "Lean, NanoDa and verified Con-Ron accepted all six stated targets, including the exact original factor count. The standalone archive rebuilt and reproduced the finite checks.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/cc99e64dfc62b854f2cdb07da5481bb4b6e17d5d/answers/packages/bordewich2020.13-character-obstructions/lean/palomar/CharacterObstructions/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc99e64dfc62b854f2cdb07da5481bb4b6e17d5d/answers/packages/bordewich2020.13-character-obstructions/lean/palomar/CharacterObstructions/Solution.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "proof": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Checked anchored bipartition orientation, full edge-split membership, simultaneous retention of small incompatible witnesses, and lifting through explicit factorization assumptions. The sixteen-taxon witness checks actual split support.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/cc99e64dfc62b854f2cdb07da5481bb4b6e17d5d/answers/packages/bordewich2020.13-character-obstructions/lean/CharacterObstructions/Factors.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc99e64dfc62b854f2cdb07da5481bb4b6e17d5d/answers/packages/bordewich2020.13-character-obstructions/lean/CharacterObstructions/Compression.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc99e64dfc62b854f2cdb07da5481bb4b6e17d5d/answers/packages/bordewich2020.13-character-obstructions/lean/CharacterObstructions/Splice.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked state-tree contraction, one-character split refinement, three-state witness extraction, and the protected quartet and ten-taxon restriction. Independent enumeration checked 6,466 compression cases, 1,041,080 quartet comparisons and 783 local merge exclusions.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/cc99e64dfc62b854f2cdb07da5481bb4b6e17d5d/answers/packages/bordewich2020.13-character-obstructions/docs/paper.pdf", "https://doi.org/10.1137/090776305", "https://doi.org/10.1186/1748-7188-8-11", "https://doi.org/10.1093/sysbio/syz009"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked Dagstuhl Problem 11, Section 5.1, and the gapless formulation. The linear bound has an additional parameter, and the eight-state result applies to the specified interior splice in the published counterexample.",
+        "evidence": ["https://doi.org/10.4230/DagRep.9.10.134", "https://doi.org/10.1093/sysbio/syz009", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc99e64dfc62b854f2cdb07da5481bb4b6e17d5d/answers/packages/bordewich2020.13-character-obstructions/docs/paper.pdf"],
+        "independent": false,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -6201,7 +6261,7 @@
         "note": "Compared the cited result with the source question. The obstruction bound depends on the number of high-state characters as well as their alphabet size. Its splice barrier concerns one construction. A bound depending on the alphabet size alone remains open here.",
         "evidence": ["https://doi.org/10.4230/DagRep.9.10.134", "https://github.com/vltanh/phylogenetics-open-questions/blob/76a51488512c39df98a609fd387ffbedc4e360b4/answers/packages/bordewich2020.13-character-obstructions/docs/paper.tex", "https://github.com/vltanh/phylogenetics-open-questions/blob/76a51488512c39df98a609fd387ffbedc4e360b4/answers/packages/bordewich2020.13-character-obstructions/checks/verify.py"],
         "independent": false,
-        "earlier": false
+        "earlier": true
        }
       ]
      }
@@ -10359,7 +10419,118 @@
    "text": "For characters without gaps and with $r = 4, 5, 6$ or $7$ states, does the local obstructions conjecture hold, i.e. is there a constant $f(r)$ such that a set of $r$-state characters is compatible if and only if every subset of at most $f(r)$ characters is (and if so, how fast does $f(r)$ grow)?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Discussion, last paragraph, p. 821 (also Introduction, p. 816)"
+   "state": "partial",
+   "at": "Discussion, last paragraph, p. 821 (also Introduction, p. 816)",
+   "by": [
+    {
+     "relation": "partial_answer",
+     "scope": "The bound depends on the number of high-state characters as well as their alphabet size. The sharp eight-state threshold concerns the specified interior splice. The gapless four- through seven-state alphabet-only question remains open.",
+     "publication": "draft",
+     "check": "checked",
+     "works": [
+      {
+       "title": "Compressing low-state characters in local obstructions to perfect phylogeny",
+       "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/bordewich2020.13-character-obstructions",
+       "shows": "For gapless characters with at most $r$ states and $p$ characters with at least four states, a minimal incompatible profile has at most $\\max(3,(2^r-1)p)$ characters. If the low-state part is compatible, it can be compressed while preserving compatibility with every subset of high-state characters. Eight states are necessary and sufficient to reject the specified interior lobster splice while remaining compatible with both endpoints.",
+       "draft": true
+      }
+     ],
+     "credits": [
+      {
+       "name": "OpenAI Codex",
+       "role": "by",
+       "type": "ai"
+      },
+      {
+       "name": "The-Anh Vu-Le",
+       "role": "directed by",
+       "type": "human"
+      }
+     ],
+     "lean": [
+      {
+       "name": "CharacterObstructions",
+       "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/bordewich2020.13-character-obstructions/lean",
+       "credits": [
+        {
+         "name": "OpenAI Codex",
+         "role": "by",
+         "type": "ai"
+        },
+        {
+         "name": "The-Anh Vu-Le",
+         "role": "directed by",
+         "type": "human"
+        }
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Lean verifies the exact binary-factor count, the compression reduction and resulting linear bound under three structural hypotheses, and the sixteen-taxon splice witness. The assumptions are the published ternary obstruction theorem and the manuscript lemmas on one-character extension and state-tree factorization. The manuscript proves the last two lemmas and the arbitrary-size sharp splice threshold.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/cc99e64dfc62b854f2cdb07da5481bb4b6e17d5d/answers/packages/bordewich2020.13-character-obstructions/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc99e64dfc62b854f2cdb07da5481bb4b6e17d5d/answers/packages/bordewich2020.13-character-obstructions/lean/CharacterObstructions/Factors.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc99e64dfc62b854f2cdb07da5481bb4b6e17d5d/answers/packages/bordewich2020.13-character-obstructions/lean/CharacterObstructions/Compression.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc99e64dfc62b854f2cdb07da5481bb4b6e17d5d/answers/packages/bordewich2020.13-character-obstructions/lean/CharacterObstructions/Splice.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-04",
+          "note": "Lean, NanoDa and verified Con-Ron accepted all six stated targets, including the exact original factor count. The standalone archive rebuilt and reproduced the finite checks.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/cc99e64dfc62b854f2cdb07da5481bb4b6e17d5d/answers/packages/bordewich2020.13-character-obstructions/lean/palomar/CharacterObstructions/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc99e64dfc62b854f2cdb07da5481bb4b6e17d5d/answers/packages/bordewich2020.13-character-obstructions/lean/palomar/CharacterObstructions/Solution.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "proof": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Checked anchored bipartition orientation, full edge-split membership, simultaneous retention of small incompatible witnesses, and lifting through explicit factorization assumptions. The sixteen-taxon witness checks actual split support.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/cc99e64dfc62b854f2cdb07da5481bb4b6e17d5d/answers/packages/bordewich2020.13-character-obstructions/lean/CharacterObstructions/Factors.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc99e64dfc62b854f2cdb07da5481bb4b6e17d5d/answers/packages/bordewich2020.13-character-obstructions/lean/CharacterObstructions/Compression.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc99e64dfc62b854f2cdb07da5481bb4b6e17d5d/answers/packages/bordewich2020.13-character-obstructions/lean/CharacterObstructions/Splice.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ]
+       }
+      }
+     ],
+     "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked state-tree contraction, one-character split refinement, three-state witness extraction, and the protected quartet and ten-taxon restriction. Independent enumeration checked 6,466 compression cases, 1,041,080 quartet comparisons and 783 local merge exclusions.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/cc99e64dfc62b854f2cdb07da5481bb4b6e17d5d/answers/packages/bordewich2020.13-character-obstructions/docs/paper.pdf", "https://doi.org/10.1137/090776305", "https://doi.org/10.1186/1748-7188-8-11", "https://doi.org/10.1093/sysbio/syz009"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked the van Iersel–Jones–Kelk formulation on pages 816 and 821. The gapless four- through seven-state conjecture is the same question as Dagstuhl Problem 11. The parameterized bound and the exact splice barrier apply to both formulations.",
+        "evidence": ["https://doi.org/10.1093/sysbio/syz009", "https://doi.org/10.4230/DagRep.9.10.134", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc99e64dfc62b854f2cdb07da5481bb4b6e17d5d/answers/packages/bordewich2020.13-character-obstructions/docs/paper.pdf"],
+        "independent": false,
+        "earlier": false
+       }
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "vaniersel2019-third.2",
