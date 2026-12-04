@@ -20757,14 +20757,14 @@
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "This proves counting hardness for the exact integration of the MAP decision event sampled in Proposition 7. Exact integration of the ordinary soft posterior remains open in the model considered.",
+     "scope": "Exact integration of one designated MAP decision cone in a growing normalized latent Bernoulli family, including graph-incidence comparison orders. Integration of the soft posterior and the fixed-state sequence setting remain open.",
      "publication": "draft",
      "check": "independently_checked",
      "works": [
       {
        "title": "Exact MAP-cone integration contains counting linear extensions",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/pachter2004-parametric.2-certified-integration",
-       "shows": "A normalized latent-variable model realizes any finite poset order region as the region where a chosen explanation maximizes posterior probability. For a continuous exchangeable prior with no coordinate ties, its mass is the number of linear extensions divided by $n!$.",
+       "shows": "A normalized latent Bernoulli model realizes a finite poset order region as the MAP event for one designated explanation. Each rival changes one observation slot. Under an exchangeable prior with almost surely distinct coordinates, the exact event mass is the number of linear extensions divided by $n!$. This yields counting hardness even for incidence posets and a factorial sampling barrier for chain events.",
        "draft": true
       }
      ],
@@ -20795,11 +20795,71 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Lean verifies the normalization, the one-slot monomials, the joint and posterior MAP equivalences, and the actual event measure under measurable uniform ranks and almost-sure order compatibility. The exchangeable-law specialization and counting hardness appear in the manuscript.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/45d7b2cbd121403ac227aa0da6db53cc098aa7b2/answers/packages/pachter2004-parametric.2-certified-integration/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/45d7b2cbd121403ac227aa0da6db53cc098aa7b2/answers/packages/pachter2004-parametric.2-certified-integration/lean/CertifiedIntegration/Defs.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/45d7b2cbd121403ac227aa0da6db53cc098aa7b2/answers/packages/pachter2004-parametric.2-certified-integration/lean/CertifiedIntegration/Model.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/45d7b2cbd121403ac227aa0da6db53cc098aa7b2/answers/packages/pachter2004-parametric.2-certified-integration/lean/CertifiedIntegration/Ranks.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-04",
+          "note": "Lean, NanoDa and verified Con-Ron accepted all 21 original targets. The standalone archive rebuilt and its three-coordinate chain example returned mass 1/6.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/45d7b2cbd121403ac227aa0da6db53cc098aa7b2/answers/packages/pachter2004-parametric.2-certified-integration/lean/palomar/CertifiedIntegration/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/45d7b2cbd121403ac227aa0da6db53cc098aa7b2/answers/packages/pachter2004-parametric.2-certified-integration/lean/palomar/CertifiedIntegration/Solution.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "proof": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Checked the literal Bernoulli normalization, order equivalence with positive factors, almost-sure rank compatibility, the disjoint measurable rank fibers and the chain hit bound.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/45d7b2cbd121403ac227aa0da6db53cc098aa7b2/answers/packages/pachter2004-parametric.2-certified-integration/lean/CertifiedIntegration/Model.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/45d7b2cbd121403ac227aa0da6db53cc098aa7b2/answers/packages/pachter2004-parametric.2-certified-integration/lean/CertifiedIntegration/Ranks.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked normalization, common-degree cancellation, rank chambers and the one-query counting reduction. Stanley and Montúfar–Rauh supply the earlier volume results, and Dittmer–Pak supply incidence-poset hardness. Independent graph and model checks evaluated 718,311 exact rank chambers.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/45d7b2cbd121403ac227aa0da6db53cc098aa7b2/answers/packages/pachter2004-parametric.2-certified-integration/docs/paper.pdf", "https://doi.org/10.1007/BF02187680", "https://arxiv.org/abs/1503.00572", "https://doi.org/10.37236/8552"],
+        "independent": true,
+        "earlier": false
+       }
+      ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked the Monte Carlo normal-cone decision event in Proposition 7 and the separate posterior notation in Eq. (6). The reduction concerns the decision event under the prior. The broader parameter integration question remains open.",
+        "evidence": ["https://doi.org/10.1073/pnas.0406011101", "https://github.com/vltanh/phylogenetics-open-questions/blob/45d7b2cbd121403ac227aa0da6db53cc098aa7b2/answers/packages/pachter2004-parametric.2-certified-integration/docs/paper.pdf"],
+        "independent": true,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -20808,7 +20868,7 @@
         "note": "Compared the cited result with the source question. This proves counting hardness for the exact integration of the MAP decision event sampled in Proposition 7. Exact integration of the ordinary soft posterior remains open in the model considered.",
         "evidence": ["https://doi.org/10.1073/pnas.0406011101", "https://github.com/vltanh/phylogenetics-open-questions/blob/0bcaee642fc16f2188ea70cd1358301f99bdc33f/answers/packages/pachter2004-parametric.2-certified-integration/docs/paper.tex"],
         "independent": true,
-        "earlier": false
+        "earlier": true
        }
       ]
      }

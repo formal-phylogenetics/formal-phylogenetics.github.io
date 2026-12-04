@@ -13693,14 +13693,14 @@
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "The proof covers a new family of state actions and refutes equality for arbitrary equivariant models. It leaves a classification of the other actions open.",
+     "scope": "Every finite Young subgroup action and every nonempty taxon set, and an exact Johnson-action obstruction on three taxa for every ground-set size at least six. The classification for arbitrary groups and Johnson spans beyond three taxa remain open.",
      "publication": "draft",
      "check": "checked",
      "works": [
       {
        "title": "Phylogenetic mixture spans: Young subgroups and a Johnson obstruction",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/casanellas2012.1-young-mixture-span",
-       "shows": "Coloured partition flags establish equality of the mixture span and fixed tensor space for Young subgroups. The Johnson action on two-subsets gives an explicit three-taxon example where the mixture span is a proper hyperplane of the fixed space.",
+       "shows": "Colored partition flags generate the full fixed tensor space for every Young subgroup. For the Johnson action on two-subsets of a ground set of size at least six, the three-taxon mixture span is an explicit 15-dimensional hyperplane of the 16-dimensional fixed space, even though the action is 2-closed. Strictly positive models generate the same spans and their signed affine hulls are the mass-one slices.",
        "draft": true
       }
      ],
@@ -13736,11 +13736,71 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Lean verifies the colored orbit construction, exact Young dimensions, strictly positive replacement and signed affine hulls, and the Johnson 2-closure, three-leaf contraction, hyperplane certificate, dimensions and interior witness. The manuscript extends the Johnson contraction to trees with degree-two vertices.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/aa4e4ccd8f3b13578b5b5ed9350a358b5b9a8d2f/answers/packages/casanellas2012.1-young-mixture-span/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/aa4e4ccd8f3b13578b5b5ed9350a358b5b9a8d2f/answers/packages/casanellas2012.1-young-mixture-span/lean/YoungMixtures/Defs.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/aa4e4ccd8f3b13578b5b5ed9350a358b5b9a8d2f/answers/packages/casanellas2012.1-young-mixture-span/lean/YoungMixtures/Main.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/aa4e4ccd8f3b13578b5b5ed9350a358b5b9a8d2f/answers/packages/casanellas2012.1-young-mixture-span/lean/YoungMixtures/JohnsonSpan.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-04",
+          "note": "Lean, NanoDa and verified Con-Ron accepted all 31 targets. The standalone package rebuilt with the pinned toolchain, and its exact Johnson checker accepted the full symbolic certificate.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/aa4e4ccd8f3b13578b5b5ed9350a358b5b9a8d2f/answers/packages/casanellas2012.1-young-mixture-span/lean/palomar/YoungMixtures/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/aa4e4ccd8f3b13578b5b5ed9350a358b5b9a8d2f/answers/packages/casanellas2012.1-young-mixture-span/lean/palomar/YoungMixtures/Solution.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "proof": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Checked exact support, flag normalization, signed interpolation and the Johnson star expansion. Each child edge now counts in the polynomial degree bound. The finite Johnson counts and inverse are verified over the stated field and ground-size parameters.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/aa4e4ccd8f3b13578b5b5ed9350a358b5b9a8d2f/answers/packages/casanellas2012.1-young-mixture-span/lean/YoungMixtures/Construction.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/aa4e4ccd8f3b13578b5b5ed9350a358b5b9a8d2f/answers/packages/casanellas2012.1-young-mixture-span/lean/YoungMixtures/Positive.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/aa4e4ccd8f3b13578b5b5ed9350a358b5b9a8d2f/answers/packages/casanellas2012.1-young-mixture-span/lean/YoungMixtures/JohnsonTable.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/aa4e4ccd8f3b13578b5b5ed9350a358b5b9a8d2f/answers/packages/casanellas2012.1-young-mixture-span/lean/YoungMixtures/JohnsonInverse.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/aa4e4ccd8f3b13578b5b5ed9350a358b5b9a8d2f/answers/packages/casanellas2012.1-young-mixture-span/lean/YoungMixtures/JohnsonWitness.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked colored pattern orbits, normalized flags, triangular recovery, interpolation, contraction, the 16 Johnson profiles, the uniform polynomial inverse and the normalized triangle witness. Independent exact checks included 4,752 Johnson star entries and 514,920 colored state words.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/aa4e4ccd8f3b13578b5b5ed9350a358b5b9a8d2f/answers/packages/casanellas2012.1-young-mixture-span/docs/paper.pdf", "https://doi.org/10.1137/090765596", "https://github.com/vltanh/phylogenetics-open-questions/blob/aa4e4ccd8f3b13578b5b5ed9350a358b5b9a8d2f/answers/packages/casanellas2012.1-young-mixture-span/checks/johnson-certificate.json"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Compared Remark 16(b), Proposition 13 and Theorem 17 with the Young subgroup and Johnson claims. The original remark allows other state permutations. Equal-input mixtures and the alternating four-state overlap are prior results. The two families leave the classification open.",
+        "evidence": ["https://doi.org/10.1186/1748-7188-7-33", "https://doi.org/10.1007/s00285-016-1055-8", "https://arxiv.org/pdf/1512.07174#page=8", "https://github.com/vltanh/phylogenetics-open-questions/blob/aa4e4ccd8f3b13578b5b5ed9350a358b5b9a8d2f/answers/packages/casanellas2012.1-young-mixture-span/docs/paper.pdf"],
+        "independent": false,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -13749,7 +13809,7 @@
         "note": "Compared the cited result with the source question. The proof covers a new family of state actions and refutes equality for arbitrary equivariant models. It leaves a classification of the other actions open.",
         "evidence": ["https://doi.org/10.1186/1748-7188-7-33", "https://github.com/vltanh/phylogenetics-open-questions/blob/5ddf13e16ccc8c2f23bb2d396c410b3ef8f3a940/answers/packages/casanellas2012.1-young-mixture-span/docs/paper.tex", "https://doi.org/10.1007/s00285-016-1055-8", "https://doi.org/10.1016/j.aim.2017.05.003"],
         "independent": false,
-        "earlier": false
+        "earlier": true
        }
       ]
      }

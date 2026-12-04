@@ -21437,14 +21437,14 @@
    "by": [
     {
      "relation": "resolution",
-     "scope": "Marking eligible vertices gives the random denominator of the two tree means. The calculation covers every missing moment and corrects the five-leaf values in the survey.",
+     "scope": "Exact means and variances of ordinary and corrected totals and tree means under the Yule and uniform binary laws, with a five-leaf correction, finite Yule bias and variance rates, and a uniform quadratic-mean limit.",
      "publication": "draft",
      "check": "checked",
      "works": [
       {
        "title": "Exact moments of mean and total Fusco–Cronk scores",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/fischer2023-balance.33-i-index-moments",
-       "shows": "A recurrence marking the number of eligible vertices gives finite means and variances for ordinary and corrected Fusco–Cronk totals and tree means under both models. At five leaves the Yule tree means are $5/12$ and $3/8$.",
+       "shows": "Marking each binary tree by its eligible-vertex count gives exact first and second moments of the ordinary and corrected Fusco–Cronk totals and means under Yule and uniform sampling. At five leaves the Yule tree means have expectations $5/12$ and $3/8$. Their Yule bias and variance are $O(1/n)$, and an explicit Catalan series gives their uniform quadratic-mean limits.",
        "draft": true
       }
      ],
@@ -21475,11 +21475,71 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Lean proves the five-leaf values, root raw moments, marked recurrences, extraction of both moments, the eligible-node bound and the corrected Yule total. The manuscript proves the Yule rates and uniform convergence using clade counts and the conditioned fringe-tree law.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/9079997823fcb34c249a934d4df54a29b74dfcbc/answers/packages/fischer2023-balance.33-i-index-moments/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/9079997823fcb34c249a934d4df54a29b74dfcbc/answers/packages/fischer2023-balance.33-i-index-moments/lean/IMoments/Defs.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/9079997823fcb34c249a934d4df54a29b74dfcbc/answers/packages/fischer2023-balance.33-i-index-moments/lean/IMoments/Main.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-04",
+          "note": "Lean, NanoDa and verified Con-Ron accepted all seven finite targets. The standalone archive rebuilt, and its corrected five-leaf example returned expectation 3/8 and variance 5/32.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/9079997823fcb34c249a934d4df54a29b74dfcbc/answers/packages/fischer2023-balance.33-i-index-moments/lean/palomar/IMoments/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/9079997823fcb34c249a934d4df54a29b74dfcbc/answers/packages/fischer2023-balance.33-i-index-moments/lean/palomar/IMoments/Solution.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "proof": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Checked the literal weighted plane-tree model, factorization of the two root laws, polynomial evaluation and coefficient extraction, and the parity-sensitive sum for the corrected root.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/9079997823fcb34c249a934d4df54a29b74dfcbc/answers/packages/fischer2023-balance.33-i-index-moments/lean/IMoments/Branching.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/9079997823fcb34c249a934d4df54a29b74dfcbc/answers/packages/fischer2023-balance.33-i-index-moments/lean/IMoments/Root.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/9079997823fcb34c249a934d4df54a29b74dfcbc/answers/packages/fischer2023-balance.33-i-index-moments/lean/IMoments/Main.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked the two split laws, marked second-moment expansion, denominator extraction, Yule ratio bias and variance, and the Catalan fringe limit. Contrasted the scope with the daughter-count basis for totals. Independent enumeration checked 35,448 cases through fifteen leaves.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/9079997823fcb34c249a934d4df54a29b74dfcbc/answers/packages/fischer2023-balance.33-i-index-moments/docs/paper.pdf", "https://doi.org/10.1007/978-3-031-39800-1_17", "https://arxiv.org/abs/2610.40894v1", "https://arxiv.org/abs/1407.3880", "https://doi.org/10.1214/11-PS188"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked the Chapter 17 definition of the eligible-node denominator and Proposition 17.10. Both five-leaf tree means contradict the stated bounds or values. The root statements and corrected Yule total expectation agree with the book.",
+        "evidence": ["https://doi.org/10.1007/978-3-031-39800-1_17", "https://github.com/vltanh/phylogenetics-open-questions/blob/9079997823fcb34c249a934d4df54a29b74dfcbc/answers/packages/fischer2023-balance.33-i-index-moments/docs/paper.pdf"],
+        "independent": false,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -21488,7 +21548,7 @@
         "note": "Compared the cited result with the source question. Marking eligible vertices gives the random denominator of the two tree means. The calculation covers every missing moment and corrects the five-leaf values in the survey.",
         "evidence": ["https://doi.org/10.1007/978-3-031-39800-1", "https://github.com/vltanh/phylogenetics-open-questions/blob/c1a9d31eb899fc0e42cbc171d7a427ca001eb5f8/answers/packages/fischer2023-balance.33-i-index-moments/docs/paper.tex", "https://arxiv.org/abs/2610.40894v1", "https://repositori.uib.cat/server/api/core/bitstreams/2957b249-8845-4c35-9919-8f418797d892/content"],
         "independent": false,
-        "earlier": false
+        "earlier": true
        }
       ]
      }
