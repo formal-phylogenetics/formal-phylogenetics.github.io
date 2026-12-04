@@ -13460,15 +13460,16 @@
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "The guarantee is for approximating the unmasked consistency transform and for exact repeats on the sampled representation. It leaves the released method's support masks, guide-tree construction and global alignment guarantees outside the result.",
+     "scope": "Approximates the normalized unmasked consistency transform and applies later rounds exactly to the sampled kernel. The original sparse support masks and all-pairs guide tree remain open. Score guarantees concern fixed candidate families. The oracle obstructions concern arbitrary finite matching posteriors.",
      "publication": "draft",
      "check": "checked",
      "works": [
       {
-       "title": "Shared anchors for probabilistic consistency",
-       "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/probcons.2-shared-anchor-consistency",
-       "shows": "Random shared intermediate sequences approximate all entries of the normalized unmasked ProbCons consistency transform with fewer initial pair-posterior calculations. A compact low-rank representation propagates the approximation through repeated rounds and supports profile scores.",
-       "draft": true
+       "title": "ProbCons: Probabilistic Consistency-Based Multiple Sequence Alignment",
+       "url": "https://doi.org/10.1101/gr.2821705",
+       "authors": "Do et al.",
+       "year": "2005",
+       "shows": "Defines normalized probabilistic consistency and asks how to avoid all initial pairwise posterior calculations."
       }
      ],
      "credits": [
@@ -13488,6 +13489,7 @@
        "type": "human"
       }
      ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/probcons.2-shared-anchor-consistency",
      "lean": [
       {
        "name": "AnchorConsistency",
@@ -13503,11 +13505,71 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Lean verifies match-marginal bounds, uniform shared-anchor concentration, length-independent stability, the compact identity-reset recurrence, fixed-family optimizer and tie guarantees, and exact one-letter oracle examples. Operation counts, guide-tree choices and the executable pair-HMM are treated in the manuscript.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/e2b03da7d7202f8cb15074b6cb11d1d2bc89785a/answers/packages/probcons.2-shared-anchor-consistency/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/e2b03da7d7202f8cb15074b6cb11d1d2bc89785a/answers/packages/probcons.2-shared-anchor-consistency/lean/AnchorConsistency/Defs.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/e2b03da7d7202f8cb15074b6cb11d1d2bc89785a/answers/packages/probcons.2-shared-anchor-consistency/lean/AnchorConsistency/Stability.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/e2b03da7d7202f8cb15074b6cb11d1d2bc89785a/answers/packages/probcons.2-shared-anchor-consistency/lean/AnchorConsistency/LowRank.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/e2b03da7d7202f8cb15074b6cb11d1d2bc89785a/answers/packages/probcons.2-shared-anchor-consistency/lean/AnchorConsistency/Oracle.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-04",
+          "note": "Lean, NanoDa and verified Con-Ron accepted all 34 original production theorem statements. The standalone archive rebuilt and reproduced the original and independent checks.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/e2b03da7d7202f8cb15074b6cb11d1d2bc89785a/answers/packages/probcons.2-shared-anchor-consistency/lean/palomar/AnchorConsistency/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/e2b03da7d7202f8cb15074b6cb11d1d2bc89785a/answers/packages/probcons.2-shared-anchor-consistency/lean/palomar/AnchorConsistency/Solution.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "proof": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Checked finite matching indicators, concentration via bounded sub-Gaussian variables, the block-mass stability proof, compact matrix products, the complete tie set and the explicit indistinguishable completions.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/e2b03da7d7202f8cb15074b6cb11d1d2bc89785a/answers/packages/probcons.2-shared-anchor-consistency/lean/AnchorConsistency/Posterior.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/e2b03da7d7202f8cb15074b6cb11d1d2bc89785a/answers/packages/probcons.2-shared-anchor-consistency/lean/AnchorConsistency/Concentration.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/e2b03da7d7202f8cb15074b6cb11d1d2bc89785a/answers/packages/probcons.2-shared-anchor-consistency/lean/AnchorConsistency/Stability.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/e2b03da7d7202f8cb15074b6cb11d1d2bc89785a/answers/packages/probcons.2-shared-anchor-consistency/lean/AnchorConsistency/LowRank.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/e2b03da7d7202f8cb15074b6cb11d1d2bc89785a/answers/packages/probcons.2-shared-anchor-consistency/lean/AnchorConsistency/Scores.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/e2b03da7d7202f8cb15074b6cb11d1d2bc89785a/answers/packages/probcons.2-shared-anchor-consistency/lean/AnchorConsistency/Oracle.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked substochastic closure, the shared Hoeffding union bound, repeated error amplification, the identity-reset factorization, profile and tie bounds, and the oracle completions. Independent exact checks cover 266 anchor schedules, 798 dense rounds and 240 profile optima.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/e2b03da7d7202f8cb15074b6cb11d1d2bc89785a/answers/packages/probcons.2-shared-anchor-consistency/docs/paper.pdf", "https://doi.org/10.1101/gr.2821705", "https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1000392", "https://www.nature.com/articles/srep41553.pdf#page=4", "https://doi.org/10.1137/S0097539704442684", "https://doi.org/10.1080/01621459.1963.10500830"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked the original request on p. 334 and stages 1, 3 and 4. The source code uses implicit self identities, a current-support mask and an all-pairs guide tree. The draft addresses the unmasked operator.",
+        "evidence": ["https://doi.org/10.1101/gr.2821705", "https://sources.debian.org/src/probcons/1.12-16/Main.cc/#L1179", "https://sources.debian.org/src/probcons/1.12-16/SparseMatrix.h/#L14", "https://github.com/vltanh/phylogenetics-open-questions/blob/e2b03da7d7202f8cb15074b6cb11d1d2bc89785a/answers/packages/probcons.2-shared-anchor-consistency/docs/paper.pdf"],
+        "independent": false,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -13516,7 +13578,7 @@
         "note": "Compared the cited result with the source question. The guarantee is for approximating the unmasked consistency transform and for exact repeats on the sampled representation. It leaves the released method's support masks, guide-tree construction and global alignment guarantees outside the result.",
         "evidence": ["https://doi.org/10.1101/gr.2821705", "https://github.com/vltanh/phylogenetics-open-questions/blob/f1297b3bfc2cedddc8c07ef49c1a7b83b43e6ff7/answers/packages/probcons.2-shared-anchor-consistency/docs/paper.tex"],
         "independent": false,
-        "earlier": false
+        "earlier": true
        }
       ]
      }
