@@ -6684,15 +6684,16 @@
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "The draft provides efficient capacity and exclusion tests, plus an exact solver for pendant local cuts. Practical search over arbitrary permitted cuts and the general agreement-forest consequence remain open here.",
+     "scope": "Computes all one-cut capacities for matched global edges and solves the restricted problem with protected-marker pendant local cuts. A conflicting-triplet packing certifies unconditional cut lower bounds, and the comb family attains them. General unmatched global edges and arbitrary local cuts remain open.",
      "publication": "draft",
      "check": "checked",
      "works": [
       {
-       "title": "Certifying global–local agreement forests after a matched edge cut",
-       "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/bordewich2020.18-pendant-clustering",
-       "shows": "For two rooted binary trees, the draft computes simultaneous component capacities after candidate matched cuts and derives lower bounds on agreement-forest size by packing conflicting triplets. It gives an exact solver for protected-marker pendant cuts and uses these certificates to exclude restricted clusterings in sampled benchmark instances.",
-       "draft": true
+       "title": "Algorithms and Complexity in Phylogenetics",
+       "url": "https://doi.org/10.4230/DagRep.9.10.134",
+       "authors": "Bordewich et al.",
+       "year": "2020",
+       "shows": "Poses the practical global–local clustering question and distinguishes feasibility and unrestricted optimality."
       }
      ],
      "credits": [
@@ -6707,6 +6708,7 @@
        "type": "human"
       }
      ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/bordewich2020.18-pendant-clustering",
      "lean": [
       {
        "name": "PendantClustering",
@@ -6722,11 +6724,71 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Lean verifies packing–hitting duality on the actual clade hierarchy, the packing bound and capacity exclusion, one-label exposure, independent local minima, acyclic grafting given both agreeing backbones, and the exact nine-leaf optimum. The manuscript proves the simultaneous sensitivity formulas, quotient assembly, the implicit postorder implementation and the arbitrary-size comb result.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/bf2e3f574b890ad8b3cce177ff5f95a7f131f1b7/answers/packages/bordewich2020.18-pendant-clustering/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/bf2e3f574b890ad8b3cce177ff5f95a7f131f1b7/answers/packages/bordewich2020.18-pendant-clustering/lean/PendantClustering/Defs.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/bf2e3f574b890ad8b3cce177ff5f95a7f131f1b7/answers/packages/bordewich2020.18-pendant-clustering/lean/PendantClustering/Packing.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/bf2e3f574b890ad8b3cce177ff5f95a7f131f1b7/answers/packages/bordewich2020.18-pendant-clustering/lean/PendantClustering/Graft.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/bf2e3f574b890ad8b3cce177ff5f95a7f131f1b7/answers/packages/bordewich2020.18-pendant-clustering/lean/PendantClustering/Examples.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-04",
+          "note": "Lean, NanoDa and verified Con-Ron accepted ten scoped targets, including five original statements. The standalone package rebuilt and reproduced the exhaustive, independent and PACE benchmark checks.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/bf2e3f574b890ad8b3cce177ff5f95a7f131f1b7/answers/packages/bordewich2020.18-pendant-clustering/lean/palomar/PendantClustering/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/bf2e3f574b890ad8b3cce177ff5f95a7f131f1b7/answers/packages/bordewich2020.18-pendant-clustering/lean/palomar/PendantClustering/Solution.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "proof": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Checked laminar clades, the deepest-hull greedy induction, the packing injection into any agreement cut set, disjoint ownership of local leaves, and the rank proof for matched grafting. The nine-leaf witness and packing use kernel computation.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/bf2e3f574b890ad8b3cce177ff5f95a7f131f1b7/answers/packages/bordewich2020.18-pendant-clustering/lean/PendantClustering/Laminar.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/bf2e3f574b890ad8b3cce177ff5f95a7f131f1b7/answers/packages/bordewich2020.18-pendant-clustering/lean/PendantClustering/Packing.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/bf2e3f574b890ad8b3cce177ff5f95a7f131f1b7/answers/packages/bordewich2020.18-pendant-clustering/lean/PendantClustering/Certificates.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/bf2e3f574b890ad8b3cce177ff5f95a7f131f1b7/answers/packages/bordewich2020.18-pendant-clustering/lean/PendantClustering/Local.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/bf2e3f574b890ad8b3cce177ff5f95a7f131f1b7/answers/packages/bordewich2020.18-pendant-clustering/lean/PendantClustering/Graft.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/bf2e3f574b890ad8b3cce177ff5f95a7f131f1b7/answers/packages/bordewich2020.18-pendant-clustering/lean/PendantClustering/Examples.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked the deletion and matched-edge capacity identities, implicit packing and hitting, the protected-marker subtree search, acyclic grafting and the comb family. Independently checked 448 hull optima, 1,862 cut capacities and 187 acyclic witnesses. All 40 benchmark rows reproduced apart from timing.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/bf2e3f574b890ad8b3cce177ff5f95a7f131f1b7/answers/packages/bordewich2020.18-pendant-clustering/docs/paper.pdf", "https://doi.org/10.4230/DagRep.9.10.134", "https://doi.org/10.1016/0020-0190(93)90181-8", "https://doi.org/10.1093/bioinformatics/btn606", "https://www.cs.tau.ac.il/~nogaa/PDFS/psubgraphs2.pdf", "https://arxiv.org/abs/2611.27160v1", "https://pacechallenge.org/2026/#instances"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked the exact global cardinality, per-piece local budget and meaning of unrestricted optimum in Zeh’s original question. The result addresses matched globals and protected pendant-local search.",
+        "evidence": ["https://doi.org/10.4230/DagRep.9.10.134", "https://doi.org/10.4230/LIPIcs.ESA.2017.56", "https://github.com/vltanh/phylogenetics-open-questions/blob/bf2e3f574b890ad8b3cce177ff5f95a7f131f1b7/answers/packages/bordewich2020.18-pendant-clustering/docs/paper.pdf"],
+        "independent": false,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -6735,7 +6797,7 @@
         "note": "Compared the cited result with the source question. The draft provides efficient capacity and exclusion tests, plus an exact solver for pendant local cuts. Practical search over arbitrary permitted cuts and the general agreement-forest consequence remain open here.",
         "evidence": ["https://doi.org/10.4230/DagRep.9.10.134", "https://github.com/vltanh/phylogenetics-open-questions/blob/76a51488512c39df98a609fd387ffbedc4e360b4/answers/packages/bordewich2020.18-pendant-clustering/docs/paper.tex", "https://github.com/vltanh/phylogenetics-open-questions/blob/76a51488512c39df98a609fd387ffbedc4e360b4/answers/packages/bordewich2020.18-pendant-clustering/checks/verify.py"],
         "independent": false,
-        "earlier": false
+        "earlier": true
        }
       ]
      }
