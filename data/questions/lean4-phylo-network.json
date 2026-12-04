@@ -22769,15 +22769,16 @@
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "This establishes exact population failure for the specified Neighbor-Net pipeline. Other tie conventions and implementations remain outside the construction.",
+     "scope": "Exact population failure for the canonical lexicographic 2007 Neighbor-Net pipeline. Two of four admissible orders yield the false bridge. Broader ordering rules and implementations remain open.",
      "publication": "draft",
      "check": "independently_checked",
      "works": [
       {
-       "title": "An exact false bridge from a specified NANUQ–Neighbor-Net pipeline",
-       "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/tinnik.1-neighbornet-false-bridge",
-       "shows": "An explicit nonanomalous six-taxon level-3 network with positive parameters gives a noncircular population NANUQ distance. The specified 2007 Neighbor-Net recurrence with a canonical lexicographic tie convention and unique nonnegative least-squares fit adds the false bridge $ce\\mid abdf$ with weight $1/4$.",
-       "draft": true
+       "title": "TINNiK: Inference of the Tree of Blobs of a Species Network Under the Coalescent Model",
+       "url": "https://doi.org/10.1186/s13015-024-00266-2",
+       "authors": "Allman, Baños, Mitchell, Rhodes",
+       "year": "2024",
+       "shows": "Poses the question of contracting NANUQ splits-graph blobs beyond level 1."
       }
      ],
      "credits": [
@@ -22792,6 +22793,7 @@
        "type": "human"
       }
      ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/tinnik.1-neighbornet-false-bridge",
      "lean": [
       {
        "name": "FalseBridge",
@@ -22807,11 +22809,71 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Lean verifies the literal level-3 graph and switchings, finite coalescent kernel, categorical distance, deterministic ordering, unique real projection and finite stability bounds. The manuscript gives the continuous-time interpretation, applies the splits-graph bridge theorem and derives the analytic consequences.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/6a2a886eb170b68c22734ad313f49b487b61ea01/answers/packages/tinnik.1-neighbornet-false-bridge/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/6a2a886eb170b68c22734ad313f49b487b61ea01/answers/packages/tinnik.1-neighbornet-false-bridge/lean/FalseBridge/Main.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/6a2a886eb170b68c22734ad313f49b487b61ea01/answers/packages/tinnik.1-neighbornet-false-bridge/lean/FalseBridge/Coalescent.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/6a2a886eb170b68c22734ad313f49b487b61ea01/answers/packages/tinnik.1-neighbornet-false-bridge/lean/FalseBridge/Projection.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-04",
+          "note": "Lean, NanoDa and verified Con-Ron accepted all 34 original targets. The extracted standalone archive rebuilt and reproduced the original exact witness and four-order checks.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/6a2a886eb170b68c22734ad313f49b487b61ea01/answers/packages/tinnik.1-neighbornet-false-bridge/lean/palomar/FalseBridge/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/6a2a886eb170b68c22734ad313f49b487b61ea01/answers/packages/tinnik.1-neighbornet-false-bridge/lean/palomar/FalseBridge/Solution.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "proof": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Checked the literal graph and switchings, finite first-merger experiment, lexicographic recurrence and exact real sum-of-squares certificate, including uniqueness over all nonnegative real weights.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/6a2a886eb170b68c22734ad313f49b487b61ea01/answers/packages/tinnik.1-neighbornet-false-bridge/lean/FalseBridge/Graph.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/6a2a886eb170b68c22734ad313f49b487b61ea01/answers/packages/tinnik.1-neighbornet-false-bridge/lean/FalseBridge/Coalescent.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/6a2a886eb170b68c22734ad313f49b487b61ea01/answers/packages/tinnik.1-neighbornet-false-bridge/lean/FalseBridge/Ordering.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/6a2a886eb170b68c22734ad313f49b487b61ea01/answers/packages/tinnik.1-neighbornet-false-bridge/lean/FalseBridge/Projection.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked independent-inheritance quartet laws, the nonanomaly inequalities, the exact NNLS optima and the bridge interpretation. Independent checks covered 360 alternate-schedule laws, 330 perturbed laws, four exact fits and all 720 circular permutations.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/6a2a886eb170b68c22734ad313f49b487b61ea01/answers/packages/tinnik.1-neighbornet-false-bridge/docs/paper.pdf", "https://doi.org/10.1007/s00285-024-02050-7", "https://doi.org/10.1186/s13015-019-0159-2", "https://doi.org/10.1007/s11538-025-01549-4", "https://doi.org/10.1016/j.jcss.2025.103655"],
+        "independent": true,
+        "earlier": false
+       }
+      ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked the question in TINNiK and the population procedure against the original NANUQ distance and the 2007 Neighbor-Net recurrence. The counterexample uses the stated tie convention.",
+        "evidence": ["https://doi.org/10.1186/s13015-024-00266-2", "https://doi.org/10.1186/s13015-019-0159-2", "https://doi.org/10.1186/1748-7188-2-8", "https://doi.org/10.3389/fbinf.2023.1178600", "https://github.com/vltanh/phylogenetics-open-questions/blob/6a2a886eb170b68c22734ad313f49b487b61ea01/answers/packages/tinnik.1-neighbornet-false-bridge/docs/paper.pdf"],
+        "independent": true,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -22820,7 +22882,7 @@
         "note": "Compared the cited result with the source question. This establishes exact population failure for the specified Neighbor-Net pipeline. Other tie conventions and implementations remain outside the construction.",
         "evidence": ["https://doi.org/10.1186/s13015-024-00266-2", "https://github.com/vltanh/phylogenetics-open-questions/blob/a7feb651604540558b4dd6d7400fc920e54912e6/answers/packages/tinnik.1-neighbornet-false-bridge/docs/paper.tex", "https://doi.org/10.1186/s13015-019-0159-2"],
         "independent": true,
-        "earlier": false
+        "earlier": true
        }
       ]
      }
