@@ -23785,14 +23785,14 @@
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "Two samples recover the entire ancestral graph within the separated constant-rate model. The theorem leaves exterior taxon labels and nonancestral branches outside its scope, and does not give identifiability against unrestricted time-varying populations.",
+     "scope": "Identifies the ancestral population graph of a twice-sampled hybrid taxon within the separated, constant-rate class. With a common Jukes–Cantor clock and at most B edges including the root stem, the exact distribution of an 8B²−1-site linked block suffices. Equal and time-varying rates, simultaneous events and finite-sample stability remain open.",
      "publication": "draft",
      "check": "independently_checked",
      "works": [
       {
        "title": "Two-sample spectral recovery of ancestral phylogenetic networks",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/rhodes2025.9-two-sample-spectral-recovery",
-       "shows": "For a hybrid taxon sampled twice, the draft identifies its ancestral population graph and edge times, coalescent rates and hybrid inheritance parameters from the exact coalescence-time law. The model assumes distinct internal ages, positive edge durations and distinct positive constant rates on all population edges. Under a known Jukes–Cantor clock, the law of an exact $8B^2-1$-site linked block also identifies the graph when candidates have at most $B$ edges including the root stem.",
+       "shows": "With distinct event ages, positive edge durations and distinct positive constant population rates, the exact coalescence-time law of two copies identifies the ancestral graph, event ages, edge rates, and inheritance parameters of their taxon. With a common Jukes–Cantor clock, conditional independence within one linked genealogy, and a bound of $B$ edges including the root stem, the exact $8B^2-1$-site block law suffices. An unknown global clock leaves a common absolute time scale undetermined.",
        "draft": true
       }
      ],
@@ -23823,11 +23823,71 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Lean proves the finite population event histories, their density profile, recovery of the separated edge records and inheritance parameters, the linked-site product identity, the endpoint normalization and the finite-to-all sample extension. The manuscript supplies the graph interpretation, continuous integration and compact-interval moment uniqueness.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/9a85175ca668e5ac55111001157190a469efd980/answers/packages/rhodes2025.9-two-sample-spectral-recovery/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/9a85175ca668e5ac55111001157190a469efd980/answers/packages/rhodes2025.9-two-sample-spectral-recovery/lean/SpectralRecovery/History.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/9a85175ca668e5ac55111001157190a469efd980/answers/packages/rhodes2025.9-two-sample-spectral-recovery/lean/SpectralRecovery/SequenceLaplace.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-04",
+          "note": "Lean, NanoDa and verified Con-Ron accepted all 29 original targets. The standalone archive rebuilt, and the exact known-epoch decoder recovered both test components.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/9a85175ca668e5ac55111001157190a469efd980/answers/packages/rhodes2025.9-two-sample-spectral-recovery/lean/palomar/SpectralRecovery/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/9a85175ca668e5ac55111001157190a469efd980/answers/packages/rhodes2025.9-two-sample-spectral-recovery/lean/palomar/SpectralRecovery/Solution.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "proof": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Checked the literal ordered-pair routing, invariant positivity, local exponential uniqueness, actual endpoint denominator clearing, and the monic finite recurrence.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/9a85175ca668e5ac55111001157190a469efd980/answers/packages/rhodes2025.9-two-sample-spectral-recovery/lean/SpectralRecovery/Kernel.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/9a85175ca668e5ac55111001157190a469efd980/answers/packages/rhodes2025.9-two-sample-spectral-recovery/lean/SpectralRecovery/History.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/9a85175ca668e5ac55111001157190a469efd980/answers/packages/rhodes2025.9-two-sample-spectral-recovery/lean/SpectralRecovery/Recovery.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/9a85175ca668e5ac55111001157190a469efd980/answers/packages/rhodes2025.9-two-sample-spectral-recovery/lean/SpectralRecovery/SequenceRecurrence.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/9a85175ca668e5ac55111001157190a469efd980/answers/packages/rhodes2025.9-two-sample-spectral-recovery/lean/SpectralRecovery/SequenceLaplace.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked the two-copy correlated inheritance law, active-edge spectral visibility, endpoint gluing, the 8B²−1 linked-block bound, and equality of compact-interval moments. Independent checks recovered 310 intervals in 24 networks and verified 448 exact recurrence windows with repeated rates or nodes.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/9a85175ca668e5ac55111001157190a469efd980/answers/packages/rhodes2025.9-two-sample-spectral-recovery/docs/paper.pdf", "https://academic.oup.com/sysbio/article/72/5/1171/7187011", "https://pmc.ncbi.nlm.nih.gov/articles/PMC3213358/", "https://arxiv.org/abs/1309.5056"],
+        "independent": true,
+        "earlier": false
+       }
+      ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked Figure 10 and Section 7.3 on multiple samples from the hybrid taxon. The theorem recovers the ancestral graph under rate and age separation. Earlier two-sample examples and the limit from arbitrary time-varying panmixia remain credited.",
+        "evidence": ["https://doi.org/10.1016/j.aam.2024.102804", "https://pmc.ncbi.nlm.nih.gov/articles/PMC5837799/", "https://pubmed.ncbi.nlm.nih.gov/26647653/", "https://github.com/vltanh/phylogenetics-open-questions/blob/9a85175ca668e5ac55111001157190a469efd980/answers/packages/rhodes2025.9-two-sample-spectral-recovery/docs/paper.pdf"],
+        "independent": true,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -23836,7 +23896,7 @@
         "note": "Compared the cited result with the source question. Two samples recover the entire ancestral graph within the separated constant-rate model. The theorem leaves exterior taxon labels and nonancestral branches outside its scope, and does not give identifiability against unrestricted time-varying populations.",
         "evidence": ["https://doi.org/10.1016/j.aam.2024.102804", "https://github.com/vltanh/phylogenetics-open-questions/blob/7da1ad306779a3f11f847620a6e6f1f8427200f7/answers/packages/rhodes2025.9-two-sample-spectral-recovery/docs/paper.tex"],
         "independent": true,
-        "earlier": false
+        "earlier": true
        }
       ]
      }

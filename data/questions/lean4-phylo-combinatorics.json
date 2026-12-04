@@ -20521,14 +20521,14 @@
    "by": [
     {
      "relation": "resolution",
-     "scope": "The algorithm covers all non-power-of-two sizes and gives explicit optimizing families at one above a power of two and at three times a power of two.",
+     "scope": "Exact equal-weights Colless minima, all minimizing unordered rooted binary shapes and their multiplicities at every size. The sharp odd-size and nonpower-of-two bounds give unique minimizers for sizes one above and three times a power of two, respectively.",
      "publication": "draft",
      "check": "checked",
      "works": [
       {
        "title": "Equal-weights Colless minima",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/fischer2023-balance.26-equal-weights-colless-minima",
-       "shows": "Integer root-split optimization computes the minimum equal-weights Colless index and counts its minimizing unordered binary trees for every size. The resulting split grammar generates each minimizing shape.",
+       "shows": "Integer root-split optimization gives the exact minimum equal-weights Colless index, a grammar for all minimizing unordered binary shapes, and their count at every size. Sharp bounds classify the unique minimizers at sizes $2^k+1$ and $3\\cdot2^k$ with at least three leaves. At ten leaves the minimum is $3/32$ and two shapes attain it.",
        "draft": true
       }
      ],
@@ -20559,11 +20559,71 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Lean proves existence of the integer optimization tables, the exact normalized minimum, the split grammar, unordered shape counts, the rational linear certificate, both bounds and equality cases, and the ten-leaf example. The manuscript analyzes arithmetic complexity.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/4e79f6917b44a18b868d575da841162848dc4f07/answers/packages/fischer2023-balance.26-equal-weights-colless-minima/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/4e79f6917b44a18b868d575da841162848dc4f07/answers/packages/fischer2023-balance.26-equal-weights-colless-minima/lean/I2Min/Defs.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/4e79f6917b44a18b868d575da841162848dc4f07/answers/packages/fischer2023-balance.26-equal-weights-colless-minima/lean/I2Min/Main.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/4e79f6917b44a18b868d575da841162848dc4f07/answers/packages/fischer2023-balance.26-equal-weights-colless-minima/lean/I2Min/Bounds.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-04",
+          "note": "Lean, NanoDa and verified Con-Ron accepted all ten original targets. The independent archive rebuilt and reproduced the ten-leaf minimum 3/32 and its two minimizing shapes.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/4e79f6917b44a18b868d575da841162848dc4f07/answers/packages/fischer2023-balance.26-equal-weights-colless-minima/lean/palomar/I2Min/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/4e79f6917b44a18b868d575da841162848dc4f07/answers/packages/fischer2023-balance.26-equal-weights-colless-minima/lean/palomar/I2Min/Solution.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "proof": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Checked the canonical unordered-tree code against its parser, disjoint occupancy by the smaller daughter size, symmetric-square counting at equal sizes, and the finite ten-leaf table.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/4e79f6917b44a18b868d575da841162848dc4f07/answers/packages/fischer2023-balance.26-equal-weights-colless-minima/lean/I2Min/Shapes.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/4e79f6917b44a18b868d575da841162848dc4f07/answers/packages/fischer2023-balance.26-equal-weights-colless-minima/lean/I2Min/Main.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/4e79f6917b44a18b868d575da841162848dc4f07/answers/packages/fischer2023-balance.26-equal-weights-colless-minima/lean/I2Min/Bounds.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked exact scaling, optimal substructure, disjoint split counts, tight linear certificates and both sharpness arguments. Independent enumeration checked the bounds and equality cases on 100,409 distinct unordered shapes through eighteen leaves. The ordinary Colless index and the stochastic equal-weights calculations are background.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/4e79f6917b44a18b868d575da841162848dc4f07/answers/packages/fischer2023-balance.26-equal-weights-colless-minima/docs/paper.pdf", "https://doi.org/10.1007/978-3-031-39800-1_14", "https://arxiv.org/abs/2610.40894v1", "https://pubmed.ncbi.nlm.nih.gov/32266429/"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Chapter 14 sums the normalized local imbalances at the non-cherry forks and divides by n−2 for at least three leaves. It asks for the general minimum, its shapes and their count. The recurrence addresses those deterministic questions and recovers Proposition 14.4.",
+        "evidence": ["https://doi.org/10.1007/978-3-031-39800-1_14", "https://doi.org/10.1086/419657", "https://github.com/vltanh/phylogenetics-open-questions/blob/4e79f6917b44a18b868d575da841162848dc4f07/answers/packages/fischer2023-balance.26-equal-weights-colless-minima/docs/paper.pdf"],
+        "independent": false,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -20572,7 +20632,7 @@
         "note": "Compared the cited result with the source question. The algorithm covers all non-power-of-two sizes and gives explicit optimizing families at one above a power of two and at three times a power of two.",
         "evidence": ["https://doi.org/10.1007/978-3-031-39800-1", "https://github.com/vltanh/phylogenetics-open-questions/blob/c1a9d31eb899fc0e42cbc171d7a427ca001eb5f8/answers/packages/fischer2023-balance.26-equal-weights-colless-minima/docs/paper.tex"],
         "independent": false,
-        "earlier": false
+        "earlier": true
        }
       ]
      }
