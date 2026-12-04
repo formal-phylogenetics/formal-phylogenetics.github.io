@@ -22583,11 +22583,11 @@
    "tag": "problem",
    "state": "solved",
    "at": "Chapter 19 (Rogers J index) fact sheet, p. 226",
-   "answer": "Published split recurrences give the finite mean and variance of Rogers' index under both models. Bauman and Rosenberg's preprint specializes its Yule formulas. A draft on GitHub gives faster exact evaluation and nondegenerate Gaussian limits.",
+   "answer": "Rogers gives recurrences under both models. Bauman and Rosenberg give the Yule mean and the covariance entries for its variance. The direct coefficient formulas cover both models.",
    "by": [
     {
      "relation": "resolution",
-     "scope": "For Rogers' index, the local toll is one when the two daughter leaf counts differ and zero otherwise. Substitution into the recurrence gives both requested moments under both models.",
+     "scope": "The root toll is one for unequal daughter sizes and zero otherwise. Substitution into Lemma 1.31 gives the first two finite moments under both models.",
      "publication": "published",
      "check": "independently_checked",
      "works": [
@@ -22605,18 +22605,28 @@
         "outcome": "passed",
         "by": "OpenAI Codex",
         "type": "ai",
+        "date": "2026-12-04",
+        "note": "Lemma 1.31 applies to the symmetric unequal-size root toll and covers both finite moments under each law.",
+        "evidence": ["https://repositori.uib.cat/items/a6cef9fb-3c0f-44ff-83fd-93c675fb5708", "https://doi.org/10.1007/978-3-031-39800-1_19", "https://doi.org/10.1093/sysbio/45.1.99"],
+        "independent": true,
+        "earlier": false
+       },
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
         "date": "2026-12-02",
         "note": "Compared the cited result with the source question. For Rogers' index, the local toll is one when the two daughter leaf counts differ and zero otherwise. Substitution into the recurrence gives both requested moments under both models.",
         "evidence": ["https://doi.org/10.1007/978-3-031-39800-1", "https://repositori.uib.cat/items/a6cef9fb-3c0f-44ff-83fd-93c675fb5708", "https://repositori.uib.cat/server/api/core/bitstreams/2957b249-8845-4c35-9919-8f418797d892/content"],
         "independent": true,
-        "earlier": false
+        "earlier": true
        }
       ]
      }
     },
     {
      "relation": "partial_answer",
-     "scope": "The explicit computation covers Yule sampling. It leaves the uniform labelled calculation to another source.",
+     "scope": "Table 2 gives the Yule mean. Theorem 5.11 and Appendix A.17 give the entries for the full variance quadratic form. The indices printed in Eq. (6.5) need correction.",
      "publication": "draft",
      "check": "independently_checked",
      "works": [
@@ -22625,7 +22635,7 @@
        "url": "https://arxiv.org/abs/2610.40894",
        "authors": "Bauman, Rosenberg",
        "year": "2026",
-       "shows": "The preprint expresses Rogers' index as a split-size toll and evaluates its Yule mean and variance using the daughter-count basis."
+       "shows": "The preprint gives the exact Yule mean and the daughter-count coefficients. Theorem 5.11 gives the covariance entries for the variance as a full quadratic form."
       }
      ],
      "stages": {
@@ -22634,26 +22644,44 @@
         "outcome": "passed",
         "by": "OpenAI Codex",
         "type": "ai",
+        "date": "2026-12-04",
+        "note": "Table 2 agrees with 179 exact Yule means. Theorem 5.11’s daughter-count covariances give the variance through the full quadratic form. The printed Eq. (6.5) repeats diagonal entries and omits pairs.",
+        "evidence": ["https://arxiv.org/abs/2610.40894v1", "https://github.com/vltanh/phylogenetics-open-questions/blob/31a0cc2e9e07bce035c69f79f7f03faa9b1e124f/answers/packages/fischer2023-balance.37-rogers-index/docs/paper.pdf", "https://doi.org/10.1007/978-3-031-39800-1_19"],
+        "independent": true,
+        "earlier": false
+       },
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
         "date": "2026-12-02",
         "note": "Compared the cited result with the source question. The explicit computation covers Yule sampling. It leaves the uniform labelled calculation to another source.",
         "evidence": ["https://doi.org/10.1007/978-3-031-39800-1", "https://arxiv.org/abs/2610.40894", "https://arxiv.org/abs/2610.40894v1"],
         "independent": true,
-        "earlier": false
+        "earlier": true
        }
       ]
      }
     },
     {
      "relation": "extension",
-     "scope": "The published additive split recurrence already gives the moments. The draft specializes equal-split counts to accelerate evaluation and proves the limiting laws.",
+     "scope": "Direct exact coefficient formulas give both finite Rogers moments under both laws. A constant number of polynomial products gives the tables through a prescribed size. The manuscript proves positive Gaussian limits and an inverse-linear threshold risk.",
      "publication": "draft",
      "check": "checked",
      "works": [
       {
-       "title": "Rogers’ J and stairs1",
-       "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/fischer2023-balance.37-rogers-index",
-       "shows": "A constant number of power-series products gives all finite means and variances of Rogers' index through a prescribed size. Both Yule and uniform labelled counts have Gaussian fluctuations with strictly positive linear variance.",
-       "draft": true
+       "title": "Tree Balance Indices: A Comprehensive Survey",
+       "url": "https://doi.org/10.1007/978-3-031-39800-1",
+       "authors": "Fischer et al.",
+       "year": "2023",
+       "shows": "Defines both indices, gives their normalization and asks for both finite moments."
+      },
+      {
+       "title": "Basis statistics for phylogenetic tree shape: tree balance formulas beyond expectations",
+       "url": "https://arxiv.org/abs/2610.40894",
+       "authors": "Bauman, Rosenberg",
+       "year": "2026",
+       "shows": "Gives the Yule means, covariance entries and the daughter-count coefficients."
       }
      ],
      "credits": [
@@ -22668,6 +22696,7 @@
        "type": "human"
       }
      ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/fischer2023-balance.37-rogers-index",
      "lean": [
       {
        "name": "Rogers",
@@ -22683,11 +22712,71 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Lean verifies both exact coefficient formulas for both sampling laws, stairs1 normalization, finite variance bounds and separation at two thirds. It proves the variance, scaling and risk consequences of the moment limits. The manuscript derives the moment limits and Gaussian laws.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/31a0cc2e9e07bce035c69f79f7f03faa9b1e124f/answers/packages/fischer2023-balance.37-rogers-index/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/31a0cc2e9e07bce035c69f79f7f03faa9b1e124f/answers/packages/fischer2023-balance.37-rogers-index/lean/Rogers/Results.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/31a0cc2e9e07bce035c69f79f7f03faa9b1e124f/answers/packages/fischer2023-balance.37-rogers-index/lean/Rogers/Main.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-04",
+          "note": "Lean, NanoDa and verified Con-Ron accepted thirteen targets, including five unchanged original statements. The extracted standalone archive rebuilt and reproduced both exact moment checks.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/31a0cc2e9e07bce035c69f79f7f03faa9b1e124f/answers/packages/fischer2023-balance.37-rogers-index/lean/palomar/Rogers/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/31a0cc2e9e07bce035c69f79f7f03faa9b1e124f/answers/packages/fischer2023-balance.37-rogers-index/lean/palomar/Rogers/Solution.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "proof": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Checked normalized root laws, exact first and second factorial moment recurrences, the Catalan series inverse, the integrated Yule identity, and transfer of limit and risk bounds.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/31a0cc2e9e07bce035c69f79f7f03faa9b1e124f/answers/packages/fischer2023-balance.37-rogers-index/lean/Rogers/Branching.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/31a0cc2e9e07bce035c69f79f7f03faa9b1e124f/answers/packages/fischer2023-balance.37-rogers-index/lean/Rogers/Factorial.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/31a0cc2e9e07bce035c69f79f7f03faa9b1e124f/answers/packages/fischer2023-balance.37-rogers-index/lean/Rogers/PDASeries.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/31a0cc2e9e07bce035c69f79f7f03faa9b1e124f/answers/packages/fischer2023-balance.37-rogers-index/lean/Rogers/YuleSeries.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/31a0cc2e9e07bce035c69f79f7f03faa9b1e124f/answers/packages/fischer2023-balance.37-rogers-index/lean/Rogers/Results.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked both generating-function identities, the finite variance lower bounds, the limiting centres, the hypotheses of both fringe-tree theorems, and the threshold-risk proof. Exact independent enumeration covered 46,234 Yule histories and 146,600 labelled PDA trees.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/31a0cc2e9e07bce035c69f79f7f03faa9b1e124f/answers/packages/fischer2023-balance.37-rogers-index/docs/paper.pdf", "https://doi.org/10.1214/EJP.v20-3627", "https://arxiv.org/abs/1312.1211", "https://arxiv.org/abs/2610.40894v1", "https://doi.org/10.1093/sysbio/45.1.99"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked the index and both laws in Chapter 19 and Rogers’ earlier recurrences. The direct coefficient formulas give all finite sizes for both laws.",
+        "evidence": ["https://doi.org/10.1007/978-3-031-39800-1_19", "https://doi.org/10.1093/sysbio/45.1.99", "https://github.com/vltanh/phylogenetics-open-questions/blob/31a0cc2e9e07bce035c69f79f7f03faa9b1e124f/answers/packages/fischer2023-balance.37-rogers-index/docs/paper.pdf", "https://repositori.uib.cat/items/a6cef9fb-3c0f-44ff-83fd-93c675fb5708", "https://arxiv.org/abs/2610.40894v1"],
+        "independent": false,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -22696,7 +22785,7 @@
         "note": "Compared the cited result with the source question. The published additive split recurrence already gives the moments. The draft specializes equal-split counts to accelerate evaluation and proves the limiting laws.",
         "evidence": ["https://doi.org/10.1007/978-3-031-39800-1", "https://github.com/vltanh/phylogenetics-open-questions/blob/c1a9d31eb899fc0e42cbc171d7a427ca001eb5f8/answers/packages/fischer2023-balance.37-rogers-index/docs/paper.tex", "https://repositori.uib.cat/server/api/core/bitstreams/2957b249-8845-4c35-9919-8f418797d892/content", "https://arxiv.org/abs/2610.40894v1", "https://doi.org/10.1093/sysbio/45.1.99"],
         "independent": false,
-        "earlier": false
+        "earlier": true
        }
       ]
      }
@@ -24504,11 +24593,11 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 23.8 (stairs1) fact sheet, p. 315",
-   "answer": "The stairs1 index is the Rogers J index divided by the number of internal vertices. Bauman and Bauman give its exact Yule mean and a finite-sum formula for its variance through the daughter-count basis. The uniform model is outside that paper.",
+   "answer": "Stairs1 is Rogers J divided by the number of internal vertices, with the singleton value zero. The Yule mean follows after correcting the odd-size constant in Bauman and Rosenberg’s Table 2. The coefficient formulas give both finite moments under both laws.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "This covers both Yule moments for binary trees. It supplies no corresponding uniform-model calculation.",
+     "scope": "Appendix A.28 gives the normalization of Rogers J. The odd-size constant in Table 2 is $-2/(n-1)$ and the Yule variance follows from the full quadratic form.",
      "publication": "draft",
      "check": "independently_checked",
      "works": [
@@ -24517,7 +24606,7 @@
        "url": "https://arxiv.org/abs/2610.40894",
        "authors": "Bauman, Rosenberg",
        "year": "2026",
-       "shows": "The preprint represents stairs1 as a weighted sum of daughter counts for unequal split sizes. It gives an exact mean and an exact covariance sum for the Yule variance."
+       "shows": "The preprint gives the exact Yule mean and the daughter-count coefficients. Theorem 5.11 gives the covariance entries for the variance as a full quadratic form. In the odd-size stairs1 formula the final term is $-2/(n-1)$."
       }
      ],
      "stages": {
@@ -24526,10 +24615,137 @@
         "outcome": "passed",
         "by": "OpenAI Codex",
         "type": "ai",
+        "date": "2026-12-04",
+        "note": "Appendix A.28 gives the exact identity with Rogers J. At three leaves stairs1 is 1/2, which uses the odd-size correction to Table 2. The full covariance quadratic form gives the Yule variance.",
+        "evidence": ["https://arxiv.org/abs/2610.40894v1", "https://github.com/vltanh/phylogenetics-open-questions/blob/31a0cc2e9e07bce035c69f79f7f03faa9b1e124f/answers/packages/fischer2023-balance.37-rogers-index/docs/paper.pdf", "https://doi.org/10.1007/978-3-031-39800-1_23"],
+        "independent": true,
+        "earlier": false
+       },
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
         "date": "2026-12-02",
         "note": "Compared the cited result with the source question. This covers both Yule moments for binary trees. It supplies no corresponding uniform-model calculation.",
         "evidence": ["https://doi.org/10.1007/978-3-031-39800-1", "https://arxiv.org/abs/2610.40894"],
         "independent": true,
+        "earlier": true
+       }
+      ]
+     }
+    },
+    {
+     "relation": "extension",
+     "scope": "For two or more leaves, divide the Rogers mean by the number of internal vertices and the variance by its square. Both singleton moments are zero. The manuscript gives the stairs1 limits under both models.",
+     "publication": "draft",
+     "check": "checked",
+     "works": [
+      {
+       "title": "Tree Balance Indices: A Comprehensive Survey",
+       "url": "https://doi.org/10.1007/978-3-031-39800-1",
+       "authors": "Fischer et al.",
+       "year": "2023",
+       "shows": "Defines both indices, gives their normalization and asks for both finite moments."
+      },
+      {
+       "title": "Basis statistics for phylogenetic tree shape: tree balance formulas beyond expectations",
+       "url": "https://arxiv.org/abs/2610.40894",
+       "authors": "Bauman, Rosenberg",
+       "year": "2026",
+       "shows": "Gives the Yule means, covariance entries and the daughter-count coefficients."
+      }
+     ],
+     "credits": [
+      {
+       "name": "OpenAI Codex",
+       "role": "by",
+       "type": "ai"
+      },
+      {
+       "name": "The-Anh Vu-Le",
+       "role": "directed by",
+       "type": "human"
+      }
+     ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/fischer2023-balance.37-rogers-index",
+     "lean": [
+      {
+       "name": "Rogers",
+       "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/fischer2023-balance.37-rogers-index/lean",
+       "credits": [
+        {
+         "name": "OpenAI Codex",
+         "role": "by",
+         "type": "ai"
+        },
+        {
+         "name": "The-Anh Vu-Le",
+         "role": "directed by",
+         "type": "human"
+        }
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Lean verifies both exact coefficient formulas for both sampling laws, stairs1 normalization, finite variance bounds and separation at two thirds. It proves the variance, scaling and risk consequences of the moment limits. The manuscript derives the moment limits and Gaussian laws.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/31a0cc2e9e07bce035c69f79f7f03faa9b1e124f/answers/packages/fischer2023-balance.37-rogers-index/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/31a0cc2e9e07bce035c69f79f7f03faa9b1e124f/answers/packages/fischer2023-balance.37-rogers-index/lean/Rogers/Results.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/31a0cc2e9e07bce035c69f79f7f03faa9b1e124f/answers/packages/fischer2023-balance.37-rogers-index/lean/Rogers/Main.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-04",
+          "note": "Lean, NanoDa and verified Con-Ron accepted thirteen targets, including five unchanged original statements. The extracted standalone archive rebuilt and reproduced both exact moment checks.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/31a0cc2e9e07bce035c69f79f7f03faa9b1e124f/answers/packages/fischer2023-balance.37-rogers-index/lean/palomar/Rogers/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/31a0cc2e9e07bce035c69f79f7f03faa9b1e124f/answers/packages/fischer2023-balance.37-rogers-index/lean/palomar/Rogers/Solution.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "proof": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Checked normalized root laws, exact first and second factorial moment recurrences, the Catalan series inverse, the integrated Yule identity, and transfer of limit and risk bounds.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/31a0cc2e9e07bce035c69f79f7f03faa9b1e124f/answers/packages/fischer2023-balance.37-rogers-index/lean/Rogers/Branching.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/31a0cc2e9e07bce035c69f79f7f03faa9b1e124f/answers/packages/fischer2023-balance.37-rogers-index/lean/Rogers/Factorial.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/31a0cc2e9e07bce035c69f79f7f03faa9b1e124f/answers/packages/fischer2023-balance.37-rogers-index/lean/Rogers/PDASeries.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/31a0cc2e9e07bce035c69f79f7f03faa9b1e124f/answers/packages/fischer2023-balance.37-rogers-index/lean/Rogers/YuleSeries.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/31a0cc2e9e07bce035c69f79f7f03faa9b1e124f/answers/packages/fischer2023-balance.37-rogers-index/lean/Rogers/Results.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ]
+       }
+      }
+     ],
+     "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked both generating-function identities, the finite variance lower bounds, the limiting centres, the hypotheses of both fringe-tree theorems, and the threshold-risk proof. Exact independent enumeration covered 46,234 Yule histories and 146,600 labelled PDA trees.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/31a0cc2e9e07bce035c69f79f7f03faa9b1e124f/answers/packages/fischer2023-balance.37-rogers-index/docs/paper.pdf", "https://doi.org/10.1214/EJP.v20-3627", "https://arxiv.org/abs/1312.1211", "https://arxiv.org/abs/2610.40894v1", "https://doi.org/10.1093/sysbio/45.1.99"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked the stairs1 definition in Section 23.8 and the normalization of both moments, including the singleton.",
+        "evidence": ["https://doi.org/10.1007/978-3-031-39800-1_23", "https://github.com/vltanh/phylogenetics-open-questions/blob/31a0cc2e9e07bce035c69f79f7f03faa9b1e124f/answers/packages/fischer2023-balance.37-rogers-index/docs/paper.pdf", "https://arxiv.org/abs/2610.40894v1"],
+        "independent": false,
         "earlier": false
        }
       ]
