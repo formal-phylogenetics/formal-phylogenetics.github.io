@@ -10486,15 +10486,16 @@
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "The result characterizes the best-split choice on short profiles. It leaves the number of iterations and practical speedups for full alignments open.",
+     "scope": "The result gives the exact best-split objective on one-column profiles and hardness on two-column profiles under specified weighted and unweighted scoring. Whether selective grouping accelerates convergence on full alignments remains open.",
      "publication": "draft",
      "check": "checked",
      "works": [
       {
-       "title": "Best split selection for profile refinement",
-       "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/berger1991.2-best-split-cuts",
-       "shows": "Best bipartition selection for one-column profiles is a signed-cut problem. For two guarded columns, it is NP-hard either with a fixed four-letter scoring model and binary pair weights or with unit weights and an input residue metric over a growing alphabet.",
-       "draft": true
+       "title": "A novel randomized iterative strategy for aligning multiple protein sequences",
+       "url": "https://doi.org/10.1093/bioinformatics/7.4.479",
+       "authors": "Berger, Munson",
+       "year": "1991",
+       "shows": "Describes preserving within-group alignments during a split and proposes evaluating all bipartitions."
       }
      ],
      "credits": [
@@ -10509,6 +10510,7 @@
        "type": "human"
       }
      ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/berger1991.2-best-split-cuts",
      "lean": [
       {
        "name": "BestSplitCuts",
@@ -10524,11 +10526,71 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Lean verifies the legal one- and two-column path lists, exact literal costs, binary optimum, residue metrics, and weighted and unweighted reductions. The manuscript derives the complexity classification using Simple Max-Cut and proves the count-vector formula.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/50f5624007bc3b0eca93eb5f29691d4609a524d0/answers/packages/berger1991.2-best-split-cuts/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/50f5624007bc3b0eca93eb5f29691d4609a524d0/answers/packages/berger1991.2-best-split-cuts/lean/BestSplitCuts/Selection.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/50f5624007bc3b0eca93eb5f29691d4609a524d0/answers/packages/berger1991.2-best-split-cuts/lean/BestSplitCuts/Reduction.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/50f5624007bc3b0eca93eb5f29691d4609a524d0/answers/packages/berger1991.2-best-split-cuts/lean/BestSplitCuts/UnweightedGuard.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-04",
+          "note": "Lean, NanoDa and verified Con-Ron accepted all 51 original targets. The extracted standalone archive rebuilt and reproduced the exact original fixtures and all five solver modes.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/50f5624007bc3b0eca93eb5f29691d4609a524d0/answers/packages/berger1991.2-best-split-cuts/lean/palomar/BestSplitCuts/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/50f5624007bc3b0eca93eb5f29691d4609a524d0/answers/packages/berger1991.2-best-split-cuts/lean/palomar/BestSplitCuts/Solution.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "proof": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Checked score derivation from literal emitted columns, the full guarded path list, the per-edge subdivision upper bound and constructive achieving cut, and both metric reductions.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/50f5624007bc3b0eca93eb5f29691d4609a524d0/answers/packages/berger1991.2-best-split-cuts/lean/BestSplitCuts/Reduction.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/50f5624007bc3b0eca93eb5f29691d4609a524d0/answers/packages/berger1991.2-best-split-cuts/lean/BestSplitCuts/Metric.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/50f5624007bc3b0eca93eb5f29691d4609a524d0/answers/packages/berger1991.2-best-split-cuts/lean/BestSplitCuts/Guarded.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/50f5624007bc3b0eca93eb5f29691d4609a524d0/answers/packages/berger1991.2-best-split-cuts/lean/BestSplitCuts/UnweightedGuard.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked weighted and unweighted literal costs, proper-cut attainment, the three-colour subdivision, guard metrics, complexity transfer and the count-vector formula. Independent checks covered 9,000 one-column path scores, 3,600 unweighted guard scores, 744 weighted guard scores and 72 count optima.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/50f5624007bc3b0eca93eb5f29691d4609a524d0/answers/packages/berger1991.2-best-split-cuts/docs/paper.pdf", "https://doi.org/10.1016/0304-3975(76)90059-1", "https://doi.org/10.1145/974614.974626"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked Berger and Munson’s full paper, Figure 4 and the explicit parallel split proposal in the ending Discussion. The reductions apply to their split-selection question under the stated SP restrictions.",
+        "evidence": ["https://doi.org/10.1093/bioinformatics/7.4.479", "https://doi.org/10.1186/1471-2105-5-113", "https://doi.org/10.1145/974614.974626", "https://github.com/vltanh/phylogenetics-open-questions/blob/50f5624007bc3b0eca93eb5f29691d4609a524d0/answers/packages/berger1991.2-best-split-cuts/docs/paper.pdf"],
+        "independent": false,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -10537,7 +10599,7 @@
         "note": "Compared the cited result with the source question. The result characterizes the best-split choice on short profiles. It leaves the number of iterations and practical speedups for full alignments open.",
         "evidence": ["https://doi.org/10.1093/bioinformatics/7.4.479", "https://github.com/vltanh/phylogenetics-open-questions/blob/a9f74ff042516cfa6fb3140a1d4ad158c3a35bf0/answers/packages/berger1991.2-best-split-cuts/docs/paper.tex"],
         "independent": false,
-        "earlier": false
+        "earlier": true
        }
       ]
      }
