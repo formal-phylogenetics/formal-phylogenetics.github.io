@@ -4771,14 +4771,14 @@
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "The obstruction applies to any sampling weights on the observed-row support for the tropical-polytope objective. It leaves unrestricted proposal efficiency and Stiefel tropical PCA open.",
+     "scope": "Exact tropical moment-curve residual and support obstruction for observed-row samplers, a strict four-leaf caterpillar construction, and certified optimal observed-row fitting. Sampling efficiency for general full-space or Stiefel objectives remains open.",
      "publication": "draft",
      "check": "checked",
      "works": [
       {
        "title": "Sampling-domain barriers and certified fitting for tropical principal polytopes",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/yoshida2019.3-certified-sampling",
-       "shows": "For the tropical moment-curve examples, every omitted observation contributes positive residual to a polytope generated only by observed rows. Synthetic generators achieve zero loss. The draft also gives exact fitting and optimality certificates in the structured cases treated.",
+       "shows": "For cyclic tropical coordinates the exact projection distance decomposes into nearest parameter distance and exterior penalties. If an observed-row sampler omits an observation, it can incur positive loss even when three synthetic generators give a zero-loss fit on the same four-leaf caterpillar topology. A weighted dynamic program computes the best observed rows with an exact Bellman certificate.",
        "draft": true
       }
      ],
@@ -4809,11 +4809,71 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Lean verifies nearest tropical projection, exact cyclic distances, the observed-row omission bound, the strict caterpillar triangle and ultrametric repetition, and attainment and optimality of the discrete Bellman certificate. The manuscript gives the arithmetic complexity and the graph interpretation.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/fec968119894fbd2603154fb8707efc066ce317b/answers/packages/yoshida2019.3-certified-sampling/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/fec968119894fbd2603154fb8707efc066ce317b/answers/packages/yoshida2019.3-certified-sampling/lean/CertifiedSampling/Projection.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/fec968119894fbd2603154fb8707efc066ce317b/answers/packages/yoshida2019.3-certified-sampling/lean/CertifiedSampling/Curve.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/fec968119894fbd2603154fb8707efc066ce317b/answers/packages/yoshida2019.3-certified-sampling/lean/CertifiedSampling/Dynamic.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-04",
+          "note": "Lean, NanoDa and verified Con-Ron accepted all 21 original target statements. The standalone archive rebuilt and its exact certificate reproduced the minimum loss 14.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/fec968119894fbd2603154fb8707efc066ce317b/answers/packages/yoshida2019.3-certified-sampling/lean/palomar/CertifiedSampling/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/fec968119894fbd2603154fb8707efc066ce317b/answers/packages/yoshida2019.3-certified-sampling/lean/palomar/CertifiedSampling/Solution.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "proof": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Checked the coordinatewise maximum/minimum projection, actual finite generator representation, strict caterpillar inequalities and both directions of the subset-to-trace correspondence underlying the Bellman certificate.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/fec968119894fbd2603154fb8707efc066ce317b/answers/packages/yoshida2019.3-certified-sampling/lean/CertifiedSampling/Projection.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/fec968119894fbd2603154fb8707efc066ce317b/answers/packages/yoshida2019.3-certified-sampling/lean/CertifiedSampling/Obstruction.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/fec968119894fbd2603154fb8707efc066ce317b/answers/packages/yoshida2019.3-certified-sampling/lean/CertifiedSampling/Intervals.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/fec968119894fbd2603154fb8707efc066ce317b/answers/packages/yoshida2019.3-certified-sampling/lean/CertifiedSampling/Dynamic.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked the nearest-point formula, zero-loss obstruction, strict topology and exact interval recurrence. Independent checks enumerated 23,320 subsets on weighted data and confirmed zero loss for 2,902 strict-topology sample points.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/fec968119894fbd2603154fb8707efc066ce317b/answers/packages/yoshida2019.3-certified-sampling/docs/paper.pdf", "https://arxiv.org/abs/1710.02682v2", "https://doi.org/10.1007/s10801-006-9104-9", "https://doi.org/10.1016/0167-6377(91)90041-M"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked arXiv v2 Algorithm 4.4 and the closing discussion. The original tropical-polytope sampler chooses observed generators. Published tree-perturbation and gradient proposals have different supports, and the Stiefel objective remains outside the result.",
+        "evidence": ["https://arxiv.org/abs/1710.02682v2", "https://academic.oup.com/bioinformatics/article/36/17/4590/5855129", "https://doi.org/10.1007/978-3-319-96418-8_32", "https://www.mdpi.com/2227-7390/13/11/1776", "https://github.com/vltanh/phylogenetics-open-questions/blob/fec968119894fbd2603154fb8707efc066ce317b/answers/packages/yoshida2019.3-certified-sampling/docs/paper.pdf"],
+        "independent": false,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -4822,7 +4882,7 @@
         "note": "Compared the cited result with the source question. The obstruction applies to any sampling weights on the observed-row support for the tropical-polytope objective. It leaves unrestricted proposal efficiency and Stiefel tropical PCA open.",
         "evidence": ["https://doi.org/10.1007/s11538-018-0493-4", "https://github.com/vltanh/phylogenetics-open-questions/blob/7e0624ebfe07246a84ab26cf66e84e6dd86f1565/answers/packages/yoshida2019.3-certified-sampling/docs/paper.tex"],
         "independent": false,
-        "earlier": false
+        "earlier": true
        }
       ]
      }

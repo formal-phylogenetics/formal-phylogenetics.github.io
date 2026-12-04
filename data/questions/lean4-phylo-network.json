@@ -3592,6 +3592,16 @@
         "outcome": "passed",
         "by": "OpenAI Codex",
         "type": "ai",
+        "date": "2026-12-04",
+        "note": "Section 5 asks to improve LevelOne. Figure 6, Lemmas 14 and 15, and Theorem 6 of Jansson, Nguyen and Sung give construction and rejection in O(n³) for dense data.",
+        "evidence": ["https://doi.org/10.1016/j.tcs.2006.06.022", "https://doi.org/10.1137/S0097539704446529", "https://www.df.lth.se/~jj/Publications/triplets_to_gn7_SICOMP2006.pdf"],
+        "independent": true,
+        "earlier": false
+       },
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
         "date": "2026-12-02",
         "note": "Compared the cited result with the source question. This gives the requested improvement from quadratic to linear dependence on the number of dense input triplets.",
         "evidence": ["https://doi.org/10.1016/j.tcs.2006.06.022", "https://doi.org/10.1137/S0097539704446529", "https://www.df.lth.se/~jj/Publications/triplets_to_gn7_SICOMP2006.pdf"],
@@ -3603,14 +3613,14 @@
     },
     {
      "relation": "extension",
-     "scope": "The published cubic construction already improves the running time posed by Jansson and Sung. The draft proves that the cubic order is optimal in the individual-cell access model, even for bounded-error decision.",
+     "scope": "Cubic randomized decision-query lower bound for dense tables that specify one resolution per triple, in the individual-cell access model. FastGalledNetwork supplies the published matching cubic-time upper bound.",
      "publication": "draft",
      "check": "checked",
      "works": [
       {
        "title": "Dense triplet consistency at level one",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/jansson2006-level1.1-dense-triplet-queries",
-       "shows": "The draft proves an $\\Omega(n^3)$ cell-query lower bound for deciding level-one consistency on $n$ taxa even when the input has exactly one rooted triplet per triple. There is a positive single-gall instance with $\\lfloor(n-2)/3\\rfloor^3$ cells whose specified one-cell changes each make the input incompatible. With error at most $\\epsilon<1/2$, a randomized algorithm must inspect at least $(1-2\\epsilon)\\lfloor(n-2)/3\\rfloor^3$ distinct cells in expectation on that instance.",
+       "shows": "For $n\\ge 5$, there is a consistent dense triplet table with exactly one resolution per triple and at least $\\lfloor(n-2)/3\\rfloor^3$ entries whose specified individual edits make it inconsistent with any binary level-one network. A randomized adaptive decider with error at most $\\varepsilon<1/2$ must inspect at least $1-2\\varepsilon$ times that many distinct entries in expectation on the consistent table.",
        "draft": true
       }
      ],
@@ -3641,11 +3651,71 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Lean verifies both five-taxon tables, cross-block cell counts, transcript agreement, and the finite-mixture randomized lower bound given a sensitive family. The manuscript constructs the arbitrary-size family and treats general random tapes.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/a151e108cd8ba92ef6e7aff127f44a5ed98e7978/answers/packages/jansson2006-level1.1-dense-triplet-queries/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/a151e108cd8ba92ef6e7aff127f44a5ed98e7978/answers/packages/jansson2006-level1.1-dense-triplet-queries/lean/TripletQueries/Defs.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/a151e108cd8ba92ef6e7aff127f44a5ed98e7978/answers/packages/jansson2006-level1.1-dense-triplet-queries/lean/TripletQueries/Finite.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/a151e108cd8ba92ef6e7aff127f44a5ed98e7978/answers/packages/jansson2006-level1.1-dense-triplet-queries/lean/TripletQueries/Results.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-04",
+          "note": "Lean, NanoDa and verified Con-Ron accepted six scoped targets. Four original target statements are unchanged. The standalone Lean project rebuilt.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/a151e108cd8ba92ef6e7aff127f44a5ed98e7978/answers/packages/jansson2006-level1.1-dense-triplet-queries/lean/palomar/TripletQueries/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/a151e108cd8ba92ef6e7aff127f44a5ed98e7978/answers/packages/jansson2006-level1.1-dense-triplet-queries/lean/palomar/TripletQueries/Solution.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "proof": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Checked the literal switchings, normalization to a finite five-leaf search, cross-block injection and weighted inspection indicators.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/a151e108cd8ba92ef6e7aff127f44a5ed98e7978/answers/packages/jansson2006-level1.1-dense-triplet-queries/lean/TripletQueries/Finite.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/a151e108cd8ba92ef6e7aff127f44a5ed98e7978/answers/packages/jansson2006-level1.1-dense-triplet-queries/lean/TripletQueries/Cells.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/a151e108cd8ba92ef6e7aff127f44a5ed98e7978/answers/packages/jansson2006-level1.1-dense-triplet-queries/lean/TripletQueries/Results.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked the five-taxon SN quotient, the marker replication and restriction, and the bounded-error coupling through adaptive stopping. Independent labelled galls supplied 24,375 positive queries. Separate counting checked 46,656 cross-block edits.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/a151e108cd8ba92ef6e7aff127f44a5ed98e7978/answers/packages/jansson2006-level1.1-dense-triplet-queries/docs/paper.pdf", "https://www.df.lth.se/~jj/Publications/triplets_to_gn7_SICOMP2006.pdf"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "The literature answers the running-time question. The manuscript establishes a matching query lower bound for the individually addressed entries of singly resolved dense tables.",
+        "evidence": ["https://doi.org/10.1016/j.tcs.2006.06.022", "https://doi.org/10.1137/S0097539704446529", "https://github.com/vltanh/phylogenetics-open-questions/blob/a151e108cd8ba92ef6e7aff127f44a5ed98e7978/answers/packages/jansson2006-level1.1-dense-triplet-queries/docs/paper.pdf"],
+        "independent": false,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -3654,7 +3724,7 @@
         "note": "Compared the cited result with the source question. The published cubic construction already improves the running time posed by Jansson and Sung. The draft proves that the cubic order is optimal in the individual-cell access model, even for bounded-error decision.",
         "evidence": ["https://doi.org/10.1016/j.tcs.2006.06.022", "https://github.com/vltanh/phylogenetics-open-questions/blob/f3b65f99f6156fa4628ed87b1108b3b8e772fe06/answers/packages/jansson2006-level1.1-dense-triplet-queries/docs/paper.tex", "https://doi.org/10.1137/S0097539704446529"],
         "independent": false,
-        "earlier": false
+        "earlier": true
        }
       ]
      }

@@ -19146,18 +19146,18 @@
    "tag": "problem",
    "state": "partial",
    "at": "Chapter 10 (B1 index) fact sheet, p. 108",
-   "answer": "Fischer, Hamann and Wicke give the maximum $B_1$ value and show that all maximizers are binary with the height sequence of the greedy-from-the-bottom tree. There is a unique maximizing shape exactly when $n=2^h-2^i$ for integers $h>i\\ge0$. A separate draft gives a recurrence for all maximizing-shape counts.",
+   "answer": "Fischer, Hamann and Wicke give the maximum $B_1$ value and show that all maximizers are binary with the height sequence of the greedy-from-the-bottom tree. There is a unique maximizing shape exactly when $n=2^h-2^i$ for integers $h>i\\ge0$. The accompanying manuscript gives the binary-digit recurrence for all maximizing-shape counts.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "This manuscript supplies the enumeration part of the multi-part question. It builds on the published value and optimizer characterization.",
+     "scope": "The binary-digit root-split rule and recurrence count all maximizing unordered shapes at every leaf count. The published characterization identifies the maximizing class among arbitrary rooted trees with the corresponding class of binary shapes.",
      "publication": "draft",
      "check": "checked",
      "works": [
       {
        "title": "A binary-digit rule for counting all B₁-maximizing trees",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/fischer2023-balance.17-b1-optimal-splits",
-       "shows": "A binary-digit rule characterizes the valid root splits of every $B_1$-maximizing shape. Counting unordered pairs of permitted optimal children gives the full sequence of maximizing-shape counts through $N$ leaves in $O(N^{\\log_2 3})$ integer operations.",
+       "shows": "The binary digits of the leaf count give the admissible root splits of every $B_1$-maximizing shape. Recursing on these splits generates all maximizers and counts them in both the binary and arbitrary rooted classes. The count at nine leaves is five.",
        "draft": true
       }
      ],
@@ -19188,11 +19188,71 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Lean verifies the carry rule, number of admissible root splits, exact unordered grammar counts, its five nine-leaf shapes, the height and score of every grammar tree, and attainment in the original shape census. The manuscript uses the published maximizing-class theorem to identify all maximizers.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/39bd720ca57fd769707147536050fd09fac09c58/answers/packages/fischer2023-balance.17-b1-optimal-splits/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/39bd720ca57fd769707147536050fd09fac09c58/answers/packages/fischer2023-balance.17-b1-optimal-splits/lean/B1Count/Splits.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/39bd720ca57fd769707147536050fd09fac09c58/answers/packages/fischer2023-balance.17-b1-optimal-splits/lean/B1Count/Heights.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/39bd720ca57fd769707147536050fd09fac09c58/answers/packages/fischer2023-balance.17-b1-optimal-splits/lean/B1Count/Encoding.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-04",
+          "note": "Lean, NanoDa and verified Con-Ron accepted nine scoped targets. Three original target statements are unchanged. The standalone archive rebuilt and reproduced five nine-leaf grammar shapes.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/39bd720ca57fd769707147536050fd09fac09c58/answers/packages/fischer2023-balance.17-b1-optimal-splits/lean/palomar/B1Count/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/39bd720ca57fd769707147536050fd09fac09c58/answers/packages/fischer2023-balance.17-b1-optimal-splits/lean/palomar/B1Count/Solution.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "proof": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Checked exact low-bit allocation counts, ordered-to-unordered pairing and split disjointness, actual grammar height tails and reciprocal score, and embedding of its witness into the frozen shape census.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/39bd720ca57fd769707147536050fd09fac09c58/answers/packages/fischer2023-balance.17-b1-optimal-splits/lean/B1Count/Splits.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/39bd720ca57fd769707147536050fd09fac09c58/answers/packages/fischer2023-balance.17-b1-optimal-splits/lean/B1Count/Binary.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/39bd720ca57fd769707147536050fd09fac09c58/answers/packages/fischer2023-balance.17-b1-optimal-splits/lean/B1Count/Heights.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/39bd720ca57fd769707147536050fd09fac09c58/answers/packages/fischer2023-balance.17-b1-optimal-splits/lean/B1Count/Encoding.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked the simplified height tails, carry propagation, unordered equal-size counts and arithmetic operation bound. Independently checked 101,470 arbitrary shapes, 100,409 binary shapes and split allocations through 4,096 leaves.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/39bd720ca57fd769707147536050fd09fac09c58/answers/packages/fischer2023-balance.17-b1-optimal-splits/docs/paper.pdf", "https://arxiv.org/abs/2601.15219v3", "https://doi.org/10.1016/j.aam.2026.103158"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "The manuscript addresses the remaining enumeration using the published characterization. The split rule includes the one-leaf base and all minimizing and maximizing distinctions for B₁.",
+        "evidence": ["https://doi.org/10.1007/978-3-031-39800-1_10", "https://arxiv.org/abs/2601.15219v3", "https://github.com/vltanh/phylogenetics-open-questions/blob/39bd720ca57fd769707147536050fd09fac09c58/answers/packages/fischer2023-balance.17-b1-optimal-splits/docs/paper.pdf"],
+        "independent": false,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -19201,14 +19261,14 @@
         "note": "Compared the cited result with the source question. This manuscript supplies the enumeration part of the multi-part question. It builds on the published value and optimizer characterization.",
         "evidence": ["https://doi.org/10.1007/978-3-031-39800-1", "https://github.com/vltanh/phylogenetics-open-questions/blob/493afed9ad3f23107b3b5e3b2c95ed2b9a3a7565/answers/packages/fischer2023-balance.17-b1-optimal-splits/docs/paper.tex", "https://github.com/vltanh/phylogenetics-open-questions/blob/493afed9ad3f23107b3b5e3b2c95ed2b9a3a7565/answers/packages/fischer2023-balance.17-b1-optimal-splits/checks/verify.py"],
         "independent": false,
-        "earlier": false
+        "earlier": true
        }
       ]
      }
     },
     {
      "relation": "partial_answer",
-     "scope": "The results give the maximum and its optimizing shapes in both tree classes. The uniqueness theorem does not give the count in the nonunique cases.",
+     "scope": "The published theorem gives the maximum, the maximizing height sequence in both tree classes and the condition for a unique maximizing shape.",
      "publication": "published",
      "check": "independently_checked",
      "works": [
@@ -19226,11 +19286,21 @@
         "outcome": "passed",
         "by": "OpenAI Codex",
         "type": "ai",
+        "date": "2026-12-04",
+        "note": "Chapter 10 asks for the maximum and maximizing shapes. Theorems 3.6 and 3.32 identify the maximizing shape class and its uniqueness condition. Proposition 3.27 and Corollary 3.34 give height multiplicities and maximum values.",
+        "evidence": ["https://doi.org/10.1007/978-3-031-39800-1_10", "https://arxiv.org/abs/2601.15219v3", "https://doi.org/10.1016/j.aam.2026.103158"],
+        "independent": true,
+        "earlier": false
+       },
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
         "date": "2026-12-02",
         "note": "Compared the cited result with the source question. The results give the maximum and its optimizing shapes in both tree classes. The uniqueness theorem does not give the count in the nonunique cases.",
         "evidence": ["https://doi.org/10.1007/978-3-031-39800-1", "https://doi.org/10.1016/j.aam.2026.103158", "https://arxiv.org/html/2601.15219v2", "https://www.sciencedirect.com/science/article/pii/S0196885826001302"],
         "independent": true,
-        "earlier": false
+        "earlier": true
        }
       ]
      }
