@@ -5634,14 +5634,14 @@
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "Three-taxon examples establish sharpness. Pure exponential kernels preserve clock-shift invariance. Nonconstant finite mixtures can violate it, and Gamma rate variation admits large tropical changes with arbitrarily small correlation-profile changes.",
+     "scope": "Common physical diameter and a shared evolutionary correlation model. The sharp secant constants, exponential clock-shift rigidity, finite-mixture obstructions, gamma saturation and the deterministic observation bound apply to the stated model.",
      "publication": "draft",
      "check": "checked",
      "works": [
       {
        "title": "Evolutionary correlations and tropical tree distance",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/bhatt2026.5-evolutionary-distortion",
-       "shows": "The draft relates tropical distance between time trees to projective changes in their pairwise evolutionary correlation profiles. On a common physical diameter slice, the optimal comparison constants are determined by secant slopes of the negative log correlation kernel.",
+       "shows": "On a common physical diameter slice, the optimal comparison between tropical tree distance and Hilbert distance of positive evolutionary correlation profiles is determined by the secants of the negative log kernel. Exponentials are exactly the monotone normalized kernels preserving projective clock shifts. Finite mixtures and gamma kernels have explicit sharp constants and obstructions, and relative observation errors give a deterministic distance interval.",
        "draft": true
       }
      ],
@@ -5682,11 +5682,71 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Lean verifies the common-diameter comparison in both directions, sharp derivative and model constants, the exact positive-tree obstructions and deterministic relative-error interval. The stationary reversible CTMC observation identity, gamma Laplace transform and Hoeffding bound are background in the manuscript.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/8504a6b9b5f6b13cd9901f992da02564682ba5e1/answers/packages/bhatt2026.5-evolutionary-distortion/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/8504a6b9b5f6b13cd9901f992da02564682ba5e1/answers/packages/bhatt2026.5-evolutionary-distortion/lean/EvolutionaryDistortion/Calibration.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/8504a6b9b5f6b13cd9901f992da02564682ba5e1/answers/packages/bhatt2026.5-evolutionary-distortion/lean/EvolutionaryDistortion/Mixtures.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/8504a6b9b5f6b13cd9901f992da02564682ba5e1/answers/packages/bhatt2026.5-evolutionary-distortion/lean/EvolutionaryDistortion/Noise.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-04",
+          "note": "Lean, NanoDa and verified Con-Ron accepted all 26 original target statements. The standalone archive rebuilt and replayed the exact checks and the calculator example.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/8504a6b9b5f6b13cd9901f992da02564682ba5e1/answers/packages/bhatt2026.5-evolutionary-distortion/lean/palomar/EvolutionaryDistortion/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/8504a6b9b5f6b13cd9901f992da02564682ba5e1/answers/packages/bhatt2026.5-evolutionary-distortion/lean/palomar/EvolutionaryDistortion/Solution.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "proof": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Checked the actual finite extremes and cherry arrays, monotone Cauchy extension, posterior variance and rate limits, strict positive shift and profile collapse, and the deterministic relative-error comparison with its attaining example.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/8504a6b9b5f6b13cd9901f992da02564682ba5e1/answers/packages/bhatt2026.5-evolutionary-distortion/lean/EvolutionaryDistortion/Range.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/8504a6b9b5f6b13cd9901f992da02564682ba5e1/answers/packages/bhatt2026.5-evolutionary-distortion/lean/EvolutionaryDistortion/Rigidity.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/8504a6b9b5f6b13cd9901f992da02564682ba5e1/answers/packages/bhatt2026.5-evolutionary-distortion/lean/EvolutionaryDistortion/Mixtures.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/8504a6b9b5f6b13cd9901f992da02564682ba5e1/answers/packages/bhatt2026.5-evolutionary-distortion/lean/EvolutionaryDistortion/Obstructions.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/8504a6b9b5f6b13cd9901f992da02564682ba5e1/answers/packages/bhatt2026.5-evolutionary-distortion/lean/EvolutionaryDistortion/Gamma.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/8504a6b9b5f6b13cd9901f992da02564682ba5e1/answers/packages/bhatt2026.5-evolutionary-distortion/lean/EvolutionaryDistortion/Noise.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked the straddling condition, three-taxon sharpness, positive-tree obstructions, rate-tilt derivative and smallest-rate limit, gamma saturation, relative-error sharpness and the Hoeffding union bound. Independent tests used 1,400 rational secant checks, 1,250 exact noise checks and 1,434 exact shifts.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/8504a6b9b5f6b13cd9901f992da02564682ba5e1/answers/packages/bhatt2026.5-evolutionary-distortion/docs/paper.pdf", "https://doi.org/10.1007/s11538-026-01773-6", "https://doi.org/10.1007/s11538-024-01403-z", "https://doi.org/10.1080/01621459.1963.10500830"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked Bhatt et al. Sections 2.1 and 4 and Penn et al. Sections 3.3–3.4. The model-specific result extends the divergence-time interpretation with sharp calibration from a shared normalized eigenmode and rate law.",
+        "evidence": ["https://doi.org/10.1007/s11538-026-01773-6", "https://doi.org/10.1007/s11538-024-01327-8", "https://doi.org/10.1007/s11538-024-01403-z", "https://doi.org/10.1006/mpev.1997.0452", "https://github.com/vltanh/phylogenetics-open-questions/blob/8504a6b9b5f6b13cd9901f992da02564682ba5e1/answers/packages/bhatt2026.5-evolutionary-distortion/docs/paper.pdf"],
+        "independent": false,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -5695,7 +5755,7 @@
         "note": "Compared the cited result with the source question. Three-taxon examples establish sharpness. Pure exponential kernels preserve clock-shift invariance. Nonconstant finite mixtures can violate it, and Gamma rate variation admits large tropical changes with arbitrarily small correlation-profile changes.",
         "evidence": ["https://doi.org/10.1007/s11538-026-01773-6", "https://github.com/vltanh/phylogenetics-open-questions/blob/c79dcfacd14615b0a938ea8af8e7825d7e33ca4b/answers/packages/bhatt2026.5-evolutionary-distortion/docs/paper.tex"],
         "independent": false,
-        "earlier": false
+        "earlier": true
        }
       ]
      }
