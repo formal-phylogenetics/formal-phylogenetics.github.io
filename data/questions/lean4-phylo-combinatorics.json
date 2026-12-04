@@ -6048,19 +6048,20 @@
    "tag": "problem",
    "state": "partial",
    "at": "§5.1 List of open problems, item 9, p. 150",
-   "answer": "A draft gives single-exponential construction for specified four-tree profiles using marker taxa at branching vertices that no input tree observes as a split. The general four-tree single-exponential question remains open here.",
+   "answer": "Rank-preserving markers give a conditional single-exponential construction for few invisible splits or fully visited splits of bounded position width.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "The running time is single exponential for the stated small-count or bounded-order regimes. The proof does not bound invisible splits sufficiently for arbitrary four-tree profiles.",
+     "scope": "For normalized four-tree instances with a witness on the deletion-forest candidate list, the time is single exponential in the reticulation budget for few invisible splits, or for fully visited splits of bounded position width. The unrestricted four-tree single-exponential question remains open.",
      "publication": "draft",
      "check": "checked",
      "works": [
       {
-       "title": "Marking invisible splits in four-tree hybridization",
-       "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/bordewich2020.11-marked-splits",
-       "shows": "For four rooted binary inputs, marking invisible splits in a normalized optimal embedding gives complete construction in $2^{O(k+s\\log(k+2))}\\operatorname{poly}(n)$ time when there are at most $s$ such splits. If all four images visit every invisible split and their induced orders have width at most $w$, the bound improves to $2^{O(k+s\\log(w+1))}\\operatorname{poly}(n)$.",
-       "draft": true
+       "title": "Algorithms and Complexity in Phylogenetics",
+       "url": "https://doi.org/10.4230/DagRep.9.10.134",
+       "authors": "Bordewich et al.",
+       "year": "2020",
+       "shows": "Poses the four-tree constructive single-exponential question with a common leaf set."
       }
      ],
      "credits": [
@@ -6075,6 +6076,7 @@
        "type": "human"
       }
      ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/bordewich2020.11-marked-splits",
      "lean": [
       {
        "name": "MarkedSplits",
@@ -6090,11 +6092,71 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Lean verifies literal marker insertion, rank preservation, acyclicity, directed paths and local visibility. It also verifies indegree excess, contracted-forest size and width-controlled finite enumeration. The manuscript proves the simultaneous marking, forest reconstruction and conditional end-to-end time bounds.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/a7551b609886377d0e47e2a8ea92961c995a745a/answers/packages/bordewich2020.11-marked-splits/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/a7551b609886377d0e47e2a8ea92961c995a745a/answers/packages/bordewich2020.11-marked-splits/lean/MarkedSplits/Marker.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/a7551b609886377d0e47e2a8ea92961c995a745a/answers/packages/bordewich2020.11-marked-splits/lean/MarkedSplits/Rank.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/a7551b609886377d0e47e2a8ea92961c995a745a/answers/packages/bordewich2020.11-marked-splits/lean/MarkedSplits/Ordering.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-04",
+          "note": "Lean, NanoDa and verified Con-Ron accepted all sixteen scoped statements. The standalone archive rebuilt and reproduced the original and independent finite checks.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/a7551b609886377d0e47e2a8ea92961c995a745a/answers/packages/bordewich2020.11-marked-splits/lean/palomar/MarkedSplits/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/a7551b609886377d0e47e2a8ea92961c995a745a/answers/packages/bordewich2020.11-marked-splits/lean/palomar/MarkedSplits/Solution.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "proof": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Checked added vertices and arcs, explicit topological heights, old and marker paths, both visibility implications, indegree excess, finite cut counts and minimum-frontier enumeration.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/a7551b609886377d0e47e2a8ea92961c995a745a/answers/packages/bordewich2020.11-marked-splits/lean/MarkedSplits/Marker.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/a7551b609886377d0e47e2a8ea92961c995a745a/answers/packages/bordewich2020.11-marked-splits/lean/MarkedSplits/Rank.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/a7551b609886377d0e47e2a8ea92961c995a745a/answers/packages/bordewich2020.11-marked-splits/lean/MarkedSplits/Ordering.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked the fresh-leaf marker extension, plant and deletion-forest cases, four-colour port guesses, quotient cut enumeration and ancestry-width exponent. Independently reconstructed 95 four-colour witnesses and compared 49 finite posets with exhaustive orders.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/a7551b609886377d0e47e2a8ea92961c995a745a/answers/packages/bordewich2020.11-marked-splits/docs/paper.pdf", "https://doi.org/10.4230/DagRep.9.10.134", "https://arxiv.org/abs/1402.2136v3", "https://arxiv.org/abs/1203.4067"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked Dagstuhl Section 5.1 items 9 and 10, the common label-set convention and the numerical parameter. The two promises constrain the compact normalized witness and its candidate forest.",
+        "evidence": ["https://doi.org/10.4230/DagRep.9.10.134", "https://arxiv.org/abs/1402.2136v3", "https://arxiv.org/abs/1203.4067", "https://github.com/vltanh/phylogenetics-open-questions/blob/a7551b609886377d0e47e2a8ea92961c995a745a/answers/packages/bordewich2020.11-marked-splits/docs/paper.pdf"],
+        "independent": false,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -6103,7 +6165,7 @@
         "note": "Compared the cited result with the source question. The running time is single exponential for the stated small-count or bounded-order regimes. The proof does not bound invisible splits sufficiently for arbitrary four-tree profiles.",
         "evidence": ["https://doi.org/10.4230/DagRep.9.10.134", "https://github.com/vltanh/phylogenetics-open-questions/blob/2e1edc66dcf916386de3136925faf2934cabd249/answers/packages/bordewich2020.11-marked-splits/docs/paper.tex", "https://github.com/vltanh/phylogenetics-open-questions/blob/2e1edc66dcf916386de3136925faf2934cabd249/answers/packages/bordewich2020.11-marked-splits/checks/verify.py"],
         "independent": false,
-        "earlier": false
+        "earlier": true
        }
       ]
      }
