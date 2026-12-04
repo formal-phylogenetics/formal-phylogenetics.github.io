@@ -19145,19 +19145,20 @@
    "tag": "problem",
    "state": "claimed",
    "at": "Chapter 7 (Variance of leaf depths) fact sheet, p. 73–74; also p. 76",
-   "answer": "A draft on GitHub determines the minimum leaf-depth variance, characterizes and counts the binary minimizing shapes, and connects the arbitrary-degree case with the existing enumeration of equal-depth trees.",
+   "answer": "The binary minimum follows from a finite affine formula, and an unordered-root recurrence counts all minimizing shapes including ties. The arbitrary-degree count is OEIS A120803.",
    "by": [
     {
      "relation": "resolution",
-     "scope": "The binary calculation covers every leaf count and gives 26,463 optimizing shapes at 184 leaves. For nonunary trees of arbitrary degree the zero-variance optimizers have all leaves at one depth.",
+     "scope": "The exact binary minimum and every minimizing profile are given on each dyadic interval. The root recursion counts all realizing shapes, including 26,463 at 184 leaves. At a fixed deficit below a power of two the count is eventually polynomial in height. Nonunary arbitrary-degree minimizers have all leaves at one depth and are counted by OEIS A120803.",
      "publication": "draft",
      "check": "checked",
      "works": [
       {
-       "title": "Counting trees of minimum leaf-depth variance",
-       "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/fischer2023-balance.13-minimum-depth-variance",
-       "shows": "A piecewise formula on each interval between consecutive powers of two gives the binary minimum leaf-depth variance. A shape recursion counts every optimizer, including ties between profiles.",
-       "draft": true
+       "title": "Tree Balance Indices: A Comprehensive Survey",
+       "url": "https://doi.org/10.1007/978-3-031-39800-1",
+       "authors": "Fischer et al.",
+       "year": "2023",
+       "shows": "States the minimum and extremizer questions, and the arbitrary-tree zero-variance criterion."
       }
      ],
      "credits": [
@@ -19172,6 +19173,7 @@
        "type": "human"
       }
      ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/fischer2023-balance.13-minimum-depth-variance",
      "lean": [
       {
        "name": "DepthMin",
@@ -19187,11 +19189,71 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Lean verifies the literal binary Kraft and variance identities, uniqueness of zero variance at powers of two, exact affine feasibility and tie rules, both unordered daughter-pair counts, and the profile and marking recurrence evaluations at 184 leaves. The manuscript uses the published structural classification and proves the unrestricted-degree count recurrence and eventual polynomiality.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/062144ee68ed55f3e8ef548eb9d51f6aa7be2df1/answers/packages/fischer2023-balance.13-minimum-depth-variance/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/062144ee68ed55f3e8ef548eb9d51f6aa7be2df1/answers/packages/fischer2023-balance.13-minimum-depth-variance/lean/DepthMin/Trees.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/062144ee68ed55f3e8ef548eb9d51f6aa7be2df1/answers/packages/fischer2023-balance.13-minimum-depth-variance/lean/DepthMin/Affine.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/062144ee68ed55f3e8ef548eb9d51f6aa7be2df1/answers/packages/fischer2023-balance.13-minimum-depth-variance/lean/DepthMin/Orbits.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-04",
+          "note": "Lean, NanoDa and verified Con-Ron accepted twenty scoped targets. The standalone archive rebuilt and reproduced the original finite checks and independent enumerations.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/062144ee68ed55f3e8ef548eb9d51f6aa7be2df1/answers/packages/fischer2023-balance.13-minimum-depth-variance/lean/palomar/DepthMin/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/062144ee68ed55f3e8ef548eb9d51f6aa7be2df1/answers/packages/fischer2023-balance.13-minimum-depth-variance/lean/palomar/DepthMin/Solution.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "proof": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Checked literal list-based leaf depths and Kraft mass, the pairwise variance identity, and the active feasible-type and unordered daughter-pair models. The 184-leaf profile and marking values are separately computed.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/062144ee68ed55f3e8ef548eb9d51f6aa7be2df1/answers/packages/fischer2023-balance.13-minimum-depth-variance/lean/DepthMin/Trees.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/062144ee68ed55f3e8ef548eb9d51f6aa7be2df1/answers/packages/fischer2023-balance.13-minimum-depth-variance/lean/DepthMin/Affine.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/062144ee68ed55f3e8ef548eb9d51f6aa7be2df1/answers/packages/fischer2023-balance.13-minimum-depth-variance/lean/DepthMin/Orbits.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked the integer feasibility endpoints and strict competitor intervals, the unordered root decomposition, the 184-leaf construction, and the fixed-deficit polynomial proof using the two candidate lists in Schubr’s Theorem 9. Independent checks covered 44,398 shapes, all 26,463 minimizers at 184, and 512 stabilized profiles. Schubr’s earliest-tie prefix was reported by its author.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/062144ee68ed55f3e8ef548eb9d51f6aa7be2df1/answers/packages/fischer2023-balance.13-minimum-depth-variance/docs/paper.pdf", "https://doi.org/10.1186/s12859-020-3405-1", "https://research.luminaryoddities.org/three-conjectures-on-minimum-leaf-depth-variance-in-binary-trees/v/1/files/Leaf_Depth_Variance.pdf", "https://oeis.org/A120803", "https://github.com/vltanh/phylogenetics-open-questions/pull/602"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked the question on the exact binary value and the two counting regimes in Fischer Chapter 7, and the profile conventions in Coronado Theorem 2, Definition 3 and Lemmas 1 and 2. A120803 uses the same unlabelled, unordered and nonunary convention for arbitrary branching.",
+        "evidence": ["https://doi.org/10.1007/978-3-031-39800-1_7", "https://doi.org/10.1186/s12859-020-3405-1", "https://oeis.org/A120803", "https://github.com/vltanh/phylogenetics-open-questions/blob/062144ee68ed55f3e8ef548eb9d51f6aa7be2df1/answers/packages/fischer2023-balance.13-minimum-depth-variance/docs/paper.pdf"],
+        "independent": false,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -19200,7 +19262,7 @@
         "note": "Compared the cited result with the source question. The binary calculation covers every leaf count and gives 26,463 optimizing shapes at 184 leaves. For nonunary trees of arbitrary degree the zero-variance optimizers have all leaves at one depth.",
         "evidence": ["https://doi.org/10.1007/978-3-031-39800-1", "https://github.com/vltanh/phylogenetics-open-questions/blob/c1a9d31eb899fc0e42cbc171d7a427ca001eb5f8/answers/packages/fischer2023-balance.13-minimum-depth-variance/docs/paper.tex", "https://doi.org/10.1186/s12859-020-3405-1", "https://oeis.org/A120803"],
         "independent": false,
-        "earlier": false
+        "earlier": true
        }
       ]
      }
