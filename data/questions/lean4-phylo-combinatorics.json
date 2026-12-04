@@ -5578,15 +5578,23 @@
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "This handles profiles of unbounded size with an additional multifurcation-depth parameter and a tree-child output restriction. It does not establish fixed-parameter tractability in rank and outdegree alone.",
+     "scope": "The algorithm handles arbitrary equal-leaf profiles in rank, maximum degree and multifurcation depth. Both binary and multi-parent temporal tree-child output are covered. The arbitrary-profile question with rank and maximum degree alone remains open.",
      "publication": "draft",
      "check": "checked",
      "works": [
       {
-       "title": "Refinement search for temporal networks on multifurcating trees",
-       "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/bordewich2020.6-temporal-refinements",
-       "shows": "A minimum-rank temporal tree-child network displaying a profile of rooted input trees on the same leaves can be constructed in fixed-parameter time in reticulation rank $k$, maximum input outdegree $\\Delta$, and maximum multifurcation count $h$ on a root-to-leaf path. The number of trees is unrestricted. Separate constructions treat binary output and output allowing reticulations with multiple parents.",
-       "draft": true
+       "title": "Algorithms and Complexity in Phylogenetics",
+       "url": "https://doi.org/10.4230/DagRep.9.10.134",
+       "authors": "Bordewich et al.",
+       "year": "2020",
+       "shows": "Defines temporal tree-child output and poses the common-leaf nonbinary question."
+      },
+      {
+       "title": "New FPT Algorithms for Finding the Temporal Hybridization Number for Sets of Phylogenetic Trees",
+       "url": "https://doi.org/10.1007/s00453-022-00946-8",
+       "authors": "Borst et al.",
+       "year": "2022",
+       "shows": "Gives the binary-profile temporal oracle, the nonbinary picking characterization and the two-tree bound."
       }
      ],
      "credits": [
@@ -5601,6 +5609,7 @@
        "type": "human"
       }
      ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/bordewich2020.6-temporal-refinements",
      "lean": [
       {
        "name": "TemporalRefinement",
@@ -5616,11 +5625,71 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Lean verifies the path-depth bound, literal graph switching counts, the negative-subprofile certificate under its refinement-list hypotheses, and the star-family first-pick obstruction. The manuscript proves the shared-sibling and bottom-vertex reductions and the constructive running-time bounds.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/8a28f12488a2634b95bddf873a0d60b96814e3b6/answers/packages/bordewich2020.6-temporal-refinements/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/8a28f12488a2634b95bddf873a0d60b96814e3b6/answers/packages/bordewich2020.6-temporal-refinements/lean/TemporalRefinement/Results.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/8a28f12488a2634b95bddf873a0d60b96814e3b6/answers/packages/bordewich2020.6-temporal-refinements/lean/TemporalRefinement/Switchings.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/8a28f12488a2634b95bddf873a0d60b96814e3b6/answers/packages/bordewich2020.6-temporal-refinements/lean/TemporalRefinement/Star.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-04",
+          "note": "Lean, NanoDa and verified Con-Ron accepted thirteen scoped targets. The extracted standalone archive rebuilt and reproduced all 3,072 original rank and output comparisons.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/8a28f12488a2634b95bddf873a0d60b96814e3b6/answers/packages/bordewich2020.6-temporal-refinements/lean/palomar/TemporalRefinement/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/8a28f12488a2634b95bddf873a0d60b96814e3b6/answers/packages/bordewich2020.6-temporal-refinements/lean/palomar/TemporalRefinement/Solution.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "proof": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Checked the actual incoming parent choices and rank, the finite family of displayed cluster rows, the precise refinement-list hypotheses for negative subprofiles, and the three-donor first-pick bound.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/8a28f12488a2634b95bddf873a0d60b96814e3b6/answers/packages/bordewich2020.6-temporal-refinements/lean/TemporalRefinement/Results.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/8a28f12488a2634b95bddf873a0d60b96814e3b6/answers/packages/bordewich2020.6-temporal-refinements/lean/TemporalRefinement/Certificates.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/8a28f12488a2634b95bddf873a0d60b96814e3b6/answers/packages/bordewich2020.6-temporal-refinements/lean/TemporalRefinement/Switchings.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/8a28f12488a2634b95bddf873a0d60b96814e3b6/answers/packages/bordewich2020.6-temporal-refinements/lean/TemporalRefinement/Star.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked the shared-sibling restriction, disjoint path charging, the binary oracle and temporal constraint, the refinement branching and certificate, and the star-family induction. Independent checks covered 1,280 rank and output comparisons, 380 returned graphs and 245 negative certificates.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/8a28f12488a2634b95bddf873a0d60b96814e3b6/answers/packages/bordewich2020.6-temporal-refinements/docs/paper.pdf", "https://doi.org/10.1007/s00453-022-00946-8", "https://doi.org/10.1137/S0097539793251219", "https://doi.org/10.1016/0890-5401(90)90043-H", "https://github.com/vltanh/phylogenetics-open-questions/pull/620"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked the Dagstuhl item and the equal-leaf temporal tree-child convention. Borst et al. cover binary profiles and two nonbinary rows. This construction treats arbitrarily many rows with an additional multifurcation-depth parameter.",
+        "evidence": ["https://doi.org/10.4230/DagRep.9.10.134", "https://doi.org/10.1007/s00453-022-00946-8", "https://arxiv.org/abs/1311.4045", "https://github.com/vltanh/phylogenetics-open-questions/blob/8a28f12488a2634b95bddf873a0d60b96814e3b6/answers/packages/bordewich2020.6-temporal-refinements/docs/paper.pdf"],
+        "independent": false,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -5629,7 +5698,7 @@
         "note": "Compared the cited result with the source question. This handles profiles of unbounded size with an additional multifurcation-depth parameter and a tree-child output restriction. It does not establish fixed-parameter tractability in rank and outdegree alone.",
         "evidence": ["https://doi.org/10.4230/DagRep.9.10.134", "https://github.com/vltanh/phylogenetics-open-questions/blob/2e1edc66dcf916386de3136925faf2934cabd249/answers/packages/bordewich2020.6-temporal-refinements/docs/paper.tex", "https://github.com/vltanh/phylogenetics-open-questions/blob/2e1edc66dcf916386de3136925faf2934cabd249/answers/packages/bordewich2020.6-temporal-refinements/checks/verify.py"],
         "independent": false,
-        "earlier": false
+        "earlier": true
        }
       ]
      }
