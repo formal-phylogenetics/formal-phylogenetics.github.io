@@ -5854,14 +5854,14 @@
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "The method permits arbitrary degrees and numbers of single-cluster inputs. It still uses a bound on the number of coupled requirements or a separate saturation condition.",
+     "scope": "Constructive fixed-parameter time in the reticulation budget and the number of undominated inputs with at least two proper nonsingleton clusters, or the chosen host treewidth. The near-saturation reduction covers at least 2^k−1 distinct binary input trees for budget k. Rank alone remains open.",
      "publication": "draft",
      "check": "checked",
      "works": [
       {
        "title": "Combining multifurcating trees with few coupled cluster requirements",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/bordewich2020.10-coupled-clusters",
-       "shows": "The draft constructs a displaying network for an arbitrary number of rooted nonbinary trees on a common leaf set in fixed-parameter time in reticulation budget $k$ and the number $b$ of distinct undominated inputs requiring at least two proper nonsingleton clusters together. It also gives a reduction for profiles with at least $2^k-1$ distinct binary inputs.",
+       "shows": "For rooted multifurcating trees on a common taxon set, a displaying network can be constructed in fixed-parameter time in the reticulation budget and the number of undominated inputs specifying at least two proper nonsingleton clusters. The selected host graph treewidth can replace the coupling count. A separate reduction applies when at least $2^k-1$ distinct binary inputs are present for reticulation budget $k$.",
        "draft": true
       }
      ],
@@ -5892,11 +5892,71 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Lean verifies dominated-row removal, individual-cluster relaxation, the rank identity and switching cap, copied bags with shared leaves, and adding requirement vertices. The anchor reduction uses the binary proper-clade cardinality bound. The manuscript proves normalization, the full template equivalence and the fixed-parameter construction via BUILD and bounded-treewidth model checking.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/1ffbd406e33359e27cf9e27556646f0b213c595d/answers/packages/bordewich2020.10-coupled-clusters/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/1ffbd406e33359e27cf9e27556646f0b213c595d/answers/packages/bordewich2020.10-coupled-clusters/lean/CoupledClusters/Reductions.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/1ffbd406e33359e27cf9e27556646f0b213c595d/answers/packages/bordewich2020.10-coupled-clusters/lean/CoupledClusters/Width.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/1ffbd406e33359e27cf9e27556646f0b213c595d/answers/packages/bordewich2020.10-coupled-clusters/lean/CoupledClusters/Anchors.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-04",
+          "note": "Lean, NanoDa and verified Con-Ron accepted the eight stated targets. The extracted archive rebuilt and reproduced the 1,052 small comparisons and rank-two witness.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/1ffbd406e33359e27cf9e27556646f0b213c595d/answers/packages/bordewich2020.10-coupled-clusters/lean/palomar/CoupledClusters/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/1ffbd406e33359e27cf9e27556646f0b213c595d/answers/packages/bordewich2020.10-coupled-clusters/lean/palomar/CoupledClusters/Solution.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "proof": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Checked the indegree sum on the declared network model, injection of switchings into bit choices, preservation of running intersection in the copied bags, and the single common clade family for unmatched inputs under the stated cap.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/1ffbd406e33359e27cf9e27556646f0b213c595d/answers/packages/bordewich2020.10-coupled-clusters/lean/CoupledClusters/Counting.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/1ffbd406e33359e27cf9e27556646f0b213c595d/answers/packages/bordewich2020.10-coupled-clusters/lean/CoupledClusters/Width.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/1ffbd406e33359e27cf9e27556646f0b213c595d/answers/packages/bordewich2020.10-coupled-clusters/lean/CoupledClusters/Anchors.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked the leaf-sharing host decomposition, switching-specific component projection and assembly, rooted-triple BUILD criterion, MSO witness recovery, and the near-saturation hierarchy reduction. Independent checks covered 432 binary networks, 1,620 switchings, 20,088 copied vertices and 1,905 residual rows.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/1ffbd406e33359e27cf9e27556646f0b213c595d/answers/packages/bordewich2020.10-coupled-clusters/docs/paper.pdf", "https://doi.org/10.1137/0210030", "https://www.sciencedirect.com/science/article/pii/089054019090043H", "https://doi.org/10.1137/S0097539793251219"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked Dagstuhl Report 19443 Sections 4.3 and 5.1 item 8, the distinct tree-count and outdegree kernels in van Iersel–Kelk–Scornavacca, and the independent-cluster relaxation by Kelk–Scornavacca. The new parameters leave rank-only FPT open.",
+        "evidence": ["https://doi.org/10.4230/DagRep.9.10.134", "https://arxiv.org/abs/1311.4045v3", "https://arxiv.org/abs/1108.3653", "https://github.com/vltanh/phylogenetics-open-questions/blob/1ffbd406e33359e27cf9e27556646f0b213c595d/answers/packages/bordewich2020.10-coupled-clusters/docs/paper.pdf"],
+        "independent": false,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -5905,7 +5965,7 @@
         "note": "Compared the cited result with the source question. The method permits arbitrary degrees and numbers of single-cluster inputs. It still uses a bound on the number of coupled requirements or a separate saturation condition.",
         "evidence": ["https://doi.org/10.4230/DagRep.9.10.134", "https://github.com/vltanh/phylogenetics-open-questions/blob/2e1edc66dcf916386de3136925faf2934cabd249/answers/packages/bordewich2020.10-coupled-clusters/docs/paper.tex", "https://github.com/vltanh/phylogenetics-open-questions/blob/2e1edc66dcf916386de3136925faf2934cabd249/answers/packages/bordewich2020.10-coupled-clusters/checks/verify.py"],
         "independent": false,
-        "earlier": false
+        "earlier": true
        }
       ]
      }
