@@ -4762,19 +4762,27 @@
    "tag": "problem",
    "state": "claimed",
    "at": "Section 5, item 5, pp. 678–679",
-   "answer": "MINPITS recognizes exact reflection in polynomial time for each fixed level cap. The draft gives an exact finite criterion and witness construction without a level cap, with a faster algorithm when few three-taxon cells are ambiguous.",
+   "answer": "Bounded-frontier reachability decides whether a network displays all and only the given triplet resolutions without a level cap. An accepting search constructs a witness. The published MINPITS algorithm handles each fixed level, including levels one and two.",
    "by": [
     {
      "relation": "resolution",
-     "scope": "Reachability is an exact criterion for realizing all and only the given resolutions. A second test removes unambiguous anchor taxa and restricts the search to at most three taxa per ambiguous cell. The earlier MINPITS algorithm is polynomial for fixed level.",
+     "scope": "Bounded-frontier reachability decides whether a network displays all and only the given triplet resolutions without a level cap. An accepting search constructs a witness. The published MINPITS algorithm handles each fixed level, including levels one and two.",
      "publication": "draft",
      "check": "checked",
      "works": [
       {
-       "title": "Exact rooted triplet reflection",
-       "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/vaniersel2009.11-triplet-reflection",
-       "shows": "The draft recognizes exact triplet reflection by bounded-frontier reachability without a level cap. The procedure reconstructs a witness, shows membership in PSPACE and runs in $2^{O(a^6)}\\operatorname{poly}(|I|)$ time with $a$ ambiguous three-taxon cells.",
-       "draft": true
+       "title": "Constructing Level-2 Phylogenetic Networks from Triplets",
+       "url": "https://doi.org/10.1109/TCBB.2009.22",
+       "authors": "van Iersel et al.",
+       "year": "2009",
+       "shows": "Defines the three-exit convention and asks when a network realizes exactly a given triplet set."
+      },
+      {
+       "title": "Constructing the Simplest Possible Phylogenetic Network from Triplets",
+       "url": "https://doi.org/10.1007/s00453-009-9333-0",
+       "authors": "van Iersel, Kelk",
+       "year": "2011",
+       "shows": "Constructs exact reflections for each fixed level and asks for the unrestricted complexity."
       }
      ],
      "credits": [
@@ -4789,6 +4797,7 @@
        "type": "human"
       }
      ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/vaniersel2009.11-triplet-reflection",
      "lean": [
       {
        "name": "TripletReflection",
@@ -4804,11 +4813,71 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Lean verifies exact frontier rows and acceptance, ranked construction and acyclicity, profile restriction, termination of anchor pruning, the $3a$ total size bound, and the $9a$ width bound on anchor-free cores. The paper gives the network equivalence, normalization, witness bound and space analysis.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/6747f1957ff649447eb03041842f57602a2469ca/answers/packages/vaniersel2009.11-triplet-reflection/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/6747f1957ff649447eb03041842f57602a2469ca/answers/packages/vaniersel2009.11-triplet-reflection/lean/TripletReflection/Frontier.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/6747f1957ff649447eb03041842f57602a2469ca/answers/packages/vaniersel2009.11-triplet-reflection/lean/TripletReflection/Graph.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/6747f1957ff649447eb03041842f57602a2469ca/answers/packages/vaniersel2009.11-triplet-reflection/lean/TripletReflection/Anchors.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-04",
+          "note": "Lean, NanoDa and verified Con-Ron accepted the 36 scoped statements and canonical proofs. The extracted source archive built and reproduced all original and independent exact fixtures.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/6747f1957ff649447eb03041842f57602a2469ca/answers/packages/vaniersel2009.11-triplet-reflection/lean/palomar/TripletReflection/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/6747f1957ff649447eb03041842f57602a2469ca/answers/packages/vaniersel2009.11-triplet-reflection/lean/palomar/TripletReflection/Solution.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "proof": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Checked literal finite row updates, exact decoding of triple cells, synchronization with the ranked DAG construction, and the core and width bounds from the ambiguity support.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/6747f1957ff649447eb03041842f57602a2469ca/answers/packages/vaniersel2009.11-triplet-reflection/lean/TripletReflection/Defs.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/6747f1957ff649447eb03041842f57602a2469ca/answers/packages/vaniersel2009.11-triplet-reflection/lean/TripletReflection/Frontier.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/6747f1957ff649447eb03041842f57602a2469ca/answers/packages/vaniersel2009.11-triplet-reflection/lean/TripletReflection/Graph.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/6747f1957ff649447eb03041842f57602a2469ca/answers/packages/vaniersel2009.11-triplet-reflection/lean/TripletReflection/Anchors.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked preservation of all and only the required triplets by the witness path cover, single-parent correlation at splits, blob normalization, finite state bounds and anchor restriction and grafting. Independently checked 320 complete switched-tree sets and 12 reconstructions with relabeled taxa.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/6747f1957ff649447eb03041842f57602a2469ca/answers/packages/vaniersel2009.11-triplet-reflection/docs/paper.pdf", "https://doi.org/10.1109/TCBB.2009.22", "https://doi.org/10.1007/s00453-009-9333-0", "https://doi.org/10.1016/S0022-0000(70)80006-X"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked Section 5 of the 2009 paper, the three-exit convention and the scope of MINPITS. The uncapped frontier criterion decides whether a network displays exactly the input set and returns a witness when possible. The published fixed-level partial answer remains current.",
+        "evidence": ["https://doi.org/10.1109/TCBB.2009.22", "https://doi.org/10.1007/s00453-009-9333-0", "https://github.com/vltanh/phylogenetics-open-questions/blob/6747f1957ff649447eb03041842f57602a2469ca/answers/packages/vaniersel2009.11-triplet-reflection/docs/paper.pdf"],
+        "independent": false,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -4817,7 +4886,7 @@
         "note": "Compared the cited result with the source question. Reachability is an exact criterion for realizing all and only the given resolutions. A second test removes unambiguous anchor taxa and restricts the search to at most three taxa per ambiguous cell. The earlier MINPITS algorithm is polynomial for fixed level.",
         "evidence": ["https://doi.org/10.1109/TCBB.2009.22", "https://github.com/vltanh/phylogenetics-open-questions/blob/bd3a85618683b92917daeec7949c86ece35d12c3/answers/packages/vaniersel2009.11-triplet-reflection/docs/paper.tex"],
         "independent": false,
-        "earlier": false
+        "earlier": true
        }
       ]
      }
@@ -7256,19 +7325,27 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 6 (Conclusions and Open Questions), p. 234",
-   "answer": "The draft gives an unrestricted PSPACE upper bound and a constructive fixed-parameter algorithm in the number of ambiguous triples. The precise unrestricted complexity is open in the cited work.",
+   "answer": "The uncapped algorithm gives a PSPACE upper bound. Removing taxa outside ambiguous cells yields a constructive algorithm with running time $2^{O(a^6)}\\operatorname{poly}(|I|)$ for $a$ ambiguous triples. The sharp unrestricted complexity remains open.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "The bounded-frontier search gives a PSPACE upper bound for unrestricted reflectivity. Its parameterization by the number of ambiguous triples can be much faster on sparse ambiguity. The precise unrestricted complexity remains open.",
+     "scope": "The uncapped algorithm gives a PSPACE upper bound. Removing taxa outside ambiguous cells yields a constructive algorithm with running time $2^{O(a^6)}\\operatorname{poly}(|I|)$ for $a$ ambiguous triples. The sharp unrestricted complexity remains open.",
      "publication": "draft",
      "check": "checked",
      "works": [
       {
-       "title": "Exact rooted triplet reflection",
-       "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/vaniersel2009.11-triplet-reflection",
-       "shows": "The draft recognizes exact triplet reflection by bounded-frontier reachability without a level cap. The procedure reconstructs a witness, shows membership in PSPACE and runs in $2^{O(a^6)}\\operatorname{poly}(|I|)$ time with $a$ ambiguous three-taxon cells.",
-       "draft": true
+       "title": "Constructing Level-2 Phylogenetic Networks from Triplets",
+       "url": "https://doi.org/10.1109/TCBB.2009.22",
+       "authors": "van Iersel et al.",
+       "year": "2009",
+       "shows": "Defines the three-exit convention and asks when a network realizes exactly a given triplet set."
+      },
+      {
+       "title": "Constructing the Simplest Possible Phylogenetic Network from Triplets",
+       "url": "https://doi.org/10.1007/s00453-009-9333-0",
+       "authors": "van Iersel, Kelk",
+       "year": "2011",
+       "shows": "Constructs exact reflections for each fixed level and asks for the unrestricted complexity."
       }
      ],
      "credits": [
@@ -7283,6 +7360,7 @@
        "type": "human"
       }
      ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/vaniersel2009.11-triplet-reflection",
      "lean": [
       {
        "name": "TripletReflection",
@@ -7298,11 +7376,71 @@
          "role": "directed by",
          "type": "human"
         }
-       ]
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Lean verifies exact frontier rows and acceptance, ranked construction and acyclicity, profile restriction, termination of anchor pruning, the $3a$ total size bound, and the $9a$ width bound on anchor-free cores. The paper gives the network equivalence, normalization, witness bound and space analysis.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/6747f1957ff649447eb03041842f57602a2469ca/answers/packages/vaniersel2009.11-triplet-reflection/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/6747f1957ff649447eb03041842f57602a2469ca/answers/packages/vaniersel2009.11-triplet-reflection/lean/TripletReflection/Frontier.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/6747f1957ff649447eb03041842f57602a2469ca/answers/packages/vaniersel2009.11-triplet-reflection/lean/TripletReflection/Graph.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/6747f1957ff649447eb03041842f57602a2469ca/answers/packages/vaniersel2009.11-triplet-reflection/lean/TripletReflection/Anchors.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-04",
+          "note": "Lean, NanoDa and verified Con-Ron accepted the 36 scoped statements and canonical proofs. The extracted source archive built and reproduced all original and independent exact fixtures.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/6747f1957ff649447eb03041842f57602a2469ca/answers/packages/vaniersel2009.11-triplet-reflection/lean/palomar/TripletReflection/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/6747f1957ff649447eb03041842f57602a2469ca/answers/packages/vaniersel2009.11-triplet-reflection/lean/palomar/TripletReflection/Solution.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "proof": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-04",
+          "note": "Checked literal finite row updates, exact decoding of triple cells, synchronization with the ranked DAG construction, and the core and width bounds from the ambiguity support.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/6747f1957ff649447eb03041842f57602a2469ca/answers/packages/vaniersel2009.11-triplet-reflection/lean/TripletReflection/Defs.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/6747f1957ff649447eb03041842f57602a2469ca/answers/packages/vaniersel2009.11-triplet-reflection/lean/TripletReflection/Frontier.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/6747f1957ff649447eb03041842f57602a2469ca/answers/packages/vaniersel2009.11-triplet-reflection/lean/TripletReflection/Graph.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/6747f1957ff649447eb03041842f57602a2469ca/answers/packages/vaniersel2009.11-triplet-reflection/lean/TripletReflection/Anchors.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ]
+       }
       }
      ],
      "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked preservation of all and only the required triplets by the witness path cover, single-parent correlation at splits, blob normalization, finite state bounds and anchor restriction and grafting. Independently checked 320 complete switched-tree sets and 12 reconstructions with relabeled taxa.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/blob/6747f1957ff649447eb03041842f57602a2469ca/answers/packages/vaniersel2009.11-triplet-reflection/docs/paper.pdf", "https://doi.org/10.1109/TCBB.2009.22", "https://doi.org/10.1007/s00453-009-9333-0", "https://doi.org/10.1016/S0022-0000(70)80006-X"],
+        "independent": false,
+        "earlier": false
+       }
+      ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-04",
+        "note": "Checked the 2011 conclusion and its distinction between fixed levels and unrestricted reflectivity. The finite-state encoding gives a PSPACE upper bound and the anchor reduction gives a parameterized algorithm. The sharp unrestricted complexity remains open.",
+        "evidence": ["https://doi.org/10.1007/s00453-009-9333-0", "https://doi.org/10.1016/S0022-0000(70)80006-X", "https://github.com/vltanh/phylogenetics-open-questions/blob/6747f1957ff649447eb03041842f57602a2469ca/answers/packages/vaniersel2009.11-triplet-reflection/docs/paper.pdf"],
+        "independent": false,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -7311,7 +7449,7 @@
         "note": "Compared the cited result with the source question. The bounded-frontier search gives a PSPACE upper bound for unrestricted reflectivity. Its parameterization by the number of ambiguous triples can be much faster on sparse ambiguity. The precise unrestricted complexity remains open.",
         "evidence": ["https://doi.org/10.1007/s00453-009-9333-0", "https://github.com/vltanh/phylogenetics-open-questions/blob/bd3a85618683b92917daeec7949c86ece35d12c3/answers/packages/vaniersel2009.11-triplet-reflection/docs/paper.tex"],
         "independent": false,
-        "earlier": false
+        "earlier": true
        }
       ]
      }
