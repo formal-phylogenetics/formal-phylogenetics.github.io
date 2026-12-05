@@ -448,24 +448,24 @@ a:hover {
   outline: none;
   border-bottom-color: var(--ink);
 }
-.q-row {
+.search-row {
   display: flex;
   flex: 1;
   align-items: flex-end;
   gap: var(--s3);
   max-width: 660px;
 }
-.q-row #q {
+.search-row #q {
   flex: 1;
   max-width: none;
 }
 /* on a phone the field takes the line, and its two switches the line under it */
 @media (max-width: 560px) {
-  .q-row {
+  .search-row {
     flex-wrap: wrap;
     row-gap: 0;
   }
-  .q-row #q {
+  .search-row #q {
     flex-basis: 100%;
   }
 }
@@ -2224,7 +2224,7 @@ svg[hidden] {
   .find {
     flex-wrap: wrap;
   }
-  .find .q-row {
+  .find .search-row {
     flex-basis: 100%;
     max-width: none;
   }

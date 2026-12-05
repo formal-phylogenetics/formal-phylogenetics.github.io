@@ -94,7 +94,7 @@ export function shell(app) {
       </aside>
       </div>
       <div class="find">
-        <div class="q-row">
+        <div class="search-row">
           <input id="q" type="search" placeholder="Search a method, a title, an author or an institution" aria-label="Search the catalogue" autocomplete="off" />
           <button type="button" class="q-star" id="q-star" aria-pressed="false" title="Keep only the starred entries">${STAR}Starred only</button>
           <button type="button" class="q-adv" id="q-adv" aria-expanded="false" aria-controls="adv">Advanced</button>
