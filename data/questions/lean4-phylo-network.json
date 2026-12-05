@@ -14927,6 +14927,36 @@
    "at": "Conclusion, p. 13"
   }
  ],
+ "lean4-phylo-network/nakhleh2005-reticulate": [
+  {
+   "id": "nakhleh2005-reticulate.1",
+   "text": "A phylogenetic network is a rooted directed acyclic graph whose nodes other than the root have indegree 1 (tree nodes) or 2 (reticulation nodes); a tree is induced by the network if it is obtained by deleting one of the two edges into each reticulation node and suppressing the nodes left with indegree and outdegree 1. For gt-networks, in which every reticulation cycle is a gall (it shares no node with any other reticulation cycle), a gt-network with the minimum number $m$ of reticulations inducing two given binary trees on $n$ leaves can be found in $O(mn)$ time. Give an efficient method that reconstructs, from two trees induced by a general phylogenetic network with multiple reticulation events (whose reticulation cycles may share nodes), a network with the minimum number of reticulations that induces both trees.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 4.1.1 (Networks with a single reticulation event), p. 802 (PDF p. 7)"
+  },
+  {
+   "id": "nakhleh2005-reticulate.2",
+   "text": "NeighborNet, which builds a network (a circular split system) from distances computed on the concatenation of the gene datasets (a 'combined analysis'), had very high false positive rates (splits of the reconstruction that are not splits of the model network) in simulations on 20-taxon trees and one-reticulation networks, even with sequences of 4,000 nucleotides, while SpNet, which reconciles separately estimated gene trees, had almost none. The authors hypothesize that poor false positive rates are a property of combined analysis approaches to network reconstruction in general. Test this hypothesis.",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Section 8 (Conclusions), p. 810 (PDF p. 15)"
+  },
+  {
+   "id": "nakhleh2005-reticulate.3",
+   "text": "Develop methods that accurately reconstruct phylogenetic networks with more than one reticulation from estimated gene trees, which contain errors. The paper's two techniques each cover one side: an $O(mn)$ algorithm reconstructs a minimal gt-network (a network whose reticulation cycles share no nodes) with any number $m$ of reticulations from two accurate binary gene trees, and SpNet tolerates gene tree error, by seeking binary refinements of the strict consensus of the best trees on each gene that are induced by a common network, but only for networks with one reticulation. The authors propose to combine and extend these techniques into robust methods for networks with many reticulations.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 8 (Conclusions), p. 810 (PDF p. 15); also Section 3.1, p. 801 (PDF p. 6)"
+  },
+  {
+   "id": "nakhleh2005-reticulate.4",
+   "text": "Given two or more rooted trees, not necessarily binary, on the same set of $n$ taxa (for example, the strict consensus trees of the best trees found on separate gene datasets), find a phylogenetic network with the minimum number of reticulations that induces a binary refinement of each tree. For two trees and networks with one reticulation (the ConsTree-Network Problem) this is solved in $O(n)$ time. Solve it for an arbitrary number $p$ of reticulations, and determine the computational complexity of the problem, which is unknown even when the networks are restricted to gt-networks (networks whose reticulation cycles share no nodes).",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 8 (Conclusions), p. 810 (PDF p. 15); also Section 5, p. 805 (PDF p. 10)"
+  }
+ ],
  "lean4-phylo-network/bordewich2007-reduction": [
   {
    "id": "bordewich2007-reduction.1",

@@ -8589,6 +8589,43 @@
    ]
   }
  ],
+ "lean4-phylo-gene-tree/huson1999-distances": [
+  {
+   "id": "huson1999-distances.1",
+   "text": "When a dataset is saturated (some normalized Hamming distance $h_{ij}$ reaches $3/4$, so the Jukes-Cantor distance $-\\frac{3}{4}\\ln(1 - \\frac{4}{3}h_{ij})$ is undefined), the fix-factor correction with parameter $F$ computes Jukes-Cantor distances and resets every undefined distance, and every distance above $F \\cdot MAX$, to $F \\cdot MAX$, where $MAX$ is the largest defined Jukes-Cantor distance; uncorrected distances (p-distances) are the alternative. Neither uncorrected distances nor any single fix-factor gives the most accurate neighbor-joining trees on all datasets, and fix-factors slightly below 1 often beat $F = 1$. Determine the conditions under which each correction is best, and design a way to select the fix-factor correction from the input data.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 4 (Description and Discussion of Experiments), p. 281 (PDF p. 11); also the Conclusions of Section 4, p. 282 (PDF p. 12), and Section 6 (Future Work), p. 284 (PDF p. 14)"
+  },
+  {
+   "id": "huson1999-distances.2",
+   "text": "On saturated datasets simulated under the Jukes-Cantor model, neighbor joining applied to uncorrected distances (normalized Hamming distances, or p-distances) sometimes gives more accurate trees than neighbor joining applied to the best fix-factor corrected Jukes-Cantor distances, against the common wisdom that corrected distances are better. Explain this phenomenon mathematically, and determine the conditions under which uncorrected distances are preferable to good fix-factor corrections.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 4 (Description and Discussion of Experiments), p. 281 (PDF p. 11); first raised on p. 278 (PDF p. 8); also Section 6 (Future Work), p. 284 (PDF p. 14)"
+  },
+  {
+   "id": "huson1999-distances.3",
+   "text": "On large model trees with high rates of evolution (such as the 35-taxon and 93-taxon rbcL trees), is maximum parsimony solved by a good heuristic search (for example one with many random starting points) more accurate than neighbor joining used with a good distance estimation technique for saturated data (such as the fix-factor correction with $F = 0.9$)? The earlier study that found parsimony more accurate used the fix-factor $F = n$, the number of taxa, and a parsimony heuristic with a single random starting point.",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Section 5 (Consequences for Other Studies), p. 284 (PDF p. 14)"
+  },
+  {
+   "id": "huson1999-distances.4",
+   "text": "Test the techniques for estimating distances on saturated datasets (fix-factor corrections with small $F$ and uncorrected distances, compared with substituting a large value $C$ for undefined distances) under models of sequence evolution other than Jukes-Cantor, and check whether they improve the accuracy of distance-based tree reconstruction as they do under the Jukes-Cantor model.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 6 (Future Work), p. 284 (PDF p. 14)"
+  },
+  {
+   "id": "huson1999-distances.5",
+   "text": "Design a technique for estimating evolutionary distances on saturated datasets (where some normalized Hamming distances reach $3/4$, so standard Jukes-Cantor distances are undefined) that gives more accurate trees with neighbor joining and its variants (BIO-NJ, Weighbor) than both uncorrected distances and the best fix-factor corrections.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 6 (Future Work), p. 284 (PDF p. 14)"
+  }
+ ],
  "lean4-phylo-gene-tree/pauplin2000": [
   {
    "id": "pauplin2000.1",
@@ -8929,42 +8966,42 @@
    "text": "Quartet-based methods first estimate a tree on each set of four taxa, for example by applying neighbor joining or maximum likelihood to the four sequences alone (local NJ, local ML). Under the Jukes-Cantor model, is the most accurate quartet estimator at high rates of evolution, and possibly for all large enough trees, global NJ, that is, the quartet trees induced by the neighbor-joining tree of the whole dataset?",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Section 5.1 (Estimating Quartets), p. 13"
+   "at": "Section 5.1 (Estimating quartets), p. 184 (PDF p. 12)"
   },
   {
    "id": "stjohn2003.2",
    "text": "The Q* (Buneman) method returns the most resolved tree $T'$ whose set of induced quartets is contained in the input set of quartets. For Jukes-Cantor model trees $T$ on $n$ leaves with all edge parameters in $[f, g]$, the Q* method (like neighbor joining) recovers the true tree with high probability from sequences of length $c \\log n \\cdot e^{O(g \\cdot \\mathrm{diam}(T))}$, where $\\mathrm{diam}(T)$ is the largest number of edges on a path of $T$ (Theorem 3.1). Give a lower bound on the sequence length necessary for the Q* method to recover the true tree with high probability.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5.7 (Experimental Bounds on Sequence Length), p. 18"
+   "at": "Section 5.7 (Experimental bounds on sequence length), p. 188 (PDF p. 16)"
   },
   {
    "id": "stjohn2003.3",
    "text": "In simulations on Jukes-Cantor model trees with 5 to 40 taxa, local neighbor joining estimated quartet trees more accurately than local maximum likelihood at the higher rates of evolution, contrary to earlier simulations on 4-taxon model trees (Huelsenbeck and Hillis 1993). The authors offer as a possible explanation that quartets induced by large model trees form a different sample space from directly sampled 4-taxon model trees. Test this, for example by sampling 4-taxon model trees that reproduce the quartets induced by large trees and comparing local NJ and local ML on them.",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Section 6.1 (Quality of Quartets), p. 19"
+   "at": "Section 6.1 (Quality of quartets), p. 190 (PDF p. 18)"
   },
   {
    "id": "stjohn2003.4",
    "text": "Quartet cleaning reconstructs every edge of the true tree around which at most $m\\sqrt{q_e}$ of the $q_e$ input quartets crossing the edge are wrong, for a small constant $m$. The known upper bounds on the sequence length that neighbor joining and the quartet-cleaning methods need to recover a Jukes-Cantor model tree with high probability grow exponentially ($c \\log n \\cdot e^{O(g \\cdot \\mathrm{diam}(T))}$ for NJ, and $c \\log n \\cdot e^{O(g\\sqrt{n})}$ even for a cleaning method tolerating errors in one third of the quartets around each edge), yet in experiments both converge much faster. Determine their actual convergence rates: are these exponential upper bounds loose, and is the convergence rate of quartet cleaning, while perhaps subexponential, asymptotically poor compared with that of NJ, as its sharp loss of accuracy with increasing numbers of taxa suggests?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 7 (Conclusions and Open Questions), pp. 20-21"
+   "at": "Section 7 (Conclusions and open questions), p. 191 (PDF p. 19)"
   },
   {
    "id": "stjohn2003.5",
    "text": "Why does neighbor joining applied to the whole dataset (global NJ) reconstruct Jukes-Cantor model trees more accurately than the quartet methods studied (the Q* method, quartet cleaning and quartet puzzling) throughout the parameter space examined, except on some 5-taxon trees? Conjecture: methods that build a tree by combining quartet trees do not use all the available information, because each quartet tree is decided from its four taxa without reference to the other taxa.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 7 (Conclusions and Open Questions), pp. 20-21"
+   "at": "Section 7 (Conclusions and open questions), p. 191 (PDF p. 19)"
   },
   {
    "id": "stjohn2003.6",
    "text": "Design quartet-based reconstruction methods that match or improve on the accuracy of global neighbor joining, by combining quartets into a tree more flexibly than the Q* and quartet-cleaning methods (which place strict bounds on the quartet errors around each reconstructed edge) and by weighting quartets flexibly, rather than by solving the quartet compatibility problem, since quartet accuracy and edge accuracy are poorly correlated.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 7 (Conclusions and Open Questions), p. 21"
+   "at": "Section 7 (Conclusions and open questions), p. 191 (PDF p. 19)"
   }
  ],
  "lean4-phylo-gene-tree/desper2004": [
@@ -17266,7 +17303,7 @@
    "text": "For a matrix $d$ of estimated pairwise distances and an ultrametric matrix $U$ on the same taxa, the stretch is $\\mathrm{Stretch}_d(U) = \\max_{i,j} \\max\\{d_{ij}/U_{ij}, U_{ij}/d_{ij}\\}$, and the deviation of a dataset from a strong molecular clock is the stretch of the model tree. The minimum stretch over all ultrametric matrices, and over ultrametric height assignments on a fixed tree, can be computed in $O(n^2)$ time, but the standard estimates used by systematists (maximum parsimony or maximum likelihood branch lengths on the model tree with midpoint rooting) can return values that no assignment of heights realizes and can be far from the true stretch. Can the deviation of a dataset from the molecular clock be estimated accurately under existing stochastic models of sequence evolution, or is accurate estimation beyond what these models allow?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 7 (Conclusions), PDF p. 11"
+   "at": "Section 7 (Conclusions), p. 298 (PDF p. 12)"
   }
  ],
  "lean4-phylo-gene-tree/susko2003": [
@@ -27181,6 +27218,29 @@
    ]
   }
  ],
+ "lean4-phylo-gene-tree/rice1997": [
+  {
+   "id": "rice1997.1",
+   "text": "Compare maximum likelihood with heuristic maximum parsimony (and with distance-based methods such as neighbor joining) for recovering the topology of large model trees, measured by the sequence length each needs for an exact reconstruction, using new fast heuristics for maximum likelihood. Such comparisons existed only for very small trees, because the maximum likelihood problem is computationally hard.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 6 (Future work), p. 132 (PDF p. 9); first raised in Section 1 (Introduction), p. 125 (PDF p. 2)"
+  },
+  {
+   "id": "rice1997.2",
+   "text": "Under the Cavender-Farris model of binary sequence evolution (sites evolving i.i.d. down a tree, each edge $e$ having a substitution probability $p(e) \\in (0, 0.5)$), maximum parsimony is inconsistent on some model trees. Characterize the model trees on which maximum parsimony is consistent, that is, returns the true unrooted topology with probability tending to 1 as the sequence length grows. The authors suspect that local conditions on the model tree suffice, and call for analytical results establishing such conditions.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 6 (Future work), p. 132 (PDF p. 9); also Section 1 (Introduction), p. 125 (PDF p. 2), and Section 5 (When does parsimony succeed?), p. 131 (PDF p. 8)"
+  },
+  {
+   "id": "rice1997.3",
+   "text": "Does the neighbor-joining method (NJ) of Saitou and Nei have a performance guarantee for some numeric optimization criterion on distance matrices, for instance a bounded approximation ratio for fitting a tree metric to the input matrix, as the algorithm of Agarwala et al. is a 3-approximation for the $L_\\infty$-nearest tree?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 2 (Preliminary material), p. 126 (PDF p. 3)"
+  }
+ ],
  "lean4-phylo-gene-tree/ronquist1998": [
   {
    "id": "ronquist1998.1",
@@ -28155,42 +28215,42 @@
    "text": "Base the optimization criteria of phylogenetic reconstruction on more realistic models of evolution, so that solving these optimization problems yields trees closer to the true tree; the paper names this as one of the areas in which software for the Tree of Life and whole-genome data needs entirely new approaches.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Introduction, p. 2 (PDF p. 1); closing section, p. 10 (PDF p. 9)"
+   "at": "Introduction, p. 55 (PDF p. 1); closing section, p. 63 (PDF p. 9)"
   },
   {
    "id": "moret2002-software.2",
    "text": "Design polynomial-time algorithmic approaches to the NP-hard maximum parsimony and maximum likelihood phylogeny problems that obtain optimal or nearly optimal solutions on typical real instances by exploiting their natural structure, even if they are not exact on all instances, and that scale gracefully to very large datasets (the Tree of Life, more than a million organisms). Exact algorithms must take exponential time on some instances unless P = NP, and disk-covering methods (DCMs) are one such approach, still in their infancy.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Introduction, p. 2 (PDF p. 1); closing section, p. 10 (PDF p. 9)"
+   "at": "Introduction, p. 55 (PDF p. 1); closing section, p. 63 (PDF p. 9)"
   },
   {
    "id": "moret2002-software.3",
    "text": "Write phylogenetic software that scales gracefully from a laptop to a massively parallel machine, using message passing for decomposable tasks (such as scoring many trees independently) and shared-memory parallelism for complex combinatorial optimization tasks (such as scoring one tree under gene-order parsimony, which is NP-hard, or searching tree space by branch-and-bound).",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Introduction, p. 2 (PDF p. 1); Whole genomes: models and algorithm engineering (Scalability), pp. 9-10 (PDF pp. 8-9)"
+   "at": "Introduction, p. 55 (PDF p. 1); Whole genomes: models and algorithm engineering (Scalability), pp. 62-63 (PDF pp. 8-9)"
   },
   {
    "id": "moret2002-software.4",
    "text": "Build data analysis and visualization tools for phylogenetics that let biologists explore the space of optimal and near-optimal trees, intervene in the optimization by adding fixed constraints, and interact with very large databases of previously computed trees.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Introduction, p. 3 (PDF p. 2)"
+   "at": "Introduction, p. 56 (PDF p. 2)"
   },
   {
    "id": "moret2002-software.5",
    "text": "Conjecture: maximum likelihood phylogeny reconstruction (finding the tree and model parameters that maximize the probability of the observed sequences under a stochastic model of evolution) is NP-hard, as maximum parsimony is.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Reconstruction data and methods (Current methods), p. 5 (PDF p. 4)"
+   "at": "Reconstruction data and methods (Current methods), p. 58 (PDF p. 4)"
   },
   {
    "id": "moret2002-software.6",
    "text": "Does the advantage in topological accuracy over neighbor joining (NJ) grow with the number of taxa for the disk-covering method DCM-NJ+MP (NJ on subsets of bounded evolutionary diameter, tree selected by maximum parsimony), as the experiments suggest, and does it also hold for HGT+FP (Harmonic Greedy Triplets plus Four Point) and for DCM-NJ+SQS (tree selected by short quartet support), which do not reliably outperform NJ?",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Improving reconstruction algorithms for biomolecular sequences (Simulation study results), p. 6 (PDF p. 5)"
+   "at": "Improving reconstruction algorithms for biomolecular sequences (Simulation study results), p. 59 (PDF p. 5)"
   }
  ],
  "lean4-phylo-gene-tree/moret2002-challenge": [
@@ -28295,13 +28355,29 @@
    "at": "Section 6 (Conclusion), PDF p. 11"
   }
  ],
+ "lean4-phylo-gene-tree/stockham2002": [
+  {
+   "id": "stockham2002.1",
+   "text": "A set $\\mathcal{T}$ of $m$ candidate binary trees on $n$ taxa (for example the most parsimonious trees of an analysis) is summarized by a clustering, each cluster represented by its strict consensus. The information loss of the clustering is a distance ($L_1$, $L_2$, $L_\\infty$ or Kullback-Leibler) between the distribution that is uniform on $\\mathcal{T}$ and the distribution that is uniform on the union of the bounding balls of the clusters (the binary trees refining some cluster's strict consensus); a characteristic tree is a single tree whose induced distribution minimizes the information loss. Extend these definitions to nonuniform distributions, for instance weighting trees by their likelihood scores and clusters by their densities or by the number of input trees they contain, and study the resulting clustering and characteristic tree problems.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Conclusions, p. S292 (PDF p. 8)"
+  },
+  {
+   "id": "stockham2002.2",
+   "text": "Given a set $\\mathcal{T}$ of $m$ binary trees on the same $n$ leaves and an integer $k > 1$, find a partition of $\\mathcal{T}$ into $k$ clusters minimizing the Kullback-Leibler distance between the uniform distribution on $\\mathcal{T}$ and the uniform distribution on $B$, the union over the clusters of the sets of binary trees refining the cluster's strict consensus; by the paper's Theorem 1 this means minimizing $|B|$. More generally, find algorithms that solve such tree clustering problems optimally. The paper solves only the case of one cluster: the strict consensus is optimal for the $L_1$, $L_2$ and Kullback-Leibler distances, and the $L_\\infty$ optimum is computable in $O(nm)$ time.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Conclusions, p. S292 (PDF p. 8)"
+  }
+ ],
  "lean4-phylo-gene-tree/ganapathy2003": [
   {
    "id": "ganapathy2003.1",
    "text": "The $p$-ECR ($p$-edge-contract-and-refine) move contracts $p$ edges of a binary tree and refines the resulting unresolved nodes into a binary tree. For a tree on $n$ leaves, the 2-ECR neighborhood has $\\Theta(n^2)$ trees, shares only $O(n)$ trees with the TBR neighborhood, and contains every tree within two NNI moves. Is hill-climbing search for maximum parsimony that uses 2-ECR moves together with TBR and/or NNI moves more effective at exploring tree space (reaching better local optima) than search with TBR moves alone? The paper's contribution is theoretical, and it does not test this.",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Abstract, PDF p. 1"
+   "at": "Abstract, p. 245 (PDF p. 1)"
   }
  ],
  "lean4-phylo-gene-tree/rec-i-dcm3": [
@@ -30168,6 +30244,71 @@
    "at": "Discussion, pp. 10-11"
   }
  ],
+ "lean4-phylo-gene-tree/warnow2019": [
+  {
+   "id": "warnow2019.1",
+   "text": "A supertree method combines a profile of source trees, each on a subset of the species, into a tree on all the species; it is the merging step of divide-and-conquer strategies for large-scale phylogeny estimation. Develop supertree methods that are highly accurate and scale to datasets with many thousands, or tens of thousands, of species. The accurate existing methods (Matrix Representation with Parsimony or with Likelihood, Robinson-Foulds supertrees, quartet-based methods) search tree space for good solutions to NP-hard problems using encodings larger than the input, while the polynomial time distance-based methods are less accurate.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 6.1 (Introduction), p. 125 (PDF p. 5); also Section 6.3 (Accuracy and Scalability of Existing Supertree Methods), p. 134 (PDF p. 14), and Section 6.7 (Concluding Remarks), p. 142 (PDF p. 22)"
+  },
+  {
+   "id": "warnow2019.2",
+   "text": "Given a profile $\\mathcal{T}$ of unrooted source trees, a Robinson-Foulds supertree is a tree $T$ on all the species minimizing $\\sum_{t \\in \\mathcal{T}} RF(T|_{L(t)}, t)$, where $RF$ counts the bipartitions present in one tree and not the other. Under the model of Steel and Rodrigo, the probability of a source tree given the species tree is a function of their Robinson-Foulds distance, and a maximum likelihood supertree maximizes $\\Pr(\\mathcal{T} \\mid T)$. How close are the optimal solutions of the two problems, and do methods for the Robinson-Foulds supertree problem give good approximations of the maximum likelihood supertree? The existing maximum likelihood and Bayesian supertree methods for this model are computationally intensive and have not been used on large datasets.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 6.2.3.4 (Likelihood-Based Supertree Methods), p. 131 (PDF p. 11); also Section 6.3, p. 134 (PDF p. 14)"
+  },
+  {
+   "id": "warnow2019.3",
+   "text": "Distance-based supertree methods either seek an additive matrix close to the additive matrices of the source trees, or summarize the source trees by one distance matrix (for example by averaging leaf-to-leaf distances) and seek an additive matrix close to it. Natural definitions of closeness give NP-hard problems, and the summary matrix often has missing entries, for pairs of species that share no source tree, while existing methods for computing trees from incomplete distance matrices are not accurate enough. Find techniques that make distance-based supertree estimation highly accurate and scalable to large datasets, in particular accurate tree estimation from incomplete distance matrices.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 6.2.5 (Distance-Based Supertree Methods), p. 133 (PDF p. 13)"
+  },
+  {
+   "id": "warnow2019.4",
+   "text": "SuperFine first merges the source trees into a Strict Consensus Merger (SCM) tree, which keeps only bipartitions consistent with all the source trees, and then refines each polytomy of the SCM tree with a base supertree method; it helps only when the SCM tree is highly resolved. Conflict between source trees, insufficient overlap and large numbers of source trees reduce the resolution, which on five biological datasets was at most 57% and as low as 1%. Under which conditions (numbers of source trees and of species, evolutionary depth) does the SCM tree stay resolved enough for SuperFine to scale to datasets with many thousands of species spanning deep evolutionary histories?",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Section 6.4.1 (SuperFine: Boosting Supertree Methods), p. 137 (PDF p. 17)"
+  },
+  {
+   "id": "warnow2019.5",
+   "text": "Methods such as FastRFS and ASTRAL find, by dynamic programming in time polynomial in $|X|$, an optimal tree all of whose bipartitions lie in a constraint set $X$ of allowed bipartitions. Taking $X$ from the source trees needs source trees on all the species, which large supertree profiles may lack, and the existing ways of first completing incomplete source trees (distance-based completion in ASTRAL-2 and ASTRAL-III, a completion method whose running time grows as the fourth power of the number of species, and OCTAL, which needs a tree on all the species) have limitations that reduce scalability. Find scalable ways to build a good constraint set $X$ for supertree profiles without complete source trees, especially when there are very many species.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 6.4.2 (Explicitly Constraining the Search Space), pp. 138-139 (PDF pp. 18-19)"
+  },
+  {
+   "id": "warnow2019.6",
+   "text": "When gene families evolve under gene duplication and loss, each species can have several copies of a gene, and before species tree estimation the copies are usually reduced to one representative per species by inferring orthology. Find reliable methods for orthology inference, a problem the chapter calls difficult and still unsolved.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 6.5 (Relationship to Phylogenomic Species Tree Estimation), p. 140 (PDF p. 20)"
+  },
+  {
+   "id": "warnow2019.7",
+   "text": "guenomu is a Bayesian method that estimates species trees from gene trees, including multi-copy gene family trees, while modeling several biological causes of discord between gene trees and the species tree. How accurate is guenomu as a supertree method, that is, on profiles whose source trees are estimated species trees that differ from the true species tree only by estimation error?",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Section 6.5 (Relationship to Phylogenomic Species Tree Estimation), p. 141 (PDF p. 21)"
+  },
+  {
+   "id": "warnow2019.8",
+   "text": "A set of source trees is decisive when exactly one tree is compatible with all of them; deciding whether a supertree profile is decisive is NP-hard, and missing data affect the probability of being decisive. A phylogenetic terrace is a set of several trees with the same optimality score. Explore the relationship between decisiveness of a profile and phylogenetic terraces.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 6.6 (Further Reading), p. 142 (PDF p. 22)"
+  },
+  {
+   "id": "warnow2019.9",
+   "text": "Disjoint-subset divide-and-conquer divides the taxa into disjoint subsets, estimates a tree on each, and merges the subset trees, using a distance matrix on all the taxa, into a tree on all the taxa that keeps the topology of every subset tree (NJMerge, a variant of neighbor joining, and INC, whose INC-NJ is fast-converging). Do such methods match the accuracy of the best supertree-based divide-and-conquer methods without their computational cost? The empirical performance of INC in phylogeny estimation had not yet been studied.",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Section 6.7 (Concluding Remarks), p. 142 (PDF p. 22)"
+  }
+ ],
  "lean4-phylo-gene-tree/suvorov2020": [
   {
    "id": "suvorov2020.1",
@@ -30360,6 +30501,36 @@
    "kind": "experimental",
    "tag": "direction",
    "at": "Section 4 (Discussion), p. 13 (PDF p. 12)"
+  }
+ ],
+ "lean4-phylo-gene-tree/zaharias2022-dnn": [
+  {
+   "id": "zaharias2022-dnn.1",
+   "text": "Deep neural networks (DNNs) trained to estimate quartet trees from four aligned sequences (those of Zou et al. 2020) were less accurate than standard methods (maximum likelihood, maximum parsimony, neighbor joining on p-distances) on protein sequences simulated under heterotachous models at the rates of evolution used for training and at higher rates. Under other conditions, such as long branch attraction or high levels of heterotachy, are such DNNs as accurate as standard phylogeny estimation methods, or more accurate?",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Section 4 (Discussion), p. 84 (PDF p. 11)"
+  },
+  {
+   "id": "zaharias2022-dnn.2",
+   "text": "A two-stage method estimates quartet trees independently, each from its four sequences alone (for instance with a DNN), and then combines them into a tree on the full dataset with a quartet amalgamation method such as Quartets MaxCut (QMC); a global method estimates the tree from all the sequences at once, so it benefits from taxon sampling. Is every two-stage method less accurate than a good global method? The authors also predict that estimating trees on larger subsets (for example 10-leaf trees estimated by DNNs and combined by supertree methods) would not remove this limitation in general.",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Section 4 (Discussion), p. 84 (PDF p. 11); also Section 5 (Conclusions), p. 85 (PDF p. 12)"
+  },
+  {
+   "id": "zaharias2022-dnn.3",
+   "text": "On protein datasets simulated with heterotachy, maximum likelihood (IQ-TREE 2) under the simple WAG model was more accurate than maximum likelihood under the more complex GHOST model, which fits the simulation model better: on 200-site sequences, and on 1000-site sequences when used for local quartet tree estimation but not when used as a global method. Is this advantage of the simpler model due to overfitting by the complex model, as its growth when the total amount of data is smallest suggests?",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Section 4 (Discussion), p. 84 (PDF p. 11)"
+  },
+  {
+   "id": "zaharias2022-dnn.4",
+   "text": "Train deep neural networks to estimate species trees (for example on sets of four species) from multi-locus data, using training data that evolve under genome-scale processes that make gene trees differ from the species tree (incomplete lineage sorting, gene duplication and loss, gene flow) rather than with all sites evolving down one tree, and compare their accuracy with phylogenomic species tree methods that explicitly address gene tree heterogeneity, such as ASTRAL.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 5 (Conclusions), p. 85 (PDF p. 12)"
   }
  ],
  "lean4-phylo-gene-tree/fischer2023-defining": [
@@ -34519,35 +34690,56 @@
    "text": "What is the computational complexity of computing the transposition distance between two genomes, the minimum number of transpositions (each moving a block of consecutive genes to another position in the gene order) needed to transform one gene order into the other? In particular, is it NP-hard? (For linear genomes, Bafna and Pevzner give a 1.5-approximation.)",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Definitions, PDF p. 2"
+   "at": "Section 2.1 (Definitions), p. 102"
   },
   {
    "id": "cosner2000-empirical.2",
    "text": "What are the computational complexity and the approximability of computing the minimum edit distance between two signed gene orders when inversions, transpositions and inverted transpositions (transversions) are all allowed, possibly with different costs? The authors expect the problem to be NP-hard; only heuristics such as derange2 are available.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Definitions, PDF p. 2"
+   "at": "Section 2.1 (Definitions), p. 102"
   },
   {
    "id": "cosner2000-empirical.3",
    "text": "MPBE (Maximum Parsimony on Binary Encodings) encodes each genome as a binary sequence with one position per ordered pair of signed genes adjacent in some genome, and finds the maximum parsimony trees of these sequences; a tree whose internal nodes carry circular signed gene orders has parsimony length twice its breakpoint score. Across the parameter space of genome evolution, is the topology of the breakpoint phylogeny always among the maximum parsimony trees found for the binary encodings?",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Accuracy of MPBE for the Breakpoint Phylogeny, PDF p. 5"
+   "at": "the authors' earlier version (www.cs.unm.edu/~moret/dcaf.ps), Accuracy of MPBE for the Breakpoint Phylogeny, PDF p. 5"
   },
   {
    "id": "cosner2000-empirical.4",
    "text": "Under evolutionary conditions harder than those of the Campanulaceae chloroplast genomes (low rates of evolution relative to a large number of gene segments), do the gene order phylogeny methods MPBE, BPAnalysis and neighbor joining on breakpoint, inversion or inversion/transposition distances differ in accuracy?",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Chloroplast Data Analysis, PDF p. 8"
+   "at": "Section 5 (Conclusions), pp. 118-119"
   },
   {
    "id": "cosner2000-empirical.5",
    "text": "BPAnalysis computes the breakpoint phylogeny by enumerating all tree topologies and labelling the internal nodes of each by iterated breakpoint medians, each solved exactly through a reduction to the Travelling Salesman Problem; on the 13 Campanulaceae genomes with 105 gene segments it would take centuries. Implement the method more effectively, by hill climbing or branch-and-bound through tree space and by fast heuristic TSP solvers in place of exact ones, so that it applies to datasets of that size.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Software Issues, PDF p. 8"
+   "at": "Section 5 (Conclusions), p. 118"
+  },
+  {
+   "id": "cosner2000-empirical.6",
+   "text": "Modify MPBE (Maximum Parsimony on Binary Encodings: Phase I encodes each genome as binary characters, one per signed gene adjacency present in the data, and finds the maximum parsimony trees of the encodings; Phase II labels the internal nodes of each such tree with circular signed gene orders using BPAnalysis and keeps the trees of lowest breakpoint, inversion or ITT score) so that Phase II also examines near-optimal parsimony trees. On the Campanulaceae chloroplast data, a search constrained by the strict consensus of the MPBE and neighbor joining trees found two further trees with the best breakpoint score (89) whose parsimony lengths were up to three steps above optimal.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 4.3 (A third phase), p. 111"
+  },
+  {
+   "id": "cosner2000-empirical.7",
+   "text": "Speed up and improve the accuracy of derange2, the heuristic that estimates the ITT distance between two signed circular gene orders (the minimum weighted sum of inversions, transpositions and inverted transpositions transforming one into the other) with a greedy strategy that allows an operation only if it decreases the breakpoint distance, and so can miss minimal edit sequences. MPBE uses it to score its trees. (The improvement of BPAnalysis is cosner2000-empirical.5.)",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5 (Conclusions), p. 118"
+  },
+  {
+   "id": "cosner2000-empirical.8",
+   "text": "On gene-order datasets other than the Campanulaceae chloroplast genomes, does giving BPAnalysis the strict consensus of the trees found by several methods (for example the MPBE trees and the neighbor joining trees) as a constraint tree, so that it searches only the refinements of the consensus for the trees with fewest breakpoints, find better trees than the methods alone? On the Campanulaceae data it found no tree with fewer breakpoints than MPBE.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 6 (Recommendations), p. 119"
   }
  ],
  "lean4-phylo-gene-tree/grappa": [
@@ -34855,91 +35047,91 @@
    "text": "What is the relative prevalence of the events that change gene order and content (inversions, transpositions, duplications, losses) in real genomes? There is no firm evidence yet even for transpositions, and even when only short and long inversions are considered their respective probabilities are unknown.",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Section 12.1.1 (Phylogenies), p. 7 (PDF p. 10); Section 12.2.2 (Evolutionary models and distance corrections), p. 13 (PDF p. 16)"
+   "at": "Section 12.1.1 (Phylogenies), p. 328 (PDF p. 8); Section 12.2.2 (Evolutionary models and distance corrections), p. 334 (PDF p. 14)"
   },
   {
    "id": "moret2005-content.2",
    "text": "Is finding the maximum likelihood phylogeny (the tree and model parameters maximizing the probability of the observed sequences under a given model of evolution) NP-hard? It is presumed so, but no proof has been devised.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 12.1.2 (Phylogenetic Reconstruction), p. 9 (PDF p. 12)"
+   "at": "Section 12.1.2 (Phylogenetic reconstruction), p. 330 (PDF p. 10)"
   },
   {
    "id": "moret2005-content.3",
    "text": "Can the maximum likelihood score of a fixed tree under a fixed model of sequence evolution (the maximum, over the edge parameters, of the probability of the observed sequences) be computed in polynomial time? No polynomial-time algorithm is known.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 12.1.2 (Phylogenetic Reconstruction), p. 9 (PDF p. 12)"
+   "at": "Section 12.1.2 (Phylogenetic reconstruction), p. 330 (PDF p. 10)"
   },
   {
    "id": "moret2005-content.4",
    "text": "Extend the Hannenhalli-Pevzner theory of inversion distance to transpositions alone and to transpositions combined with inversions, so as to compute the transposition distance (and the distance under both operations) between gene orders, for which only approximations with ratio 1.5 exist and only for genomes with equal gene content and no duplication, and extend it to genomes with unequal gene content.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 12.2.1 (Genomic distances), p. 11 (PDF p. 14); Section 12.5 (Conclusion and Open Problems), p. 24 (PDF p. 27)"
+   "at": "Section 12.2.1 (Genomic distances), p. 333 (PDF p. 13); Section 12.5 (Conclusion and open problems), p. 345 (PDF p. 25)"
   },
   {
    "id": "moret2005-content.5",
    "text": "Find good combinatorial formulations of the median problem (given three genomes, find a genome minimizing the sum of its distances to them) for the inversion distance and more general genomic distances, as the breakpoint median reduces to the Travelling Salesperson Problem, and by extension of the problem of assigning ancestral gene orders to the internal nodes of a fixed tree so as to minimize the total (model-weighted) number of evolutionary events.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 12.2.3 (Reconstructing ancestral genomes), p. 14 (PDF p. 17); Section 12.5 (Conclusion and Open Problems), p. 24 (PDF p. 27)"
+   "at": "Section 12.2.3 (Reconstructing ancestral genomes), p. 335 (PDF p. 15); Section 12.5 (Conclusion and open problems), p. 346 (PDF p. 26)"
   },
   {
    "id": "moret2005-content.6",
    "text": "Develop tools to reconstruct ancestral genomes (medians and internal gene orders) for complex nuclear genomes, which have large differences in gene content, many duplicates and multiple chromosomes; for such genomes the number of optimal medians of three genomes is very large, so a biologically sound reconstruction needs external constraints to choose among them. The paper proposes integrating MGR and DCM-GRAPPA to handle large multichromosomal genomes and so reconstruct eukaryotic phylogenies from gene-order data.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 12.2.3 (Reconstructing ancestral genomes), p. 15 (PDF p. 18); Section 12.5 (Conclusion and Open Problems), p. 24 (PDF p. 27)"
+   "at": "Section 12.2.3 (Reconstructing ancestral genomes), p. 337 (PDF p. 17); Section 12.5 (Conclusion and open problems), p. 346 (PDF p. 26)"
   },
   {
    "id": "moret2005-content.7",
    "text": "In recursive DCM-GRAPPA, which applies the disk-covering decomposition DCM-1 (a threshold graph on pairwise distances, triangulated, whose maximal cliques form overlapping subsets) recursively until no subset has more than 14 taxa, how should the threshold used at one level of the recursion relate to the threshold used at the level below?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 12.3.3 (Direct optimization with a metamethod: DCM-GRAPPA), p. 20 (PDF p. 23)"
+   "at": "Section 12.3.3 (Direct optimization with a metamethod: DCM-GRAPPA), p. 341 (PDF p. 21)"
   },
   {
    "id": "moret2005-content.8",
    "text": "Determine the effect of the parameters of Heard's model of tree generation (a birth-death process in which the speciation rate is inherited and varies) on the accuracy and complexity of phylogenetic reconstruction; tree shape strongly affects the performance of reconstruction methods in simulations, and the uniform and birth-death models of tree shape are too simplistic.",
    "kind": "experimental",
    "tag": "direction",
-   "at": "Section 12.4.2 (Phylogenetic considerations), p. 22 (PDF p. 25); Section 12.5 (Conclusion and Open Problems), p. 23 (PDF p. 26)"
+   "at": "Section 12.4.2 (Phylogenetic considerations), pp. 343-344 (PDF pp. 23-24); Section 12.5 (Conclusion and open problems), p. 345 (PDF p. 25)"
   },
   {
    "id": "moret2005-content.9",
    "text": "Devise a model of genome evolution with few parameters that is easy to manipulate analytically and computationally and produces realistic gene-order data, accounting for chromosome structure that prevents some events (such as inversions across a centromere) or favors others (hot spots at the endpoints of inversions or transpositions) and for the lengths of inversions and transpositions.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 12.4.2 (Phylogenetic considerations), pp. 22-23 (PDF pp. 25-26); Section 12.5 (Conclusion and Open Problems), p. 23 (PDF p. 26)"
+   "at": "Section 12.4.2 (Phylogenetic considerations), pp. 344-345 (PDF pp. 24-25); Section 12.5 (Conclusion and open problems), p. 345 (PDF p. 25)"
   },
   {
    "id": "moret2005-content.10",
    "text": "What is the structure of the space of trees in the neighborhood of the true tree in phylogenetic reconstruction under optimization criteria such as maximum parsimony and maximum likelihood, and how does the choice of model parameters affect it? The answer bears on the robustness of these NP-hard optimization problems, whose solutions are often brittle.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 12.4.2 (Phylogenetic considerations), p. 23 (PDF p. 26)"
+   "at": "Section 12.4.2 (Phylogenetic considerations), p. 345 (PDF p. 25)"
   },
   {
    "id": "moret2005-content.11",
    "text": "Extend the Hannenhalli-Pevzner theory of rearrangement distances (breakpoint graph, cycles, hurdles), beyond El-Mabrouk's inversions with deletions, Marron et al.'s approximation under duplications, insertions and deletions, and Hartman's transposition approximations, to rearrangements whose probability or cost depends on the length or on the position of the affected segment, and to genomes with duplicated genes.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 12.5 (Conclusion and Open Problems), p. 24 (PDF p. 27)"
+   "at": "Section 12.5 (Conclusion and open problems), p. 345 (PDF p. 25)"
   },
   {
    "id": "moret2005-content.12",
    "text": "Find tighter lower bounds on the score of a tree under the gene-order optimization model (such as the total inversion length), beyond the circular-ordering bound used in GRAPPA, so that direct optimization scales to the largest possible datasets.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 12.5 (Conclusion and Open Problems), p. 24 (PDF p. 27)"
+   "at": "Section 12.5 (Conclusion and open problems), p. 346 (PDF p. 26)"
   },
   {
    "id": "moret2005-content.13",
    "text": "Integrate the advances above (rearrangement distances, median formulations, handling of multichromosomal genomes, tighter tree bounds) within a disk-covering-method framework such as DCM-GRAPPA, to scale gene-order phylogeny reconstruction to (nearly) arbitrarily large datasets.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 12.5 (Conclusion and Open Problems), p. 24 (PDF p. 27)"
+   "at": "Section 12.5 (Conclusion and open problems), p. 346 (PDF p. 26)"
   }
  ],
  "lean4-phylo-gene-tree/moret2005-advances": [
@@ -34948,98 +35140,98 @@
    "text": "What is the computational complexity of maximum likelihood point estimation under the Jukes-Cantor model: given a fixed tree and aligned sequences at its leaves, find the edge parameters (substitution probabilities) that maximize the probability of the sequences? The corresponding scoring problem for maximum parsimony is solved in linear time by Fitch's algorithm.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 1.2.3 (Maximum Likelihood), p. 5"
+   "at": "the authors' earlier version (www.cs.unm.edu/~moret/zimmer.pdf), Section 1.2.3 (Maximum Likelihood), p. 5"
   },
   {
    "id": "moret2005-advances.2",
    "text": "Develop reliably accurate and scalable methods for resolving the discord between gene trees and the species tree (reconciliation) and for identifying and properly handling reticulation events (hybridization, lateral gene transfer, gene conversion) in phylogeny reconstruction from molecular sequences.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 1.4 (Limitations for molecular sequence phylogenetics), p. 6"
+   "at": "Introduction: Molecular Sequence Phylogenetics, subsection Limitations for Molecular Sequence Phylogenetics, p. 678 (PDF p. 6)"
   },
   {
    "id": "moret2005-advances.3",
    "text": "What are the relative probabilities of the events that modify gene order and content (inversions, transpositions, inverted transpositions, translocations, fissions, fusions, insertions, duplications, deletions), and which stochastic model of genome evolution do biological data support, for instance over models in which an event's probability depends on the length of the affected segment? Too few whole genomes have been mapped to decide, beyond the finding that short inversions are more likely than long ones in prokaryotes.",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Section 2.1 (Evolution of gene order and content), p. 9; Section 2.2 (Stochastic models of evolution), p. 10"
+   "at": "Whole-Genome Evolution, subsection Evolution of Gene Order and Content, p. 681 (PDF p. 9); subsection Stochastic Models of Evolution, p. 682 (PDF p. 10)"
   },
   {
    "id": "moret2005-advances.4",
    "text": "Solve the transposition distance problem: compute efficiently the minimum number of transpositions (moves of a contiguous block of genes to another position) that transform one gene order into another. The best algorithm known is an approximation that can be off by up to 50%.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 3.1 (Distances between two chromosomes with equal gene content and no duplications), p. 12; Section 5 (Open Problems and Future Research), p. 20"
+   "at": "Genomic Distances, subsection Distances between Two Chromosomes with Equal Gene Content and No Duplications, p. 684 (PDF p. 12); Open Problems and Future Research, p. 694 (PDF p. 22)"
   },
   {
    "id": "moret2005-advances.5",
    "text": "Devise distance corrections for the estimator of evolutionary distance between genomes under inversions, duplications, insertions and deletions (Swenson et al., 2004), which tracks the true evolutionary distance up to about 250 events on genomes of 800 genes but consistently underestimates it beyond that.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 3.3 (Distances between two chromosomes with unequal gene content), pp. 14-15"
+   "at": "Genomic Distances, subsection Distances between Two Chromosomes with Unequal Gene Content, p. 687 (PDF p. 15)"
   },
   {
    "id": "moret2005-advances.6",
    "text": "Develop a genomic distance usable for reconstructing phylogenies of multichromosomal organisms, whose genomes have large gene families (duplicated genes) and unequal gene content; the Hannenhalli-Pevzner theory and its extensions handle inversions, translocations, fissions and fusions only for genomes with equal gene content and no duplicates.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 3.4 (Distances between multichromosomal genomes), p. 15"
+   "at": "Genomic Distances, subsection Distances between Multichromosomal Genomes, p. 689 (PDF p. 17)"
   },
   {
    "id": "moret2005-advances.7",
    "text": "Add length and location dependencies to the genome rearrangement framework (distances, models, reconstruction): short inversions are much more likely than long ones in prokaryotes, and in eukaryotic genomes some breakpoints are hot spots for rearrangements, so that inversions anchored at a fixed position might be better modelled with breakpoints than with inversions.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 4.2 (Parsimony-based methods), p. 18; Section 5 (Open Problems and Future Research), p. 20"
+   "at": "Phylogenetic Reconstruction from Whole Genomes, subsection Parsimony-Based Methods, p. 693 (PDF p. 21); Open Problems and Future Research, p. 694 (PDF p. 22)"
   },
   {
    "id": "moret2005-advances.8",
    "text": "Develop a method to compute maximum likelihood trees for gene-order data, despite the primitive state of statistical models of whole-genome evolution and the complications caused by the global effect of a single rearrangement event on a genome.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 4.3 (Likelihood-based methods), p. 19"
+   "at": "Phylogenetic Reconstruction from Whole Genomes, subsection Likelihood-Based Methods, p. 693 (PDF p. 21)"
   },
   {
    "id": "moret2005-advances.9",
    "text": "Handle transpositions together with inversions in gene-order phylogenetics (distances, medians, reconstruction), preferably in a weighted framework in which the two kinds of events have different costs.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 5 (Open Problems and Future Research), p. 20"
+   "at": "Open Problems and Future Research, p. 694 (PDF p. 22)"
   },
   {
    "id": "moret2005-advances.10",
    "text": "Formulate the median problem (given three genomes, find a fourth minimizing the sum of its distances to them) for rearrangements that combine transpositions and inversions, possibly weighted, and that depend on segment length and location, and give reasonable approaches to solving it; exact medians are known only for breakpoint and inversion distances on single chromosomes with equal gene content and no duplication, in time exponential in the distances.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 5 (Open Problems and Future Research), p. 20"
+   "at": "Open Problems and Future Research, p. 694 (PDF p. 22)"
   },
   {
    "id": "moret2005-advances.11",
    "text": "Develop a formal statistical model of genome evolution that includes all rearrangement and content-changing events (inversions, transpositions, inverted transpositions, translocations, fissions, fusions, insertions, duplications, deletions), accounts for the location of events within chromosomes and the length of the affected segments, and obeys basic biological constraints such as the need for telomeres and a single centromere.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 5 (Open Problems and Future Research), p. 20"
+   "at": "Open Problems and Future Research, p. 694 (PDF p. 22)"
   },
   {
    "id": "moret2005-advances.12",
    "text": "Design a Bayesian (for example MCMC) approach to phylogeny reconstruction from whole-genome data within a formal statistical model of genome evolution that includes all rearrangements, location and length dependencies and biological constraints; a preliminary MCMC implementation exists only for genomes with equal gene content (Larget et al., 2002).",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 4.3 (Likelihood-based methods), p. 19; Section 5 (Open Problems and Future Research), p. 20"
+   "at": "Phylogenetic Reconstruction from Whole Genomes, subsection Likelihood-Based Methods, pp. 693-694 (PDF pp. 21-22); Open Problems and Future Research, p. 694 (PDF p. 22)"
   },
   {
    "id": "moret2005-advances.13",
    "text": "Combine DNA sequence data and genome rearrangement data in phylogeny reconstruction, using the sequence data to rule out or favor certain rearrangements.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 5 (Open Problems and Future Research), p. 20"
+   "at": "Open Problems and Future Research, p. 694 (PDF p. 22)"
   },
   {
    "id": "moret2005-advances.14",
    "text": "Use genome rearrangement data to reconstruct phylogenetic networks, that is, evolutionary histories with past hybridizations, gene conversions or lateral gene transfers.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 5 (Open Problems and Future Research), p. 20"
+   "at": "Open Problems and Future Research, p. 694 (PDF p. 22)"
   }
  ],
  "lean4-phylo-gene-tree/wang2006-distance": [
@@ -35048,42 +35240,42 @@
    "text": "In simulations of genome rearrangement under the generalized Nadeau-Taylor model, distance-based reconstruction (neighbor joining or FastME on inversion distances or on EDE-corrected distances), except neighbor joining on inversion distances, is more accurate on model trees with uniformly random topologies than on birth-death model trees scaled to the same evolutionary diameter. Conjecture: the reason is that the pairwise distances of the uniform trees are better spread within the range set by the target diameter.",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Results, 'Effect of the Model Tree', p. 7"
+   "at": "Results, 'Effect of the Model Tree', p. 479 (PDF p. 7)"
   },
   {
    "id": "wang2006-distance.2",
    "text": "In the same simulations, the accuracy of distance-based reconstruction drops sharply when birth-death model trees are deviated from the molecular clock (expected stretch 2 against ultrametric trees), but barely changes between moderate and large deviation (expected stretch 2 against 4). Is the loss of accuracy explained by the larger variance in branch lengths that deviation from the clock produces at a fixed evolutionary diameter?",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Results, 'Effect of the Model Tree', p. 8"
+   "at": "Results, 'Effect of the Model Tree', p. 480 (PDF p. 8)"
   },
   {
    "id": "wang2006-distance.3",
    "text": "Trees reconstructed from gene-order data can have many false-positive branches, and bootstrapping cannot assess them because each genome is a single character. Determine the power of the Rzhetsky-Nei interior branch length test (whether the length of a branch differs significantly from zero) on distance-based trees estimated from gene-order data, as a way to identify false-positive branches.",
    "kind": "experimental",
    "tag": "direction",
-   "at": "Conclusions/Discussion, p. 9"
+   "at": "Conclusions/Discussion, p. 481 (PDF p. 9)"
   },
   {
    "id": "wang2006-distance.4",
    "text": "How does the number of taxa (taxon sampling) affect the accuracy of phylogeny reconstruction, from gene-order data in particular, and how does this effect interact with the technique used to generate model trees in simulation studies (for example birth-death trees against uniformly random trees), which can make such studies disagree?",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Conclusions/Discussion, p. 9"
+   "at": "Conclusions/Discussion, p. 481 (PDF p. 9)"
   },
   {
    "id": "wang2006-distance.5",
    "text": "Develop estimators of the true evolutionary distance between genomes under models more general than the generalized Nadeau-Taylor model (a single chromosome with equal gene content, evolving by inversions, transpositions and inverted transpositions, each uniformly distributed within its class): models with events that change gene content or copy number (duplications, insertions, deletions, transfers), models with multiple chromosomes, and models in which the probability of an event depends on the lengths of the affected segments, on hotspots, or on regions of the chromosome.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Conclusions/Discussion, p. 9"
+   "at": "Conclusions/Discussion, p. 481 (PDF p. 9)"
   },
   {
    "id": "wang2006-distance.6",
    "text": "Let $G_0$ be a signed gene order on $n$ genes and $G_k$ the result of applying $k$ inversions, each chosen uniformly at random, to $G_0$. Find an analytic expression for the expected inversion distance $E[d_{INV}(G_0, G_k)]$ as a function of $k$ and $n$. The estimator EDE replaces it by $n f(k/n)$ with $f(x) = \\min\\{x, (x^2 + bx)/(x^2 + cx + b)\\}$, where $b = 0.5956$ and $c = 0.4577$ were fitted by nonlinear regression on simulated data.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Appendix (EDE: The Empirically Derived Estimator), p. 9"
+   "at": "Appendix (EDE: The Empirically Derived Estimator), p. 481 (PDF p. 9)"
   }
  ],
  "lean4-phylo-gene-tree/hu2011": [

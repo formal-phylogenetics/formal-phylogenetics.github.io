@@ -1591,14 +1591,14 @@
    "text": "Consider model trees (for example under the General Markov or Cavender-Farris model) whose minimum edge length $f$ and maximum edge length $g$ are fixed. A method is fast-converging if it recovers the true tree with high probability from sequences whose length is bounded by a polynomial in the number of taxa $n$; neighbor joining and other standard methods are proven to be exponentially converging, recovering the true tree from sequences whose length grows exponentially in $n$. Is neighbor joining, or any other standard method, fast-converging?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 1 (Introduction), PDF p. 2"
+   "at": "Section 1 (Introduction), p. 215 (PDF p. 2)"
   },
   {
    "id": "nakhleh2001-diameter.2",
    "text": "On random birth-death trees of bounded evolutionary diameter with a moderate deviation from ultrametricity, under the K2P+Gamma model, do fast-converging methods other than DCM-NJ+MP (such as DCM1-NJ) also give more accurate trees (lower Robinson-Foulds error) than neighbor joining, except at low diameters, with the advantage growing with the number of taxa and the rate of evolution?",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Section 5.5 (Results and Discussion), PDF p. 13"
+   "at": "Section 5.5 (Results and Discussion), p. 224 (PDF p. 11)"
   }
  ],
  "lean4-phylo-statistics/moret2002": [
@@ -15578,35 +15578,35 @@
    "text": "Does the distribution of coalescent histories identify the species tree and its coalescent and gene-flow parameters under the three-species coalescent with gene flow? The authors conjecture so and call for formally establishing conditions for this identifiability.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5.1, manuscript p. 32; Section 5.4 (Conclusions), p. 35"
+   "at": "Section 5.1 (Identifying the species tree from the gene tree topology distribution in the presence of gene flow), p. 190 (PDF p. 14); Section 5.4 (Conclusions), p. 191 (PDF p. 15)"
   },
   {
    "id": "tian2016.2",
    "text": "Overcome the numerical problems of the computation when the ratio tau/theta is large by more sophisticated methods for the matrix exponential and the numerical integrals.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 5.2 (Applying the method to empirical data), manuscript p. 33"
+   "at": "Section 5.2 (Applying the method to empirical data), p. 190 (PDF p. 14)"
   },
   {
    "id": "tian2016.3",
    "text": "Extend the model to an arbitrary number of species with gene flow between all sister-species pairs, making the growing computation tractable, for instance by a spectral decomposition of the rate matrices as in Andersen et al. (2014).",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 5.3 (Future directions), manuscript pp. 33-34; Section 5.4, p. 35"
+   "at": "Section 5.3 (Future directions), pp. 190-191 (PDF pp. 14-15); Section 5.4 (Conclusions), p. 191 (PDF p. 15)"
   },
   {
    "id": "tian2016.4",
    "text": "Extend the model to more than one sampled sequence per species, with an efficient method for computing the probability of each coalescent history.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 5.3 (Future directions), manuscript p. 34; Section 5.4, p. 35"
+   "at": "Section 5.3 (Future directions), p. 191 (PDF p. 15); Section 5.4 (Conclusions), p. 191 (PDF p. 15)"
   },
   {
    "id": "tian2016.5",
    "text": "Extend the model to gene flow occurring throughout the phylogeny, including between non-sister species, by introducing a rate matrix for the interval from the present to the first speciation.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 5.3 (Future directions), manuscript p. 34"
+   "at": "Section 5.3 (Future directions), p. 191 (PDF p. 15)"
   }
  ],
  "lean4-phylo-statistics/disanto2016": [
@@ -17620,14 +17620,14 @@
    "text": "How can the probability of a gene tree topology given the species phylogeny under the multispecies coalescent be computed exactly and efficiently, given that known exact algorithms do not scale beyond tens of genes or several species?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Abstract, manuscript p. 1; Section 5 (Conclusions), p. 20"
+   "at": "Abstract, p. 22 (PDF p. 1); Section 5 (Conclusions), p. 31 (PDF p. 10)"
   },
   {
    "id": "truszkowski2021.2",
    "text": "Use the paper's algorithmic techniques to obtain more efficient algorithms for computing the probabilities of gene tree topologies that are not concordant with the species tree.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 5 (Conclusions), manuscript p. 20"
+   "at": "Section 5 (Conclusions), p. 31 (PDF p. 10)"
   }
  ],
  "lean4-phylo-statistics/alimpiev2021": [
@@ -18115,28 +18115,28 @@
    "text": "Extend the exact site pattern probability calculations under the multispecies coalescent and Jukes-Cantor model to more than four taxa, with or without the molecular clock, by enumerating gene tree histories and the few integral forms they produce.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 6 (Conclusions and future work), p. 23"
+   "at": "Section 5 (Conclusions and future work), p. 9"
   },
   {
    "id": "richards2022-site.2",
    "text": "Use exact site pattern probabilities for 5 or 6 taxa to determine the pairwise statistical dependence between the triplets or quartets that assembly methods treat as independent, so as to improve point estimation and uncertainty quantification of species tree assembly.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 6 (Conclusions and future work), pp. 23-24"
+   "at": "Section 5 (Conclusions and future work), p. 9"
   },
   {
    "id": "richards2022-site.3",
    "text": "Develop an extension of the Lily-Q quartet inference procedure to the relaxed-clock case, given a distribution on the relative rates gamma or a means of estimating them.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 6 (Conclusions and future work), p. 24"
+   "at": "Section 5 (Conclusions and future work), p. 10"
   },
   {
    "id": "richards2022-site.4",
    "text": "Why do changes in the relative rates on internal branches (gamma_CD, gamma_BCD) produce a quadratic rather than linear response in some site pattern probabilities, such as delta_XXYZ and delta_YZXX?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 5 (Quantifying impact of varying γ on site pattern probabilities), p. 20"
+   "at": "Section 4 (Quantifying impact of varying γ on site pattern probabilities), p. 8"
   }
  ],
  "lean4-phylo-statistics/legried2023": [

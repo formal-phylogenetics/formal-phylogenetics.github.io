@@ -5783,6 +5783,50 @@
    "at": "Section 1 (Introduction), p. 51; Section 6 (Discussion), p. 60"
   }
  ],
+ "lean4-phylo-species-tree/naive-binning": [
+  {
+   "id": "naive-binning.1",
+   "text": "*BEAST is a Bayesian method that co-estimates the gene trees and the species tree from the sequence alignments of multiple loci under the multispecies coalescent. Is its point estimate of the species tree (for example, the maximum a posteriori tree) statistically consistent under the multispecies coalescent, that is, does it converge to the true species tree as the number of loci grows when gene trees differ from the species tree through incomplete lineage sorting?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Introduction, p. 2277 (PDF p. 1)"
+  },
+  {
+   "id": "naive-binning.2",
+   "text": "Concatenation estimates the species tree from the supermatrix formed by concatenating the alignments of all loci, as if all loci shared one tree (in this study, by maximum likelihood). Prove or disprove that concatenated analysis is statistically inconsistent under the multispecies coalescent: that there are species trees, with gene trees differing through incomplete lineage sorting, for which it does not converge to the true species tree as the number of loci grows.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Introduction, p. 2277 (PDF p. 1)"
+  },
+  {
+   "id": "naive-binning.3",
+   "text": "Naive binning partitions the genes at random into bins of equal size, concatenates the alignments of each bin into a supergene alignment, estimates a maximum likelihood tree on each supergene and gives these supergene trees to a species tree method. It improved summary methods on 11-taxon datasets but had no significant effect on the 17-taxon datasets with the highest level of incomplete lineage sorting (ILS), and it may harm accuracy when it puts genes with different histories into one bin. Determine the conditions under which naive binning improves or reduces the accuracy of species tree estimation, in particular whether it reduces accuracy when ILS is high and whether it helps only when concatenation is more accurate than coalescent-based methods.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, p. 2283 (PDF p. 7)"
+  },
+  {
+   "id": "naive-binning.4",
+   "text": "On 11- and 17-taxon datasets with at most 100 genes and poorly estimated gene trees, concatenated maximum likelihood (CA-ML) was more accurate than all the species tree methods that combine estimated gene trees, unlike in earlier simulations with a strong molecular clock, few taxa and many genes relative to the number of taxa. Determine which conditions favor CA-ML and which favor methods based on incomplete lineage sorting (ILS), and test in particular whether the number of genes is the critical factor, so that ILS-based methods become more accurate than concatenation once there are enough genes.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, pp. 2283-2284 (PDF pp. 7-8)"
+  },
+  {
+   "id": "naive-binning.5",
+   "text": "Naive binning puts genes into bins at random before concatenating each bin into a supergene and estimating supergene trees for a species tree method. Design binning techniques that use statistical estimates of whether a set of genes is likely to have a common tree, so that each bin contains only genes expected to share a history.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Conclusions and Future Work, p. 2284 (PDF p. 8)"
+  },
+  {
+   "id": "naive-binning.6",
+   "text": "Under the conditions studied (at least 11 taxa, at most 100 genes, low phylogenetic signal per gene alignment, gene tree discordance from incomplete lineage sorting), concatenation was more accurate than the summary methods tested and close to *BEAST. The authors conjecture that new species tree estimation techniques designed to handle markers with limited phylogenetic signal, using binning or other ways of working with poorly estimated gene trees, can outperform concatenation even under these conditions. Develop such techniques.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Conclusions and Future Work, p. 2284 (PDF p. 8)"
+  }
+ ],
  "lean4-phylo-species-tree/degiorgio2014": [
   {
    "id": "degiorgio2014.1",
@@ -5797,6 +5841,57 @@
    "kind": "experimental",
    "tag": "direction",
    "at": "Discussion (Maximum Likelihood Versus Bayesian Gene Trees), p. 78"
+  }
+ ],
+ "lean4-phylo-species-tree/binning": [
+  {
+   "id": "binning.1",
+   "text": "Coalescent-based summary methods (methods that estimate the species tree under the multispecies coalescent by combining estimated gene trees) lose accuracy on datasets where all gene sequence alignments are short. How are they affected when only some of the loci have low phylogenetic signal, as in genome-scale datasets that mix loci whose estimated gene trees have low bootstrap support with loci whose trees are well supported?",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Introductory section, p. 1250463-1 (PDF p. 2)"
+  },
+  {
+   "id": "binning.2",
+   "text": "Song et al. (2012) analyzed a mammalian dataset of 37 species and 447 loci with MP-EST and found tree shrews (Scandentia) sister to Primates with 99% bootstrap support. After removal of 21 loci with mislabeled sequences and two outlier loci, unbinned MP-EST gives this placement 64% support, and its tree differs from the published one in one relationship among low-support edges. Determine the cause of these differences.",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Results (Biological data sets, Mammalian), p. 1250463-6 (PDF p. 7)"
+  },
+  {
+   "id": "binning.3",
+   "text": "Is Scandentia (tree shrews) sister to Primates or to Glires (Rodentia and Lagomorpha)? On the mammalian dataset of Song et al. (2012) without its mislabeled and outlier loci, unbinned MP-EST places Scandentia sister to Primates, while MP-EST with statistical binning (80% support) and concatenation place it sister to Glires, against the conclusions of Janecka et al. (2007) and Boussau et al. (2013), which did not use coalescent-based methods.",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Results (Biological data sets, Mammalian), p. 1250463-6 (PDF p. 7)"
+  },
+  {
+   "id": "binning.4",
+   "text": "Statistical binning groups loci whose estimated gene trees have no conflicting branches with bootstrap support at or above a threshold, estimates a supergene tree on the concatenated alignment of each group, and gives the supergene trees to a coalescent-based summary method. It reduces the gene tree estimation error that comes from insufficient phylogenetic signal. Does it also reduce the gene tree and species tree estimation error that comes from alignment error or from misspecification of the model of sequence evolution?",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Discussion, p. 1250463-7 (PDF p. 8)"
+  },
+  {
+   "id": "binning.5",
+   "text": "Compare concatenation with coalescent-based species tree estimation (MP-EST, with and without statistical binning) under model conditions in which gene tree discord has sources other than incomplete lineage sorting: gene duplication and loss, incorrect orthology assessment, recombination, introgression, horizontal gene transfer and hybridization. The simulations of the study allowed incomplete lineage sorting only, a condition that favors MP-EST over concatenation.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, pp. 1250463-7 to 1250463-8 (PDF pp. 8-9)"
+  },
+  {
+   "id": "binning.6",
+   "text": "Statistical binning decides which loci can share a bin from maximum likelihood gene trees and their bootstrap support (two loci conflict if their trees have incompatible branches both with support at least a threshold $t$). Determine whether species tree estimation improves when the gene trees are estimated with Bayesian methods instead of maximum likelihood, or when combinability is decided by rigorous statistical tests instead of bootstrap support values, and whether the improvement justifies the substantially longer running time.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, p. 1250463-8 (PDF p. 9)"
+  },
+  {
+   "id": "binning.7",
+   "text": "Statistical binning colors the incompatibility graph of the loci (an edge joins two loci whose gene trees conflict at the support threshold) with color classes of nearly equal size, so that the supergene trees, one per bin, keep a distribution close to that of the gene trees. Design and evaluate a variant that forms bins without balancing their sizes and weights each supergene tree by the size of its bin in the coalescent-based summary method.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Discussion, p. 1250463-8 (PDF p. 9)"
   }
  ],
  "lean4-phylo-species-tree/astrid": [
@@ -5954,77 +6049,142 @@
    "text": "Under the GTR+MSC model (gene trees evolve within the species tree under the multispecies coalescent, and sequences evolve down each gene tree under the GTR model), do standard coalescent-based summary methods (methods such as ASTRAL, MP-EST and NJst that estimate the species tree by combining gene trees) converge to the true species tree as the number of loci grows, when each gene tree is estimated from sequences of bounded length?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Introduction, pp. 2-3"
+   "at": "Introduction, p. 3"
   },
   {
    "id": "weighted-binning.2",
    "text": "Weighted statistical binning (WSB) puts genes into bins of genes whose maximum likelihood gene trees have no conflicting branches with bootstrap support above a threshold $B$, estimates a supergene tree for each bin by a fully partitioned maximum likelihood analysis of the concatenated alignments, and gives each supergene tree to a coalescent-based summary method as many times as its bin has genes. WSB pipelines are statistically consistent under the GTR+MSC model, as are unbinned summary-method pipelines, when sequence lengths grow without bound. Is there a theoretical guarantee for WSB pipelines in the presence of gene tree estimation error (for example, with bounded sequence length per locus) that gives them an advantage over unbinned analyses with the same summary method?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Conclusions, p. 16"
+   "at": "Conclusions, p. 26"
   },
   {
    "id": "weighted-binning.3",
    "text": "Characterize the model conditions (level of incomplete lineage sorting, gene tree bootstrap support, number of species, setting of the bootstrap support threshold $B$) under which statistical binning, weighted or unweighted, improves the accuracy of species trees estimated by coalescent-based summary methods such as MP-EST and ASTRAL, and those under which it reduces their accuracy. Binning ranged from neutral to detrimental on 10-taxon datasets with very high ILS (average distance of 84% between true gene trees and the species tree) and low gene tree bootstrap support.",
    "kind": "experimental",
    "tag": "direction",
-   "at": "Conclusions, p. 17"
+   "at": "Conclusions, p. 27"
   },
   {
    "id": "weighted-binning.4",
    "text": "Evaluate statistical binning (weighted and unweighted) within coalescent-based summary-method pipelines under model conditions where gene tree estimation error comes from model misspecification, where gene tree discord has causes other than incomplete lineage sorting (gene duplication and loss, horizontal gene transfer), and on loci shorter than 100 bp, as may be needed to avoid intra-locus recombination.",
    "kind": "experimental",
    "tag": "direction",
-   "at": "Conclusions, p. 17"
+   "at": "Conclusions, p. 27"
   },
   {
    "id": "weighted-binning.5",
    "text": "Evaluate the impact of statistical binning (weighted and unweighted) on coalescent-based species tree estimation methods other than MP-EST, including ASTRAL on all datasets and on all criteria (gene tree distributions, species tree branch lengths and branch support, as well as species tree topology).",
    "kind": "experimental",
    "tag": "direction",
-   "at": "Conclusions, p. 17"
+   "at": "Conclusions, p. 27"
   },
   {
    "id": "weighted-binning.6",
    "text": "Evaluate statistical binning with MP-EST when the input gene trees are the best maximum likelihood (BestML) trees rather than multi-locus bootstrapping (MLBS) replicates, and test whether generating the distribution of gene trees with Bayesian MCMC methods (such as MrBayes) instead of MLBS gives more accurate species trees.",
    "kind": "experimental",
    "tag": "direction",
-   "at": "Conclusions, p. 17"
+   "at": "Conclusions, p. 27"
   },
   {
    "id": "weighted-binning.7",
    "text": "Develop more accurate gene tree estimation methods for use in coalescent-based summary-method pipelines; in particular, determine whether methods that co-estimate sequence alignments and gene trees (BAli-Phy, SATé, PASTA) give more accurate gene trees than two-step procedures (align, then compute the tree), and whether this improves the species trees estimated from them.",
    "kind": "experimental",
    "tag": "direction",
-   "at": "Conclusions, p. 17"
+   "at": "Conclusions, pp. 27-28"
   },
   {
    "id": "weighted-binning.8",
    "text": "When loci are restricted to ultra-short sequences (10 to 50 sites) to decrease the probability of intra-locus recombination, are methods that estimate the species tree directly from the sequence data more accurate than methods that combine estimated gene trees, whatever technique is used to estimate the gene trees?",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Conclusions, p. 17"
+   "at": "Conclusions, p. 28"
   },
   {
    "id": "weighted-binning.9",
    "text": "Concatenation (estimating the species tree from the concatenated alignment of all loci) is often more accurate than the best coalescent-based methods when incomplete lineage sorting (ILS) is low. Give a way to determine, for a given multi-locus biological dataset, whether its level of ILS is high enough that a coalescent-based analysis is needed.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Conclusions, p. 17"
+   "at": "Conclusions, p. 28"
   },
   {
    "id": "weighted-binning.10",
    "text": "Develop a coalescent-based species tree estimation method that is more accurate than concatenation under high levels of incomplete lineage sorting and as accurate as concatenation under low levels.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Conclusions, p. 17"
+   "at": "Conclusions, p. 28"
   },
   {
    "id": "weighted-binning.11",
    "text": "Do the very high levels of incomplete lineage sorting used in simulation studies of species tree estimation (average topological distance above 80% between true gene trees and the true species tree) occur in biological datasets, or are they extreme conditions unlikely to be observed in nature? Answering this requires accurate estimates of ILS levels in biological data.",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Conclusions, p. 17"
+   "at": "Conclusions, p. 28"
+  }
+ ],
+ "lean4-phylo-species-tree/mirarab2016": [
+  {
+   "id": "mirarab2016.1",
+   "text": "Matrix Representation with Parsimony (MRP) encodes each bipartition of each input tree as a binary character (0 and 1 for the two sides, ? for taxa missing from the tree) and returns a maximum parsimony tree of the resulting matrix. Used as a summary method on gene trees, is MRP statistically consistent under the multispecies coalescent model, that is, does it return the true species tree with probability tending to 1 as the number of true gene trees grows? Simulations (Wang and Degnan 2011) suggest that it is not.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Methods (Species Tree Methods Explored, MRP), p. 369 (PDF p. 4)"
+  },
+  {
+   "id": "mirarab2016.2",
+   "text": "Song et al. (2012) analyzed a mammalian dataset of 37 species and 447 genes with MP-EST and multilocus bootstrapping and found tree shrews sister to Primates with 99% support. After removal of 21 genes with mislabeled species and two outlier genes, MP-EST with multilocus bootstrapping (site-only or gene/site resampling) gives this relationship only 62% support. Determine the cause of this difference.",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Results (Biological Data set Results, Mammalian data set), p. 374 (PDF p. 9)"
+  },
+  {
+   "id": "mirarab2016.3",
+   "text": "Is the tree shrew (Scandentia, Tupaia belangeri) sister to Glires (Rodentia and Lagomorpha) or to Primates? On the mammalian dataset of Song et al. (2012) without its mislabeled and outlier genes, MRL (77% to 84% support), MP-EST on best maximum likelihood gene trees and concatenated maximum likelihood place it sister to Glires, while MP-EST with multilocus bootstrapping places it sister to Primates (62% support).",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Discussion, p. 375 (PDF p. 10)"
+  },
+  {
+   "id": "mirarab2016.4",
+   "text": "Concatenation using maximum likelihood (CA-ML) was run unpartitioned (one GTRGAMMA model for the whole supermatrix) in the comparison with summary methods (MP-EST, MRL, MRP, greedy consensus) under incomplete lineage sorting, on simulated genes that share the substitution matrix and gamma shape parameter but differ in branch lengths and topology. Would a partitioned analysis, with parameters estimated separately for each gene, improve the accuracy of concatenation and change its standing relative to the summary methods?",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Discussion, p. 375 (PDF p. 10)"
+  },
+  {
+   "id": "mirarab2016.5",
+   "text": "MP-EST estimates the species tree topology and branch lengths (in coalescent units) that best explain the distribution of rooted triplets in the estimated gene trees. Gene tree estimation error adds discordance, so MP-EST underestimates branch lengths (overestimating incomplete lineage sorting) and loses topological accuracy when gene tree error is high. Do other statistically consistent summary methods that use likelihood calculations under the multispecies coalescent to combine estimated gene trees have the same vulnerability to gene tree estimation error?",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Discussion, p. 378 (PDF p. 13)"
+  },
+  {
+   "id": "mirarab2016.6",
+   "text": "Determine whether screening genes and keeping only the most reliable gene trees (for example, those with the highest bootstrap support or phylogenetic signal) improves the species trees estimated by summary methods, and develop effective filtering methods. Screening can bias the analysis (the retained gene trees may no longer be drawn from the same distribution), the reliability of a gene tree is not always clear to measure, and filtering reduces the number of genes, which strongly affects accuracy.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, p. 378 (PDF p. 13)"
+  },
+  {
+   "id": "mirarab2016.7",
+   "text": "Compare summary methods (MP-EST, MRL, MRP, greedy consensus) and concatenated maximum likelihood for species tree estimation under incomplete lineage sorting on datasets with missing data (gene trees lacking some taxa) and on datasets whose gene trees cannot be rooted. MP-EST requires rooted gene trees and can be affected when missing data make the estimated gene trees hard to root correctly.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, p. 378 (PDF p. 13)"
+  },
+  {
+   "id": "mirarab2016.8",
+   "text": "How do MP-EST, MRL, the greedy consensus and concatenated maximum likelihood compare in species tree accuracy on datasets with substantially more species than the 37 studied? In particular, is MP-EST, which searches heuristically for a maximum pseudo-likelihood species tree, impaired on such datasets in running time and in its ability to find good solutions to its optimization criterion?",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, pp. 378-379 (PDF pp. 13-14)"
+  },
+  {
+   "id": "mirarab2016.9",
+   "text": "Compare coalescent-based summary methods (such as MP-EST) and concatenation when gene tree discordance comes partly from causes other than incomplete lineage sorting: gene duplication and loss, gene flow, horizontal gene transfer or hybridization.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, p. 379 (PDF p. 14)"
   }
  ],
  "lean4-phylo-species-tree/dasarathy2017": [
@@ -20313,6 +20473,22 @@
    "at": "Discussion, p. 836"
   }
  ],
+ "lean4-phylo-species-tree/willson2021": [
+  {
+   "id": "willson2021.1",
+   "text": "Methods that estimate species trees from multi-copy gene family trees or alignments include gene tree parsimony methods that minimize the number of duplications and losses (DupTree, iGTP, DynaDup), PHYLDOG and guenomu (which use probabilistic models of gene evolution), STAG and MulRF. Are any of these methods statistically consistent under models of gene duplication and loss (GDL), that is, do they converge to the true species tree as the number of gene families grows?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Introduction, p. 107 (PDF p. 2)"
+  },
+  {
+   "id": "willson2021.2",
+   "text": "ASTRAL-Pro estimates a species tree from multi-copy gene family trees after rooting each gene tree and tagging each of its internal nodes as a duplication or a speciation; it is statistically consistent under gene duplication and loss (GDL) when the rooting and tagging are correct. Is ASTRAL-Pro statistically consistent under GDL models without the assumption that its rooting and tagging of the input gene trees are correct?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Introduction, p. 107 (PDF p. 2)"
+  }
+ ],
  "lean4-phylo-species-tree/mai2022": [
   {
    "id": "mai2022.1",
@@ -22669,56 +22845,91 @@
    "text": "Coalescent-based summary methods (such as ASTRAL, ASTRID and MP-EST), which combine estimated gene trees into a species tree, are statistically consistent under the multi-species coalescent when given true gene trees. Do they remain statistically consistent when the input gene trees are estimated and so are not guaranteed to be accurate, for example when every locus has bounded sequence length?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Introduction, PDF p. 4"
+   "at": "Introduction (unheaded), p. 286 (PDF p. 2)"
   },
   {
    "id": "molloy2018.2",
    "text": "Do standard coalescent-based species tree estimation methods (such as ASTRAL, ASTRID and MP-EST) remain statistically consistent under the multi-species coalescent when genes are missing taxa, that is, when some species are absent from some of the input genes?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Introduction, PDF p. 4"
+   "at": "Introduction (unheaded), p. 286 (PDF p. 2)"
   },
   {
    "id": "molloy2018.3",
    "text": "Develop tools that accurately quantify the level of gene tree estimation error and the level of incomplete lineage sorting in empirical phylogenomic datasets. The common practice of reporting the average Robinson-Foulds distance between estimated gene trees and a reference or estimated species tree greatly overestimates the level of incomplete lineage sorting whenever gene tree estimation error is not low.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Conclusions, PDF p. 22; also the Introduction, PDF pp. 8-9"
+   "at": "Conclusions, Moving Forward, p. 299 (PDF p. 15)"
   },
   {
    "id": "molloy2018.4",
    "text": "Coalescent-based summary methods improve with additional genes even when those genes have high gene tree estimation error, under high levels of incomplete lineage sorting. Determine whether, given enough genes, such methods recover very accurate species trees under high incomplete lineage sorting and high gene tree estimation error, and whether the number of genes this requires is within what biological datasets can provide.",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Conclusions, PDF pp. 22-23"
+   "at": "bioRxiv preprint 10.1101/149120 (2017), Conclusions, PDF pp. 22-23"
   },
   {
    "id": "molloy2018.5",
    "text": "Can species trees with very short branches be reconstructed accurately in the presence of substantial incomplete lineage sorting (ILS), where accurate gene trees are unlikely and long recombination-free regions are unlikely to exist in deep phylogenies? Summary methods depend on gene trees, unpartitioned concatenation does not model gene tree heterogeneity, current site-based methods such as SVDquartets were less accurate than the alternatives, and current co-estimation methods are computationally intractable on large datasets; new species tree methods are needed for such datasets.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Conclusions, PDF pp. 23-24"
+   "at": "bioRxiv preprint 10.1101/149120 (2017), Conclusions, PDF pp. 23-24"
   },
   {
    "id": "molloy2018.6",
    "text": "Very short species tree branches produce both incomplete lineage sorting and high gene tree estimation error, conditions under which summary methods and concatenation can fail. Determine whether site-based methods, which infer the species tree directly from site patterns (such as SVDquartets), also fail to resolve very short branches.",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Conclusions, PDF p. 23"
+   "at": "bioRxiv preprint 10.1101/149120 (2017), Conclusions, PDF p. 23"
   },
   {
    "id": "molloy2018.7",
    "text": "Determine whether including faster evolving regions of the genome, rather than mainly highly conserved regions, improves species tree estimation at challenging nodes, where very short branches produce both incomplete lineage sorting and gene tree estimation error.",
    "kind": "experimental",
    "tag": "direction",
-   "at": "Conclusions, PDF p. 23"
+   "at": "bioRxiv preprint 10.1101/149120 (2017), Conclusions, PDF p. 23"
   },
   {
    "id": "molloy2018.8",
    "text": "Are the levels of incomplete lineage sorting (ILS) commonly encountered in biological datasets high enough to make traditional approaches, such as unpartitioned concatenation using maximum likelihood, inapplicable for species tree estimation?",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Conclusions, PDF p. 24"
+   "at": "bioRxiv preprint 10.1101/149120 (2017), Conclusions, PDF p. 24"
+  },
+  {
+   "id": "molloy2018.9",
+   "text": "Concatenation analysis using maximum likelihood (CA-ML), which estimates one tree from the concatenated alignment of all loci, is statistically inconsistent and can be positively misleading under the multispecies coalescent (MSC) model for some conditions with high incomplete lineage sorting. The conditions under which it is inconsistent are not restricted to the anomaly zone (where the most probable gene tree topology differs from the species tree), and it can be statistically consistent under some conditions inside the anomaly zone. Characterize the MSC model conditions under which CA-ML can be relied upon to give accurate species trees.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Introduction (unheaded), pp. 285-286 (PDF pp. 1-2)"
+  },
+  {
+   "id": "molloy2018.10",
+   "text": "Gene filtering based on gene tree estimation error (GTEE, the normalized Robinson-Foulds distance between an estimated gene tree and the true gene tree) removes the genes with the highest GTEE before species tree estimation. On simulated 26-species data sets it tended to reduce the accuracy of summary methods (ASTRAL-II, ASTRID, MP-EST) under high levels of incomplete lineage sorting (ILS), yet improved them when mean GTEE was above 80%, a condition with few replicates. Does filtering genes by GTEE improve summary methods under high ILS when GTEE is extremely high?",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Discussion, Effects of Gene Filtering (Filtering based on gene tree estimation error), p. 296 (PDF p. 12)"
+  },
+  {
+   "id": "molloy2018.11",
+   "text": "SVDquartets estimates the species tree from site patterns of the concatenated alignment, without estimating gene trees. In simulations it was more accurate than summary methods (ASTRAL-II, ASTRID, MP-EST) when gene tree estimation error was high, but not generally more accurate than concatenation analysis using maximum likelihood (CA-ML). Under which conditions (for example high to very high incomplete lineage sorting and very large numbers of loci) is SVDquartets more accurate than summary methods, CA-ML, or both?",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Conclusions, Method Selection, p. 298 (PDF p. 14)"
+  },
+  {
+   "id": "molloy2018.12",
+   "text": "Is phylogenomic species tree estimation more accurate when genes are chosen as a mixture aimed at resolving different parts of the tree (node-specific selection, with genes informative at different time scales) than when they are chosen for overall high phylogenetic signal, and is adding such genes a more promising direction than deleting (filtering) genes?",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Conclusions, Moving Forward, p. 299 (PDF p. 15)"
+  },
+  {
+   "id": "molloy2018.13",
+   "text": "Design species tree estimation methods that are highly accurate under high gene tree estimation error (GTEE), that is, when many loci have low phylogenetic signal, as with ultraconserved elements and other highly conserved markers. On the common kind of phylogenomic data set with low-signal markers and a low to moderate level of incomplete lineage sorting (species trees with a mixture of short and long branches), current coalescent-based methods do not exceed the accuracy of concatenation using maximum likelihood.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Conclusions, Moving Forward, p. 300 (PDF p. 16)"
   }
  ],
  "lean4-phylo-species-tree/gatesy2019": [
@@ -22727,7 +22938,7 @@
    "text": "Develop partitioned-support measures for distance-based coalescence methods and for network approaches that accommodate incomplete lineage sorting.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 4 (Conclusions), item 10, p. 22"
+   "at": "Section 4 (Conclusions), item 10, p. 20"
   },
   {
    "id": "gatesy2019.2",
@@ -22748,14 +22959,14 @@
    "text": "Scrutinize the sequence alignments underlying the deviant, high-PCS gene trees in these datasets to find the causes (long branches and misrooting, little informative variation, missing data, paralogy, other homology errors) of their topologies.",
    "kind": "experimental",
    "tag": "direction",
-   "at": "Section 3.2.1 (Sensitivity to removal of just a few gene trees from genome-scale datasets), p. 15"
+   "at": "Section 3.2.1 (Sensitivity to removal of just a few gene trees from genome-scale datasets), p. 13"
   },
   {
    "id": "gatesy2019.5",
    "text": "Apply PCS or analogous partitioned-support measures to further datasets with strong conflicts between methods, where the authors expect additional biases or defects of summary coalescence methods to be revealed.",
    "kind": "experimental",
    "tag": "direction",
-   "at": "Section 3.2.3, pp. 18–19"
+   "at": "Section 3.2.3 (Overweighting of outlier gene trees in MP-EST coalescence analyses), p. 18"
   }
  ],
  "lean4-phylo-species-tree/minh2020": [
@@ -24035,91 +24246,168 @@
    "text": "FastTree limits its maximum likelihood search to a polynomial number of NNI moves and so runs much faster than RAxML on large datasets, while RAxML consistently finds trees with better ML scores. Do these differences in ML score translate into meaningful differences in topological accuracy? Under which conditions is FastTree about as accurate as RAxML or other better ML heuristics, and under which is it substantially less accurate?",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Section 2.1 (Concatenation using maximum likelihood), p. 4"
+   "at": "arXiv preprint 1904.02600v2 (2019), Section 2.1 (Concatenation using maximum likelihood), p. 4"
   },
   {
    "id": "molloy2023.2",
    "text": "NJst and ASTRID both compute the average internode distance matrix of the input gene trees (entry $D[i,j]$ is the average, over the gene trees containing species $i$ and $j$, of their topological distance in the tree); NJst builds the species tree from it by neighbor joining, ASTRID by balanced minimum evolution (BME) in FastME. Under which conditions is one of the two more accurate than the other, and can other distance-based tree estimation methods applied to this matrix give more accurate species trees?",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Section 2.2.2 (ASTRID), p. 7; Appendix B (ASTRID), p. 18"
+   "at": "arXiv preprint 1904.02600v2 (2019), Section 2.2.2 (ASTRID), p. 7; Appendix B (ASTRID), p. 18"
   },
   {
    "id": "molloy2023.3",
    "text": "How does the species tree accuracy of ASTRID (balanced minimum evolution on the average internode distance matrix of the gene trees) compare with that of ASTRAL-III? Simulation studies found ASTRID competitive with ASTRAL-II, sometimes more and sometimes less accurate.",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Section 2.2.2 (ASTRID), p. 7"
+   "at": "arXiv preprint 1904.02600v2 (2019), Section 2.2.2 (ASTRID), p. 7"
   },
   {
    "id": "molloy2023.4",
    "text": "BBCA scales co-estimation methods such as *BEAST to many loci by partitioning the loci at random into bins, co-estimating gene trees within each bin, and combining the resulting gene trees with a summary method such as MP-EST or ASTRAL. Does a non-random assignment of loci to bins, for example one that reduces gene tree heterogeneity within bins, give more accurate species trees than random partitioning?",
    "kind": "experimental",
    "tag": "direction",
-   "at": "Section 3.1 (BBCA), p. 10; Appendix B (BBCA), p. 18"
+   "at": "Section 2.2.3.1 (BBCA: Scaling *BEAST to Large Numbers of Loci), p. 26 (PDF p. 9)"
   },
   {
    "id": "molloy2023.5",
    "text": "Constrained-INC is a Disjoint Tree Merger method: it combines trees on disjoint subsets of the taxa into a tree on the full taxon set, and it has been studied only for gene tree estimation under the GTR model. How accurate is constrained-INC within a divide-and-conquer pipeline for species tree estimation under incomplete lineage sorting, with species tree methods (such as ASTRAL, SVDquartets or concatenated maximum likelihood) computing the subset trees?",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Section 3.2 (Divide-and-conquer for analyzing large numbers of species), p. 12"
+   "at": "arXiv preprint 1904.02600v2 (2019), Section 3.2 (Divide-and-conquer for analyzing large numbers of species), p. 12"
   },
   {
    "id": "molloy2023.6",
    "text": "Parallel maximum likelihood codes for multi-locus datasets (RAxML with threads, vector extensions and MPI; ExaML on distributed memory) parallelize the likelihood computation across sites, but the search of tree space is effectively serial work, and ExaML adds communication between processes (a global reduction over $p$ processes takes $\\log_2 p$ steps) to every likelihood evaluation. By Amdahl's law this serial work bounds the parallel efficiency. Design parallel ML tree searches that reduce this serial work, so that concatenated analyses of many species and loci scale with the number of processors.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 4.1 (Maximum Likelihood on multi-locus datasets), p. 13"
+   "at": "Section 2.4.2.2 (ExaML), p. 32 (PDF p. 15)"
   },
   {
    "id": "molloy2023.7",
    "text": "With the same computational resources, is computing $k$ gene trees independently (for example with RAxML, in an embarrassingly parallel way) faster than computing one maximum likelihood tree on the concatenated alignment of the $k$ loci (for example with ExaML, which needs communication between processes)? The authors predict it is, because communication is costly, per-locus analyses may have better memory locality, and the tree search may converge more slowly on a concatenated alignment whose loci support different trees.",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Section 4.1 (Concatenation versus gene tree estimation followed by summary methods), p. 14"
+   "at": "Section 2.4.2.4 (Concatenation versus Summary Methods), p. 33 (PDF p. 16)"
   },
   {
    "id": "molloy2023.8",
    "text": "Improve the algorithmic design of Disjoint Tree Merger (DTM) methods (NJMerge, TreeMerge, constrained-INC), which merge trees on disjoint subsets of the species into one tree using auxiliary information such as a distance matrix, and of the divide-and-conquer species tree pipelines that use them (how the species set is divided into disjoint subsets and how the subset trees are computed), in accuracy, running time and scalability to large datasets.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 6 (Future Directions), p. 16"
+   "at": "Section 2.7 (Summary, Challenges, and Future Directions), p. 39 (PDF p. 22)"
   },
   {
    "id": "molloy2023.9",
    "text": "How should branch support be estimated for species trees on ultra-large numbers of species? When gene trees are available, ASTRAL can compute local posterior probabilities for the branches of a given species tree; bootstrapping is more expensive and may be less accurate. Develop and evaluate branch support estimation that is accurate and computationally feasible at this scale.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 6 (Future Directions), p. 16"
+   "at": "Section 2.7 (Summary, Challenges, and Future Directions), p. 40 (PDF p. 23); also Section 2.2.5 (Evaluation of Branch Support in Species Trees), p. 28 (PDF p. 11)"
   },
   {
    "id": "molloy2023.10",
    "text": "Are the leading multi-locus species tree estimation methods (such as ASTRAL, ASTRID, SVDquartets and concatenated maximum likelihood) robust to missing data, that is, to gene trees that lack some species, on datasets with large numbers of species, where missing data are expected to be more frequent?",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Section 6 (Future Directions), p. 16"
+   "at": "Section 2.7 (Summary, Challenges, and Future Directions), p. 39 (PDF p. 22)"
   },
   {
    "id": "molloy2023.11",
    "text": "Develop methods that improve the accuracy of gene trees estimated in a multi-locus setting, since gene tree estimation error reduces the accuracy of species trees computed by summary methods. Statistical binning and weighted statistical binning are attempts in this direction.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 6 (Future Directions), p. 16"
+   "at": "Section 2.7 (Summary, Challenges, and Future Directions), p. 40 (PDF p. 23)"
   },
   {
    "id": "molloy2023.12",
    "text": "Develop methods that co-estimate gene trees and the species tree under the multispecies coalescent (as *BEAST and StarBEAST2 do by Bayesian MCMC) and scale to large and ultra-large numbers of species; current co-estimation methods are limited to about 50 species.",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Future Directions), p. 16"
+   "at": "Section 2.7 (Summary, Challenges, and Future Directions), p. 40 (PDF p. 23); also Section 2.2.3 (Coestimation Methods), p. 25 (PDF p. 8)"
   },
   {
    "id": "molloy2023.13",
    "text": "Scale species tree estimation under gene duplication and loss, which is computationally intensive (for example Phyldog), to large datasets by running it within divide-and-conquer strategies, such as pipelines that estimate trees on disjoint subsets of the species and merge them with a Disjoint Tree Merger method.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 6 (Future Directions), p. 16"
+   "at": "arXiv preprint 1904.02600v2 (2019), Section 6 (Future Directions), p. 16"
+  },
+  {
+   "id": "molloy2023.14",
+   "text": "The SVDQuartets pipeline computes a quartet tree for every set of four species directly from site patterns and then combines the quartet trees with a quartet amalgamation method. Computing all $O(n^4)$ quartet trees is burdensome for many species $n$, and PAUP* instead samples quartets at random, which may reduce accuracy. Develop quartet sampling approaches that let the SVDQuartets pipeline scale to large numbers of species while keeping the accuracy obtained with all quartets.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 2.2.4.1 (SVDQuartets), p. 27 (PDF p. 10); also Section 2.6.2 (Empirical Performance), p. 38 (PDF p. 21)"
+  },
+  {
+   "id": "molloy2023.15",
+   "text": "SVDquest runs SVDQuartets on every set of four species and then uses the dynamic programming of ASTRAL to find the species tree agreeing with the most quartet trees among the trees whose bipartitions lie in a constraint set $X$, built from estimated gene trees. How can SVDquest be applied to SNP data (each SNP treated as a locus with one site), where gene trees cannot be estimated to build $X$, and how accurate is it there? It has not been tested on SNP data.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 2.2.4.2 (SVDquest: Improving the Search Strategy for SVDQuartets), p. 28 (PDF p. 11)"
+  },
+  {
+   "id": "molloy2023.16",
+   "text": "Several methods estimate species trees from gene family trees (gene trees with several leaves per species) under gene duplication and loss (GDL), without knowledge of orthology. ASTRAL-multi is statistically consistent under a standard stochastic GDL model. Other methods give better accuracy and scalability but are not proven consistent under such a model: FastMulRFS is proven consistent only under duplication-only or loss-only models, ASTRAL-Pro and ASTRAL-DISCO only when every gene family tree is correctly rooted and tagged, and ASTRID-DISCO has no proof. Are these more accurate methods statistically consistent under a stochastic model of GDL?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 2.3 (Species Tree Estimation under GDL), p. 30 (PDF p. 13)"
+  },
+  {
+   "id": "molloy2023.17",
+   "text": "Guide tree merger (GTM) is a disjoint tree merger method: it combines constraint trees on pairwise disjoint subsets of the species only by adding edges between them (no blending), choosing the additions that minimize the Robinson-Foulds distance to a guide tree. In divide-and-conquer species tree pipelines on simulated data with 1000 species and 1000 loci under incomplete lineage sorting, GTM gave accuracy similar to NJMerge and TreeMerge. Does GTM keep an accuracy comparable to the other disjoint tree merger methods under other model conditions?",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Section 2.5.2 (Divide-and-Conquer Using Disjoint Tree Merger Methods), p. 36 (PDF p. 19)"
+  },
+  {
+   "id": "molloy2023.18",
+   "text": "When gene tree heterogeneity is due to incomplete lineage sorting and every locus has a bounded number of sites, standard summary methods and concatenation analyses using maximum likelihood can be statistically inconsistent and even positively misleading as the number of loci grows, while site-based methods such as SVDQuartets are statistically consistent in this strong sense. Do similar results hold when gene tree heterogeneity is due to gene duplication and loss?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 2.6.1 (Statistical Consistency), p. 37 (PDF p. 20)"
+  },
+  {
+   "id": "molloy2023.19",
+   "text": "Find a species tree estimation method that is statistically consistent when gene tree heterogeneity arises from several biological processes at once (incomplete lineage sorting, gene duplication and loss, horizontal gene transfer, gene flow). No method has been established to be, and many methods may be provably inconsistent or positively misleading under such conditions.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 2.6.1 (Statistical Consistency), p. 37 (PDF p. 20)"
+  },
+  {
+   "id": "molloy2023.20",
+   "text": "How do species tree estimation methods compare in accuracy when gene tree discord has several sources at once (incomplete lineage sorting together with horizontal gene transfer, gene flow, or gene duplication and loss)? In particular, is ASTRAL robust to a variety of causes of gene tree discord, as the few studies so far (comparing it with Quartets MaxCut, NJst, ASTRID, concatenation, PhyloNet, and methods on gene family trees) suggest?",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Section 2.6.2 (Empirical Performance), p. 39 (PDF p. 22)"
+  },
+  {
+   "id": "molloy2023.21",
+   "text": "Evaluate site-based species tree methods, which infer the species tree directly from site patterns without estimating gene trees (such as SVDQuartets), on large multilocus data sets, as alternatives to summary methods, whose accuracy suffers from gene tree estimation error.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 2.7 (Summary, Challenges, and Future Directions), p. 40 (PDF p. 23)"
+  },
+  {
+   "id": "molloy2023.22",
+   "text": "Develop scalable methods for estimating phylogenetic networks from multilocus data, needed to model hybrid speciation and horizontal gene transfer. Network estimation is far more computationally intensive than species tree estimation, and the disjoint tree merger divide-and-conquer approaches for species trees do not apply to it directly.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 2.7 (Summary, Challenges, and Future Directions), p. 40 (PDF p. 23)"
+  },
+  {
+   "id": "molloy2023.23",
+   "text": "Are PoMo and revPoMo, maximum likelihood methods that model polymorphism within populations, statistically consistent estimators of the species tree under the multispecies coalescent?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 2.7 (Summary, Challenges, and Future Directions), p. 41 (PDF p. 24)"
+  },
+  {
+   "id": "molloy2023.24",
+   "text": "Is guenomu, a Bayesian supertree method designed to address multiple sources of gene tree heterogeneity, a statistically consistent estimator of the species tree?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 2.7 (Summary, Challenges, and Future Directions), p. 41 (PDF p. 24)"
   }
  ],
  "lean4-phylo-species-tree/tabatabaee2026": [
@@ -25212,56 +25500,63 @@
    "text": "The Strict Consensus Merger (SCM) merges subtrees two at a time; on decompositions obtained from triangulated graphs (DCM1, DCM2) the order of the mergers can be automated and has performance guarantees. Establish a reliable use of SCM as a supertree method for arbitrary collections of subtrees, such as those from random decompositions, in particular a rule for ordering the pairwise mergers, which can strongly affect the resulting supertree.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 4.3 (DCM vs. Random Decompositions), p. 17"
+   "at": "Section 2.5 (Supertree methods studied), p. 312 (PDF p. 12)"
   },
   {
    "id": "roshan2004.2",
    "text": "A divide-and-conquer method for maximum parsimony (MP) decomposes the taxa into overlapping subsets, builds a tree on each subset with a heuristic MP search (the base method), merges the subtrees into a supertree (by MRP or the Strict Consensus Merger, SCM), and refines the merged tree into a binary tree (the Optimal Tree Refinement, OTR, phase). Confirm by simulation, where the true tree is known, the findings this study obtained on biological datasets from MP scores (DCM2 decompositions beat random ones, SCM merges faster and better than MRP, divide-and-conquer competes with global heuristics such as the parsimony ratchet), and detect subtler effects.",
    "kind": "experimental",
    "tag": "direction",
-   "at": "Section 6 (Summary and Conclusions), p. 23"
+   "at": "Section 6 (Summary and conclusions), p. 325 (PDF p. 25)"
   },
   {
    "id": "roshan2004.3",
    "text": "A divide-and-conquer method for maximum parsimony (MP) decomposes the taxa into overlapping subsets, builds a tree on each subset with a heuristic MP search (the base method), merges the subtrees into a supertree (by MRP or the Strict Consensus Merger, SCM), and refines the merged tree into a binary tree (the Optimal Tree Refinement, OTR, phase). The DCM2 decomposition (based on a triangulated threshold graph) helps only when it splits the dataset into much smaller subproblems with good overlap, which fails on some datasets such as the 500-taxon rbcL dataset. How should such datasets best be decomposed?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Summary and Conclusions), p. 23"
+   "at": "Section 6 (Summary and conclusions), p. 325 (PDF p. 25)"
   },
   {
    "id": "roshan2004.4",
    "text": "A divide-and-conquer method for maximum parsimony (MP) decomposes the taxa into overlapping subsets, builds a tree on each subset with a heuristic MP search (the base method), merges the subtrees into a supertree (by MRP or the Strict Consensus Merger, SCM), and refines the merged tree into a binary tree (the Optimal Tree Refinement, OTR, phase). How long should the base method be allowed to run on each subproblem to obtain the best final tree for the total running time?",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Section 6 (Summary and Conclusions), p. 23"
+   "at": "Section 6 (Summary and conclusions), p. 325 (PDF p. 25)"
   },
   {
    "id": "roshan2004.5",
    "text": "A divide-and-conquer method for maximum parsimony (MP) decomposes the taxa into overlapping subsets, builds a tree on each subset with a heuristic MP search (the base method), merges the subtrees into a supertree (by MRP or the Strict Consensus Merger, SCM), and refines the merged tree into a binary tree (the Optimal Tree Refinement, OTR, phase). How much does the OTR phase (the refinement of the merged supertree into a binary tree) contribute to the running time and to the MP score of the final tree?",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Section 6 (Summary and Conclusions), p. 23"
+   "at": "Section 6 (Summary and conclusions), p. 325 (PDF p. 25)"
   },
   {
    "id": "roshan2004.6",
    "text": "A divide-and-conquer method for maximum parsimony (MP) decomposes the taxa into overlapping subsets, builds a tree on each subset with a heuristic MP search (the base method), merges the subtrees into a supertree (by MRP or the Strict Consensus Merger, SCM), and refines the merged tree into a binary tree (the Optimal Tree Refinement, OTR, phase). DCM-SCM variants produce good trees quickly and can be used as starting trees for global heuristic searches such as the parsimony ratchet. How should divide-and-conquer methods and global heuristic searches best be combined?",
    "kind": "theoretical",
    "tag": "problem",
-   "at": "Section 6 (Summary and Conclusions), p. 23"
+   "at": "Section 6 (Summary and conclusions), p. 325 (PDF p. 25); Section 5.4 (Using DCM2-Ratchet for initialization), p. 323 (PDF p. 23)"
   },
   {
    "id": "roshan2004.7",
    "text": "Study divide-and-conquer methods, in particular the Disk-Covering Methods (DCMs) with Strict Consensus Merger or MRP merging, used with maximum likelihood instead of maximum parsimony as the base method and criterion: their effect on running time and on the likelihood scores and accuracy of the resulting trees.",
    "kind": "experimental",
    "tag": "direction",
-   "at": "Section 6 (Summary and Conclusions), p. 23"
+   "at": "Section 6 (Summary and conclusions), p. 325 (PDF p. 25)"
   },
   {
    "id": "roshan2004.8",
    "text": "Evaluate supertree methods at large scale in their traditional use, combining source trees whose taxon sets are fixed by how the data were gathered (for example with significant data missing for many taxa) rather than chosen by a decomposition method such as DCM, as in the reconstruction of very large trees such as the Tree of Life.",
    "kind": "experimental",
    "tag": "direction",
-   "at": "Section 6 (Summary and Conclusions), pp. 23-24"
+   "at": "Section 6 (Summary and conclusions), p. 325 (PDF p. 25)"
+  },
+  {
+   "id": "roshan2004.9",
+   "text": "Conjecture: in phylogeny reconstruction under maximum parsimony (MP) or maximum likelihood (ML), large decreases in the MP score (or large increases in the ML score) of a tree translate into higher topological accuracy with respect to the true tree, but small changes in these scores around near-optimal values have a nearly random effect on topological accuracy. Testing it needs a simulation study in which the true trees are known. If it holds, heuristic searches gain nothing from days of extra computation to improve a score by 0.01%, and early termination tests should be devised.",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Section 6 (Summary and conclusions), p. 325 (PDF p. 25)"
   }
  ],
  "lean4-phylo-species-tree/chen2006-minimumflip": [
@@ -26608,14 +26903,14 @@
    "text": "Which taxon sampling strategies for the source trees of a supertree analysis are optimal? Poor taxon sampling in the source trees, in particular random sampling of taxa, leaves the strict consensus merger (SCM) tree computed by SuperFine poorly resolved, which affects both the accuracy of the supertree and the running time of its polytomy refinement. Determine the sampling strategies that give accurate supertrees for large phylogenies such as the Tree of Life.",
    "kind": "experimental",
    "tag": "problem",
-   "at": "Section 4 (Results), PDF p. 6"
+   "at": "Section 4 (Results), p. 1366 (PDF p. 6)"
   },
   {
    "id": "neves2012.2",
    "text": "SuperFine refines each polytomy of its strict consensus merger (SCM) tree by running an MRP (matrix representation with parsimony) heuristic on the source trees restricted to that polytomy. Refining the polytomies in parallel gives little speed-up on biological datasets where one large polytomy takes 88% to 99% of the refinement time. Parallelize the refinement of an individual polytomy, so that SuperFine's speed-up is not bounded by its largest polytomy.",
    "kind": "theoretical",
    "tag": "direction",
-   "at": "Section 4 (Results), PDF p. 6"
+   "at": "Section 4 (Results), p. 1366 (PDF p. 6)"
   }
  ],
  "lean4-phylo-species-tree/mrl": [

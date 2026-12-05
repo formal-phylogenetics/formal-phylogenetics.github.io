@@ -1165,6 +1165,36 @@
    ]
   }
  ],
+ "lean4-phylo-combinatorics/kannan1995": [
+  {
+   "id": "kannan1995.1",
+   "text": "A TOM (total order model) experiment on three species $i, j, k$ returns the total order, with equalities or strict inequalities indicated, of the three pairwise path distances $d(i,j)$, $d(j,k)$, $d(i,k)$ in an unknown tree. An unweighted tree without nodes of degree two (unit edge weights) can be constructed from TOM experiments in $O(n^3)$ time on $n$ species, which is optimal when the tree must be checked against all $\\Omega(n^3)$ experiments. Under the promise that a tree realizing the experiments exists, so that no such check is needed, is there an algorithm that constructs the tree in $o(n^3)$ time?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 3.3 (Implementation and running time), p. 516 (PDF p. 6)"
+  },
+  {
+   "id": "kannan1995.2",
+   "text": "Tree reconstruction from partial orders on the pairwise distances (from TOM experiments, which totally order the three distances among three species, or POM experiments, which return the minimum ones) generalizes reconstruction from a distance matrix, since order information can be read off the distances. Incorporate a tolerance into this order information: from an $n \\times n$ distance matrix, take $d(i,j)$ to be less than $d(k,l)$ only when $d(k,l) - d(i,j) > B$ for a tolerance parameter $B$, and reconstruct trees from the resulting partial order.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5 (Conclusions and open problems), p. 518 (PDF p. 8)"
+  },
+  {
+   "id": "kannan1995.3",
+   "text": "A TOM experiment on three species $i, j, k$ returns the total order (with equalities indicated) of the pairwise path distances $d(i,j)$, $d(j,k)$, $d(i,k)$ in a tree, and a POM experiment returns the pairs of minimum distance. Given a set $\\mathcal{E}$ of TOM or POM experiments, find a maximum-cardinality subset of $\\mathcal{E}$ that is consistent with some tree. Since deciding whether a set of TOM or POM experiments is consistent with a tree is NP-complete, for weighted trees and for unweighted trees without nodes of degree two, this optimization problem is NP-hard.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5 (Conclusions and open problems), p. 519 (PDF p. 9)"
+  },
+  {
+   "id": "kannan1995.4",
+   "text": "A TOM (total order model) experiment on three species $i, j, k$ returns the total order, with equalities or strict inequalities indicated, of the pairwise path distances $d(i,j)$, $d(j,k)$, $d(i,k)$ in an unknown edge-weighted tree; a POM (partial order model) experiment returns only the pairs of minimum distance among the three. Unweighted binary trees can be constructed in $O(n^3)$ time from TOM experiments and in $O(n^4)$ time from POM experiments, when the experiments can be performed on demand. Are there polynomial-time algorithms that reconstruct edge-weighted trees in the TOM and POM models?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5 (Conclusions and open problems), p. 519 (PDF p. 9)"
+  }
+ ],
  "lean4-phylo-combinatorics/phillips1996": [
   {
    "id": "phillips1996.1",
@@ -1207,6 +1237,38 @@
    "kind": "theoretical",
    "tag": "problem",
    "at": "Section 9 (Summary), p. 334 (PDF p. 24)"
+  }
+ ],
+ "lean4-phylo-combinatorics/kannan1996": [
+  {
+   "id": "kannan1996.1",
+   "text": "An experiment on three species $a, b, c$ returns the rooted topology of the evolutionary tree on them: either $((a,b),c)$, when $a$ and $b$ have a more recent common ancestor than the other pairs, or $(a,b,c)$, when all three pairs have the same least common ancestor. Given the outcomes of $k$ experiments on $n$ species, decide, without performing further experiments, whether some rooted evolutionary tree is consistent with all of them. Aho, Sagiv, Szymanski and Ullman gave an $O(kn)$ algorithm, Henzinger, King and Warnow a deterministic $\\min\\{O(kn^{1/2}), O(k + n^2 \\log n)\\}$ algorithm and a randomized $O(k \\log^3 n)$ algorithm, and the only known lower bound is the trivial one of $n$. What is the complexity of this consistency problem?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 8 (Conclusions and open problems), p. 49 (PDF p. 24)"
+  },
+  {
+   "id": "kannan1996.2",
+   "text": "An experiment on three species $a, b, c$ returns the rooted topology of the evolutionary tree on them, $((a,b),c)$ or $(a,b,c)$. Given the outcomes of a set of experiments on $n$ species, determine the number of rooted binary trees consistent with them. Deciding consistency is the analogue of deciding whether a set of ordering relations defines a partial order, and counting the consistent trees is the analogue of counting the total orders compatible with the relations; the authors expect it to be at least as hard as that question for partial orders.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 8 (Conclusions and open problems), p. 49 (PDF p. 24)"
+  },
+  {
+   "id": "kannan1996.3",
+   "text": "An experiment on three species $a, b, c$ returns the rooted topology of the evolutionary tree on them, $((a,b),c)$ or $(a,b,c)$. A rooted binary tree on $n$ species can be determined with $O(n \\log n)$ experiments from scratch, which is optimal. Given the outcomes of a set of experiments already performed, how many additional experiments are needed to determine a unique rooted binary tree? This is the analogue of sorting a partially ordered set in the comparison tree model.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 8 (Conclusions and open problems), p. 49 (PDF p. 24)"
+  }
+ ],
+ "lean4-phylo-combinatorics/kannan1998": [
+  {
+   "id": "kannan1998.1",
+   "text": "For a profile of rooted trees on a species set $S$, each tree induces on every triple $\\{a,b,c\\}$ one of the resolved topologies $((a,b),c)$, $((a,c),b)$, $((b,c),a)$ or the unresolved $(a,b,c)$. A local consensus rule $f$ maps the multiset of topologies the profile induces on a triple to one of these four topologies or to no constraint, and an $f$-local consensus tree is a rooted tree on $S$ whose restriction to every constrained triple is the prescribed topology. A rule is natural if it is conservative: it never imposes a resolution that a tree of the profile contradicts. For two trees, the paper studies the total rules OLC (a triple is resolved as $((a,b),c)$ exactly when one tree resolves it so and the other resolves it the same way or leaves it unresolved) and PLC (a triple is resolved exactly when both trees resolve it the same way), and the relaxed optimization versions RV-I, RV-II and RV-III, which require some constraints and satisfy a maximal set of the others. Study other natural local consensus rules and other relaxed versions: when their consensus trees exist, and how fast they can be constructed and verified.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 4 (Specific total local consensus rules), p. 1700 (PDF p. 6), and Section 5.1 (Optimization problems: Introduction), p. 1715 (PDF p. 21)"
   }
  ],
  "lean4-phylo-combinatorics/warnow1999": [
@@ -8371,6 +8433,73 @@
      }
     }
    ]
+  }
+ ],
+ "lean4-phylo-combinatorics/goldberg1996": [
+  {
+   "id": "goldberg1996.1",
+   "text": "Let $S$ be a set of $n$ species and $c_1, \\dots, c_k$ characters, where $c_j$ maps $S$ to a set $R_{c_j}$ of states. A phylogeny for the input is a tree whose nodes are labeled by vectors in $R_{c_1} \\times \\dots \\times R_{c_k}$ so that every species of $S$ labels some node; it is an $\\ell$-phylogeny if, for every character $c_j$ and every state $i$, the nodes in state $i$ of $c_j$ induce at most $\\ell$ connected components (a 1-phylogeny is a perfect phylogeny). Deciding whether an $\\ell$-phylogeny exists is NP-hard for every fixed $\\ell \\ge 1$; perfect phylogeny is solvable in polynomial time when $k$ is fixed, and for $k = 2$ the phylogenetic number (the least $\\ell$ for which an $\\ell$-phylogeny exists) can be computed in $O(n^2)$ time. For fixed $\\ell > 1$ and a fixed number $k > 2$ of characters, can an $\\ell$-phylogeny be found in polynomial time?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 1.1 (Summary of results and outline of paper), p. 115 (PDF p. 5), and Section 7 (Conclusions), p. 135 (PDF p. 25)"
+  },
+  {
+   "id": "goldberg1996.2",
+   "text": "Let $S$ be a set of $n$ species and $c_1, \\dots, c_k$ characters, where $c_j$ maps $S$ to a set $R_{c_j}$ of states and $r = \\max_j |R_{c_j}|$. A phylogeny for the input is a tree whose nodes are labeled by vectors in $R_{c_1} \\times \\dots \\times R_{c_k}$ so that every species of $S$ labels some node; it is an $\\ell$-phylogeny if, for every character $c_j$ and every state $i$, the nodes in state $i$ of $c_j$ induce at most $\\ell$ connected components (a 1-phylogeny is a perfect phylogeny). Perfect phylogeny is solvable in polynomial time when $r$ is fixed; when the tree topology with its leaf labels is given, the least such $\\ell$ can be computed in polynomial time for fixed $r$; and when every node must be labeled by a species of $S$ (the restricted problem), deciding whether an $\\ell$-phylogeny exists is NP-hard for fixed $r \\ge 2$ and fixed $\\ell \\ge 3$. When the number $r$ of states per character is a constant, can an $\\ell$-phylogeny (with no restriction on the labels of internal nodes or on the topology) be found in polynomial time?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 7 (Conclusions), p. 135 (PDF p. 25)"
+  },
+  {
+   "id": "goldberg1996.3",
+   "text": "Let $S$ be a set of species and $c_1, \\dots, c_k$ characters with at most $r$ states each. A phylogeny for the input is a tree whose nodes are labeled by vectors of character states so that every species of $S$ labels some node; it is an $(\\ell_1, \\dots, \\ell_r)$-phylogeny if, for every character $c_j$ and every $i$, the nodes in the $i$th state of $c_j$ induce at most $\\ell_i$ connected components. For binary characters ($r = 2$), a $(1,1)$-phylogeny (a perfect phylogeny) can be found in polynomial time, while deciding whether a $(2,3)$-phylogeny exists is NP-complete when every node must be labeled by a species of $S$. For $r = 2$, can it be decided in polynomial time whether an input has a $(1,2)$-phylogeny, or a $(2,2)$-phylogeny?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 7 (Conclusions), p. 135 (PDF p. 25)"
+  },
+  {
+   "id": "goldberg1996.4",
+   "text": "For species described by characters $c_1, \\dots, c_k$, an $\\ell$-phylogeny is a tree whose nodes are labeled by vectors of character states, every species labeling some node, in which, for every character and every state, the nodes in that state induce at most $\\ell$ connected components; the phylogenetic number of a phylogeny is the least such $\\ell$. How can phylogenies be generated at random subject to constraints on their phylogenetic number?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 7 (Conclusions), p. 135 (PDF p. 25)"
+  },
+  {
+   "id": "goldberg1996.5",
+   "text": "Let $S$ be a set of species and $c_1, \\dots, c_k$ characters with at most $r$ states each. A phylogeny for the input is a tree whose nodes are labeled by vectors of character states so that every species of $S$ labels some node; it is an $\\ell$-phylogeny if, for every character and every state, the nodes in that state induce at most $\\ell$ connected components (a 1-phylogeny is a perfect phylogeny). Deciding whether an $\\ell$-phylogeny exists is NP-hard for every fixed $\\ell$. Find approximation algorithms for the NP-complete versions of this problem; in particular, when the input is known to have a perfect phylogeny, for which $\\ell$, possibly a function of $k$ and $r$, can an $\\ell$-phylogeny be found in polynomial time?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 7 (Conclusions), pp. 135-136 (PDF pp. 25-26)"
+  }
+ ],
+ "lean4-phylo-combinatorics/bonet1998": [
+  {
+   "id": "bonet1998.1",
+   "text": "Some fast tree reconstruction methods often return a contraction of the true tree, that is, a tree obtained from it by contracting edges. Consider a two-phase reconstruction: first obtain such a contraction, then solve the Optimal Tree Refinement problem on it (find the refinement of the given leaf-labelled tree that is optimal under a criterion such as maximum parsimony or maximum compatibility). Does this two-phase process recover more accurate tree topologies than existing methods?",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Section 5 (Discussion and conclusion), p. 405 (PDF p. 15)"
+  },
+  {
+   "id": "bonet1998.2",
+   "text": "OTR-parsimony and OTR-compatibility ask, given a tree $T$ leaf-labelled by $n$ species described by $k$ characters with at most $r$ states, for a refinement of $T$ with minimum parsimony score, respectively with the largest number of compatible characters. Both are NP-hard in general, and their exact algorithms take time exponential in the maximum degree $d$ of $T$ (for example $O(n k r^{k(d+1)+1} d f(d))$ for OTR-parsimony and $O(f(d)\\,nk)$ for OTR-compatibility of binary characters, where $f(d)$ counts the rooted binary trees on $d$ nodes). Are these exact algorithms fast enough to be useful in practice when the tree obtained in the first phase of a two-phase reconstruction (a contraction of the true tree returned by a fast method) has low vertex degree?",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Section 5 (Discussion and conclusion), p. 405 (PDF p. 15)"
+  },
+  {
+   "id": "bonet1998.3",
+   "text": "Study the Optimal Tree Refinement problem for maximum likelihood: given a tree leaf-labelled by the species' sequences (typically a contraction of the true tree, returned by a fast method), find the refinement of it with the highest likelihood score, and determine the complexity of this problem and algorithms for it, as is done for maximum parsimony and maximum compatibility.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5 (Discussion and conclusion), p. 405 (PDF p. 15)"
+  },
+  {
+   "id": "bonet1998.4",
+   "text": "The Optimal Tree Refinement (OTR) problems ask, given a tree leaf-labelled by species described by characters, for the refinement of the tree that is optimal under a criterion such as maximum parsimony or maximum compatibility; they are NP-hard in general, and the exact algorithms take time exponential in the maximum degree of the tree. Develop and study heuristics for solving OTR problems.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5 (Discussion and conclusion), p. 405 (PDF p. 15)"
   }
  ],
  "lean4-phylo-combinatorics/bodlaender2000": [

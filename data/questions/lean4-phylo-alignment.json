@@ -18646,6 +18646,15 @@
    ]
   }
  ],
+ "lean4-phylo-alignment/gusfield1994": [
+  {
+   "id": "gusfield1994.1",
+   "text": "In parametric alignment of two sequences of lengths $n \\le m$ with pair-dependent weights and penalties, an alignment $A$ has parametric value $M(A) - \\alpha\\, MS(A) - \\beta\\, S(A)$, where $M(A)$ is the sum of the (pair-dependent) weights of its matching pairs, $MS(A)$ the sum of the penalties of its mismatching pairs and $S(A)$ the sum of the penalties of characters opposite spaces. The $(\\alpha, \\beta)$ parameter space decomposes into maximal convex regions on each of which one alignment is optimal. Find nontrivial bounds on the number $R$ of regions of this decomposition; along any line the number of breakpoints is at most $(2m)^{\\log_2 n}$. In particular, is $R = O(nm)$, as it is (at most $n^2$ or $nm$) when matches, mismatches and spaces are merely counted? Such a bound would give $O(nm)$ time per region for the PARAL algorithm, whose amortized running time is $O(R + nm)$ per region.",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5 (The Case of Richer Weights and Penalties), p. 324 (PDF p. 13); also Section 6 (Program Description), p. 325 (PDF p. 14)"
+  }
+ ],
  "lean4-phylo-alignment/gusfield1996": [
   {
    "id": "gusfield1996.1",
@@ -22067,6 +22076,50 @@
    "at": "Section 4 (Discussion), p. 7"
   }
  ],
+ "lean4-phylo-alignment/zaharias2023": [
+  {
+   "id": "zaharias2023.1",
+   "text": "Design a version of T-Coffee for merging large disjoint nucleotide alignments into one multiple sequence alignment. T-Coffee is highly accurate on amino acid alignments but was designed for them, and as a merger of disjoint nucleotide alignments it gave unsatisfactory results compared with GCM (the Graph Clustering Merger of MAGUS) and MAFFT-merge.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 4 (Discussion), p. 1710 (PDF p. 11)"
+  },
+  {
+   "id": "zaharias2023.2",
+   "text": "Develop new methods for merging a set of disjoint multiple sequence alignments into an alignment of all the sequences, the step that limits divide-and-conquer alignment pipelines; only GCM (the Graph Clustering Merger of MAGUS), MAFFT-merge and T-Coffee can merge three or more disjoint alignments. A first step is to change how GCM defines the weights on pairs of columns from different alignments (MAGUS derives them from backbone alignments), since its heuristic for the MWT-AM problem might work well with other weightings. MWT-AM (Maximum Weight Trace Alignment Merging) takes disjoint multiple sequence alignments $A_1, \\ldots, A_k$ (constraint alignments) and nonnegative weights on pairs of columns from different alignments, and asks for a merged alignment (one that induces each $A_i$) maximizing the total weight of the column pairs placed in the same column.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5 (Conclusion), p. 1710 (PDF p. 11)"
+  },
+  {
+   "id": "zaharias2023.3",
+   "text": "The Maximum Weight Trace (MWT) problem takes a set of sequences and nonnegative weights on pairs of letters from different sequences, and asks for a multiple sequence alignment maximizing the total weight of the pairs of letters placed in the same column. MWT-AM (Maximum Weight Trace Alignment Merging) takes disjoint multiple sequence alignments $A_1, \\ldots, A_k$ (constraint alignments) and nonnegative weights on pairs of columns from different alignments, and asks for a merged alignment (one that induces each $A_i$) maximizing the total weight of the column pairs placed in the same column; it equals MWT when each $A_i$ is a single sequence. Both are NP-hard and solvable in $O(2^B L^B B^2)$ time for $B$ sequences (alignments) of total length $L$. What is their approximability: do they admit polynomial-time constant-factor approximation algorithms?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Section 5 (Conclusion), p. 1710 (PDF p. 11)"
+  },
+  {
+   "id": "zaharias2023.4",
+   "text": "MAGUS divides the sequences into disjoint subsets, aligns each subset (constraint alignments), computes backbone alignments that define weights on pairs of columns from different subsets, and merges the constraint alignments with GCM; it uses MAFFT for the constraint and backbone alignments. Does computing them with other methods improve MAGUS, for instance protein alignment methods such as PROMALS or ProbCons on amino acid sequences?",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 5 (Conclusion), p. 1710 (PDF p. 11)"
+  },
+  {
+   "id": "zaharias2023.5",
+   "text": "Conjecture: computing the constraint alignments of MAGUS (the alignments of the disjoint subsets of sequences, which GCM merges) with the Bayesian method BAli-Phy, which is highly accurate but limited to very small datasets (perhaps 50 sequences), improves the accuracy of MAGUS, in the way BAli-Phy has been used on the small subsets of PASTA's divide-and-conquer strategy.",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Section 5 (Conclusion), p. 1710 (PDF p. 11)"
+  },
+  {
+   "id": "zaharias2023.6",
+   "text": "Investigate whether techniques for alignment estimation from other disciplines (computational linguistics, speech processing, biological networks, process models) apply to the MWT-AM problem. MWT-AM (Maximum Weight Trace Alignment Merging) takes disjoint multiple sequence alignments $A_1, \\ldots, A_k$ (constraint alignments) and nonnegative weights on pairs of columns from different alignments, and asks for a merged alignment (one that induces each $A_i$) maximizing the total weight of the column pairs placed in the same column.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5 (Conclusion), p. 1710 (PDF p. 11)"
+  }
+ ],
  "lean4-phylo-alignment/heineman2025": [
   {
    "id": "heineman2025.1",
@@ -22949,6 +23002,36 @@
    "at": "Section 4 (Discussion), last paragraph, p. 146"
   }
  ],
+ "lean4-phylo-alignment/liu2009": [
+  {
+   "id": "liu2009.1",
+   "text": "Some multiple sequence alignment methods produce substantially more accurate alignments when given a more accurate guide tree. Does iterating the two phases (estimate an alignment on a guide tree, estimate a tree on that alignment, and use it as the guide tree of the next round) produce evolutionarily more accurate alignments than a single round of alignment followed by tree estimation?",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Section 5 (Conclusions), p. 18 (PDF p. 12)"
+  },
+  {
+   "id": "liu2009.2",
+   "text": "In two-phase phylogenetic analysis (align the sequences, then estimate a tree on the alignment), even the best tree estimation methods, maximum likelihood and Bayesian, do not use gap information correctly: they treat gaps as missing data, or they count a gap of length $L$ as $L$ separate single-nucleotide events. Design phylogeny estimation methods that use the gap events of a multiple sequence alignment properly, as single events of varying length.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5 (Conclusions), p. 18 (PDF p. 12)"
+  },
+  {
+   "id": "liu2009.3",
+   "text": "Conjecture: statistical methods that estimate trees and alignments under stochastic models of sequence evolution with insertion and deletion events will give more accurate trees and alignments from unaligned sequences than minimizing treelength (the Generalized Sankoff problem: find a tree and sequences at its internal nodes minimizing the total edit distance over its edges, as the POY heuristic does, even under an affine gap penalty and from a good starting tree as in POY*) and than two-phase methods. On simulated data the trees of all current methods, two-phase or treelength-based, are less accurate than the tree estimated from the true alignment.",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Section 5 (Conclusions), p. 18 (PDF p. 12)"
+  },
+  {
+   "id": "liu2009.4",
+   "text": "Develop stochastic models of sequence evolution with insertions and deletions that reflect realistic biological processes, and scalable statistical methods that estimate trees and alignments together on large datasets. The statistical coestimation methods of the time (BAli-Phy, the BEAST modification of Lunter et al., Alifritz) handle only about 10 to 30 sequences.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 5 (Conclusions), p. 19 (PDF p. 13)"
+  }
+ ],
  "lean4-phylo-alignment/penn2010": [
   {
    "id": "penn2010.1",
@@ -23207,6 +23290,64 @@
    "kind": "theoretical",
    "tag": "direction",
    "at": "Discussion, pp. 6366–6367"
+  }
+ ],
+ "lean4-phylo-alignment/wang2011": [
+  {
+   "id": "wang2011.1",
+   "text": "In simulations of protein sequence evolution, alignment accuracy and the accuracy of the tree estimated from the alignment are strongly correlated only when the sequences are hard to align (high indel and substitution rates; alignment SP-error above about 20 or 30 percent). Hypothesis: when the sequences are relatively easy to align, any reasonable estimated alignment, even one missing perhaps 20 percent of the homologous pairs, has enough phylogenetic signal to reproduce much of the tree that would be estimated from the true alignment. Is this the explanation?",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Section 4 (Discussion), p. 1116 (PDF p. 9)"
+  },
+  {
+   "id": "wang2011.2",
+   "text": "Develop a measure, computed from a given set of sequences, that predicts whether the dataset falls in the conditions where the choice of multiple sequence alignment is likely to have a significant impact on the accuracy of the estimated phylogeny (in simulations, datasets that are hard to align, with high indel rates and large tree diameters). One approach compares the phylogenies estimated on different alignments of the data to see whether they change; other approaches are to be explored.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 4 (Discussion), p. 1116 (PDF p. 9)"
+  },
+  {
+   "id": "wang2011.3",
+   "text": "Develop phylogeny estimation methods that use the historical signal of insertion and deletion events in a multiple sequence alignment, not only its substitutions: for example, other preprocessing of alignments before tree estimation (removing gappy sites did not improve the trees), indel characters added to the data (gap coding, developed only for parsimony), or gaps taken into account in the distance matrix given to distance-based methods such as neighbor joining. Do such methods improve phylogenetic accuracy, and does alignment accuracy then have a bigger impact on tree accuracy?",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 4 (Discussion), p. 1116 (PDF p. 9); also the summary, pp. 1116-1117"
+  },
+  {
+   "id": "wang2011.4",
+   "text": "How does the choice of multiple sequence alignment method affect the estimated branch lengths and the estimated ancestral (internal node) sequences of a phylogeny, beyond its topology? These estimates matter for molecular dating and for the detection of directed evolution.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 4 (Discussion), p. 1117 (PDF p. 10)"
+  },
+  {
+   "id": "wang2011.5",
+   "text": "Incorporate the uncertainty of the multiple sequence alignment into phylogenetic analysis, by exploring the range of plausible alignments rather than conditioning the tree estimate on a single estimated alignment.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 4 (Discussion), p. 1117 (PDF p. 10)"
+  },
+  {
+   "id": "wang2011.6",
+   "text": "Develop measures of alignment error that predict the accuracy of the phylogeny estimated from the alignment better than the sum-of-pairs (SP), total column (TC) and AMA scores. Choosing among alignment methods the alignment with the best TC or SP score does not give the most accurate tree (the tree FN rate can differ by as much as seven percent), and AMA is highly correlated (above 0.98) with SP and TC.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Section 4 (Discussion), p. 1117 (PDF p. 10)"
+  },
+  {
+   "id": "wang2011.7",
+   "text": "For simulated protein sequences, alignment error and the error of the tree estimated on the alignment are strongly correlated only on datasets that are hard to align. Does the same hold for nucleotide alignments, or, because nucleotides may carry more phylogenetic signal than protein sequences, are alignment error and tree error correlated over a wider set of model conditions? Do the results hold for rDNA and noncoding sequences, where the quality of the alignment is known to have a significant impact on phylogenetic accuracy?",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Section 4 (Discussion), p. 1117 (PDF p. 10)"
+  },
+  {
+   "id": "wang2011.8",
+   "text": "Evaluate the accuracy of methods that estimate alignments and trees simultaneously (statistical coestimation, as in the method of Fleissner et al., or treelength minimization, as in POY) against the best two-phase methods (alignment with MAFFT or ProbCons, then maximum likelihood). Few formal evaluations exist, and those found the simultaneous methods less accurate than phylogenies based on ClustalW alignments; the statistical methods are too computationally intensive for all but small datasets.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Section 4 (Discussion), p. 1117 (PDF p. 10)"
   }
  ],
  "lean4-phylo-alignment/zorro": [
@@ -23883,6 +24024,85 @@
      }
     }
    ]
+  }
+ ],
+ "lean4-phylo-alignment/warnow2021": [
+  {
+   "id": "warnow2021.1",
+   "text": "How do empirical properties of a dataset other than its average pairwise percent identity (PID) and substitution rate change the relative accuracy of multiple sequence alignment methods: for example the degree of fragmentation of the sequences, the number of sequences, the ratio of insertion to deletion rates, the gap lengths and the degree of violation of the molecular clock? Most simulation studies use equal insertion and deletion probabilities or a strict molecular clock, conditions likely to improve the accuracy of most methods but perhaps some more than others, so they do not cover a range of model conditions wide enough for robust conclusions about relative performance.",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Subheading 3.2 (Impact of Dataset Properties), p. 304 (PDF p. 6)"
+  },
+  {
+   "id": "warnow2021.2",
+   "text": "Does the guide tree used by progressive multiple sequence alignment methods have a larger impact on the accuracy of the alignment when the number of sequences is very large, or when the dataset is substantially heterogeneous? This would be a reason, besides running time and memory, why the number of sequences changes the relative performance of alignment methods.",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Subheading 3.2 (Impact of Dataset Properties), p. 304 (PDF p. 6)"
+  },
+  {
+   "id": "warnow2021.3",
+   "text": "Do some multiple sequence alignment methods (perhaps POY, SATé and PASTA) exhibit guide tree imprinting, that is, produce alignments that tend to reinforce the guide tree they are given, so that trees estimated on these alignments lean toward the guide tree? Observations that call for an explanation: ClustalW and Muscle alignments computed on the true tree have higher SP error than on a UPGMA guide tree but give more accurate trees, and maximum likelihood trees on the alignment POY computes on the true tree are more accurate than maximum likelihood trees on the true alignment, although that POY alignment has more than 20% error on the 100-taxon datasets.",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Subheading 3.4 (Alignment vs. Tree Accuracy), p. 306 (PDF p. 8)"
+  },
+  {
+   "id": "warnow2021.4",
+   "text": "On simulated protein datasets BAli-Phy has the best SP-score and Modeler score of all tested alignment methods under every model condition, but on protein structural benchmarks (BAliBASE and others) it is only in the middle of the methods, in some cases in the bottom third. What are the relative contributions of the three possible explanations: errors in the benchmark alignments; structural alignments that do not reflect shared descent (homology); and biological evolution that the model assumed by BAli-Phy does not describe well, so that accuracy on data simulated under that model does not predict accuracy on biological data?",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Subheading 3.5 (Simulated vs. Biological Datasets), p. 308 (PDF p. 10); also Subheading 3.6, p. 311 (PDF p. 13)"
+  },
+  {
+   "id": "warnow2021.5",
+   "text": "Biological sequences often violate the assumptions of the standard models of sequence evolution (stationary, reversible and homogeneous substitution, with one GTR rate matrix across the whole tree), increasingly so with evolutionary distance, and these violations can mislead phylogenetic inference. Do they also reduce the accuracy of multiple sequence alignment methods, in particular statistical methods that assume such a model, such as BAli-Phy?",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Subheading 3.6 (Challenges in Using Simulations), p. 311 (PDF p. 13)"
+  },
+  {
+   "id": "warnow2021.6",
+   "text": "The simplifying assumptions of current models of sequence evolution (for example a single substitution rate matrix for the whole tree, stationarity, reversibility) may reduce the accuracy of both estimated alignments and estimated trees. How can alignment and tree estimation account for the heterogeneity of biological sequence evolution, given that simply adding numeric parameters to the model makes maximum likelihood estimation extremely computationally intensive and risks overfitting?",
+   "kind": "theoretical",
+   "tag": "problem",
+   "at": "Subheading 3.6 (Challenges in Using Simulations), p. 311 (PDF p. 13)"
+  },
+  {
+   "id": "warnow2021.7",
+   "text": "Protein benchmark alignments are structural alignments, which need not be the true evolutionary (homology) alignment: a set of proteins can have several structurally correct alignments, and convergent evolution yields structurally correct matches of residues that are not homologous. How often, and by how much, do structurally correct alignments disagree with the true phylogenetic alignment, and is the disagreement large enough to matter in practice, for evaluating alignment methods on structural benchmarks and for trees built on structural alignments?",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Subheading 3.7 (Challenges in Protein Benchmarks), p. 312 (PDF p. 14)"
+  },
+  {
+   "id": "warnow2021.8",
+   "text": "Protein structural benchmarks (for example Prefab, BAliBASE, SABmark) are imperfect: their alignments are often inferred computationally rather than confirmed experimentally, and correct structural alignments need not be unique. How large must a difference between two alignment methods in a benchmark score (TC score, SP-score) be to reflect a real difference in accuracy with respect to the true alignment? Many comparisons rank methods on small differences, such as the 2.7% TC score difference between MSAprobs and Clustal-Omega on Prefab.",
+   "kind": "experimental",
+   "tag": "problem",
+   "at": "Subheading 3.7 (Challenges in Protein Benchmarks), pp. 312-313 (PDF pp. 14-15); also Subheading 4 (Conclusion), p. 314 (PDF p. 16)"
+  },
+  {
+   "id": "warnow2021.9",
+   "text": "Develop better benchmarks for evaluating multiple sequence alignment methods: simulations under models of sequence evolution that better reflect biological evolution (the simulators in use, such as ROSE and INDELible, extend standard phylogenetic models such as GTR+GAMMA with insertions and deletions, with one substitution rate matrix for the whole tree), and biological benchmarks more reliable than the current protein structural benchmarks.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Subheading 4 (Conclusion), p. 314 (PDF p. 16)"
+  },
+  {
+   "id": "warnow2021.10",
+   "text": "Evaluate how the estimated multiple sequence alignment affects the accuracy of downstream analyses, such as the inference of ancestral sequences, the prediction of protein structure and function, the estimation of the numeric parameters of sequence evolution models and of dates at internal nodes. Much less is known about these than about accuracy under standard alignment criteria (SP-score, TC score), which may not reflect accuracy for these analyses.",
+   "kind": "experimental",
+   "tag": "direction",
+   "at": "Subheading 4 (Conclusion), p. 314 (PDF p. 16)"
+  },
+  {
+   "id": "warnow2021.11",
+   "text": "Develop multiple sequence alignment methods for datasets with heterogeneity that standard methods do not address by design, in particular molecules that evolve with duplications of genomic regions (including tandem repeats) and rearrangements, so that homology can be discovered fully in such data; more generally, it may be that no current method is accurate enough on large, heterogeneous datasets.",
+   "kind": "theoretical",
+   "tag": "direction",
+   "at": "Subheading 4 (Conclusion), pp. 313-314 (PDF pp. 15-16)"
   }
  ],
  "lean4-phylo-alignment/serok2026": [
