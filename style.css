@@ -1733,8 +1733,8 @@ a:hover {
   border-style: dotted;
 }
 /* The kinds drawn by a mask, in the chips and in the key: a triangle for empirical work, a
-   diamond for a survey, a hexagon for a thesis. The mask cuts the shape from the colour:
-   outlined to do, dotted when partly covered, half filled in progress, solid once formalized. */
+   diamond for a survey. The mask cuts the shape from the colour: outlined to do, dotted when
+   partly covered, half filled in progress, solid once formalized. */
 .k-empirical {
   --k-w: 10px;
   --k-h: 9px;
@@ -1751,16 +1751,8 @@ a:hover {
   --k-half: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3CclipPath id='h'%3E%3Crect width='5' height='10'/%3E%3C/clipPath%3E%3Cpath d='M5 .75 9.25 5 5 9.25 .75 5Z' clip-path='url(%23h)'/%3E%3Cpath d='M5 .75 9.25 5 5 9.25 .75 5Z' fill='none' stroke='%23000' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E");
   --k-solid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 .75 9.25 5 5 9.25 .75 5Z' stroke='%23000' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
-.k-thesis {
-  --k-w: 10px;
-  --k-h: 8.5px;
-  --k-line: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 8.5'%3E%3Cpath d='M.75 4.25 3 .75H7L9.25 4.25 7 7.75H3Z' fill='none' stroke='%23000' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E");
-  --k-dots: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 8.5'%3E%3Cpath d='M.75 4.25 3 .75H7L9.25 4.25 7 7.75H3Z' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-dasharray='0 2.4'/%3E%3C/svg%3E");
-  --k-half: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 8.5'%3E%3CclipPath id='h'%3E%3Crect width='5' height='8.5'/%3E%3C/clipPath%3E%3Cpath d='M.75 4.25 3 .75H7L9.25 4.25 7 7.75H3Z' clip-path='url(%23h)'/%3E%3Cpath d='M.75 4.25 3 .75H7L9.25 4.25 7 7.75H3Z' fill='none' stroke='%23000' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E");
-  --k-solid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 8.5'%3E%3Cpath d='M.75 4.25 3 .75H7L9.25 4.25 7 7.75H3Z' stroke='%23000' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E");
-}
-:is(.tag.k-empirical, .tag.k-survey, .tag.k-thesis)::before,
-.sw:is(.k-empirical, .k-survey, .k-thesis) {
+:is(.tag.k-empirical, .tag.k-survey)::before,
+.sw:is(.k-empirical, .k-survey) {
   width: var(--k-w);
   height: var(--k-h);
   margin: 0;
@@ -1770,18 +1762,18 @@ a:hover {
   -webkit-mask: var(--k-line) center / 100% 100% no-repeat;
   mask: var(--k-line) center / 100% 100% no-repeat;
 }
-.sw:is(.k-empirical, .k-survey, .k-thesis) {
+.sw:is(.k-empirical, .k-survey) {
   background: var(--ink-3);
 }
-.tag.s-partial:is(.k-empirical, .k-survey, .k-thesis)::before {
+.tag.s-partial:is(.k-empirical, .k-survey)::before {
   -webkit-mask-image: var(--k-dots);
   mask-image: var(--k-dots);
 }
-.tag.s-in-progress:is(.k-empirical, .k-survey, .k-thesis)::before {
+.tag.s-in-progress:is(.k-empirical, .k-survey)::before {
   -webkit-mask-image: var(--k-half);
   mask-image: var(--k-half);
 }
-.tag.s-formalized:is(.k-empirical, .k-survey, .k-thesis)::before {
+.tag.s-formalized:is(.k-empirical, .k-survey)::before {
   -webkit-mask-image: var(--k-solid);
   mask-image: var(--k-solid);
 }

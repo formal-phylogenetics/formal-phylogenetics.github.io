@@ -60,7 +60,6 @@ export const KIND = {
   "theory+method": "theory",
   empirical: "empirical",
   survey: "survey",
-  thesis: "thesis",
 };
 
 export const GROUP = { inference: "inference", theory: "theory" };
@@ -107,8 +106,8 @@ export const hubStyle = (h) =>
   `--c-light:${h.colour[0]};--c-dark:${h.colour[1]}`;
 
 // The kinds drawn as polygons, about their centre, for a radius of 1: a triangle for empirical
-// work, a diamond for a survey, a hexagon pointed at its sides for a thesis. Each covers about as
-// much as the circle of a method or the square of theory.
+// work, a diamond for a survey. Each covers about as much as the circle of a method or the square of
+// theory.
 const POLYGONS = {
   empirical: [
     [0, -1.25],
@@ -121,19 +120,11 @@ const POLYGONS = {
     [0, 1.25],
     [-1.25, 0],
   ],
-  thesis: [
-    [-1.15, 0],
-    [-0.58, -0.95],
-    [0.58, -0.95],
-    [1.15, 0],
-    [0.58, 0.95],
-    [-0.58, 0.95],
-  ],
 };
 const SQUARE = 1.7;
 
 // A glyph for an entry: round for a method, square for theory, a triangle for empirical work, a
-// diamond for a survey, a hexagon for a thesis, filled by status.
+// diamond for a survey, filled by status.
 export function glyph(e, x, y, r, parent, extra = {}) {
   const attrs = { class: `glyph k-${e.kind} s-${e.status}`, ...extra };
   const shape = POLYGONS[e.kind];

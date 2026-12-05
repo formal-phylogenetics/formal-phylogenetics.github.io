@@ -39,7 +39,7 @@ pinned author, venue, publisher, institution or country, or those two linked aut
 narrowed by the search to the papers it matches, so that `is:starred` alone keeps the starred papers.
 A switch names them beside "All papers", which shows every paper without letting them go, and a
 pinned paper's panel goes to its questions. A question's id is its address.
-A method is named by its name and year, a theory paper by its authors and year. Colour is the hub, shape the kind of paper (round for a method, square for theory, a triangle for empirical work, a diamond for a survey, a hexagon for a thesis), fill the
+A method is named by its name and year, a theory paper by its authors and year. Colour is the hub, shape the kind of paper (round for a method, square for theory, a triangle for empirical work, a diamond for a survey), fill the
 status, and size whether it is starred: a starred paper, on the shorter route through the field,
 is drawn larger, first in its year, and named over its row where the name has room, as a map names
 its cities; in the lists a star follows its name. Pointing at an entry, in the timeline or the list, marks it in both and shows its card,

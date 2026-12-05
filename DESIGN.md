@@ -171,12 +171,11 @@ type, hairlines, and colour spent only where it carries information.
 
 One visual language runs through every view, list, chip and card. Colour is the hub. Shape is the
 kind of paper: round for a method, square for theory, a triangle for empirical work, a diamond for a
-survey, a hexagon for a thesis. Fill is the status: solid once formalized, half while in progress,
-dotted when partly covered, hollow to do. Size is the star: a starred paper, on the shorter route
-through the field, is drawn larger in the timeline and named over its row, as a map names its
-cities; in the lists a star follows its name. What an entry cites is drawn in ink, what cites it in
-amber. A reader who learns these encodings once can read the timeline, the graphs and the lists
-without a legend.
+survey. Fill is the status: solid once formalized, half while in progress, dotted when partly
+covered, hollow to do. Size is the star: a starred paper, on the shorter route through the field, is
+drawn larger in the timeline and named over its row, as a map names its cities; in the lists a star
+follows its name. What an entry cites is drawn in ink, what cites it in amber. A reader who learns
+these encodings once can read the timeline, the graphs and the lists without a legend.
 
 The density is that of a well-set reference work: compact, labelled, legible at a glance and in
 bulk. Nothing is raised, glowing or ornamental; the data carries the colour, and the chrome stays
@@ -300,18 +299,16 @@ Small, consistent corners: 6px for tags, chips and tab segments; 8px for the flo
 tab track; 10px for the panel; full pills for buttons and identifier links. Borders are 1px
 hairlines. The entry mark is an 8px shape with a 1.5px border in the hub colour: a circle for a
 method and a square with 1.5px corners for theory, and, about 10px across, a triangle for empirical
-work, a diamond for a survey and a hexagon pointed at its sides for a thesis; each is filled to show
-the status. In the timeline the mark has two sizes: a radius of 5.2px for a starred paper and 3px
-for every other.
+work and a diamond for a survey; each is filled to show the status. In the timeline the mark has two
+sizes: a radius of 5.2px for a starred paper and 3px for every other.
 
 ### Named Rules
 **The Mark Grammar Rule.** An entry's mark, in its hub's colour, stands for the entry: round is a
-method, square is theory, a triangle is empirical work, a diamond is a survey, a hexagon is a
-thesis; solid is formalized, half is in progress, dotted is partly covered, hollow is to do; large
-is starred. These shapes, fills and sizes mean nothing else for an entry. The one other mark is a
-stage's, drawn in ink and set only beside the name of a stage of a question or an answer: hollow is
-not checked, solid is passed, half is a minor discrepancy, crossed is a failure or a substantive
-discrepancy.
+method, square is theory, a triangle is empirical work, a diamond is a survey; solid is formalized,
+half is in progress, dotted is partly covered, hollow is to do; large is starred. These shapes,
+fills and sizes mean nothing else for an entry. The one other mark is a stage's, drawn in ink and
+set only beside the name of a stage of a question or an answer: hollow is not checked, solid is
+passed, half is a minor discrepancy, crossed is a failure or a substantive discrepancy.
 
 ## Components
 
