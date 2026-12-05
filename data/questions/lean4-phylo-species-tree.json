@@ -26833,13 +26833,13 @@
      "relation": "partial_answer",
      "scope": "The analysis identifies when the merger can constrain the search. Empirical rankings still depend on the source profiles and the base method.",
      "publication": "published",
-     "check": "independently_checked",
+     "check": "unchecked",
      "works": [
       {
-       "title": "Supertree construction: opportunities and challenges",
-       "url": "https://arxiv.org/abs/1805.03530",
+       "title": "Divide-and-Conquer Tree Estimation: Opportunities and Challenges",
+       "url": "https://doi.org/10.1007/978-3-030-10837-3_6",
        "authors": "Warnow",
-       "year": "2018",
+       "year": "2019",
        "shows": "Warnow explains that SuperFine constrains the base supertree method to refine the initial strict consensus merger. If the merger is a star, the second step effectively runs the base method on the original profile. Very large polytomies can limit the reduction in problem size."
       }
      ],
@@ -26853,7 +26853,7 @@
         "note": "Compared the cited result with the source question. The analysis identifies when the merger can constrain the search. Empirical rankings still depend on the source profiles and the base method.",
         "evidence": ["https://doi.org/10.1093/sysbio/syr092", "https://arxiv.org/abs/1805.03530"],
         "independent": true,
-        "earlier": false
+        "earlier": true
        }
       ]
      }
@@ -27158,50 +27158,6 @@
    "kind": "experimental",
    "tag": "direction",
    "at": "Conclusions, p. 56 of 95 (PDF p. 16)"
-  }
- ],
- "lean4-phylo-species-tree/warnow2018": [
-  {
-   "id": "warnow2018.1",
-   "text": "Develop practical supertree methods that are highly accurate and scale to datasets with many thousands (or tens of thousands) of species, where existing methods, which search for good solutions to NP-hard problems over tree space or use bipartition or quartet encodings larger than the input, fail to be accurate or cannot run.",
-   "kind": "theoretical",
-   "tag": "direction",
-   "at": "Section 1 (Introduction), p. 3; Section 3 (Accuracy and Scalability of Existing Supertree Methods), pp. 10–11"
-  },
-  {
-   "id": "warnow2018.2",
-   "text": "Find novel techniques for distance-based supertree estimation that scale to large datasets, overcoming the NP-hardness of fitting a nearby additive matrix and the inadequate accuracy of tree estimation from incomplete distance matrices.",
-   "kind": "theoretical",
-   "tag": "direction",
-   "at": "Section 2.5 (Distance-based supertree methods), pp. 9–10"
-  },
-  {
-   "id": "warnow2018.3",
-   "text": "Find scalable ways to construct the constraint set X of allowed bipartitions for constrained supertree optimization (FastRFS, ASTRAL) when the source trees do not contain all the species, since existing completion approaches have inherent limitations that reduce scalability.",
-   "kind": "theoretical",
-   "tag": "direction",
-   "at": "Section 4.2 (Explicitly Constraining the Search Space), p. 16"
-  },
-  {
-   "id": "warnow2018.4",
-   "text": "Develop divide-and-conquer strategies for estimating very large trees such as the Tree of Life, including the choice of supertree method and of how the dataset is decomposed into subsets.",
-   "kind": "theoretical",
-   "tag": "direction",
-   "at": "Section 5 (Using Supertrees in Divide-and-Conquer Strategies), p. 17"
-  },
-  {
-   "id": "warnow2018.5",
-   "text": "How accurate is guenomu as a supertree method, that is, on profiles whose source trees are estimated species trees rather than gene trees?",
-   "kind": "experimental",
-   "tag": "direction",
-   "at": "Section 6 (Relationship to Phylogenomic Species Tree Estimation), p. 20"
-  },
-  {
-   "id": "warnow2018.6",
-   "text": "Orthology inference, used to reduce multi-copy gene families to a single representative per species before species tree estimation, is a difficult and still unsolved problem.",
-   "kind": "theoretical",
-   "tag": "problem",
-   "at": "Section 6 (Relationship to Phylogenomic Species Tree Estimation), p. 19"
   }
  ],
  "lean4-phylo-species-tree/njmerge": [
