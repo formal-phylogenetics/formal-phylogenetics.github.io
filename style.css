@@ -622,18 +622,6 @@ a:hover {
 .sw.k-theory {
   border-radius: 1.5px;
 }
-.sw.k-evaluation {
-  width: 7px;
-  height: 7px;
-  margin: 0 1px;
-  border-radius: 1.5px;
-  transform: rotate(45deg);
-}
-.sw.k-survey {
-  width: 12px;
-  height: 7px;
-  border-radius: 1.5px;
-}
 .sw.s-formalized {
   background: var(--ink-3);
 }
@@ -1254,6 +1242,7 @@ a:hover {
 .glyph {
   stroke: var(--c);
   stroke-width: 1.6;
+  stroke-linejoin: round;
   fill: var(--card);
   transition:
     fill-opacity 0.2s,
@@ -1267,12 +1256,6 @@ a:hover {
 }
 .glyph.s-partial {
   stroke-dasharray: 2 1.5;
-}
-/* an evaluation: its square turned on its corner, about its own centre, wherever it glides */
-.glyph.k-evaluation {
-  transform-box: fill-box;
-  transform-origin: center;
-  transform: rotate(45deg);
 }
 
 .off:not(.glyph) {
@@ -1515,6 +1498,7 @@ a:hover {
       cy 0.38s cubic-bezier(0.25, 0.7, 0.2, 1),
       x 0.38s cubic-bezier(0.25, 0.7, 0.2, 1),
       y 0.38s cubic-bezier(0.25, 0.7, 0.2, 1),
+      transform 0.38s cubic-bezier(0.25, 0.7, 0.2, 1),
       fill-opacity 0.2s,
       stroke-opacity 0.2s;
   }
@@ -1735,18 +1719,6 @@ a:hover {
 .tag.k-theory::before {
   border-radius: 1.5px;
 }
-.tag.k-evaluation::before {
-  width: 7px;
-  height: 7px;
-  margin: 0 0.5px;
-  border-radius: 1.5px;
-  transform: rotate(45deg);
-}
-.tag.k-survey::before {
-  width: 11px;
-  height: 6px;
-  border-radius: 1.5px;
-}
 .tag.s-formalized {
   border-color: color-mix(in oklab, var(--c) 45%, var(--rule));
   background: color-mix(in oklab, var(--c) 11%, var(--card));
@@ -1757,11 +1729,61 @@ a:hover {
 .tag.s-in-progress::before {
   background: linear-gradient(90deg, var(--c) 50%, transparent 50%);
 }
-.tag.k-evaluation.s-in-progress::before {
-  background: linear-gradient(45deg, var(--c) 50%, transparent 50%);
-}
 .tag.s-partial::before {
   border-style: dotted;
+}
+/* The kinds drawn by a mask, in the chips and in the key: a triangle for empirical work, a
+   diamond for a survey, a hexagon for a thesis. The mask cuts the shape from the colour:
+   outlined to do, dotted when partly covered, half filled in progress, solid once formalized. */
+.k-empirical {
+  --k-w: 10px;
+  --k-h: 9px;
+  --k-line: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 9'%3E%3Cpath d='M5 .75 9.25 8.25H.75Z' fill='none' stroke='%23000' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --k-dots: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 9'%3E%3Cpath d='M5 .75 9.25 8.25H.75Z' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-dasharray='0 2.4'/%3E%3C/svg%3E");
+  --k-half: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 9'%3E%3CclipPath id='h'%3E%3Crect width='5' height='9'/%3E%3C/clipPath%3E%3Cpath d='M5 .75 9.25 8.25H.75Z' clip-path='url(%23h)'/%3E%3Cpath d='M5 .75 9.25 8.25H.75Z' fill='none' stroke='%23000' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --k-solid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 9'%3E%3Cpath d='M5 .75 9.25 8.25H.75Z' stroke='%23000' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.k-survey {
+  --k-w: 10px;
+  --k-h: 10px;
+  --k-line: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 .75 9.25 5 5 9.25 .75 5Z' fill='none' stroke='%23000' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --k-dots: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 .75 9.25 5 5 9.25 .75 5Z' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-dasharray='0 2.4'/%3E%3C/svg%3E");
+  --k-half: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3CclipPath id='h'%3E%3Crect width='5' height='10'/%3E%3C/clipPath%3E%3Cpath d='M5 .75 9.25 5 5 9.25 .75 5Z' clip-path='url(%23h)'/%3E%3Cpath d='M5 .75 9.25 5 5 9.25 .75 5Z' fill='none' stroke='%23000' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --k-solid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 .75 9.25 5 5 9.25 .75 5Z' stroke='%23000' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.k-thesis {
+  --k-w: 10px;
+  --k-h: 8.5px;
+  --k-line: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 8.5'%3E%3Cpath d='M.75 4.25 3 .75H7L9.25 4.25 7 7.75H3Z' fill='none' stroke='%23000' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --k-dots: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 8.5'%3E%3Cpath d='M.75 4.25 3 .75H7L9.25 4.25 7 7.75H3Z' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-dasharray='0 2.4'/%3E%3C/svg%3E");
+  --k-half: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 8.5'%3E%3CclipPath id='h'%3E%3Crect width='5' height='8.5'/%3E%3C/clipPath%3E%3Cpath d='M.75 4.25 3 .75H7L9.25 4.25 7 7.75H3Z' clip-path='url(%23h)'/%3E%3Cpath d='M.75 4.25 3 .75H7L9.25 4.25 7 7.75H3Z' fill='none' stroke='%23000' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --k-solid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 8.5'%3E%3Cpath d='M.75 4.25 3 .75H7L9.25 4.25 7 7.75H3Z' stroke='%23000' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+:is(.tag.k-empirical, .tag.k-survey, .tag.k-thesis)::before,
+.sw:is(.k-empirical, .k-survey, .k-thesis) {
+  width: var(--k-w);
+  height: var(--k-h);
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--c);
+  -webkit-mask: var(--k-line) center / 100% 100% no-repeat;
+  mask: var(--k-line) center / 100% 100% no-repeat;
+}
+.sw:is(.k-empirical, .k-survey, .k-thesis) {
+  background: var(--ink-3);
+}
+.tag.s-partial:is(.k-empirical, .k-survey, .k-thesis)::before {
+  -webkit-mask-image: var(--k-dots);
+  mask-image: var(--k-dots);
+}
+.tag.s-in-progress:is(.k-empirical, .k-survey, .k-thesis)::before {
+  -webkit-mask-image: var(--k-half);
+  mask-image: var(--k-half);
+}
+.tag.s-formalized:is(.k-empirical, .k-survey, .k-thesis)::before {
+  -webkit-mask-image: var(--k-solid);
+  mask-image: var(--k-solid);
 }
 /* a starred entry, on the shorter route through the field: a small star after its name */
 .tag.starred::after {

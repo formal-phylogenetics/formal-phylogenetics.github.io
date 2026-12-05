@@ -53,13 +53,14 @@ export const STATUS = {
 
 export const KIND = {
   method: "method",
-  "method+evaluation": "method",
+  "method+empirical": "method",
   theory: "theory",
   "theory+algorithm": "theory",
-  "theory+evaluation": "theory",
+  "theory+empirical": "theory",
   "theory+method": "theory",
-  evaluation: "evaluation",
+  empirical: "empirical",
   survey: "survey",
+  thesis: "thesis",
 };
 
 export const GROUP = { inference: "inference", theory: "theory" };
@@ -105,35 +106,68 @@ export const fmt = (x) => (+x).toFixed(2);
 export const hubStyle = (h) =>
   `--c-light:${h.colour[0]};--c-dark:${h.colour[1]}`;
 
-// The box of an entry's glyph of radius r centred at (x, y), all but a method's being a rect: a
-// square for theory, a smaller square for an evaluation (the stylesheet turns it on its corner), a
-// bar lying on its long side for a survey. Each covers about as much as the circle of a method.
-export function glyphBox(kind, x, y, r) {
-  const [w, h] =
-    kind === "survey"
-      ? [r * 2.3, r * 1.2]
-      : kind === "evaluation"
-        ? [r * 1.5, r * 1.5]
-        : [r * 1.7, r * 1.7];
-  return {
-    x: fmt(x - w / 2),
-    y: fmt(y - h / 2),
-    width: fmt(w),
-    height: fmt(h),
-  };
-}
+// The kinds drawn as polygons, about their centre, for a radius of 1: a triangle for empirical
+// work, a diamond for a survey, a hexagon pointed at its sides for a thesis. Each covers about as
+// much as the circle of a method or the square of theory.
+const POLYGONS = {
+  empirical: [
+    [0, -1.25],
+    [1.34, 1.07],
+    [-1.34, 1.07],
+  ],
+  survey: [
+    [0, -1.25],
+    [1.25, 0],
+    [0, 1.25],
+    [-1.25, 0],
+  ],
+  thesis: [
+    [-1.15, 0],
+    [-0.58, -0.95],
+    [0.58, -0.95],
+    [1.15, 0],
+    [0.58, 0.95],
+    [-0.58, 0.95],
+  ],
+};
+const SQUARE = 1.7;
 
-// A glyph for an entry: round for a method, square for theory, a diamond for an evaluation, a bar
-// for a survey, filled by status.
+// A glyph for an entry: round for a method, square for theory, a triangle for empirical work, a
+// diamond for a survey, a hexagon for a thesis, filled by status.
 export function glyph(e, x, y, r, parent, extra = {}) {
   const attrs = { class: `glyph k-${e.kind} s-${e.status}`, ...extra };
-  if (e.kind === "method")
-    return svgEl(
-      "circle",
-      { cx: fmt(x), cy: fmt(y), r: fmt(r), ...attrs },
-      parent,
-    );
-  return svgEl("rect", { ...glyphBox(e.kind, x, y, r), rx: 1, ...attrs }, parent);
+  const shape = POLYGONS[e.kind];
+  const node =
+    e.kind === "method"
+      ? svgEl("circle", { r: fmt(r), ...attrs }, parent)
+      : shape
+        ? svgEl(
+            "polygon",
+            {
+              points: shape.map(([a, b]) => `${fmt(a * r)},${fmt(b * r)}`).join(" "),
+              ...attrs,
+            },
+            parent,
+          )
+        : svgEl(
+            "rect",
+            { width: fmt(r * SQUARE), height: fmt(r * SQUARE), rx: 1, ...attrs },
+            parent,
+          );
+  placeGlyph(node, x, y, r);
+  return node;
+}
+
+// A glyph of radius r centred at (x, y): a circle and a square by their attributes, a polygon by
+// its translation, each of which the stylesheet lets glide.
+export function placeGlyph(node, x, y, r) {
+  if (node.tagName === "circle") {
+    node.setAttribute("cx", fmt(x));
+    node.setAttribute("cy", fmt(y));
+  } else if (node.tagName === "rect") {
+    node.setAttribute("x", fmt(x - (r * SQUARE) / 2));
+    node.setAttribute("y", fmt(y - (r * SQUARE) / 2));
+  } else node.style.transform = `translate(${fmt(x)}px, ${fmt(y)}px)`;
 }
 
 // ---------------------------------------------------------------------------------------------

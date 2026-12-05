@@ -1,4 +1,4 @@
-import { fmt, glyph, glyphBox, hubStyle, short, svgEl, yearOf } from "./base.js";
+import { fmt, glyph, hubStyle, placeGlyph, short, svgEl, yearOf } from "./base.js";
 import { placeAt } from "./card.js";
 import { linkPainter } from "./links.js";
 
@@ -35,14 +35,7 @@ export function wireTimeline(svg, ui) {
 // that where they bundle the ink adds up; the marked ones (what an entry cites and what cites it, or
 // those within a pinned group) are paths over it, a few at a time.
 export function moveGlyph(e) {
-  if (e.kind === "method") {
-    e.node.setAttribute("cx", fmt(e.px));
-    e.node.setAttribute("cy", fmt(e.py));
-  } else {
-    const box = glyphBox(e.kind, e.px, e.py, e.r);
-    e.node.setAttribute("x", box.x);
-    e.node.setAttribute("y", box.y);
-  }
+  placeGlyph(e.node, e.px, e.py, e.r);
 }
 
 const edgePath = (l) => {

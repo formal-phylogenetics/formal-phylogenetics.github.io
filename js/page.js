@@ -67,8 +67,9 @@ export function shell(app) {
           <span class="key" id="key-citations" aria-label="Legend">
             <span class="k-item"><i class="sw k-method"></i>method</span>
             <span class="k-item"><i class="sw k-theory"></i>theory</span>
-            <span class="k-item"><i class="sw k-evaluation"></i>evaluation</span>
+            <span class="k-item"><i class="sw k-empirical"></i>empirical</span>
             <span class="k-item"><i class="sw k-survey"></i>survey</span>
+            <span class="k-item"><i class="sw k-thesis"></i>thesis</span>
             <span class="k-item"><i class="sw s-formalized"></i>formalized</span>
             <span class="k-item"><i class="ln out"></i>cites</span>
             <span class="k-item"><i class="ln in"></i>cited by</span>
@@ -115,7 +116,7 @@ export function shell(app) {
         <label><span>From</span><input name="from" inputmode="numeric" maxlength="4" placeholder="year" autocomplete="off" /></label>
         <label><span>To</span><input name="to" inputmode="numeric" maxlength="4" placeholder="year" autocomplete="off" /></label>
         <label><span>Hub</span><select name="hub"><option value="">Any</option></select></label>
-        <label><span>Kind</span><select name="kind"><option value="">Any</option><option value="method">Method</option><option value="theory">Theory</option></select></label>
+        <label><span>Kind</span><select name="kind"><option value="">Any</option><option value="method">Method</option><option value="theory">Theory</option><option value="empirical">Empirical</option><option value="survey">Survey</option><option value="thesis">Thesis</option></select></label>
         <label><span>Status</span><select name="status"><option value="">Any</option><option value="formalized">Formalized</option><option value="in-progress">In progress</option><option value="todo">To do</option></select></label>
         <label><span>Starred</span><select name="is"><option value="">Any</option><option value="starred">Starred only</option></select></label>
         <label class="adv-words"><span>Words</span><input name="words" autocomplete="off" placeholder="in the name, title, authors or venue" /></label>
