@@ -14475,19 +14475,34 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 7 (Final remarks), first open problem, p. 89",
-   "answer": "A draft computes exact hardwired multiset RF directly from two graphs in linear time at each fixed bound on the total number of reticulations. It also handles reticulations with more than two incoming edges. The unrestricted worst-case speedup remains open.",
+   "answer": "A draft on GitHub computes exact multiset RF directly in deterministic $O((M+E)(1+g/w))$ time and linear space for word-sized labels. Here $M,E$ are the combined vertex and arc counts, $w$ is the address word length, and $g$ counts leaf groups after cutting incoming arcs at reticulations, including groups for missing labels. This gives linear time at bounded total reticulation. A strict general improvement over the packed time bound remains open.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "The method computes the original multiplicity-sensitive RF distance directly for bounded total reticulation. The bound depends on the total number of reticulation vertices across blobs.",
+     "scope": "Every vertex contributes its reachable labelled sinks with multiplicity, including the sinks themselves. The algorithm allows arbitrary reticulation indegrees and unequal label sets. It runs in linear time for $g=O(w)$, including bounded total reticulation, and improves the general packed time bound when $g=o(n)$ for $n$ distinct labels. When $g$ is proportional to $n$ a strict speedup remains open.",
      "publication": "draft",
      "check": "checked",
      "works": [
       {
-       "title": "Direct hardwired RF comparison with bounded total reticulation",
-       "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/asano2012.2-deterministic-runs",
-       "shows": "Each reachable leaf set is the union of at most $h+1$ maximal spanning-tree subtrees when a network has at most $h$ reticulation vertices. Power sums of these subtrees give exact comparison keys without materializing the cluster collections. The algorithm uses deterministic $O_h(M+E)$ time and space in the word model and allows reticulations of arbitrary indegree.",
-       "draft": true
+       "title": "Faster computation of the Robinson–Foulds distance between phylogenetic networks",
+       "url": "https://doi.org/10.1016/j.ins.2012.01.038",
+       "authors": "Asano et al.",
+       "year": "2012",
+       "shows": "Defines multiset RF, gives the packed bound and asks for a faster direct method."
+      },
+      {
+       "title": "Scan-First Search and Sparse Certificates: An Improved Parallel Algorithm for k-Vertex Connectivity",
+       "url": "https://doi.org/10.1137/0222013",
+       "authors": "Joseph Cheriyan, Ming-Yang Kao and Ramakrishna Thurimella",
+       "year": "1993",
+       "shows": "Uses successive scan-first forests on residual graphs for sparse vertex connectivity certificates."
+      },
+      {
+       "title": "An Equivalence Class for Orthogonal Vectors",
+       "url": "https://arxiv.org/abs/1811.12017",
+       "authors": "Lijie Chen and Ryan Williams",
+       "year": "2019",
+       "shows": "Gives the fine-grained complexity setting of the Boolean orthogonality problem."
       }
      ],
      "credits": [
@@ -14502,8 +14517,70 @@
        "type": "human"
       }
      ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/asano2012.1-direct-reticulation",
+     "lean": [
+      {
+       "name": "DirectRF",
+       "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/asano2012.1-direct-reticulation/lean",
+       "credits": [
+        {
+         "name": "The-Anh Vu-Le",
+         "role": "directed by",
+         "type": "human"
+        }
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-14",
+          "note": "Lean proves the reachability lemmas, deletion property under scan-order conditions, split detection criterion, interval moment test, cross-network key equivalence, multiplicity and distance identities and Boolean criterion for orthogonality. The paper constructs the forests, orders and packed operations, proves the running time and gives the graph reduction. The Python program is a reference implementation.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/759", "https://github.com/vltanh/phylogenetics-open-questions/blob/68d1aeca3e39b259b4b43fa554b8c8e1d369a9c6/docs/research/questions/asano2012.1.md", "https://github.com/vltanh/phylogenetics-open-questions/blob/68d1aeca3e39b259b4b43fa554b8c8e1d369a9c6/answers/packages/asano2012.1-direct-reticulation/docs/paper.tex", "https://github.com/vltanh/phylogenetics-open-questions/blob/68d1aeca3e39b259b4b43fa554b8c8e1d369a9c6/answers/packages/asano2012.1-direct-reticulation/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/68d1aeca3e39b259b4b43fa554b8c8e1d369a9c6/answers/packages/asano2012.1-direct-reticulation/README.md", "https://github.com/vltanh/phylogenetics-open-questions/blob/68d1aeca3e39b259b4b43fa554b8c8e1d369a9c6/answers/packages/asano2012.1-direct-reticulation/check.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/68d1aeca3e39b259b4b43fa554b8c8e1d369a9c6/answers/packages/asano2012.1-direct-reticulation/solve.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/68d1aeca3e39b259b4b43fa554b8c8e1d369a9c6/answers/packages/asano2012.1-direct-reticulation/lean/DirectRF/Defs.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/68d1aeca3e39b259b4b43fa554b8c8e1d369a9c6/answers/packages/asano2012.1-direct-reticulation/lean/DirectRF/Forest.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/68d1aeca3e39b259b4b43fa554b8c8e1d369a9c6/answers/packages/asano2012.1-direct-reticulation/lean/DirectRF/Mark.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/68d1aeca3e39b259b4b43fa554b8c8e1d369a9c6/answers/packages/asano2012.1-direct-reticulation/lean/DirectRF/Compare.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/68d1aeca3e39b259b4b43fa554b8c8e1d369a9c6/answers/packages/asano2012.1-direct-reticulation/lean/DirectRF/Distance.lean", "https://doi.org/10.1016/j.ins.2012.01.038", "https://doi.org/10.1137/0222013", "https://arxiv.org/abs/1811.12017", "https://github.com/vltanh/phylogenetics-open-questions/blob/68d1aeca3e39b259b4b43fa554b8c8e1d369a9c6/answers/packages/asano2012.1-direct-reticulation/lean/lake-manifest.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/68d1aeca3e39b259b4b43fa554b8c8e1d369a9c6/answers/packages/asano2012.1-direct-reticulation/lean/lean-toolchain", "https://github.com/vltanh/phylogenetics-open-questions/blob/68d1aeca3e39b259b4b43fa554b8c8e1d369a9c6/answers/packages/asano2012.1-direct-reticulation/lean/palomar/DirectRF/Challenge.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/68d1aeca3e39b259b4b43fa554b8c8e1d369a9c6/answers/packages/asano2012.1-direct-reticulation/lean/palomar/DirectRF/Solution.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/68d1aeca3e39b259b4b43fa554b8c8e1d369a9c6/answers/packages/asano2012.1-direct-reticulation/lean/palomar/DirectRF/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/68d1aeca3e39b259b4b43fa554b8c8e1d369a9c6/answers/packages/asano2012.1-direct-reticulation/lean/palomar/DirectRF/formalization.yaml", "https://github.com/vltanh/phylogenetics-open-questions/blob/68d1aeca3e39b259b4b43fa554b8c8e1d369a9c6/answers/packages/asano2012.1-direct-reticulation/lean/scripts/Audit.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-14",
+          "note": "The pinned Lake build and axiom audit pass for the library and Solution. Local Comparator accepts the Solution against the independent Challenge with Lean, NanoDa and verified Con-Ron. The library and Solution use only propositional extensionality, classical choice and quotient soundness. The independent Challenge placeholders are excluded from the audit.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/759", "https://github.com/vltanh/phylogenetics-open-questions/blob/68d1aeca3e39b259b4b43fa554b8c8e1d369a9c6/docs/research/questions/asano2012.1.md", "https://github.com/vltanh/phylogenetics-open-questions/blob/68d1aeca3e39b259b4b43fa554b8c8e1d369a9c6/answers/packages/asano2012.1-direct-reticulation/lean/lake-manifest.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/68d1aeca3e39b259b4b43fa554b8c8e1d369a9c6/answers/packages/asano2012.1-direct-reticulation/lean/lean-toolchain", "https://github.com/vltanh/phylogenetics-open-questions/blob/68d1aeca3e39b259b4b43fa554b8c8e1d369a9c6/answers/packages/asano2012.1-direct-reticulation/lean/palomar/DirectRF/Challenge.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/68d1aeca3e39b259b4b43fa554b8c8e1d369a9c6/answers/packages/asano2012.1-direct-reticulation/lean/palomar/DirectRF/Solution.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/68d1aeca3e39b259b4b43fa554b8c8e1d369a9c6/answers/packages/asano2012.1-direct-reticulation/lean/palomar/DirectRF/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/68d1aeca3e39b259b4b43fa554b8c8e1d369a9c6/answers/packages/asano2012.1-direct-reticulation/lean/palomar/DirectRF/formalization.yaml", "https://github.com/vltanh/phylogenetics-open-questions/blob/68d1aeca3e39b259b4b43fa554b8c8e1d369a9c6/answers/packages/asano2012.1-direct-reticulation/lean/scripts/Audit.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "proof": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-14",
+          "note": "The deletion induction uses the scan parent and residual-edge hypotheses and a spanning last pass. The marking proof uses that induction on the group graph after deleting the exceptional groups. Comparison assumes valid split identifiers and a first-order interval inside the cell. It derives equality by strict sign separation and handles unsplit groups by representatives. Multiplicity uses equality across sides only. The Boolean criterion assumes the stated path characterization.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/759", "https://github.com/vltanh/phylogenetics-open-questions/blob/68d1aeca3e39b259b4b43fa554b8c8e1d369a9c6/docs/research/questions/asano2012.1.md", "https://github.com/vltanh/phylogenetics-open-questions/blob/68d1aeca3e39b259b4b43fa554b8c8e1d369a9c6/answers/packages/asano2012.1-direct-reticulation/docs/paper.tex", "https://github.com/vltanh/phylogenetics-open-questions/blob/68d1aeca3e39b259b4b43fa554b8c8e1d369a9c6/answers/packages/asano2012.1-direct-reticulation/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/68d1aeca3e39b259b4b43fa554b8c8e1d369a9c6/answers/packages/asano2012.1-direct-reticulation/README.md", "https://github.com/vltanh/phylogenetics-open-questions/blob/68d1aeca3e39b259b4b43fa554b8c8e1d369a9c6/answers/packages/asano2012.1-direct-reticulation/check.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/68d1aeca3e39b259b4b43fa554b8c8e1d369a9c6/answers/packages/asano2012.1-direct-reticulation/solve.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/68d1aeca3e39b259b4b43fa554b8c8e1d369a9c6/answers/packages/asano2012.1-direct-reticulation/lean/DirectRF/Defs.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/68d1aeca3e39b259b4b43fa554b8c8e1d369a9c6/answers/packages/asano2012.1-direct-reticulation/lean/DirectRF/Forest.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/68d1aeca3e39b259b4b43fa554b8c8e1d369a9c6/answers/packages/asano2012.1-direct-reticulation/lean/DirectRF/Mark.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/68d1aeca3e39b259b4b43fa554b8c8e1d369a9c6/answers/packages/asano2012.1-direct-reticulation/lean/DirectRF/Compare.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/68d1aeca3e39b259b4b43fa554b8c8e1d369a9c6/answers/packages/asano2012.1-direct-reticulation/lean/DirectRF/Distance.lean", "https://doi.org/10.1016/j.ins.2012.01.038", "https://doi.org/10.1137/0222013", "https://arxiv.org/abs/1811.12017", "https://github.com/vltanh/phylogenetics-open-questions/blob/68d1aeca3e39b259b4b43fa554b8c8e1d369a9c6/answers/packages/asano2012.1-direct-reticulation/lean/lake-manifest.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/68d1aeca3e39b259b4b43fa554b8c8e1d369a9c6/answers/packages/asano2012.1-direct-reticulation/lean/lean-toolchain", "https://github.com/vltanh/phylogenetics-open-questions/blob/68d1aeca3e39b259b4b43fa554b8c8e1d369a9c6/answers/packages/asano2012.1-direct-reticulation/lean/palomar/DirectRF/Challenge.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/68d1aeca3e39b259b4b43fa554b8c8e1d369a9c6/answers/packages/asano2012.1-direct-reticulation/lean/palomar/DirectRF/Solution.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/68d1aeca3e39b259b4b43fa554b8c8e1d369a9c6/answers/packages/asano2012.1-direct-reticulation/lean/palomar/DirectRF/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/68d1aeca3e39b259b4b43fa554b8c8e1d369a9c6/answers/packages/asano2012.1-direct-reticulation/lean/palomar/DirectRF/formalization.yaml", "https://github.com/vltanh/phylogenetics-open-questions/blob/68d1aeca3e39b259b4b43fa554b8c8e1d369a9c6/answers/packages/asano2012.1-direct-reticulation/lean/scripts/Audit.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ]
+       }
+      }
+     ],
      "stages": {
       "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-14",
+        "note": "A path entering a foreign component passes through its root. For a local component acyclicity rules out reentry. Restoring the earliest deleted vertex with its tree root’s color proves the residual forest argument. The local tests include every parallel label at the exceptional group. Representative agreement then confines a discrepancy to the split intersection, where the sign polynomial uniquely minimizes the sum. The executable checks compare individual pairs and aggregate multiplicities to explicit reachability. In the reduction only the root and rows with no orthogonal partner cover both guards and all target labels. The conditional bound permits logarithmic savings.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/759", "https://github.com/vltanh/phylogenetics-open-questions/blob/68d1aeca3e39b259b4b43fa554b8c8e1d369a9c6/docs/research/questions/asano2012.1.md", "https://github.com/vltanh/phylogenetics-open-questions/blob/68d1aeca3e39b259b4b43fa554b8c8e1d369a9c6/answers/packages/asano2012.1-direct-reticulation/docs/paper.tex", "https://github.com/vltanh/phylogenetics-open-questions/blob/68d1aeca3e39b259b4b43fa554b8c8e1d369a9c6/answers/packages/asano2012.1-direct-reticulation/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/68d1aeca3e39b259b4b43fa554b8c8e1d369a9c6/answers/packages/asano2012.1-direct-reticulation/README.md", "https://github.com/vltanh/phylogenetics-open-questions/blob/68d1aeca3e39b259b4b43fa554b8c8e1d369a9c6/answers/packages/asano2012.1-direct-reticulation/check.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/68d1aeca3e39b259b4b43fa554b8c8e1d369a9c6/answers/packages/asano2012.1-direct-reticulation/solve.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/68d1aeca3e39b259b4b43fa554b8c8e1d369a9c6/answers/packages/asano2012.1-direct-reticulation/lean/DirectRF/Defs.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/68d1aeca3e39b259b4b43fa554b8c8e1d369a9c6/answers/packages/asano2012.1-direct-reticulation/lean/DirectRF/Forest.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/68d1aeca3e39b259b4b43fa554b8c8e1d369a9c6/answers/packages/asano2012.1-direct-reticulation/lean/DirectRF/Mark.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/68d1aeca3e39b259b4b43fa554b8c8e1d369a9c6/answers/packages/asano2012.1-direct-reticulation/lean/DirectRF/Compare.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/68d1aeca3e39b259b4b43fa554b8c8e1d369a9c6/answers/packages/asano2012.1-direct-reticulation/lean/DirectRF/Distance.lean", "https://doi.org/10.1016/j.ins.2012.01.038", "https://doi.org/10.1137/0222013", "https://arxiv.org/abs/1811.12017"],
+        "independent": false,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -14512,10 +14589,20 @@
         "note": "The last omitted arc on a directed path identifies a spanning subtree containing the leaf. Retaining maximal candidate subtrees avoids double counting, even at unbounded indegree. Half-integer roots at each reference run boundary give a separating polynomial of degree at most 2(h+1). Equal power sums therefore identify cross-input matches in the reference order. The explicit multiset comparison tests pass.",
         "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/759", "https://doi.org/10.1016/j.ins.2012.01.038"],
         "independent": false,
-        "earlier": false
+        "earlier": true
        }
       ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-14",
+        "note": "Every vertex contributes its reachable labelled sinks with multiplicity, including the sinks themselves. The algorithm allows arbitrary reticulation indegrees and unequal label sets. It runs in linear time for $g=O(w)$, including bounded total reticulation, and improves the general packed time bound when $g=o(n)$ for $n$ distinct labels. When $g$ is proportional to $n$ a strict speedup remains open.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/759", "https://github.com/vltanh/phylogenetics-open-questions/blob/68d1aeca3e39b259b4b43fa554b8c8e1d369a9c6/docs/research/questions/asano2012.1.md", "https://github.com/vltanh/phylogenetics-open-questions/blob/68d1aeca3e39b259b4b43fa554b8c8e1d369a9c6/answers/packages/asano2012.1-direct-reticulation/docs/paper.tex", "https://github.com/vltanh/phylogenetics-open-questions/blob/68d1aeca3e39b259b4b43fa554b8c8e1d369a9c6/answers/packages/asano2012.1-direct-reticulation/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/68d1aeca3e39b259b4b43fa554b8c8e1d369a9c6/answers/packages/asano2012.1-direct-reticulation/README.md", "https://github.com/vltanh/phylogenetics-open-questions/blob/68d1aeca3e39b259b4b43fa554b8c8e1d369a9c6/answers/packages/asano2012.1-direct-reticulation/check.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/68d1aeca3e39b259b4b43fa554b8c8e1d369a9c6/answers/packages/asano2012.1-direct-reticulation/solve.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/68d1aeca3e39b259b4b43fa554b8c8e1d369a9c6/answers/packages/asano2012.1-direct-reticulation/lean/DirectRF/Defs.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/68d1aeca3e39b259b4b43fa554b8c8e1d369a9c6/answers/packages/asano2012.1-direct-reticulation/lean/DirectRF/Forest.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/68d1aeca3e39b259b4b43fa554b8c8e1d369a9c6/answers/packages/asano2012.1-direct-reticulation/lean/DirectRF/Mark.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/68d1aeca3e39b259b4b43fa554b8c8e1d369a9c6/answers/packages/asano2012.1-direct-reticulation/lean/DirectRF/Compare.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/68d1aeca3e39b259b4b43fa554b8c8e1d369a9c6/answers/packages/asano2012.1-direct-reticulation/lean/DirectRF/Distance.lean", "https://doi.org/10.1016/j.ins.2012.01.038", "https://doi.org/10.1137/0222013", "https://arxiv.org/abs/1811.12017"],
+        "independent": false,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -14524,7 +14611,7 @@
         "note": "The direct method uses masks, subtree moments and minimum multiplicities to compute Asano’s distance. It achieves the stated linear word bound at fixed total reticulation. An unrestricted improvement over the general packed bound is separate.",
         "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/759", "https://doi.org/10.1016/j.ins.2012.01.038"],
         "independent": false,
-        "earlier": false
+        "earlier": true
        },
        {
         "outcome": "passed",
@@ -14534,7 +14621,7 @@
         "note": "Compared the cited result with the source question. The method computes the original multiplicity-sensitive RF distance directly for bounded total reticulation. The bound depends on the total number of reticulation vertices across blobs.",
         "evidence": ["https://doi.org/10.1016/j.ins.2012.01.038", "https://github.com/vltanh/phylogenetics-open-questions/blob/a01b6a598ee44c8e5476df7a2b44ad921edc033e/answers/packages/asano2012.2-deterministic-runs/direct.md", "https://github.com/vltanh/phylogenetics-open-questions/blob/a01b6a598ee44c8e5476df7a2b44ad921edc033e/answers/packages/asano2012.2-deterministic-runs/direct.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/a01b6a598ee44c8e5476df7a2b44ad921edc033e/answers/packages/asano2012.2-deterministic-runs/check.py"],
         "independent": false,
-        "earlier": false
+        "earlier": true
        }
       ]
      }

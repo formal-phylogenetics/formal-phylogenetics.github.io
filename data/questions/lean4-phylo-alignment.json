@@ -6146,21 +6146,36 @@
    "text": "Analyze more than two sequences simultaneously under the fragment model, so as to detect regional rate heterogeneity for small values of r and perhaps distinguish individual fast-evolving from slow-evolving sites.",
    "kind": "theoretical",
    "tag": "direction",
-   "state": "partial",
+   "state": "claimed",
    "at": "Section 4.2 (Simulation Results and Discussion), p. 15",
-   "answer": "A draft on GitHub computes joint fragment-model likelihoods and site-rate posteriors. It proves consistent discrimination in an ancestral-reference star example even for single-base fragments.",
+   "answer": "A draft on GitHub gives joint likelihoods and site posteriors on supplied trees. Independent sister pairs with shared stems give a consistent test for inherited rate variation even at $r=0$ with unknown rates. The test can distinguish individual ancestral classes. A modern residue from a private insertion can retain positive classification error.",
    "by": [
     {
-     "relation": "partial_answer",
-     "scope": "Joint likelihood and rate classification are constructed at fixed tree and model parameters. The single-site discrimination theorem is for a star with an observed ancestral reference. General finite-data power with unknown rates remains open.",
+     "relation": "resolution",
+     "scope": "The question asks whether simultaneous analysis can detect heterogeneity for short fragments. The draft gives a fixed-tree likelihood and a consistent test using independent sister pairs with stem time $t$ and terminal times $t,2t,3t$. It allows $r=0$, unknown rates, positive stationary base probabilities and $0<\\lambda<\\mu$. Individual ancestral sites are classifiable under this design. A site inserted on a private edge can retain positive error. The result establishes possibility, with no assertion of high power on every finite tree.",
      "publication": "draft",
      "check": "checked",
      "works": [
       {
-       "title": "Joint likelihood of inherited fragment rates on a phylogeny",
-       "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/thorne1992.4-fragment-rates",
-       "shows": "A fragment-level tree history recursion gives joint likelihoods for unaligned leaves and posterior rate classes for residues under a known two-rate TKF92 model. On an ancestral one-base star with known parameters, independent descendants consistently distinguish the ancestral rate class even at $r=0$.",
-       "draft": true
+       "title": "Inching Toward Reality: An Improved Likelihood Model of Sequence Evolution",
+       "url": "https://doi.org/10.1007/BF00163848",
+       "authors": "Thorne, Kishino, Felsenstein",
+       "year": "1992",
+       "shows": "Defines the link probabilities, inherited fragment classes and substitution process. Section 4.2 proposes detecting rate variation with multiple sequences."
+      },
+      {
+       "title": "Recursions for statistical multiple alignment",
+       "url": "https://doi.org/10.1073/pnas.2036252100",
+       "authors": "Hein, Jensen, Pedersen",
+       "year": "2003",
+       "shows": "Gives the tree recursion for integrating over alignment histories at the link level."
+      },
+      {
+       "title": "Statistical alignment: Recent progress, new applications, and challenges",
+       "url": "https://doi.org/10.1007/0-387-27733-1_14",
+       "authors": "Gerton Lunter, Alexei J. Drummond, István Miklós and Jotun Hein",
+       "year": "2005",
+       "shows": "Describes shared fragmentation across descendants and the fixed-fragment tree model."
       }
      ],
      "credits": [
@@ -6175,8 +6190,70 @@
        "type": "human"
       }
      ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/thorne1992.4-fragment-rates",
+     "lean": [
+      {
+       "name": "FragmentRates",
+       "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/thorne1992.4-fragment-rates/lean",
+       "credits": [
+        {
+         "name": "The-Anh Vu-Le",
+         "role": "directed by",
+         "type": "human"
+        }
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-14",
+          "note": "Lean checks finite emission and posterior identities, the link polynomial, uniqueness of the pole, the numerator and indel parameter comparisons, stationary frequency extraction from the cleared identity, and ordered recovery from the normalized observables and empty probability. It checks the variance sum, sister-pair moment identities and risk inequalities under their stated hypotheses. The probability model, tree recursion, derivation of the expected moments, within-group letter recovery and statistical consistency are in the manuscript.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/747", "https://github.com/vltanh/phylogenetics-open-questions/blob/d5de225b06639d0a5bed2cdd043920a60f95ef91/answers/packages/thorne1992.4-fragment-rates/docs/paper.tex", "https://github.com/vltanh/phylogenetics-open-questions/blob/d5de225b06639d0a5bed2cdd043920a60f95ef91/answers/packages/thorne1992.4-fragment-rates/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/d5de225b06639d0a5bed2cdd043920a60f95ef91/answers/packages/thorne1992.4-fragment-rates/README.md", "https://github.com/vltanh/phylogenetics-open-questions/blob/d5de225b06639d0a5bed2cdd043920a60f95ef91/answers/packages/thorne1992.4-fragment-rates/check.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/d5de225b06639d0a5bed2cdd043920a60f95ef91/answers/packages/thorne1992.4-fragment-rates/lean/FragmentRates/Defs.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/d5de225b06639d0a5bed2cdd043920a60f95ef91/answers/packages/thorne1992.4-fragment-rates/lean/FragmentRates/Inv.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/d5de225b06639d0a5bed2cdd043920a60f95ef91/answers/packages/thorne1992.4-fragment-rates/lean/FragmentRates/Root.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/d5de225b06639d0a5bed2cdd043920a60f95ef91/answers/packages/thorne1992.4-fragment-rates/lean/FragmentRates/Emission.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/d5de225b06639d0a5bed2cdd043920a60f95ef91/answers/packages/thorne1992.4-fragment-rates/lean/FragmentRates/Obs.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/d5de225b06639d0a5bed2cdd043920a60f95ef91/answers/packages/thorne1992.4-fragment-rates/lean/FragmentRates/Infer.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/d5de225b06639d0a5bed2cdd043920a60f95ef91/answers/packages/thorne1992.4-fragment-rates/lean/FragmentRates/Top.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/d5de225b06639d0a5bed2cdd043920a60f95ef91/answers/packages/thorne1992.4-fragment-rates/lean/FragmentRates/Pairs.lean", "https://doi.org/10.1007/BF00163848", "https://doi.org/10.1007/0-387-27733-1_14", "https://doi.org/10.1073/pnas.2036252100", "https://arxiv.org/abs/1707.05711", "https://arxiv.org/abs/2410.09620", "https://alexeidrummond.org/assets/publications/2005-lunter-statistical.pdf#page=12", "https://github.com/vltanh/phylogenetics-open-questions/blob/d5de225b06639d0a5bed2cdd043920a60f95ef91/answers/packages/thorne1992.4-fragment-rates/lean/lake-manifest.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/d5de225b06639d0a5bed2cdd043920a60f95ef91/answers/packages/thorne1992.4-fragment-rates/lean/lean-toolchain", "https://github.com/vltanh/phylogenetics-open-questions/blob/d5de225b06639d0a5bed2cdd043920a60f95ef91/answers/packages/thorne1992.4-fragment-rates/lean/palomar/FragmentRates/Challenge.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/d5de225b06639d0a5bed2cdd043920a60f95ef91/answers/packages/thorne1992.4-fragment-rates/lean/palomar/FragmentRates/Solution.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/d5de225b06639d0a5bed2cdd043920a60f95ef91/answers/packages/thorne1992.4-fragment-rates/lean/palomar/FragmentRates/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/d5de225b06639d0a5bed2cdd043920a60f95ef91/answers/packages/thorne1992.4-fragment-rates/lean/palomar/FragmentRates/formalization.yaml", "https://github.com/vltanh/phylogenetics-open-questions/blob/d5de225b06639d0a5bed2cdd043920a60f95ef91/answers/packages/thorne1992.4-fragment-rates/lean/scripts/Audit.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-14",
+          "note": "The pinned Lake build and axiom audit pass for the library and Solution. Local Comparator accepts the Solution against the independent Challenge with Lean, NanoDa and verified Con-Ron. The library and Solution use only propositional extensionality, classical choice and quotient soundness. The independent Challenge placeholders are excluded from the audit.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/747", "https://github.com/vltanh/phylogenetics-open-questions/blob/d5de225b06639d0a5bed2cdd043920a60f95ef91/answers/packages/thorne1992.4-fragment-rates/lean/lake-manifest.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/d5de225b06639d0a5bed2cdd043920a60f95ef91/answers/packages/thorne1992.4-fragment-rates/lean/lean-toolchain", "https://github.com/vltanh/phylogenetics-open-questions/blob/d5de225b06639d0a5bed2cdd043920a60f95ef91/answers/packages/thorne1992.4-fragment-rates/lean/palomar/FragmentRates/Challenge.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/d5de225b06639d0a5bed2cdd043920a60f95ef91/answers/packages/thorne1992.4-fragment-rates/lean/palomar/FragmentRates/Solution.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/d5de225b06639d0a5bed2cdd043920a60f95ef91/answers/packages/thorne1992.4-fragment-rates/lean/palomar/FragmentRates/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/d5de225b06639d0a5bed2cdd043920a60f95ef91/answers/packages/thorne1992.4-fragment-rates/lean/palomar/FragmentRates/formalization.yaml", "https://github.com/vltanh/phylogenetics-open-questions/blob/d5de225b06639d0a5bed2cdd043920a60f95ef91/answers/packages/thorne1992.4-fragment-rates/lean/scripts/Audit.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "proof": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-14",
+          "note": "The list starts with the last fragment. Evaluation at the pole kills contributions from the prefix. Canceling the common polynomial leaves a degree test and permits subtraction and induction. The leading coefficient comparison uses bounds for logarithmic secants. The pair calculation uses centering, diagonal summation, residual normalization and inversion of a binary mixture. The formal covariance and risk bounds start from inequalities on the moments and private-event loss.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/747", "https://github.com/vltanh/phylogenetics-open-questions/blob/d5de225b06639d0a5bed2cdd043920a60f95ef91/answers/packages/thorne1992.4-fragment-rates/docs/paper.tex", "https://github.com/vltanh/phylogenetics-open-questions/blob/d5de225b06639d0a5bed2cdd043920a60f95ef91/answers/packages/thorne1992.4-fragment-rates/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/d5de225b06639d0a5bed2cdd043920a60f95ef91/answers/packages/thorne1992.4-fragment-rates/README.md", "https://github.com/vltanh/phylogenetics-open-questions/blob/d5de225b06639d0a5bed2cdd043920a60f95ef91/answers/packages/thorne1992.4-fragment-rates/check.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/d5de225b06639d0a5bed2cdd043920a60f95ef91/answers/packages/thorne1992.4-fragment-rates/lean/FragmentRates/Defs.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/d5de225b06639d0a5bed2cdd043920a60f95ef91/answers/packages/thorne1992.4-fragment-rates/lean/FragmentRates/Inv.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/d5de225b06639d0a5bed2cdd043920a60f95ef91/answers/packages/thorne1992.4-fragment-rates/lean/FragmentRates/Root.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/d5de225b06639d0a5bed2cdd043920a60f95ef91/answers/packages/thorne1992.4-fragment-rates/lean/FragmentRates/Emission.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/d5de225b06639d0a5bed2cdd043920a60f95ef91/answers/packages/thorne1992.4-fragment-rates/lean/FragmentRates/Obs.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/d5de225b06639d0a5bed2cdd043920a60f95ef91/answers/packages/thorne1992.4-fragment-rates/lean/FragmentRates/Infer.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/d5de225b06639d0a5bed2cdd043920a60f95ef91/answers/packages/thorne1992.4-fragment-rates/lean/FragmentRates/Top.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/d5de225b06639d0a5bed2cdd043920a60f95ef91/answers/packages/thorne1992.4-fragment-rates/lean/FragmentRates/Pairs.lean", "https://doi.org/10.1007/BF00163848", "https://doi.org/10.1007/0-387-27733-1_14", "https://doi.org/10.1073/pnas.2036252100", "https://arxiv.org/abs/1707.05711", "https://arxiv.org/abs/2410.09620", "https://alexeidrummond.org/assets/publications/2005-lunter-statistical.pdf#page=12", "https://github.com/vltanh/phylogenetics-open-questions/blob/d5de225b06639d0a5bed2cdd043920a60f95ef91/answers/packages/thorne1992.4-fragment-rates/lean/lake-manifest.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/d5de225b06639d0a5bed2cdd043920a60f95ef91/answers/packages/thorne1992.4-fragment-rates/lean/lean-toolchain", "https://github.com/vltanh/phylogenetics-open-questions/blob/d5de225b06639d0a5bed2cdd043920a60f95ef91/answers/packages/thorne1992.4-fragment-rates/lean/palomar/FragmentRates/Challenge.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/d5de225b06639d0a5bed2cdd043920a60f95ef91/answers/packages/thorne1992.4-fragment-rates/lean/palomar/FragmentRates/Solution.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/d5de225b06639d0a5bed2cdd043920a60f95ef91/answers/packages/thorne1992.4-fragment-rates/lean/palomar/FragmentRates/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/d5de225b06639d0a5bed2cdd043920a60f95ef91/answers/packages/thorne1992.4-fragment-rates/lean/palomar/FragmentRates/formalization.yaml", "https://github.com/vltanh/phylogenetics-open-questions/blob/d5de225b06639d0a5bed2cdd043920a60f95ef91/answers/packages/thorne1992.4-fragment-rates/lean/scripts/Audit.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ]
+       }
+      }
+     ],
      "stages": {
       "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-14",
+        "note": "The length law has a unique pole whose numerator is strictly positive there. The leading coefficient distinguishes positive fragment extension from the singleton case by degree and is strictly monotone in the extension parameter at fixed pole and empty probability. Marking from both ends isolates the last surviving ancestral contribution in the cleared polynomial. Subtracting the estimated ancestral contribution from sister-pair moments leaves a mixture with variance positive precisely for distinct represented speeds. Conditioning on the hidden root and using independent replicated branches justifies consistency. New singleton births on a private edge give the error bound.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/747", "https://github.com/vltanh/phylogenetics-open-questions/blob/d5de225b06639d0a5bed2cdd043920a60f95ef91/answers/packages/thorne1992.4-fragment-rates/docs/paper.tex", "https://github.com/vltanh/phylogenetics-open-questions/blob/d5de225b06639d0a5bed2cdd043920a60f95ef91/answers/packages/thorne1992.4-fragment-rates/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/d5de225b06639d0a5bed2cdd043920a60f95ef91/answers/packages/thorne1992.4-fragment-rates/README.md", "https://github.com/vltanh/phylogenetics-open-questions/blob/d5de225b06639d0a5bed2cdd043920a60f95ef91/answers/packages/thorne1992.4-fragment-rates/check.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/d5de225b06639d0a5bed2cdd043920a60f95ef91/answers/packages/thorne1992.4-fragment-rates/lean/FragmentRates/Defs.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/d5de225b06639d0a5bed2cdd043920a60f95ef91/answers/packages/thorne1992.4-fragment-rates/lean/FragmentRates/Inv.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/d5de225b06639d0a5bed2cdd043920a60f95ef91/answers/packages/thorne1992.4-fragment-rates/lean/FragmentRates/Root.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/d5de225b06639d0a5bed2cdd043920a60f95ef91/answers/packages/thorne1992.4-fragment-rates/lean/FragmentRates/Emission.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/d5de225b06639d0a5bed2cdd043920a60f95ef91/answers/packages/thorne1992.4-fragment-rates/lean/FragmentRates/Obs.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/d5de225b06639d0a5bed2cdd043920a60f95ef91/answers/packages/thorne1992.4-fragment-rates/lean/FragmentRates/Infer.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/d5de225b06639d0a5bed2cdd043920a60f95ef91/answers/packages/thorne1992.4-fragment-rates/lean/FragmentRates/Top.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/d5de225b06639d0a5bed2cdd043920a60f95ef91/answers/packages/thorne1992.4-fragment-rates/lean/FragmentRates/Pairs.lean", "https://doi.org/10.1007/BF00163848", "https://doi.org/10.1007/0-387-27733-1_14", "https://doi.org/10.1073/pnas.2036252100", "https://arxiv.org/abs/1707.05711", "https://arxiv.org/abs/2410.09620", "https://alexeidrummond.org/assets/publications/2005-lunter-statistical.pdf#page=12"],
+        "independent": false,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -6185,10 +6262,20 @@
         "note": "The inherited class is summed outside the product over sites of the same fragment. Restricting its value in every possible emission covering an observed residue yields the posterior numerator. On the one-base reference star the indicator probabilities differ by a positive survival factor times the difference of the Jukes–Cantor return probabilities. Hoeffding bounds the classification error by exp(−mδ²/2).",
         "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/747", "https://doi.org/10.1007/BF00163848", "https://doi.org/10.1007/0-387-27733-1_14", "https://doi.org/10.1073/pnas.2036252100"],
         "independent": false,
-        "earlier": false
+        "earlier": true
        }
       ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-14",
+        "note": "The question asks whether simultaneous analysis can detect heterogeneity for short fragments. The draft gives a fixed-tree likelihood and a consistent test using independent sister pairs with stem time $t$ and terminal times $t,2t,3t$. It allows $r=0$, unknown rates, positive stationary base probabilities and $0<\\lambda<\\mu$. Individual ancestral sites are classifiable under this design. A site inserted on a private edge can retain positive error. The result establishes possibility, with no assertion of high power on every finite tree.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/747", "https://github.com/vltanh/phylogenetics-open-questions/blob/d5de225b06639d0a5bed2cdd043920a60f95ef91/answers/packages/thorne1992.4-fragment-rates/docs/paper.tex", "https://github.com/vltanh/phylogenetics-open-questions/blob/d5de225b06639d0a5bed2cdd043920a60f95ef91/answers/packages/thorne1992.4-fragment-rates/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/d5de225b06639d0a5bed2cdd043920a60f95ef91/answers/packages/thorne1992.4-fragment-rates/README.md", "https://github.com/vltanh/phylogenetics-open-questions/blob/d5de225b06639d0a5bed2cdd043920a60f95ef91/answers/packages/thorne1992.4-fragment-rates/check.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/d5de225b06639d0a5bed2cdd043920a60f95ef91/answers/packages/thorne1992.4-fragment-rates/lean/FragmentRates/Defs.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/d5de225b06639d0a5bed2cdd043920a60f95ef91/answers/packages/thorne1992.4-fragment-rates/lean/FragmentRates/Inv.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/d5de225b06639d0a5bed2cdd043920a60f95ef91/answers/packages/thorne1992.4-fragment-rates/lean/FragmentRates/Root.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/d5de225b06639d0a5bed2cdd043920a60f95ef91/answers/packages/thorne1992.4-fragment-rates/lean/FragmentRates/Emission.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/d5de225b06639d0a5bed2cdd043920a60f95ef91/answers/packages/thorne1992.4-fragment-rates/lean/FragmentRates/Obs.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/d5de225b06639d0a5bed2cdd043920a60f95ef91/answers/packages/thorne1992.4-fragment-rates/lean/FragmentRates/Infer.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/d5de225b06639d0a5bed2cdd043920a60f95ef91/answers/packages/thorne1992.4-fragment-rates/lean/FragmentRates/Top.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/d5de225b06639d0a5bed2cdd043920a60f95ef91/answers/packages/thorne1992.4-fragment-rates/lean/FragmentRates/Pairs.lean", "https://doi.org/10.1007/BF00163848", "https://doi.org/10.1007/0-387-27733-1_14", "https://doi.org/10.1073/pnas.2036252100", "https://arxiv.org/abs/1707.05711", "https://arxiv.org/abs/2410.09620", "https://alexeidrummond.org/assets/publications/2005-lunter-statistical.pdf#page=12"],
+        "independent": false,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -6197,7 +6284,7 @@
         "note": "The fragment law degenerates to length one at r=0. Independent descendants still supply information about the shared class in this setting. The argument conditions on the ancestral reference and fixed parameters, leaving general power and estimation of unknown rates open.",
         "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/747", "https://doi.org/10.1007/BF00163848", "https://doi.org/10.1007/0-387-27733-1_14", "https://doi.org/10.1073/pnas.2036252100"],
         "independent": false,
-        "earlier": false
+        "earlier": true
        },
        {
         "outcome": "passed",
@@ -6207,7 +6294,7 @@
         "note": "Compared the cited result with the source question. Joint likelihood and rate classification are constructed at fixed tree and model parameters. The single-site discrimination theorem is for a star with an observed ancestral reference. General finite-data power with unknown rates remains open.",
         "evidence": ["https://doi.org/10.1007/BF00163848", "https://github.com/vltanh/phylogenetics-open-questions/blob/f1297b3bfc2cedddc8c07ef49c1a7b83b43e6ff7/answers/packages/thorne1992.4-fragment-rates/README.md"],
         "independent": false,
-        "earlier": false
+        "earlier": true
        }
       ]
      }
@@ -47231,19 +47318,27 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 5 (Conclusions), p. 78",
-   "answer": "A draft on GitHub gives a PTAS for inputs that admit small representative-row covers. The general fixed-metric SP problem remains open.",
+   "answer": "A draft on GitHub gives a PTAS when $(D+1)\\log(D+2)=O(\\log(N+2))$, where $D$ is the sum of optimal pair costs divided by the square of the row count and $N$ is the input size. A separate scheme covers inputs close to bounded sets of representatives. A general PTAS remains open.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "The PTAS is for families admitting suitable bounded-size row covers at every relative precision, under unconstrained column placement and an additive metric SP objective. Arbitrary input families remain open.",
+     "scope": "The algorithm optimizes the unweighted additive metric objective and permits insertions anywhere. Small average distance allows arbitrarily many mutually distinct words even when no bounded representative cover satisfies the relative error test. The representative result applies without a distance bound. A PTAS on arbitrary inputs remains open.",
      "publication": "draft",
      "check": "checked",
      "works": [
       {
-       "title": "A certified approximation scheme for inputs close to a bounded set of representative words",
-       "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/bonizzoni2001.3-representative-rows",
-       "shows": "Replacing row $i$ by a nearby representative at edit cost $d_i$ and solving the representative instance exactly gives an alignment of cost at most $\\mathrm{OPT}+2(k-1)\\sum_i d_i$. Bounded-size row covers give a PTAS on the stated input families.",
-       "draft": true
+       "title": "The complexity of multiple sequence alignment with SP-score that is a metric",
+       "url": "https://doi.org/10.1016/s0304-3975(99)00324-2",
+       "authors": "Bonizzoni, Della Vedova",
+       "year": "2001",
+       "shows": "Defines the unweighted metric SP objective, proves the duplicate observation and asks about a PTAS."
+      },
+      {
+       "title": "Efficient Methods for Multiple Sequence Alignment with Guaranteed Error Bounds",
+       "url": "https://doi.org/10.1007/BF02460299",
+       "authors": "Gusfield",
+       "year": "1993",
+       "shows": "Merging optimal alignments to a common input word gives the metric star bound."
       }
      ],
      "credits": [
@@ -47258,8 +47353,70 @@
        "type": "human"
       }
      ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/bonizzoni2001.3-representative-rows",
+     "lean": [
+      {
+       "name": "SparseSP",
+       "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/bonizzoni2001.3-representative-rows/lean",
+       "credits": [
+        {
+         "name": "The-Anh Vu-Le",
+         "role": "directed by",
+         "type": "human"
+        }
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-14",
+          "note": "Lean verifies the displacement and periodicity lemmas, preservation of a word by moving a clean period, copy and reassembly estimates, deficit potential, marginal score identities and final approximation bound. The manuscript constructs the alignment and sparse candidate set, supplies the guessing and budget algorithms, derives the hypotheses of the estimates and proves the running time.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/751", "https://github.com/vltanh/phylogenetics-open-questions/blob/6c917d4b086f01e16be9062d451d64aaa8e12284/answers/packages/bonizzoni2001.3-representative-rows/docs/paper.tex", "https://github.com/vltanh/phylogenetics-open-questions/blob/6c917d4b086f01e16be9062d451d64aaa8e12284/answers/packages/bonizzoni2001.3-representative-rows/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/6c917d4b086f01e16be9062d451d64aaa8e12284/answers/packages/bonizzoni2001.3-representative-rows/README.md", "https://github.com/vltanh/phylogenetics-open-questions/blob/6c917d4b086f01e16be9062d451d64aaa8e12284/answers/packages/bonizzoni2001.3-representative-rows/check.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/6c917d4b086f01e16be9062d451d64aaa8e12284/answers/packages/bonizzoni2001.3-representative-rows/solve.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/6c917d4b086f01e16be9062d451d64aaa8e12284/answers/packages/bonizzoni2001.3-representative-rows/lean/SparseSP/Defs.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/6c917d4b086f01e16be9062d451d64aaa8e12284/answers/packages/bonizzoni2001.3-representative-rows/lean/SparseSP/Period.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/6c917d4b086f01e16be9062d451d64aaa8e12284/answers/packages/bonizzoni2001.3-representative-rows/lean/SparseSP/Score.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/6c917d4b086f01e16be9062d451d64aaa8e12284/answers/packages/bonizzoni2001.3-representative-rows/lean/SparseSP/Loss.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/6c917d4b086f01e16be9062d451d64aaa8e12284/answers/packages/bonizzoni2001.3-representative-rows/lean/SparseSP/Targets.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/6c917d4b086f01e16be9062d451d64aaa8e12284/answers/packages/bonizzoni2001.3-representative-rows/lean/SparseSP/Blocks.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/6c917d4b086f01e16be9062d451d64aaa8e12284/answers/packages/bonizzoni2001.3-representative-rows/lean/SparseSP/Approx.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/6c917d4b086f01e16be9062d451d64aaa8e12284/answers/packages/bonizzoni2001.3-representative-rows/lean/SparseSP/Shape.lean", "https://doi.org/10.1016/S0304-3975(99)00324-2", "https://doi.org/10.1007/BF02460299", "https://github.com/vltanh/phylogenetics-open-questions/blob/6c917d4b086f01e16be9062d451d64aaa8e12284/answers/packages/bonizzoni2001.3-representative-rows/lean/lake-manifest.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/6c917d4b086f01e16be9062d451d64aaa8e12284/answers/packages/bonizzoni2001.3-representative-rows/lean/lean-toolchain", "https://github.com/vltanh/phylogenetics-open-questions/blob/6c917d4b086f01e16be9062d451d64aaa8e12284/answers/packages/bonizzoni2001.3-representative-rows/lean/palomar/SparseSP/Challenge.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/6c917d4b086f01e16be9062d451d64aaa8e12284/answers/packages/bonizzoni2001.3-representative-rows/lean/palomar/SparseSP/Solution.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/6c917d4b086f01e16be9062d451d64aaa8e12284/answers/packages/bonizzoni2001.3-representative-rows/lean/palomar/SparseSP/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/6c917d4b086f01e16be9062d451d64aaa8e12284/answers/packages/bonizzoni2001.3-representative-rows/lean/palomar/SparseSP/formalization.yaml", "https://github.com/vltanh/phylogenetics-open-questions/blob/6c917d4b086f01e16be9062d451d64aaa8e12284/answers/packages/bonizzoni2001.3-representative-rows/lean/scripts/Audit.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-14",
+          "note": "The pinned Lake build and axiom audit pass for the library and Solution. Local Comparator accepts the Solution against the independent Challenge with Lean, NanoDa and verified Con-Ron. The library and Solution use only propositional extensionality, classical choice and quotient soundness. The independent Challenge placeholders are excluded from the audit.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/751", "https://github.com/vltanh/phylogenetics-open-questions/blob/6c917d4b086f01e16be9062d451d64aaa8e12284/answers/packages/bonizzoni2001.3-representative-rows/lean/lake-manifest.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/6c917d4b086f01e16be9062d451d64aaa8e12284/answers/packages/bonizzoni2001.3-representative-rows/lean/lean-toolchain", "https://github.com/vltanh/phylogenetics-open-questions/blob/6c917d4b086f01e16be9062d451d64aaa8e12284/answers/packages/bonizzoni2001.3-representative-rows/lean/palomar/SparseSP/Challenge.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/6c917d4b086f01e16be9062d451d64aaa8e12284/answers/packages/bonizzoni2001.3-representative-rows/lean/palomar/SparseSP/Solution.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/6c917d4b086f01e16be9062d451d64aaa8e12284/answers/packages/bonizzoni2001.3-representative-rows/lean/palomar/SparseSP/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/6c917d4b086f01e16be9062d451d64aaa8e12284/answers/packages/bonizzoni2001.3-representative-rows/lean/palomar/SparseSP/formalization.yaml", "https://github.com/vltanh/phylogenetics-open-questions/blob/6c917d4b086f01e16be9062d451d64aaa8e12284/answers/packages/bonizzoni2001.3-representative-rows/lean/scripts/Audit.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "proof": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-14",
+          "note": "The shift argument certifies a reset at an interval with no short period. Period transfer operates on overlapping windows and the packing identity uses lists. Finite sums over symbol counts bound the difference in rewards using one-sided deficits. The score estimate assumes a feasible budget, a witness potential bound and a rounded cost within the expected score bound. The row cover certificate is numerical.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/751", "https://github.com/vltanh/phylogenetics-open-questions/blob/6c917d4b086f01e16be9062d451d64aaa8e12284/answers/packages/bonizzoni2001.3-representative-rows/docs/paper.tex", "https://github.com/vltanh/phylogenetics-open-questions/blob/6c917d4b086f01e16be9062d451d64aaa8e12284/answers/packages/bonizzoni2001.3-representative-rows/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/6c917d4b086f01e16be9062d451d64aaa8e12284/answers/packages/bonizzoni2001.3-representative-rows/README.md", "https://github.com/vltanh/phylogenetics-open-questions/blob/6c917d4b086f01e16be9062d451d64aaa8e12284/answers/packages/bonizzoni2001.3-representative-rows/check.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/6c917d4b086f01e16be9062d451d64aaa8e12284/answers/packages/bonizzoni2001.3-representative-rows/solve.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/6c917d4b086f01e16be9062d451d64aaa8e12284/answers/packages/bonizzoni2001.3-representative-rows/lean/SparseSP/Defs.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/6c917d4b086f01e16be9062d451d64aaa8e12284/answers/packages/bonizzoni2001.3-representative-rows/lean/SparseSP/Period.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/6c917d4b086f01e16be9062d451d64aaa8e12284/answers/packages/bonizzoni2001.3-representative-rows/lean/SparseSP/Score.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/6c917d4b086f01e16be9062d451d64aaa8e12284/answers/packages/bonizzoni2001.3-representative-rows/lean/SparseSP/Loss.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/6c917d4b086f01e16be9062d451d64aaa8e12284/answers/packages/bonizzoni2001.3-representative-rows/lean/SparseSP/Targets.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/6c917d4b086f01e16be9062d451d64aaa8e12284/answers/packages/bonizzoni2001.3-representative-rows/lean/SparseSP/Blocks.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/6c917d4b086f01e16be9062d451d64aaa8e12284/answers/packages/bonizzoni2001.3-representative-rows/lean/SparseSP/Approx.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/6c917d4b086f01e16be9062d451d64aaa8e12284/answers/packages/bonizzoni2001.3-representative-rows/lean/SparseSP/Shape.lean", "https://doi.org/10.1016/S0304-3975(99)00324-2", "https://doi.org/10.1007/BF02460299", "https://github.com/vltanh/phylogenetics-open-questions/blob/6c917d4b086f01e16be9062d451d64aaa8e12284/answers/packages/bonizzoni2001.3-representative-rows/lean/lake-manifest.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/6c917d4b086f01e16be9062d451d64aaa8e12284/answers/packages/bonizzoni2001.3-representative-rows/lean/lean-toolchain", "https://github.com/vltanh/phylogenetics-open-questions/blob/6c917d4b086f01e16be9062d451d64aaa8e12284/answers/packages/bonizzoni2001.3-representative-rows/lean/palomar/SparseSP/Challenge.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/6c917d4b086f01e16be9062d451d64aaa8e12284/answers/packages/bonizzoni2001.3-representative-rows/lean/palomar/SparseSP/Solution.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/6c917d4b086f01e16be9062d451d64aaa8e12284/answers/packages/bonizzoni2001.3-representative-rows/lean/palomar/SparseSP/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/6c917d4b086f01e16be9062d451d64aaa8e12284/answers/packages/bonizzoni2001.3-representative-rows/lean/palomar/SparseSP/formalization.yaml", "https://github.com/vltanh/phylogenetics-open-questions/blob/6c917d4b086f01e16be9062d451d64aaa8e12284/answers/packages/bonizzoni2001.3-representative-rows/lean/scripts/Audit.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ]
+       }
+      }
+     ],
      "stages": {
       "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-14",
+        "note": "Trimming both ends places ordinary block substrings inside their literal reference copies. The displacement bound limits the types. Unmarked gaps are periodic by overlapping shortest periods. Moving a clean period to another clean chunk preserves the ordinary strings. The exceptional rows rejoin along the anchor and the potential pays for the private insertions. A shared cost budget controls the mixture, and the column rewards require only lower frequency guarantees. The checks exercise the exact cost oracle and the conditional choice of scripts independently of the small instance shortcut.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/751", "https://github.com/vltanh/phylogenetics-open-questions/blob/6c917d4b086f01e16be9062d451d64aaa8e12284/answers/packages/bonizzoni2001.3-representative-rows/docs/paper.tex", "https://github.com/vltanh/phylogenetics-open-questions/blob/6c917d4b086f01e16be9062d451d64aaa8e12284/answers/packages/bonizzoni2001.3-representative-rows/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/6c917d4b086f01e16be9062d451d64aaa8e12284/answers/packages/bonizzoni2001.3-representative-rows/README.md", "https://github.com/vltanh/phylogenetics-open-questions/blob/6c917d4b086f01e16be9062d451d64aaa8e12284/answers/packages/bonizzoni2001.3-representative-rows/check.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/6c917d4b086f01e16be9062d451d64aaa8e12284/answers/packages/bonizzoni2001.3-representative-rows/solve.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/6c917d4b086f01e16be9062d451d64aaa8e12284/answers/packages/bonizzoni2001.3-representative-rows/lean/SparseSP/Defs.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/6c917d4b086f01e16be9062d451d64aaa8e12284/answers/packages/bonizzoni2001.3-representative-rows/lean/SparseSP/Period.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/6c917d4b086f01e16be9062d451d64aaa8e12284/answers/packages/bonizzoni2001.3-representative-rows/lean/SparseSP/Score.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/6c917d4b086f01e16be9062d451d64aaa8e12284/answers/packages/bonizzoni2001.3-representative-rows/lean/SparseSP/Loss.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/6c917d4b086f01e16be9062d451d64aaa8e12284/answers/packages/bonizzoni2001.3-representative-rows/lean/SparseSP/Targets.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/6c917d4b086f01e16be9062d451d64aaa8e12284/answers/packages/bonizzoni2001.3-representative-rows/lean/SparseSP/Blocks.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/6c917d4b086f01e16be9062d451d64aaa8e12284/answers/packages/bonizzoni2001.3-representative-rows/lean/SparseSP/Approx.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/6c917d4b086f01e16be9062d451d64aaa8e12284/answers/packages/bonizzoni2001.3-representative-rows/lean/SparseSP/Shape.lean", "https://doi.org/10.1016/S0304-3975(99)00324-2", "https://doi.org/10.1007/BF02460299"],
+        "independent": false,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -47268,10 +47425,20 @@
         "note": "Merging each pairwise attachment along its shared row preserves all prior projected costs. Each row contributes its edit distance to k−1 pair bounds in each direction. Independent choice of a copy per representative preserves expected cross-type cost and kills within-type cost. A multiplicity-weighted prefix recursion thus optimizes the representative instance exactly.",
         "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/751", "https://doi.org/10.1016/s0304-3975(99)00324-2", "https://doi.org/10.1016/S0304-3975(99)00324-2"],
         "independent": false,
-        "earlier": false
+        "earlier": true
        }
       ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-14",
+        "note": "The algorithm optimizes the unweighted additive metric objective and permits insertions anywhere. Small average distance allows arbitrarily many mutually distinct words even when no bounded representative cover satisfies the relative error test. The representative result applies without a distance bound. A PTAS on arbitrary inputs remains open.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/751", "https://github.com/vltanh/phylogenetics-open-questions/blob/6c917d4b086f01e16be9062d451d64aaa8e12284/answers/packages/bonizzoni2001.3-representative-rows/docs/paper.tex", "https://github.com/vltanh/phylogenetics-open-questions/blob/6c917d4b086f01e16be9062d451d64aaa8e12284/answers/packages/bonizzoni2001.3-representative-rows/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/6c917d4b086f01e16be9062d451d64aaa8e12284/answers/packages/bonizzoni2001.3-representative-rows/README.md", "https://github.com/vltanh/phylogenetics-open-questions/blob/6c917d4b086f01e16be9062d451d64aaa8e12284/answers/packages/bonizzoni2001.3-representative-rows/check.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/6c917d4b086f01e16be9062d451d64aaa8e12284/answers/packages/bonizzoni2001.3-representative-rows/solve.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/6c917d4b086f01e16be9062d451d64aaa8e12284/answers/packages/bonizzoni2001.3-representative-rows/lean/SparseSP/Defs.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/6c917d4b086f01e16be9062d451d64aaa8e12284/answers/packages/bonizzoni2001.3-representative-rows/lean/SparseSP/Period.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/6c917d4b086f01e16be9062d451d64aaa8e12284/answers/packages/bonizzoni2001.3-representative-rows/lean/SparseSP/Score.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/6c917d4b086f01e16be9062d451d64aaa8e12284/answers/packages/bonizzoni2001.3-representative-rows/lean/SparseSP/Loss.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/6c917d4b086f01e16be9062d451d64aaa8e12284/answers/packages/bonizzoni2001.3-representative-rows/lean/SparseSP/Targets.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/6c917d4b086f01e16be9062d451d64aaa8e12284/answers/packages/bonizzoni2001.3-representative-rows/lean/SparseSP/Blocks.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/6c917d4b086f01e16be9062d451d64aaa8e12284/answers/packages/bonizzoni2001.3-representative-rows/lean/SparseSP/Approx.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/6c917d4b086f01e16be9062d451d64aaa8e12284/answers/packages/bonizzoni2001.3-representative-rows/lean/SparseSP/Shape.lean", "https://doi.org/10.1016/S0304-3975(99)00324-2", "https://doi.org/10.1007/BF02460299"],
+        "independent": false,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -47280,7 +47447,7 @@
         "note": "A bounded representative set for each ε and the checkable inequality 2(k−1)E ≤ εW imply the ratio because pairwise optima sum to W ≤ OPT. This covers restricted families under a fixed letter-and-gap metric. Existence of a PTAS on arbitrary inputs remains unsettled.",
         "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/751", "https://doi.org/10.1016/s0304-3975(99)00324-2", "https://doi.org/10.1016/S0304-3975(99)00324-2"],
         "independent": false,
-        "earlier": false
+        "earlier": true
        },
        {
         "outcome": "passed",
@@ -47290,7 +47457,7 @@
         "note": "Compared the cited result with the source question. The PTAS is for families admitting suitable bounded-size row covers at every relative precision, under unconstrained column placement and an additive metric SP objective. Arbitrary input families remain open.",
         "evidence": ["https://doi.org/10.1016/s0304-3975(99)00324-2", "https://github.com/vltanh/phylogenetics-open-questions/blob/f1297b3bfc2cedddc8c07ef49c1a7b83b43e6ff7/answers/packages/bonizzoni2001.3-representative-rows/README.md"],
         "independent": false,
-        "earlier": false
+        "earlier": true
        }
       ]
      }
@@ -51240,20 +51407,20 @@
    "text": "Whether the $n^{k-\\varepsilon}$ lower bound for $k$-LCS under SETH also holds when the alphabet size is a constant independent of $k$.",
    "kind": "theoretical",
    "tag": "problem",
-   "state": "partial",
+   "state": "claimed",
    "at": "Section I.B (Results), p. 61",
-   "answer": "A draft on GitHub gives a constant-alphabet SETH lower bound with exponent $k/2$. The requested exponent $k$ for ordinary global multiple LCS remains open in this result.",
+   "answer": "A draft on GitHub gives the SETH lower bound with exponent $k$ for every fixed $k\\ge3$ on a common eight-letter alphabet, including equal lengths. The two-string case has a published binary lower bound.",
    "by": [
     {
-     "relation": "partial_answer",
-     "scope": "The draft's reduction rules out exponents below $k/2$. The original question asks to exclude every exponent below $k$ for a fixed alphabet.",
+     "relation": "resolution",
+     "scope": "The threshold concerns ordinary unweighted global subsequences, allows equal lengths and uses the same alphabet for every fixed k. The size estimate is linear in the group list length for fixed k and clause count. Together with the published binary bound of Bringmann and Künnemann for two strings, the conditional exponent covers every fixed k at least two.",
      "publication": "draft",
      "check": "checked",
      "works": [
       {
        "title": "A constant-alphabet SETH lower bound for global multiple LCS",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/abboud2015.2-two-guards",
-       "shows": "For global multiple LCS on a fixed nine-letter alphabet and any fixed $k\\ge 3$, an exact $O(n^{k/2-\\epsilon})$ algorithm for $k$ words of length $n$ would refute SETH. Eight letters suffice when word lengths are bounded by $n$.",
+       "shows": "For every fixed $k\\ge3$ and every $\\varepsilon>0$, a deterministic $O(n^{k-\\varepsilon})$ algorithm deciding whether the global LCS length of $k$ length-$n$ strings over eight letters exceeds a given threshold would refute SETH. Seven letters suffice for lengths bounded by $n$.",
        "draft": true
       }
      ],
@@ -51269,8 +51436,69 @@
        "type": "human"
       }
      ],
+     "lean": [
+      {
+       "name": "BinaryPad",
+       "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/abboud2015.2-two-guards/lean",
+       "credits": [
+        {
+         "name": "The-Anh Vu-Le",
+         "role": "directed by",
+         "type": "human"
+        }
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-14",
+          "note": "Lean proves the existence of periods, the binary capacity bound and its attainment, the selector equivalence, clause coverage, the length bound and preservation of the threshold under equalization. The final theorem uses lists of local choices with a satisfaction predicate. The manuscript interprets these lists as assignments or vertices and derives the construction time and the SETH implication.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/730", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/docs/paper.tex", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/README.md", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/reduction.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/check.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/oracle.cpp", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/BinaryPad/Defs.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/BinaryPad/Frame.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/BinaryPad/Tape.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/BinaryPad/Budget.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/BinaryPad/Chunks.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/BinaryPad/Span.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/BinaryPad/Extract.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/BinaryPad/Charge.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/BinaryPad/Upper.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/BinaryPad/Window.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/BinaryPad/Lower.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/BinaryPad/Slots.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/BinaryPad/Clauses.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/BinaryPad/Payload.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/BinaryPad/Size.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/BinaryPad/Results.lean", "https://doi.org/10.1109/FOCS.2015.14", "https://people.csail.mit.edu/virgi/LCS.pdf#page=23", "https://doi.org/10.1016/S0022-0000(03)00078-3", "https://arxiv.org/pdf/1502.01063#page=3", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/lake-manifest.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/lean-toolchain", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/palomar/BinaryPad/Challenge.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/palomar/BinaryPad/Solution.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/palomar/BinaryPad/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/palomar/BinaryPad/formalization.yaml", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/scripts/Audit.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-14",
+          "note": "The pinned Lake build and axiom audit pass for the library and Solution. Local Comparator accepts the Solution against the independent Challenge with Lean, NanoDa and verified Con-Ron. The library and Solution use only propositional extensionality, classical choice and quotient soundness. The independent Challenge placeholders are outside the library and Solution. The final target relates grouped clause coverage to a strict LCS threshold and bounds equalized lengths. SAT running times are outside the kernel check.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/730", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/lake-manifest.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/lean-toolchain", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/palomar/BinaryPad/Challenge.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/palomar/BinaryPad/Solution.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/palomar/BinaryPad/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/palomar/BinaryPad/formalization.yaml", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/scripts/Audit.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "proof": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-14",
+          "note": "The upper bound splits the anchor embedding at the outer binary strings, retains one pair of guards per intact block and charges the cells between the paired guards in each row. The lower bound chooses a window in the repeated lists and applies the allocation identity on each side. The slot induction bounds the effect of skipping an initial mark run. The existential choice in the final statement is recovered from actual list membership. A longest row excludes the filler from every common subsequence.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/730", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/docs/paper.tex", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/README.md", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/reduction.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/check.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/oracle.cpp", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/BinaryPad/Defs.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/BinaryPad/Frame.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/BinaryPad/Tape.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/BinaryPad/Budget.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/BinaryPad/Chunks.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/BinaryPad/Span.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/BinaryPad/Extract.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/BinaryPad/Charge.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/BinaryPad/Upper.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/BinaryPad/Window.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/BinaryPad/Lower.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/BinaryPad/Slots.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/BinaryPad/Clauses.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/BinaryPad/Payload.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/BinaryPad/Size.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/BinaryPad/Results.lean", "https://doi.org/10.1109/FOCS.2015.14", "https://people.csail.mit.edu/virgi/LCS.pdf#page=23", "https://doi.org/10.1016/S0022-0000(03)00078-3", "https://arxiv.org/pdf/1502.01063#page=3", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/lake-manifest.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/lean-toolchain", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/palomar/BinaryPad/Challenge.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/palomar/BinaryPad/Solution.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/palomar/BinaryPad/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/palomar/BinaryPad/formalization.yaml", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/scripts/Audit.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ]
+       }
+      }
+     ],
      "stages": {
       "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-14",
+        "note": "The periods have reciprocal sum just above one. A marked binary run consumes at least its length in total cells. Replacing disjoint groups of runs attains the bound with independently chosen excess capacities. Each intact fragment that fails to fit a list excludes an extra block of cells from the binary match. The missing-guard charge covers the other fragments. A slot with no common dot can use a later dot only at the expense of initial marks. SAT assignments cover the clauses exactly when the threshold is exceeded. The resulting exponent saving is independent of clause width. A separate dynamic program returns 769 and 768 on the positive and negative selector examples at cutoff 768.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/730", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/docs/paper.tex", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/README.md", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/reduction.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/check.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/oracle.cpp", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/BinaryPad/Defs.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/BinaryPad/Frame.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/BinaryPad/Tape.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/BinaryPad/Budget.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/BinaryPad/Chunks.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/BinaryPad/Span.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/BinaryPad/Extract.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/BinaryPad/Charge.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/BinaryPad/Upper.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/BinaryPad/Window.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/BinaryPad/Lower.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/BinaryPad/Slots.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/BinaryPad/Clauses.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/BinaryPad/Payload.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/BinaryPad/Size.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/BinaryPad/Results.lean", "https://doi.org/10.1109/FOCS.2015.14", "https://people.csail.mit.edu/virgi/LCS.pdf#page=23", "https://doi.org/10.1016/S0022-0000(03)00078-3", "https://arxiv.org/pdf/1502.01063#page=3"],
+        "independent": false,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -51279,10 +51507,20 @@
         "note": "For each intact block the guard positions define disjoint nonempty intervals in each other input. The excess from payloads in broken or nonsingleton blocks is at most D[U+(k−1)(s+U)]. Subtracting kDU for missing guards leaves (k−1)sD=R−1, strictly below the gain R from a good cyclic offset. Claim 10 and Lemma 11 in the full manuscript provide normalized words. The package’s exhaustive and crossing checks pass.",
         "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/730", "https://doi.org/10.1109/focs.2015.14", "https://doi.org/10.1109/FOCS.2015.14", "https://people.csail.mit.edu/virgi/LCS.pdf#page=23", "https://doi.org/10.1016/S0022-0000(03)00078-3", "https://arxiv.org/pdf/1502.01063#page=3"],
         "independent": false,
-        "earlier": false
+        "earlier": true
        }
       ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-14",
+        "note": "The threshold concerns ordinary unweighted global subsequences, allows equal lengths and uses the same alphabet for every fixed k. The size estimate is linear in the group list length for fixed k and clause count. Together with the published binary bound of Bringmann and Künnemann for two strings, the conditional exponent covers every fixed k at least two.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/730", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/docs/paper.tex", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/README.md", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/reduction.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/check.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/oracle.cpp", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/BinaryPad/Defs.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/BinaryPad/Frame.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/BinaryPad/Tape.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/BinaryPad/Budget.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/BinaryPad/Chunks.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/BinaryPad/Span.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/BinaryPad/Extract.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/BinaryPad/Charge.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/BinaryPad/Upper.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/BinaryPad/Window.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/BinaryPad/Lower.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/BinaryPad/Slots.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/BinaryPad/Clauses.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/BinaryPad/Payload.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/BinaryPad/Size.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/cc7933d91f922bb10374ad7ec5141d3d97607430/answers/packages/abboud2015.2-two-guards/lean/BinaryPad/Results.lean", "https://doi.org/10.1109/FOCS.2015.14", "https://people.csail.mit.edu/virgi/LCS.pdf#page=23", "https://doi.org/10.1016/S0022-0000(03)00078-3", "https://arxiv.org/pdf/1502.01063#page=3"],
+        "independent": false,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -51291,7 +51529,7 @@
         "note": "Squaring the list length in the reduction yields the exclusion below k/2 for deterministic exact algorithms and fixed k>2. Padding with a fresh letter preserves common subsequences. The target exponent k in Abboud et al. remains open.",
         "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/730", "https://doi.org/10.1109/focs.2015.14", "https://doi.org/10.1109/FOCS.2015.14", "https://people.csail.mit.edu/virgi/LCS.pdf#page=23", "https://doi.org/10.1016/S0022-0000(03)00078-3", "https://arxiv.org/pdf/1502.01063#page=3"],
         "independent": false,
-        "earlier": false
+        "earlier": true
        },
        {
         "outcome": "passed",
@@ -51301,7 +51539,7 @@
         "note": "Compared the cited result with the source question. The draft's reduction rules out exponents below $k/2$. The original question asks to exclude every exponent below $k$ for a fixed alphabet.",
         "evidence": ["https://doi.org/10.1109/focs.2015.14", "https://github.com/vltanh/phylogenetics-open-questions/blob/f1297b3bfc2cedddc8c07ef49c1a7b83b43e6ff7/answers/packages/abboud2015.2-two-guards/README.md"],
         "independent": false,
-        "earlier": false
+        "earlier": true
        }
       ]
      }

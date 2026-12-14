@@ -7574,11 +7574,11 @@
    "tag": "direction",
    "state": "partial",
    "at": "Section 1.3 (Markov Evolutionary Trees and Mixtures of Hamming Balls), p. 4 of the PDF; see also Section 1, p. 1 (\"we work with a binary alphabet\")",
-   "answer": "Feldman, O’Donnell and Servedio prove polynomial-time distribution learning for every fixed-size product mixture, including the full fixed-alphabet star model. Mossel and Roch give a learner on quantitatively nonsingular trees and a noisy-parity obstruction for a proper learner on unrestricted trees with four or more states. The unrestricted three-state case remains open.",
+   "answer": "Fixed-size product mixtures and star trees have polynomial-time learners. Mossel and Roch give a learner on quantitatively nonsingular trivalent trees and a conditional noisy-parity obstruction to efficient proper learning with at least four states. A draft on GitHub bounds the distance from the same noisy parity examples to every three-state tree. Learning unrestricted three-state trees remains open in these results.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "The generalization holds on the stated quantitatively nonsingular class. The obstruction for unrestricted alphabets of size at least four is conditional on hardness of noisy parity. The unrestricted three-state case remains open.",
+     "scope": "The conditional obstruction applies to proper learning on unrestricted trees for each fixed $j\\ge4$. The positive result requires the stated quantitative hypotheses on trivalent trees. The unrestricted ternary case and learners that only sample from a hypothesis are outside the reduction.",
      "publication": "published",
      "check": "independently_checked",
      "works": [
@@ -7591,8 +7591,69 @@
       }
      ],
      "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/cryan1998.1-pac-learning",
+     "lean": [
+      {
+       "name": "ParityTree",
+       "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/cryan1998.1-parity-distance/lean",
+       "credits": [
+        {
+         "name": "The-Anh Vu-Le",
+         "role": "directed by",
+         "type": "human"
+        }
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-14",
+          "note": "Lean verifies the four-state update on a list of membership and fresh bits and the clean prediction bound for a joint evaluator on any finite input domain. The realization by a tree, the cost of pruning, the computational assumption and the published positive PAC learner lie outside these targets.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/732", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/docs/paper.tex", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/README.md", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/check.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/ParityTree/Defs.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-pac-learning/README.md", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/ParityTree/Risk.lean", "https://doi.org/10.1109/SFCS.1998.743494", "https://doi.org/10.1214/105051606000000024", "https://arxiv.org/pdf/cs/0502076#page=7", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/lake-manifest.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/lean-toolchain", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/palomar/ParityTree/Challenge.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/palomar/ParityTree/Solution.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/palomar/ParityTree/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/palomar/ParityTree/formalization.yaml", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/scripts/Audit.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-14",
+          "note": "The pinned Lake build and axiom audit pass for the library and Solution. Local Comparator accepts the Solution against the independent Challenge with Lean, NanoDa and verified Con-Ron. The library and Solution use only propositional extensionality, classical choice and quotient soundness. The audit excludes the statement placeholders in Challenge. The registered targets concern the state update and the deterministic evaluator bound.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/732", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/lake-manifest.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/lean-toolchain", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/palomar/ParityTree/Challenge.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/palomar/ParityTree/Solution.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/palomar/ParityTree/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/palomar/ParityTree/formalization.yaml", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/scripts/Audit.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "proof": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-14",
+          "note": "The state recursion emits each fresh bit and accumulates the masked XOR. The likelihood comparison charges wrong labels pointwise, including ties, then sums over both labels and the input law. A positive margin allows division by one minus twice the flip rate.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/732", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/docs/paper.tex", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/README.md", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/check.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/ParityTree/Defs.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-pac-learning/README.md", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/ParityTree/Risk.lean", "https://doi.org/10.1109/SFCS.1998.743494", "https://doi.org/10.1214/105051606000000024", "https://arxiv.org/pdf/cs/0502076#page=7", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/lake-manifest.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/lean-toolchain", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/palomar/ParityTree/Challenge.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/palomar/ParityTree/Solution.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/palomar/ParityTree/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/palomar/ParityTree/formalization.yaml", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/scripts/Audit.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
+      }
+     ],
      "stages": {
       "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-14",
+        "note": "The state records the fresh bit and the parity after the update. Flipping only the terminal readout gives the joint samples. At each clean prediction error the sum of absolute mass errors is at least the input mass times one minus twice the flip rate. Pruning an explicit hypothesis supplies the compared likelihoods. The positive learning theorem needs all node marginals bounded below and edge determinants bounded as in Theorem 1, with the relaxed upper bound only for supplied topology.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/732", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/docs/paper.tex", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/README.md", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/check.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/ParityTree/Defs.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-pac-learning/README.md", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/ParityTree/Risk.lean", "https://doi.org/10.1109/SFCS.1998.743494", "https://doi.org/10.1214/105051606000000024", "https://arxiv.org/pdf/cs/0502076#page=7"],
+        "independent": true,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -7601,10 +7662,20 @@
         "note": "The hidden pair of current bit and running parity uses four states. Every incorrect clean prediction incurs joint L¹ error at least (1−2α)2⁻ⁿ at that input. Pruning on the learned explicit tree gives the predictor. Unused states extend this construction to larger alphabets.",
         "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/732", "https://doi.org/10.1109/sfcs.1998.743494", "https://doi.org/10.1214/105051606000000024", "https://arxiv.org/pdf/cs/0502076#page=5"],
         "independent": true,
-        "earlier": false
+        "earlier": true
        }
       ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-14",
+        "note": "The conditional obstruction applies to proper learning on unrestricted trees for each fixed $j\\ge4$. The positive result requires the stated quantitative hypotheses on trivalent trees. The unrestricted ternary case and learners that only sample from a hypothesis are outside the reduction.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/732", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/docs/paper.tex", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/README.md", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/check.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/ParityTree/Defs.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-pac-learning/README.md", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/ParityTree/Risk.lean", "https://doi.org/10.1109/SFCS.1998.743494", "https://doi.org/10.1214/105051606000000024", "https://arxiv.org/pdf/cs/0502076#page=7"],
+        "independent": true,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -7613,7 +7684,7 @@
         "note": "The noisy-parity implication is conditional. Mossel and Roch’s positive result requires quantitative determinant and marginal bounds on trivalent trees. The unrestricted three-state case and learners without an efficient evaluator are outside the reduction.",
         "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/732", "https://doi.org/10.1109/sfcs.1998.743494", "https://doi.org/10.1214/105051606000000024", "https://arxiv.org/pdf/cs/0502076#page=5"],
         "independent": true,
-        "earlier": false
+        "earlier": true
        },
        {
         "outcome": "passed",
@@ -7623,35 +7694,91 @@
         "note": "Compared the cited result with the source question. The generalization holds on the stated quantitatively nonsingular class. The obstruction for unrestricted alphabets of size at least four is conditional on hardness of noisy parity. The unrestricted three-state case remains open.",
         "evidence": ["https://doi.org/10.1109/sfcs.1998.743494", "https://github.com/vltanh/phylogenetics-open-questions/blob/db4e5a9186e163c7210cdb3d2fa0310f84adfa34/answers/packages/cryan1998.1-pac-learning/README.md", "https://doi.org/10.1214/105051606000000024", "https://arxiv.org/abs/cs/0502076"],
         "independent": true,
-        "earlier": false
+        "earlier": true
        }
       ]
      }
     },
     {
      "relation": "partial_answer",
-     "scope": "The paper settles the product-mixture consequence in the original question, including arbitrary component biases, and covers the full star-tree case. General branching remains a separate part of the question.",
-     "publication": "published",
+     "scope": "This identifies the hidden alphabet size needed for the direct noisy-parity example, even allowing approximations below the given distance. It rules out extending this representation to ternary trees. The unrestricted ternary learning problem remains open.",
+     "publication": "draft",
      "check": "independently_checked",
      "works": [
       {
-       "title": "Learning Mixtures of Product Distributions over Discrete Domains",
-       "url": "https://doi.org/10.1137/060670705",
-       "authors": "Jon Feldman, Ryan O'Donnell, Rocco A. Servedio",
-       "year": "2008",
-       "shows": "For fixed $j$, Feldman, O’Donnell and Servedio properly PAC-learn any $j$-component mixture of product laws over a fixed finite coordinate alphabet, in polynomial time. This includes the binary pure-distribution consequence and the full $j$-state star-tree model."
+       "title": "Noisy parity and the distance to three-state Markov trees",
+       "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/cryan1998.1-parity-distance",
+       "shows": "Let a noisy parity label on independent fair bits use at least two inputs and flip with probability $0\\le\\alpha\\le 1/2$. Every Markov tree with at most three hidden states per vertex has full $\\ell_1$ distance at least $\\sqrt{2-2\\alpha}-1$ from the joint law, regardless of topology. A star attains the bound for two selected inputs. For $\\alpha<1/2$ the minimum hidden alphabet size for exact realization is four.",
+       "draft": true
       }
      ],
-     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/cryan1998.1-pac-learning",
+     "credits": [
+      {
+       "name": "The-Anh Vu-Le",
+       "role": "directed by",
+       "type": "human"
+      }
+     ],
+     "lean": [
+      {
+       "name": "ParityTree",
+       "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/cryan1998.1-parity-distance/lean",
+       "credits": [
+        {
+         "name": "The-Anh Vu-Le",
+         "role": "directed by",
+         "type": "human"
+        }
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-14",
+          "note": "Lean proves the exact full L¹ minimum for mixtures of at most three products on the binary cube and on finite blocks with balanced Boolean maps and nonnegative base weights. The lower bound uses a normalized competitor in product form. The paper derives the block hypotheses by conditioning at the median vertex of a tree, identifies the parity law and realizes the attaining star for two selected inputs.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/732", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/docs/paper.tex", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/README.md", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/check.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/ParityTree/Defs.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/ParityTree/Sum.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/ParityTree/Face.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/ParityTree/Event.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/ParityTree/Bound.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/ParityTree/Sharp.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/ParityTree/Branch.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/ParityTree/Lift.lean", "https://doi.org/10.1109/SFCS.1998.743494", "https://doi.org/10.1214/105051606000000024", "https://arxiv.org/pdf/cs/0502076#page=7", "https://seigal.github.io/seigal2018mixtures.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/lake-manifest.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/lean-toolchain", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/palomar/ParityTree/Challenge.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/palomar/ParityTree/Solution.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/palomar/ParityTree/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/palomar/ParityTree/formalization.yaml", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/scripts/Audit.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-14",
+          "note": "The pinned Lake build and axiom audit pass for the library and Solution. Local Comparator accepts the Solution against the independent Challenge with Lean, NanoDa and verified Con-Ron. The library and Solution use only propositional extensionality, classical choice and quotient soundness. The audit excludes the statement placeholders in Challenge. The kernel checks the cube optimization and branch factorization statements.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/732", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/lake-manifest.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/lean-toolchain", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/palomar/ParityTree/Challenge.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/palomar/ParityTree/Solution.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/palomar/ParityTree/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/palomar/ParityTree/formalization.yaml", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/scripts/Audit.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "proof": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-14",
+          "note": "The proof orients the cube by comparing product factors, expands incident determinants and separately handles vanishing entries. Singleton and pair event errors control both products on the selected face. The witness and its mass and distance are explicit. Projection contracts full L¹ distance, while the balanced lift preserves it and factors coordinatewise.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/732", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/docs/paper.tex", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/README.md", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/check.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/ParityTree/Defs.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/ParityTree/Sum.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/ParityTree/Face.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/ParityTree/Event.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/ParityTree/Bound.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/ParityTree/Sharp.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/ParityTree/Branch.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/ParityTree/Lift.lean", "https://doi.org/10.1109/SFCS.1998.743494", "https://doi.org/10.1214/105051606000000024", "https://arxiv.org/pdf/cs/0502076#page=7", "https://seigal.github.io/seigal2018mixtures.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/lake-manifest.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/lean-toolchain", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/palomar/ParityTree/Challenge.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/palomar/ParityTree/Solution.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/palomar/ParityTree/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/palomar/ParityTree/formalization.yaml", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/scripts/Audit.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
+      }
+     ],
      "stages": {
       "paper": [
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
         "type": "ai",
-        "date": "2026-12-12",
-        "note": "A product component is a root state and its coordinate marginals are the rows of pendant transition matrices. The mixture learner therefore returns a proper star tree. Setting KL tolerance to ε²/2 suffices by Pinsker’s inequality even under the full L¹ convention.",
-        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/733", "https://doi.org/10.1109/sfcs.1998.743494", "https://doi.org/10.1137/060670705", "https://www1.cs.columbia.edu/~rocco/Public/FOS-discrete-distributions-journal-final.pdf#page=4"],
+        "date": "2026-12-14",
+        "note": "At an odd vertex chosen by comparing the first two product factors, the incident determinants of their sum are nonnegative. A third product preserves the sign of at least one face, also when a summand vanishes there at the chosen vertex. An event can lose at most half the full distance. Applying this to the even cells and bounding the product of the odd cells gives the quadratic lower bound. Moving mass on a face yields a matching rank-one slice. Projection at the median of marked leaves applies to every topology. Lifting attains equality in the block mixture class, which can be larger than the tree class.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/732", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/docs/paper.tex", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/README.md", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/check.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/ParityTree/Defs.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/ParityTree/Sum.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/ParityTree/Face.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/ParityTree/Event.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/ParityTree/Bound.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/ParityTree/Sharp.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/ParityTree/Branch.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/ParityTree/Lift.lean", "https://doi.org/10.1109/SFCS.1998.743494", "https://doi.org/10.1214/105051606000000024", "https://arxiv.org/pdf/cs/0502076#page=7", "https://seigal.github.io/seigal2018mixtures.pdf"],
         "independent": true,
         "earlier": false
        }
@@ -7661,11 +7788,124 @@
         "outcome": "passed",
         "by": "OpenAI Codex",
         "type": "ai",
+        "date": "2026-12-14",
+        "note": "This identifies the hidden alphabet size needed for the direct noisy-parity example, even allowing approximations below the given distance. It rules out extending this representation to ternary trees. The unrestricted ternary learning problem remains open.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/732", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/docs/paper.tex", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/README.md", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/check.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/ParityTree/Defs.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/ParityTree/Sum.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/ParityTree/Face.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/ParityTree/Event.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/ParityTree/Bound.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/ParityTree/Sharp.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/ParityTree/Branch.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/9d2a59676880d826809cb0676b4a8fdd6a5edb32/answers/packages/cryan1998.1-parity-distance/lean/ParityTree/Lift.lean", "https://doi.org/10.1109/SFCS.1998.743494", "https://doi.org/10.1214/105051606000000024", "https://arxiv.org/pdf/cs/0502076#page=7", "https://seigal.github.io/seigal2018mixtures.pdf"],
+        "independent": true,
+        "earlier": false
+       }
+      ]
+     }
+    },
+    {
+     "relation": "partial_answer",
+     "scope": "For fixed $j\\ge2$ this settles the pure-distribution consequence with arbitrary Bernoulli biases and the entire $j$-state star case. On general trees the leaves can be dependent given the root. The polynomial degree depends on the fixed component and alphabet sizes.",
+     "publication": "published",
+     "check": "independently_checked",
+     "works": [
+      {
+       "title": "Learning Mixtures of Product Distributions over Discrete Domains",
+       "url": "https://doi.org/10.1137/060670705",
+       "authors": "Jon Feldman, Ryan O'Donnell, Rocco A. Servedio",
+       "year": "2008",
+       "shows": "The output mixture has the same component count and small forward KL divergence with the requested confidence. Taking the alphabet size equal to the component count gives the star-tree application."
+      }
+     ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/cryan1998.1-pac-learning",
+     "lean": [
+      {
+       "name": "StarMixture",
+       "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/cryan1998.1-pac-learning/lean",
+       "credits": [
+        {
+         "name": "The-Anh Vu-Le",
+         "role": "directed by",
+         "type": "human"
+        }
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-14",
+          "note": "Lean proves finite Pinsker with the support condition, optimality of the coefficient, normalization of the mixture and its extended rows, preservation of full L¹ distance and the deterministic error implication for the output star. The existence of the learning algorithm, its confidence and its polynomial running time are the published inputs.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/733", "https://github.com/vltanh/phylogenetics-open-questions/blob/6bad7dd3828e2cc16cd89ecc71e292421e72e8c1/answers/packages/cryan1998.1-pac-learning/docs/paper.tex", "https://github.com/vltanh/phylogenetics-open-questions/blob/6bad7dd3828e2cc16cd89ecc71e292421e72e8c1/answers/packages/cryan1998.1-pac-learning/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/6bad7dd3828e2cc16cd89ecc71e292421e72e8c1/answers/packages/cryan1998.1-pac-learning/mixtures.md", "https://github.com/vltanh/phylogenetics-open-questions/blob/6bad7dd3828e2cc16cd89ecc71e292421e72e8c1/answers/packages/cryan1998.1-pac-learning/check.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/6bad7dd3828e2cc16cd89ecc71e292421e72e8c1/answers/packages/cryan1998.1-pac-learning/lean/StarMixture/Defs.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/6bad7dd3828e2cc16cd89ecc71e292421e72e8c1/answers/packages/cryan1998.1-pac-learning/lean/StarMixture/Calc.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/6bad7dd3828e2cc16cd89ecc71e292421e72e8c1/answers/packages/cryan1998.1-pac-learning/lean/StarMixture/Pins.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/6bad7dd3828e2cc16cd89ecc71e292421e72e8c1/answers/packages/cryan1998.1-pac-learning/lean/StarMixture/Law.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/6bad7dd3828e2cc16cd89ecc71e292421e72e8c1/answers/packages/cryan1998.1-pac-learning/lean/StarMixture/Best.lean", "https://doi.org/10.1109/SFCS.1998.743494", "https://doi.org/10.1137/060670705", "https://www1.cs.columbia.edu/~rocco/Public/FOS-discrete-distributions-journal-final.pdf#page=4", "https://sites.math.washington.edu/~ddrusv/crs/Math_581_2023/Slides_6.pdf#page=12", "https://github.com/vltanh/phylogenetics-open-questions/blob/6bad7dd3828e2cc16cd89ecc71e292421e72e8c1/answers/packages/cryan1998.1-pac-learning/lean/lake-manifest.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/6bad7dd3828e2cc16cd89ecc71e292421e72e8c1/answers/packages/cryan1998.1-pac-learning/lean/lean-toolchain", "https://github.com/vltanh/phylogenetics-open-questions/blob/6bad7dd3828e2cc16cd89ecc71e292421e72e8c1/answers/packages/cryan1998.1-pac-learning/lean/palomar/StarMixture/Challenge.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/6bad7dd3828e2cc16cd89ecc71e292421e72e8c1/answers/packages/cryan1998.1-pac-learning/lean/palomar/StarMixture/Solution.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/6bad7dd3828e2cc16cd89ecc71e292421e72e8c1/answers/packages/cryan1998.1-pac-learning/lean/palomar/StarMixture/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/6bad7dd3828e2cc16cd89ecc71e292421e72e8c1/answers/packages/cryan1998.1-pac-learning/lean/palomar/StarMixture/formalization.yaml", "https://github.com/vltanh/phylogenetics-open-questions/blob/6bad7dd3828e2cc16cd89ecc71e292421e72e8c1/answers/packages/cryan1998.1-pac-learning/lean/scripts/Audit.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-14",
+          "note": "The pinned Lake build and axiom audit pass for the library and Solution. Local Comparator accepts the Solution against the independent Challenge with Lean, NanoDa and verified Con-Ron. The library and Solution use only propositional extensionality, classical choice and quotient soundness. The audit excludes the independent Challenge placeholders. The star error implication assumes a successful output with finite forward divergence.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/733", "https://github.com/vltanh/phylogenetics-open-questions/blob/6bad7dd3828e2cc16cd89ecc71e292421e72e8c1/answers/packages/cryan1998.1-pac-learning/lean/lake-manifest.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/6bad7dd3828e2cc16cd89ecc71e292421e72e8c1/answers/packages/cryan1998.1-pac-learning/lean/lean-toolchain", "https://github.com/vltanh/phylogenetics-open-questions/blob/6bad7dd3828e2cc16cd89ecc71e292421e72e8c1/answers/packages/cryan1998.1-pac-learning/lean/palomar/StarMixture/Challenge.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/6bad7dd3828e2cc16cd89ecc71e292421e72e8c1/answers/packages/cryan1998.1-pac-learning/lean/palomar/StarMixture/Solution.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/6bad7dd3828e2cc16cd89ecc71e292421e72e8c1/answers/packages/cryan1998.1-pac-learning/lean/palomar/StarMixture/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/6bad7dd3828e2cc16cd89ecc71e292421e72e8c1/answers/packages/cryan1998.1-pac-learning/lean/palomar/StarMixture/formalization.yaml", "https://github.com/vltanh/phylogenetics-open-questions/blob/6bad7dd3828e2cc16cd89ecc71e292421e72e8c1/answers/packages/cryan1998.1-pac-learning/lean/scripts/Audit.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "proof": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-14",
+          "note": "The derivative of the scalar remainder is monotone on positive inputs and vanishes at one. The proof treats zero target mass separately, completes the square and sums over the sample space. The binary laws witness failure for every smaller nonnegative coefficient. Factoring finite sums proves normalization. Reindexing by the injected pattern map removes exactly the zero-mass terms.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/733", "https://github.com/vltanh/phylogenetics-open-questions/blob/6bad7dd3828e2cc16cd89ecc71e292421e72e8c1/answers/packages/cryan1998.1-pac-learning/docs/paper.tex", "https://github.com/vltanh/phylogenetics-open-questions/blob/6bad7dd3828e2cc16cd89ecc71e292421e72e8c1/answers/packages/cryan1998.1-pac-learning/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/6bad7dd3828e2cc16cd89ecc71e292421e72e8c1/answers/packages/cryan1998.1-pac-learning/mixtures.md", "https://github.com/vltanh/phylogenetics-open-questions/blob/6bad7dd3828e2cc16cd89ecc71e292421e72e8c1/answers/packages/cryan1998.1-pac-learning/check.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/6bad7dd3828e2cc16cd89ecc71e292421e72e8c1/answers/packages/cryan1998.1-pac-learning/lean/StarMixture/Defs.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/6bad7dd3828e2cc16cd89ecc71e292421e72e8c1/answers/packages/cryan1998.1-pac-learning/lean/StarMixture/Calc.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/6bad7dd3828e2cc16cd89ecc71e292421e72e8c1/answers/packages/cryan1998.1-pac-learning/lean/StarMixture/Pins.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/6bad7dd3828e2cc16cd89ecc71e292421e72e8c1/answers/packages/cryan1998.1-pac-learning/lean/StarMixture/Law.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/6bad7dd3828e2cc16cd89ecc71e292421e72e8c1/answers/packages/cryan1998.1-pac-learning/lean/StarMixture/Best.lean", "https://doi.org/10.1109/SFCS.1998.743494", "https://doi.org/10.1137/060670705", "https://www1.cs.columbia.edu/~rocco/Public/FOS-discrete-distributions-journal-final.pdf#page=4", "https://sites.math.washington.edu/~ddrusv/crs/Math_581_2023/Slides_6.pdf#page=12", "https://github.com/vltanh/phylogenetics-open-questions/blob/6bad7dd3828e2cc16cd89ecc71e292421e72e8c1/answers/packages/cryan1998.1-pac-learning/lean/lake-manifest.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/6bad7dd3828e2cc16cd89ecc71e292421e72e8c1/answers/packages/cryan1998.1-pac-learning/lean/lean-toolchain", "https://github.com/vltanh/phylogenetics-open-questions/blob/6bad7dd3828e2cc16cd89ecc71e292421e72e8c1/answers/packages/cryan1998.1-pac-learning/lean/palomar/StarMixture/Challenge.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/6bad7dd3828e2cc16cd89ecc71e292421e72e8c1/answers/packages/cryan1998.1-pac-learning/lean/palomar/StarMixture/Solution.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/6bad7dd3828e2cc16cd89ecc71e292421e72e8c1/answers/packages/cryan1998.1-pac-learning/lean/palomar/StarMixture/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/6bad7dd3828e2cc16cd89ecc71e292421e72e8c1/answers/packages/cryan1998.1-pac-learning/lean/palomar/StarMixture/formalization.yaml", "https://github.com/vltanh/phylogenetics-open-questions/blob/6bad7dd3828e2cc16cd89ecc71e292421e72e8c1/answers/packages/cryan1998.1-pac-learning/lean/scripts/Audit.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ]
+       }
+      }
+     ],
+     "stages": {
+      "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-14",
+        "note": "The cited guarantee is forward relative entropy in natural units and supplies a proper mixture on the success event. Its weights and stochastic rows give the star. Padding preserves the full distance since any pattern using an extra symbol has mass zero. The support hypothesis follows from finite forward divergence. Summing the scalar bound with the mass constraints gives the required Pinsker constant, which is sharp by the binary witness.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/733", "https://github.com/vltanh/phylogenetics-open-questions/blob/6bad7dd3828e2cc16cd89ecc71e292421e72e8c1/answers/packages/cryan1998.1-pac-learning/docs/paper.tex", "https://github.com/vltanh/phylogenetics-open-questions/blob/6bad7dd3828e2cc16cd89ecc71e292421e72e8c1/answers/packages/cryan1998.1-pac-learning/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/6bad7dd3828e2cc16cd89ecc71e292421e72e8c1/answers/packages/cryan1998.1-pac-learning/mixtures.md", "https://github.com/vltanh/phylogenetics-open-questions/blob/6bad7dd3828e2cc16cd89ecc71e292421e72e8c1/answers/packages/cryan1998.1-pac-learning/check.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/6bad7dd3828e2cc16cd89ecc71e292421e72e8c1/answers/packages/cryan1998.1-pac-learning/lean/StarMixture/Defs.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/6bad7dd3828e2cc16cd89ecc71e292421e72e8c1/answers/packages/cryan1998.1-pac-learning/lean/StarMixture/Calc.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/6bad7dd3828e2cc16cd89ecc71e292421e72e8c1/answers/packages/cryan1998.1-pac-learning/lean/StarMixture/Pins.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/6bad7dd3828e2cc16cd89ecc71e292421e72e8c1/answers/packages/cryan1998.1-pac-learning/lean/StarMixture/Law.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/6bad7dd3828e2cc16cd89ecc71e292421e72e8c1/answers/packages/cryan1998.1-pac-learning/lean/StarMixture/Best.lean", "https://doi.org/10.1109/SFCS.1998.743494", "https://doi.org/10.1137/060670705", "https://www1.cs.columbia.edu/~rocco/Public/FOS-discrete-distributions-journal-final.pdf#page=4", "https://sites.math.washington.edu/~ddrusv/crs/Math_581_2023/Slides_6.pdf#page=12"],
+        "independent": true,
+        "earlier": false
+       },
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-12",
+        "note": "A product component is a root state and its coordinate marginals are the rows of pendant transition matrices. The mixture learner therefore returns a proper star tree. Setting KL tolerance to ε²/2 suffices by Pinsker’s inequality even under the full L¹ convention.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/733", "https://doi.org/10.1109/sfcs.1998.743494", "https://doi.org/10.1137/060670705", "https://www1.cs.columbia.edu/~rocco/Public/FOS-discrete-distributions-journal-final.pdf#page=4"],
+        "independent": true,
+        "earlier": true
+       }
+      ],
+      "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-14",
+        "note": "For fixed $j\\ge2$ this settles the pure-distribution consequence with arbitrary Bernoulli biases and the entire $j$-state star case. On general trees the leaves can be dependent given the root. The polynomial degree depends on the fixed component and alphabet sizes.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/733", "https://github.com/vltanh/phylogenetics-open-questions/blob/6bad7dd3828e2cc16cd89ecc71e292421e72e8c1/answers/packages/cryan1998.1-pac-learning/docs/paper.tex", "https://github.com/vltanh/phylogenetics-open-questions/blob/6bad7dd3828e2cc16cd89ecc71e292421e72e8c1/answers/packages/cryan1998.1-pac-learning/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/6bad7dd3828e2cc16cd89ecc71e292421e72e8c1/answers/packages/cryan1998.1-pac-learning/mixtures.md", "https://github.com/vltanh/phylogenetics-open-questions/blob/6bad7dd3828e2cc16cd89ecc71e292421e72e8c1/answers/packages/cryan1998.1-pac-learning/check.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/6bad7dd3828e2cc16cd89ecc71e292421e72e8c1/answers/packages/cryan1998.1-pac-learning/lean/StarMixture/Defs.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/6bad7dd3828e2cc16cd89ecc71e292421e72e8c1/answers/packages/cryan1998.1-pac-learning/lean/StarMixture/Calc.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/6bad7dd3828e2cc16cd89ecc71e292421e72e8c1/answers/packages/cryan1998.1-pac-learning/lean/StarMixture/Pins.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/6bad7dd3828e2cc16cd89ecc71e292421e72e8c1/answers/packages/cryan1998.1-pac-learning/lean/StarMixture/Law.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/6bad7dd3828e2cc16cd89ecc71e292421e72e8c1/answers/packages/cryan1998.1-pac-learning/lean/StarMixture/Best.lean", "https://doi.org/10.1109/SFCS.1998.743494", "https://doi.org/10.1137/060670705", "https://www1.cs.columbia.edu/~rocco/Public/FOS-discrete-distributions-journal-final.pdf#page=4", "https://sites.math.washington.edu/~ddrusv/crs/Math_581_2023/Slides_6.pdf#page=12"],
+        "independent": true,
+        "earlier": false
+       },
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
         "date": "2026-12-12",
         "note": "Cryan et al. explicitly ask about mixtures of pure distributions. The fixed-component and fixed-coordinate-alphabet assumptions handle the Bernoulli consequence and the j-state star, leaving general branching separate.",
         "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/733", "https://doi.org/10.1109/sfcs.1998.743494", "https://doi.org/10.1137/060670705", "https://www1.cs.columbia.edu/~rocco/Public/FOS-discrete-distributions-journal-final.pdf#page=4"],
         "independent": true,
-        "earlier": false
+        "earlier": true
        },
        {
         "outcome": "passed",
@@ -7675,7 +7915,7 @@
         "note": "Compared the cited result with the source question. The paper settles the product-mixture consequence in the original question, including arbitrary component biases, and covers the full star-tree case. General branching remains a separate part of the question.",
         "evidence": ["https://doi.org/10.1109/sfcs.1998.743494", "https://github.com/vltanh/phylogenetics-open-questions/blob/db4e5a9186e163c7210cdb3d2fa0310f84adfa34/answers/packages/cryan1998.1-pac-learning/mixtures.md", "https://doi.org/10.1137/060670705", "https://www1.cs.columbia.edu/~rocco/Public/FOS-discrete-distributions-journal-final.pdf"],
         "independent": true,
-        "earlier": false
+        "earlier": true
        }
       ]
      }

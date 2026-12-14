@@ -14683,21 +14683,36 @@
    "text": "Do algorithms for Parametric Module Allocation exist whose running time has no factor of p (the number of processors) in the exponent?",
    "kind": "theoretical",
    "tag": "problem",
-   "state": "partial",
+   "state": "claimed",
    "at": "Section 5 (Conclusions), p. 186",
-   "answer": "A draft on GitHub gives a superpolynomial output-size lower bound even on a path and an enumeration algorithm for bounded slope variation. The general processor-parameter bound remains open.",
+   "answer": "A draft on GitHub gives a bound $f(p,k,\\varepsilon)m^{1+\\varepsilon}$ on the number of pieces and the arithmetic cost of listing them with allocation pointers, for every $\\varepsilon>0$ at pathwidth $k$. Printing an assignment per piece adds time linear in the explicit output. On a path with $p=m$ processors the output can be superpolynomial.",
    "by": [
     {
-     "relation": "partial_answer",
-     "scope": "The width-one output bound rules out jointly polynomial explicit enumeration. The construction grows $p$ with $m$, so it leaves a bound of the form $f(p,w)m^{g(w)}$ open. The positive result assumes bounded slope variation.",
+     "relation": "resolution",
+     "scope": "Section 3.5 of Bodlaender et al. bounds pathwidth. For this input class the draft removes processor dependence from the exponent even for explicit assignments. Its parameter dependence permits superpolynomial output at $p=m$. The generalization to bounded treewidth without a pathwidth bound lies outside the theorem.",
      "publication": "draft",
      "check": "checked",
      "works": [
       {
-       "title": "Explicit parametric allocation diagrams on paths and bounded slope ranges",
-       "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/bodlaender2000.1-parametric-output",
-       "shows": "A width-one path with $m$ modules and $p=m$ processors can have $m^{\\Omega(\\log m)}$ optimal affine pieces. For slopes on a common lattice with total normalized range $S$, the draft enumerates the pieces with $O(S+1)$ calls to the static optimizer.",
-       "draft": true
+       "title": "The Hardness of Perfect Phylogeny, Feasible Register Assignment and Other Problems on Thin Colored Graphs",
+       "url": "https://doi.org/10.1016/S0304-3975(98)00342-9",
+       "authors": "Bodlaender et al.",
+       "year": "2000",
+       "shows": "Defines the module tables and pathwidth restriction and asks for an exponent independent of the number of processors."
+      },
+      {
+       "title": "Parametric Module Allocation on Partial k-Trees",
+       "url": "https://doi.org/10.1109/12.277293",
+       "authors": "D. Fernández-Baca and A. Medepalli",
+       "year": "1993",
+       "shows": "Specifies the sequence of optimal allocations for a changing cost parameter."
+      },
+      {
+       "title": "Parametric Shortest Paths in Planar Graphs",
+       "url": "https://arxiv.org/abs/1811.05115",
+       "authors": "Kshitij Gajjar and Jaikumar Radhakrishnan",
+       "year": "2019",
+       "shows": "Provides acyclic graphs with superpolynomial parametric complexity for the growing processor example."
       }
      ],
      "credits": [
@@ -14712,8 +14727,70 @@
        "type": "human"
       }
      ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/bodlaender2000.1-parametric-output",
+     "lean": [
+      {
+       "name": "Alloc",
+       "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/bodlaender2000.1-parametric-output/lean",
+       "credits": [
+        {
+         "name": "The-Anh Vu-Le",
+         "role": "directed by",
+         "type": "human"
+        }
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-14",
+          "note": "Lean proves the permutation bound from excess costs, meeting and spare path lemmas, agreement from local comparisons, interval and window accounting, the numerical recurrence bound given the row inequalities, and the allocation cost identity. The manuscript constructs the sample lists and comparison cells, derives the hypotheses and row inequalities from the paths, and gives the algorithm, runtime and growing width reduction.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/749", "https://github.com/vltanh/phylogenetics-open-questions/pull/802", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/docs/research/questions/bodlaender2000.1.md", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/docs/paper.tex", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/README.md", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/check.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/solve.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/lean/Alloc/Defs.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/lean/Alloc/Contact.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/lean/Alloc/Window.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/lean/Alloc/Intervals.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/lean/Alloc/Exchange.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/lean/Alloc/Count.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/lean/Alloc/Rate.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/lean/Alloc/Bags.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/lean/Alloc/Capacity.lean", "https://doi.org/10.1016/S0304-3975(98)00342-9", "https://doi.org/10.1109/12.277293", "https://arxiv.org/pdf/1811.05115#page=2", "https://doi.org/10.1145/321978.321982", "https://doi.org/10.1007/BF02591893", "https://doi.org/10.1137/S0097539793251219", "https://doi.org/10.1006/jagm.1996.0049", "https://arxiv.org/abs/1811.05115", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/lean/lake-manifest.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/lean/lean-toolchain", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/lean/palomar/Alloc/Challenge.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/lean/palomar/Alloc/Solution.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/lean/palomar/Alloc/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/lean/palomar/Alloc/formalization.yaml", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/lean/scripts/Audit.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-14",
+          "note": "The pinned Lake build and axiom audit pass for the library and Solution. Local Comparator accepts the Solution against the independent Challenge with Lean, NanoDa and verified Con-Ron. The library and Solution use only propositional extensionality, classical choice and quotient soundness. The independent Challenge placeholders are excluded from the audit.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/749", "https://github.com/vltanh/phylogenetics-open-questions/pull/802", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/docs/research/questions/bodlaender2000.1.md", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/lean/lake-manifest.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/lean/lean-toolchain", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/lean/palomar/Alloc/Challenge.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/lean/palomar/Alloc/Solution.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/lean/palomar/Alloc/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/lean/palomar/Alloc/formalization.yaml", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/lean/scripts/Audit.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "proof": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-14",
+          "note": "The Short and Strong predicates require optimality on subintervals. Contacts choose a common vertex per meeting pair per scarce child. Agreement proves equality of arc sets from the prescribed comparisons, fullness and matching outer sets. The count and window estimates use finite witnesses and bounded event incidence. The exponent estimate includes the padding factor. The bag argument uses vertex intervals and consecutive agreement.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/749", "https://github.com/vltanh/phylogenetics-open-questions/pull/802", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/docs/research/questions/bodlaender2000.1.md", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/docs/paper.tex", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/README.md", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/check.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/solve.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/lean/Alloc/Defs.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/lean/Alloc/Contact.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/lean/Alloc/Window.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/lean/Alloc/Intervals.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/lean/Alloc/Exchange.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/lean/Alloc/Count.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/lean/Alloc/Rate.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/lean/Alloc/Bags.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/lean/Alloc/Capacity.lean", "https://doi.org/10.1016/S0304-3975(98)00342-9", "https://doi.org/10.1109/12.277293", "https://arxiv.org/pdf/1811.05115#page=2", "https://doi.org/10.1145/321978.321982", "https://doi.org/10.1007/BF02591893", "https://doi.org/10.1137/S0097539793251219", "https://doi.org/10.1006/jagm.1996.0049", "https://arxiv.org/abs/1811.05115", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/lean/lake-manifest.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/lean/lean-toolchain", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/lean/palomar/Alloc/Challenge.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/lean/palomar/Alloc/Solution.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/lean/palomar/Alloc/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/lean/palomar/Alloc/formalization.yaml", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/lean/scripts/Audit.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ]
+       }
+      }
+     ],
      "stages": {
       "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-14",
+        "note": "The induction counts weak tuples by individual shortest paths and strong tuples by minimum total cost with free endpoint pairing. Projection from larger tuples controls rich runs. On scarce children, retaining active strong lists forces every competing strand to meet the first tuple. Repeated contacts force agreement in a comparison cell. A child activity change affects only boundedly many windows within its preliminary cell. Whole outside blocks in the concentrated case charge earlier rows at the parent depth. This yields a triangular recurrence with diagonal coefficient linear in the subdivision factor.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/749", "https://github.com/vltanh/phylogenetics-open-questions/pull/802", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/docs/research/questions/bodlaender2000.1.md", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/docs/paper.tex", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/README.md", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/check.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/solve.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/lean/Alloc/Defs.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/lean/Alloc/Contact.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/lean/Alloc/Window.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/lean/Alloc/Intervals.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/lean/Alloc/Exchange.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/lean/Alloc/Count.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/lean/Alloc/Rate.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/lean/Alloc/Bags.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/lean/Alloc/Capacity.lean", "https://doi.org/10.1016/S0304-3975(98)00342-9", "https://doi.org/10.1109/12.277293", "https://arxiv.org/pdf/1811.05115#page=2", "https://doi.org/10.1145/321978.321982", "https://doi.org/10.1007/BF02591893", "https://doi.org/10.1137/S0097539793251219", "https://doi.org/10.1006/jagm.1996.0049", "https://arxiv.org/abs/1811.05115"],
+        "independent": false,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -14722,10 +14799,20 @@
         "note": "On the shifted nonnegative interval a common affine term makes allowed transitions nonnegative, and a finite penalty strictly above every legal path total excludes invalid endpoints and transitions. Padding at the sink preserves all shortest-path pieces. With lattice slopes, normalizing by the termwise minima leaves S+1 possible slopes and one least intercept per slope.",
         "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/802", "https://doi.org/10.1016/S0304-3975(98)00342-9", "https://doi.org/10.1109/12.277293", "https://arxiv.org/pdf/1811.05115#page=2", "https://doi.org/10.1145/321978.321982", "https://doi.org/10.1007/BF02591893"],
         "independent": false,
-        "earlier": false
+        "earlier": true
        }
       ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-14",
+        "note": "Section 3.5 of Bodlaender et al. bounds pathwidth. For this input class the draft removes processor dependence from the exponent even for explicit assignments. Its parameter dependence permits superpolynomial output at $p=m$. The generalization to bounded treewidth without a pathwidth bound lies outside the theorem.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/749", "https://github.com/vltanh/phylogenetics-open-questions/pull/802", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/docs/research/questions/bodlaender2000.1.md", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/docs/paper.tex", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/README.md", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/check.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/solve.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/lean/Alloc/Defs.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/lean/Alloc/Contact.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/lean/Alloc/Window.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/lean/Alloc/Intervals.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/lean/Alloc/Exchange.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/lean/Alloc/Count.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/lean/Alloc/Rate.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/lean/Alloc/Bags.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/7d089dc38d8cdbaa7d0320cd0c3c41d689d5b595/answers/packages/bodlaender2000.1-parametric-output/lean/Alloc/Capacity.lean", "https://doi.org/10.1016/S0304-3975(98)00342-9", "https://doi.org/10.1109/12.277293", "https://arxiv.org/pdf/1811.05115#page=2", "https://doi.org/10.1145/321978.321982", "https://doi.org/10.1007/BF02591893", "https://doi.org/10.1137/S0097539793251219", "https://doi.org/10.1006/jagm.1996.0049", "https://arxiv.org/abs/1811.05115"],
+        "independent": false,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -14734,7 +14821,7 @@
         "note": "Explicit width-one output can therefore be superpolynomial when p grows with m. The lower bound permits a prefactor depending arbitrarily on p. The slope-range assumption bounds calls to the static optimizer without limiting that general prefactor.",
         "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/802", "https://doi.org/10.1016/S0304-3975(98)00342-9", "https://doi.org/10.1109/12.277293", "https://arxiv.org/pdf/1811.05115#page=2", "https://doi.org/10.1145/321978.321982", "https://doi.org/10.1007/BF02591893"],
         "independent": false,
-        "earlier": false
+        "earlier": true
        },
        {
         "outcome": "passed",
@@ -14744,7 +14831,7 @@
         "note": "Compared the cited result with the source question. The width-one output bound rules out jointly polynomial explicit enumeration. The construction grows $p$ with $m$, so it leaves a bound of the form $f(p,w)m^{g(w)}$ open. The positive result assumes bounded slope variation.",
         "evidence": ["https://doi.org/10.1016/S0304-3975(98)00342-9", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4292b6ed5649e41d3ca9956bce1d485a45f6f23/answers/packages/bodlaender2000.1-parametric-output/README.md", "https://arxiv.org/abs/1811.05115"],
         "independent": false,
-        "earlier": false
+        "earlier": true
        }
       ]
      }
@@ -18194,20 +18281,20 @@
    "text": "For binary near-perfect phylogeny with optimal cost $d + q$, can the additive guarantee $d + O(q^2)$ be improved to $d + o(q^2)$, or even to a polynomial-time algorithm outputting a phylogenetic tree of cost $d + O(q)$?",
    "kind": "theoretical",
    "tag": "problem",
-   "state": "partial",
+   "state": "claimed",
    "at": "Section 1 (Introduction), pp. 26–27; Section 5 (Discussion and Open Problems), p. 35",
-   "answer": "The draft gives a linear excess bound for observed radius-two data. The broader binary approximation guarantee remains open.",
+   "answer": "A draft on GitHub gives a deterministic polynomial-time algorithm of length $d+O(q\\log(q+1))$ for arbitrary binary inputs. This answers the subquadratic question. The linear bound $d+2q$ holds when some observed terminal lies within Hamming distance two of every terminal. Linear excess in general remains open.",
    "by": [
     {
-     "relation": "partial_answer",
-     "scope": "The center is found from the data. The construction applies when single-coordinate and two-coordinate differences both occur. A vertex-cover bound supplies the linear excess guarantee. A subquadratic excess guarantee for unrestricted inputs remains open in the cited work.",
+     "relation": "resolution",
+     "scope": "Theorem 1 answers the $d+o(q^2)$ question on p. 27 for unrestricted binary data, with a deterministic polynomial running time in the explicit input size. The stronger $d+O(q)$ question on p. 35 remains open in general. Proposition 6 gives linear excess under the observed radius-two hypothesis.",
      "publication": "draft",
      "check": "checked",
      "works": [
       {
-       "title": "Linear excess for binary phylogenies within observed Hamming radius two",
+       "title": "Subquadratic excess for binary near-perfect phylogeny",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/awasthi2012.1-radius-two",
-       "shows": "For binary data with an observed taxon within Hamming distance two of every other taxon, the draft constructs a phylogeny of length at most $d+2q$ in deterministic polynomial time. Here $d$ counts varying coordinates and $d+q$ is the optimum.",
+       "shows": "For binary data of optimum Hamming Steiner length $d+q$, a deterministic polynomial-time construction gives length at most $d+1920q(1+\\log((24q+1)(3q+1)))$, hence $d+O(q\\log(q+1))$. Here $d$ counts varying coordinates. The algorithm allows repeated columns and needs no estimate of $q$. When an observed terminal is within distance two of every terminal, a separate algorithm gives $d+2q$.",
        "draft": true
       }
      ],
@@ -18223,8 +18310,69 @@
        "type": "human"
       }
      ],
+     "lean": [
+      {
+       "name": "ExcessFlow",
+       "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/awasthi2012.1-radius-two/lean",
+       "credits": [
+        {
+         "name": "The-Anh Vu-Le",
+         "role": "directed by",
+         "type": "human"
+        }
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-14",
+          "note": "Lean verifies the flow escape inequality, the disjoint path and separator bounds with their rooted path hypotheses, least cut consistency, the harmonic estimate, the cost calculation from the stated certificates and the radius-two component inequality. The manuscript constructs the compatible tree, feasible program, cells, partitions and cube paths and proves polynomial running time. The full algorithm and its implementation have no end-to-end Lean proof.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/745", "https://github.com/vltanh/phylogenetics-open-questions/pull/762", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/docs/paper.tex", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/README.md", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/check.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/solver.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/general.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/verify.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/lean/ExcessFlow/Defs.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/lean/ExcessFlow/Flow.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/lean/ExcessFlow/Cuts.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/lean/ExcessFlow/Metric.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/lean/ExcessFlow/Budget.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/lean/ExcessFlow/Rate.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/lean/ExcessFlow/Pack.lean", "https://doi.org/10.1007/978-3-642-32512-0_3", "https://sites.miamioh.edu/millerz/files/2022/01/Steiner192.pdf#page=15", "https://doi.org/10.1016/j.jcss.2004.04.011", "https://www.cs.cmu.edu/~avrim/Papers/phylogeny.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/lean/lake-manifest.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/lean/lean-toolchain", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/lean/palomar/ExcessFlow/Challenge.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/lean/palomar/ExcessFlow/Solution.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/lean/palomar/ExcessFlow/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/lean/palomar/ExcessFlow/formalization.yaml", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/lean/scripts/Audit.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-14",
+          "note": "The pinned Lake build and axiom audit pass for the library and Solution. Local Comparator accepts the Solution against the independent Challenge with Lean, NanoDa and verified Con-Ron. The library and Solution use only propositional extensionality, classical choice and quotient soundness. The independent Challenge placeholders are excluded from the audit. The checked cost bound takes the flow, partition and size estimates specified in the public statements.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/745", "https://github.com/vltanh/phylogenetics-open-questions/pull/762", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/lean/lake-manifest.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/lean/lean-toolchain", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/lean/palomar/ExcessFlow/Challenge.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/lean/palomar/ExcessFlow/Solution.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/lean/palomar/ExcessFlow/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/lean/palomar/ExcessFlow/formalization.yaml", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/lean/scripts/Audit.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "proof": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-14",
+          "note": "The flow balance identity is tested on a cell intersected with one colour. Summation uses single ownership of each arc tail. The path proof chooses deepest tops and colours reachable ports outside a hitting set. Intersection and difference inequalities yield consistent least sides. The radius calculation counts integer hits per centre rank. Finite sums combine levels, and the normalized objective and residual size bounds give the explicit logarithm. These arguments correspond to the intermediate lemmas and numerical implications in the manuscript.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/745", "https://github.com/vltanh/phylogenetics-open-questions/pull/762", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/docs/paper.tex", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/README.md", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/check.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/solver.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/general.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/verify.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/lean/ExcessFlow/Defs.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/lean/ExcessFlow/Flow.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/lean/ExcessFlow/Cuts.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/lean/ExcessFlow/Metric.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/lean/ExcessFlow/Budget.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/lean/ExcessFlow/Rate.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/lean/ExcessFlow/Pack.lean", "https://doi.org/10.1007/978-3-642-32512-0_3", "https://sites.miamioh.edu/millerz/files/2022/01/Steiner192.pdf#page=15", "https://doi.org/10.1016/j.jcss.2004.04.011", "https://www.cs.cmu.edu/~avrim/Papers/phylogeny.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/lean/lake-manifest.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/lean/lean-toolchain", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/lean/palomar/ExcessFlow/Challenge.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/lean/palomar/ExcessFlow/Solution.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/lean/palomar/ExcessFlow/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/lean/palomar/ExcessFlow/formalization.yaml", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/lean/scripts/Audit.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ]
+       }
+      }
+     ],
      "stages": {
       "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-14",
+        "note": "A maximal conflict matching leaves compatible splits and removes at most twice the optimum excess in coordinates. The tree extension and representative labeling give a feasible flow budget. A terminal path that leaves its side of a split and returns must traverse it at least twice. The extra flow constraint therefore preserves this budget. Disjoint paths give connected cells whose boundaries form a tree, bounding total leakage. Least port cuts respect the hierarchy. Charging each separated pair at both endpoints and summing the disjoint radius bands gives the logarithmic loss on a residual space of size polynomial in the excess. The rational program, cuts and expansions have polynomial size. The radius-two bound uses the graph cover formula with a private coordinate for each required singleton.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/745", "https://github.com/vltanh/phylogenetics-open-questions/pull/762", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/docs/paper.tex", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/README.md", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/check.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/solver.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/general.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/verify.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/lean/ExcessFlow/Defs.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/lean/ExcessFlow/Flow.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/lean/ExcessFlow/Cuts.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/lean/ExcessFlow/Metric.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/lean/ExcessFlow/Budget.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/lean/ExcessFlow/Rate.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/lean/ExcessFlow/Pack.lean", "https://doi.org/10.1007/978-3-642-32512-0_3", "https://sites.miamioh.edu/millerz/files/2022/01/Steiner192.pdf#page=15", "https://doi.org/10.1016/j.jcss.2004.04.011", "https://www.cs.cmu.edu/~avrim/Papers/phylogeny.pdf"],
+        "independent": false,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -18233,10 +18381,20 @@
         "note": "Adding a private pendant coordinate for each mandatory singleton increases both optimum length and dimension by one per such coordinate, as projection proves the reverse inequality. For each connected component the excess is m−v+τ. An exact cover suffices on trees, and maximal matching endpoints cost at most 2τ on cyclic components with m≥v. The independent small-cube oracle passes.",
         "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/762", "https://doi.org/10.1007/978-3-642-32512-0_3", "https://sites.miamioh.edu/millerz/files/2022/01/Steiner192.pdf#page=15"],
         "independent": false,
-        "earlier": false
+        "earlier": true
        }
       ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-14",
+        "note": "Theorem 1 answers the $d+o(q^2)$ question on p. 27 for unrestricted binary data, with a deterministic polynomial running time in the explicit input size. The stronger $d+O(q)$ question on p. 35 remains open in general. Proposition 6 gives linear excess under the observed radius-two hypothesis.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/745", "https://github.com/vltanh/phylogenetics-open-questions/pull/762", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/docs/paper.tex", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/README.md", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/check.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/solver.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/general.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/verify.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/lean/ExcessFlow/Defs.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/lean/ExcessFlow/Flow.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/lean/ExcessFlow/Cuts.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/lean/ExcessFlow/Metric.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/lean/ExcessFlow/Budget.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/lean/ExcessFlow/Rate.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/16e95d4f4bd485dc1dfa8c1c63b462bdb794f454/answers/packages/awasthi2012.1-radius-two/lean/ExcessFlow/Pack.lean", "https://doi.org/10.1007/978-3-642-32512-0_3", "https://sites.miamioh.edu/millerz/files/2022/01/Steiner192.pdf#page=15", "https://doi.org/10.1016/j.jcss.2004.04.011", "https://www.cs.cmu.edu/~avrim/Papers/phylogeny.pdf"],
+        "independent": false,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -18245,7 +18403,7 @@
         "note": "An observed radius-two center makes all nonconstant data reducible to the graph after translation. The resulting length d+2q is an upper bound with no need to know q. The unrestricted binary near-perfect question remains open.",
         "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/762", "https://doi.org/10.1007/978-3-642-32512-0_3", "https://sites.miamioh.edu/millerz/files/2022/01/Steiner192.pdf#page=15"],
         "independent": false,
-        "earlier": false
+        "earlier": true
        },
        {
         "outcome": "passed",
@@ -18255,7 +18413,7 @@
         "note": "Compared the cited result with the source question. The center is found from the data. The construction applies when single-coordinate and two-coordinate differences both occur. A vertex-cover bound supplies the linear excess guarantee. A subquadratic excess guarantee for unrestricted inputs remains open in the cited work.",
         "evidence": ["https://doi.org/10.1007/978-3-642-32512-0_3", "https://github.com/vltanh/phylogenetics-open-questions/blob/3731cbeff0593005a0281565cf2e0d668c17d5e9/answers/packages/awasthi2012.1-radius-two/README.md", "https://sites.miamioh.edu/millerz/files/2022/01/Steiner192.pdf#page=15"],
         "independent": false,
-        "earlier": false
+        "earlier": true
        }
       ]
      }
@@ -18424,19 +18582,41 @@
    "tag": "direction",
    "state": "partial",
    "at": "Section 5 (Discussion and Open Problems), p. 35",
-   "answer": "The draft excludes every additive guarantee with finite uniform slack on perfect inputs when the alphabet is unbounded, unless P = NP. Bounded nonbinary alphabets remain the open case addressed by the question.",
+   "answer": "A draft on GitHub gives a deterministic polynomial algorithm with length $B+224q^2$ for three states, where $B+q$ is optimal and $B$ is the perfect-phylogeny baseline. For fixed larger alphabets it gives quadratic excess with a logarithmic number of larger characters. A guarantee for unrestricted four-state profiles remains open. With unbounded alphabets even fixed uniform slack on perfect input implies $\\mathrm P=\\mathrm{NP}$.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "Copies of the character coordinates joined at an observed base taxon amplify the gap between perfect and imperfect instances, even with positive constant slack on perfect input. The fixed-alphabet regime, including three states, remains open in this argument.",
+     "scope": "The deterministic quadratic excess bound covers arbitrary three-state inputs and growing optimal excess. State tree enumeration extends it to a logarithmic number of larger characters at fixed alphabet size. For unbounded alphabets the hardness proof allows slack polynomial in the taxon and state counts times $d^{1-\\epsilon}$ for a fixed $0<\\epsilon\\le 1$ when columns can repeat. The general fixed-alphabet case starting at four states remains open.",
      "publication": "draft",
      "check": "checked",
      "works": [
       {
-       "title": "The unbounded-alphabet obstruction with constant slack on perfect inputs",
-       "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/awasthi2012.3-alphabet-boundary",
-       "shows": "For unbounded unordered state alphabets and unit Hamming cost, the draft shows that any polynomial-time additive guarantee $B+f(q)$ implies P = NP when $f(0)$ is a finite uniform constant. The baseline $B$ sums the observed state counts minus one and the optimum is $B+q$.",
-       "draft": true
+       "title": "Additive Approximation for Near-Perfect Phylogeny Construction",
+       "url": "https://doi.org/10.1007/978-3-642-32512-0_3",
+       "authors": "Awasthi et al.",
+       "year": "2012",
+       "shows": "Asks for an additive approximation with nonbinary alphabets."
+      },
+      {
+       "title": "Generalizing the Splits Equivalence Theorem and Four Gamete Condition: Perfect Phylogeny on Three-State Characters",
+       "url": "https://doi.org/10.1137/090776305",
+       "authors": "Fumei Lam, Dan Gusfield and Srinath Sridhar",
+       "year": "2011",
+       "shows": "Every incompatible profile of complete characters of arity at most three contains an incompatible subprofile on at most three characters."
+      },
+      {
+       "title": "A Polynomial-Time Algorithm for Near-Perfect Phylogeny",
+       "url": "https://doi.org/10.1137/S0097539799350839",
+       "authors": "David Fernández-Baca and Jens Lagergren",
+       "year": "2003",
+       "shows": "The baseline characterizes perfection. The exact algorithm has polynomial running time at fixed state count and fixed penalty."
+      },
+      {
+       "title": "Two Strikes Against Perfect Phylogeny",
+       "url": "https://doi.org/10.1007/3-540-55719-9_80",
+       "authors": "Bodlaender, Fellows, Warnow",
+       "year": "1992",
+       "shows": "Perfect phylogeny recognition with unbounded state counts is NP-complete."
       }
      ],
      "credits": [
@@ -18451,8 +18631,70 @@
        "type": "human"
       }
      ],
+     "package": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/awasthi2012.3-alphabet-boundary",
+     "lean": [
+      {
+       "name": "TernaryTree",
+       "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/awasthi2012.3-alphabet-boundary/lean",
+       "credits": [
+        {
+         "name": "The-Anh Vu-Le",
+         "role": "directed by",
+         "type": "human"
+        }
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-14",
+          "note": "Lean verifies the separator proof from the stable choices in the two hierarchies, including the forcing argument, transfer to changes, separation of terminal ports, and the least-cut cost and consistency. It checks the packing, length, decoding and amplification estimates. The manuscript derives the hierarchy hypotheses from the algorithm and optimum, invokes the ternary obstruction and unrestricted hardness results, and supplies the spanning tour, assembly, runtime and complexity reductions.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/748", "https://github.com/vltanh/phylogenetics-open-questions/pull/801", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/docs/paper.tex", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/README.md", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/check.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/solve.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/lean/TernaryTree/Defs.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/lean/TernaryTree/Witness.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/lean/TernaryTree/Shape.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/lean/TernaryTree/Sep.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/lean/TernaryTree/Cuts.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/lean/TernaryTree/Ports.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/lean/TernaryTree/Route.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/lean/TernaryTree/Budget.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/lean/TernaryTree/Final.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/lean/TernaryTree/Decode.lean", "https://doi.org/10.1007/978-3-642-32512-0_3", "https://doi.org/10.1007/3-540-55719-9_80", "https://doi.org/10.1137/S0097539799350839", "https://doi.org/10.1137/090776305", "https://csiflabs.cs.ucdavis.edu/~gusfield/fullthreestate.pdf", "https://csaws.cs.technion.ac.il/~moran/COURSES/papers/near-perfect-phyl.pdf", "https://www.cs.cmu.edu/~avrim/Papers/phylogeny.pdf", "answers/packages/awasthi2012.1-radius-two", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/lean/lake-manifest.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/lean/lean-toolchain", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/lean/palomar/TernaryTree/Challenge.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/lean/palomar/TernaryTree/Solution.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/lean/palomar/TernaryTree/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/lean/palomar/TernaryTree/formalization.yaml", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/lean/scripts/Audit.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-14",
+          "note": "The pinned Lake build and axiom audit pass for the library and Solution. Local Comparator accepts the Solution against the independent Challenge with Lean, NanoDa and verified Con-Ron. The library and Solution use only propositional extensionality, classical choice and quotient soundness. The independent Challenge placeholders are excluded from the audit.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/748", "https://github.com/vltanh/phylogenetics-open-questions/pull/801", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/lean/lake-manifest.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/lean/lean-toolchain", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/lean/palomar/TernaryTree/Challenge.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/lean/palomar/TernaryTree/Solution.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/lean/palomar/TernaryTree/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/lean/palomar/TernaryTree/formalization.yaml", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/lean/scripts/Audit.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "proof": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-14",
+          "note": "Lean uses finite clades, a minimum crossing witness and a minimum crossing difference. It proves that no path of unmarked bags can join opposite terminals and colours reachable ports to bound the optimum. The numerical estimate uses the obstruction budget, residual length bound, spanning weight and mixed-bag costs. Block projections sum Hamming edge lengths, with feasibility of each projected tree as a hypothesis.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/748", "https://github.com/vltanh/phylogenetics-open-questions/pull/801", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/docs/paper.tex", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/README.md", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/check.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/solve.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/lean/TernaryTree/Defs.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/lean/TernaryTree/Witness.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/lean/TernaryTree/Shape.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/lean/TernaryTree/Sep.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/lean/TernaryTree/Cuts.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/lean/TernaryTree/Ports.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/lean/TernaryTree/Route.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/lean/TernaryTree/Budget.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/lean/TernaryTree/Final.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/lean/TernaryTree/Decode.lean", "https://doi.org/10.1007/978-3-642-32512-0_3", "https://doi.org/10.1007/3-540-55719-9_80", "https://doi.org/10.1137/S0097539799350839", "https://doi.org/10.1137/090776305", "https://csiflabs.cs.ucdavis.edu/~gusfield/fullthreestate.pdf", "https://csaws.cs.technion.ac.il/~moran/COURSES/papers/near-perfect-phyl.pdf", "https://www.cs.cmu.edu/~avrim/Papers/phylogeny.pdf", "answers/packages/awasthi2012.1-radius-two", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/lean/lake-manifest.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/lean/lean-toolchain", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/lean/palomar/TernaryTree/Challenge.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/lean/palomar/TernaryTree/Solution.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/lean/palomar/TernaryTree/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/lean/palomar/TernaryTree/formalization.yaml", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/lean/scripts/Audit.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ]
+       }
+      }
+     ],
      "stages": {
       "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-14",
+        "note": "Disjoint ternary obstructions cost at most three removed columns per unit of excess. The collective switch forces a smaller crossing witness for any selected union outside the optimum hierarchy that has no difference representation. Minimality places the witness in an imperfect character. For each optimum split the least containing clade and a minimum crossing difference suffice in addition to the common exceptions. The resulting cut bound transfers to the residual spanning tree. Projection gives the lower bound for both replication constructions.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/748", "https://github.com/vltanh/phylogenetics-open-questions/pull/801", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/docs/paper.tex", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/README.md", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/check.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/solve.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/lean/TernaryTree/Defs.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/lean/TernaryTree/Witness.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/lean/TernaryTree/Shape.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/lean/TernaryTree/Sep.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/lean/TernaryTree/Cuts.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/lean/TernaryTree/Ports.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/lean/TernaryTree/Route.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/lean/TernaryTree/Budget.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/lean/TernaryTree/Final.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/lean/TernaryTree/Decode.lean", "https://doi.org/10.1007/978-3-642-32512-0_3", "https://doi.org/10.1007/3-540-55719-9_80", "https://doi.org/10.1137/S0097539799350839", "https://doi.org/10.1137/090776305", "https://csiflabs.cs.ucdavis.edu/~gusfield/fullthreestate.pdf", "https://csaws.cs.technion.ac.il/~moran/COURSES/papers/near-perfect-phyl.pdf", "https://www.cs.cmu.edu/~avrim/Papers/phylogeny.pdf", "answers/packages/awasthi2012.1-radius-two"],
+        "independent": false,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -18461,10 +18703,20 @@
         "note": "Joining t independent copies at the observed base tuple costs at most t times the optimum. Projection of any tree onto each block is connected and preserves that block’s terminals, so additivity gives the reverse inequality. The baseline scales by t. Choosing t greater than the uniform slack at zero separates perfect from imperfect inputs.",
         "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/801", "https://doi.org/10.1007/978-3-642-32512-0_3", "https://doi.org/10.1007/3-540-55719-9_80", "https://doi.org/10.1137/S0097539799350839"],
         "independent": false,
-        "earlier": false
+        "earlier": true
        }
       ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-14",
+        "note": "The deterministic quadratic excess bound covers arbitrary three-state inputs and growing optimal excess. State tree enumeration extends it to a logarithmic number of larger characters at fixed alphabet size. For unbounded alphabets the hardness proof allows slack polynomial in the taxon and state counts times $d^{1-\\epsilon}$ for a fixed $0<\\epsilon\\le 1$ when columns can repeat. The general fixed-alphabet case starting at four states remains open.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/748", "https://github.com/vltanh/phylogenetics-open-questions/pull/801", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/docs/paper.tex", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/README.md", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/check.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/solve.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/lean/TernaryTree/Defs.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/lean/TernaryTree/Witness.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/lean/TernaryTree/Shape.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/lean/TernaryTree/Sep.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/lean/TernaryTree/Cuts.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/lean/TernaryTree/Ports.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/lean/TernaryTree/Route.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/lean/TernaryTree/Budget.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/lean/TernaryTree/Final.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/b4d6ac79b4c225d7e8a79de7e5ffd4ec578a9b8f/answers/packages/awasthi2012.3-alphabet-boundary/lean/TernaryTree/Decode.lean", "https://doi.org/10.1007/978-3-642-32512-0_3", "https://doi.org/10.1007/3-540-55719-9_80", "https://doi.org/10.1137/S0097539799350839", "https://doi.org/10.1137/090776305", "https://csiflabs.cs.ucdavis.edu/~gusfield/fullthreestate.pdf", "https://csaws.cs.technion.ac.il/~moran/COURSES/papers/near-perfect-phyl.pdf", "https://www.cs.cmu.edu/~avrim/Papers/phylogeny.pdf", "answers/packages/awasthi2012.1-radius-two"],
+        "independent": false,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -18473,7 +18725,7 @@
         "note": "The argument relies on perfect-phylogeny hardness for an unbounded number of states and a deterministic feasible-output algorithm. It leaves bounded nonbinary alphabets and growing excess open.",
         "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/801", "https://doi.org/10.1007/978-3-642-32512-0_3", "https://doi.org/10.1007/3-540-55719-9_80", "https://doi.org/10.1137/S0097539799350839"],
         "independent": false,
-        "earlier": false
+        "earlier": true
        },
        {
         "outcome": "passed",
@@ -18483,7 +18735,7 @@
         "note": "Compared the cited result with the source question. Copies of the character coordinates joined at an observed base taxon amplify the gap between perfect and imperfect instances, even with positive constant slack on perfect input. The fixed-alphabet regime, including three states, remains open in this argument.",
         "evidence": ["https://doi.org/10.1007/978-3-642-32512-0_3", "https://github.com/vltanh/phylogenetics-open-questions/blob/3731cbeff0593005a0281565cf2e0d668c17d5e9/answers/packages/awasthi2012.3-alphabet-boundary/README.md", "https://doi.org/10.1137/S0097539799350839", "https://doi.org/10.1007/3-540-55719-9_80"],
         "independent": false,
-        "earlier": false
+        "earlier": true
        }
       ]
      }

@@ -17627,18 +17627,18 @@
    "tag": "problem",
    "state": "partial",
    "at": "Section 1.3 (Related Work), p. 44",
-   "answer": "The published additive bound gives a multiplicative guarantee after division by the minimum nonzero distance. A draft on GitHub shows that one-point unions inherit the worst stretch of their pieces, and that pieces of size at most $k$ preserve the local bound $1+\\varepsilon$. A general upper bound independent of aspect ratio remains open.",
+   "answer": "A draft on GitHub gives a global distortion bound independent of the aspect ratio. For fixed $n$ it tends to one with error $O((\\varepsilon\\log_k n)^{1/(n-1)})$. One-point unions attain the proposed order for $0\\le\\varepsilon\\le1$ when the pieces larger than $k$ have uniformly bounded aspect ratios. The proposed exponent for arbitrary metrics remains open.",
    "by": [
     {
      "relation": "partial_answer",
-     "scope": "The proposed exponent follows for bounded aspect ratio and for one-point unions with uniformly bounded aspect ratios on pieces larger than the local sample. The unrestricted multiplicative upper bound remains open.",
+     "scope": "The distortion bound tends to one uniformly over aspect ratios at fixed $n$. Its error can scale as $\\varepsilon^{1/(n-1)}$, which falls short of the proposed $(1+\\varepsilon)^{O(\\log_k n)}$ bound. For $0\\le\\varepsilon\\le1$ the proposed order holds on one-point unions when pieces of size greater than $k$ have uniformly bounded aspect ratio.",
      "publication": "draft",
      "check": "checked",
      "works": [
       {
-       "title": "Multiplicative tree distortion for one-point unions of small or bounded-spread pieces",
+       "title": "Local tree embeddings without an aspect ratio bound",
        "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/abraham2007.1-metric-blocks",
-       "shows": "Assume $4\\le k\\le n$, $0\\le\\varepsilon\\le1$, and every $k$-point submetric embeds in a weighted tree with distortion at most $1+\\varepsilon$. The draft converts the published additive guarantee into a multiplicative bound of $1+O(\\varepsilon A\\log_k n)$, with $A$ the ratio of diameter to minimum nonzero distance. For a tree of metric pieces joined at single points, the worst stretch of the pieces controls the global stretch. Pieces of at most $k$ points need only the original local bound.",
+       "shows": "Let $4\\le k\\le n$, $\\varepsilon\\ge0$ and $h=\\lceil\\log_{k-2}n\\rceil$. Suppose every $k$-point subset admits tree distortion at most $1+\\varepsilon$. For every $R>2$ a single weighted tree has distortion at most $(1+3h\\varepsilon(R+1)^{n-2})R/(R-2)$. For $0<x<1/3$ with $3h\\varepsilon\\le x^{n-1}$ this gives $(1-x^2)/(1-3x)$. Zero error gives an isometry. One-point unions inherit the maximum stretch of their pieces.",
        "draft": true
       }
      ],
@@ -17654,8 +17654,69 @@
        "type": "human"
       }
      ],
+     "lean": [
+      {
+       "name": "MetricPieces",
+       "url": "https://github.com/vltanh/phylogenetics-open-questions/tree/main/answers/packages/abraham2007.1-metric-blocks/lean",
+       "credits": [
+        {
+         "name": "The-Anh Vu-Le",
+         "role": "directed by",
+         "type": "human"
+        }
+       ],
+       "stages": {
+        "statement": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-14",
+          "note": "Lean starts from normalized tree witnesses on every subset of exactly the specified size. It proves the additive table estimate, the separation argument, the gluing inequality, the aspect ratio reduction, the global stretch formulas and the exact case. The witnesses are distance tables with the four-point property. The graph interpretation uses Buneman’s theorem. Rescaling, the graph block example and the asymptotic comparisons are in the manuscript.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/743", "https://github.com/vltanh/phylogenetics-open-questions/pull/757", "https://github.com/vltanh/phylogenetics-open-questions/blob/564331ce1f009405d08350d30accb9e99c754898/answers/packages/abraham2007.1-metric-blocks/docs/paper.tex", "https://github.com/vltanh/phylogenetics-open-questions/blob/564331ce1f009405d08350d30accb9e99c754898/answers/packages/abraham2007.1-metric-blocks/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/564331ce1f009405d08350d30accb9e99c754898/answers/packages/abraham2007.1-metric-blocks/README.md", "https://github.com/vltanh/phylogenetics-open-questions/blob/564331ce1f009405d08350d30accb9e99c754898/answers/packages/abraham2007.1-metric-blocks/check.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/564331ce1f009405d08350d30accb9e99c754898/answers/packages/abraham2007.1-metric-blocks/lean/MetricPieces/Defs.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/564331ce1f009405d08350d30accb9e99c754898/answers/packages/abraham2007.1-metric-blocks/lean/MetricPieces/Scale.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/564331ce1f009405d08350d30accb9e99c754898/answers/packages/abraham2007.1-metric-blocks/lean/MetricPieces/Join.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/564331ce1f009405d08350d30accb9e99c754898/answers/packages/abraham2007.1-metric-blocks/lean/MetricPieces/Fit.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/564331ce1f009405d08350d30accb9e99c754898/answers/packages/abraham2007.1-metric-blocks/lean/MetricPieces/Walk.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/564331ce1f009405d08350d30accb9e99c754898/answers/packages/abraham2007.1-metric-blocks/lean/MetricPieces/Chain.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/564331ce1f009405d08350d30accb9e99c754898/answers/packages/abraham2007.1-metric-blocks/lean/MetricPieces/Add.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/564331ce1f009405d08350d30accb9e99c754898/answers/packages/abraham2007.1-metric-blocks/lean/MetricPieces/Rate.lean", "https://doi.org/10.1145/1281100.1281110", "https://ac.informatik.uni-freiburg.de/publications/publications/podc07.pdf#page=9", "https://doi.org/10.1137/090780304", "https://doi.org/10.1137/070712080", "https://doi.org/10.1016/0095-8956(74)90047-1", "https://github.com/vltanh/phylogenetics-open-questions/blob/564331ce1f009405d08350d30accb9e99c754898/answers/packages/abraham2007.1-metric-blocks/lean/lake-manifest.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/564331ce1f009405d08350d30accb9e99c754898/answers/packages/abraham2007.1-metric-blocks/lean/lean-toolchain", "https://github.com/vltanh/phylogenetics-open-questions/blob/564331ce1f009405d08350d30accb9e99c754898/answers/packages/abraham2007.1-metric-blocks/lean/palomar/MetricPieces/Challenge.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/564331ce1f009405d08350d30accb9e99c754898/answers/packages/abraham2007.1-metric-blocks/lean/palomar/MetricPieces/Solution.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/564331ce1f009405d08350d30accb9e99c754898/answers/packages/abraham2007.1-metric-blocks/lean/palomar/MetricPieces/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/564331ce1f009405d08350d30accb9e99c754898/answers/packages/abraham2007.1-metric-blocks/lean/palomar/MetricPieces/formalization.yaml", "https://github.com/vltanh/phylogenetics-open-questions/blob/564331ce1f009405d08350d30accb9e99c754898/answers/packages/abraham2007.1-metric-blocks/lean/scripts/Audit.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ],
+        "kernel": [
+         {
+          "outcome": "passed",
+          "by": "Lean CI",
+          "type": "machine",
+          "date": "2026-12-14",
+          "note": "The pinned Lake build and axiom audit pass for the library and Solution. Local Comparator accepts the Solution against the independent Challenge with Lean, NanoDa and verified Con-Ron. The library and Solution use only propositional extensionality, classical choice and quotient soundness. The independent Challenge placeholders are excluded from the audit. The checked witnesses use the four-point condition on distance tables.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/743", "https://github.com/vltanh/phylogenetics-open-questions/pull/757", "https://github.com/vltanh/phylogenetics-open-questions/blob/564331ce1f009405d08350d30accb9e99c754898/answers/packages/abraham2007.1-metric-blocks/lean/lake-manifest.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/564331ce1f009405d08350d30accb9e99c754898/answers/packages/abraham2007.1-metric-blocks/lean/lean-toolchain", "https://github.com/vltanh/phylogenetics-open-questions/blob/564331ce1f009405d08350d30accb9e99c754898/answers/packages/abraham2007.1-metric-blocks/lean/palomar/MetricPieces/Challenge.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/564331ce1f009405d08350d30accb9e99c754898/answers/packages/abraham2007.1-metric-blocks/lean/palomar/MetricPieces/Solution.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/564331ce1f009405d08350d30accb9e99c754898/answers/packages/abraham2007.1-metric-blocks/lean/palomar/MetricPieces/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/564331ce1f009405d08350d30accb9e99c754898/answers/packages/abraham2007.1-metric-blocks/lean/palomar/MetricPieces/formalization.yaml", "https://github.com/vltanh/phylogenetics-open-questions/blob/564331ce1f009405d08350d30accb9e99c754898/answers/packages/abraham2007.1-metric-blocks/lean/scripts/Audit.lean"],
+          "independent": true,
+          "earlier": false
+         }
+        ],
+        "proof": [
+         {
+          "outcome": "passed",
+          "by": "OpenAI Codex",
+          "type": "ai",
+          "date": "2026-12-14",
+          "note": "The proof shortens a threshold walk by deleting repeated vertices before its final vertex. It compresses blocks of edges, forms the maximal reachable score and checks the four-point inequality including repetitions. Redirection maintains strict bounds within and between fibres. Strong induction on finite subsets uses a separated representative set and joins the fibre tables at their fixed representatives. The same stretch suffices in all proper fibres.",
+          "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/743", "https://github.com/vltanh/phylogenetics-open-questions/pull/757", "https://github.com/vltanh/phylogenetics-open-questions/blob/564331ce1f009405d08350d30accb9e99c754898/answers/packages/abraham2007.1-metric-blocks/docs/paper.tex", "https://github.com/vltanh/phylogenetics-open-questions/blob/564331ce1f009405d08350d30accb9e99c754898/answers/packages/abraham2007.1-metric-blocks/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/564331ce1f009405d08350d30accb9e99c754898/answers/packages/abraham2007.1-metric-blocks/README.md", "https://github.com/vltanh/phylogenetics-open-questions/blob/564331ce1f009405d08350d30accb9e99c754898/answers/packages/abraham2007.1-metric-blocks/check.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/564331ce1f009405d08350d30accb9e99c754898/answers/packages/abraham2007.1-metric-blocks/lean/MetricPieces/Defs.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/564331ce1f009405d08350d30accb9e99c754898/answers/packages/abraham2007.1-metric-blocks/lean/MetricPieces/Scale.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/564331ce1f009405d08350d30accb9e99c754898/answers/packages/abraham2007.1-metric-blocks/lean/MetricPieces/Join.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/564331ce1f009405d08350d30accb9e99c754898/answers/packages/abraham2007.1-metric-blocks/lean/MetricPieces/Fit.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/564331ce1f009405d08350d30accb9e99c754898/answers/packages/abraham2007.1-metric-blocks/lean/MetricPieces/Walk.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/564331ce1f009405d08350d30accb9e99c754898/answers/packages/abraham2007.1-metric-blocks/lean/MetricPieces/Chain.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/564331ce1f009405d08350d30accb9e99c754898/answers/packages/abraham2007.1-metric-blocks/lean/MetricPieces/Add.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/564331ce1f009405d08350d30accb9e99c754898/answers/packages/abraham2007.1-metric-blocks/lean/MetricPieces/Rate.lean", "https://doi.org/10.1145/1281100.1281110", "https://ac.informatik.uni-freiburg.de/publications/publications/podc07.pdf#page=9", "https://doi.org/10.1137/090780304", "https://doi.org/10.1137/070712080", "https://doi.org/10.1016/0095-8956(74)90047-1", "https://github.com/vltanh/phylogenetics-open-questions/blob/564331ce1f009405d08350d30accb9e99c754898/answers/packages/abraham2007.1-metric-blocks/lean/lake-manifest.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/564331ce1f009405d08350d30accb9e99c754898/answers/packages/abraham2007.1-metric-blocks/lean/lean-toolchain", "https://github.com/vltanh/phylogenetics-open-questions/blob/564331ce1f009405d08350d30accb9e99c754898/answers/packages/abraham2007.1-metric-blocks/lean/palomar/MetricPieces/Challenge.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/564331ce1f009405d08350d30accb9e99c754898/answers/packages/abraham2007.1-metric-blocks/lean/palomar/MetricPieces/Solution.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/564331ce1f009405d08350d30accb9e99c754898/answers/packages/abraham2007.1-metric-blocks/lean/palomar/MetricPieces/comparator.json", "https://github.com/vltanh/phylogenetics-open-questions/blob/564331ce1f009405d08350d30accb9e99c754898/answers/packages/abraham2007.1-metric-blocks/lean/palomar/MetricPieces/formalization.yaml", "https://github.com/vltanh/phylogenetics-open-questions/blob/564331ce1f009405d08350d30accb9e99c754898/answers/packages/abraham2007.1-metric-blocks/lean/scripts/Audit.lean"],
+          "independent": false,
+          "earlier": false
+         }
+        ]
+       }
+      }
+     ],
      "stages": {
       "paper": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-14",
+        "note": "On each chain segment the normalized local tree loses at most three times the local absolute error in the doubled Gromov product. Shortening and padding preserve the threshold. The table obtained by taking maximal thresholds satisfies the four-point inequality. In the separation argument the sum of displacements for a cross pair increases by at most the length of the deleted link. Strict inequalities rule out collapse to a single representative at the diameter threshold. The final stretch inequality absorbs the displacement on both sides without a factor for recursion depth.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/743", "https://github.com/vltanh/phylogenetics-open-questions/pull/757", "https://github.com/vltanh/phylogenetics-open-questions/blob/564331ce1f009405d08350d30accb9e99c754898/answers/packages/abraham2007.1-metric-blocks/docs/paper.tex", "https://github.com/vltanh/phylogenetics-open-questions/blob/564331ce1f009405d08350d30accb9e99c754898/answers/packages/abraham2007.1-metric-blocks/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/564331ce1f009405d08350d30accb9e99c754898/answers/packages/abraham2007.1-metric-blocks/README.md", "https://github.com/vltanh/phylogenetics-open-questions/blob/564331ce1f009405d08350d30accb9e99c754898/answers/packages/abraham2007.1-metric-blocks/check.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/564331ce1f009405d08350d30accb9e99c754898/answers/packages/abraham2007.1-metric-blocks/lean/MetricPieces/Defs.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/564331ce1f009405d08350d30accb9e99c754898/answers/packages/abraham2007.1-metric-blocks/lean/MetricPieces/Scale.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/564331ce1f009405d08350d30accb9e99c754898/answers/packages/abraham2007.1-metric-blocks/lean/MetricPieces/Join.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/564331ce1f009405d08350d30accb9e99c754898/answers/packages/abraham2007.1-metric-blocks/lean/MetricPieces/Fit.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/564331ce1f009405d08350d30accb9e99c754898/answers/packages/abraham2007.1-metric-blocks/lean/MetricPieces/Walk.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/564331ce1f009405d08350d30accb9e99c754898/answers/packages/abraham2007.1-metric-blocks/lean/MetricPieces/Chain.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/564331ce1f009405d08350d30accb9e99c754898/answers/packages/abraham2007.1-metric-blocks/lean/MetricPieces/Add.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/564331ce1f009405d08350d30accb9e99c754898/answers/packages/abraham2007.1-metric-blocks/lean/MetricPieces/Rate.lean", "https://doi.org/10.1145/1281100.1281110", "https://ac.informatik.uni-freiburg.de/publications/publications/podc07.pdf#page=9", "https://doi.org/10.1137/090780304", "https://doi.org/10.1137/070712080", "https://doi.org/10.1016/0095-8956(74)90047-1"],
+        "independent": false,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -17664,10 +17725,20 @@
         "note": "Normalize each local witness to be noncontracting. Its additive error is at most ε times the diameter. Applying Theorem 4.3 and attaching pendant edges of half the error bound gives stretch at most 1+O(εA log_k n). When pieces meet at a single point, path lengths add and the worst piece controls the ratio.",
         "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/757", "https://doi.org/10.1145/1281100.1281110", "https://ac.informatik.uni-freiburg.de/publications/publications/podc07.pdf#page=9", "https://doi.org/10.1137/090780304", "https://doi.org/10.1137/070712080"],
         "independent": false,
-        "earlier": false
+        "earlier": true
        }
       ],
       "fit": [
+       {
+        "outcome": "passed",
+        "by": "OpenAI Codex",
+        "type": "ai",
+        "date": "2026-12-14",
+        "note": "The distortion bound tends to one uniformly over aspect ratios at fixed $n$. Its error can scale as $\\varepsilon^{1/(n-1)}$, which falls short of the proposed $(1+\\varepsilon)^{O(\\log_k n)}$ bound. For $0\\le\\varepsilon\\le1$ the proposed order holds on one-point unions when pieces of size greater than $k$ have uniformly bounded aspect ratio.",
+        "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/743", "https://github.com/vltanh/phylogenetics-open-questions/pull/757", "https://github.com/vltanh/phylogenetics-open-questions/blob/564331ce1f009405d08350d30accb9e99c754898/answers/packages/abraham2007.1-metric-blocks/docs/paper.tex", "https://github.com/vltanh/phylogenetics-open-questions/blob/564331ce1f009405d08350d30accb9e99c754898/answers/packages/abraham2007.1-metric-blocks/docs/paper.pdf", "https://github.com/vltanh/phylogenetics-open-questions/blob/564331ce1f009405d08350d30accb9e99c754898/answers/packages/abraham2007.1-metric-blocks/README.md", "https://github.com/vltanh/phylogenetics-open-questions/blob/564331ce1f009405d08350d30accb9e99c754898/answers/packages/abraham2007.1-metric-blocks/check.py", "https://github.com/vltanh/phylogenetics-open-questions/blob/564331ce1f009405d08350d30accb9e99c754898/answers/packages/abraham2007.1-metric-blocks/lean/MetricPieces/Defs.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/564331ce1f009405d08350d30accb9e99c754898/answers/packages/abraham2007.1-metric-blocks/lean/MetricPieces/Scale.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/564331ce1f009405d08350d30accb9e99c754898/answers/packages/abraham2007.1-metric-blocks/lean/MetricPieces/Join.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/564331ce1f009405d08350d30accb9e99c754898/answers/packages/abraham2007.1-metric-blocks/lean/MetricPieces/Fit.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/564331ce1f009405d08350d30accb9e99c754898/answers/packages/abraham2007.1-metric-blocks/lean/MetricPieces/Walk.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/564331ce1f009405d08350d30accb9e99c754898/answers/packages/abraham2007.1-metric-blocks/lean/MetricPieces/Chain.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/564331ce1f009405d08350d30accb9e99c754898/answers/packages/abraham2007.1-metric-blocks/lean/MetricPieces/Add.lean", "https://github.com/vltanh/phylogenetics-open-questions/blob/564331ce1f009405d08350d30accb9e99c754898/answers/packages/abraham2007.1-metric-blocks/lean/MetricPieces/Rate.lean", "https://doi.org/10.1145/1281100.1281110", "https://ac.informatik.uni-freiburg.de/publications/publications/podc07.pdf#page=9", "https://doi.org/10.1137/090780304", "https://doi.org/10.1137/070712080", "https://doi.org/10.1016/0095-8956(74)90047-1"],
+        "independent": false,
+        "earlier": false
+       },
        {
         "outcome": "passed",
         "by": "OpenAI Codex",
@@ -17676,7 +17747,7 @@
         "note": "The unrestricted target has an absolute exponent. Bounding aspect ratios on large pieces suffices, and pieces of size at most k inherit local witnesses by restriction. An unbounded global aspect ratio without such a decomposition falls outside this derivation.",
         "evidence": ["https://github.com/vltanh/phylogenetics-open-questions/pull/757", "https://doi.org/10.1145/1281100.1281110", "https://ac.informatik.uni-freiburg.de/publications/publications/podc07.pdf#page=9", "https://doi.org/10.1137/090780304", "https://doi.org/10.1137/070712080"],
         "independent": false,
-        "earlier": false
+        "earlier": true
        },
        {
         "outcome": "passed",
@@ -17686,7 +17757,7 @@
         "note": "Compared the cited result with the source question. The proposed exponent follows for bounded aspect ratio and for one-point unions with uniformly bounded aspect ratios on pieces larger than the local sample. The unrestricted multiplicative upper bound remains open.",
         "evidence": ["https://doi.org/10.1145/1281100.1281110", "https://github.com/vltanh/phylogenetics-open-questions/blob/80035866ccd5b9aecce07433e0d0517b30eafa7a/answers/packages/abraham2007.1-metric-blocks/README.md", "https://www.cs.yale.edu/homes/mahesh/papers/approx-tree.pdf#page=9"],
         "independent": false,
-        "earlier": false
+        "earlier": true
        }
       ]
      }
