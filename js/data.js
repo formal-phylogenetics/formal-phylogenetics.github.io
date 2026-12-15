@@ -30,6 +30,8 @@ export async function loadLive(signal) {
   const read = async (repo, path) => parse(await text(repo, path));
   const registry = parse(root);
   const hubs = (registry.repo || []).filter((r) => r.role === "hub");
+  // the libraries, with no catalog, are listed under the hubs they are under
+  const libraries = (registry.repo || []).filter((r) => r.role === "library");
   // a hub with no catalog yet is shown without one; a catalog GitHub refuses or cannot send fails
   // the reading, so that the snapshot is shown whole rather than the collection in part
   const cats = await Promise.all(
@@ -48,13 +50,14 @@ export async function loadLive(signal) {
         paper: cats[i].paper || [],
       };
   });
-  return { hubs, catalogs, source: "live" };
+  return { hubs, libraries, catalogs, source: "live" };
 }
 
+// a snapshot that lists no libraries is read as having none
 export async function loadSnapshot(signal) {
   const r = await fetch(HERE("data/catalogue.json"), { ...FRESH, signal });
   if (!r.ok) throw new Error("no snapshot");
-  return { ...(await r.json()), source: "snapshot" };
+  return { libraries: [], ...(await r.json()), source: "snapshot" };
 }
 
 // The catalogs, read once: from GitHub, and from the snapshot stored with the site when GitHub
@@ -157,8 +160,13 @@ export function citeName(p) {
   return `${who} ${p.year ?? ""}`.trim();
 }
 
+// The nodes right above a repository of the registry, which gives `parents`, or its one `parent`.
+export const parentsOf = (r) =>
+  Array.isArray(r.parents) ? r.parents : r.parent ? [r.parent] : [];
+
 export function model(data) {
-  const children = (name) => data.hubs.filter((h) => h.parent === name);
+  // a hub is drawn under its first parent: the conventions give a hub one
+  const children = (name) => data.hubs.filter((h) => parentsOf(h)[0] === name);
   let spare = 0;
   const hubs = [];
   const visit = (h, depth, group, parent) => {
@@ -176,6 +184,7 @@ export function model(data) {
       families,
       parent,
       subhubs: [],
+      libraries: [],
       loaded: Boolean(cat),
       entries: [],
     };
@@ -227,7 +236,19 @@ export function model(data) {
         .map((h) => visit(h, 0, group, null)),
     }),
   );
-  return { groups, hubs, entries: hubs.flatMap((h) => h.entries) };
+  // a library is listed by each hub it is under, and knows them all (`under`, in the order of its
+  // parents); one under no hub of the page is not shown
+  const byName = new Map(hubs.map((h) => [h.name, h]));
+  const libraries = (data.libraries || [])
+    .map((r) => ({
+      ...r,
+      under: [...new Set(parentsOf(r))]
+        .map((n) => byName.get(n))
+        .filter(Boolean),
+    }))
+    .filter((lib) => lib.under.length);
+  for (const lib of libraries) for (const h of lib.under) h.libraries.push(lib);
+  return { groups, hubs, libraries, entries: hubs.flatMap((h) => h.entries) };
 }
 
 // ---------------------------------------------------------------------------------------------

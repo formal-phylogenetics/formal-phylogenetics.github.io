@@ -14,6 +14,25 @@ export function tagHtml(e, extra = "", own = false, hidden = false) {
   return `<a${hidden ? " hidden" : ""} class="tag k-${e.kind} ${e.named ? "named" : "cite"} s-${e.status}${e.starred ? " starred" : ""}${extra}${own ? " hub-c" : ""}"${own ? ` style="${hubStyle(e.hub)}"` : ""} data-key="${esc(e.key)}" href="${esc(e.url || "#")}" target="_blank" rel="noopener" aria-label="${esc(`${e.name}${e.starred ? ", starred" : ""}: ${e.title}`)}">${esc(e.name)}</a>`;
 }
 
+// names joined as a sentence lists them: "a", "a and b", "a, b and c"
+const andList = (xs) =>
+  xs.length < 2
+    ? xs.join("")
+    : `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}`;
+
+// A library under the hub h, as a line of h's row: its repository, its package, and the other hubs
+// it is under, each named in its colour and a link to its row.
+function libraryLine(lib, h) {
+  const others = lib.under
+    .filter((x) => x !== h)
+    .map(
+      (x) =>
+        `<a class="h-lib-hub hub-c" style="${hubStyle(x)}" href="#${esc(x.name)}" data-hub="${esc(x.name)}" title="${esc(x.title || x.name)}">${esc(short(x.name))}</a>`,
+    );
+  const also = others.length ? `, also under ${andList(others)}` : "";
+  return `<p class="h-lib"><span class="h-lib-k">Library</span> <a class="h-lib-repo" href="https://github.com/${ORG}/${esc(lib.name)}"${lib.title ? ` title="${esc(lib.title)}"` : ""}>${esc(lib.name)}${ARROW}</a>${lib.package ? ` <span class="h-lib-pkg">${esc(lib.package)}</span>` : ""}${also}</p>`;
+}
+
 export function hubRow(h) {
   const n = h.entries.length;
   const done = h.entries.filter((e) => e.status === "formalized").length;
@@ -28,6 +47,9 @@ export function hubRow(h) {
         )
         .join("")
     : `<p class="empty">The catalog could not be read.</p>`;
+  const libs = (h.libraries || []).length
+    ? `<div class="h-libs">${h.libraries.map((lib) => libraryLine(lib, h)).join("")}</div>`
+    : "";
   return `<details class="hub hub-c${h.depth ? " sub" : ""}" id="${esc(h.name)}" style="${hubStyle(h)}">
       <summary>
         <span class="h-name">${esc(h.title || short(h.name))}</span>
@@ -35,7 +57,7 @@ export function hubRow(h) {
         ${CHEVRON}
       </summary>
       <div class="h-body">
-        <a class="h-repo" href="https://github.com/${ORG}/${esc(h.name)}">${esc(h.name)}${ARROW}</a>
+        <a class="h-repo" href="https://github.com/${ORG}/${esc(h.name)}">${esc(h.name)}${ARROW}</a>${libs}
         ${fams}
       </div>
     </details>${h.subhubs.map(hubRow).join("")}`;

@@ -480,6 +480,23 @@ export async function main() {
   const ui = makeUi(m, els);
   wireTimeline(els.graph, ui);
   wireList(ui);
+  // a library's link to another hub it is under opens that hub's row
+  const hubOf = new Map(m.hubs.map((h) => [h.name, h]));
+  els.hubs.addEventListener("click", (ev) => {
+    const a = ev.target.closest?.("a.h-lib-hub[data-hub]");
+    const h = a && hubOf.get(a.dataset.hub);
+    if (
+      !h ||
+      ev.button !== 0 ||
+      ev.metaKey ||
+      ev.ctrlKey ||
+      ev.shiftKey ||
+      ev.altKey
+    )
+      return;
+    ev.preventDefault();
+    ui.openHub(h);
+  });
   renderPanel(ui);
   // what the note says when nothing else is to be said: that the catalogs are a snapshot, if they are
   const calm =

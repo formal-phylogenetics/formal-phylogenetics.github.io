@@ -1660,6 +1660,51 @@ a:hover {
 .h-repo:hover {
   color: var(--ink);
 }
+/* The libraries under a hub, a line each under the hub's repository: the library's repository, its
+   package, and the other hubs it is under, each after its dot as a hub's row has it. */
+.h-libs {
+  margin: calc(-1 * var(--s1)) 0 var(--s2);
+  font:
+    0.76rem/1.6 "IBM Plex Sans",
+    sans-serif;
+  color: var(--ink-3);
+}
+.h-lib {
+  margin: 0;
+}
+.h-lib-k {
+  margin-right: 2px;
+  font-weight: 600;
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.h-lib a {
+  color: inherit;
+  text-decoration: none;
+}
+.h-lib a:hover {
+  color: var(--ink);
+}
+.h-lib-repo {
+  display: inline-flex;
+  align-items: center;
+}
+.h-lib-pkg {
+  color: var(--ink-2);
+}
+.h-lib-hub {
+  white-space: nowrap;
+}
+.h-lib-hub::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin: 0 5px 1px 0;
+  border-radius: 50%;
+  background: var(--c);
+}
 .family {
   display: grid;
   grid-template-columns: minmax(180px, 260px) 1fr;
