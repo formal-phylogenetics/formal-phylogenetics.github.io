@@ -3,7 +3,7 @@
   {
    "name": "lean4-phylo-alignment",
    "role": "hub",
-   "parent": "lean4-phylogenetics",
+   "parents": ["lean4-phylogenetics"],
    "kind": "inference",
    "title": "Sequence alignment",
    "package": "PhyloAlignment",
@@ -12,7 +12,7 @@
   {
    "name": "lean4-phylo-gene-tree",
    "role": "hub",
-   "parent": "lean4-phylogenetics",
+   "parents": ["lean4-phylogenetics"],
    "kind": "inference",
    "title": "Gene tree estimation",
    "package": "PhyloGeneTree",
@@ -21,7 +21,7 @@
   {
    "name": "lean4-phylo-species-tree",
    "role": "hub",
-   "parent": "lean4-phylogenetics",
+   "parents": ["lean4-phylogenetics"],
    "kind": "inference",
    "title": "Species tree estimation",
    "package": "PhyloSpeciesTree",
@@ -30,7 +30,7 @@
   {
    "name": "lean4-phylo-network",
    "role": "hub",
-   "parent": "lean4-phylogenetics",
+   "parents": ["lean4-phylogenetics"],
    "kind": "inference",
    "title": "Phylogenetic network estimation",
    "package": "PhyloNetwork",
@@ -39,7 +39,7 @@
   {
    "name": "lean4-phylo-placement",
    "role": "hub",
-   "parent": "lean4-phylogenetics",
+   "parents": ["lean4-phylogenetics"],
    "kind": "inference",
    "title": "Phylogenetic placement",
    "package": "PhyloPlacement",
@@ -48,7 +48,7 @@
   {
    "name": "lean4-phylo-combinatorics",
    "role": "hub",
-   "parent": "lean4-phylogenetics",
+   "parents": ["lean4-phylogenetics"],
    "kind": "theory",
    "title": "The combinatorics of phylogenetic trees and networks",
    "package": "PhyloCombinatorics",
@@ -57,7 +57,7 @@
   {
    "name": "lean4-phylo-algebraic",
    "role": "hub",
-   "parent": "lean4-phylogenetics",
+   "parents": ["lean4-phylogenetics"],
    "kind": "theory",
    "title": "Algebraic phylogenetics",
    "package": "PhyloAlgebraic",
@@ -66,7 +66,7 @@
   {
    "name": "lean4-phylo-statistics",
    "role": "hub",
-   "parent": "lean4-phylogenetics",
+   "parents": ["lean4-phylogenetics"],
    "kind": "theory",
    "title": "The statistical theory of phylogenetic inference",
    "package": "PhyloStatistics",
@@ -75,11 +75,40 @@
   {
    "name": "lean4-phylo-geometry",
    "role": "hub",
-   "parent": "lean4-phylogenetics",
+   "parents": ["lean4-phylogenetics"],
    "kind": "theory",
    "title": "Phylogenetic geometry",
    "package": "PhyloGeometry",
    "url": "https://github.com/formal-phylogenetics/lean4-phylo-geometry"
+  }
+ ],
+ "libraries": [
+  {
+   "name": "lean4-phylo-astral",
+   "role": "library",
+   "parents": ["lean4-phylo-species-tree"],
+   "families": ["lean4-phylo-species-tree: 1, 3, 5, 6"],
+   "title": "ASTRAL and the methods built on it",
+   "package": "PhyloAstral",
+   "url": "https://github.com/formal-phylogenetics/lean4-phylo-astral"
+  },
+  {
+   "name": "lean4-phylo-tree-of-blobs",
+   "role": "library",
+   "parents": ["lean4-phylo-network"],
+   "families": ["lean4-phylo-network: 4, 5"],
+   "title": "The tree of blobs",
+   "package": "TreeOfBlobs",
+   "url": "https://github.com/formal-phylogenetics/lean4-phylo-tree-of-blobs"
+  },
+  {
+   "name": "lean4-phylo-qmc",
+   "role": "library",
+   "parents": ["lean4-phylo-combinatorics", "lean4-phylo-species-tree", "lean4-phylo-network"],
+   "families": ["lean4-phylo-combinatorics: 3", "lean4-phylo-species-tree: 1", "lean4-phylo-network: 5"],
+   "title": "Quartet MaxCut and the methods built on it",
+   "package": "PhyloQmc",
+   "url": "https://github.com/formal-phylogenetics/lean4-phylo-qmc"
   }
  ],
  "catalogs": {
@@ -9789,7 +9818,7 @@
      "title": "ASTRAL: Genome-Scale Coalescent-Based Species Tree Estimation",
      "url": "https://doi.org/10.1093/bioinformatics/btu462",
      "status": "formalized",
-     "commit": "7653289da44010a21c215befe2d715092b89b957",
+     "commit": "d68d0b0231e9543312c152d9680689a1b6442fc6",
      "starred": true
     },
     {
@@ -9803,7 +9832,7 @@
      "title": "ASTRAL-II: Coalescent-Based Species Tree Estimation with Many Hundreds of Taxa and Thousands of Genes",
      "url": "https://doi.org/10.1093/bioinformatics/btv234",
      "status": "formalized",
-     "commit": "c7e6d53ff34e6a22b1683a703d579bbfc62c201d"
+     "commit": "614a4704ab4166b1e9354a87864225c6f8700995"
     },
     {
      "id": "chou2015",
@@ -9838,7 +9867,7 @@
      "title": "A Bound on Partitioning Clusters",
      "url": "https://doi.org/10.37236/6797",
      "status": "formalized",
-     "commit": "3e0f36bf70d4b982b37adacba763af76e852a83a"
+     "commit": "e7df745361cbf48852f05784b9bc1f6e2d3dc176"
     },
     {
      "id": "astral-iii",
@@ -9851,7 +9880,7 @@
      "title": "ASTRAL-III: Polynomial Time Species Tree Reconstruction from Partially Resolved Gene Trees",
      "url": "https://doi.org/10.1186/s12859-018-2129-y",
      "status": "formalized",
-     "commit": "cefa8f41b742dfd7d35b169e4357e59739cc0a40",
+     "commit": "ff1b48679db83679cfa9cd3a42717c4ae5e28fe8",
      "starred": true
     },
     {
@@ -9900,7 +9929,7 @@
      "title": "Multi-Allele Species Reconstruction Using ASTRAL",
      "url": "https://doi.org/10.1016/j.ympev.2018.10.033",
      "status": "formalized",
-     "commit": "7fd14d37bb59023d692b831edaeb65763651cde2"
+     "commit": "5592e7e96bf4fcb76fd8d0dde15706dc98b76600"
     },
     {
      "id": "rabiee2020",
@@ -9993,7 +10022,7 @@
      "title": "Weighting by Gene Tree Uncertainty Improves Accuracy of Quartet-based Species Trees",
      "url": "https://doi.org/10.1093/molbev/msac215",
      "status": "formalized",
-     "commit": "82b30f367cc800fb1da1eca1e2d9b3d14f51247b"
+     "commit": "7957ad726a065859244d70a59be3adb9ad24601c"
     },
     {
      "id": "tree-qmc",
@@ -10006,7 +10035,7 @@
      "title": "Improving quartet graph construction for scalable and accurate species tree estimation from gene trees",
      "url": "https://doi.org/10.1101/gr.277629.122",
      "status": "formalized",
-     "commit": "058f582ce125e23c08c31680b0fed6a1dafed041",
+     "commit": "0d6bb3712529a1ef213cd1042fef2a9dbb067e71",
      "starred": true
     },
     {
@@ -10044,7 +10073,7 @@
      "title": "ASTER: A Package for Large-Scale Phylogenomic Reconstructions",
      "url": "https://doi.org/10.1093/molbev/msaf172",
      "status": "formalized",
-     "commit": "dabba5bc3c9905d37742ff664355b8df305adb5c"
+     "commit": "c1d131abec713277395bffcc867bb2a2e30e6fbd"
     },
     {
      "id": "weighted-tree-qmc",
@@ -10734,7 +10763,7 @@
      "title": "CASTER: Direct species tree inference from whole-genome alignments",
      "url": "https://doi.org/10.1126/science.adk9688",
      "status": "formalized",
-     "commit": "2bc10d8f8ad16f79e616a1634fc8d256a4698e2c"
+     "commit": "499dccd97bc86dab3606736d5550973613bd9310"
     },
     {
      "id": "kubatko2025",
@@ -12043,7 +12072,7 @@
      "title": "ASTRAL-Pro: Quartet-Based Species-Tree Inference Despite Paralogy",
      "url": "https://doi.org/10.1093/molbev/msaa139",
      "status": "formalized",
-     "commit": "182b47e94efb23f5fe5d567ec08704b6e2d64c49",
+     "commit": "8aa702be3ed46a7d1c379dc9f5a47c0a10c77318",
      "starred": true
     },
     {
@@ -12168,7 +12197,7 @@
      "title": "ASTRAL-Pro 2: Ultrafast Species Tree Reconstruction from Multi-Copy Gene Family Trees",
      "url": "https://doi.org/10.1093/bioinformatics/btac620",
      "status": "formalized",
-     "commit": "b17632af3340c9973fb42976a51e85ac6856bbd7"
+     "commit": "f9fd5c86d799fa71bddb4fab1dd96d2280e31ad1"
     },
     {
      "id": "mai2022",
@@ -13251,7 +13280,7 @@
      "title": "Inferring Phylogenetic Networks with Maximum Pseudolikelihood under Incomplete Lineage Sorting",
      "url": "https://doi.org/10.1371/journal.pgen.1005896",
      "status": "formalized",
-     "commit": "652f379d3ccf30517fe7e2caa2da6e83962acec2",
+     "commit": "7463901632532d15d289cb77676d51c312587348",
      "starred": true
     },
     {
@@ -13278,7 +13307,7 @@
      "url": "https://doi.org/10.1007/s11538-018-0485-4",
      "status": "formalized",
      "repo": "lean4-banos2019",
-     "commit": "44b0d0705c968c9c61139e049ce0f44735c94b86",
+     "commit": "e8fd87405f992b1befbac8ba21e7dff35065ff30",
      "starred": true
     },
     {
@@ -13292,7 +13321,7 @@
      "title": "NANUQ: A Method for Inferring Species Networks from Gene Trees Under the Coalescent Model",
      "url": "https://doi.org/10.1186/s13015-019-0159-2",
      "status": "formalized",
-     "commit": "3b4ff54cc93d013e9e2e1ceeb16f1c374f7a42d7",
+     "commit": "a29fdd1c1aec909227872af6ab791ca511c14ae0",
      "starred": true
     },
     {
@@ -13421,7 +13450,7 @@
      "url": "https://doi.org/10.1093/bioinformatics/btag245",
      "status": "formalized",
      "repo": "lean4-camus",
-     "commit": "26c2441c7ae42abe5e9240cc22633b281c463c7d"
+     "commit": "daec7521b5d321a841360498b46ecfdaac928454"
     },
     {
      "id": "dimple",
@@ -15419,7 +15448,7 @@
      "title": "The Tree of Blobs of a Species Network: Identifiability Under the Coalescent",
      "url": "https://doi.org/10.1007/s00285-022-01838-9",
      "status": "formalized",
-     "commit": "34caa200805cb42660d54074b653ec47b336d1f6",
+     "commit": "36eb19d6576ecbd5347b1fee777b819d734c4a1d",
      "starred": true
     },
     {
@@ -15433,7 +15462,7 @@
      "title": "TINNiK: Inference of the Tree of Blobs of a Species Network Under the Coalescent Model",
      "url": "https://doi.org/10.1186/s13015-024-00266-2",
      "status": "formalized",
-     "commit": "a50dc271f9e9e9bcee550c36335b5a95a43df7f7",
+     "commit": "76b35823ba82cd9a48cd6b76701e706b2ddd220d",
      "starred": true
     },
     {
@@ -15481,7 +15510,7 @@
      "title": "Quartet-based species tree methods enable fast and consistent tree of blobs reconstruction under the network multispecies coalescent",
      "url": "https://doi.org/10.1101/2025.11.05.686850",
      "status": "formalized",
-     "commit": "2c0ed883e6df80d852000fd7b8f5f20d5ba2d889",
+     "commit": "31a7168dfa4cd9bc8d88cd5f6ae3331d3a68609b",
      "starred": true
     },
     {
@@ -15495,7 +15524,7 @@
      "title": "Statistical Inference of the Tree of Blobs of a Phylogenetic Network from Quartet Concordance Factors",
      "url": "https://doi.org/10.64898/2026.05.28.728501",
      "status": "formalized",
-     "commit": "e95f55a0833874774543c6d678d498773d7f6015"
+     "commit": "4498622e68d6cb047c9912e094649c8ecd52346e"
     }
    ]
   },
@@ -15639,7 +15668,7 @@
      "title": "APPLES: Scalable Distance-Based Phylogenetic Placement with or without Alignments",
      "url": "https://doi.org/10.1093/sysbio/syz063",
      "status": "formalized",
-     "commit": "00146212d23933f33f08efd6b7df192e08b65a9c",
+     "commit": "51793eb57bebe66146078ec77f43c6b7675523ea",
      "starred": true
     },
     {
@@ -15782,7 +15811,7 @@
      "title": "DEPP: Deep Learning Enables Extending Species Trees Using Single Genes",
      "url": "https://doi.org/10.1093/sysbio/syac031",
      "status": "formalized",
-     "commit": "44ab9ad239789fd84839ef4646037ac032095a3c"
+     "commit": "ee254b3ac7d47e8493e87f3b0aead18847f3f17f"
     },
     {
      "id": "scampp-fasttree",
@@ -17269,7 +17298,7 @@
      "title": "A Decomposition Theory for Phylogenetic Networks and Incompatible Characters",
      "url": "https://doi.org/10.1089/cmb.2006.0137",
      "status": "formalized",
-     "commit": "bf815754e1d7c9e8aac2b469f51c9a9836d55c9e"
+     "commit": "fb877fa5cce6d34b267ce20031d4df71f4b02432"
     },
     {
      "id": "vaniersel2008",
@@ -17700,7 +17729,7 @@
      "title": "Quartets MaxCut: A Divide and Conquer Quartets Algorithm",
      "url": "https://doi.org/10.1109/TCBB.2008.133",
      "status": "formalized",
-     "commit": "df15338b51b6759b369eaa6d43630f35145c9384"
+     "commit": "29907e4b7bda54a264c96499f080959d214f95fe"
     },
     {
      "id": "snir2011",
@@ -21040,7 +21069,7 @@
      "url": "https://doi.org/10.1007/s00285-010-0355-7",
      "status": "formalized",
      "repo": "lean4-allman2011",
-     "commit": "85e3e995b5e7a1407cc815a37c57e7d6ee4f8797",
+     "commit": "23a7a2c97e4ed486efd8b64a05c6a9097352b8ef",
      "starred": true
     },
     {
@@ -22452,7 +22481,7 @@
      "title": "Phylogenetic Trees and Euclidean Embeddings",
      "url": "https://doi.org/10.1007/s00285-016-1018-0",
      "status": "formalized",
-     "commit": "4cdbc4f434cc54c76e59f761119312449780a806"
+     "commit": "b6493a576c904c14bf1bc8ee7fa4967b63076c7f"
     },
     {
      "id": "speyer2004",
