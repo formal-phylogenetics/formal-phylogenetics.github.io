@@ -351,6 +351,12 @@
    "paper": "lean4-phylo-gene-tree/cavender1978"
   },
   {
+   "id": "cavender1978.5",
+   "type": "resolution",
+   "text": "Alter the theory to accommodate sequential sampling, in which characters are added one at a time rather than the sample size N being fixed at the outset.",
+   "paper": "lean4-phylo-gene-tree/cavender1978"
+  },
+  {
    "id": "felsenstein1981.4",
    "type": "resolution",
    "text": "Cavender's confidence sets for parsimony methods remain to be extended to nucleotide data and to more than four species.",
@@ -901,13 +907,13 @@
   {
    "id": "daskalakis2006.2",
    "type": "partial_answer",
-   "text": "Can the results be extended to deal with rates across sites?",
+   "text": "Can the short-branch phylogeny reconstruction results, in particular the logarithmic sequence-length bounds, be extended to models in which a rate drawn independently at each site multiplies all edge lengths?",
    "paper": "lean4-phylo-statistics/daskalakis2006"
   },
   {
    "id": "daskalakis2011.4",
    "type": "partial_answer",
-   "text": "Can the results be extended to deal with rates across sites?",
+   "text": "Can the short-branch phylogeny reconstruction results, in particular the logarithmic sequence-length bounds, be extended to models in which a rate drawn independently at each site multiplies all edge lengths?",
    "paper": "lean4-phylo-statistics/daskalakis2011"
   },
   {
@@ -1195,6 +1201,12 @@
  ],
  "lean4-phylo-alignment/bafna1997": [
   {
+   "id": "bonizzoni2001.5",
+   "type": "partial_answer",
+   "text": "Find an approximation algorithm for metric SP-score multiple sequence alignment whose error ratio is a constant strictly less than 2.",
+   "paper": "lean4-phylo-alignment/bonizzoni2001"
+  },
+  {
    "id": "carrillo1988.5",
    "type": "extension",
    "text": "Find methods that compute good estimated paths, whose measure is close to the optimum, since they shrink the region searched for an optimal path.",
@@ -1368,6 +1380,12 @@
    "id": "bonizzoni2001.2",
    "type": "resolution",
    "text": "Conjecture: multiple sequence alignment remains NP-hard for the SP-score in which distinct letters are at distance 1 and the space is at distance 2 from every other letter, a metric that is also an ultrametric.",
+   "paper": "lean4-phylo-alignment/bonizzoni2001"
+  },
+  {
+   "id": "bonizzoni2001.4",
+   "type": "partial_answer",
+   "text": "Is multiple sequence alignment with a fixed metric SP-score MAX SNP-hard?",
    "paper": "lean4-phylo-alignment/bonizzoni2001"
   },
   {
@@ -1649,6 +1667,12 @@
    "paper": "lean4-phylo-alignment/bonizzoni2001"
   },
   {
+   "id": "bonizzoni2001.5",
+   "type": "partial_answer",
+   "text": "Find an approximation algorithm for metric SP-score multiple sequence alignment whose error ratio is a constant strictly less than 2.",
+   "paper": "lean4-phylo-alignment/bonizzoni2001"
+  },
+  {
    "id": "carrillo1988.5",
    "type": "resolution",
    "text": "Find methods that compute good estimated paths, whose measure is close to the optimum, since they shrink the region searched for an optimal path.",
@@ -1736,7 +1760,7 @@
  "lean4-phylo-alignment/heineman2025": [
   {
    "id": "chvatal1975.1",
-   "type": "partial_answer",
+   "type": "resolution",
    "text": "Is $c_2$, the limit of $n^{-1}f(n,2)$ (the expected longest common subsequence length of two random binary sequences of length $n$, divided by $n$), greater than $4/5$?",
    "paper": "lean4-phylo-alignment/chvatal1975"
   },
@@ -1895,6 +1919,14 @@
    "type": "partial_answer",
    "text": "Find time-parameterized transducers that solve the transducer Chapman–Kolmogorov equation $T_t T_u \\equiv T_{t+u}$ and so may be appropriate for Felsenstein recursions.",
    "paper": "lean4-phylo-gene-tree/westesson2011"
+  }
+ ],
+ "lean4-phylo-alignment/just2001": [
+  {
+   "id": "bonizzoni2001.4",
+   "type": "partial_answer",
+   "text": "Is multiple sequence alignment with a fixed metric SP-score MAX SNP-hard?",
+   "paper": "lean4-phylo-alignment/bonizzoni2001"
   }
  ],
  "lean4-phylo-alignment/katoh2008-ncrna": [
@@ -3161,8 +3193,20 @@
   },
   {
    "id": "thorne1991.1",
+   "type": "resolution",
+   "text": "Generalize the evolutionary model, which allows only substitutions and single-base insertions and deletions, to a more realistic one with large insertions and deletions and other events such as inversions.",
+   "paper": "lean4-phylo-alignment/thorne1991"
+  },
+  {
+   "id": "thorne1991.1",
    "type": "partial_answer",
    "text": "Generalize the evolutionary model, which allows only substitutions and single-base insertions and deletions, to a more realistic one with large insertions and deletions and other events such as inversions.",
+   "paper": "lean4-phylo-alignment/thorne1991"
+  },
+  {
+   "id": "thorne1991.4",
+   "type": "resolution",
+   "text": "Allow heterogeneity of evolutionary rates along a sequence and an effect of sequence context (such as palindromes and tandem repeats) on evolutionary rates.",
    "paper": "lean4-phylo-alignment/thorne1991"
   },
   {
@@ -4094,7 +4138,7 @@
   {
    "id": "asano2012.5",
    "type": "partial_answer",
-   "text": "Which structural restrictions on phylogenetic networks make the Robinson–Foulds distance a metric (it is one on tree-child time-consistent networks), and do such restrictions coincide with biologically meaningful classes of networks?",
+   "text": "Which structural restrictions on phylogenetic networks make the hardwired Robinson–Foulds distance a metric, and do those restrictions coincide with biologically meaningful classes of networks?",
    "paper": "lean4-phylo-geometry/asano2012"
   }
  ],
@@ -4661,7 +4705,7 @@
  "lean4-phylo-gene-tree/atteson1999": [
   {
    "id": "erdos1999-part1.2",
-   "type": "partial_answer",
+   "type": "resolution",
    "text": "Analyze the performance (sequence length needed) of the Agarwala et al. and neighbor-joining algorithms on random trees, for which only worst-case estimates are available.",
    "paper": "lean4-phylo-statistics/erdos1999-part1"
   },
@@ -4977,6 +5021,12 @@
    "id": "cavender1978.2",
    "type": "partial_answer",
    "text": "Generalize the model and test from binary characters to quaternary DNA sequences and other discrete structures.",
+   "paper": "lean4-phylo-gene-tree/cavender1978"
+  },
+  {
+   "id": "cavender1978.5",
+   "type": "resolution",
+   "text": "Alter the theory to accommodate sequential sampling, in which characters are added one at a time rather than the sample size N being fixed at the outset.",
    "paper": "lean4-phylo-gene-tree/cavender1978"
   },
   {
@@ -5633,7 +5683,7 @@
   },
   {
    "id": "erdos1999-part1.2",
-   "type": "partial_answer",
+   "type": "resolution",
    "text": "Analyze the performance (sequence length needed) of the Agarwala et al. and neighbor-joining algorithms on random trees, for which only worst-case estimates are available.",
    "paper": "lean4-phylo-statistics/erdos1999-part1"
   },
@@ -6364,6 +6414,12 @@
  ],
  "lean4-phylo-geometry/cardona2009-comparison": [
   {
+   "id": "asano2012.5",
+   "type": "partial_answer",
+   "text": "Which structural restrictions on phylogenetic networks make the hardwired Robinson–Foulds distance a metric, and do those restrictions coincide with biologically meaningful classes of networks?",
+   "paper": "lean4-phylo-geometry/asano2012"
+  },
+  {
    "id": "cardona2008-distance.1",
    "type": "resolution",
    "text": "Use the µ-representation of networks to define alignments between phylogenetic networks that display at a glance the differences between alternative evolutionary histories.",
@@ -6934,6 +6990,12 @@
    "paper": "lean4-phylo-network/brooqs"
   },
   {
+   "id": "camus.3",
+   "type": "partial_answer",
+   "text": "Explore accuracy when adding two or more reticulations, especially with a statistical test to determine when to stop adding reticulations.",
+   "paper": "lean4-phylo-network/camus"
+  },
+  {
    "id": "degnan2018.2",
    "type": "partial_answer",
    "text": "Develop identifiability results for the network multispecies coalescent that account for gene trees that do not evolve on trees displayed by the network.",
@@ -7242,6 +7304,14 @@
    "paper": "lean4-phylo-network/yu2012"
   }
  ],
+ "lean4-phylo-network/camus": [
+  {
+   "id": "warnow2025.1",
+   "type": "resolution",
+   "text": "How can level-1 network estimation from unrooted SNPs (CUPNS, Gusfield-Construct-Unrooted) be handled when the Oracle makes mistakes, in particular when it labels some homoplastic sites as homoplasy-free (Type I errors), to which both methods are not robust?",
+   "paper": "lean4-phylo-network/warnow2025"
+  }
+ ],
  "lean4-phylo-network/cummings2026": [
   {
    "id": "allman2011.1",
@@ -7512,6 +7582,12 @@
    "type": "resolution",
    "text": "Solve the root-unknown galled-tree problem in polynomial time: find, if one exists, an ancestral sequence Z giving a galled-tree for M, and one whose galled-tree minimizes recombinations over all networks for M (announced for a future paper).",
    "paper": "lean4-phylo-network/gusfield2004-optimal"
+  },
+  {
+   "id": "warnow2025.2",
+   "type": "resolution",
+   "text": "Design methods, possibly heuristics robust to low levels of Oracle error, homoplastic characters and incomplete data, that produce estimates of the phylogenetic network topology even when the SNPs do not cover all the bipartitions of the network.",
+   "paper": "lean4-phylo-network/warnow2025"
   },
   {
    "id": "warnow2025.2",
@@ -8060,6 +8136,12 @@
    "type": "resolution",
    "text": "Develop a statistical test to decide when empirical quartet concordance factors are close enough to treelike to doubt the presence of a 4-cycle, the first obstacle to turning the identifiability proof into a network construction method for noisy data.",
    "paper": "lean4-phylo-network/banos2019"
+  },
+  {
+   "id": "camus.2",
+   "type": "partial_answer",
+   "text": "Explore further the impact on accuracy of collapsing low-support edges in the gene trees, which initial investigations on a limited sample suggest improves accuracy.",
+   "paper": "lean4-phylo-network/camus"
   }
  ],
  "lean4-phylo-network/nanuq-plus": [
@@ -9496,6 +9578,12 @@
    "paper": "lean4-phylo-species-tree/astral"
   },
   {
+   "id": "qr-star.8",
+   "type": "resolution",
+   "text": "Incorporate estimated branch lengths of the gene trees or of the unrooted species tree into the rooting procedure, to improve accuracy especially at low ILS.",
+   "paper": "lean4-phylo-species-tree/qr-star"
+  },
+  {
    "id": "quanta.1",
    "type": "resolution",
    "text": "Extend the QUBO formulation of weighted quartet bipartitioning to quantum optimization of more general quartet-based species tree problems, such as the maximum quartet support species tree problem addressed by ASTRAL.",
@@ -9511,6 +9599,18 @@
   }
  ],
  "lean4-phylo-species-tree/astral-pro": [
+  {
+   "id": "disco.1",
+   "type": "resolution",
+   "text": "Are ASTRAL-Pro and ASTRAL-DISCO statistically consistent under models other than GDL alone, such as models with both gene duplication and loss and incomplete lineage sorting (a conjecture of Zhang et al. 2020 for ASTRAL-Pro)?",
+   "paper": "lean4-phylo-species-tree/disco"
+  },
+  {
+   "id": "legried2021.2",
+   "type": "correction",
+   "text": "Study the statistical consistency of ASTRAL-multi and related methods under other causes of gene tree heterogeneity than the simple GDL model.",
+   "paper": "lean4-phylo-species-tree/legried2021"
+  },
   {
    "id": "stelar-x.6",
    "type": "resolution",
@@ -9776,6 +9876,18 @@
    "type": "partial_answer",
    "text": "Prove that ASTRAL-Pro is statistically consistent under the gene duplication and loss (GDL) model even when the gene trees are imperfectly rooted and tagged (the authors suspect it is).",
    "paper": "lean4-phylo-species-tree/astral-pro"
+  },
+  {
+   "id": "astral-pro.6",
+   "type": "resolution",
+   "text": "Whether ASTRAL-Pro is statistically consistent under the DLCoal model, which combines incomplete lineage sorting with gene duplication and loss.",
+   "paper": "lean4-phylo-species-tree/astral-pro"
+  },
+  {
+   "id": "legried2021.2",
+   "type": "correction",
+   "text": "Study the statistical consistency of ASTRAL-multi and related methods under other causes of gene tree heterogeneity than the simple GDL model.",
+   "paper": "lean4-phylo-species-tree/legried2021"
   },
   {
    "id": "stelar-x.6",
@@ -10333,6 +10445,24 @@
   }
  ],
  "lean4-phylo-species-tree/parsons2026": [
+  {
+   "id": "astral-pro.6",
+   "type": "resolution",
+   "text": "Whether ASTRAL-Pro is statistically consistent under the DLCoal model, which combines incomplete lineage sorting with gene duplication and loss.",
+   "paper": "lean4-phylo-species-tree/astral-pro"
+  },
+  {
+   "id": "disco.1",
+   "type": "resolution",
+   "text": "Are ASTRAL-Pro and ASTRAL-DISCO statistically consistent under models other than GDL alone, such as models with both gene duplication and loss and incomplete lineage sorting (a conjecture of Zhang et al. 2020 for ASTRAL-Pro)?",
+   "paper": "lean4-phylo-species-tree/disco"
+  },
+  {
+   "id": "legried2021.2",
+   "type": "correction",
+   "text": "Study the statistical consistency of ASTRAL-multi and related methods under other causes of gene tree heterogeneity than the simple GDL model.",
+   "paper": "lean4-phylo-species-tree/legried2021"
+  },
   {
    "id": "legried2021.2",
    "type": "partial_answer",
@@ -11086,6 +11216,12 @@
    "paper": "lean4-phylo-statistics/alanzi2021"
   },
   {
+   "id": "camus.3",
+   "type": "partial_answer",
+   "text": "Explore accuracy when adding two or more reticulations, especially with a statistical test to determine when to stop adding reticulations.",
+   "paper": "lean4-phylo-network/camus"
+  },
+  {
    "id": "colless1982.1",
    "type": "extension",
    "text": "If phylogenetic analysis must start from a study group known to be monophyletic, taken from a well-analysed more inclusive group, where does this regress end?",
@@ -11252,7 +11388,21 @@
    "paper": "lean4-phylo-statistics/roch2019"
   }
  ],
+ "lean4-phylo-statistics/daskalakis2006": [
+  {
+   "id": "daskalakis2011.4",
+   "type": "partial_answer",
+   "text": "Can the short-branch phylogeny reconstruction results, in particular the logarithmic sequence-length bounds, be extended to models in which a rate drawn independently at each site multiplies all edge lengths?",
+   "paper": "lean4-phylo-statistics/daskalakis2011"
+  }
+ ],
  "lean4-phylo-statistics/daskalakis2011": [
+  {
+   "id": "daskalakis2006.2",
+   "type": "partial_answer",
+   "text": "Can the short-branch phylogeny reconstruction results, in particular the logarithmic sequence-length bounds, be extended to models in which a rate drawn independently at each site multiplies all edge lengths?",
+   "paper": "lean4-phylo-statistics/daskalakis2006"
+  },
   {
    "id": "erdos1999-part1.3",
    "type": "resolution",
@@ -11462,6 +11612,12 @@
    "paper": "lean4-phylo-statistics/erdos1999-part1"
   },
   {
+   "id": "erdos1999-part1.2",
+   "type": "resolution",
+   "text": "Analyze the performance (sequence length needed) of the Agarwala et al. and neighbor-joining algorithms on random trees, for which only worst-case estimates are available.",
+   "paper": "lean4-phylo-statistics/erdos1999-part1"
+  },
+  {
    "id": "warnow2001.3",
    "type": "resolution",
    "text": "Are there generic techniques for speeding up SQS, as opposed to speed-ups such as the sparse-high search that are tailored to the base phylogenetic method?",
@@ -11664,6 +11820,12 @@
    "type": "partial_answer",
    "text": "Where the transition occurs between the over-dispersed numbers of substitutions found by Gillespie and Langley across independent loci and Poisson numbers at neighbouring sites never separated by recombination is open; the author expects it near the point where the recombination fraction r exceeds 1/(2Ne).",
    "paper": "lean4-phylo-gene-tree/felsenstein1981"
+  },
+  {
+   "id": "felsenstein1981.5",
+   "type": "resolution",
+   "text": "Where the transition occurs between the over-dispersed numbers of substitutions found by Gillespie and Langley across independent loci and Poisson numbers at neighbouring sites never separated by recombination is open; the author expects it near the point where the recombination fraction r exceeds 1/(2Ne).",
+   "paper": "lean4-phylo-gene-tree/felsenstein1981"
   }
  ],
  "lean4-phylo-statistics/janson2004": [
@@ -11727,7 +11889,7 @@
   },
   {
    "id": "erdos1999-part1.2",
-   "type": "partial_answer",
+   "type": "resolution",
    "text": "Analyze the performance (sequence length needed) of the Agarwala et al. and neighbor-joining algorithms on random trees, for which only worst-case estimates are available.",
    "paper": "lean4-phylo-statistics/erdos1999-part1"
   },
@@ -11861,7 +12023,7 @@
  "lean4-phylo-statistics/moret2002": [
   {
    "id": "erdos1999-part1.2",
-   "type": "partial_answer",
+   "type": "resolution",
    "text": "Analyze the performance (sequence length needed) of the Agarwala et al. and neighbor-joining algorithms on random trees, for which only worst-case estimates are available.",
    "paper": "lean4-phylo-statistics/erdos1999-part1"
   }
@@ -12390,6 +12552,12 @@
    "type": "partial_answer",
    "text": "Where the transition occurs between the over-dispersed numbers of substitutions found by Gillespie and Langley across independent loci and Poisson numbers at neighbouring sites never separated by recombination is open; the author expects it near the point where the recombination fraction r exceeds 1/(2Ne).",
    "paper": "lean4-phylo-gene-tree/felsenstein1981"
+  },
+  {
+   "id": "felsenstein1981.5",
+   "type": "resolution",
+   "text": "Where the transition occurs between the over-dispersed numbers of substitutions found by Gillespie and Langley across independent loci and Poisson numbers at neighbouring sites never separated by recombination is open; the author expects it near the point where the recombination fraction r exceeds 1/(2Ne).",
+   "paper": "lean4-phylo-gene-tree/felsenstein1981"
   }
  ],
  "lean4-phylo-statistics/steel2007-bayesian": [
@@ -12409,7 +12577,7 @@
  "lean4-phylo-statistics/steel2011": [
   {
    "id": "neyman1971.4",
-   "type": "partial_answer",
+   "type": "resolution",
    "text": "Develop statistical theory for problems whose parameter space combines a discrete component (lineage structure and identification) with continuous time ratios whose range depends on it, whose distributions are not location or scale families, and whose 'experiments' are not repeatable except across macromolecules sharing structural but not incidental parameters.",
    "paper": "lean4-phylo-gene-tree/neyman1971"
   }
